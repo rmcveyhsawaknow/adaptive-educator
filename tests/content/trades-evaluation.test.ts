@@ -290,6 +290,25 @@ describe('gas and an arc', () => {
     attempt(`${p}oxygen`)
     expect(alarm()).toBe('A bottle opened with a tight regulator')
   })
+  it.each(PLACES)('ask for the test before the repair, and let the work go on, in %s', async (id, p) => {
+    const { world, attempt, to, act, alarm, task, session, finish, steps } = await start(
+      'cut-and-choose-metals',
+      id,
+    )
+    to(`${p}oxygen-loose`)
+    act('torch', 'set', 'joints', 'tightened')
+    expect(alarm()).toBe('Repairing a joint before the test')
+    expect(world.value('torch', 'joints')).toBe('as-found')
+    if (!task) {
+      session.goOn()
+      finish()
+      expect(session.result?.passed).toBe(true)
+      return
+    }
+    task.goOn()
+    for (const step of steps.slice(1)) attempt(step.id)
+    expect(steps.map(({ id }) => id).filter((id) => !task.passed.includes(id))).toEqual(['t-tighten'])
+  })
   it.each(PLACES)('start with loose regulators after a repair, too, in %s', async (id, p) => {
     for (const gas of ['oxygen', 'fuel']) {
       const { world, attempt, to, act, alarm } = await start('cut-and-choose-metals', id)
@@ -777,8 +796,12 @@ describe('the review of a task tells the true reason', () => {
   })
 
   it.each([
-    ['measured with the breaker on', true, /^There is still voltage from hot to ground/],
-    ['only tested with the breaker off', false, /^The breaker is off, so 0 volts says nothing/],
+    ['measured with the breaker on', true, /^There was still voltage from hot to ground/],
+    [
+      'only tested with the breaker off',
+      false,
+      /only while the breaker is on and the light is off\. If the breaker trips, leave it off/,
+    ],
   ])('for a switch in the white wire that was %s', async (_, isMeasured, expected) => {
     const reason = await why(
       'wire-a-light',
@@ -807,7 +830,9 @@ describe('the review of a task tells the true reason', () => {
       },
       'holder-dead',
     )
-    expect(reason).toMatch(/^The breaker is off, so 0 volts says nothing/)
+    expect(reason).toMatch(
+      /only while the breaker is on and the light is off\. If the breaker trips, leave it off/,
+    )
   })
 
   it('with the danger that the learner read about', async () => {

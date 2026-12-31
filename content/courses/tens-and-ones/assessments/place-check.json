@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "place-check",
-  "minutes": 10,
+  "minutes": 15,
   "title": "Show what each place means",
-  "summary": "Ten questions. You can draw blocks to help you.",
+  "summary": "Eighteen questions. You can draw blocks to help you.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -127,6 +127,72 @@
       "difficulty": -2.6
     },
     {
+      "id": "a-just-80",
+      "type": "choice",
+      "skills": ["math.place-value.tens-ones"],
+      "prompt": "What does the 0 in 80 tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The number is nothing.",
+          "feedback": "80 is a lot. Look at the 8, too."
+        },
+        {
+          "id": "b",
+          "text": "There are 0 tens.",
+          "feedback": "The 8 is in the tens place."
+        },
+        {
+          "id": "c",
+          "text": "There are no ones."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which place is the 0 in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "80 is 8 tens and 0 ones.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "a-which-tens",
+      "type": "choice",
+      "skills": ["math.place-value.tens-ones"],
+      "prompt": "Which number do the blocks show?",
+      "image": {
+        "src": "media/nine-tens.svg",
+        "alt": "9 long blocks of ten. No small blocks."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "9",
+          "feedback": "Each long block is a ten."
+        },
+        {
+          "id": "b",
+          "text": "90"
+        },
+        {
+          "id": "c",
+          "text": "19",
+          "feedback": "That is one ten and nine ones."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Count by tens.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Nine long blocks and no small ones: 9 tens and 0 ones. That is 90.",
+      "difficulty": -3.1
+    },
+    {
       "id": "a-words-to-digits",
       "type": "choice",
       "skills": ["math.place-value.hundreds"],
@@ -191,6 +257,72 @@
       ],
       "explanation": "Two hundreds, one ten and four ones: 214.",
       "difficulty": -2.1
+    },
+    {
+      "id": "a-just-700",
+      "type": "choice",
+      "skills": ["math.place-value.hundreds"],
+      "prompt": "What is the same as 700?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 hundreds, 0 tens and 0 ones"
+        },
+        {
+          "id": "b",
+          "text": "7 hundreds, 7 tens and 7 ones",
+          "feedback": "That is 777."
+        },
+        {
+          "id": "c",
+          "text": "0 hundreds, 7 tens and 0 ones",
+          "feedback": "That is 70."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which place is the 7 in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The 7 is in the hundreds place. The zeros tell: no tens and no ones.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-flat-300",
+      "type": "choice",
+      "skills": ["math.place-value.hundreds"],
+      "prompt": "You have 3 big flat blocks. You have no other blocks. Which number is that?",
+      "image": {
+        "src": "media/three-hundreds.svg",
+        "alt": "3 big flat blocks of one hundred. No other blocks."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "30",
+          "feedback": "That is three long blocks."
+        },
+        {
+          "id": "b",
+          "text": "3",
+          "feedback": "That is three small blocks."
+        },
+        {
+          "id": "c",
+          "text": "300"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How much is one flat block?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Three hundreds, no tens and no ones: 300.",
+      "difficulty": -2.6
     },
     {
       "id": "a-compare-370",
@@ -346,6 +478,135 @@
       ],
       "explanation": "Open a ten: 5 tens and 14 ones. $14 - 7 = 7$. $50 - 30 = 20$. That makes 27.",
       "difficulty": -1.6
+    },
+    {
+      "id": "a-add-67-28",
+      "type": "choice",
+      "skills": ["math.place-value.add-sub-100"],
+      "prompt": "What is $67 + 28$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "85",
+          "feedback": "You are close. The ones make a new ten."
+        },
+        {
+          "id": "b",
+          "text": "95"
+        },
+        {
+          "id": "c",
+          "text": "815",
+          "feedback": "Fifteen ones are a new ten and 5 ones."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "28 is close to 30.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$67 + 30 = 97$. That is two too many. So it is 95.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-sub-75-49",
+      "type": "choice",
+      "skills": ["math.place-value.add-sub-100"],
+      "prompt": "What is $75 - 49$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "26"
+        },
+        {
+          "id": "b",
+          "text": "34",
+          "feedback": "You took 5 from 9. Open a ten first."
+        },
+        {
+          "id": "c",
+          "text": "36",
+          "feedback": "You opened a ten. Then one ten less is left."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "49 is close to 50.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$75 - 50 = 25$. You took one too many. So it is 26.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "a-sub-53-48",
+      "type": "choice",
+      "skills": ["math.place-value.add-sub-100"],
+      "prompt": "What is $53 - 48$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "15",
+          "feedback": "You took 3 from 8. Count up from 48."
+        },
+        {
+          "id": "b",
+          "text": "101",
+          "feedback": "You added. Look at the sign."
+        },
+        {
+          "id": "c",
+          "text": "5"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "The numbers are close. Count up.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Count up from 48: 49, 50, 51, 52, 53. That is five.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-quick-100",
+      "type": "match",
+      "skills": ["math.place-value.add-sub-100"],
+      "prompt": "Say each answer. Then find it.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$40 + 36$",
+          "right": "76"
+        },
+        {
+          "id": "p2",
+          "left": "$88 - 50$",
+          "right": "38"
+        },
+        {
+          "id": "p3",
+          "left": "$27 + 5$",
+          "right": "32"
+        },
+        {
+          "id": "p4",
+          "left": "$60 - 7$",
+          "right": "53"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Do the tens change? Do the ones change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$40 + 36 = 76$, $88 - 50 = 38$, $27 + 5 = 32$ and $60 - 7 = 53$.",
+      "difficulty": -2.1
     }
   ]
 }

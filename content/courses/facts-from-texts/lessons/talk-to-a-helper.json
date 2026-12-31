@@ -1,0 +1,195 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "talk-to-a-helper",
+  "title": "Give your talk",
+  "summary": "You gave a talk to someone, and they checked that they could follow it.",
+  "skills": ["ela.speaking.present-topic"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Now for real",
+      "body": "You can plan a talk. Now give one. What will you talk about?"
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Choose one",
+      "body": "Take a topic you know well, such as an animal, a game or how to make something. Or tell a story, or something that happened to you.",
+      "sources": ["ccss-sl4"]
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Plan it on paper",
+      "body": "Write only short notes.\n\n1. **Start:** What is it about?\n\n2. **Middle:** at least three facts or events, in an order that makes sense. Add a detail that one can see or hear.\n\n3. **End:** the main point again.",
+      "sources": ["msu-talk", "ccss-sl4"]
+    },
+    {
+      "id": "voice",
+      "type": "text",
+      "title": "Say it so that they can follow",
+      "body": "Say it once to yourself. Speak clearly, and stop for a breath after each fact. Look up from your notes.",
+      "sources": ["msu-talk", "toastmasters"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Sana’s notes: *beans — how to plant. 1 soak a night. 2 two fingers deep. 3 water. Beans need little.*",
+      "work": [
+        "The start names the topic.",
+        "The steps come in the order in which you do them.",
+        "“Two fingers deep” is a detail that you can see."
+      ],
+      "answer": "“I will tell you how to plant beans. First, let them soak for one night, until they are fat and smooth. Then push them two fingers deep into the soil. Last, give them water. So all a bean needs is a night, a finger and a drink.”"
+    },
+    {
+      "id": "try-pace",
+      "type": "check",
+      "title": "Before you begin",
+      "item": {
+        "id": "pace-fix",
+        "type": "choice",
+        "skills": ["ela.speaking.present-topic"],
+        "prompt": "Ben gives his talk. His friend says: “I heard the first fact, but then I got lost.” Ben had said it all in one breath. What helps most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Say it all once more, just as fast.",
+            "feedback": "Then the friend gets lost again."
+          },
+          {
+            "id": "b",
+            "text": "Read it from the page without looking up.",
+            "feedback": "That does not make it slower."
+          },
+          {
+            "id": "c",
+            "text": "Stop for a moment after each fact."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a listener need after a fact?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A short stop gives your listeners time to think.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "pace-easy",
+          "type": "choice",
+          "skills": ["ela.speaking.present-topic"],
+          "prompt": "You talk to six people in a big room. How loud should you be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "So loud that the last one hears you"
+            },
+            {
+              "id": "b",
+              "text": "As loud as you can shout",
+              "feedback": "It should be easy to listen to."
+            },
+            {
+              "id": "c",
+              "text": "So quiet that they must come close",
+              "feedback": "They should not have to."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of the one who sits farthest away.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Everyone has to hear you well.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "pace-hard",
+          "type": "choice",
+          "skills": ["ela.speaking.present-topic"],
+          "prompt": "Your talk is about how to fix a tire. You notice that you told step 3 before step 2. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Go on and hope that nobody saw it.",
+              "feedback": "They may do it in the wrong order."
+            },
+            {
+              "id": "b",
+              "text": "Stop and say: “Before that, you do this.”"
+            },
+            {
+              "id": "c",
+              "text": "Tell a joke, so that they forget it.",
+              "feedback": "Then they still do not know the order."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do your listeners need to know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can put it right while you talk. The order matters here.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "give-it",
+      "title": "Give your talk",
+      "type": "helper",
+      "skills": ["ela.speaking.present-topic"],
+      "difficulty": -0.6,
+      "body": "1. Give your talk to your helper. It takes one or two minutes.\n2. Then ask: “What was my main point?”\n3. If a point is missing, plan again and give the talk once more.",
+      "minutes": 6,
+      "things": ["paper", "a pencil"],
+      "lookFor": [
+        {
+          "id": "said-topic",
+          "text": "Said at the start what the talk was about",
+          "back": "plan"
+        },
+        {
+          "id": "three-things",
+          "text": "Told at least three facts or events, and all of them were about the main point",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "good-order",
+          "text": "Told them in an order that made sense",
+          "back": "plan"
+        },
+        {
+          "id": "a-detail",
+          "text": "Used at least one detail that the helper could see or hear in their mind",
+          "back": "plan"
+        },
+        {
+          "id": "could-follow",
+          "text": "Spoke so clearly and slowly that the helper could follow every sentence",
+          "back": "voice",
+          "must": true
+        },
+        {
+          "id": "main-point",
+          "text": "The helper could say the main point afterward",
+          "back": "plan",
+          "must": true
+        }
+      ],
+      "enough": 6
+    }
+  ]
+}

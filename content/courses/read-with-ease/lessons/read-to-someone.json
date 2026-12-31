@@ -1,0 +1,187 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-to-someone",
+  "title": "Read to someone",
+  "summary": "You read a story and a poem aloud, and someone checked how it sounded.",
+  "skills": ["ela.foundations.fluency"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Someone is listening",
+      "body": "Now you read to a person. What do you want them to see in their head?"
+    },
+    {
+      "id": "signs",
+      "type": "text",
+      "title": "Get ready",
+      "body": "Read each text to yourself first. Look for the signs. Where do you rest? Who speaks? Then read it aloud once, without your helper.",
+      "sources": ["rr-fluency"]
+    },
+    {
+      "id": "fix",
+      "type": "text",
+      "title": "If a word goes wrong",
+      "body": "Stop. Look at it again. Then read the whole sentence once more. That is what good readers do.",
+      "sources": ["rr-developing"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How would you read this? “Shh!” said Ama. “It is asleep.”",
+      "work": [
+        "“Shh!” is strong, but quiet.",
+        "“said Ama” is only told: lower your voice.",
+        "After “asleep” there is a period. Stop."
+      ],
+      "answer": "Soft and careful, with a rest after “Ama.”"
+    },
+    {
+      "id": "try-ready",
+      "type": "check",
+      "title": "Before you begin",
+      "item": {
+        "id": "ready-groups",
+        "type": "choice",
+        "skills": ["ela.foundations.fluency"],
+        "prompt": "“Under the old bridge, a fox drank from the stream.” Where do you rest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Under the / old bridge, a / fox drank.",
+            "feedback": "Keep together what belongs together."
+          },
+          {
+            "id": "b",
+            "text": "Under the old bridge, / a fox drank / from the stream."
+          },
+          {
+            "id": "c",
+            "text": "Under / the old / bridge, a fox / drank.",
+            "feedback": "Those are too many stops."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "The comma shows you the first rest.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each group tells one thing: where, who, and what it did.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "ready-voice",
+          "type": "choice",
+          "skills": ["ela.foundations.fluency"],
+          "prompt": "“Watch out!” shouted Kai. How do you read “Watch out”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "loud and quick"
+            },
+            {
+              "id": "b",
+              "text": "slow and sleepy",
+              "feedback": "What does “shouted” tell you?"
+            },
+            {
+              "id": "c",
+              "text": "like a question",
+              "feedback": "Look at the sign after “out.”"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at “shouted.”",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Shouted” and the mark “!” tell you.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "ready-poem",
+          "type": "choice",
+          "skills": ["ela.foundations.fluency"],
+          "prompt": "“The moon came up and lit the way\\\nfor one small boat across the bay.” Do you stop after “way”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, for a long time.",
+              "feedback": "Is there a sign?"
+            },
+            {
+              "id": "b",
+              "text": "Yes, because the line ends.",
+              "feedback": "A line can end in the middle of a sentence."
+            },
+            {
+              "id": "c",
+              "text": "No, I read on."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for a sign at the end of the line.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There is no sign after “way.” The sentence goes on.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "read-both",
+      "title": "Read to your helper",
+      "type": "helper",
+      "skills": ["ela.foundations.fluency"],
+      "difficulty": -1.3,
+      "body": "1. Read this story aloud.\n\n   **The hat.** Grandma’s hat was gone. Pablo looked under the bed. He looked behind the door. “Did the wind take it?” he asked. “There was no wind,” said Grandma. Just then, something moved in the garden. It was the goat, and it wore a hat. “Oh no!” cried Pablo. “It is eating the ribbon!”\n\n2. Read this poem aloud.\n\n   My shadow walks along with me\\\n   and never makes a sound.\\\n   At noon it is as small as I\\\n   could draw it on the ground.\n\n3. Read both once more. Make them better.\n4. Tell your helper what happened to the hat.",
+      "minutes": 8,
+      "lookFor": [
+        {
+          "id": "right-words",
+          "text": "Got nearly every word right the second time: no more than three were wrong",
+          "back": "fix",
+          "must": true
+        },
+        {
+          "id": "in-groups",
+          "text": "Read in groups of words, not word by word",
+          "back": "signs",
+          "must": true
+        },
+        {
+          "id": "voice",
+          "text": "Changed the voice for a question, and for “Oh no!”",
+          "back": "signs"
+        },
+        {
+          "id": "good-pace",
+          "text": "Read about as fast as people talk, and stopped at the periods",
+          "back": "signs"
+        },
+        {
+          "id": "went-back",
+          "text": "Went back and fixed a word that did not fit, or made no mistake",
+          "back": "fix"
+        },
+        {
+          "id": "knows-story",
+          "text": "Told that the goat had the hat",
+          "back": "fix",
+          "must": true
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}

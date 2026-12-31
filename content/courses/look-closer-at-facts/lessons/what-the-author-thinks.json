@@ -5,7 +5,7 @@
   "summary": "Tell your view from the author’s, and check which reasons hold up a point.",
   "skills": ["ela.informational.authors-reasons"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "place": {
     "bay": "desk"
   },
@@ -227,6 +227,78 @@
           "difficulty": -0.1
         }
       ]
+    },
+    {
+      "id": "try-view",
+      "type": "check",
+      "title": "Two views",
+      "item": {
+        "id": "tell-views-apart",
+        "type": "choice",
+        "skills": ["ela.informational.authors-reasons"],
+        "prompt": "An author writes: “Our river path should be closed to bikes. They scare the ducks.” Nora rides her bike there each day. She has never seen a duck fly up. Who tells the author’s view **and** Nora’s view, and keeps them apart?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“The author and Nora both think that bikes scare ducks, and that they should stay out of the river path.”",
+            "feedback": "What does Nora do each day?"
+          },
+          {
+            "id": "b",
+            "text": "“The author thinks that bikes scare the ducks. Nora has not seen that, so she does not agree.”"
+          },
+          {
+            "id": "c",
+            "text": "“Bikes scare the ducks by the river, so nobody should ride there at all.”",
+            "feedback": "Whose view is this? The other one is missing."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "You need two views, and each needs a name.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says who thinks what, and it gives a reason for each.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-joined",
+      "type": "check",
+      "title": "How are they joined?",
+      "item": {
+        "id": "how-joined",
+        "type": "match",
+        "skills": ["ela.informational.authors-reasons"],
+        "prompt": "How are the two sentences joined?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“The path is narrow. *So* only one bike fits.”",
+            "right": "a cause and its effect"
+          },
+          {
+            "id": "b",
+            "left": "“*First*, look left. *Then* look right.”",
+            "right": "steps in order"
+          },
+          {
+            "id": "c",
+            "left": "“The old path is stone. The new one, *however*, is sand.”",
+            "right": "two things are compared"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look at the words in italics.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“So” shows an effect, “first” and “then” show steps, and “however” shows that things are different.",
+        "difficulty": -0.4
+      }
     },
     {
       "id": "why",

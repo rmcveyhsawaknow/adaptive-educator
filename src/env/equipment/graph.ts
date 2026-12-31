@@ -30,13 +30,17 @@ export function partsOf(values: Values = {}) {
   const lines = count(values.lines, 2)
   const curve = (['none', 'parabola', 'growth', 'wave'] as const)[count(values.curve, 3)]!
   const points = values.points === undefined && !lines && curve === 'none' ? 1 : count(values.points, 4)
-  const join = count(values.join, 2)
+  const join = count(values.join, 4)
+  const pair = (value: number, last: number) =>
+    points < last ? undefined : ([undefined, 'line', undefined, 'ray', 'segment'] as const)[value]
   return {
     lines,
     curve,
     points,
-    /** Through the first two points, or around all of them. */
-    joined: join === 1 && points > 1 ? 'line' : join === 2 && points > 2 ? 'shape' : undefined,
+    /** What goes through or between the first two points, or around all of them. */
+    joined: join === 2 && points > 2 ? 'shape' : pair(join, 2),
+    /** The same for points C and D, when the first two have something of their own. */
+    joined2: join === 2 ? undefined : pair(count(values['join-2'], 4), 4),
     tangent: values.tangent === 1 && curve !== 'none',
   } as const
 }
@@ -101,13 +105,32 @@ export function steepness(values: Values | undefined, read: Read, x: number): nu
   }
 }
 
-/** The line through the first two points, unless it is upright. */
-export function joinedOf(values: Values | undefined, read: Read) {
-  if (partsOf(values).joined !== 'line') return
-  const [[ax, ay], [bx, by]] = pointsOf(values, read) as [Point, Point]
+export type Pair = [from: Point, to: Point]
+
+/** What joins points A and B, and points C and D. */
+export function pairsOf(values: Values | undefined, read: Read) {
+  const { joined, joined2 } = partsOf(values)
+  const points = pointsOf(values, read)
+  return ([joined, joined2] as const).flatMap((how, i) =>
+    how && how !== 'shape' ? [{ how, first: 2 * i, ends: points.slice(2 * i, 2 * i + 2) as Pair }] : [],
+  )
+}
+
+/** The slope and the height at 0 of what goes through two points, unless it is upright. */
+function throughOf([[ax, ay], [bx, by]]: Pair) {
   if (ax === bx) return
   const slope = (by - ay) / (bx - ax)
   return { slope, start: ay - slope * ax }
+}
+
+/** Where a ray from the first point leaves the grid. */
+export function endOf([[ax, ay], [bx, by]]: Pair, values?: Values): Point {
+  const { x, y } = axesOf(values)
+  const [across, up] = [bx - ax, by - ay]
+  const room = (from: number, step: number, axis: typeof x) =>
+    step > 0 ? (axis.to - from) / step : step < 0 ? (axis.from - from) / step : Infinity
+  const far = Math.min(room(ax, across, x), room(ay, up, y))
+  return Number.isFinite(far) ? [ax + across * far, ay + up * far] : [ax, ay]
 }
 
 export const pointsOf = (values: Values | undefined, read: Read): Point[] =>
@@ -230,8 +253,15 @@ function aboutGraph(values?: Values): string {
     const shape = values?.['given-stretch'] === undefined ? 'straight line' : 'curve'
     parts.push(`A dashed ${shape} is drawn${placesOn(given, values)}.`)
   }
-  const { lines, curve, joined, tangent } = partsOf(values)
-  if (joined === 'line') parts.push('A line goes through points A and B.')
+  const { lines, curve, joined, joined2, tangent } = partsOf(values)
+  for (const [how, from, to] of [
+    [joined, 'A', 'B'],
+    [joined2, 'C', 'D'],
+  ] as const) {
+    if (how === 'line') parts.push(`A line goes through points ${from} and ${to}.`)
+    if (how === 'ray') parts.push(`A ray starts at point ${from} and goes on through point ${to}.`)
+    if (how === 'segment') parts.push(`A line segment goes from point ${from} to point ${to}.`)
+  }
   if (joined === 'shape') parts.push('Lines join the points to a shape.')
   if (lines)
     parts.push(lines > 1 ? 'There are two straight lines to set.' : 'There is a straight line to set.')
@@ -286,19 +316,43 @@ export function plot(world: World, { id, equipment, values }: Thing): void {
   const { x, y } = axesOf(values)
   const points = pointsOf(values, read)
   const notes: string[] = []
-  const through = joinedOf(values, read)
+  const pairs = pairsOf(values, read)
+  const line = pairs.find(({ how }) => how === 'line')
+  const through = line && throughOf(line.ends)
 
-  if (joined === 'line') {
-    const [[ax, ay], [bx, by]] = points as [Point, Point]
-    const upright = ax === bx
-    keep('join-slope', through?.slope ?? NaN)
-    keep('join-start', through?.start ?? NaN)
-    keep('length', Math.hypot(bx - ax, by - ay))
-    notes.push(
-      upright && ay === by
-        ? 'both points are in the same place'
-        : `a line through both points ${upright ? 'goes straight up' : by === ay ? 'is level' : by > ay === bx > ax ? 'goes up to the right' : 'goes down to the right'}`,
-    )
+  for (const { how, first, ends } of pairs) {
+    const [[ax, ay], [bx, by]] = ends
+    const [right, up] = [Math.sign(bx - ax), Math.sign(by - ay)]
+    const which = first ? '-2' : ''
+    const both = first ? 'points C and D' : 'both points'
+    const passes = throughOf(ends)
+    keep(`join-slope${which}`, passes?.slope ?? NaN)
+    keep(`join-start${which}`, passes?.start ?? NaN)
+    // A ray has no end.
+    if (how !== 'ray') keep(`length${which}`, Math.hypot(bx - ax, by - ay))
+    if (!right && !up) notes.push(`${both} are in the same place`)
+    else if (how === 'ray') {
+      const side = right > 0 ? 'to the right' : 'to the left'
+      const way = !right
+        ? `straight ${up > 0 ? 'up' : 'down'}`
+        : up
+          ? `${up > 0 ? 'up' : 'down'} and ${side}`
+          : `level ${side}`
+      notes.push(
+        `the ray from ${NAMES[first]} through ${NAMES[first + 1]} goes ${way}, on to the edge of the grid`,
+      )
+    } else {
+      const way = !right
+        ? 'goes straight up'
+        : !up
+          ? 'is level'
+          : up === right
+            ? 'goes up to the right'
+            : 'goes down to the right'
+      notes.push(
+        `${how === 'line' ? `a line through ${both}` : `the segment from ${NAMES[first]} to ${NAMES[first + 1]}`} ${way}`,
+      )
+    }
   }
   if (joined === 'shape') {
     const sides = points.map((point, i) => [point, points[(i + 1) % points.length]!] as const)

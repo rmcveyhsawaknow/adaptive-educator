@@ -1,0 +1,275 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-box-for-the-number",
+  "title": "A box for the number",
+  "summary": "Write a length story with a box, and find the number.",
+  "skills": ["math.measurement.length-stories"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-jump-back-80",
+        "type": "choice",
+        "skills": ["math.measurement.length-stories"],
+        "prompt": "You start at 80 on a number line. You jump back 30. Where do you land?",
+        "options": [
+          {
+            "id": "a",
+            "text": "on 50"
+          },
+          {
+            "id": "b",
+            "text": "on 110",
+            "feedback": "You jumped forward. Go back."
+          },
+          {
+            "id": "c",
+            "text": "on 30",
+            "feedback": "That is how far you jump."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Back means minus.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$80 - 30 = 50$.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Something is hidden",
+      "transcript": "A ribbon is 35 inches long. You sew one more piece to it. Now it is 62 inches long. How long is the new piece?"
+    },
+    {
+      "id": "ribbon",
+      "type": "image",
+      "title": "Write it with a box",
+      "image": {
+        "src": "media/box-ribbon.svg",
+        "alt": "A long ribbon of 62 inches. Below it, a part of 35 inches and a part with a question mark."
+      },
+      "body": "You do not know the new piece yet. So put a box there: $35 + \\square = 62$. The box holds the place for the number.",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "find",
+      "type": "text",
+      "title": "Find the number",
+      "body": "35 and what make 62? Go from 35 to 60: that is 25. Then 2 more: 27. So the box is 27. The new piece is 27 inches long.",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "Where does the box go?",
+      "body": "The box can be at any place. “A rope was cut. 20 feet are gone. 45 feet are left.” That is $\\square - 20 = 45$. First came the whole rope. We do not know it.",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A plant is 48 inches tall. You cut it. Now it is 30 inches tall. Write it with a box.",
+      "work": [
+        "It starts with 48.",
+        "Something goes away. We do not know how much: that is the box.",
+        "30 is left."
+      ],
+      "answer": "$48 - \\square = 30$. The box is 18."
+    },
+    {
+      "id": "try-write",
+      "type": "check",
+      "title": "Which one fits?",
+      "item": {
+        "id": "write-with-box",
+        "type": "choice",
+        "skills": ["math.measurement.length-stories"],
+        "prompt": "A road is 40 feet long. You build more road. Now it is 75 feet long. Which one tells this story?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$40 + 75 = \\square$",
+            "feedback": "75 is all of the road. It is not the new part."
+          },
+          {
+            "id": "b",
+            "text": "$40 + \\square = 75$"
+          },
+          {
+            "id": "c",
+            "text": "$75 + \\square = 40$",
+            "feedback": "The road got longer, not shorter."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What came first? What do you not know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First 40, then the new part, then 75 in all.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "write-box-sum",
+          "type": "choice",
+          "skills": ["math.measurement.length-stories"],
+          "prompt": "A blue ribbon is 20 inches. A red one is 15 inches. How long are both together? Which one fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$20 + 15 = \\square$"
+            },
+            {
+              "id": "b",
+              "text": "$20 + \\square = 15$",
+              "feedback": "15 is one part. It is not all of it."
+            },
+            {
+              "id": "c",
+              "text": "$20 - 15 = \\square$",
+              "feedback": "That tells how much longer one is."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you not know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You know both parts. You do not know the whole.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "write-box-start",
+          "type": "choice",
+          "skills": ["math.measurement.length-stories"],
+          "prompt": "A rope was cut. 12 feet are gone, and 30 feet are left. Which one fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$12 - \\square = 30$",
+              "feedback": "The rope was longer than 12 feet."
+            },
+            {
+              "id": "b",
+              "text": "$30 - 12 = \\square$",
+              "feedback": "The 12 feet are already gone."
+            },
+            {
+              "id": "c",
+              "text": "$\\square - 12 = 30$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What came first in the story?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First came the whole rope: that is the box. Then 12 went away. 30 are left.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-solve",
+      "type": "check",
+      "title": "Find the number",
+      "item": {
+        "id": "solve-box-40-75",
+        "type": "choice",
+        "skills": ["math.measurement.length-stories"],
+        "prompt": "$40 + \\square = 75$. Which number goes in the box?",
+        "options": [
+          {
+            "id": "a",
+            "text": "115",
+            "feedback": "You added. 75 is all of it."
+          },
+          {
+            "id": "b",
+            "text": "45",
+            "feedback": "That would be 85."
+          },
+          {
+            "id": "c",
+            "text": "35"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go from 40 up to 75.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$40 + 35 = 75$. The new road is 35 feet long.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "try-both",
+      "type": "check",
+      "title": "Three boxes",
+      "item": {
+        "id": "box-values",
+        "type": "match",
+        "skills": ["math.measurement.length-stories"],
+        "prompt": "Which number goes in the box?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "$50 - \\square = 28$",
+            "right": "22"
+          },
+          {
+            "id": "p2",
+            "left": "$28 + \\square = 60$",
+            "right": "32"
+          },
+          {
+            "id": "p3",
+            "left": "$\\square - 10 = 28$",
+            "right": "38"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Try the number in the box. Is it right?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$50 - 22 = 28$, $28 + 32 = 60$ and $38 - 10 = 28$.",
+        "difficulty": -1.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "For $35 + \\square = 62$, you can also do $62 - 35$. Why? Say your own answer first. Then read on.",
+      "work": ["62 is all of it. 35 is one part.", "Take one part away. The other part is left."],
+      "answer": "So plus and minus go together."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you show many lengths at once."
+    }
+  ]
+}

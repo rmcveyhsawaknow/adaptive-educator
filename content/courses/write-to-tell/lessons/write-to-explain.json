@@ -1,0 +1,183 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "write-to-explain",
+  "title": "Write to explain",
+  "summary": "You explain one thing in writing, with a picture that helps.",
+  "skills": ["ela.writing.paragraph"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "You are the one who knows",
+      "body": "What can you do or make that someone at home cannot? Today you explain it."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Make a plan",
+      "body": "- **Topic:** one sentence that says what it is about.\n\n- **Facts:** three or more. Put those that belong together next to each other, and link them with *also*, *because*, *but* or *so*.\n\n- **One word** that you must explain.\n\n- **A drawing** that shows what is hard to say.\n\n- **Ending:** what it all means."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Plan: how a zipper works.",
+      "work": [
+        "Topic: “A zipper joins two rows of small teeth.”",
+        "Facts: the slider pushes the teeth together. When you pull it down, it pushes them apart.",
+        "Word: the **slider** is the part that you pull.",
+        "Drawing: the teeth, close up, with names."
+      ],
+      "answer": "The ending: “So one small part can open and close a whole coat.”"
+    },
+    {
+      "id": "try-ready",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ready-explain",
+        "type": "choice",
+        "skills": ["ela.writing.paragraph"],
+        "prompt": "You explain how to feed a fish. Which sentence should you **leave out**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A pinch of food is enough.",
+            "feedback": "That is what the reader needs."
+          },
+          {
+            "id": "b",
+            "text": "My fish once had a friend named Dot."
+          },
+          {
+            "id": "c",
+            "text": "Too much food makes the water dirty.",
+            "feedback": "This tells why a pinch is enough."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one does not help to feed a fish?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is about something else.",
+        "difficulty": -1.2
+      },
+      "others": [
+        {
+          "id": "ready-word",
+          "type": "choice",
+          "skills": ["ela.writing.paragraph"],
+          "prompt": "“The **pump** moves the water around.” What does this sentence do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It tells what a pump does."
+            },
+            {
+              "id": "b",
+              "text": "It tells what the writer likes.",
+              "feedback": "Is there an opinion in it?"
+            },
+            {
+              "id": "c",
+              "text": "It ends the text.",
+              "feedback": "Does it say what it all means?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you know now about the pump?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A reader who does not know a pump learns what it is for.",
+          "difficulty": -1.7
+        },
+        {
+          "id": "ready-link-because",
+          "type": "choice",
+          "skills": ["ela.writing.paragraph"],
+          "prompt": "“Feed the fish only once a day. ___ it eats more than it needs.” Which word fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "But",
+              "feedback": "Read it out loud. Does it make sense?"
+            },
+            {
+              "id": "b",
+              "text": "Otherwise"
+            },
+            {
+              "id": "c",
+              "text": "For example",
+              "feedback": "Is it an example of once a day?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens if you feed it more often?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Otherwise” tells what happens if you do not do it.",
+          "difficulty": -0.7
+        }
+      ]
+    },
+    {
+      "id": "explain-text",
+      "title": "Write it, and let your helper read it",
+      "type": "helper",
+      "skills": ["ela.writing.paragraph"],
+      "difficulty": -1.2,
+      "body": "1. Write your text from your plan. Five to eight sentences are enough. Use linking words, such as *also*, *because*, *but* or *so*.\n2. Make your drawing, and write names or one line next to it.\n3. Give both to your helper. Your helper tells you in one sentence what they have learned.\n4. If something is not clear, change it.",
+      "minutes": 12,
+      "things": ["paper, a pencil, and something to draw with"],
+      "lookFor": [
+        {
+          "id": "topic",
+          "text": "Said at the start what the text is about",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "facts",
+          "text": "Gave at least three facts about it, and nothing about something else",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "word-explained",
+          "text": "Explained at least one word that a reader may not know",
+          "back": "worked"
+        },
+        {
+          "id": "linked",
+          "text": "Led from one sentence to the next with words such as “also,” “because,” “but” or “so”",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "drawing",
+          "text": "Added a drawing that shows something from the text",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "ending",
+          "text": "Ended with a sentence that says what it means",
+          "back": "worked",
+          "must": true
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}

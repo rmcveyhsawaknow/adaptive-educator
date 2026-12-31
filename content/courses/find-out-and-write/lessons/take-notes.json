@@ -5,7 +5,7 @@
   "summary": "Note what you need in your own words, and say where it comes from.",
   "skills": ["ela.writing.notes-and-sources"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -94,6 +94,12 @@
       "title": "A list of sources",
       "body": "At the end of a report, list your sources. Give the title, who made it, and where you found it:\n\n“Why Is the Ocean Salty?” NOAA, oceanservice.noaa.gov.",
       "sources": ["noaa-salt"]
+    },
+    {
+      "id": "sort",
+      "type": "text",
+      "title": "Sort them, and add your own",
+      "body": "Put notes that belong together under one heading:\n\n- **Where the salt comes from:** rain wears rocks away; rivers carry it\n\n- **How much there is:** 35 of 1,000 pounds\n\nWhat you have seen yourself can be a note, too: “My skin was white and salty after I swam. (I saw it, last summer)” Say that it is from you."
     },
     {
       "id": "worked",
@@ -208,6 +214,79 @@
           "sources": ["noaa-salt", "usgs-salt"]
         }
       ]
+    },
+    {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Sort your notes",
+      "item": {
+        "id": "sort-salt",
+        "type": "match",
+        "skills": ["ela.writing.notes-and-sources"],
+        "prompt": "Under which heading does each note go?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Rivers carry salt from rocks. (USGS)",
+            "right": "Where the salt comes from"
+          },
+          {
+            "id": "b",
+            "left": "35 of 1,000 pounds of seawater are salt. (NOAA)",
+            "right": "How much salt there is"
+          },
+          {
+            "id": "c",
+            "left": "My lips tasted of salt at the beach. (I noticed it)",
+            "right": "How we can tell"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each note tell: where from, how much, or how you know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each heading takes notes about one thing. The last one is something the writer has noticed.",
+        "sources": ["noaa-salt", "usgs-salt"],
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "try-own",
+      "type": "check",
+      "title": "Your own facts",
+      "item": {
+        "id": "own-experience",
+        "type": "choice",
+        "skills": ["ela.writing.notes-and-sources"],
+        "prompt": "You write a report on how ants find food. Which note comes from what **you have seen yourself**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ants leave a trail with a smell. (from a book on ants)",
+            "feedback": "Where is this note from?"
+          },
+          {
+            "id": "b",
+            "text": "On our step, 20 ants walked in one line to a crumb. (I counted them)"
+          },
+          {
+            "id": "c",
+            "text": "Ants are the best animals.",
+            "feedback": "That is an opinion, and not a fact that you saw."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at the words in parentheses.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You counted them. That is a fact, and you can say when and where you saw it.",
+        "difficulty": -0.4
+      }
     },
     {
       "id": "why",

@@ -1,7 +1,7 @@
 # Review of Read with ease
 
 - Verdict: passed
-- Fingerprint: 900b2799d1c4104f
+- Fingerprint: 6734d5ec702536e7
 - Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,3 +37,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. The lesson `solve-a-word` and the reason for having no study model speak of blocks instead of cards, as in the lab. The change was read. The lab did not change.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The ending of "celebration", the whole main part of the long sentence, a question on a poem, and a test question on a letter that you do not hear. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The wrong option “winter” is now “napkin”, in which each letter is heard. The test was played in 3D and in flat view with the keyboard on a desktop.
+- 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: six lessons, on hard words, reading for a reason, staying on track and harder texts, and on reading aloud, two of them with a helper. Taught, practiced by every learner and tested: RF.3.3 (.a,.b,.d), RF.3.4 (.a-.c), RF.5.4 (.a-.c), L.4.4.c. The review asked for US words in two questions. The review also asked for wrong options that are as long as the right one. In the lessons with a helper, everything that the helper ticks is asked of the learner. No grown-up has tried them with a child yet. Every new and changed step was read and answered, and new sources and pictures were opened. The changed lessons and the test were played in flat view with the keyboard on a desktop, the new lessons in 3D, too.
