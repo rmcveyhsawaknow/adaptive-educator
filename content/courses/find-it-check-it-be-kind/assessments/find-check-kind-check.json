@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "find-check-kind-check",
-  "minutes": 30,
+  "minutes": 36,
   "title": "Show what you can do",
-  "summary": "Twenty-five questions and tasks about searching, sources, credit, private information, footprints and kind words.",
+  "summary": "Thirty questions and tasks about searching, sources, credit, private information, footprints and kind words.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -319,6 +319,38 @@
       "sources": ["cc-public-domain"]
     },
     {
+      "id": "t-why-limit",
+      "type": "choice",
+      "skills": ["computing.design.use-with-credit"],
+      "prompt": "A singer lets all people hear her new song. But no one may put it in a film without asking. Why might she want that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She does not want anyone to know the song.",
+          "feedback": "All may hear it."
+        },
+        {
+          "id": "b",
+          "text": "She wants to decide who uses it, and to earn money with it."
+        },
+        {
+          "id": "c",
+          "text": "The law says that songs do not belong in films.",
+          "feedback": "They do, if the maker agrees."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does copyright let a maker decide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is her work. She may give it away, and she may set limits.",
+      "difficulty": -0.6,
+      "sources": ["law-rights"]
+    },
+    {
       "id": "t-fair-legal",
       "type": "choice",
       "skills": ["computing.design.use-with-credit"],
@@ -553,6 +585,70 @@
       "sources": ["iu-pii"]
     },
     {
+      "id": "t-private",
+      "type": "match",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "What could a stranger do with this?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“Ann Lee, born on June 2, 2017”",
+          "right": "act as if they were Ann"
+        },
+        {
+          "id": "p2",
+          "left": "“Swim class ends at six, and then I walk home.”",
+          "right": "wait for her on the way"
+        },
+        {
+          "id": "p3",
+          "left": "“I love books about bats.”",
+          "right": "nothing, this is fine to share"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Does it tell who she is, or where she is?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Name and birth date are PII. A time and a place tell where she is. A book she likes does not tell who she is.",
+      "difficulty": -1.1,
+      "sources": ["iu-pii", "ri-kids"]
+    },
+    {
+      "id": "t-update",
+      "type": "choice",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "Omar’s tablet shows an update in its settings. What does he do, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He never takes it, because all updates are tricks.",
+          "feedback": "Tricks come as pop-ups on web pages. This one is in the settings."
+        },
+        {
+          "id": "b",
+          "text": "He waits a year, because the tablet still works.",
+          "feedback": "Until then, thieves can use the hole."
+        },
+        {
+          "id": "c",
+          "text": "He takes it, because it closes holes."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does this update come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An update closes holes, and it can bring new things. From the settings or the store of the device, he can trust it.",
+      "difficulty": -0.6,
+      "sources": ["cu-popups", "lamar"]
+    },
+    {
       "id": "t-footprint",
       "type": "choice",
       "skills": ["computing.design.footprint"],
@@ -582,6 +678,38 @@
       ],
       "explanation": "Searches, games, likes, photos and chats all leave marks.",
       "difficulty": -1.1,
+      "sources": ["nsw-footprint"]
+    },
+    {
+      "id": "t-stays",
+      "type": "choice",
+      "skills": ["computing.design.footprint"],
+      "prompt": "Ben is 17 and wants to work at the zoo. The boss has found a mean comment that Ben wrote when he was 9. He had deleted it. How can that be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone had saved a copy."
+        },
+        {
+          "id": "b",
+          "text": "The zoo can read what children think.",
+          "feedback": "No one can do that."
+        },
+        {
+          "id": "c",
+          "text": "A comment comes back by itself after eight years.",
+          "feedback": "It does not. But copies can stay."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can others do before you delete it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A footprint can stay for good, even if you delete it. So think before you post.",
+      "difficulty": -0.1,
       "sources": ["nsw-footprint"]
     },
     {
@@ -788,16 +916,16 @@
       "id": "t-policy",
       "type": "choice",
       "skills": ["computing.design.stand-up-online"],
-      "prompt": "Your school has an acceptable use policy. Jon puts a game on the school tablet, though the policy says no. What can happen?",
+      "prompt": "Your school has an acceptable use policy. Jon puts a game on the school tablet, though the policy says no. What can happen, and why?",
       "options": [
         {
           "id": "a",
-          "text": "Nothing. Rules are just for grown-ups.",
+          "text": "Nothing happens to him, because rules like this are just for grown-ups.",
           "feedback": "They are for all who use the devices."
         },
         {
           "id": "b",
-          "text": "He may lose the right to use the tablet."
+          "text": "He may lose the tablet, since the rules keep it safe for all."
         },
         {
           "id": "c",
@@ -814,6 +942,38 @@
       ],
       "explanation": "All agreed to the rules, and they say what happens if you do not keep to them.",
       "difficulty": -0.6
+    },
+    {
+      "id": "t-rule",
+      "type": "choice",
+      "skills": ["computing.design.stand-up-online"],
+      "prompt": "Room 3 writes a code of conduct for its chat. Which rule belongs in it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The fastest writer wins.”",
+          "feedback": "That does not help anyone to feel safe."
+        },
+        {
+          "id": "b",
+          "text": "“What happens in the chat, no adult may ever know.”",
+          "feedback": "Then no one gets help."
+        },
+        {
+          "id": "c",
+          "text": "“If someone is mean, we stop and tell our teacher.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which rule helps if someone gets hurt?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says what to do if something goes wrong, and it brings help.",
+      "difficulty": -1.1,
+      "sources": ["uw-netiquette"]
     },
     {
       "id": "t-views",

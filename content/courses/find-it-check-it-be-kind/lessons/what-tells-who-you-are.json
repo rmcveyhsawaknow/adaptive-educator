@@ -5,7 +5,7 @@
   "summary": "Tell private from public information, and why it matters.",
   "skills": ["computing.systems.protect-information"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 8,
+  "minutes": 9,
   "place": {
     "bay": "desk"
   },
@@ -196,6 +196,43 @@
           "sources": ["iu-pii"]
         }
       ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "What could happen?",
+      "item": {
+        "id": "why-private",
+        "type": "match",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "What could happen if a stranger reads this?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "your full name and birth date",
+            "right": "Someone acts as if they were you."
+          },
+          {
+            "id": "p2",
+            "left": "“Home alone until six!”",
+            "right": "Someone knows when and where to find you."
+          },
+          {
+            "id": "p3",
+            "left": "“My cat likes boxes.”",
+            "right": "Nothing. This is fine to share."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the stranger know after reading it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "PII helps a thief to act as if they were you. A time and a place help a stranger to find you. The cat gives nothing away.",
+        "difficulty": -0.6,
+        "sources": ["iu-pii", "ri-kids"]
+      }
     },
     {
       "id": "why",
