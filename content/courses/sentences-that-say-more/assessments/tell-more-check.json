@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "tell-more-check",
-  "minutes": 14,
+  "minutes": 15,
   "title": "Tell more: a first check",
-  "summary": "Fourteen questions about longer sentences, helping verbs, and the order of words.",
+  "summary": "Fifteen questions about longer sentences, helping verbs, and the order of words.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -302,28 +302,59 @@
       "difficulty": -0.1
     },
     {
+      "id": "check-were-ing",
+      "type": "choice",
+      "skills": ["ela.language.verb-helpers"],
+      "prompt": "“Last night the lights went out. At that moment, we ___ a game.” Which words fit best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "are playing",
+          "feedback": "That goes on now. When did the lights go out?"
+        },
+        {
+          "id": "b",
+          "text": "will be playing",
+          "feedback": "That is still to come. When did the lights go out?"
+        },
+        {
+          "id": "c",
+          "text": "were playing"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is last night over? Was the game still going on at that moment?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The game was going on in the past when something else happened. So it is *were* and *-ing*.",
+      "difficulty": -0.2
+    },
+    {
       "id": "check-match-helpers",
       "type": "match",
       "skills": ["ela.language.verb-helpers"],
-      "prompt": "Which small helper fits in each gap?",
+      "prompt": "Which small helper fits in each gap? Read what the speaker means.",
       "pairs": [
         {
           "id": "a",
-          "left": "“No ticket, no ride! Everyone ___ have a ticket.”",
+          "left": "“Everyone ___ wear a belt in this car.” The speaker means: it is a rule.",
           "right": "must"
         },
         {
           "id": "b",
-          "left": "“I am not sure yet. Maybe I ___ come on Sunday.”",
+          "left": "“It ___ snow tonight.” The speaker means: maybe, nobody knows yet.",
           "right": "might"
         },
         {
           "id": "c",
-          "left": "“Owls hear very well. In the dark, they ___ find a mouse by its sound.”",
+          "left": "“Nora ___ swim.” The speaker means: she has learned how to do it.",
           "right": "can"
         }
       ],
-      "explanation": "*Must*: you have to. *Might*: maybe. *Can*: they are able to.",
+      "explanation": "*Must*: it is a rule, and you have to. *Might*: maybe. *Can*: someone is able to.",
       "difficulty": -0.6
     },
     {
