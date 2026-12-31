@@ -5,7 +5,7 @@
   "summary": "Plan a report: purpose, findings, conclusion, recommendation.",
   "skills": ["ela.writing.technical-report"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -186,6 +186,42 @@
       ]
     },
     {
+      "id": "try-conclude",
+      "type": "check",
+      "title": "Draw the conclusion",
+      "item": {
+        "id": "conclude-doors",
+        "type": "choice",
+        "skills": ["ela.writing.technical-report"],
+        "prompt": "Findings: “We tested six doors. The two on the north side stick in wet weather. The four others never do. All six are the same model.” Which conclusion do these findings carry?",
+        "options": [
+          {
+            "id": "a",
+            "text": "This model of door is bad.",
+            "feedback": "Four doors of the same model are fine."
+          },
+          {
+            "id": "b",
+            "text": "Wet weather seems to affect the doors on the north side."
+          },
+          {
+            "id": "c",
+            "text": "Someone has damaged the two doors.",
+            "feedback": "Which finding says so?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do the two bad doors have in common?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Place and weather go together with the problem, and the model does not. “Seems to” shows that the cause is not proved.",
+        "difficulty": 1.7
+      }
+    },
+    {
       "id": "table",
       "type": "text",
       "title": "When a table helps",
@@ -291,6 +327,42 @@
           "difficulty": 2.15
         }
       ]
+    },
+    {
+      "id": "try-heading",
+      "type": "check",
+      "title": "Write a heading that tells",
+      "item": {
+        "id": "heading-tells",
+        "type": "choice",
+        "skills": ["ela.writing.technical-report"],
+        "prompt": "A part of a report says that the lift stopped three times in May, always when it carried more than 900 pounds (about 410 kg). Which heading helps a busy reader most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The lift",
+            "feedback": "What about it?"
+          },
+          {
+            "id": "b",
+            "text": "Some findings from our work in May",
+            "feedback": "What did you find?"
+          },
+          {
+            "id": "c",
+            "text": "Lift stops at more than 900 pounds"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which heading tells the point even if you read nothing else?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It names the thing and what was found. The reader can decide at once whether to read on.",
+        "difficulty": 1.7
+      }
     },
     {
       "id": "why",

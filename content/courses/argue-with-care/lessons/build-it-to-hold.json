@@ -1,0 +1,399 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-it-to-hold",
+  "title": "Build it so that it holds",
+  "summary": "Shape a claim, link it to reasons and evidence, and end it well.",
+  "skills": ["ela.writing.counterclaims", "ela.informational.delineate-argument"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-bent",
+        "type": "choice",
+        "skills": ["ela.speaking.evaluate-speaker"],
+        "prompt": "“Our team has won twice as many games as last year!” Last year, it won one. What does the speaker do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He invents a number.",
+            "feedback": "Twice one is two. That is true."
+          },
+          {
+            "id": "b",
+            "text": "He bends a true number."
+          },
+          {
+            "id": "c",
+            "text": "He grants a point.",
+            "feedback": "Whose point would that be?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many games did the team win this year?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two games are twice as many as one. It is true, but it sounds like much more.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Good stones, no wall",
+      "body": "You have a claim. You have facts. You have an answer to the other side. But a pile of stones is not a wall. What holds the parts together?"
+    },
+    {
+      "id": "claim-size",
+      "type": "text",
+      "title": "Give the claim its size",
+      "body": "An exact claim answers four questions: *who* should do *what*, *when*, and *how much*?\n\n- Too vague: “The library should be better.”\n- Exact: “The town library should stay open until 8 p.m. on two weekdays, from September to June.”\n\nThen say what your claim does *not* promise. “Longer hours will not help everyone, but they help people who work until six.” This is a **limit**. It is honest, and it takes away an easy attack."
+    },
+    {
+      "id": "link-parts",
+      "type": "text",
+      "title": "Say how the parts hang together",
+      "body": "Do not leave it to the reader to guess. Link each reason to the claim, and each piece of evidence to its reason:\n\n- Claim to reason: *because*, *one reason is that*, *the main reason is that*\n- Reason to evidence: *for example*, *a count in May shows that*\n- Evidence back to the claim: *this means that*, *therefore*\n\nThe last kind is the one that most writers forget. A number does not speak. *You* must say what it shows."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "From notes to a paragraph",
+      "problem": "Make a paragraph of these notes: “Library open longer. Many people work until six. Count in May: 48 people came to a locked door after six in one week. It costs money.” (The town and its numbers are made up.)",
+      "work": [
+        "Claim, exact: “The library should stay open until 8 p.m. on two weekdays.”",
+        "Link to the reason: “The main reason is that many people work until six.”",
+        "Link to the evidence: “A count in May shows this: in one week, 48 people came to a locked door.”",
+        "Back to the claim: “This means that later hours would reach people who now get nothing.”",
+        "The reader’s worry: “It is true that longer hours cost money. However, two evenings cost far less than a new branch.”",
+        "Ending: “The council votes in June. Two evenings would open the door to those who now find it locked.”"
+      ],
+      "answer": "Each sentence has a job, and a link shows which. The ending adds no new reason. It says what follows, and who can act."
+    },
+    {
+      "id": "try-claim",
+      "type": "check",
+      "title": "Make the claim exact",
+      "item": {
+        "id": "claim-crossing",
+        "type": "choice",
+        "skills": ["ela.writing.counterclaims"],
+        "prompt": "“Something should be done about the crossing near our school.” Which version makes this an exact claim?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The crossing near our school is terrible, and everyone knows it.",
+            "feedback": "Who should do what? This is only anger."
+          },
+          {
+            "id": "b",
+            "text": "The city should really take better care of all crossings very soon.",
+            "feedback": "Which crossing, and when is “very soon”?"
+          },
+          {
+            "id": "c",
+            "text": "The city should put a light at the Oak Street crossing by August."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for who, what, where and when.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can vote on it: the city, a light, Oak Street, August.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "vague-word",
+          "type": "choice",
+          "skills": ["ela.writing.counterclaims"],
+          "prompt": "“Our gym should be open more often.” Which part is too vague for a vote?",
+          "options": [
+            {
+              "id": "a",
+              "text": "our gym",
+              "feedback": "People know which gym you mean."
+            },
+            {
+              "id": "b",
+              "text": "more often"
+            },
+            {
+              "id": "c",
+              "text": "should be open",
+              "feedback": "This says what you want."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which part could mean one hour, or fifty?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“More often” could be one hour or every night. “On Saturdays from 9 to 12” can be voted on.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "claim-with-limit",
+          "type": "choice",
+          "skills": ["ela.writing.counterclaims"],
+          "prompt": "A count shows that 60 of 80 students in *one* grade would use bike racks. Which claim fits this evidence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All students of our school want bike racks.",
+              "feedback": "Only one grade was asked."
+            },
+            {
+              "id": "b",
+              "text": "Bike racks at our school would probably be used, at least by this grade."
+            },
+            {
+              "id": "c",
+              "text": "Bike racks would make our whole city healthier.",
+              "feedback": "What does the count say about the city?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many people were asked, and who were they?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Probably” and “at least by this grade” keep the claim as large as the evidence, and no larger.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "try-limit",
+      "type": "check",
+      "title": "Know the limit, know the reader",
+      "item": {
+        "id": "limit-and-worry",
+        "type": "choice",
+        "skills": ["ela.writing.counterclaims"],
+        "prompt": "You want the council to plant 40 street trees. The council worries about costs. Which sentence tells a *limit* of your claim and also answers this worry?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trees are good for everyone, and only a fool would say no.",
+            "feedback": "Where is the limit? And will this win the council over?"
+          },
+          {
+            "id": "b",
+            "text": "Trees will not cool every street, but 40 of them cost less than one new bus stop."
+          },
+          {
+            "id": "c",
+            "text": "Trees grow slowly, so perhaps we should not plant any at all.",
+            "feedback": "This gives up the claim."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "One half says what the trees can’t do. The other half is about money.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Will not cool every street” is the limit. The price speaks to what these readers care about. (The numbers are made up.)",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "try-links",
+      "type": "check",
+      "title": "Link reason and evidence",
+      "item": {
+        "id": "links-to-jobs",
+        "type": "match",
+        "skills": ["ela.writing.counterclaims"],
+        "prompt": "What does each link do? Match it with its job.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“The main reason is that …”",
+            "right": "leads from the claim to a reason"
+          },
+          {
+            "id": "b",
+            "left": "“A count in May shows that …”",
+            "right": "leads from a reason to evidence"
+          },
+          {
+            "id": "c",
+            "left": "“This means that the town …”",
+            "right": "leads from evidence back to the claim"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Ask what must stand *before* each link.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After a claim comes a reason, after a reason comes evidence, and then you say what the evidence shows.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "link-evidence",
+          "type": "choice",
+          "skills": ["ela.writing.counterclaims"],
+          "prompt": "“Many of us walk home in the dark. ▢, on December 10, the sun set at 4:20 and school ended at 4:30.” Which link fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "For example"
+            },
+            {
+              "id": "b",
+              "text": "However",
+              "feedback": "Does the second sentence disagree with the first?"
+            },
+            {
+              "id": "c",
+              "text": "Therefore",
+              "feedback": "Does the first sentence *cause* the sunset?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is the second sentence a result, a turn or a case?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The day in December is one case that shows the reason. (The times are made up.)",
+          "difficulty": 1.25
+        },
+        {
+          "id": "link-missing",
+          "type": "choice",
+          "skills": ["ela.writing.counterclaims"],
+          "prompt": "“The pool should open in May. Last May, it was above 80 °F (27 °C) on 17 days.” What is missing between claim and evidence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a second number",
+              "feedback": "Would one more number say why heat matters?"
+            },
+            {
+              "id": "b",
+              "text": "the reason, which says why warm days matter"
+            },
+            {
+              "id": "c",
+              "text": "a joke",
+              "feedback": "Is this a formal text?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a warm day have to do with a pool?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“The main reason is that people need a place to cool off.” Now the 17 days have a job.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "try-formal",
+      "type": "check",
+      "title": "Keep the tone",
+      "item": {
+        "id": "tone-breaks",
+        "type": "choice",
+        "skills": ["ela.writing.counterclaims"],
+        "prompt": "“(1) The bridge has been closed since March. (2) Drivers lose about 20 minutes a day. (3) Honestly, whoever planned this is a total clown. (4) A second crew could finish by July.” Which sentence breaks the formal tone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "sentence 1",
+            "feedback": "This is a calm fact."
+          },
+          {
+            "id": "b",
+            "text": "sentence 2",
+            "feedback": "This is a fact with a number."
+          },
+          {
+            "id": "c",
+            "text": "sentence 3"
+          },
+          {
+            "id": "d",
+            "text": "sentence 4",
+            "feedback": "This is a plain proposal."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one attacks a person?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is slang, and it attacks a person. Try: “The plan did not allow enough time.”",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "try-end",
+      "type": "check",
+      "title": "End it well",
+      "item": {
+        "id": "ending-follows",
+        "type": "choice",
+        "skills": ["ela.writing.counterclaims"],
+        "prompt": "You argued that the city needs one more night bus, because nurses get home late. Which ending follows from this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Also, the bus seats are ugly and should be green.",
+            "feedback": "This is a new subject."
+          },
+          {
+            "id": "b",
+            "text": "That is all that I have to say about this subject.",
+            "feedback": "What should the reader do now?"
+          },
+          {
+            "id": "c",
+            "text": "One more bus at 11:30 p.m. would bring them home. The city can start it with the May timetable."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one comes back to the claim and says what can happen next?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It comes back to the nurses, and it tells the reader who can act, and when.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next come great arguments that changed a country. At the end of the course, you will write one of your own."
+    }
+  ]
+}
