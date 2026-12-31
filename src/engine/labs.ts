@@ -1,6 +1,6 @@
 // Which lab to do next, and the way back after one that did not go well. See docs/adaptive/model.md, section 16.
 // It only orders and explains. Every lab stays open.
-import type { Catalog, CatalogCourse } from './catalog.ts'
+import type { Catalog, CatalogCourse, CatalogLabPath } from './catalog.ts'
 import type { LearningEvent } from './events.ts'
 import { INTERESTS, interestsAt, interestsKnown, type InterestProfile } from './interests.ts'
 import { dayOf, Mastery } from './mastery.ts'
@@ -47,13 +47,6 @@ export interface WayBack {
   done: number
 }
 
-/** A theme with one lab for each route. The cards of the content index have it. */
-export interface LabPathProfile {
-  id: string
-  /** The labs are "course.lab". */
-  routes: Record<PathwayFamily, { pathway: string; labs: readonly string[] }>
-}
-
 /** The lab of one route in a lab path. */
 export interface LabStop extends PlanOption {
   route: PathwayFamily
@@ -63,11 +56,11 @@ export interface LabStop extends PlanOption {
   passed: boolean
   /** The safety activity to do before it, while its safety skills are not shown. */
   first?: LabStep
-  /** The lesson of its course that explains it best. */
+  /** The lesson of its course that explains it best, among those whose safety skills are shown. */
   lesson?: LabStep
 }
 
-export interface LabPath<P extends LabPathProfile = LabPathProfile> {
+export interface LabPath<P extends CatalogLabPath = CatalogLabPath> {
   path: P
   /** One for each route. */
   stops: LabStop[]
@@ -116,7 +109,7 @@ export class LabGuide {
     this.#day = dayOf(time)
     this.#tries = tries
     this.#mastery = new Mastery(graph, state)
-    this.#routes = new Routes(catalog.pathways, state.records, time)
+    this.#routes = new Routes(catalog, state.records, time)
     this.#labs = catalog.courses.flatMap(({ id, activities }) =>
       activities.flatMap((activity) =>
         activity.type === 'lab' ? (planner.find(id, activity.id) ?? []) : [],
@@ -255,7 +248,7 @@ export class LabGuide {
    * Themes to try, each with one lab of every route at the learner's level. What was started comes first and what
    * was answered last. Leaves out a theme with a route that is still far above the learner.
    */
-  paths<P extends LabPathProfile>(cards: readonly P[], count: number = LABS.paths): LabPath<P>[] {
+  paths<P extends CatalogLabPath>(cards: readonly P[], count: number = LABS.paths): LabPath<P>[] {
     const answers = this.#state.records.routes ?? {}
     return cards
       .flatMap((path) => {
@@ -278,7 +271,7 @@ export class LabGuide {
   }
 
   /** One lab path, also when it is far above the learner. Undefined when a route has no lab. */
-  path<P extends LabPathProfile>(path: P): (LabPath<P> & { inReach: boolean }) | undefined {
+  path<P extends CatalogLabPath>(path: P): (LabPath<P> & { inReach: boolean }) | undefined {
     const stops: LabStop[] = []
     let inReach = true
     for (const route of FAMILIES) {
@@ -293,11 +286,11 @@ export class LabGuide {
       if (!latest && !near.length) inReach = false
       const { reason: _, ...step } = this.#step(lab, '')
       const tried = this.#tries.get(lab.key)
-      const first = tried ? undefined : this.#safetyFor(lab)
+      const first = this.#safetyFor(lab)
       const lesson = this.#lessonsFor(
         lab,
         lab.activity.skills.filter((id) => this.#graph.has(id)),
-      )[0]
+      ).find(({ offered }) => this.#isSafe(offered))
       stops.push({
         ...step,
         route,
@@ -386,7 +379,7 @@ export class LabGuide {
   }
 
   /** How much a lab uses each strength of the learner, and how much they like such work or its route. */
-  #appeal({ course, activity, skill }: Offered) {
+  #appeal({ course, activity, key, skill }: Offered) {
     const skills = activity.skills.filter((id) => this.#graph.has(id))
     let strength: { dimension: Dimension; value: number } | undefined
     for (const [dimension, score] of this.#strong) {
@@ -402,7 +395,7 @@ export class LabGuide {
     const interest = interestsKnown(interests)
       ? INTERESTS.reduce((sum, type) => sum + (profile[type] ?? 0) * liked[type], 0)
       : 0
-    const lean = this.#routes.ofActivity(course, skill)
+    const lean = this.#routes.ofActivity(course, skill, key)
     return { strength, interest, lean }
   }
 

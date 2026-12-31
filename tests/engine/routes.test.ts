@@ -111,6 +111,16 @@ describe('in the plan', () => {
     )
   })
 
+  it.each(FAMILIES)('the %s route decides what is suggested among new things', (family) => {
+    const records = { ...start.records, routes: answers([family, family]) }
+    const { items } = planner.plan({ mastery: [], records }, NOW, { days: 14 })
+    const tries = items.filter(({ kind }) => kind === 'exploration')
+    expect(tries.length).toBeGreaterThan(0)
+    for (const { offer, route, subject } of tries)
+      if (offer!.some((option) => option.subject === family))
+        expect({ route, subject }).toEqual({ route: family, subject: family })
+  })
+
   it('a followed path goes before a route', () => {
     const records: Partial<EngineRecords> = {
       ...start.records,
@@ -145,14 +155,16 @@ describe('in the plan', () => {
     const ahead = outlook(planner, start, records, NOW)
     expect(ahead.steps).toBeGreaterThan(0)
     expect(ahead.steps).toBeLessThanOrEqual(10)
+    expect(ahead.today).toBe(true)
+    expect(ahead.added[0]).toMatchObject({ route: 'technical', subject: 'technical' })
     expect(outlook(planner, start, {}, NOW)).toEqual({ steps: ahead.steps, today: false, added: [] })
   })
 })
 
 it('only trade courses are on the trade route', () => {
-  const routes = new Routes(catalog.pathways, { routes: answers(['trade']) }, NOW)
-  expect(routes.ofActivity({ trade: true }, 'advanced.work.s1')).toMatchObject({ route: 'trade' })
-  expect(routes.ofActivity({ trade: false }, 'trade.work.s1')).toBeUndefined()
+  const routes = new Routes(catalog, { routes: answers(['trade']) }, NOW)
+  expect(routes.ofActivity({ trade: true }, 'advanced.work.s1', 'x.y')).toMatchObject({ route: 'trade' })
+  expect(routes.ofActivity({ trade: false }, 'trade.work.s1', 'x.y')).toBeUndefined()
   expect(routes.ofSkill('trade.work.s1')).toMatchObject({ route: 'trade' })
 })
 

@@ -42,6 +42,13 @@ export interface CatalogPathway {
   skills: readonly string[]
 }
 
+/** A theme with labs for each route. The cards of the content index have it. */
+export interface CatalogLabPath {
+  id: string
+  /** The labs are "course.lab". */
+  routes: Record<PathwayFamily, { pathway: string; labs: readonly string[] }>
+}
+
 /** A field of study or an industry. `fieldProfiles` in fit.ts makes them. */
 export interface CatalogField {
   /** The key of its note in the learner's records. */
@@ -58,6 +65,7 @@ export interface Catalog {
   /** Published courses only. */
   courses: readonly CatalogCourse[]
   pathways?: readonly CatalogPathway[]
+  labPaths?: readonly CatalogLabPath[]
   fields?: readonly CatalogField[]
 }
 

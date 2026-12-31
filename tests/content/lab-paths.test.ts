@@ -44,7 +44,10 @@ describe('lab paths', () => {
             planner.missingSafety(planner.find(first!.course, first!.activity)!, mastery, NOW),
           ).toEqual([])
         } else expect(first).toBeUndefined()
-        expect(lesson?.course).toBe(course)
+        if (lesson) {
+          expect(lesson.course).toBe(course)
+          expect(planner.missingSafety(planner.find(course, lesson.activity)!, mastery, NOW)).toEqual([])
+        }
       }
     }
   })
@@ -68,12 +71,63 @@ describe('lab paths', () => {
   })
 })
 
+it('keeps safety in front of a lab that was tried without it', () => {
+  const key = 'wire-a-light.prove-it-dead'
+  const guide = new LabGuide(
+    graph,
+    catalog,
+    planner,
+    stateAt(8),
+    NOW,
+    new Map([[key, { time: 1, passed: false }]]),
+  )
+  const { stops } = guide.path(index.labPaths.find(({ id }) => id === 'light-and-power')!)!
+  expect(stops[0]).toMatchObject({
+    activity: 'prove-it-dead',
+    tried: true,
+    first: { course: 'workshop-start' },
+  })
+})
+
+it('gives every lab one route, whichever theme it is in', () => {
+  const routes = new Map<string, string>()
+  for (const { routes: own } of index.labPaths)
+    for (const family of FAMILIES)
+      for (const lab of own[family].labs) {
+        expect(routes.get(lab) ?? family, lab).toBe(family)
+        routes.set(lab, family)
+        expect(catalog.courses.find(({ id }) => lab.startsWith(`${id}.`))!.trade, lab).toBe(
+          family === 'trade',
+        )
+      }
+})
+
+it.each([6, 8, 10])('a followed path is not pushed aside by a lean, grade %i', (grade) => {
+  const routes = Object.fromEntries(
+    index.labPaths.map(({ id }) => [id, { answer: 'trade' as const, time: NOW }]),
+  )
+  for (const { id, family } of index.pathways.filter(({ family }) => family !== 'trade')) {
+    const first = (records: Partial<EngineRecords>) =>
+      planner
+        .plan(stateAt(grade, { pathways: { [id]: { choice: 'followed' } }, ...records }), NOW)
+        .items.find(({ kind }) => kind === 'stretch')
+    if (first({})?.path === id) expect(first({ routes })?.path, `${family} ${id}`).toBe(id)
+  }
+})
+
+it.each(FAMILIES)('three answers for the %s route bring its labs forward, with the reason', (family) => {
+  const routes = Object.fromEntries(['a', 'b', 'c'].map((id) => [id, { answer: family, time: NOW }]))
+  const steps = new LabGuide(graph, catalog, planner, stateAt(8, { routes }), NOW, new Map()).start()
+  expect(steps.some(({ reason }) => /^This is on the .+ route/.test(reason))).toBe(true)
+})
+
 describe('the outlook of a choice', () => {
   it.each([7, 10])('compares the next activities in grade %i and keeps the basics', (grade) => {
     const state = stateAt(grade)
     const { records } = chooseRoute(planner, state, 'light-and-power', 'trade', NOW)
     const ahead = outlook(planner, state, records, NOW)
     expect(ahead.steps).toBe(OUTLOOK.steps)
+    expect(ahead.added[0]).toMatchObject({ route: 'trade' })
     expect(ahead.added.length).toBeLessThan(ahead.steps)
     // The basics keep their share. Activities differ in length, so one more or less may fit.
     const basics = (records: Partial<EngineRecords>) =>

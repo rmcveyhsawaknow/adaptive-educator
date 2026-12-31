@@ -1,6 +1,6 @@
 // Which kind of path the learner leans toward, from what they chose after labs. See docs/adaptive/model.md,
 // section 17. It only orders. Every route stays open, and the basics never depend on it.
-import type { CatalogCourse, CatalogPathway } from './catalog.ts'
+import type { Catalog, CatalogCourse } from './catalog.ts'
 import type { EngineRecords, RouteAnswer } from './records.ts'
 
 export const FAMILIES = ['trade', 'technical', 'advanced'] as const
@@ -69,35 +69,40 @@ export interface Lean {
 export class Routes {
   readonly leans: Leans
   readonly #skills: Record<PathwayFamily, ReadonlySet<string>>
+  /** The route a lab stands for in a lab path, which is how the learner met it. */
+  readonly #labs = new Map<string, PathwayFamily>()
 
   constructor(
-    pathways: readonly CatalogPathway[] | undefined,
+    { pathways = [], labPaths = [], courses }: Pick<Catalog, 'pathways' | 'labPaths' | 'courses'>,
     records: Partial<EngineRecords>,
     time: number,
   ) {
     this.leans = leansOf(records.routes, time)
-    const skillsOf = (family: PathwayFamily) =>
-      new Set(
-        // Without a lean nothing is looked up.
-        this.leans[family] > 0
-          ? (pathways ?? []).filter((path) => path.family === family).flatMap(({ skills }) => skills)
-          : [],
-      )
-    this.#skills = {
-      trade: skillsOf('trade'),
-      technical: skillsOf('technical'),
-      advanced: skillsOf('advanced'),
-    }
+    const skills = { trade: new Set<string>(), technical: new Set<string>(), advanced: new Set<string>() }
+    this.#skills = skills
+    // Without a lean nothing is looked up.
+    if (!FAMILIES.some((family) => this.leans[family] > 0)) return
+    for (const path of pathways) for (const skill of path.skills) skills[path.family].add(skill)
+    for (const { routes } of labPaths)
+      for (const family of FAMILIES) for (const lab of routes[family].labs) this.#labs.set(lab, family)
+    // The main skill of such a lab is on its route too, also when it goes further than the pathways do.
+    for (const { id, activities } of courses)
+      for (const activity of activities) {
+        const family = this.#labs.get(`${id}.${activity.id}`)
+        const [main] = activity.skills
+        if (family && main) skills[family].add(main)
+      }
   }
 
-  /** The strongest lean among the routes whose pathways have the skill. */
+  /** The strongest lean among the routes that have the skill. */
   ofSkill(skill: string): Lean | undefined {
     return this.#strongest(FAMILIES.filter((family) => this.#skills[family].has(skill)))
   }
 
-  /** A trade course is on the trade route, and no other course is. */
-  ofActivity(course: Pick<CatalogCourse, 'trade'>, skill: string): Lean | undefined {
-    if (course.trade) return this.#strongest(['trade'])
+  /** A trade course is on the trade route, and no other course is. A lab of a lab path is on its route there. */
+  ofActivity({ trade }: Pick<CatalogCourse, 'trade'>, skill: string, key: string): Lean | undefined {
+    const own = trade ? 'trade' : this.#labs.get(key)
+    if (own) return this.#strongest([own])
     return this.#strongest(
       FAMILIES.filter((family) => family !== 'trade' && this.#skills[family].has(skill)),
     )

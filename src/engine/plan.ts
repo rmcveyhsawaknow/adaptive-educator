@@ -421,7 +421,7 @@ class Draft {
     this.#shares = sharesFor(planner.secured(state, time, mastery))
     this.#waiting = new Set(this.#unchecked().map(({ id }) => id))
     this.#fields = planner.chosenFields(state.records)
-    this.#routes = new Routes(catalog.pathways, state.records, time)
+    this.#routes = new Routes(catalog, state.records, time)
     this.#names = new Map(catalog.subjects.map(({ id, name }) => [id, name]))
   }
 
@@ -835,9 +835,6 @@ class Draft {
       isFollowed(this.#records.pathways?.[id]),
     )
     const pathOf = ({ id }: SkillNode) => followed.find(({ skills }) => skills.includes(id))
-    const worth = (skill: SkillNode) =>
-      value(skill) +
-      (pathOf(skill) || this.#fieldOf(skill) ? PLAN.followed : (this.#routes.ofSkill(skill.id)?.size ?? 0))
     const grade = this.#grade ?? 0
     const available = this.#graph.skills.filter((skill) => this.#isInReach(skill) && this.#wayTo(skill))
     const reachable = available.filter(
@@ -850,14 +847,21 @@ class Draft {
     )
     const pool = reachable.length ? reachable : available.filter((skill) => Math.abs(above(skill)) < 1)
     if (!pool.length) return undefined
+    // A path or field the learner named says more than a lean, so the lean only counts when they offer nothing.
+    const isNamed = (skill: SkillNode) => !!(pathOf(skill) || this.#fieldOf(skill))
+    const leans = !pool.some(isNamed)
+    const leanOf = ({ id }: SkillNode) => (leans ? this.#routes.ofSkill(id) : undefined)
+    const worth = (skill: SkillNode) =>
+      value(skill) + (isNamed(skill) ? PLAN.followed : (leanOf(skill)?.size ?? 0))
     const skill = pool.reduce((a, b) => (worth(b) > worth(a) + 1e-9 ? b : a))
+    const lean = leanOf(skill)
     const way = this.#wayTo(skill)!
-    if (way !== skill) return { skill: way, reason: safetyReason(skill) }
+    if (way !== skill)
+      return { skill: way, reason: safetyReason(skill), ...(lean && { route: lean.route }) }
     const path = pathOf(skill)
     if (path) return { skill, path: path.id, reason: `This is part of a path you follow: ${path.title}.` }
     const field = this.#fieldOf(skill)
     if (field) return { skill, field: field.id, reason: fieldReason(field, skill) }
-    const lean = this.#routes.ofSkill(skill.id)
     if (lean) return { skill, route: lean.route, reason: routeReason(lean) }
     const strength = top.find(
       ({ dimension, sure }) => sure && (skill.aptitudes[dimension] ?? 0) >= PLAN.showsStrength,
@@ -905,7 +909,7 @@ class Draft {
       return INTERESTS.reduce((sum, type) => sum + (profile[type] ?? 0) * liked[type], 0)
     }
     const isKnown = interestsKnown(interests)
-    const leanOf = ({ course, skill }: Offered) => this.#routes.ofActivity(course, skill)
+    const leanOf = ({ course, key, skill }: Offered) => this.#routes.ofActivity(course, skill, key)
     const suits = (option: Offered) => (isKnown ? match(option) : 0) + (leanOf(option)?.size ?? 0)
     const best = offered.reduce((a, b) => (suits(b) > suits(a) ? b : a))
     const suited = suits(best) > 0

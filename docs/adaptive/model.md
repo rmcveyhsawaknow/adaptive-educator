@@ -519,7 +519,7 @@ A learner cannot say which kind of work they want before they have done some. So
 
 - The lab that was tried last, so that progress stays. Otherwise the one nearest to the learner's level whose main skill is less than 1.25 above them, as for a lab that goes further in section 16.
 - A theme is left out while one of its routes has nothing that near. New learners from grade 6 up get six themes, new ones in grade 4 get at least three, and in the first grades there are none yet.
-- **Safety first** holds as in section 7. While a lab's safety skills are not shown, the activity that teaches the first missing one stands in front of it.
+- **Safety first** holds as in section 7. While a lab's safety skills are not shown, the activity that teaches the first missing one stands in front of it. The lesson that explains a lab is offered on the same condition.
 - A theme that was started comes first and one that was answered last. In between, the themes whose labs suit the learner best lead (section 16), and then the day decides. Leans play no part here, because every theme has all three routes.
 - Opening a lab of a lab path is not a free choice in the sense of section 6, because all three are meant to be done.
 
@@ -556,10 +556,10 @@ The order of the answers does not matter by itself. Only their age does. An answ
 | --- | --- | --- |
 | Pathways (section 9) | `match + 0.4 × lean(family)` | The best of each family is still shown. A path that was turned down stays out |
 | Suggested labs (section 16) | A lean above 0 is added to how well a lab suits | Reach and safety are checked first |
-| Stretch work (section 7) | A skill on a pathway of the route gets the lean added to its value, if it is above 0 | A followed path or a chosen field adds 1, so it goes first. The difficulty limit stays |
+| Stretch work (section 7) | A skill on a pathway of the route gets the lean added to its value, if it is above 0 | It counts only while no followed path or chosen field has work to offer, because those are the learner's own words. The difficulty limit stays |
 | New things to try (section 7) | The lean is added to the interest match when one of the three is suggested | All three stay on offer, a trade among them |
 
-A trade course is on the trade route. Any other activity is on the technical or the study route when a pathway of that family has its main skill. An item that was planned for a route says so, and leaves the plan of the day when the lean is gone.
+A lab of a lab path is on the route it stands for there, and so is its main skill. A trade course is on the trade route. Any other activity is on the technical or the study route when a pathway of that family has its main skill. An item that was planned for a route says so, and leaves the plan of the day when the lean is gone.
 
 **Where it does not count:** core work and reviews, the shares of the three tracks, mastery, strengths, interests, safety, placement, fields and industries (section 14), and what can be opened.
 
@@ -572,7 +572,7 @@ A trade course is on the trade route. Any other activity is on the technical or 
 
 The same confirmation stands before each choice of a path: a route here, following a pathway or turning it down (section 9), and learning toward a field (section 7). Nothing is saved until the learner confirms.
 
-**An example.** A new grade 8 learner has taken the checks and finished a lab of light and power. Before they confirm "trade", the app works out that 3 of the next 10 activities would be different, among them a formula that trades use and how much concrete to order. "Study" would change 4, with other algebra and a course on color. The rest of the ten is core work, which is the same whatever they choose. If they then choose trade twice more, trade paths and labs lead wherever the evidence is close. If they choose study twice after that, the lead of trade is less than half of what it was, and study comes second. No answer has closed anything.
+**An example.** A new grade 8 learner has taken the checks and finished a lab of light and power. Before they confirm "trade", the app works out that 3 of the next 10 activities would be different, among them a formula that trades use and how much concrete to order. "Study" would change 4, with other algebra and a course on color. Most of the rest is core work. Its amount does not depend on the choice, but its order can shift by an activity, because subjects take turns. If they then choose trade twice more, trade paths and labs lead wherever the evidence is close. If they choose study twice after that, the lead of trade is less than half of what it was, and study comes second. No answer has closed anything.
 
 **Options that were weighed:**
 
