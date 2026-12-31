@@ -6,31 +6,31 @@ Department of education: [Kansas State Department of Education](https://www.ksde
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 60 + 14 of 84, and 10 with a helper   | 60 + 14 of 84, and 10 with a helper   |
-| Math             | 3-5                | 89 + 12 of 109                        | 89 + 12 of 109                        |
-| Math             | 6-8                | 107 + 20 of 133                       | 107 + 20 of 133                       |
-| Math             | 9-12               | 132 + 36 of 201, and 3 with a helper  | 132 + 36 of 201, and 3 with a helper  |
-| English          | K-2                | 109 + 21 of 293, and 35 with a helper | 109 + 21 of 293, and 35 with a helper |
-| English          | 3-5                | 90 + 31 of 321, and 29 with a helper  | 90 + 31 of 321, and 29 with a helper  |
-| English          | 6-8                | 99 + 42 of 276, and 35 with a helper  | 99 + 42 of 276, and 35 with a helper  |
+| Math             | 3-5                | 92 + 9 of 109                         | 92 + 9 of 109                         |
+| Math             | 6-8                | 18 + 29 of 133                        | 18 + 29 of 133                        |
+| Math             | 9-12               | 125 + 36 of 201, and 3 with a helper  | 125 + 36 of 201, and 3 with a helper  |
+| English          | K-2                | 113 + 21 of 293, and 37 with a helper | 113 + 21 of 293, and 37 with a helper |
+| English          | 3-5                | 164 + 23 of 321, and 75 with a helper | 164 + 23 of 321, and 75 with a helper |
+| English          | 6-8                | 11 + 27 of 276, and 10 with a helper  | 11 + 27 of 276, and 10 with a helper  |
 | English          | 9-12               | 46 + 60 of 172                        | 46 + 60 of 172                        |
 | Science          | K-2                | 22 + 5 of 33, and 5 with a helper     | 22 + 5 of 33, and 5 with a helper     |
 | Science          | 3-5                | 41 + 3 of 45, and 1 with a helper     | 41 + 3 of 45, and 1 with a helper     |
-| Science          | 6-8                | 49 + 10 of 59                         | 49 + 10 of 59                         |
+| Science          | 6-8                | 41 + 14 of 59                         | 41 + 14 of 59                         |
 | Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
 | Social studies   | K-2                | 1 + 9 of 15                           | 1 + 9 of 15                           |
-| Social studies   | 3-5                | 1 + 15 of 35                          | 1 + 15 of 35                          |
+| Social studies   | 3-5                | 1 + 13 of 35                          | 1 + 13 of 35                          |
 | Social studies   | 6-8                | 4 + 44 of 100                         | 4 + 44 of 100                         |
 | Social studies   | 9-12               | 35 + 71 of 175                        | 35 + 71 of 175                        |
 | Computing        | K-2                | 11 + 27 of 72                         | 21 + 39 of 72, and 10 with a helper   |
 | Computing        | 3-5                | 12 + 48 of 75                         | 13 + 50 of 75                         |
 | Computing        | 9-12               | 9 + 43 of 76                          | 9 + 43 of 76                          |
-| Personal finance | 9-12               | 0 + 19 of 68                          | 0 + 19 of 68                          |
-| Personal finance | More than one band | 1 + 45 of 66                          | 1 + 45 of 66                          |
+| Personal finance | 9-12               | 0 + 19 of 68                          | 6 + 52 of 68                          |
+| Personal finance | More than one band | 1 + 46 of 67                          | 1 + 46 of 67                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 7 of our courses with tests or program standards of Kansas. What they found stands in the result of each course.
 

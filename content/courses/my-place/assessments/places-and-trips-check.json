@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "places-and-trips-check",
-  "minutes": 15,
+  "minutes": 18,
   "title": "Places and trips",
-  "summary": "Ten questions, and one map that you make.",
+  "summary": "Twelve questions, one map and one graph that you make.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -285,6 +285,144 @@
       "difficulty": -1.6
     },
     {
+      "id": "b-make-graph",
+      "type": "task",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "Now make a graph.",
+      "explanation": "Each bar is as high as the number of days: 5, 2 and 6.",
+      "difficulty": -2.1,
+      "points": 1,
+      "goal": "Rosa looks out of her window for three weeks. She counts the days with sun. Make her graph. Bar 1 is for week 1: 5 days with sun. Bar 2 is for week 2: 2 days with sun. Bar 3 is for week 3: 6 days with sun.",
+      "materials": [
+        {
+          "id": "t-graph",
+          "name": "Graph “Days with sun”",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 3,
+            "most": 7,
+            "step": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-bars",
+          "title": "Make the graph",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-week-1",
+              "instruction": "In week 1, there are 5 days with sun. Set bar 1 to that number.",
+              "action": "set",
+              "target": "t-graph",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 5
+              },
+              "feedback": "Bar 1 is for week 1. It has 5 days with sun.",
+              "stays": true
+            },
+            {
+              "id": "t-week-2",
+              "instruction": "In week 2, there are 2 days with sun. Set bar 2 to that number.",
+              "action": "set",
+              "target": "t-graph",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 2
+              },
+              "feedback": "Bar 2 is for week 2. It has 2 days with sun.",
+              "stays": true
+            },
+            {
+              "id": "t-week-3",
+              "instruction": "In week 3, there are 6 days with sun. Set bar 3 to that number.",
+              "action": "set",
+              "target": "t-graph",
+              "check": {
+                "type": "equals",
+                "property": "bar-3",
+                "value": 6
+              },
+              "feedback": "Bar 3 is for week 3. It has 6 days with sun.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-photo-who-made",
+      "type": "match",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "Look at the photo. Who made it?",
+      "image": {
+        "src": "media/harbor.webp",
+        "alt": "A real old photo. Sail boats and a ship lie in the water next to a long stone wall. Behind the water are low hills.",
+        "source": "photo-harbor"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "the water and the hills",
+          "right": "nature"
+        },
+        {
+          "id": "p2",
+          "left": "the stone wall and the ships",
+          "right": "people"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What was there before people came?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Water and hills were there first. People built the wall and the ships.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-photo-what-do",
+      "type": "choice",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "Look at the photo. What does it tell you about life in this town?",
+      "image": {
+        "src": "media/harbor.webp",
+        "alt": "A real old photo. Sail boats and a ship lie in the water next to a long stone wall. Behind the water are low hills.",
+        "source": "photo-harbor"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Most people there live in tents in the sand.",
+          "feedback": "Do you see tents?"
+        },
+        {
+          "id": "b",
+          "text": "People there go out on the water with ships."
+        },
+        {
+          "id": "c",
+          "text": "No one ever comes to this place.",
+          "feedback": "Who sails the ships?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What lies in the water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are ships and a long wall where they can stop. So people go out on the water.",
+      "difficulty": -1.6
+    },
+    {
       "id": "b-palm-roof",
       "type": "choice",
       "skills": ["geography.environment.place-weather"],
@@ -295,11 +433,23 @@
           "text": "because palm leaves are pretty and green",
           "feedback": "Is that why they need them?"
         },
-        { "id": "b", "text": "because palm leaves are near by and keep the sun out" },
-        { "id": "c", "text": "because no palm trees grow there", "feedback": "What grows there?" }
+        {
+          "id": "b",
+          "text": "because palm leaves are near by and keep the sun out"
+        },
+        {
+          "id": "c",
+          "text": "because no palm trees grow there",
+          "feedback": "What grows there?"
+        }
       ],
       "answer": "b",
-      "hints": [{ "text": "What is there? What is the problem there?", "cost": 0.25 }],
+      "hints": [
+        {
+          "text": "What is there? What is the problem there?",
+          "cost": 0.25
+        }
+      ],
       "explanation": "They use what they have, and it helps with the hot sun.",
       "difficulty": -1.9
     },
@@ -429,12 +579,28 @@
       "skills": ["geography.movement.why-move"],
       "prompt": "A farmer sells 20 cows to a farm one hour away by car. There is a good road. How do the cows get there?",
       "options": [
-        { "id": "a", "text": "by ship", "feedback": "Is there a sea in between?" },
-        { "id": "b", "text": "by truck" },
-        { "id": "c", "text": "by phone", "feedback": "Can a cow go through a phone?" }
+        {
+          "id": "a",
+          "text": "by ship",
+          "feedback": "Is there a sea in between?"
+        },
+        {
+          "id": "b",
+          "text": "by truck"
+        },
+        {
+          "id": "c",
+          "text": "by phone",
+          "feedback": "Can a cow go through a phone?"
+        }
       ],
       "answer": "b",
-      "hints": [{ "text": "What is in between? How heavy are cows?", "cost": 0.25 }],
+      "hints": [
+        {
+          "text": "What is in between? How heavy are cows?",
+          "cost": 0.25
+        }
+      ],
       "explanation": "There is a road, and cows are heavy. A big truck can hold them.",
       "difficulty": -1.9
     },

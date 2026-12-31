@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "make-the-guide",
+  "title": "Make the guide for real",
+  "summary": "Make a page and slides, save them, and move them.",
+  "skills": ["computing.systems.keep-and-move-files", "computing.design.pages-and-slides"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 15,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-home",
+        "type": "choice",
+        "skills": ["computing.systems.touch-type"],
+        "prompt": "What does your hand do after it has typed a letter in the top row?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It goes back to the home row."
+          },
+          {
+            "id": "b",
+            "text": "It stays up there.",
+            "feedback": "Then the next keys are far away."
+          },
+          {
+            "id": "c",
+            "text": "It goes under the desk.",
+            "feedback": "You need it for the next letter."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where do your fingers rest?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From the home row, each finger finds its keys.",
+        "difficulty": -1.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A place near you",
+      "body": "You know how it is done. Now make something real: one page and three slides about a place near you."
+    },
+    {
+      "id": "show",
+      "type": "example",
+      "problem": "Omar shows his helper what he made. What does the helper see?",
+      "work": [
+        "A page “The old mill” with a large title, a photo, two paragraphs and a bulleted list.",
+        "He moved the last paragraph to the top. With find and replace, he changed “mil” to “mill.”",
+        "Three slides: “The old mill,” “How it worked,” “Come and see it.”",
+        "Both files are in a new folder “Mill guide”: *mill-page.docx* and *mill-slides.pptx*. He also copied the folder to a flash drive."
+      ],
+      "answer": "Two files with good names, in one folder, with a backup."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "omar-folder",
+        "type": "choice",
+        "skills": ["computing.systems.keep-and-move-files"],
+        "prompt": "Why did Omar copy the folder, and not move it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To copy is faster than to move.",
+            "feedback": "Is it about speed?"
+          },
+          {
+            "id": "b",
+            "text": "Now he has it in two places."
+          },
+          {
+            "id": "c",
+            "text": "A flash drive cannot hold a moved folder.",
+            "feedback": "It can."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many copies are there after you move a folder?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the laptop breaks, the flash drive still has the guide.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "omar-find",
+          "type": "choice",
+          "skills": ["computing.systems.keep-and-move-files"],
+          "prompt": "A month later, Omar looks for his slides. Which name helps him?",
+          "options": [
+            {
+              "id": "a",
+              "text": "new.pptx",
+              "feedback": "New what?"
+            },
+            {
+              "id": "b",
+              "text": "1.pptx",
+              "feedback": "What is in it?"
+            },
+            {
+              "id": "c",
+              "text": "mill-slides.pptx"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which name tells what is in it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It tells what is in the file.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "omar-share",
+          "type": "choice",
+          "skills": ["computing.systems.keep-and-move-files"],
+          "prompt": "Now two friends want to work on the slides with Omar, each from home. What is the best place?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the cloud, shared with the two"
+            },
+            {
+              "id": "b",
+              "text": "the flash drive in his bag",
+              "feedback": "Only one person can have it at a time."
+            },
+            {
+              "id": "c",
+              "text": "the storage of his laptop",
+              "feedback": "His friends cannot reach it from home."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which place can all three reach?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All three can reach the same file from home.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "guide-for-real",
+      "title": "Make a page and slides",
+      "type": "helper",
+      "skills": ["computing.systems.keep-and-move-files", "computing.design.pages-and-slides"],
+      "difficulty": -0.1,
+      "body": "1. Make a new folder with a good name.\n2. In a word processor, write a page about a place near you: a title, two paragraphs and a list. Add a picture.\n3. Move one sentence or paragraph to a better place. Check the spelling. Change the font or the size of the title.\n4. Make three slides about the same place. Start with an outline. One idea goes on each slide.\n5. Save both files in the folder, with names that tell what is in them.\n6. Copy the folder to a second place, such as a flash drive or the cloud. Show your helper both copies.",
+      "minutes": 40,
+      "things": [
+        "a computer with a word processor and presentation software",
+        "a flash drive, a school server or cloud storage",
+        "a helper"
+      ],
+      "lookFor": [
+        {
+          "id": "page-parts",
+          "text": "The page has a title, two paragraphs, a list and a picture",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "moved-text",
+          "text": "Showed how to move text, and checked the spelling",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "title-looks",
+          "text": "Changed the font or the size of the title",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "three-slides",
+          "text": "Made three slides with one idea on each",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "good-names",
+          "text": "Saved both files in one folder, with names that tell what is in them",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "second-copy",
+          "text": "Copied the folder to a second place and showed both copies",
+          "must": true,
+          "back": "show"
+        }
+      ],
+      "enough": 6
+    }
+  ]
+}

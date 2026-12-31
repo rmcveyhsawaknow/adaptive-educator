@@ -6,30 +6,30 @@ Department of education: [Massachusetts Department of Elementary and Secondary E
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                                | With all courses                     |
-| -------------- | ------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2    | 58 + 11 of 79, and 9 with a helper   | 58 + 11 of 79, and 9 with a helper   |
-| Math           | 3-5    | 95 + 12 of 115                       | 95 + 12 of 115                       |
-| Math           | 6-8    | 116 + 15 of 135                      | 116 + 15 of 135                      |
-| Math           | 9-12   | 459 + 99 of 672, and 9 with a helper | 459 + 99 of 672, and 9 with a helper |
-| English        | K-2    | 84 + 14 of 235, and 32 with a helper | 84 + 14 of 235, and 32 with a helper |
-| English        | 3-5    | 57 + 28 of 275, and 31 with a helper | 57 + 28 of 275, and 31 with a helper |
-| English        | 6-8    | 82 + 57 of 282, and 35 with a helper | 82 + 57 of 282, and 35 with a helper |
-| English        | 9-12   | 52 + 79 of 252                       | 52 + 79 of 252                       |
-| Science        | K-2    | 16 + 12 of 32, and 2 with a helper   | 16 + 12 of 32, and 2 with a helper   |
-| Science        | 3-5    | 30 + 16 of 49, and 1 with a helper   | 30 + 16 of 49, and 1 with a helper   |
-| Science        | 6-8    | 39 + 22 of 73                        | 39 + 22 of 73                        |
-| Science        | 9-12   | 14 + 47 of 84                        | 14 + 47 of 84                        |
-| Social studies | K-2    | 25 + 41 of 154, and 13 with a helper | 25 + 41 of 154, and 13 with a helper |
-| Social studies | 3-5    | 18 + 61 of 234, and 17 with a helper | 18 + 61 of 234, and 17 with a helper |
-| Social studies | 6-8    | 14 + 51 of 176                       | 14 + 51 of 176                       |
-| Social studies | 9-12   | 12 + 179 of 398                      | 12 + 179 of 398                      |
-| Computing      | K-2    | 1 + 14 of 45                         | 6 + 19 of 45, and 2 with a helper    |
-| Computing      | 3-5    | 10 + 23 of 66                        | 12 + 24 of 66                        |
-| Computing      | 6-8    | 4 + 31 of 71                         | 4 + 31 of 71                         |
-| Computing      | 9-12   | 3 + 33 of 65                         | 3 + 33 of 65                         |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 58 + 11 of 79, and 9 with a helper    | 58 + 11 of 79, and 9 with a helper    |
+| Math           | 3-5    | 92 + 9 of 115                         | 92 + 9 of 115                         |
+| Math           | 6-8    | 23 + 29 of 135                        | 23 + 29 of 135                        |
+| Math           | 9-12   | 456 + 102 of 672, and 9 with a helper | 456 + 102 of 672, and 9 with a helper |
+| English        | K-2    | 88 + 15 of 235, and 34 with a helper  | 88 + 15 of 235, and 34 with a helper  |
+| English        | 3-5    | 123 + 26 of 275, and 74 with a helper | 123 + 26 of 275, and 74 with a helper |
+| English        | 6-8    | 10 + 34 of 282, and 9 with a helper   | 10 + 34 of 282, and 9 with a helper   |
+| English        | 9-12   | 52 + 79 of 252                        | 52 + 79 of 252                        |
+| Science        | K-2    | 16 + 12 of 32, and 2 with a helper    | 16 + 12 of 32, and 2 with a helper    |
+| Science        | 3-5    | 30 + 16 of 49, and 1 with a helper    | 30 + 16 of 49, and 1 with a helper    |
+| Science        | 6-8    | 31 + 27 of 73                         | 31 + 27 of 73                         |
+| Science        | 9-12   | 14 + 47 of 84                         | 14 + 47 of 84                         |
+| Social studies | K-2    | 28 + 41 of 154, and 14 with a helper  | 28 + 41 of 154, and 14 with a helper  |
+| Social studies | 3-5    | 27 + 74 of 234, and 56 with a helper  | 27 + 74 of 234, and 56 with a helper  |
+| Social studies | 6-8    | 9 + 50 of 176                         | 9 + 50 of 176                         |
+| Social studies | 9-12   | 12 + 179 of 398                       | 12 + 179 of 398                       |
+| Computing      | K-2    | 1 + 14 of 45                          | 6 + 19 of 45, and 2 with a helper     |
+| Computing      | 3-5    | 10 + 25 of 66, and 1 with a helper    | 12 + 26 of 66, and 1 with a helper    |
+| Computing      | 6-8    | 4 + 32 of 71                          | 4 + 32 of 71                          |
+| Computing      | 9-12   | 3 + 33 of 65                          | 3 + 33 of 65                          |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 116 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
 

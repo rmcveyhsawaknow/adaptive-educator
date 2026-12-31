@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "stories-check",
-  "minutes": 18,
+  "minutes": 22,
   "title": "Show what you can do",
-  "summary": "Twelve questions on scenes, on pronouns and on tone.",
+  "summary": "Fifteen questions on scenes, on pronouns and on tone.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -179,6 +179,42 @@
       "answers": ["a", "c"]
     },
     {
+      "id": "check-owner",
+      "type": "choice",
+      "skills": ["ela.language.pronouns"],
+      "prompt": "“The two tents by the lake are ___.” They belong to Sofia and Emil. Which word is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "their",
+          "feedback": "This form needs a noun after it: “their tents.”"
+        },
+        {
+          "id": "b",
+          "text": "theirs"
+        },
+        {
+          "id": "c",
+          "text": "their’s",
+          "feedback": "Do these words take an apostrophe?"
+        },
+        {
+          "id": "d",
+          "text": "they’re",
+          "feedback": "That means “they are.”"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which form can stand alone, without a noun after it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Theirs* shows who owns something and stands alone. It has no apostrophe.",
+      "difficulty": 0.5
+    },
+    {
       "id": "check-intensive",
       "type": "choice",
       "skills": ["ela.language.pronouns"],
@@ -318,6 +354,37 @@
       "difficulty": 0.85
     },
     {
+      "id": "check-meaning-near",
+      "type": "choice",
+      "skills": ["ela.literature.author-craft"],
+      "prompt": "“Our guide was *taciturn*. All day long, he answered our questions with a nod, or not at all.” What does *taciturn* mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He says very little."
+        },
+        {
+          "id": "b",
+          "text": "He knows the way very well.",
+          "feedback": "That may be true. What does the second sentence show?"
+        },
+        {
+          "id": "c",
+          "text": "He is in a hurry.",
+          "feedback": "What does he do when someone asks him something?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How does he answer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He only nods, or he does not answer. So the word means that someone hardly speaks.",
+      "difficulty": 1.2
+    },
+    {
       "id": "check-tone-park",
       "type": "choice",
       "skills": ["ela.literature.author-craft"],
@@ -382,6 +449,37 @@
         }
       ],
       "explanation": "Each room is a part of his life. It gets dark bit by bit, and nobody can stop it. The plain sentence only gives the fact.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-analogy",
+      "type": "choice",
+      "skills": ["ela.literature.author-craft"],
+      "prompt": "“A good editor is like a gardener. She cuts, so that something can grow.” In this analogy, what is **cut**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the pages of a book after it is printed",
+          "feedback": "Does an editor use scissors? What does she take away?"
+        },
+        {
+          "id": "b",
+          "text": "flowers for the desk",
+          "feedback": "That is the gardener. What matches it in a text?"
+        },
+        {
+          "id": "c",
+          "text": "words that nobody needs"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "The garden is the text. What does an editor take out of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The text is the garden. Weak or extra words are taken out, so that the good ones can be seen.",
       "difficulty": 1.35
     },
     {

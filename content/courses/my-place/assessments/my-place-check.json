@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "my-place-check",
-  "minutes": 13,
+  "minutes": 15,
   "title": "Show what you know about places",
-  "summary": "Thirteen questions, and one of them is with a street.",
+  "summary": "Fifteen questions, and one of them is with a street.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -232,6 +232,72 @@
       ],
       "explanation": "A globe is round, like the Earth. A flat map shows all sides at once.",
       "difficulty": -1.6
+    },
+    {
+      "id": "b-globe-find",
+      "type": "choice",
+      "skills": ["geography.maps.map-symbols"],
+      "prompt": "You look at a globe. What can it tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "if the shop on your street is open",
+          "feedback": "A globe is too small to show one shop."
+        },
+        {
+          "id": "b",
+          "text": "what the weather is today",
+          "feedback": "A globe does not change from day to day."
+        },
+        {
+          "id": "c",
+          "text": "if there is land or sea at the bottom of the Earth"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "A globe is a model of the whole Earth.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A globe shows the land and the sea of the whole Earth.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "b-map-sea-mountains",
+      "type": "choice",
+      "skills": ["geography.maps.map-symbols"],
+      "prompt": "Look at the map and its key. You want to swim in the sea in the morning. Which town is closest to the sea?",
+      "image": {
+        "src": "media/b-island-map.svg",
+        "alt": "A map with a key. The sea is at the bottom. Mountains are at the top left. Ash is by the mountains, Elm is in the middle, Oak is by the sea."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Ash",
+          "feedback": "Ash is next to the mountains."
+        },
+        {
+          "id": "b",
+          "text": "Oak"
+        },
+        {
+          "id": "c",
+          "text": "Elm",
+          "feedback": "Elm is in the middle. Look for a town next to the blue part."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which color is the sea? Look at the key.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Blue is the sea. Oak is right next to it.",
+      "difficulty": -1.9
     },
     {
       "id": "a-home-lake",

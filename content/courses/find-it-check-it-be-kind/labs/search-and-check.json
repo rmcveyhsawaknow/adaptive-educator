@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "search-and-check",
+  "minutes": 13,
+  "title": "Search and check",
+  "summary": "Build three searches, and decide which results you can use.",
+  "skills": ["computing.data.search", "computing.data.judge-sources"],
+  "difficulty": -0.6,
+  "goal": "The rack “First search” finds pages with both words. The rack “Second search” leaves out honey. The four results are where they belong: two on the tray “Use it,” one on the tray “Someone wants to sell,” one on the tray “No proof.” The question hangs on the notice board.",
+  "materials": [
+    {
+      "id": "question",
+      "name": "Question “Which plants help bees?”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "board-q",
+      "name": "Notice board",
+      "equipment": "place-notice",
+      "only": true
+    },
+    {
+      "id": "first-rack",
+      "name": "Rack “First search”",
+      "equipment": "row"
+    },
+    {
+      "id": "second-rack",
+      "name": "Rack “Second search”",
+      "equipment": "row"
+    },
+    {
+      "id": "bees",
+      "name": "Word “bees”",
+      "equipment": "word-card",
+      "quantity": 2
+    },
+    {
+      "id": "plants",
+      "name": "Word “plants”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "honey",
+      "name": "Word “honey”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "please",
+      "name": "Word “please”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "and",
+      "name": "Small word “AND”",
+      "equipment": "word-card",
+      "quantity": 2
+    },
+    {
+      "id": "or",
+      "name": "Small word “OR”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "not",
+      "name": "Small word “NOT”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "use-tray",
+      "name": "Tray “Use it”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "sell-tray",
+      "name": "Tray “Someone wants to sell”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "proof-tray",
+      "name": "Tray “No proof”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "park",
+      "name": "Result “State park, by a plant expert, updated in May”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "spray",
+      "name": "Result “Ad: Bee-Gone, buy now”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fan",
+      "name": "Result “beefan7: I just know it!”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "garden-school",
+      "name": "Result “Garden school, names its sources, updated in June”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "ask",
+      "title": "The question",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-question",
+          "instruction": "Room 5 has a question. Hang it on the notice board, so that you do not lose sight of it.",
+          "action": "place",
+          "target": "question",
+          "to": "board-q",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for the card with the question mark.",
+          "feedback": "You need the question in front of you when you judge the results.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "title": "Build the search",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-and",
+          "instruction": "The page must be about bees *and* about plants. Build the search on the rack “First search”: word, small word, word. Start with “bees.”",
+          "action": "set",
+          "target": "first-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "bees-and-plants"
+          },
+          "hint": "Both words must be there. Which small word says that?",
+          "feedback": "You need three cards: bees, a small word and plants. Which small word says that both must be there?"
+        },
+        {
+          "id": "lay-not",
+          "instruction": "Too many pages are about honey. Build a new search on the rack “Second search” that finds bees, but leaves honey out. Start with “bees.”",
+          "action": "set",
+          "target": "second-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "bees-not-honey"
+          },
+          "hint": "Which small word takes pages away?",
+          "feedback": "You need three cards: bees, a small word and honey. Which small word says that honey must not be there?"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Judge the results",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-park",
+          "instruction": "The state park. A plant expert wrote it, and it was updated in May. Put it on the tray “Use it,” “Someone wants to sell” or “No proof.”",
+          "action": "place",
+          "target": "park",
+          "to": "use-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Who made it, and why? Does it say where the facts come from?",
+          "feedback": "An expert wrote it, and it is new. You can use it.",
+          "stays": true
+        },
+        {
+          "id": "put-spray",
+          "instruction": "“Ad: Bee-Gone, buy now.” Put it on the tray “Use it,” “Someone wants to sell” or “No proof.”",
+          "action": "place",
+          "target": "spray",
+          "to": "sell-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Who made it, and why? Does it say where the facts come from?",
+          "feedback": "The word “Ad” tells you that someone paid for it.",
+          "stays": true
+        },
+        {
+          "id": "put-fan",
+          "instruction": "beefan7 writes: “I just know it!” Put it on the tray “Use it,” “Someone wants to sell” or “No proof.”",
+          "action": "place",
+          "target": "fan",
+          "to": "proof-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Who made it, and why? Does it say where the facts come from?",
+          "feedback": "We do not know who that is, and there is no source.",
+          "stays": true
+        },
+        {
+          "id": "put-garden-school",
+          "instruction": "A garden school. It names its sources and was updated in June. Put it on the tray “Use it,” “Someone wants to sell” or “No proof.”",
+          "action": "place",
+          "target": "garden-school",
+          "to": "use-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Who made it, and why? Does it say where the facts come from?",
+          "feedback": "You can check the facts, and the page is new.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 13
+  },
+  "guidance": ["guided", "hinted"],
+  "sources": ["boolean", "psu-criteria"]
+}

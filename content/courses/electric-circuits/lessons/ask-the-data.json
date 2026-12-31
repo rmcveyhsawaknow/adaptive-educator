@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ask-the-data",
+  "title": "Ask the data",
+  "summary": "Ask questions that numbers can answer, about the force of a magnet and the force of a charge.",
+  "skills": ["science.forces.electromagnets"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-core",
+        "type": "choice",
+        "skills": ["science.forces.electromagnets"],
+        "prompt": "What makes an electromagnet stronger?",
+        "options": [
+          {
+            "id": "a",
+            "text": "fewer turns of wire",
+            "feedback": "Each turn adds to the effect."
+          },
+          {
+            "id": "b",
+            "text": "an iron rod inside the coil"
+          },
+          {
+            "id": "c",
+            "text": "a smaller current",
+            "feedback": "A current makes the magnet. What does less of it do?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is a core?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An iron core makes it much stronger. More turns and more current help, too.",
+        "difficulty": 0.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“Why is it so weak?”",
+      "body": "Two teams have built electromagnets. One lifts 9 clips, and the other lifts 1. “Why is ours so weak?” asks the second team. It is a real question. But can you measure the answer?"
+    },
+    {
+      "id": "good-question",
+      "type": "text",
+      "title": "A question that numbers can answer",
+      "body": "Turn “Why is it so weak?” into a question for a test. It names two things: one that you **change**, and one that you **measure**. “How does the number of *turns* change the number of *clips*?” Now you know what to do, and what to write into the table. Everything else stays the same."
+    },
+    {
+      "id": "charge",
+      "type": "text",
+      "title": "Another force: charge",
+      "body": "Rub a balloon on your hair, and it pulls bits of paper up. Now an **electric force** is at work. Rubbing moves tiny charges from one thing to the other. Charges come in two kinds, positive and negative. Two of the same kind push each other away. Two different kinds pull each other. The force is stronger with *more charge*, and it gets much weaker with *more distance*.",
+      "sources": ["eia-electric", "nasa-static"]
+    },
+    {
+      "id": "balloon-data",
+      "type": "image",
+      "title": "What the balloon did",
+      "image": {
+        "src": "media/balloon-table.svg",
+        "alt": "A table. 10 rubs at 2 cm lift 12 bits of paper. 20 rubs at 2 cm lift 23. 10 rubs at 4 cm lift 3."
+      },
+      "body": "This table is made up for the lesson. A balloon was rubbed, and held over bits of paper. “Rubs” is how often it was rubbed, which gives it more charge. “Bits” is how many bits jumped up. Look for two rows in which only *one* thing changes."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which questions can this table answer?",
+      "work": [
+        "Rows 1 and 2: the distance is the same, and the rubs change. So these two rows answer: “What does more charge do to the force?”",
+        "“Does the color of the balloon matter?” No row tells about color. To find out, you would need two balloons of different colors, with the same rubs and the same distance."
+      ],
+      "answer": "It can answer the question about charge: twice the rubs pull up about twice the bits. It cannot answer the one about color. And there is one more question in the table. You find it next."
+    },
+    {
+      "id": "try-question",
+      "type": "check",
+      "title": "Which question fits?",
+      "item": {
+        "id": "distance-question",
+        "type": "choice",
+        "skills": ["science.forces.electromagnets"],
+        "prompt": "Now look at rows 1 and 3. Which question do these two rows answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "How does the distance change the force?"
+          },
+          {
+            "id": "b",
+            "text": "How does the charge change the force?",
+            "feedback": "How many rubs are there in each of the two rows?"
+          },
+          {
+            "id": "c",
+            "text": "Why do charges push and pull?",
+            "feedback": "Can you count or measure this “why” with the table?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is different in the two rows? What is the same?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both rows have 10 rubs. Only the distance changes, from 2 to 4 centimeters. The bits drop from 12 to 3.",
+        "difficulty": 0.95,
+        "image": {
+          "src": "media/balloon-table.svg",
+          "alt": "A table. 10 rubs at 2 cm lift 12 bits of paper. 20 rubs at 2 cm lift 23. 10 rubs at 4 cm lift 3."
+        }
+      },
+      "others": [
+        {
+          "id": "measure-or-not",
+          "type": "choice",
+          "skills": ["science.forces.electromagnets"],
+          "prompt": "Which question can you answer with a test and a ruler?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Are magnets nicer than balloons?",
+              "feedback": "What would you measure?"
+            },
+            {
+              "id": "b",
+              "text": "From how far away does the magnet move a clip?"
+            },
+            {
+              "id": "c",
+              "text": "Who had the best idea in our class?",
+              "feedback": "Can a ruler tell you that?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one asks for a length?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can move the clip closer, bit by bit, and measure the distance at which it jumps.",
+          "difficulty": 0.3
+        },
+        {
+          "id": "missing-row",
+          "type": "choice",
+          "skills": ["science.forces.electromagnets"],
+          "prompt": "Rana asks: “Do 20 rubs still lift more bits than 10 rubs when the balloon is 4 cm away?” What is missing in the table?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a row with 10 rubs at 4 cm",
+              "feedback": "Look at the last row."
+            },
+            {
+              "id": "b",
+              "text": "a row with 20 rubs at 2 cm",
+              "feedback": "Look at the second row."
+            },
+            {
+              "id": "c",
+              "text": "a row with 20 rubs at 4 cm"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which two rows would you compare for this question?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She needs two rows at 4 cm: one with 10 rubs, which is there, and one with 20 rubs, which is not.",
+          "difficulty": 1.5,
+          "image": {
+            "src": "media/balloon-table.svg",
+            "alt": "A table. 10 rubs at 2 cm lift 12 bits of paper. 20 rubs at 2 cm lift 23. 10 rubs at 4 cm lift 3."
+          }
+        }
+      ]
+    },
+    {
+      "id": "try-core",
+      "type": "check",
+      "title": "What does the iron do?",
+      "item": {
+        "id": "core-rows",
+        "type": "choice",
+        "skills": ["science.forces.electromagnets"],
+        "prompt": "Now an electromagnet. (These numbers are made up, too.) The current was always the same. Which two rows tell what the **iron core** does, and what do they show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rows 2 and 3: the core makes it twice as strong.",
+            "feedback": "What changes between these two rows? Is it the core?"
+          },
+          {
+            "id": "b",
+            "text": "Rows 1 and 2: the core makes it much stronger."
+          },
+          {
+            "id": "c",
+            "text": "Rows 1 and 3: the core makes it 18 times as strong.",
+            "feedback": "Count what changes here. Is it only one thing?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for two rows with the same number of turns.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rows 1 and 2 have 40 turns each. Without a core, the coil lifts 1 clip. With iron inside, it lifts 9.",
+        "difficulty": 1.0,
+        "image": {
+          "src": "media/core-table.svg",
+          "alt": "A table. 40 turns with no core lift 1 clip. 40 turns with an iron core lift 9. 80 turns with an iron core lift 18."
+        }
+      }
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "Ask it better",
+      "item": {
+        "id": "better-questions",
+        "type": "match",
+        "skills": ["science.forces.electromagnets"],
+        "prompt": "Three students have questions. Which one can they test? Match each question with its better form.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“Why is my magnet so weak?”",
+            "right": "How do more turns change the number of clips?"
+          },
+          {
+            "id": "p2",
+            "left": "“Is iron good?”",
+            "right": "Does the coil lift more clips with an iron core or with a wooden one?"
+          },
+          {
+            "id": "p3",
+            "left": "“What is it with balloons?”",
+            "right": "How does the distance change how many bits of paper jump?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "The better question is about the same thing. What does it change? What does it count?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each better question names one thing to change and one thing to count.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A magnet and a charged balloon both pull without touching. How would you find out if a sheet of paper in between changes the pull? What would you change, and what would you count?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In a short lab, you open the bell yourself and find out where its loop breaks. After that, the last part checks the whole course."
+    }
+  ]
+}

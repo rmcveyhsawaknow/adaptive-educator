@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "rocks-maps-and-energy-check",
-  "minutes": 29,
+  "minutes": 32,
   "title": "Show what you can do",
-  "summary": "Twenty-three questions and three tasks about rock layers, maps, energy and natural hazards.",
+  "summary": "Twenty-five questions and three tasks about rock layers, maps, energy and natural hazards.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -677,6 +677,78 @@
       "explanation": "Wind and sun do not run out, and they make no smoke.",
       "difficulty": -0.1,
       "sources": ["eia-coal-env", "eia-sources"]
+    },
+    {
+      "id": "check-two-sources",
+      "type": "choice",
+      "skills": ["science.earth.energy-sources"],
+      "prompt": "**Source 1**, a text: “Each year, salmon swim up the Elk River. They have to get past everything that people build there.” **Source 2** is the table with two plans for a dam. We made up both sources. Which answer joins *both* of them?",
+      "image": {
+        "src": "media/elk-river.svg",
+        "alt": "A table of two plans for a dam. Plan R lights 9,000 lamps and has no fish ladder. Plan S lights 8,000 lamps and has a fish ladder."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Plan S fits better, because it has a way up for the salmon."
+        },
+        {
+          "id": "b",
+          "text": "Plan R is better, because it lights more lamps than plan S.",
+          "feedback": "That is only in the table. What does the text say about the river?"
+        },
+        {
+          "id": "c",
+          "text": "Salmon swim up the Elk River each year, past all the plans.",
+          "feedback": "That is only in the text. Which plan lets them pass?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do the salmon need? Which plan has it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The text says that the salmon have to get up the river. The table says which dam has a fish ladder. Together they speak for plan S.",
+      "sources": ["eia-hydro-env"],
+      "difficulty": 0
+    },
+    {
+      "id": "check-brown-stream",
+      "type": "multi",
+      "skills": ["science.earth.energy-sources"],
+      "prompt": "The stream at Fern Village, a made-up place, turned brown. **Source 1**, a diary: “Until 2020, the stream was clear. Now dirt lies on its bottom.” **Source 2**, a list of what was built up the stream: “2012: wind turbines. 2021: a coal mine.” What can you say when you put both together? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wind turbines made the stream brown.",
+          "feedback": "They were there from 2012 on. How was the stream until 2020?"
+        },
+        {
+          "id": "b",
+          "text": "The stream was still clear after the wind turbines were built."
+        },
+        {
+          "id": "c",
+          "text": "The dirt most likely came from the mine."
+        },
+        {
+          "id": "d",
+          "text": "The stream was brown before the mine was built.",
+          "feedback": "Compare the two years: 2020 and 2021."
+        }
+      ],
+      "answers": ["b", "c"],
+      "hints": [
+        {
+          "text": "Put the years of both sources in one row.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The turbines were built in 2012, and the stream stayed clear until 2020. The mine came in 2021, and then the dirt came. Rock and dirt from a mine can cover a stream.",
+      "sources": ["eia-coal-env"],
+      "difficulty": 0.2
     },
     {
       "id": "check-can-stop",
