@@ -894,9 +894,15 @@ A check looks at one thing. When a step only means something while another thing
 }
 ```
 
-In a lab, a try without it is a wrong try, and the learner reads the `feedback` of the first thing that is missing. In a practical task the step does not pass.
+In a lab, a try without it is a wrong try, and the learner reads the `feedback` of the first thing that is missing. In a practical task the step does not pass. When all else was right, the review shows the `feedback` of what was missing, and otherwise that of the step.
 
 Use a property that the thing keeps, such as `on`, and not one that only a meter shows. With a `quantity`, one piece in that state is enough, unless the step works on that piece itself. `placed` needs a step of its own. To ask for a loaded cart, use the `load` of the `ramp`: `{ "target": "ramp", "check": { "type": "range", "property": "load", "min": 1, "max": 1 } }`.
+
+## Levers and triggers
+
+The trigger of the plasma cutter, the lever of the gas cutting set, the lever of the drill press and the table of the mill are let go after their work. A `set` step that asks for the press counts when the learner has pressed, also when they let go before they look or go on. One press counts for one step. A step that asks to let go counts only while the control is let go.
+
+For new equipment, add `momentary: true` to such a control. Leave it out for a valve, a guard or anything else that has to stay as it was set.
 
 ## Hazards
 

@@ -63,6 +63,8 @@ export interface ChoiceControl {
   /** `label` is read after "Set the <name> to", such as "evening". */
   options: { value: string; label: string }[]
   value: string
+  /** It is let go after its work, such as a trigger. What it did stays, so a step that asks for it does, too. */
+  momentary?: boolean
 }
 
 export type Control = NumberControl | SwitchControl | ChoiceControl
