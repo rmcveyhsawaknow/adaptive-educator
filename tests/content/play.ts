@@ -319,6 +319,11 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
     if (session.step?.id === step.id) session.check()
     return
   }
+  // In a test, a look at the row or the pond hands it in, so what it asks for is laid first.
+  if (action === 'inspect' && 'property' in check && check.property === 'order')
+    layRow(world, target, check)
+  if (action === 'inspect' && 'property' in check && check.property === 'pieces' && check.type === 'equals')
+    layCounters(world, target, check)
   if (action === 'set' && ['row', 'timeline'].includes(world.thing(target).equipment ?? '')) {
     layRow(world, target, check)
     if (session.step?.id === step.id) session.check()
