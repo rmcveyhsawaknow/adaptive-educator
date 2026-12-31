@@ -6,24 +6,24 @@ Department of education: [Hawaiʻi State Department of Education](https://hawaii
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 213 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 58 + 10 of 77, and 9 with a helper    | 58 + 10 of 77, and 9 with a helper    |
+| Math           | K-2    | 10 + 19 of 77                         | 10 + 19 of 77                         |
 | Math           | 3-5    | 107 + 7 of 114                        | 107 + 7 of 114                        |
 | Math           | 6-8    | 126 + 0 of 126                        | 126 + 0 of 126                        |
 | Math           | 9-12   | 138 + 22 of 192, and 3 with a helper  | 138 + 22 of 192, and 3 with a helper  |
-| English        | K-2    | 129 + 32 of 330, and 39 with a helper | 129 + 32 of 330, and 39 with a helper |
+| English        | K-2    | 54 + 17 of 330, and 5 with a helper   | 54 + 17 of 330, and 5 with a helper   |
 | English        | 3-5    | 188 + 26 of 343, and 77 with a helper | 188 + 26 of 343, and 77 with a helper |
 | English        | 6-8    | 131 + 25 of 310, and 42 with a helper | 131 + 25 of 310, and 42 with a helper |
-| English        | 9-12   | 57 + 67 of 195                        | 57 + 67 of 195                        |
-| Science        | K-2    | 22 + 5 of 33, and 5 with a helper     | 22 + 5 of 33, and 5 with a helper     |
-| Science        | 3-5    | 41 + 3 of 45, and 1 with a helper     | 41 + 3 of 45, and 1 with a helper     |
+| English        | 9-12   | 69 + 32 of 195, and 45 with a helper  | 69 + 32 of 195, and 45 with a helper  |
+| Science        | K-2    | 2 + 4 of 33                           | 2 + 4 of 33                           |
+| Science        | 3-5    | 26 + 9 of 45, and 2 with a helper     | 26 + 9 of 45, and 2 with a helper     |
 | Science        | 6-8    | 54 + 5 of 59                          | 54 + 5 of 59                          |
 | Science        | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies | K-2    | 20 + 22 of 50                         | 20 + 22 of 50                         |
-| Social studies | 3-5    | 16 + 24 of 67, and 1 with a helper    | 16 + 24 of 67, and 1 with a helper    |
+| Social studies | K-2    | 8 + 14 of 50                          | 8 + 14 of 50                          |
+| Social studies | 3-5    | 16 + 23 of 67, and 1 with a helper    | 16 + 23 of 67, and 1 with a helper    |
 | Social studies | 6-8    | 6 + 34 of 77                          | 6 + 34 of 77                          |
 | Social studies | 9-12   | 2 + 65 of 95                          | 2 + 65 of 95                          |
 | Computing      | K-2    | 4 + 6 of 18                           | 9 + 5 of 18, and 4 with a helper      |
