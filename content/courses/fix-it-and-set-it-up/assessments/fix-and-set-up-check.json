@@ -1,0 +1,964 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "fix-and-set-up-check",
+  "minutes": 37,
+  "title": "Show what you can do",
+  "summary": "Twenty-seven questions and tasks about data, devices, faults, updates, files and formats.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "cycle",
+      "title": "Data and devices that collect them",
+      "domains": ["computing.data.data-cycle"],
+      "floor": 0.25
+    },
+    {
+      "id": "design",
+      "title": "Hardware with software",
+      "domains": ["computing.systems.hardware-with-software"],
+      "floor": 0.25
+    },
+    {
+      "id": "choose",
+      "title": "Choose what fits",
+      "domains": ["computing.systems.fit-for-the-task"],
+      "floor": 0.25
+    },
+    {
+      "id": "fault",
+      "title": "Find the fault",
+      "domains": ["computing.systems.find-the-fault"],
+      "floor": 0.25
+    },
+    {
+      "id": "updates",
+      "title": "Updates",
+      "domains": ["computing.systems.updates"],
+      "floor": 0.25
+    },
+    {
+      "id": "files",
+      "title": "Files that last",
+      "domains": ["computing.data.file-plan"],
+      "floor": 0.25
+    },
+    {
+      "id": "formats",
+      "title": "File formats",
+      "domains": ["computing.data.format-trade-offs"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-cycle",
+      "type": "match",
+      "skills": ["computing.data.data-cycle"],
+      "prompt": "A machine for bus tickets does this. Match each event with its job.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "You press “2 tickets.”",
+          "right": "input"
+        },
+        {
+          "id": "p2",
+          "left": "It works out the price.",
+          "right": "processing"
+        },
+        {
+          "id": "p3",
+          "left": "It prints the tickets.",
+          "right": "output"
+        },
+        {
+          "id": "p4",
+          "left": "It keeps a list of all sales.",
+          "right": "storage"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What goes in? What comes out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Pressing is input, working out is processing, printing is output, keeping is storage.",
+      "difficulty": 0.5,
+      "sources": ["montana"]
+    },
+    {
+      "id": "t-board",
+      "type": "task",
+      "skills": ["computing.data.data-cycle"],
+      "prompt": "Find the processing in the model.",
+      "goal": "Set the view of the model so that it is cut open. Stop it at the step that is the *processing*: the number is compared with a limit. Then take a close look at the part that carries out the orders of the program.",
+      "difficulty": 0.5,
+      "explanation": "The sensor and the converter bring the data in. In step 3, the processor compares the number with the limit. The motor is the output.",
+      "points": 2,
+      "materials": [
+        {
+          "id": "test-board",
+          "name": "Model of a small computer",
+          "equipment": "study-model",
+          "model": "controller-board",
+          "stepNames": false
+        }
+      ],
+      "stages": [
+        {
+          "id": "find",
+          "title": "Find the processing",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "open",
+              "instruction": "Set the view so that the model is cut open.",
+              "action": "set",
+              "target": "test-board",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "Only with the view that is cut open can you see the parts inside.",
+              "stays": true
+            },
+            {
+              "id": "stop",
+              "instruction": "Stop at the step in which the program decides.",
+              "action": "set",
+              "target": "test-board",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "First comes the number, then the program compares it with the limit.",
+              "stays": true
+            },
+            {
+              "id": "look",
+              "instruction": "Take a close look at the part that carries out the orders.",
+              "action": "inspect",
+              "target": "test-board-processor",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which part takes the orders from the memory, one after the other?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-collector",
+      "type": "choice",
+      "skills": ["computing.data.data-cycle"],
+      "prompt": "A zoo wants to know where its tortoise walks in a park of 2 kilometers. Which device collects this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a barcode on its shell",
+          "feedback": "Someone would have to find it and scan it."
+        },
+        {
+          "id": "b",
+          "text": "a small GPS receiver on its shell"
+        },
+        {
+          "id": "c",
+          "text": "a light sensor that watches the main gate",
+          "feedback": "It would only notice who passes the gate."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do they want to know: a place, a number or a pulse?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "GPS finds the place again and again. An error of 5 meters does not matter in a large park.",
+      "difficulty": 0,
+      "sources": ["nist-gps"]
+    },
+    {
+      "id": "t-devices",
+      "type": "match",
+      "skills": ["computing.data.data-cycle"],
+      "prompt": "A library, a runner and a farm need data. Match each need with the device that fits.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "The library wants to find a book on a full shelf without taking the books out.",
+          "right": "RFID reader"
+        },
+        {
+          "id": "p2",
+          "left": "The farm wants to know how dry the ground is.",
+          "right": "soil sensor"
+        },
+        {
+          "id": "p3",
+          "left": "The runner wants to see her pulse during the race.",
+          "right": "wristband"
+        },
+        {
+          "id": "p4",
+          "left": "The kiosk wants the price from the label on a box.",
+          "right": "barcode scanner"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one needs no clear view? Which one sits on the skin?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Radio waves go through the other books. A soil sensor touches the ground. A wristband sits on the skin, and a scanner reads the lines on a label.",
+      "difficulty": 0.5,
+      "sources": ["rfid", "umn-soil", "stanford"]
+    },
+    {
+      "id": "t-trust",
+      "type": "choice",
+      "skills": ["computing.data.data-cycle"],
+      "prompt": "One sensor by a hot pipe reads 31 °C. Five others in the same room read 20 to 21 °C. What do you report for the room?",
+      "options": [
+        {
+          "id": "a",
+          "text": "31 °C, since the highest counts",
+          "feedback": "It tells about the pipe, not the room."
+        },
+        {
+          "id": "b",
+          "text": "the average of all six sensors, and nothing else in the report",
+          "feedback": "The odd one pulls the average up, and no one would know why."
+        },
+        {
+          "id": "c",
+          "text": "20 to 21 °C, and that one sensor hung by a pipe"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Why is one number so different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The place of the sensor explains the odd number. Say so.",
+      "difficulty": 1
+    },
+    {
+      "id": "t-design",
+      "type": "task",
+      "skills": ["computing.systems.hardware-with-software"],
+      "prompt": "Design a warning for the freezer in the school kitchen.",
+      "goal": "The kitchen team should get a message on its phone when the freezer gets too warm. Lay the four parts that are needed on the rack “Station,” in the order in which the data pass them. One part is not needed. Then take a close look at the rack.",
+      "difficulty": 1,
+      "explanation": "The temperature sensor measures. The small computer compares the number with a limit. The radio sends the message, and the phone shows it. A level sensor would tell nothing about heat.",
+      "points": 3,
+      "materials": [
+        {
+          "id": "station-rack",
+          "name": "Rack “Station”",
+          "equipment": "row"
+        },
+        {
+          "id": "phone",
+          "name": "Phone of the kitchen team",
+          "equipment": "word-card"
+        },
+        {
+          "id": "radio",
+          "name": "Radio that sends",
+          "equipment": "word-card"
+        },
+        {
+          "id": "level",
+          "name": "Water level sensor",
+          "equipment": "word-card"
+        },
+        {
+          "id": "brainy",
+          "name": "Small computer: “above –15 °C, send a message”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "heat",
+          "name": "Temperature sensor",
+          "equipment": "word-card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "design",
+          "title": "Design it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "see-design",
+              "instruction": "Lay the four parts on the rack in the order in which the data pass them. Then take a close look at it.",
+              "action": "inspect",
+              "target": "station-rack",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "heat-brainy-radio-phone"
+              },
+              "feedback": "First the part that measures, then the one that decides, then the one that sends, then the one that shows.",
+              "stays": true,
+              "until": ["station-rack", "phone", "radio", "level", "brainy", "heat"]
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-why-both",
+      "type": "choice",
+      "skills": ["computing.systems.hardware-with-software"],
+      "prompt": "The team replaces the temperature sensor with a newer one. It gives other numbers for the same heat. The warning now comes much too late. What has to change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the limit in the program"
+        },
+        {
+          "id": "b",
+          "text": "the phone of the team",
+          "feedback": "It shows what it gets."
+        },
+        {
+          "id": "c",
+          "text": "nothing, a new sensor is always better",
+          "feedback": "Then why does the warning come too late?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which part still thinks in the old numbers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Hardware and software belong together. New numbers need a new limit.",
+      "difficulty": 0.5,
+      "sources": ["csta"]
+    },
+    {
+      "id": "t-exchange",
+      "type": "choice",
+      "skills": ["computing.systems.hardware-with-software"],
+      "prompt": "Two schools want to compare their rain data. School A sends “12.5, May 3.” School B sends “03/05, 0.5.” What do they need first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "faster radios, so that the numbers arrive at the same time",
+          "feedback": "The data do arrive."
+        },
+        {
+          "id": "b",
+          "text": "more rain",
+          "feedback": "That does not help to compare."
+        },
+        {
+          "id": "c",
+          "text": "one agreed form, with the same units and dates"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Can you tell what each number means?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A computer cannot guess if 0.5 is inches, or if 03/05 is in March or in May.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "t-weigh",
+      "type": "numeric",
+      "skills": ["computing.systems.fit-for-the-task"],
+      "prompt": "Look at the table. What is the total for **camera P**? Multiply each rating by its weight, and add.",
+      "image": {
+        "src": "media/t-scores.svg",
+        "alt": "Table. In the dark, weight 3: P 2, Q 1. Light, weight 1: P 0, Q 2. Easy, weight 2: P 1, Q 2."
+      },
+      "answer": 8,
+      "hints": [
+        {
+          "text": "Go row by row: weight times rating.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$3 \\times 2 + 1 \\times 0 + 2 \\times 1 = 6 + 0 + 2 = 8$.",
+      "difficulty": 1,
+      "sources": ["sc-matrix"]
+    },
+    {
+      "id": "t-must-out",
+      "type": "choice",
+      "skills": ["computing.systems.fit-for-the-task"],
+      "prompt": "A school needs 30 headsets that work without a network. The one with the finest sound works only online. What do you do with it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take it off the list."
+        },
+        {
+          "id": "b",
+          "text": "Give it extra points for the sound.",
+          "feedback": "It would still not work."
+        },
+        {
+          "id": "c",
+          "text": "Buy it, and hope for a network.",
+          "feedback": "The need is clear: without a network."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is this a must or a wish?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It misses a must. Fine sound cannot make up for that.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "t-own-test",
+      "type": "choice",
+      "skills": ["computing.systems.fit-for-the-task"],
+      "prompt": "A team tests three tablets for a museum. Only the team itself tries them. Then many older visitors cannot read the small signs. What was wrong with the test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Three tablets are too few to compare.",
+          "feedback": "More tablets would not have shown it."
+        },
+        {
+          "id": "b",
+          "text": "No one who will use them helped to make the list."
+        },
+        {
+          "id": "c",
+          "text": "They should have taken the most expensive one, not the best.",
+          "feedback": "The price does not tell how large the signs are."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Whose needs were on the list?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The list held only what the team itself needed.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "t-order",
+      "type": "order",
+      "skills": ["computing.systems.find-the-fault"],
+      "prompt": "A game controller does not react. Put the steps in a good order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Note what is wrong: no button reacts, since yesterday."
+        },
+        {
+          "id": "b",
+          "text": "Check the battery and the cable."
+        },
+        {
+          "id": "c",
+          "text": "Try the controller on a friend’s computer."
+        },
+        {
+          "id": "d",
+          "text": "Fix what you found, play a round to check, and note it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which check is quick? What comes at the very end?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Say what is wrong, check the easy things, swap one thing, then fix, check and note.",
+      "difficulty": 1,
+      "sources": ["csun"]
+    },
+    {
+      "id": "t-swap",
+      "type": "choice",
+      "skills": ["computing.systems.find-the-fault"],
+      "prompt": "A mouse does not work on computer 1. You plug it into computer 2, and it works. You plug another mouse into computer 1, and that one does **not** work. Where is the fault?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in the first mouse",
+          "feedback": "It works on computer 2."
+        },
+        {
+          "id": "b",
+          "text": "in both mice",
+          "feedback": "The first one works on computer 2."
+        },
+        {
+          "id": "c",
+          "text": "in computer 1"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the same in all cases that fail?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both mice fail there, and the first mouse is fine elsewhere.",
+      "difficulty": 1.5,
+      "sources": ["csun"]
+    },
+    {
+      "id": "t-middle",
+      "type": "choice",
+      "skills": ["computing.systems.find-the-fault"],
+      "prompt": "A picture should go from *camera* to *laptop* to *cable* to *big screen*. The big screen is dark, but the picture is on the laptop. What do you test next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the cable"
+        },
+        {
+          "id": "b",
+          "text": "the camera",
+          "feedback": "Its picture has already arrived."
+        },
+        {
+          "id": "c",
+          "text": "the lamp in the room",
+          "feedback": "It is not in this chain."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How far did the picture get?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Camera and laptop are cleared. The fault comes after them.",
+      "difficulty": 1
+    },
+    {
+      "id": "t-ask",
+      "type": "choice",
+      "skills": ["computing.systems.find-the-fault"],
+      "prompt": "Which message to the support desk gets the fastest help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Help! Nothing works! Urgent!”",
+          "feedback": "They have to ask for everything."
+        },
+        {
+          "id": "b",
+          "text": "“Since 9:00, the printer in room 4 shows ‘Error 52.’ We restarted it. What next?”"
+        },
+        {
+          "id": "c",
+          "text": "“I think your printers are bad. Can you send someone?”",
+          "feedback": "It does not say what happened."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one can be answered without asking back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names the device, the time, the exact message and what was tried.",
+      "difficulty": 1,
+      "sources": ["ucsb"]
+    },
+    {
+      "id": "t-log",
+      "type": "choice",
+      "skills": ["computing.systems.find-the-fault"],
+      "prompt": "Why do fixers write down also what did **not** help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To show how hard they worked.",
+          "feedback": "The next person needs something else."
+        },
+        {
+          "id": "b",
+          "text": "Because a log must be long to look good to others.",
+          "feedback": "Its length does not matter."
+        },
+        {
+          "id": "c",
+          "text": "So that no one tries it a second time."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a failed try tell the next person?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A test that failed clears a cause. That saves time.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "t-updates",
+      "type": "match",
+      "skills": ["computing.systems.updates"],
+      "prompt": "Match each note with the kind of update.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“Stops strangers from opening the camera.”",
+          "right": "security patch"
+        },
+        {
+          "id": "p2",
+          "left": "“Your notes no longer vanish when you turn the phone.”",
+          "right": "bug fix"
+        },
+        {
+          "id": "p3",
+          "left": "“Now with a dark mode.”",
+          "right": "feature update"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Closed, repaired or added?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One closes a hole, one repairs a fault, and one adds something.",
+      "difficulty": 0.5,
+      "sources": ["cornell-update", "pitt"]
+    },
+    {
+      "id": "t-plan-update",
+      "type": "choice",
+      "skills": ["computing.systems.updates"],
+      "prompt": "A shop must update the computer at its counter with a security patch. When and how?",
+      "options": [
+        {
+          "id": "a",
+          "text": "next year, together with a new computer",
+          "feedback": "Until then the hole stays open."
+        },
+        {
+          "id": "b",
+          "text": "this evening after closing, with a backup before"
+        },
+        {
+          "id": "c",
+          "text": "at noon, when all of the staff is there to look at it",
+          "feedback": "It may have to restart in the middle of a sale."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the risk of waiting? What is the risk of doing it at noon?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A patch should not wait long. After closing, a restart does no harm, and the backup helps if something goes wrong.",
+      "difficulty": 1,
+      "sources": ["cornell-update"]
+    },
+    {
+      "id": "t-update-effect",
+      "type": "choice",
+      "skills": ["computing.systems.updates"],
+      "prompt": "What can an update do **besides** closing security holes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "make an app faster and stop crashes"
+        },
+        {
+          "id": "b",
+          "text": "make the screen larger",
+          "feedback": "That is hardware."
+        },
+        {
+          "id": "c",
+          "text": "charge the battery without a plug or a cable",
+          "feedback": "An update cannot bring in energy."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can software change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Many updates fix faults and make programs run better.",
+      "difficulty": 0,
+      "sources": ["utk", "pitt"]
+    },
+    {
+      "id": "t-names",
+      "type": "choice",
+      "skills": ["computing.data.file-plan"],
+      "prompt": "Four people take photos of 12 plants, once a week. Which rule for the names works best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each person picks a name they like.",
+          "feedback": "Then no one finds the photos of the others."
+        },
+        {
+          "id": "b",
+          "text": "photo1, photo2, photo3, and so on",
+          "feedback": "Which plant, and which week?"
+        },
+        {
+          "id": "c",
+          "text": "date_plant_person, such as 2027-04-12_plant07_ana"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What will you look for later?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It sorts by date, and tells the plant and the person.",
+      "difficulty": 0.5,
+      "sources": ["cornell-files"]
+    },
+    {
+      "id": "t-321",
+      "type": "choice",
+      "skills": ["computing.data.file-plan"],
+      "prompt": "Which plan keeps to the 3-2-1 rule?",
+      "options": [
+        {
+          "id": "a",
+          "text": "three folders on one laptop",
+          "feedback": "One kind of storage, in one place."
+        },
+        {
+          "id": "b",
+          "text": "laptop, external drive at home, and cloud"
+        },
+        {
+          "id": "c",
+          "text": "laptop, flash drive and a second flash drive in one bag",
+          "feedback": "Three copies on two kinds, but in one place. All of them can be lost at once."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Count copies, kinds and places.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 copies, 2 kinds of storage or more, and 1 of them elsewhere.",
+      "difficulty": 0.5,
+      "sources": ["penn", "illinois"]
+    },
+    {
+      "id": "t-share",
+      "type": "choice",
+      "skills": ["computing.data.file-plan"],
+      "prompt": "A class puts its science data online. Parents should be able to read them, and only the two editors should change them. Everyone else should stay out. What do you set?",
+      "options": [
+        {
+          "id": "a",
+          "text": "parents “can view,” editors “can edit,” no open link"
+        },
+        {
+          "id": "b",
+          "text": "one link with “can edit” for all",
+          "feedback": "Then anyone with the link can change the data."
+        },
+        {
+          "id": "c",
+          "text": "nothing, and send the file to all of them by email each day",
+          "feedback": "Then there are many copies, and no one knows the newest."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does each group need to do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each group gets just what it needs.",
+      "difficulty": 1
+    },
+    {
+      "id": "t-local-cloud",
+      "type": "choice",
+      "skills": ["computing.data.file-plan"],
+      "prompt": "What is one weak side of cloud storage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It breaks into pieces when you drop your laptop.",
+          "feedback": "The cloud is somewhere else."
+        },
+        {
+          "id": "b",
+          "text": "Only one person can use it.",
+          "feedback": "It is good for sharing."
+        },
+        {
+          "id": "c",
+          "text": "You cannot reach it without a network."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where are the files?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The files are on computers far away.",
+      "difficulty": 0,
+      "sources": ["penn"]
+    },
+    {
+      "id": "t-scale",
+      "type": "choice",
+      "skills": ["computing.data.format-trade-offs"],
+      "prompt": "A town wants one drawing of its crest for coins and for a wall. Which format fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a jpg from a phone",
+          "feedback": "On the wall, you would see squares."
+        },
+        {
+          "id": "b",
+          "text": "an svg"
+        },
+        {
+          "id": "c",
+          "text": "a wav",
+          "feedback": "That is a sound."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "It must stay sharp at any size.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is made of paths, so it stays sharp at any size.",
+      "difficulty": 0.5,
+      "sources": ["udel"]
+    },
+    {
+      "id": "t-pixels",
+      "type": "numeric",
+      "skills": ["computing.data.format-trade-offs"],
+      "prompt": "A photo is 1,500 pixels wide. How many inches wide can you print it at 300 pixels for each inch?",
+      "answer": 5,
+      "unit": "inches",
+      "hints": [
+        {
+          "text": "How many times does 300 go into 1,500?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$1{,}500 \\div 300 = 5$ inches.",
+      "difficulty": 1,
+      "sources": ["udel"]
+    },
+    {
+      "id": "t-convert",
+      "type": "choice",
+      "skills": ["computing.data.format-trade-offs"],
+      "prompt": "A radio team recorded in mp3 to save room. Now they convert the file to wav. What do they get?",
+      "options": [
+        {
+          "id": "a",
+          "text": "all the sound that was there at the start",
+          "feedback": "What was left out is gone."
+        },
+        {
+          "id": "b",
+          "text": "a smaller file with better sound",
+          "feedback": "A wav is larger, not smaller."
+        },
+        {
+          "id": "c",
+          "text": "a larger file that sounds no better"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Can a new format bring back what is gone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The wav keeps all it gets, but the mp3 had already left some out.",
+      "difficulty": 1.5,
+      "sources": ["iowa"]
+    },
+    {
+      "id": "t-combine",
+      "type": "choice",
+      "skills": ["computing.data.format-trade-offs"],
+      "prompt": "You make a report for people with many kinds of devices. It has text, photos and a chart. What do you send, and what do you keep?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I send a pdf, and keep the text, photos and table."
+        },
+        {
+          "id": "b",
+          "text": "I send the table as csv, and then I throw away the rest.",
+          "feedback": "The text and the photos would be missing."
+        },
+        {
+          "id": "c",
+          "text": "I send the pdf, and delete the parts.",
+          "feedback": "Then you could not change the chart later."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What looks the same everywhere? What do you need to change it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pdf looks the same everywhere. The parts let you change it later.",
+      "difficulty": 1
+    }
+  ]
+}
