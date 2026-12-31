@@ -37,6 +37,9 @@ it('holds the lesson open until the helper has seen enough', () => {
   session.next()
   expect(events.map(({ verb }) => verb)).toEqual(['started'])
 
+  // Nothing ticked is no try.
+  expect(session.checkHelper()).toBeUndefined()
+
   // Three of four would be enough, but one that must be there is missing.
   wait(30)
   session.tick(['names-whole', 'names-part', 'answers-question'])
@@ -47,10 +50,13 @@ it('holds the lesson open until the helper has seen enough', () => {
 
   session.tick(['names-whole', 'equal-parts', 'names-part'])
   expect(session.checkHelper()).toMatchObject({ done: true })
+  expect(session.waiting).toBe(false)
   expect(session.checkHelper()).toBeUndefined()
   session.next()
+  session.leave()
   expect(session.snapshot()).toBeUndefined()
 
+  expect(events).toHaveLength(4)
   expect(events.slice(1)).toMatchObject([
     { verb: 'answered', helper: true, object: 'your-talk', attempt: 1, score: 0.6, seconds: 30, guess: 0 },
     { verb: 'answered', helper: true, attempt: 2, score: 1 },

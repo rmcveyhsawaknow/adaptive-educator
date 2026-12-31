@@ -264,7 +264,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
       el('div', { class: 'lesson-step' }, ...drawStep(step)),
       actions(
         position > 0 && button('Back', { onPress: () => openStep(position - 1) }),
-        // The last step is not over before the helper has checked it.
+        // The check of the helper finishes the lesson.
         !session.waiting && next,
       ),
     )
@@ -310,7 +310,10 @@ export function createLessonView(options: LessonViewOptions): LessonView {
       titleOf: (id) => titleOf(steps.find((one) => one.id === id)!),
       goTo: (id) => openStep(steps.findIndex((one) => one.id === id)),
       onChange: () => onProgress?.(),
-      onDone: draw,
+      onDone(line) {
+        end(line)
+        if (narrate) narrator.play({ words: `${line} ${speakable(session.lesson.summary)}` })
+      },
       say(line) {
         narrator.stop()
         if (narrate) narrator.play({ words: line })
@@ -522,13 +525,14 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     return [box]
   }
 
-  const end = () => {
+  const end = (line?: string) => {
     clear()
     onCue?.([])
     onBoard?.(null)
     title = el('h2', { tabindex: -1 }, 'Lesson done')
     element.replaceChildren(
       title,
+      ...(line ? [note('good', line)] : []),
       ...markdown(session.lesson.summary),
       actions(
         button(exit, { kind: nextUp ? 'plain' : 'main', onPress: onExit }),

@@ -46,7 +46,8 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
         title: following.title,
         href: hrefTo({ name: following.type, course: courseId, id: following.id }),
       },
-    band: band ?? course.gradeBand,
+    // The look is only about appearance, and a child may have chosen that of an adult.
+    band: learner?.profile.ageBand ?? course.gradeBand,
     onCue: context.cue,
     onBoard: (card) => scene?.present(card && { ...card, boardOnly: true }),
     onProgress: () => save(session.snapshot()),

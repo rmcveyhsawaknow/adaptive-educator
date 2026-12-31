@@ -35,7 +35,6 @@ export interface HelperCheck {
   tries: number
   /** Time on the open try, also from an earlier sitting. */
   seconds: number
-  done: boolean
 }
 export type HelperStep = Extract<LessonStep, { type: 'helper' }>
 export type LookFor = HelperStep['lookFor'][number]
@@ -173,9 +172,9 @@ export class LessonSession {
     return this.#checks.get(this.step.id) ?? newCheck()
   }
 
-  /** The open step waits for a helper. The lesson cannot be finished before the helper has checked it. */
+  /** The open step waits for a helper, whose check finishes the lesson. */
   get waiting(): boolean {
-    return this.step.type === 'helper' && !this.#helper?.done
+    return this.step.type === 'helper' && !this.#over
   }
 
   /** How the task for a helper stands. */
@@ -188,12 +187,15 @@ export class LessonSession {
     if (this.#helper && this.waiting) this.#helper = { ...this.#helper, seen: [...seen] }
   }
 
-  /** The helper is through with the list. Returns what is missing, or undefined on another step. */
+  /**
+   * The helper is through with the list. Returns what is missing. When that is enough, the lesson is done. Undefined
+   * when nothing was ticked, because that is no try yet.
+   */
   checkHelper(): { done: boolean; missing: LookFor[] } | undefined {
     const { step } = this
-    if (step.type !== 'helper' || !this.waiting) return undefined
+    if (step.type !== 'helper' || !this.waiting || !this.#helper?.seen.length) return undefined
     this.#tick()
-    const { seen, tries, seconds } = this.#helper!
+    const { seen, tries, seconds } = this.#helper
     const { lookFor, enough = lookFor.length, skills, difficulty } = step
     const missing = lookFor.filter(({ id }) => !seen.includes(id))
     const done = seen.length >= enough && !missing.some(({ must }) => must)
@@ -215,7 +217,8 @@ export class LessonSession {
       helper: true,
     })
     // The next try starts with an empty list, or old ticks would pass for new ones.
-    this.#helper = { step: step.id, seen: done ? seen : [], tries: tries + 1, seconds: 0, done }
+    this.#helper = { step: step.id, seen: [], tries: tries + 1, seconds: 0 }
+    if (done) this.#finish()
     return { done, missing }
   }
 
@@ -248,7 +251,7 @@ export class LessonSession {
   /** Goes on. Passing a check without trying it is recorded, and never counts against the learner. */
   next(): void {
     const { step } = this
-    if (this.waiting) return
+    if (this.#over || this.waiting) return
     this.#tick()
     if (step.type === 'check' && !this.check.settled && this.check.misses === 0) {
       if (!this.#passed.has(step.id))
@@ -343,8 +346,7 @@ export class LessonSession {
   #prepare() {
     const { step } = this
     const { coach } = this.#options
-    if (step.type === 'helper')
-      this.#helper ??= { step: step.id, seen: [], tries: 0, seconds: 0, done: false }
+    if (step.type === 'helper') this.#helper ??= { step: step.id, seen: [], tries: 0, seconds: 0 }
     if (step.type !== 'check' || !coach || step.item.type === 'task' || this.#checks.has(step.id)) return
     const { item, change, hint } = coach.choose(step.item, step.others ?? [])
     this.#change({ item: item.id, ...(hint && { hints: 1, given: 1 }) })

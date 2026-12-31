@@ -98,7 +98,7 @@ Some things need a person to judge: giving a talk, taking part in a discussion, 
 - Begin each point with what the learner did, in the past: "Said that the parts are equal".
 - Lead each point back to the step that teaches it.
 - Never ask for a stranger, a recording, a message or a name.
-- The course is not finished before the helper has checked it, so keep the assessment out of that lesson. A learner without a helper can do everything else first.
+- The course is not finished before the helper has checked it, so give it a lesson of its own. The plan of the day prefers other lessons on the same skill. A learner without a helper can do everything else first.
 
 ## Labs
 

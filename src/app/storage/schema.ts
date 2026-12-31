@@ -403,9 +403,7 @@ export const bookmarkSchema = z.strictObject({
           readAloud: z.optional(z.boolean()),
         }),
       ),
-      helper: z.optional(
-        z.strictObject({ step: id, seen: idList, tries: count, seconds, done: z.boolean() }),
-      ),
+      helper: z.optional(z.strictObject({ step: id, seen: idList, tries: count, seconds })),
       noOffers: z.optional(z.boolean()),
       run: z.optional(z.strictObject({ misses: count, streak: count })),
     }),

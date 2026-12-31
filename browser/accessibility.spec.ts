@@ -126,6 +126,7 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
     async (page) => {
       await press(page, 'Next', 2)
       await press(page, 'My helper is here')
+      await page.getByRole('checkbox').first().press('Space')
       await press(page, 'That is all I saw')
     },
   ],

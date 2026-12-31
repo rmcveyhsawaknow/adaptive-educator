@@ -37,9 +37,9 @@ export interface HelperViewOptions {
   /** Opens an earlier step of the lesson. */
   goTo: (step: string) => void
   onChange: () => void
-  /** The helper has seen enough, so the lesson can be finished. */
-  onDone: () => void
-  /** Says a line, when the learner has things read aloud. */
+  /** The helper has seen enough, so the lesson is done. */
+  onDone: (line: string) => void
+  /** Says what is new on the page, when the learner has things read aloud. */
   say: (line: string) => void
   onExit: () => void
 }
@@ -55,7 +55,10 @@ export function helperView(options: HelperViewOptions): { element: HTMLElement; 
   const show = (said: string, focus: HTMLElement | undefined, ...children: Child[]) => {
     words = said
     element.replaceChildren(...children.filter((child) => child instanceof Node))
-    focus?.focus()
+    // The first page is read with the step.
+    if (!focus) return
+    focus.focus()
+    say(said)
   }
 
   const task = (moved = false) => {
@@ -77,30 +80,35 @@ export function helperView(options: HelperViewOptions): { element: HTMLElement; 
     const head = el('h3', { tabindex: -1 }, 'For the helper')
     const lines = [
       'Watch, listen or read. Tick only what you saw or heard yourself. An honest gap helps more than a kind tick.',
+      enough === lookFor.length
+        ? 'The task is done when you saw or heard all of them.'
+        : `The task is done with ${enough} of ${lookFor.length}${lookFor.some(({ must }) => must) ? ', if those marked “needed” are among them' : ''}.`,
       'Only the ticks are saved, on this device.',
     ]
+    const nameOf = ({ text, must }: LookFor) =>
+      must && enough < lookFor.length ? `${text} (needed)` : text
+    const through = button('That is all I saw', { kind: 'main', onPress: check })
+    through.disabled = !session.helper?.seen.length
     show(
-      ['For the helper.', ...lines, ...lookFor.map(({ text }) => speakableLine(text))].join(' '),
+      ['For the helper.', ...lines, ...lookFor.map((one) => speakableLine(nameOf(one)))].join(' '),
       head,
       head,
       ...lines.map((line) => el('p', {}, line)),
       choices(
         'What did you see or hear?',
-        lookFor.map(({ id, text }) => ({ value: id, label: text })),
+        lookFor.map((one) => ({ value: one.id, label: nameOf(one) })),
         {
           several: true,
           columns: 1,
           chosen: session.helper?.seen,
           onChange(seen) {
             session.tick(seen)
+            through.disabled = !seen.length
             onChange()
           },
         },
       ),
-      actions(
-        button('Read the task again', { onPress: () => task(true) }),
-        button('That is all I saw', { kind: 'main', onPress: check }),
-      ),
+      actions(button('Read the task again', { onPress: () => task(true) }), through),
     )
   }
 
@@ -108,10 +116,9 @@ export function helperView(options: HelperViewOptions): { element: HTMLElement; 
     const result = session.checkHelper()
     if (!result) return
     onChange()
-    if (result.done) {
-      onDone()
-      say(doneLine())
-    } else again(result.missing)
+    if (result.done)
+      onDone(`Done. Your helper saw ${lookFor.length - result.missing.length} of ${lookFor.length}.`)
+    else again(result.missing)
   }
 
   const again = (missing: readonly LookFor[]) => {
@@ -145,22 +152,8 @@ export function helperView(options: HelperViewOptions): { element: HTMLElement; 
         later(),
       ),
     )
-    say(line)
   }
 
-  const doneLine = () =>
-    `Done. Your helper saw ${session.helper?.seen.length ?? enough} of ${lookFor.length}.`
-  const done = () => {
-    const seen = new Set(session.helper?.seen)
-    show(
-      doneLine(),
-      undefined,
-      note('good', doneLine()),
-      el('ul', {}, ...lookFor.filter(({ id }) => seen.has(id)).map(({ text }) => el('li', {}, text))),
-    )
-  }
-
-  if (session.waiting) task()
-  else done()
+  task()
   return { element, words: () => words }
 }

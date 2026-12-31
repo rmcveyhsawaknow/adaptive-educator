@@ -625,9 +625,10 @@ test('a helper checks a task from a list, and the lesson stays open until then',
   await page.getByRole('link', { name: /Tell someone about fourths.*You need a helper/ }).click()
   await expect(title(page)).toHaveText('Tell your helper')
 
-  // The helper ticks with the keyboard. One point that must be there is missing
+  // Nothing ticked is no try. The helper ticks with the keyboard. One point that must be there is missing
   await press('My helper is here')
   await expect(page.getByRole('heading', { name: 'For the helper' })).toBeFocused()
+  await expect(page.getByRole('button', { name: 'That is all I saw' })).toBeDisabled()
   const tick = (name: RegExp) => page.getByRole('checkbox', { name }).press('Space')
   await tick(/what the whole is/)
   await tick(/one fourth/)
@@ -645,9 +646,8 @@ test('a helper checks a task from a list, and the lesson stays open until then',
   await tick(/parts are equal/)
   await tick(/one fourth/)
   await press('That is all I saw')
-  await expect(page.getByText('Done. Your helper saw 3 of 4.')).toBeVisible()
-  await finish.press('Enter')
   await expect(title(page)).toHaveText('Lesson done')
+  await expect(page.getByText('Done. Your helper saw 3 of 4.')).toBeVisible()
   await expect
     .poll(async () => (await recorded(page)).map(({ verb }) => verb), ON_A_BUSY_MACHINE)
     .toEqual(['started', 'left', 'answered', 'answered', 'completed'])
