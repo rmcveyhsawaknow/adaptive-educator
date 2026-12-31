@@ -5,7 +5,7 @@
   "summary": "Fix sentences that are too short or run together.",
   "skills": ["ela.language.sentence-building"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "steps": [
     {
       "id": "hook",
@@ -158,6 +158,78 @@
           "difficulty": -0.1
         }
       ]
+    },
+    {
+      "id": "try-mend",
+      "type": "check",
+      "title": "Mend a piece",
+      "item": {
+        "id": "mend-piece",
+        "type": "choice",
+        "skills": ["ela.language.sentence-building"],
+        "prompt": "“Because the soup was too hot.” Which one makes a **whole** sentence out of it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because the soup was too hot for me.",
+            "feedback": "You still wait. What did you do?"
+          },
+          {
+            "id": "b",
+            "text": "Because the soup was too hot, I waited."
+          },
+          {
+            "id": "c",
+            "text": "Because the soup, too hot.",
+            "feedback": "Who does what here?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "“Because” makes you wait for more. Which one tells you more?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Now you know what happened: “I waited” is the main part.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-mend-two",
+      "type": "check",
+      "title": "Mend a run-on",
+      "item": {
+        "id": "mend-run-on",
+        "type": "choice",
+        "skills": ["ela.language.sentence-building"],
+        "prompt": "“The phone rang nobody picked it up.” Which one mends the run-on?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The phone rang, nobody picked it up.",
+            "feedback": "A comma alone is not enough."
+          },
+          {
+            "id": "b",
+            "text": "The phone rang nobody, picked it up.",
+            "feedback": "Where does the first sentence end?"
+          },
+          {
+            "id": "c",
+            "text": "The phone rang, but nobody picked it up."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Find the two whole sentences. What can stand between them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A comma and “but” join two whole sentences. “But” fits, since you would think that someone picks it up.",
+        "difficulty": -0.5
+      }
     },
     {
       "id": "why",

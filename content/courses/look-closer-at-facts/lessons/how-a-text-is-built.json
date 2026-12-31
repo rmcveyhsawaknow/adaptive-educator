@@ -5,7 +5,7 @@
   "summary": "Find the plan of a text, compare two plans, and find facts fast.",
   "skills": ["ela.informational.compare-structures"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -189,6 +189,114 @@
           "difficulty": -0.1
         }
       ]
+    },
+    {
+      "id": "try-page",
+      "type": "check",
+      "title": "Use the page",
+      "item": {
+        "id": "use-the-page",
+        "type": "match",
+        "skills": ["ela.informational.compare-structures"],
+        "prompt": "You are on the web page “Lights by the sea.” Look at the picture again if you need to. What do you use?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "You want to read about how a lamp works.",
+            "right": "the blue link"
+          },
+          {
+            "id": "b",
+            "left": "You want one extra fact beside the text.",
+            "right": "the sidebar"
+          },
+          {
+            "id": "c",
+            "left": "You want to find all pages about storms.",
+            "right": "the search box"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one takes you to another page?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A link takes you to another page. A sidebar has extra facts. The search box looks for a key word.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-compare-plans",
+      "type": "check",
+      "title": "Compare two plans",
+      "item": {
+        "id": "plans-differ",
+        "type": "choice",
+        "skills": ["ela.informational.compare-structures"],
+        "prompt": "**Text 1.** “In March, the storks come back. In April, they lay eggs. In July, the young ones learn to fly.”\n\n**Text 2.** “Storks had no place to nest, because old trees were cut down. So people put up poles with a wheel on top.”\n\nHow do the plans differ?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both go from month to month.",
+            "feedback": "Are there months in text 2?"
+          },
+          {
+            "id": "b",
+            "text": "Text 1 tells of a problem and its solution, and text 2 goes in time order.",
+            "feedback": "Look for the months."
+          },
+          {
+            "id": "c",
+            "text": "Text 1 goes in time order, and text 2 tells of a problem and its solution."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which text has months? Which one begins with trouble?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The months show time order. No place to nest is the problem, and the poles are the solution.",
+        "difficulty": -0.4
+      }
+    },
+    {
+      "id": "try-same-facts",
+      "type": "check",
+      "title": "What does the plan do for you?",
+      "item": {
+        "id": "plans-do",
+        "type": "choice",
+        "skills": ["ela.informational.compare-structures"],
+        "prompt": "Look at the two texts on storks again. You want to know **why** people put up poles. Which text helps you, and what in its plan helps?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Text 2, since it gives a problem and then what people did about it"
+          },
+          {
+            "id": "b",
+            "text": "Text 1, since it goes from month to month",
+            "feedback": "Does it say anything about poles?"
+          },
+          {
+            "id": "c",
+            "text": "Text 1, since it is about young storks",
+            "feedback": "Are the poles in that text?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which text names the trouble?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A text with a problem and a solution tells you why something was done.",
+        "difficulty": -0.2
+      }
     },
     {
       "id": "why",

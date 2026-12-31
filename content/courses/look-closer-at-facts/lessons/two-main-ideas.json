@@ -5,7 +5,7 @@
   "summary": "Find two main ideas in a longer text, and sum it up.",
   "skills": ["ela.informational.main-ideas-summary"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "place": {
     "bay": "desk"
   },
@@ -206,6 +206,80 @@
           "sources": ["nps-move", "nps-faq"]
         }
       ]
+    },
+    {
+      "id": "try-sum",
+      "type": "check",
+      "title": "Sum it up",
+      "item": {
+        "id": "sum-up-school",
+        "type": "choice",
+        "skills": ["ela.informational.main-ideas-summary"],
+        "prompt": "“The school in Lund had no field to play on. For years, the children played in the parking lot between the cars. Last spring, the class of Ms. Berg counted the cars. Half of the lot was always empty! They drew a plan and showed it to the town. Now half of the lot is grass.” Who sums it up best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The children had no place to play. Then they showed that half of the parking lot was not needed, and it became a field."
+          },
+          {
+            "id": "b",
+            "text": "The class of Ms. Berg counted cars in spring. Half of the lot was empty.",
+            "feedback": "That is one step. What was the trouble, and how did it end?"
+          },
+          {
+            "id": "c",
+            "text": "I think it is great that children can change a town, and more schools should do that.",
+            "feedback": "That is what someone thinks about it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What was the trouble? What came of it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It has both main ideas, the trouble and the answer, and it leaves out the small details.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-build-sum",
+      "type": "check",
+      "title": "Build a summary",
+      "item": {
+        "id": "build-sum",
+        "type": "order",
+        "skills": ["ela.informational.main-ideas-summary"],
+        "prompt": "Build a summary of “The tower that moved.” Put it in order. Look back at the text if you need to.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "The sea came closer to the lighthouse year by year."
+          },
+          {
+            "id": "b",
+            "text": "People had to choose between a wall and a move."
+          },
+          {
+            "id": "c",
+            "text": "Workers lifted the tower and pushed it, bit by bit."
+          },
+          {
+            "id": "d",
+            "text": "Now it stands far from the sea again."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What was the danger?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the danger, then the choice, then the move, and last how it stands now.",
+        "sources": ["nps-move", "nps-faq"],
+        "difficulty": -0.4
+      }
     },
     {
       "id": "why",
