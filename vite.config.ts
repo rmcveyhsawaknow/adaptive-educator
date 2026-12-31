@@ -102,6 +102,11 @@ export default defineConfig(({ mode }) => ({
                   { name: 'three', test: /node_modules\/three\/(?!examples)/ },
                   // Several models of the work table need these. On their own, they do not bring the whole table along.
                   {
+                    name: 'signs',
+                    test: /src\/env\/equipment\/(plate|sign|writing)\.ts$/,
+                    includeDependenciesRecursively: false,
+                  },
+                  {
                     name: 'arranging',
                     test: /src\/env\/equipment\/(arranging|museum-table)\.ts$/,
                     includeDependenciesRecursively: false,

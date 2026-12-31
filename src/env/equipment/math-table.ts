@@ -2,6 +2,7 @@ import type { Thing, World } from '../interaction/world'
 import { GRAPHS, plot } from './graph'
 import { lineOf, MOST_MARKS, number, tidy, written } from './numbers'
 import type { Catalog, Values } from './outfit'
+import { PROTRACTOR, PROTRACTORS, rayAt } from './protractor'
 
 // Things for counting, measuring and algebra at the work table. No three.js here. `math-models.ts` draws them.
 
@@ -192,11 +193,13 @@ export const MATH_TABLE = {
   },
   ...solids,
   ...GRAPHS,
+  ...PROTRACTORS,
 } satisfies Catalog as Catalog
 
 /** What one bag in the balance weighs. */
 export const bagOf = ({ bag = 3 }: Values = {}): number => bag
 
+const sentence = (words: string) => `${words[0]!.toUpperCase()}${words.slice(1)}`
 const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`
 
 /** Keeps what checks can read, and says what a person would see. */
@@ -274,13 +277,16 @@ export function simulateMath(world: World): void {
   }
   for (const thing of things) update(thing)
   world.addEffect(({ action, target }) => {
-    if (['inspect', 'travel'].includes(action)) return
+    if (action === 'travel') return
+    const sheet = things.find(({ id, equipment }) => id === target && equipment === PROTRACTOR)
+    if (sheet) return { message: `The red ray is ${rayAt(read(target, 'angle'), sheet.values)}.` }
+    if (action === 'inspect') return
     for (const thing of things) update(thing)
     // The pans move by themselves, so the learner hears what they do.
     const { equipment } = world.stations.some(({ id }) => id === target) ? {} : world.thing(target)
     if (action !== 'set') return
     const note = equipment === 'graph-board' ? world.noteOf(target) : ''
-    if (note) return { message: `${note[0]!.toUpperCase()}${note.slice(1)}.` }
+    if (note) return { message: `${sentence(note)}.` }
     if (equipment !== 'pan-balance') return
     const tilt = tiltOf(world, world.thing(target))
     return {

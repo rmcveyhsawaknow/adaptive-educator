@@ -14,7 +14,14 @@ const LASTING: ReadonlySet<LabAction> = new Set(['wear', 'switch-on', 'switch-of
 const ROWS: ReadonlySet<string> = new Set(['row', 'timeline', 'gallery-wall'])
 
 /** What is set on these is a drawing or a row, which has to be right as a whole at the end. */
-const DRAWN: ReadonlySet<string> = new Set(['bar-chart', 'graph-board', 'tile-grid', 'grid-board', ...ROWS])
+const DRAWN: ReadonlySet<string> = new Set([
+  'bar-chart',
+  'graph-board',
+  'protractor-board',
+  'tile-grid',
+  'grid-board',
+  ...ROWS,
+])
 
 /** Deeds that take something from where it lies. */
 const MOVES: ReadonlySet<LabAction> = new Set(['pick-up', 'disconnect', 'place', 'connect', 'wear'])
