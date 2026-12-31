@@ -9,6 +9,7 @@ Written on 2026-12-31 for the 50 states and Washington, D.C. ([#356](https://git
 - **Checks:** In 201 courses nobody can pass the final check with every question on one skill wrong. In 2 it is still possible.
 - **Standards:** Of 1653 standards and parts that the courses name, 702 are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
 - **States:** In the middle state the published courses cover 31 percent of the codes for Math in full and 51 percent in part, 19 percent of the codes for English in full and 41 percent in part, 33 percent of the codes for Science in full and 52 percent in part, 3 percent of the codes for Social studies in full and 33 percent in part. A code that is covered in part still needs other teaching.
+- **What is left:** [One page](gaps.md) lists every standard of every state that is not covered in full yet, and why.
 - **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
 
 ## What states ask for
@@ -31,11 +32,13 @@ Washington, D.C. counts as a state here.
 
 The pages of the groups say what was found and which issues hold the work. For the trades, most states have no academic test, so 41 career programs of four states were compared instead.
 
+These courses were changed after their result, so they are not counted for any state: `conduit-and-the-code`, `electrical-work-after-the-first-circuit`, `plan-and-wire-a-room`, `sinks-toilets-water-heaters`, `wire-a-light`.
+
 ## Every state
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. All grades together. **Do not rank states by these numbers.** States cut their standards into pieces of different size, and some list every elective.
 
-### With all 203 evaluated courses
+### With all 198 evaluated courses
 
 | State                                | Math              | English           | Science          | Social studies   |
 | ------------------------------------ | ----------------- | ----------------- | ---------------- | ---------------- |
@@ -91,7 +94,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | [Wisconsin](states/wi.md)            | 139 + 221 of 384  | 75 + 296 of 668   | 0 + 109 of 493   | 16 + 159 of 254  |
 | [Wyoming](states/wy.md)              | 83 + 193 of 358   | 250 + 403 of 987  | 29 + 57 of 87    | 2 + 78 of 125    |
 
-### Today, with the 203 published courses
+### Today, with the 198 published courses
 
 | State                                | Math              | English           | Science          | Social studies   |
 | ------------------------------------ | ----------------- | ----------------- | ---------------- | ---------------- |

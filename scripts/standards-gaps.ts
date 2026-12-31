@@ -1,0 +1,370 @@
+// The ledger of every state standard: what the courses reach of it, and why it is not covered in full.
+//   npm run standards:gaps              writes docs/quality/state-alignment/gaps/ and gaps.md
+//   npm run standards:gaps -- de        prints the open standards of Delaware
+//   npm run standards:gaps -- de math 4 prints one subject, or one subject and grade
+// The meaning of each status is in docs/quality/state-alignment.md.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { format } from 'prettier'
+import { AREA_NAMES } from '../src/app/screens/states/words.ts'
+import { STATES, type StateCode } from '../src/schema/state-names.ts'
+import type { Crosswalk } from './build-crosswalk.ts'
+import { evaluatedCourses, readLinks } from './build-coverage.ts'
+import {
+  groupsOf,
+  markOfWay,
+  RANK,
+  reachedBy,
+  waysOf,
+  type Mark,
+  type ReachedBy,
+  type ReadLinks,
+  type Subject,
+  type SubjectLinks,
+  type Way,
+} from './state-links.ts'
+
+const ROOT = join(import.meta.dirname, '..')
+const FOLDER = join(ROOT, 'docs/quality/state-alignment')
+const GAPS = join(FOLDER, 'gaps')
+const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
+
+/** Every status, with what closes it. */
+export const STATUSES = {
+  full: 'Covered in the app alone',
+  'full-helper': 'Covered with a task that a helper checks',
+  deepen: 'A course covers a part of it. Deepen the course',
+  'state-adds': 'The course is complete, but this state asks for more',
+  both: 'The course covers a part, and this state asks for more',
+  'no-course': 'Linked, but no published course teaches it',
+  unlinked: 'Nobody has read and linked it yet',
+  'state-only': 'Read, and only this state asks for it',
+  repeated: 'The state uses this code for several standards',
+  out: 'Left the count, with a reason',
+} as const
+export type Status = keyof typeof STATUSES
+const ORDER = Object.keys(STATUSES) as Status[]
+
+export interface Row {
+  code: string
+  status: Status
+  /** The shared standards that cover it together, on the way with the least work left. */
+  shared: string[]
+  /** The state asks for more than these. */
+  adds?: true
+  /** The reason why it left the count. */
+  reason?: string
+}
+export interface LedgerGroup {
+  grades: number[]
+  rows: Row[]
+}
+export type Ledger = Partial<Record<Subject, LedgerGroup[]>>
+/** Standards that left the count (docs/quality/state-alignment/out.json), with the reason that the page shows. */
+export type Out = Partial<Record<StateCode, Partial<Record<Subject, Record<string, string>>>>>
+
+const done = (mark: Mark | undefined) => mark !== undefined && RANK[mark] >= RANK.helper
+
+/** The status that one way gives, when it does not cover the standard. */
+function statusOfWay(way: Way, reached: ReachedBy): Status {
+  const marks = way.shared.map((key) => reached.get(key)?.mark)
+  if (marks.every((mark) => mark === undefined || mark === 'missing')) return 'no-course'
+  if (marks.every(done)) return 'state-adds'
+  return way.level === 'part' ? 'both' : 'deepen'
+}
+/** Of several ways, the one with the least work left stands. A deeper course helps every state, so it comes first. */
+const LEAST_WORK: Status[] = ['deepen', 'state-adds', 'both', 'no-course']
+
+export function rowOf(code: string, ways: readonly Way[], reached: ReachedBy, repeated: boolean): Row {
+  if (ways.length === 0) return { code, status: 'unlinked', shared: [] }
+  const covering = ways
+    .map((way) => ({ way, mark: markOfWay(way, reached) }))
+    .filter(({ way, mark }) => way.level === 'same' && done(mark))
+    .sort((a, b) => RANK[b.mark!] - RANK[a.mark!])[0]
+  if (covering) {
+    const status = repeated ? 'repeated' : covering.mark === 'covered' ? 'full' : 'full-helper'
+    return { code, status, shared: covering.way.shared }
+  }
+  const work = ({ way, status }: { way: Way; status: Status }) =>
+    LEAST_WORK.indexOf(status) * 2 + Number(way.level === 'part')
+  const [{ way, status }] = ways
+    .map((way) => ({ way, status: statusOfWay(way, reached) }))
+    .sort((a, b) => work(a) - work(b)) as [{ way: Way; status: Status }]
+  return { code, status, shared: way.shared, ...(way.level === 'part' && { adds: true as const }) }
+}
+
+export function ledgerOf(
+  crosswalk: Crosswalk,
+  reached: ReachedBy,
+  read: readonly ReadLinks[] = [],
+  out: Out = {},
+): Ledger {
+  return Object.fromEntries(
+    (Object.entries(crosswalk.subjects) as [Subject, SubjectLinks][]).map(([subject, links]) => {
+      const ways = waysOf(crosswalk.id, links, read)
+      const reasons = out[crosswalk.id]?.[subject] ?? {}
+      const groups = groupsOf(links)
+        .filter(({ own }) => own.length > 0)
+        .map(({ grades, own, repeated }) => ({
+          grades,
+          rows: own.map((code): Row => {
+            const reason = Object.hasOwn(reasons, code) ? reasons[code] : undefined
+            if (reason) return { code, status: 'out', shared: [], reason }
+            return rowOf(code, ways.get(code) ?? [], reached, repeated.includes(code))
+          }),
+        }))
+      return [subject, groups]
+    }),
+  )
+}
+
+export type Counts = Partial<Record<Status, number>>
+export const countOf = (groups: readonly LedgerGroup[]): Counts => {
+  const counts: Counts = {}
+  for (const { status } of groups.flatMap(({ rows }) => rows)) counts[status] = (counts[status] ?? 0) + 1
+  return Object.fromEntries(ORDER.flatMap((status) => (counts[status] ? [[status, counts[status]]] : [])))
+}
+
+const crosswalkOf = (state: StateCode): Crosswalk => json(join(FOLDER, `crosswalk/${state}.json`))
+export const outOfCount = (): Out => {
+  const path = join(FOLDER, 'out.json')
+  return existsSync(path) ? json(path) : {}
+}
+export const STATE_CODES = Object.keys(STATES) as StateCode[]
+
+/** The ledger of every state with the published courses of today. */
+export function allLedgers(): { reached: ReachedBy; ledgers: Map<StateCode, Ledger> } {
+  const reached = reachedBy(evaluatedCourses())
+  const read = readLinks()
+  const out = outOfCount()
+  const ledgers = new Map(
+    STATE_CODES.map((state) => [state, ledgerOf(crosswalkOf(state), reached, read, out)]),
+  )
+  return { reached, ledgers }
+}
+
+/** `4.NF.A.1` or `4.NF.A.1 + 4.NF.A.2 + more`, where "more" is what the state adds. */
+export const wordsOf = ({ shared, adds, reason }: Row, main?: string): string =>
+  reason ??
+  [
+    ...shared.map((key) => (main && key.startsWith(`${main} `) ? key.slice(main.length + 1) : key)),
+    ...(adds ? ['more'] : []),
+  ].join(' + ')
+
+/** The file of one state: its codes by grade and status, with the shared standards behind each. */
+export const fileOf = ({ id, subjects }: Crosswalk, ledger: Ledger) => ({
+  id,
+  subjects: Object.fromEntries(
+    (Object.entries(ledger) as [Subject, LedgerGroup[]][]).map(([subject, groups]) => {
+      const { shared } = subjects[subject]!
+      const listed = groups.map(({ grades, rows }) => ({
+        grades,
+        ...Object.fromEntries(
+          ORDER.flatMap((status): [Status, string[] | Record<string, string>][] => {
+            const mine = rows.filter((row) => row.status === status)
+            if (mine.length === 0) return []
+            if (status === 'full' || status === 'unlinked') return [[status, mine.map(({ code }) => code)]]
+            return [[status, Object.fromEntries(mine.map((row) => [row.code, wordsOf(row, shared)]))]]
+          }),
+        ),
+      }))
+      const total = groups.reduce((sum, { rows }) => sum + rows.length, 0)
+      return [subject, { shared, total, counts: countOf(groups), grades: listed }]
+    }),
+  ),
+})
+
+/** The work the other way round: a shared standard that is not covered, and what covering it would do. */
+export interface Work {
+  shared: string
+  now: 'part' | 'nothing'
+  courses: string[]
+  /** State standards that would be covered at once, and the number of states they belong to. */
+  closes: number
+  states: number
+  /** State standards that need this and something else. */
+  helps: number
+}
+export function workOf(ledgers: ReadonlyMap<StateCode, Ledger>, reached: ReachedBy): Work[] {
+  const work = new Map<string, { closes: number; helps: number; states: Set<StateCode> }>()
+  for (const [state, ledger] of ledgers)
+    for (const { status, shared, adds } of Object.values(ledger).flatMap((groups) =>
+      groups.flatMap(({ rows }) => rows),
+    )) {
+      if (status !== 'deepen' && status !== 'both' && status !== 'no-course') continue
+      const open = shared.filter((key) => !done(reached.get(key)?.mark))
+      for (const key of open) {
+        const entry = work.get(key) ?? { closes: 0, helps: 0, states: new Set() }
+        if (open.length === 1 && !adds) {
+          entry.closes++
+          entry.states.add(state)
+        } else entry.helps++
+        work.set(key, entry)
+      }
+    }
+  return [...work]
+    .map(([shared, { closes, helps, states }]): Work => {
+      const courses = [...(reached.get(shared)?.courses ?? [])].sort()
+      return {
+        shared,
+        now: courses.length > 0 ? 'part' : 'nothing',
+        courses,
+        closes,
+        states: states.size,
+        helps,
+      }
+    })
+    .sort(
+      (a, b) =>
+        b.closes - a.closes ||
+        b.helps - a.helps ||
+        a.shared.localeCompare(b.shared, 'en', { numeric: true }),
+    )
+}
+
+const number = (value: number) => value.toLocaleString('en-US')
+const share = (value: number, total: number) => {
+  const percent = (100 * value) / total
+  return percent > 0 && percent < 1 ? 'under 1%' : `${Math.round(percent)}%`
+}
+const table = (head: string[], rows: string[][]) =>
+  [head, head.map(() => '---'), ...rows].map((row) => `| ${row.join(' | ')} |`).join('\n')
+
+/** The page with the sums and the widest work. */
+export function summaryOf(ledgers: ReadonlyMap<StateCode, Ledger>, work: readonly Work[]): string {
+  const groupsIn = (subject: Subject) => [...ledgers.values()].flatMap((ledger) => ledger[subject] ?? [])
+  const subjects = ['math', 'ela', 'science', 'social-studies'] as const satisfies readonly Subject[]
+  const all = countOf(subjects.flatMap(groupsIn))
+  const totalOf = (counts: Counts) => Object.values(counts).reduce((sum, count) => sum + count, 0)
+  const bySubject = subjects.map((subject) => countOf(groupsIn(subject)))
+  const states = [...ledgers].map(([state, ledger]) => {
+    const counts = countOf(Object.values(ledger).flat())
+    return { state, counts, total: totalOf(counts) }
+  })
+  const covered = ({ full = 0, 'full-helper': helper = 0 }: Counts) => full + helper
+  return `# What is left to 100 percent
+
+Every standard of every state in math, English, science and social studies has one status here. \`npm run standards:gaps\` writes this page and [the list of each state](gaps/) from the evaluations and the links, so do not edit them. What each status means, and what counts, is in [the guide](../state-alignment.md#what-counts-toward-100-percent). The count is our own. No state has approved it.
+
+## All states together
+
+${table(
+  ['Status', 'What it means', ...subjects.map((subject) => AREA_NAMES[subject]), 'All', 'Share'],
+  [
+    ...ORDER.filter((status) => all[status]).map((status) => [
+      `\`${status}\``,
+      STATUSES[status],
+      ...bySubject.map((counts) => number(counts[status] ?? 0)),
+      number(all[status]!),
+      share(all[status]!, totalOf(all)),
+    ]),
+    ['All', '', ...bySubject.map((counts) => number(totalOf(counts))), number(totalOf(all)), '100%'],
+  ],
+)}
+
+## The widest work
+
+Covering one of these shared standards in full closes the most state standards at once. The whole list is in [work.json](gaps/work.json).
+
+${table(
+  ['Shared standard', 'Now', 'Courses', 'Closes', 'States'],
+  work
+    .slice(0, 40)
+    .map(({ shared, now, courses, closes, states }) => [
+      shared,
+      now === 'part' ? 'In part' : 'No course',
+      courses.join(', ') || 'None',
+      number(closes),
+      `${states}`,
+    ]),
+)}
+
+## Every state
+
+Do not rank states by these numbers. States cut their standards into pieces of different size.
+
+${table(
+  [
+    'State',
+    'Standards',
+    'Covered',
+    'Course in part',
+    'State asks for more',
+    'Both',
+    'No course',
+    'Not read yet',
+    'Other',
+  ],
+  states.map(({ state, counts, total }) => {
+    const { deepen = 0, 'state-adds': adds = 0, both = 0, 'no-course': none = 0, unlinked = 0 } = counts
+    const rest = total - covered(counts) - deepen - adds - both - none - unlinked
+    return [
+      `[${STATES[state]}](gaps/${state}.json)`,
+      number(total),
+      `${number(covered(counts))} (${share(covered(counts), total)})`,
+      ...[deepen, adds, both, none, unlinked, rest].map(number),
+    ]
+  }),
+)}
+`
+}
+
+/** The open rows of one state, for a person or a team that wants to close them. */
+export function listOf(ledger: Ledger, reached: ReachedBy, subject?: string, grade?: number): string[] {
+  const name = (grades: readonly number[]) => grades.map((one) => (one === 0 ? 'K' : one)).join(', ')
+  return (Object.entries(ledger) as [Subject, LedgerGroup[]][])
+    .filter(([id]) => !subject || id === subject)
+    .flatMap(([id, groups]) => [
+      '',
+      `${AREA_NAMES[id]}: ${Object.entries(countOf(groups))
+        .map(([status, count]) => `${count} ${status}`)
+        .join(', ')}`,
+      ...groups
+        .filter(({ grades }) => grade === undefined || grades.includes(grade))
+        .flatMap(({ grades, rows }) => {
+          const open = rows.filter(({ status }) => status !== 'full' && status !== 'full-helper')
+          if (open.length === 0) return []
+          return [
+            `  Grade ${name(grades)}: ${open.length} of ${rows.length} open`,
+            ...open.map((row) => {
+              const courses = [
+                ...new Set(row.shared.flatMap((key) => [...(reached.get(key)?.courses ?? [])])),
+              ]
+              const why = [wordsOf(row), courses.join(', ')].filter(Boolean).join(' | ')
+              return `    ${row.status.padEnd(11)} ${row.code}${why && `  ${why}`}`
+            }),
+          ]
+        }),
+    ])
+}
+
+const pretty = (value: unknown) => format(JSON.stringify(value), { parser: 'json', printWidth: 108 })
+
+/** Every file of the ledger, by its path in docs/quality/state-alignment. */
+export async function ledgerFiles(): Promise<Map<string, string>> {
+  const { reached, ledgers } = allLedgers()
+  const work = workOf(ledgers, reached)
+  const files = new Map<string, string>()
+  for (const [state, ledger] of ledgers)
+    files.set(`gaps/${state}.json`, await pretty(fileOf(crosswalkOf(state), ledger)))
+  files.set('gaps/work.json', await pretty(work))
+  files.set('gaps.md', await format(summaryOf(ledgers, work), { parser: 'markdown', printWidth: 108 }))
+  return files
+}
+
+export async function writeLedger(): Promise<number> {
+  mkdirSync(GAPS, { recursive: true })
+  const files = await ledgerFiles()
+  for (const [path, text] of files) writeFileSync(join(FOLDER, path), text)
+  return STATE_CODES.length
+}
+
+if (import.meta.main) {
+  const [state, subject, grade] = process.argv.slice(2)
+  if (state) {
+    if (!STATE_CODES.includes(state as StateCode)) throw new Error(`"${state}" is not a state, such as tx`)
+    const { reached, ledgers } = allLedgers()
+    const asked = grade === undefined ? undefined : grade === 'K' ? 0 : Number(grade)
+    console.log(listOf(ledgers.get(state as StateCode)!, reached, subject, asked).join('\n'))
+  } else console.log(`Wrote the ledger of ${await writeLedger()} states.`)
+}

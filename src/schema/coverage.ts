@@ -20,21 +20,24 @@ const entrySchema = z
       .max(5000)
       .describe('Different codes in the document for these grades'),
     covered: codes.describe('Taught, practiced and tested by published courses'),
+    helper: codes
+      .optional()
+      .describe('Taught and practiced by published courses, and shown to a helper who checks a list'),
     part: codes.describe('Covered in part'),
     missing: codes.describe('Compared, and no published course teaches it'),
     courses: listOnce(z.string()).optional().describe('Published courses behind `covered` and `part`'),
     note: note.optional(),
   })
-  .superRefine(({ total, covered, part, missing, courses }, context) => {
-    const all = [...covered, ...part, ...missing]
+  .superRefine(({ total, covered, helper = [], part, missing, courses }, context) => {
+    const all = [...covered, ...helper, ...part, ...missing]
     const issue = (path: string, message: string) =>
       context.addIssue({ code: 'custom', path: [path], message })
     if (!unique(all)) issue('covered', 'A code stands in more than one of the lists')
     if (all.length > total)
       issue('total', `There are ${all.length} codes in the lists, more than the total`)
-    if (covered.length + part.length > 0 && !courses)
+    if (covered.length + helper.length + part.length > 0 && !courses)
       issue('courses', 'Name the courses that cover these codes')
-    if (covered.length + part.length === 0 && courses)
+    if (covered.length + helper.length + part.length === 0 && courses)
       issue('courses', 'These courses cover nothing here, so leave them out')
   })
 

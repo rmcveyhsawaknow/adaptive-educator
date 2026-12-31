@@ -1,6 +1,7 @@
 // Writes the report on how our courses fit each US state (#356): docs/quality/state-alignment/report.md and one page
 // for each state in docs/quality/state-alignment/states/.
 //   node scripts/build-state-report.ts
+// It also writes the ledger of what is left (standards-gaps.ts), so that both come from the same evaluations.
 // It counts what the evaluations and the state facts say, keeps the counts in report.json, and builds the pages from
 // that file and the state facts. So the text cannot name a number that the data does not have.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -19,6 +20,7 @@ import { STATE_SUBJECTS, STATES, type StateCode, type StateSubject } from '../sr
 import type { StateFacts } from '../src/schema/states.ts'
 import { MAIN_SUBJECTS, middle, sum, within } from './alignment.ts'
 import { coverageFor, evaluatedCourses, readLinks } from './build-coverage.ts'
+import { writeLedger } from './standards-gaps.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const FOLDER = join(ROOT, 'docs/quality/state-alignment')
@@ -337,6 +339,7 @@ Written on ${report.written} for the 50 states and Washington, D.C. (${issue(356
 - **Checks:** In ${total('courses') - total('gap')} courses nobody can pass the final check with every question on one skill wrong. In ${total('gap')} it is still possible.
 - **Standards:** Of ${total('codes')} standards and parts that the courses name, ${total('full')} are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
 - **States:** In the middle state the published courses cover ${main.map((subject) => shares(subject)).join(', ')}. A code that is covered in part still needs other teaching.
+- **What is left:** [One page](gaps.md) lists every standard of every state that is not covered in full yet, and why.
 - **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
 
 ## What states ask for
@@ -422,6 +425,7 @@ if (import.meta.main) {
   mkdirSync(join(FOLDER, 'states'), { recursive: true })
   const all = await pages(report)
   for (const [path, markdown] of all) writeFileSync(join(FOLDER, path), markdown)
+  await writeLedger()
   console.log(
     `${report.evaluated} evaluated courses, ${report.published} of them published, ${all.size} pages.`,
   )

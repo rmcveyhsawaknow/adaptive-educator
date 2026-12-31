@@ -83,6 +83,38 @@ A standard is judged for this course alone. Several courses can cover it togethe
 
 Do not copy the text of a standard into a result. [The standards map](../content/standards.md) says what may be quoted.
 
+### Standards that need another person
+
+Some standards ask for something a browser cannot judge, such as speaking to a group or writing a long text. The app has no server and keeps no recordings ([privacy](../privacy.md)). Such a standard can be covered **with a helper**: the course teaches and practices it, and ends in a task that a person near the learner checks against a list.
+
+Only these kinds may use a helper task:
+
+| Kind                                                                                   | Examples in the shared standards             |
+| -------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Speaking and listening to other people                                                 | `SL.*.1`, `SL.*.4`, `SL.*.6`                 |
+| A text of the learner's own that is longer than an answer, with planning and revising  | `W.*.1` to `W.*.6`, `W.*.10`                 |
+| Reading aloud                                                                          | `RF.*.4`                                     |
+| Making or trying something with real materials, where the doing itself is the standard | `NGSS` engineering design with a built model |
+| Working or deciding together, or acting in a community                                 | `D4.6` to `D4.8`                             |
+
+A standard that the app can test itself may not use one. "It would be easier" is no reason. When only a part of a standard needs a person, the app tests the rest, and the helper task holds only that part.
+
+A helper task must have:
+
+1. **What to do**, in steps the learner can follow, with the time and the things it takes.
+2. **What the helper looks for:** three to six things that can be seen or heard, each a yes or no. "Good job" or "speaks well" is not one. Together they hold everything the standard asks for that the app has not tested.
+3. **What counts as done:** all points, or which ones. A point that is missing leads back to a named step of the course.
+4. **Who can help**, in words for the age: "Ask a grown-up you know well, a teacher or someone in your class." For young children it is a grown-up they already know. The task never asks for a stranger, a message, a recording or a name.
+
+The reviewer of curriculum records such a standard as `full` with `"helper": true` and names the task under `tested`. The count shows it in its own column, next to what is covered in the app alone.
+
+Two examples:
+
+- **Speaking, `SL.4.4`** (telling about a topic in an order that makes sense, with facts and details that fit, clearly and at a pace others can follow). The lesson shows two talks and asks which order works. The learner puts cards for their own talk in order, and the app checks that each fact belongs to the topic. Then the helper task: give the talk in two minutes. The helper ticks: said what the talk is about at the start; gave at least three facts; every fact was about the topic; the helper could follow every sentence without asking to repeat. Three of four, with the last one among them, is done. An app question alone, such as "Which talk is in a good order?", would be `part`.
+- **Writing, `W.4.1`** (an opinion with reasons, grouped and linked, and an ending). The app tests what can be chosen: which reason supports the opinion, which linking word fits, which ending belongs. The learner then writes a text on paper or in the app, where it stays on the device. The helper ticks: the first sentences say the opinion; there are at least two reasons; each reason has a fact or an example; a word such as "because" or "for example" links them; the ending comes back to the opinion. All five are needed, because each is named in the standard.
+
+The app cannot yet show such a task ([#1558](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1558)). Until it can, a course that lacks only this stays `part`.
+
 ## From a course to a state
 
 Ratings are not repeated for 51 places. A script joins the coverage of each code with the link between that code and the state's own standard (#350):
@@ -129,6 +161,37 @@ For the standards that a group of courses names, a reviewer reads the links the 
 
 To add a new version, download `nodes.jsonl` and `relationships.jsonl` from Learning Commons and run `node scripts/build-crosswalk.ts <folder>`.
 
+## What counts toward 100 percent
+
+The goal is that every state reaches 100 percent. The number means something only when nobody can move it by leaving things out.
+
+- **Counted:** every standard for math, English, science and social studies, kindergarten to grade 12, in the document that the state uses this school year. Electives in the same document count too.
+- **Not counted yet:** other subjects, such as computing, arts, health and physical education ([#1535](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1535)).
+- **Leaving the count:** a standard leaves only with a written reason in `docs/quality/state-alignment/out.json`, by state, subject and code. The page of the state shows the reason. "The state withdrew it" is one. "It is hard to teach in an app" is not.
+- **Covered** is the sum of covered in the app alone and covered [with a helper](#standards-that-need-another-person). Both are always shown.
+- 100 percent is our own count, made by AI reviewers. No state has approved it.
+
+### The ledger
+
+`npm run standards:gaps` writes [one page for all states](state-alignment/gaps.md) and a list for each state in `docs/quality/state-alignment/gaps/`. It uses the same evaluations and links as the counts on the page. Every standard has exactly one status:
+
+| Status        | Meaning                                                                   | What closes it                         |
+| ------------- | ------------------------------------------------------------------------- | -------------------------------------- |
+| `full`        | Covered in the app alone                                                  | Nothing. Keep it                       |
+| `full-helper` | Covered with a helper task                                                | Nothing. Keep it                       |
+| `deepen`      | A course names the shared standard behind it and covers it in part        | Deepen that course                     |
+| `state-adds`  | The course is complete, but the state asks for more                       | Teach what the state adds              |
+| `both`        | The course covers a part, and the state asks for more                     | Both                                   |
+| `no-course`   | Linked to a shared standard that no published course teaches              | A new lesson or course                 |
+| `unlinked`    | Nobody has read and linked it yet                                         | Two readers                            |
+| `state-only`  | Read, and only this state asks for it                                     | Content for this state                 |
+| `repeated`    | The state uses the code for several standards, and one of them is covered | A reader who says what all of them ask |
+| `out`         | Left the count                                                            | The reason stands beside it            |
+
+- Of several links, the one with the least work left decides.
+- `npm run standards:gaps -- tx math 4` prints the open standards of Texas for grade 4 math, with the courses behind them. Leave out the grade or the subject for more.
+- `docs/quality/state-alignment/gaps/work.json` turns the list around: for each shared standard, how many state standards it would cover at once and in how many states. Take the top of that list first.
+
 ## When roles disagree
 
 1. Every role finishes its ratings before anyone compares them.
@@ -165,7 +228,7 @@ A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-stri
 | `guide`                 | The date of this page. `trial` stood for the two results made with its first draft                                                                |
 | `reviewers`             | For each role, `ai` or `person`, and the date                                                                                                     |
 | `ratings`               | Question, rating, evidence with places, and what to improve                                                                                       |
-| `coverage`              | Code, `full`, `part` or `none`, where it is taught, practiced and tested, and what is missing                                                     |
+| `coverage`              | Code, `full`, `part` or `none`, where it is taught, practiced and tested, and what is missing. `helper` when a person has to check it             |
 | `alsoTeaches`           | The answer to `C3`                                                                                                                                |
 | `tests`, `notCompared`  | The state tests that were compared, and those that could not be, each with an official link                                                       |
 | `mistakes`              | Place, what is wrong, how it shows, and the level                                                                                                 |
@@ -180,6 +243,8 @@ A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-stri
 node scripts/build-coverage.ts
 node scripts/build-state-report.ts
 ```
+
+The second one also writes [the ledger](#the-ledger).
 
 `npm test` fails when the pages do not say what the data says.
 

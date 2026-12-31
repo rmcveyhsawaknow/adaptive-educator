@@ -1,12 +1,6 @@
 import { describe, expect, test } from 'vitest'
-import {
-  coverageFor,
-  coverageOfState,
-  evaluatedCourses,
-  readLinks,
-  type Evaluated,
-  type ReadLinks,
-} from '../scripts/build-coverage.ts'
+import { coverageFor, coverageOfState, evaluatedCourses, readLinks } from '../scripts/build-coverage.ts'
+import type { Evaluated, ReadLinks } from '../scripts/state-links.ts'
 import type { Crosswalk } from '../scripts/build-crosswalk.ts'
 import { coverageSchema } from '../src/schema/coverage.ts'
 import { STATES, type StateCode } from '../src/schema/state-names.ts'

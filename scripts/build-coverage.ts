@@ -10,38 +10,29 @@ import { STATES, type StateCode } from '../src/schema/state-names.ts'
 import type { StateFacts } from '../src/schema/states.ts'
 import type { Crosswalk } from './build-crosswalk.ts'
 import { courseFiles, fingerprint } from './check-reviews.ts'
+import {
+  groupsOf,
+  markOf,
+  reachedBy,
+  waysOf,
+  RANK,
+  type Evaluated,
+  type Mark,
+  type ReadLinks,
+  type Subject,
+} from './state-links.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const FOLDER = join(ROOT, 'docs/quality/state-alignment')
 const OUT = join(ROOT, 'content/standards/coverage')
-type Subject = keyof Crosswalk['subjects']
-
-/** What a reviewer read where the script that builds the crosswalk found nothing. */
-export interface ReadLinks {
-  read: string
-  by: 'ai' | 'person'
-  states: Partial<
-    Record<StateCode, Record<string, Record<string, { level: 'same' | 'part' | 'none'; codes: string[] }>>>
-  >
-}
-
-/** One evaluated course, as far as the counts need it. */
-export interface Evaluated {
-  course: string
-  date: string
-  coverage: { framework: string; code: string; coverage: 'full' | 'part' | 'none' }[]
-}
-
 /** Subjects where the state facts name a newer document than the one the crosswalk compares. */
-const OLDER: Partial<Record<Subject, StateCode[]>> = {
+export const OLDER: Partial<Record<Subject, StateCode[]>> = {
   math: ['in', 'la', 'nc', 'sd', 'ut', 'wa'],
   ela: ['la', 'mt', 'nc', 'oh', 'or', 'tn', 'wa'],
   science: ['fl', 'va', 'wa'],
   'social-studies': ['id', 'in', 'ok', 'oh', 'tn'],
 }
 
-type Mark = 'covered' | 'part' | 'missing'
-const RANK: Record<Mark, number> = { missing: 0, part: 1, covered: 2 }
 const plain = (title: string) =>
   title
     .toLowerCase()
@@ -57,6 +48,7 @@ export function coverageOfState(
 ): Coverage | undefined {
   const subjects: Coverage['subjects'] = {}
   const used = new Set<Evaluated>()
+  const reached = reachedBy(evaluated)
   for (const [subject, links] of Object.entries(crosswalk.subjects) as [
     Subject,
     NonNullable<Crosswalk['subjects'][Subject]>,
@@ -65,40 +57,20 @@ export function coverageOfState(
     if (known?.status !== 'found') continue
 
     const marks = new Map<string, { mark: Mark; courses: Set<string> }>()
-    for (const evaluation of evaluated)
-      for (const { framework, code, coverage } of evaluation.coverage) {
-        if (framework !== links.shared) continue
-        const byHand = read.map(({ states }) => states[crosswalk.id]?.[framework]?.[code]).find(Boolean)
-        const linked =
-          (Object.hasOwn(links.same, code) && { level: 'same', codes: links.same[code]! }) ||
-          (Object.hasOwn(links.part, code) && { level: 'part', codes: links.part[code]! }) ||
-          byHand
-        if (!linked || linked.level === 'none') continue
-        const mark: Mark =
-          coverage === 'none'
-            ? 'missing'
-            : coverage === 'full' && linked.level === 'same'
-              ? 'covered'
-              : 'part'
-        used.add(evaluation)
-        for (const own of linked.codes) {
-          const before = marks.get(own) ?? { mark, courses: new Set<string>() }
-          if (RANK[mark] > RANK[before.mark]) before.mark = mark
-          if (mark !== 'missing') before.courses.add(evaluation.course)
-          marks.set(own, before)
-        }
-      }
+    for (const [own, ways] of waysOf(crosswalk.id, links, read)) {
+      const mark = markOf(ways, reached)
+      if (mark === undefined) continue
+      const found = ways.flatMap(({ shared }) => shared.flatMap((key) => reached.get(key) ?? []))
+      found.forEach(({ evaluations }) => evaluations.forEach((evaluation) => used.add(evaluation)))
+      marks.set(own, { mark, courses: new Set(found.flatMap(({ courses }) => [...courses])) })
+    }
 
     const title = links.documents.join('; ')
     const link = known.documents.find((document) => plain(document.title) === plain(title))?.link
-    const placed = new Set<string>()
-    const groups = Object.entries(links.standards).map(([key, { codes, repeated = [] }]) => {
-      // A code that a state uses for several grades counts once, with the first of them.
-      const own = codes.filter((code) => !placed.has(code))
-      own.forEach((code) => placed.add(code))
-      const grades = key === '9-12' ? [9, 10, 11, 12] : key.split(',').map(Number)
-      return { grades, own, repeated, found: own.filter((code) => marks.has(code)) }
-    })
+    const groups = groupsOf(links).map((group) => ({
+      ...group,
+      found: group.own.filter((code) => marks.has(code)),
+    }))
     const compared = new Set(groups.flatMap(({ grades, found }) => (found.length > 0 ? grades : [])))
     const entries = groups.flatMap(({ grades, own, repeated, found }) => {
       // The page says by itself that a grade was not compared. It cannot know of more standards for a grade that
@@ -108,7 +80,7 @@ export function coverageOfState(
       // Nobody can say which of the standards behind a repeated code is meant.
       const markOf = (code: string): Mark => {
         const { mark } = marks.get(code)!
-        return mark === 'covered' && repeated.includes(code) ? 'part' : mark
+        return RANK[mark] > RANK.part && repeated.includes(code) ? 'part' : mark
       }
       const list = (mark: Mark) => found.filter((code) => markOf(code) === mark)
       const courses = [...new Set(found.flatMap((code) => [...marks.get(code)!.courses]))].sort()
@@ -119,6 +91,7 @@ export function coverageOfState(
           ...(OLDER[subject]?.includes(crosswalk.id) && { older: true as const }),
           total: own.length,
           covered: list('covered'),
+          ...(list('helper').length > 0 && { helper: list('helper') }),
           part: list('part'),
           missing: list('missing'),
           ...(courses.length > 0 && { courses }),
