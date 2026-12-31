@@ -1,11 +1,11 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "spell-on-the-train",
-  "minutes": 10,
+  "minutes": 12,
   "title": "Spell on the train",
   "summary": "No one shows you the word. You hear what it means, and you spell it.",
   "skills": ["ela.foundations.spelling"],
-  "goal": "You spell six words on the train, one after the other. No one shows you the words. You hear a clue, you find the word, and you spell it.",
+  "goal": "You spell eight words on the train, one after the other. No one shows you the words. You hear a clue, you find the word, and you spell it.",
   "difficulty": -2.1,
   "materials": [
     {
@@ -207,7 +207,7 @@
       "steps": [
         {
           "id": "s-they",
-          "instruction": "Clear the train. The word is missing here: “My two cats are small, but ___ run fast.” It is an odd word.",
+          "instruction": "Clear the train. The word is missing here: “My two cats are small, but ___ run fast.” It is an odd word. It starts with the same sound as “this”.",
           "action": "set",
           "target": "rack",
           "check": {
@@ -217,6 +217,32 @@
           },
           "hint": "It starts with the word “the”. One more letter comes at the end.",
           "feedback": "T, h, e, y. The end sounds like “day”, but we write e and y."
+        },
+        {
+          "id": "s-boy",
+          "instruction": "Clear the train. Tom is not a girl. What is he? The word has three letters. You hear the vowel team at the end of the word.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "boy"
+          },
+          "hint": "At the end of a word, this sound has a y.",
+          "feedback": "B, then the sound at the end: o, y."
+        },
+        {
+          "id": "s-toy",
+          "instruction": "Change just one letter. You play with it.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "toy"
+          },
+          "hint": "It rhymes with the last word.",
+          "feedback": "T, o, y. The end stays the same."
         }
       ]
     }

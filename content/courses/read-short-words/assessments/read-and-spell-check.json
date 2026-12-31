@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "read-and-spell-check",
-  "minutes": 17,
+  "minutes": 19,
   "title": "Read it and spell it",
-  "summary": "Seventeen questions. In the last one, you spell words on a train.",
+  "summary": "Eighteen questions. In the last two, you spell words on a train.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -563,7 +563,7 @@
       "id": "b-spell-train",
       "type": "task",
       "skills": ["ela.foundations.spelling"],
-      "prompt": "Now spell two words on the train.",
+      "prompt": "Now spell two words on the train. The first one hangs on a wall, and you put books on it. The next one is missing here: “Will you … to my party on Sunday?”",
       "explanation": "Shelf starts with the pair s and h. Come is an odd word with a silent e.",
       "difficulty": -2.1,
       "points": 1,
@@ -700,6 +700,164 @@
                 "letter-l",
                 "letter-c",
                 "letter-o"
+              ],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-spell-pattern",
+      "type": "task",
+      "skills": ["ela.foundations.spelling"],
+      "prompt": "Now spell two more words. The first one is round and hard, and you pay with it. It is not paper money. The next one is one side of a sheet in a book.",
+      "explanation": "In “coin”, the sound is in the middle, so it is o and i. In “page”, the a says its name, so the end is g and e.",
+      "difficulty": -1.9,
+      "points": 1,
+      "goal": "Spell two words on the train. The first one is round and hard, and you pay with it. It has four letters. Look closely at the train. Then clear the train. The next word is one side of a sheet in a book. It has four letters, too. Look closely at the train again.",
+      "materials": [
+        {
+          "id": "rack-two",
+          "name": "Letter train",
+          "equipment": "row",
+          "values": {
+            "train": 1
+          }
+        },
+        {
+          "id": "letter-j",
+          "name": "Letter j",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 10
+          }
+        },
+        {
+          "id": "letter-d",
+          "name": "Letter d",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 4
+          }
+        },
+        {
+          "id": "letter-o",
+          "name": "Letter o",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 15
+          }
+        },
+        {
+          "id": "letter-y",
+          "name": "Letter y",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 25
+          }
+        },
+        {
+          "id": "letter-a",
+          "name": "Letter a",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 1
+          }
+        },
+        {
+          "id": "letter-g",
+          "name": "Letter g",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 7
+          }
+        },
+        {
+          "id": "letter-n",
+          "name": "Letter n",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 14
+          }
+        },
+        {
+          "id": "letter-c",
+          "name": "Letter c",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 3
+          }
+        },
+        {
+          "id": "letter-i",
+          "name": "Letter i",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 9
+          }
+        },
+        {
+          "id": "letter-p",
+          "name": "Letter p",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 16
+          }
+        },
+        {
+          "id": "letter-e",
+          "name": "Letter e",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-pattern",
+          "title": "Spell",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-coin",
+              "instruction": "What is round and hard, and you pay with it? The sound is in the middle of the word. Which two letters do you take? Then look closely at the letter train.",
+              "action": "inspect",
+              "target": "rack-two",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "coin"
+              },
+              "hint": "In the middle of a word, this sound has an i.",
+              "feedback": "C, then o and i in the middle, then n."
+            },
+            {
+              "id": "t-page",
+              "instruction": "Clear the train. It is one side of a sheet in a book. The vowel says its name. How do you write the end? Then look closely at the letter train.",
+              "action": "inspect",
+              "target": "rack-two",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "page"
+              },
+              "hint": "The vowel says its name, so there is no d.",
+              "feedback": "P, a, then g and e at the end.",
+              "until": [
+                "letter-j",
+                "letter-d",
+                "letter-o",
+                "letter-y",
+                "letter-a",
+                "letter-g",
+                "letter-n",
+                "letter-c",
+                "letter-i",
+                "letter-p",
+                "letter-e"
               ],
               "stays": true
             }
