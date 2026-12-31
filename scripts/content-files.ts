@@ -9,6 +9,7 @@ import type {
   CourseCard,
   FieldList,
   LabCards,
+  LabPathCard,
   StateCoverage,
   StateList,
 } from '../src/schema/content-index.ts'
@@ -220,8 +221,28 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
           }),
       }),
     ),
+    labPaths: labPathsOf(library, courses),
   }
 }
+
+/** A lab of a draft is left out, and so is a lab path that has no lab left on one of its routes. */
+const labPathsOf = ({ labPaths }: ContentLibrary, courses: readonly CourseCard[]): LabPathCard[] =>
+  [...labPaths.values()].flatMap(({ id, title, summary, routes }) => {
+    const open = ({ pathway, labs }: (typeof routes)['trade']) => ({
+      pathway,
+      labs: labs
+        .filter(({ course }) => courses.some(({ id }) => id === course))
+        .map(({ course, lab }) => `${course}.${lab}`),
+    })
+    const { trade, technical, advanced } = routes
+    const card = {
+      id,
+      title,
+      summary,
+      routes: { trade: open(trade), technical: open(technical), advanced: open(advanced) },
+    }
+    return Object.values(card.routes).every(({ labs }) => labs.length) ? [card] : []
+  })
 
 const SOURCES = 'standards/sources.json'
 const BANDS = Object.values(gradeBandSchema.enum)

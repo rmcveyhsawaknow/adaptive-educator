@@ -28,7 +28,13 @@ const checkOrder = (subject: string) => {
 }
 
 /** What the engine can plan with. See docs/adaptive/plan.md. */
-export const catalogOf = ({ subjects, placements, courses, pathways }: ContentIndex): Catalog => ({
+export const catalogOf = ({
+  subjects,
+  placements,
+  courses,
+  pathways,
+  labPaths,
+}: ContentIndex): Catalog => ({
   // Reading is checked first, because every other check has text to read. Math is
   // second, because most of the baseline is math, so the plan learns most from that check.
   subjects: [...subjects]
@@ -50,7 +56,14 @@ export const catalogOf = ({ subjects, placements, courses, pathways }: ContentIn
     ...(fields && { fields }),
     activities,
   })),
-  pathways: pathways.map(({ id, title, interests, skills }) => ({ id, title, interests, skills })),
+  pathways: pathways.map(({ id, title, family, interests, skills }) => ({
+    id,
+    title,
+    family,
+    interests,
+    skills,
+  })),
+  labPaths,
 })
 
 export interface Engine {

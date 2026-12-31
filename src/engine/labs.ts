@@ -1,11 +1,12 @@
 // Which lab to do next, and the way back after one that did not go well. See docs/adaptive/model.md, section 16.
 // It only orders and explains. Every lab stays open.
-import type { Catalog, CatalogCourse } from './catalog.ts'
+import type { Catalog, CatalogCourse, CatalogLabPath } from './catalog.ts'
 import type { LearningEvent } from './events.ts'
 import { INTERESTS, interestsAt, interestsKnown, type InterestProfile } from './interests.ts'
 import { dayOf, Mastery } from './mastery.ts'
 import { mix, PLAN, type Offered, type Planner } from './plan.ts'
 import type { EngineState, PlanOption } from './records.ts'
+import { FAMILIES, ROUTE_LABELS, Routes, type PathwayFamily } from './routes.ts'
 import { domainOf, type Dimension, type SkillGraph, type SkillNode } from './skill-graph.ts'
 import { rankStrengths, STRENGTH_LABELS } from './strengths.ts'
 
@@ -23,6 +24,8 @@ export const LABS = {
   below: 1.5,
   /** Labs this close together, in logits, are equally near. Then the order of the catalog decides. */
   near: 0.25,
+  /** How many lab paths the Path page shows (section 17). */
+  paths: 6,
 } as const
 
 /** How one lab went so far, by "course.lab". */
@@ -44,6 +47,25 @@ export interface WayBack {
   steps: LabStep[]
   /** How many activities that help were finished since the last try. */
   done: number
+}
+
+/** The lab of one route in a lab path. */
+export interface LabStop extends PlanOption {
+  route: PathwayFamily
+  /** The pathway that goes on from here. */
+  pathway: string
+  tried: boolean
+  passed: boolean
+  /** The safety activity to do before it, while its safety skills are not shown. */
+  first?: LabStep
+  /** The lesson of its course that explains it best, among those whose safety skills are shown. */
+  lesson?: LabStep
+}
+
+export interface LabPath<P extends CatalogLabPath = CatalogLabPath> {
+  path: P
+  /** One for each route. */
+  stops: LabStop[]
 }
 
 /** The course that a free choice was made from, and one for each other subject that was on screen with it. */
@@ -71,6 +93,7 @@ export class LabGuide {
   readonly #labs: readonly Offered[]
   readonly #strong: ReadonlyMap<Dimension, number>
   readonly #subjects: ReadonlySet<string>
+  readonly #routes: Routes
 
   constructor(
     graph: SkillGraph,
@@ -88,6 +111,7 @@ export class LabGuide {
     this.#day = dayOf(time)
     this.#tries = tries
     this.#mastery = new Mastery(graph, state)
+    this.#routes = new Routes(catalog, state.records, time)
     this.#labs = catalog.courses.flatMap(({ id, activities }) =>
       activities.flatMap((activity) =>
         activity.type === 'lab' ? (planner.find(id, activity.id) ?? []) : [],
@@ -222,6 +246,89 @@ export class LabGuide {
     return { steps: picks.steps.slice(0, left), done }
   }
 
+  /**
+   * Themes to try, each with one lab of every route at the learner's level. What was started comes first and what
+   * was answered last. Leaves out a theme with a route that is still far above the learner.
+   */
+  paths<P extends CatalogLabPath>(cards: readonly P[], count: number = LABS.paths): LabPath<P>[] {
+    const answers = this.#state.records.routes ?? {}
+    return cards
+      .flatMap((path) => {
+        const found = this.path(path)
+        if (!found?.inReach) return []
+        const { stops } = found
+        const worth = stops.reduce((sum, { course, activity }) => {
+          const { strength, interest } = this.#appeal(this.#planner.find(course, activity)!)
+          return sum + (strength?.value ?? 0) + Math.max(0, interest)
+        }, 0)
+        const turn = answers[path.id] ? 2 : stops.some(({ tried }) => tried) ? 0 : 1
+        return [{ path, stops, worth, turn }]
+      })
+      .sort(
+        (a, b) =>
+          a.turn - b.turn || b.worth - a.worth || mix(this.#day, a.path.id) - mix(this.#day, b.path.id),
+      )
+      .slice(0, count)
+      .map(({ path, stops }) => ({ path, stops }))
+  }
+
+  /** One lab path, also when it is far above the learner. Undefined when a route has no lab. */
+  path<P extends CatalogLabPath>(path: P): (LabPath<P> & { inReach: boolean }) | undefined {
+    const stops: LabStop[] = []
+    let inReach = true
+    for (const route of FAMILIES) {
+      const { pathway, labs } = path.routes[route]
+      const own = labs.flatMap((key) => this.#find(key) ?? [])
+      const near = own.filter((lab) => this.#above(lab.skill) < LABS.further)
+      const latest = own
+        .filter(({ key }) => this.#tries.has(key))
+        .sort((a, b) => this.#tries.get(b.key)!.time - this.#tries.get(a.key)!.time)[0]
+      const lab = latest ?? this.#nearest(near) ?? own[0]
+      if (!lab) return undefined
+      if (!latest && !near.length) inReach = false
+      const { reason: _, ...step } = this.#step(lab, '')
+      const tried = this.#tries.get(lab.key)
+      const first = this.#safetyFor(lab)
+      const lesson = this.#lessonsFor(
+        lab,
+        lab.activity.skills.filter((id) => this.#graph.has(id)),
+      ).find(({ offered }) => this.#isSafe(offered))
+      stops.push({
+        ...step,
+        route,
+        pathway,
+        tried: !!tried,
+        passed: !!tried?.passed,
+        ...(first && { first }),
+        ...(lesson && {
+          lesson: this.#step(lesson.offered, `It explains: ${this.#name(lesson.skill)}.`, lesson.skill),
+        }),
+      })
+    }
+    return { path, stops, inReach }
+  }
+
+  /** What to do before a lab whose safety skills are not shown yet: a lab before a lesson, new before known. */
+  #safetyFor(lab: Offered): LabStep | undefined {
+    const finished = this.#state.records.finished ?? {}
+    const order = ({ key, activity }: Offered) =>
+      (finished[key] ? 2 : 0) + (activity.type === 'lab' ? 0 : 1)
+    for (const need of this.#planner.missingSafety(lab, this.#mastery, this.#time)) {
+      const lead = this.#planner
+        .teaching(need.id)
+        .filter(
+          (other) =>
+            other.key !== lab.key &&
+            other.skill === need.id &&
+            other.activity.type !== 'assessment' &&
+            this.#isSafe(other),
+        )
+        .sort((a, b) => order(a) - order(b) || (finished[a.key] ?? 0) - (finished[b.key] ?? 0))[0]
+      if (lead) return this.#step(lead, `Safety comes first: ${need.name}.`, need.id)
+    }
+    return undefined
+  }
+
   /** Labs that were tried and never passed, the latest first. */
   unfinished(): string[] {
     return [...this.#tries]
@@ -273,8 +380,8 @@ export class LabGuide {
     return labs.length ? labs.reduce((a, b) => (distance(b) < distance(a) ? b : a)) : undefined
   }
 
-  /** How much a lab uses each strength of the learner, and how much they like such work. */
-  #appeal({ course, activity }: Offered) {
+  /** How much a lab uses each strength of the learner, and how much they like such work or its route. */
+  #appeal({ course, activity, key, skill }: Offered) {
     const skills = activity.skills.filter((id) => this.#graph.has(id))
     let strength: { dimension: Dimension; value: number } | undefined
     for (const [dimension, score] of this.#strong) {
@@ -290,17 +397,22 @@ export class LabGuide {
     const interest = interestsKnown(interests)
       ? INTERESTS.reduce((sum, type) => sum + (profile[type] ?? 0) * liked[type], 0)
       : 0
-    return { strength, interest }
+    const lean = this.#routes.ofActivity(course, skill, key)
+    return { strength, interest, lean }
+  }
+
+  #worth(lab: Offered): number {
+    const { strength, interest, lean } = this.#appeal(lab)
+    return (strength?.value ?? 0) + Math.max(0, interest) + (lean?.size ?? 0)
   }
 
   /** What suits the learner best comes first, then what is nearest to their level. */
   #best(): readonly Offered[] {
     return (this.#ranked ??= this.#open()
       .map((lab) => {
-        const { strength, interest } = this.#appeal(lab)
         return {
           lab,
-          value: (strength?.value ?? 0) + Math.max(0, interest),
+          value: this.#worth(lab),
           distance: Math.round(Math.abs(this.#above(lab.skill)) / LABS.near),
         }
       })
@@ -388,16 +500,18 @@ export class LabGuide {
   }
 
   #suited(lab: Offered): LabStep {
-    const { strength, interest } = this.#appeal(lab)
+    const { strength, interest, lean } = this.#appeal(lab)
     return this.#step(
       lab,
-      strength
-        ? `You are strong in ${STRENGTH_LABELS[strength.dimension]}, and this lab uses it.`
-        : interest > 0
-          ? 'This fits what you like to do.'
-          : this.#subjects.has(lab.course.subject)
-            ? 'This is close to where you are now.'
-            : 'This is something new to try.',
+      lean && lean.size > (strength?.value ?? 0)
+        ? `This is on the ${ROUTE_LABELS[lean.route]} route, and you want more of that.`
+        : strength
+          ? `You are strong in ${STRENGTH_LABELS[strength.dimension]}, and this lab uses it.`
+          : interest > 0
+            ? 'This fits what you like to do.'
+            : this.#subjects.has(lab.course.subject)
+              ? 'This is close to where you are now.'
+              : 'This is something new to try.',
     )
   }
 

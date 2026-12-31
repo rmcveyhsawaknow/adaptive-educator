@@ -12,6 +12,7 @@ import type {
   EngineState,
   FieldNote,
   Learn,
+  RouteAnswer,
   StrengthHistory,
 } from './records.ts'
 import type { SkillGraph } from './skill-graph.ts'
@@ -119,6 +120,23 @@ export function chooseField(
   const fields = choice ? { ...others, [id]: { choice } } : others
   const records = { ...state.records, fields }
   return { records: { fields, ...replan(planner, { ...state, records }, time) } }
+}
+
+/**
+ * The route the learner wants more of after a lab path, with a plan that fits it. Without an answer it no longer
+ * counts. Nothing is saved here, so it also shows what would change.
+ */
+export function chooseRoute(
+  planner: Planner,
+  state: EngineState,
+  labPath: string,
+  answer: RouteAnswer | undefined,
+  time: number,
+): EngineChanges & { records: Pick<EngineRecords, 'routes'> & Partial<EngineRecords> } {
+  const { [labPath]: _, ...others } = state.records.routes ?? {}
+  const routes = answer ? { ...others, [labPath]: { answer, time } } : others
+  const records = { ...state.records, routes }
+  return { records: { routes, ...replan(planner, { ...state, records }, time) } }
 }
 
 /**
