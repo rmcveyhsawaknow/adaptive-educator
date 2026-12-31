@@ -1,8 +1,8 @@
 # Review of Work safely on energy equipment
 
 - Verdict: passed
-- Fingerprint: 28b28e59124d18c3
-- Reviewed: 2026-12-29
+- Fingerprint: 825c2331b7b6457e
+- Reviewed: 2026-12-31
 - Reviewer: [Reviewer for field and industry courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/621#issuecomment-8200383667
 
@@ -40,3 +40,5 @@ The changed places were checked again. See the [comment](https://github.com/rmcv
 ## Later changes
 
 None.
+
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. Only four replies in the practical task changed. Before, they were not true when an earlier step was left out, such as “still open” for something that nobody had opened. The task was handed in empty, and once without each of its steps, and the new words are true each time. It was also played the right way in 3D and in flat view with the keyboard on a desktop. Two of them, on the drain and on the valve before the pump, were found in this review and mended. No safety sentence that the owner signed changed, so the sign-off stands.
