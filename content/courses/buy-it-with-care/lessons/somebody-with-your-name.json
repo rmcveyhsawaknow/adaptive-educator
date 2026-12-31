@@ -1,0 +1,229 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "somebody-with-your-name",
+  "title": "Somebody with your name",
+  "summary": "Weigh an extended warranty, and protect your name and your phone from thieves.",
+  "skills": ["social-studies.economics.risk-and-cover"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A 13-year-old with three cards",
+      "body": "Jay is 13. A letter comes: “You owe \\$4,100.” Jay has no card and no phone plan. But somebody does, in Jay’s name. How did they get it?"
+    },
+    {
+      "id": "steal",
+      "type": "text",
+      "title": "How thieves do it",
+      "body": "**Identity theft** means that a thief uses your name and numbers to get money. Thieves\n\n- send false messages with a link. This is called *phishing*.\n- look over your shoulder\n- take mail, wallets and old phones\n- buy data from a breach\n- ask nicely in a game chat\n\nChildren are a good target. Nobody looks at their record for years.",
+      "sources": ["stolen", "phishing"]
+    },
+    {
+      "id": "protect",
+      "type": "text",
+      "title": "What you can do",
+      "body": "- Keep your Social Security number at home. Ask: “Why do you need it?”\n- Shred papers with numbers.\n- Don’t click. Go to the site yourself.\n- Don’t post your birthday, address or school.\n\n*Bank on a phone, safely:* lock the screen. Use only the real app from the store of your phone. Use your own network, and not the free one at the mall. Log out. Turn on alerts. Update the phone.",
+      "sources": ["stolen"]
+    },
+    {
+      "id": "try-protect",
+      "type": "check",
+      "title": "Safe or not?",
+      "item": {
+        "id": "safe-phone",
+        "type": "multi",
+        "skills": ["social-studies.economics.risk-and-cover"],
+        "prompt": "What makes banking on a phone safer? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": " lock on the screen"
+          },
+          {
+            "id": "b",
+            "text": "he free network at the mall",
+            "feedback": "Others may listen in."
+          },
+          {
+            "id": "c",
+            "text": "lerts for each payment"
+          },
+          {
+            "id": "d",
+            "text": "pdates for the phone"
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "What stops a thief? What tells you early?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An alert shows a theft within minutes.",
+        "difficulty": 1.35,
+        "sources": ["stolen"]
+      },
+      "others": [
+        {
+          "id": "id-theft-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.risk-and-cover"],
+          "prompt": "What is identity theft?",
+          "options": [
+            {
+              "id": "a",
+              "text": " thief takes your bike.",
+              "feedback": "This is theft of a thing."
+            },
+            {
+              "id": "b",
+              "text": " thief uses your name."
+            },
+            {
+              "id": "c",
+              "text": " friend has the same name.",
+              "feedback": "This is no crime."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does “identity” mean?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With your name and numbers, a thief can open cards and leave you with the bill.",
+          "difficulty": 0.9,
+          "sources": ["stolen"]
+        },
+        {
+          "id": "phish",
+          "type": "choice",
+          "skills": ["social-studies.economics.risk-and-cover"],
+          "prompt": "“Hi, it’s Ms. Hall from school. My phone broke. Please send me the code you just got.” What is going on?",
+          "options": [
+            {
+              "id": "a",
+              "text": " teacher needs help, so you should be kind.",
+              "feedback": "Call the school and ask."
+            },
+            {
+              "id": "b",
+              "text": "he code is for a class game.",
+              "feedback": "A login code is a key."
+            },
+            {
+              "id": "c",
+              "text": "omebody tries to get into your account."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is the code for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The thief has your password, and needs only the code. Never send it to anyone.",
+          "difficulty": 1.85,
+          "sources": ["phishing"]
+        }
+      ]
+    },
+    {
+      "id": "warranty",
+      "type": "text",
+      "title": "“Do you want to protect it?”",
+      "body": "At the counter, they ask this for phones, laptops, games, stoves and cars. An **extended warranty** is a promise to repair the thing for some more years. You pay extra for it.\n\nThe maker’s own promise is free, and often runs for a year. Many extra plans leave out drops and water. And most things don’t break in that time.",
+      "sources": ["service", "handbook"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Is it worth \\$60?",
+      "problem": "A tablet costs \\$250. The plan costs \\$60 for 2 more years. About 1 in 10 needs a repair, for \\$120.",
+      "work": [
+        "For 10 tablets: one repair = \\$120.",
+        "For each tablet: 120 ÷ 10 = \\$12.",
+        "The plan costs \\$60."
+      ],
+      "answer": "On average, you pay \\$60 for \\$12 of repairs. Put the \\$60 into savings."
+    },
+    {
+      "id": "try-warranty",
+      "type": "check",
+      "title": "Do the numbers",
+      "item": {
+        "id": "warranty",
+        "type": "numeric",
+        "skills": ["social-studies.economics.risk-and-cover"],
+        "prompt": "A plan for a game console costs \\$45. In this time, 1 in 20 needs a repair of \\$180. How many dollars more does the plan cost than an average repair for each console?",
+        "answer": 36,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "This is the average repair. Compare it with 45."
+          },
+          {
+            "answer": 135,
+            "feedback": "Only 1 in 20 needs the repair."
+          }
+        ],
+        "hints": [
+          {
+            "text": "180 ÷ 20. Then compare with 45.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "180 ÷ 20 = 9, and 45 − 9 = 36.",
+        "difficulty": 1.85,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-who",
+      "type": "check",
+      "title": "For whom?",
+      "item": {
+        "id": "warranty-who",
+        "type": "choice",
+        "skills": ["social-studies.economics.risk-and-cover"],
+        "prompt": "For whom could an extra plan make sense?",
+        "options": [
+          {
+            "id": "a",
+            "text": "omeone who buys a new one each year",
+            "feedback": "The maker’s promise is enough."
+          },
+          {
+            "id": "b",
+            "text": "omeone who has \\$1,000 saved for repairs",
+            "feedback": "This person can pay for a repair."
+          },
+          {
+            "id": "c",
+            "text": "omeone who could not work without it"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who can’t carry the loss?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the plan covers what often breaks, and a loss would hurt a lot, it can be worth more than its price.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the lab: “Four ways with a risk”."
+    }
+  ]
+}

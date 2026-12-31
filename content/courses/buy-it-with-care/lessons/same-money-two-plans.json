@@ -1,0 +1,218 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "same-money-two-plans",
+  "title": "Same money, two plans",
+  "summary": "Make a budget from your goals, and see why two people with the same money choose in different ways.",
+  "skills": ["social-studies.economics.spend-with-care"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Where did it go?",
+      "body": "Ada and Ben both earn \\$120 a month. They walk dogs. After six months, Ada has \\$360. Ben has \\$90. Nobody stole anything. What happened? (The numbers are made up.)"
+    },
+    {
+      "id": "goal",
+      "type": "text",
+      "title": "A goal comes first",
+      "body": "A **budget** is a plan for your money. It says what comes in, what goes out, and what you save.\n\nStart with a goal. Ada wants a used laptop for \\$360 by June. So she puts saving *first* on her list, and not last."
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Two plans, both add up",
+      "image": {
+        "src": "media/budget.svg",
+        "alt": "Table of two budgets for 120 dollars. Ada: saving 60, bus 20, snacks 10, fun 20, gifts 10. Ben: saving 15, bus 20, snacks 45, fun 35, gifts 5."
+      },
+      "body": "Both plans use all \\$120. Ada and Ben want different things. Ben likes to eat out with friends. Is one of them wrong? No. But only Ada will get a laptop in June."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Make a plan that works",
+      "problem": "Cy gets \\$80 a month. He needs \\$24 for the bus. He wants \\$90 in 3 months for shoes.",
+      "work": [
+        "Saving: 90 ÷ 3 = \\$30 a month.",
+        "Bus: \\$24.",
+        "80 − 30 − 24 = \\$26 is left for all the rest."
+      ],
+      "answer": "Cy can spend \\$26 a month on snacks and fun. If that is too little, he needs more time or cheaper shoes."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "plan-left",
+        "type": "numeric",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "Dee earns \\$150 a month. She saves \\$45 and pays \\$30 for her phone. How many dollars are left for other things?",
+        "answer": 75,
+        "mistakes": [
+          {
+            "answer": 105,
+            "feedback": "Take off the phone, too."
+          },
+          {
+            "answer": 120,
+            "feedback": "Take off the saving, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Take off the saving and the phone.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "150 − 45 − 30 = 75.",
+        "difficulty": 0.95,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "budget-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.spend-with-care"],
+          "prompt": "What is a budget?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ll the money in your bank account",
+              "feedback": "This is what you have, not a plan."
+            },
+            {
+              "id": "b",
+              "text": " sale in a shop",
+              "feedback": "This is something else."
+            },
+            {
+              "id": "c",
+              "text": " plan for your money"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did Ada and Ben both make?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It shows what comes in, what goes out and what you save.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "goal-months",
+          "type": "numeric",
+          "skills": ["social-studies.economics.spend-with-care"],
+          "prompt": "Eva wants a bike for \\$260. She has \\$80. She gets \\$70 a month and spends \\$40 of it. After how many months can she buy it?",
+          "answer": 6,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "She has \\$80 already."
+            },
+            {
+              "answer": 3,
+              "feedback": "She can only save what she does not spend."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What is still missing? What can she save each month?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "260 − 80 = 180. She saves 30 a month. 180 ÷ 30 = 6.",
+          "difficulty": 1.45,
+          "unit": "months"
+        }
+      ]
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Why not the same?",
+      "item": {
+        "id": "why-differ",
+        "type": "multi",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "Two people earn the same. Why might they plan in different ways? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "ne has to help the family."
+          },
+          {
+            "id": "b",
+            "text": "hey have different goals."
+          },
+          {
+            "id": "c",
+            "text": "ne dollar is worth more to a rich shop.",
+            "feedback": "A dollar buys the same for both."
+          },
+          {
+            "id": "d",
+            "text": "ne likes to feel safe with more savings."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Think of needs, goals and feelings.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Same money does not mean the same life.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "low",
+      "type": "text",
+      "title": "When there is little to plan",
+      "body": "Some adults earn the lowest pay that the law allows. Rent, food and the bus can take nearly all of it. One broken tooth can upset the whole plan.\n\nA budget still helps. It shows what must be paid first. But it can’t make \\$1,500 into \\$2,000. So a small rest is often no sign of bad planning.",
+      "sources": ["low-pay"]
+    },
+    {
+      "id": "try-low",
+      "type": "check",
+      "title": "A tight month",
+      "item": {
+        "id": "tight",
+        "type": "numeric",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "Mr. Ortiz takes home \\$1,700 a month. Rent is \\$950, food \\$380, the bus \\$70, power and phone \\$140. He wants to save for a \\$320 repair. In how many months can he pay it, if he spends nothing else?",
+        "answer": 2,
+        "mistakes": [
+          {
+            "answer": 160,
+            "feedback": "This is what is left each month."
+          },
+          {
+            "answer": 1,
+            "feedback": "160 is not enough for 320."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is left each month?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,700 − 1,540 = 160, and 320 ÷ 160 = 2. One surprise, and it takes longer.",
+        "difficulty": 1.45,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What your head does”. You go in for milk. You come out with a \\$30 toy."
+    }
+  ]
+}

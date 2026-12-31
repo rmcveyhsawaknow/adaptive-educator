@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-your-head-does",
+  "title": "What your head does",
+  "summary": "Name feelings and thinking traps that move money, and use rules against them.",
+  "skills": ["social-studies.economics.spend-with-care"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "I only wanted milk",
+      "body": "Finn had a bad day. He goes to buy milk for \\$3. He comes home with a \\$30 toy and no milk. “I don’t even like it,” he says that night. What went on in his head?"
+    },
+    {
+      "id": "feel",
+      "type": "text",
+      "title": "Feelings buy things",
+      "body": "Money can stir up strong feelings. A lost wallet makes you *scared*. A birthday check makes you *happy*. A friend’s new phone can make you *jealous*. A bill can make you *worried*.\n\nIn a strong feeling, we look for something fast. We buy to cheer up, to fit in, or to celebrate. Or we don’t open the bill at all."
+    },
+    {
+      "id": "bias",
+      "type": "text",
+      "title": "Four traps in thinking",
+      "body": "A **bias** is a trap that bends our thinking. We often do not notice it.\n\n- *Now is better*: \\$20 today feels better than \\$30 next month.\n- *Follow the crowd*: “All my friends have it.”\n- *I paid for it already*: you finish a bad movie because you paid.\n- *First number*: “Was \\$80!” makes \\$50 look small.\n\nSmart people fall into these traps, too.",
+      "sources": ["ok-money"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The bad movie",
+      "problem": "Gia paid \\$12 for a movie. After 20 minutes, she hates it. Should she stay?",
+      "work": [
+        "If she stays: the \\$12 are gone, and so are 90 minutes.",
+        "If she goes: the \\$12 are gone, but she has 90 minutes."
+      ],
+      "answer": "The \\$12 are gone in both cases. So only the time counts. She should go."
+    },
+    {
+      "id": "try-trap",
+      "type": "check",
+      "title": "Name the trap",
+      "item": {
+        "id": "name-trap",
+        "type": "match",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "Match each thought with its trap.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“Everybody has these shoes!”",
+            "right": "follow the crowd"
+          },
+          {
+            "id": "b",
+            "left": "“I paid for this game, so I must finish it.”",
+            "right": "I paid for it already"
+          },
+          {
+            "id": "c",
+            "left": "“I want it today, even if it costs more.”",
+            "right": "now is better"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about others, about the past, or about waiting?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "When you can name the trap, you can step out of it.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "name-feeling",
+          "type": "match",
+          "skills": ["social-studies.economics.spend-with-care"],
+          "prompt": "Match each event with a feeling that it often brings.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "You lose your lunch money.",
+              "right": "worry"
+            },
+            {
+              "id": "b",
+              "left": "You get a gift of \\$50.",
+              "right": "joy"
+            },
+            {
+              "id": "c",
+              "left": "Your friend gets a new bike.",
+              "right": "envy"
+            }
+          ],
+          "hints": [
+            {
+              "text": "How would you feel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Not all people feel the same. But most feel *something* when money comes or goes.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "wait-pays",
+          "type": "numeric",
+          "skills": ["social-studies.economics.spend-with-care"],
+          "prompt": "You can have \\$40 today, or \\$46 if you wait one month. By how many percent is the second sum larger?",
+          "answer": 15,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "This is in dollars. Compare it with 40."
+            },
+            {
+              "answer": 13,
+              "feedback": "Compare with the first sum, 40."
+            }
+          ],
+          "hints": [
+            {
+              "text": "6 out of 40.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 ÷ 40 = 0.15 = 15%. No savings account pays this much in a month. Waiting is a very good deal here.",
+          "difficulty": 1.45,
+          "unit": "percent"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "Rules for a hot head",
+      "body": "Make a rule while you are calm.\n\n- Wait one day before you buy a thing over \\$20.\n- Write a list, and stick to it.\n- Don’t shop when you are sad, angry or hungry.\n- Ask: “Would I want this if nobody saw it?”\n- Let the bank move money to savings by itself."
+    },
+    {
+      "id": "try-rule",
+      "type": "check",
+      "title": "Which rule helps?",
+      "item": {
+        "id": "rule-fits",
+        "type": "choice",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "Hal buys game skins late at night, when he is lonely. He is sorry the next day. Which rule helps him most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "I will be stronger tomorrow.”",
+            "feedback": "This is a wish, and not a rule."
+          },
+          {
+            "id": "b",
+            "text": "I buy skins only at noon.”"
+          },
+          {
+            "id": "c",
+            "text": "I will only buy skins that are on sale.”",
+            "feedback": "The feeling will find a sale."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "When does the feeling come?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "By noon, the feeling is gone, and he can think. A rule should keep the feeling away from the button.",
+        "difficulty": 1.45
+      }
+    },
+    {
+      "id": "try-not-only",
+      "type": "check",
+      "title": "Not only shopping",
+      "item": {
+        "id": "feel-other",
+        "type": "choice",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "Aunt Ida is afraid of the letter from the bank. She does not open it. What can happen?",
+        "options": [
+          {
+            "id": "a",
+            "text": " late fee makes the bill larger."
+          },
+          {
+            "id": "b",
+            "text": "othing, because a closed letter does not count.",
+            "feedback": "The bill is still due."
+          },
+          {
+            "id": "c",
+            "text": "he bank forgets it after some weeks.",
+            "feedback": "It does not forget."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens if you miss the day?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Fear can cost money, too. Open it with somebody you trust.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The big box is not always cheaper”. How can you tell in the store?"
+    }
+  ]
+}
