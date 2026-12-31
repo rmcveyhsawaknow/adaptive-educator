@@ -6,7 +6,7 @@ Department of education: [Minnesota Department of Education](https://education.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                              | With all courses                   |
 | -------------- | ------ | ---------------------------------- | ---------------------------------- |
@@ -14,9 +14,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 25 + 60 of 109                     | 25 + 60 of 109                     |
 | Math           | 6-8    | 26 + 67 of 107                     | 26 + 67 of 107                     |
 | Math           | 9-12   | 13 + 54 of 78                      | 13 + 54 of 78                      |
-| English        | K-2    | 7 + 79 of 224                      | 7 + 79 of 224                      |
-| English        | 3-5    | 15 + 141 of 208                    | 15 + 141 of 208                    |
-| English        | 6-8    | 19 + 106 of 189                    | 19 + 106 of 189                    |
+| English        | K-2    | 7 + 72 of 224                      | 7 + 72 of 224                      |
+| English        | 3-5    | 2 + 28 of 208                      | 2 + 28 of 208                      |
+| English        | 6-8    | 19 + 93 of 189                     | 19 + 93 of 189                     |
 | English        | 9-12   | 19 + 105 of 191                    | 19 + 105 of 191                    |
 | Science        | K-2    | 5 + 30 of 45                       | 5 + 30 of 45                       |
 | Science        | 3-5    | 14 + 23 of 40                      | 14 + 23 of 40                      |

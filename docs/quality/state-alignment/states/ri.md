@@ -6,7 +6,7 @@ Department of education: [Rhode Island Department of Elementary and Secondary Ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                              | With all courses                   |
 | -------------- | ------ | ---------------------------------- | ---------------------------------- |
@@ -14,9 +14,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 84 + 31 of 115                     | 84 + 31 of 115                     |
 | Math           | 6-8    | 77 + 56 of 135                     | 77 + 56 of 135                     |
 | Math           | 9-12   | 52 + 113 of 200                    | 52 + 113 of 200                    |
-| English        | K-2    | 41 + 87 of 241                     | 41 + 87 of 241                     |
-| English        | 3-5    | 62 + 161 of 279                    | 62 + 161 of 279                    |
-| English        | 6-8    | 66 + 108 of 285                    | 66 + 108 of 285                    |
+| English        | K-2    | 39 + 80 of 241                     | 39 + 80 of 241                     |
+| English        | 3-5    | 2 + 15 of 279                      | 2 + 15 of 279                      |
+| English        | 6-8    | 66 + 101 of 285                    | 66 + 101 of 285                    |
 | English        | 9-12   | 51 + 84 of 254                     | 51 + 84 of 254                     |
 | Science        | K-2    | 8 + 24 of 33                       | 8 + 24 of 33                       |
 | Science        | 3-5    | 25 + 20 of 45                      | 25 + 20 of 45                      |

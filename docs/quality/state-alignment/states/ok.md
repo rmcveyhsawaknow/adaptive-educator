@@ -6,7 +6,7 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                               | With all courses                    |
 | -------------- | ------------------ | ----------------------------------- | ----------------------------------- |
@@ -14,20 +14,24 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5                | 33 + 92 of 137                      | 33 + 92 of 137                      |
 | Math           | 6-8                | 25 + 69 of 97                       | 25 + 69 of 97                       |
 | Math           | More than one band | 40 + 186 of 268                     | 40 + 186 of 268                     |
-| English        | K-2                | 15 + 100 of 182                     | 15 + 100 of 182                     |
-| English        | 3-5                | 17 + 133 of 175                     | 17 + 133 of 175                     |
-| English        | 6-8                | 23 + 80 of 162                      | 23 + 80 of 162                      |
+| English        | K-2                | 14 + 91 of 182                      | 14 + 91 of 182                      |
+| English        | 3-5                | 0 + 27 of 175                       | 0 + 27 of 175                       |
+| English        | 6-8                | 22 + 72 of 162                      | 22 + 72 of 162                      |
 | English        | 9-12               | 21 + 131 of 210                     | 21 + 131 of 210                     |
 | Science        | K-2                | 12 + 47 of 69                       | 12 + 47 of 69                       |
-| Science        | 3-5                | 25 + 32 of 99                       | 25 + 32 of 99                       |
+| Science        | 3-5                | 24 + 30 of 99                       | 24 + 30 of 99                       |
 | Science        | 6-8                | 33 + 44 of 133                      | 33 + 44 of 133                      |
 | Science        | 9-12               | 50 + 96 of 200                      | 50 + 96 of 200                      |
 | Social studies | K-2                | 8 + 27 of 55                        | 8 + 27 of 55                        |
 | Social studies | 3-5                | 2 + 29 of 69                        | 2 + 29 of 69                        |
 | Social studies | 6-8                | 1 + 52 of 127                       | 1 + 52 of 127                       |
 | Social studies | 9-12               | 0 + 111 of 265                      | 0 + 111 of 265                      |
+| Computing      | K-2                | 13 + 22 of 57                       | 13 + 22 of 57                       |
+| Computing      | 3-5                | 13 + 41 of 66                       | 13 + 41 of 66                       |
+| Computing      | 6-8                | 16 + 34 of 66                       | 16 + 34 of 66                       |
+| Computing      | 9-12               | 6 + 37 of 54                        | 6 + 37 of 54                        |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 21 of our courses with tests or program standards of Oklahoma. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 21 of our courses with tests or program standards of Oklahoma. What they found stands in the result of each course.
 
 ## Standards
 

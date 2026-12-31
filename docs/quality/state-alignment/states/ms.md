@@ -6,7 +6,7 @@ Department of education: [Mississippi Department of Education](https://mdek12.or
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                              | With all courses                   |
 | -------------- | ------ | ---------------------------------- | ---------------------------------- |
@@ -14,9 +14,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 81 + 32 of 113                     | 81 + 32 of 113                     |
 | Math           | 6-8    | 98 + 89 of 193                     | 98 + 89 of 193                     |
 | Math           | 9-12   | 50 + 143 of 290                    | 50 + 143 of 290                    |
-| English        | K-2    | 47 + 86 of 237                     | 47 + 86 of 237                     |
-| English        | 3-5    | 70 + 156 of 272                    | 70 + 156 of 272                    |
-| English        | 6-8    | 85 + 91 of 276                     | 85 + 91 of 276                     |
+| English        | K-2    | 45 + 80 of 237                     | 45 + 80 of 237                     |
+| English        | 3-5    | 2 + 13 of 272                      | 2 + 13 of 272                      |
+| English        | 6-8    | 85 + 86 of 276                     | 85 + 86 of 276                     |
 | English        | 9-12   | 111 + 180 of 548                   | 111 + 180 of 548                   |
 | Science        | K-2    | 3 + 53 of 81                       | 3 + 53 of 81                       |
 | Science        | 3-5    | 14 + 59 of 98                      | 14 + 59 of 98                      |

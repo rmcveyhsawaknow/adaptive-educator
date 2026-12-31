@@ -6,7 +6,7 @@ Department of education: [Florida Department of Education](https://www.fldoe.org
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                              | With all courses                   |
 | -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
@@ -14,11 +14,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5                | 39 + 66 of 109                     | 39 + 66 of 109                     |
 | Math           | 6-8                | 49 + 59 of 114                     | 49 + 59 of 114                     |
 | Math           | 9-12               | 25 + 166 of 337                    | 25 + 166 of 337                    |
-| English        | K-2                | 4 + 41 of 79                       | 4 + 41 of 79                       |
-| English        | 3-5                | 12 + 55 of 78                      | 12 + 55 of 78                      |
-| English        | 6-8                | 10 + 40 of 72                      | 10 + 40 of 72                      |
+| English        | K-2                | 3 + 38 of 79                       | 3 + 38 of 79                       |
+| English        | 3-5                | 2 + 14 of 78                       | 2 + 14 of 78                       |
+| English        | 6-8                | 10 + 38 of 72                      | 10 + 38 of 72                      |
 | English        | 9-12               | 9 + 66 of 96                       | 9 + 66 of 96                       |
-| English        | More than one band | 0 + 3 of 4                         | 0 + 3 of 4                         |
+| English        | More than one band | 0 + 1 of 4                         | 0 + 1 of 4                         |
 | Science        | K-2                | 1 + 28 of 68                       | 1 + 28 of 68                       |
 | Science        | 3-5                | 4 + 47 of 111                      | 4 + 47 of 111                      |
 | Science        | 6-8                | 5 + 48 of 109                      | 5 + 48 of 109                      |

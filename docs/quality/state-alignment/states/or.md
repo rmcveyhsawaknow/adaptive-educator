@@ -6,7 +6,7 @@ Department of education: [Oregon Department of Education](https://www.oregon.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                              | With all courses                   |
 | -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
@@ -14,9 +14,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5                | 52 + 28 of 80                      | 52 + 28 of 80                      |
 | Math           | 6-8                | 43 + 34 of 78                      | 43 + 34 of 78                      |
 | Math           | 9-12               | 7 + 40 of 55                       | 7 + 40 of 55                       |
-| English        | K-2                | 47 + 99 of 255                     | 47 + 99 of 255                     |
-| English        | 3-5                | 68 + 155 of 267                    | 68 + 155 of 267                    |
-| English        | 6-8                | 79 + 104 of 271                    | 79 + 104 of 271                    |
+| English        | K-2                | 45 + 85 of 255                     | 45 + 85 of 255                     |
+| English        | 3-5                | 2 + 14 of 267                      | 2 + 14 of 267                      |
+| English        | 6-8                | 79 + 98 of 271                     | 79 + 98 of 271                     |
 | English        | 9-12               | 52 + 79 of 229                     | 52 + 79 of 229                     |
 | English        | More than one band | 0 + 0 of 1                         | 0 + 0 of 1                         |
 | Science        | K-2                | 8 + 30 of 39                       | 8 + 30 of 39                       |

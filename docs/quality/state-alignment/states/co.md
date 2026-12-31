@@ -6,7 +6,7 @@ Department of education: [Colorado Department of Education](https://ed.cde.state
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                              | With all courses                   |
 | -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
@@ -14,9 +14,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5                | 84 + 30 of 114                     | 84 + 30 of 114                     |
 | Math           | 6-8                | 77 + 49 of 126                     | 77 + 49 of 126                     |
 | Math           | 9-12               | 51 + 109 of 193                    | 51 + 109 of 193                    |
-| English        | K-2                | 53 + 161 of 347                    | 53 + 161 of 347                    |
-| English        | 3-5                | 80 + 222 of 352                    | 80 + 222 of 352                    |
-| English        | 6-8                | 82 + 118 of 290                    | 82 + 118 of 290                    |
+| English        | K-2                | 49 + 143 of 347                    | 49 + 143 of 347                    |
+| English        | 3-5                | 3 + 26 of 352                      | 3 + 26 of 352                      |
+| English        | 6-8                | 82 + 110 of 290                    | 82 + 110 of 290                    |
 | English        | 9-12               | 35 + 83 of 198                     | 35 + 83 of 198                     |
 | Science        | K-2                | 10 + 61 of 73                      | 10 + 61 of 73                      |
 | Science        | 3-5                | 38 + 46 of 86                      | 38 + 46 of 86                      |

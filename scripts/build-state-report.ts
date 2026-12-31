@@ -20,7 +20,7 @@ import { STATE_SUBJECTS, STATES, type StateCode, type StateSubject } from '../sr
 import type { StateFacts } from '../src/schema/states.ts'
 import { countWith, MAIN_SUBJECTS, middle, sum, within } from './alignment.ts'
 import { coverageFor, evaluatedCourses, readLinks, stateReadings } from './build-coverage.ts'
-import { covered, readHistory, writeLedger, type HistoryLine } from './standards-gaps.ts'
+import { ADDED_SUBJECTS, covered, readHistory, writeLedger, type HistoryLine } from './standards-gaps.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const FOLDER = join(ROOT, 'docs/quality/state-alignment')
@@ -397,6 +397,23 @@ ${table(['State', ...main.map((subject) => AREA_NAMES[subject])], rows('all'))}
 
 ${table(['State', ...main.map((subject) => AREA_NAMES[subject])], rows('today'))}
 
+### Subjects that joined later
+
+Computing joined on December 31, 2026 (${issue(1639)}). Its standards are not in the four subjects above.
+
+${ADDED_SUBJECTS.map((subject) => {
+  const have = facts.filter(({ id }) => report.states[id].all[subject])
+  const others = facts.filter(({ id }) => !report.states[id].all[subject])
+  const count = (id: StateCode, kind: 'today' | 'all') =>
+    words(within(sum(report.states[id][kind][subject]), sum(report.states[id].all[subject])))
+  return `${table(
+    ['State', `${AREA_NAMES[subject]}, all evaluated courses`, 'Today, with the published courses'],
+    have.map(({ id, name }) => [`[${name}](states/${id}.md)`, count(id, 'all'), count(id, 'today')]),
+  )}
+
+No list for ${AREA_NAMES[subject].toLowerCase()}: ${listed(others.map(({ name }) => name))}. The state has none, or our tools could not open its document. The page of the state says what we found.`
+}).join('\n\n')}
+
 ## The way so far
 
 Standards covered in full, of all standards in math, English, science and social studies. A line stands here for each day on which a count changed. When a state covers less than before, the line says why.
@@ -433,7 +450,7 @@ ${table(
 - The reviewers are AI agents. A teacher from the grade, a person from the trade and somebody who knows the state's tests should read the results (${issue(359)}).
 - Nobody opened the labs in a browser for this. The content review did.
 - Some states show their standards or tests only on pages that refused to open. The page of the state says what was not found.
-- The standards of computing (CSTA 2026) could not be read in full, so computing is not compared. Arts and career programs are not compared for every state.
+- Computing is compared by the national standards of 2017, which most states use or build on. The newer ones (CSTA 2026), whose codes our courses name, could not be read in full. Arts and career programs are not compared for every state.
 - Standards and tests change. The facts should be checked again every school year (${issue(360)}).
 `
 }

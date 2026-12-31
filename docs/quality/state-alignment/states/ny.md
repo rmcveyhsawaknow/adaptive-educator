@@ -6,7 +6,7 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                              | With all courses                   |
 | -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
@@ -14,9 +14,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5                | 90 + 38 of 128                     | 90 + 38 of 128                     |
 | Math           | 6-8                | 75 + 51 of 127                     | 75 + 51 of 127                     |
 | Math           | 9-12               | 49 + 127 of 211                    | 49 + 127 of 211                    |
-| English        | K-2                | 26 + 72 of 156                     | 26 + 72 of 156                     |
-| English        | 3-5                | 38 + 122 of 184                    | 38 + 122 of 184                    |
-| English        | 6-8                | 45 + 108 of 225                    | 45 + 108 of 225                    |
+| English        | K-2                | 25 + 65 of 156                     | 25 + 65 of 156                     |
+| English        | 3-5                | 2 + 17 of 184                      | 2 + 17 of 184                      |
+| English        | 6-8                | 45 + 103 of 225                    | 45 + 103 of 225                    |
 | English        | 9-12               | 15 + 54 of 112                     | 15 + 54 of 112                     |
 | Science        | K-2                | 8 + 25 of 34                       | 8 + 25 of 34                       |
 | Science        | 3-5                | 25 + 20 of 46                      | 25 + 20 of 46                      |

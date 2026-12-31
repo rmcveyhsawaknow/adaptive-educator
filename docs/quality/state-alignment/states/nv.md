@@ -6,7 +6,7 @@ Department of education: [Nevada Department of Education](https://doe.nv.gov/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                              | With all courses                   |
 | -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
@@ -14,9 +14,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5                | 84 + 30 of 114                     | 84 + 30 of 114                     |
 | Math           | 6-8                | 77 + 49 of 126                     | 77 + 49 of 126                     |
 | Math           | 9-12               | 52 + 107 of 192                    | 52 + 107 of 192                    |
-| English        | K-2                | 46 + 88 of 224                     | 46 + 88 of 224                     |
-| English        | 3-5                | 70 + 156 of 262                    | 70 + 156 of 262                    |
-| English        | 6-8                | 81 + 94 of 273                     | 81 + 94 of 273                     |
+| English        | K-2                | 44 + 81 of 224                     | 44 + 81 of 224                     |
+| English        | 3-5                | 2 + 13 of 262                      | 2 + 13 of 262                      |
+| English        | 6-8                | 81 + 88 of 273                     | 81 + 88 of 273                     |
 | English        | 9-12               | 53 + 65 of 228                     | 53 + 65 of 228                     |
 | English        | More than one band | 0 + 0 of 1                         | 0 + 0 of 1                         |
 | Science        | K-2                | 8 + 24 of 33                       | 8 + 24 of 33                       |

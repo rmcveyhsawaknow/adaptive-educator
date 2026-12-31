@@ -6,7 +6,7 @@ Department of education: [California Department of Education](https://www.cde.ca
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                              | With all courses                   |
 | -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
@@ -14,9 +14,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5                | 84 + 31 of 115                     | 84 + 31 of 115                     |
 | Math           | 6-8                | 77 + 49 of 126                     | 77 + 49 of 126                     |
 | Math           | 9-12               | 52 + 118 of 239                    | 52 + 118 of 239                    |
-| English        | K-2                | 45 + 90 of 241                     | 45 + 90 of 241                     |
-| English        | 3-5                | 70 + 159 of 269                    | 70 + 159 of 269                    |
-| English        | 6-8                | 80 + 99 of 279                     | 80 + 99 of 279                     |
+| English        | K-2                | 43 + 83 of 241                     | 43 + 83 of 241                     |
+| English        | 3-5                | 2 + 13 of 269                      | 2 + 13 of 269                      |
+| English        | 6-8                | 80 + 93 of 279                     | 80 + 93 of 279                     |
 | English        | 9-12               | 51 + 71 of 235                     | 51 + 71 of 235                     |
 | English        | More than one band | 0 + 0 of 1                         | 0 + 0 of 1                         |
 | Science        | K-2                | 8 + 24 of 33                       | 8 + 24 of 33                       |
@@ -28,8 +28,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8                | 0 + 40 of 179                      | 0 + 40 of 179                      |
 | Social studies | 9-12               | 0 + 83 of 178                      | 0 + 83 of 178                      |
 | Social studies | More than one band | 0 + 5 of 5                         | 0 + 5 of 5                         |
+| Computing      | K-2                | 3 + 8 of 20                        | 3 + 8 of 20                        |
+| Computing      | 3-5                | 9 + 13 of 23                       | 9 + 13 of 23                       |
+| Computing      | 6-8                | 9 + 11 of 24                       | 9 + 11 of 24                       |
+| Computing      | 9-12               | 6 + 37 of 60                       | 6 + 37 of 60                       |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 42 of our courses with tests or program standards of California. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 42 of our courses with tests or program standards of California. What they found stands in the result of each course.
 
 ## Standards
 

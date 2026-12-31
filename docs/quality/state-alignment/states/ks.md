@@ -6,7 +6,7 @@ Department of education: [Kansas State Department of Education](https://www.ksde
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                              | With all courses                   |
 | -------------- | ------ | ---------------------------------- | ---------------------------------- |
@@ -14,9 +14,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 80 + 29 of 109                     | 80 + 29 of 109                     |
 | Math           | 6-8    | 71 + 57 of 133                     | 71 + 57 of 133                     |
 | Math           | 9-12   | 50 + 117 of 201                    | 50 + 117 of 201                    |
-| English        | K-2    | 54 + 110 of 293                    | 54 + 110 of 293                    |
-| English        | 3-5    | 90 + 173 of 321                    | 90 + 173 of 321                    |
-| English        | 6-8    | 81 + 95 of 276                     | 81 + 95 of 276                     |
+| English        | K-2    | 52 + 100 of 293                    | 52 + 100 of 293                    |
+| English        | 3-5    | 5 + 18 of 321                      | 5 + 18 of 321                      |
+| English        | 6-8    | 81 + 88 of 276                     | 81 + 88 of 276                     |
 | English        | 9-12   | 46 + 60 of 172                     | 46 + 60 of 172                     |
 | Science        | K-2    | 8 + 24 of 33                       | 8 + 24 of 33                       |
 | Science        | 3-5    | 25 + 20 of 45                      | 25 + 20 of 45                      |
@@ -26,8 +26,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5    | 1 + 15 of 35                       | 1 + 15 of 35                       |
 | Social studies | 6-8    | 4 + 44 of 100                      | 4 + 44 of 100                      |
 | Social studies | 9-12   | 35 + 71 of 175                     | 35 + 71 of 175                     |
+| Computing      | K-2    | 11 + 27 of 72                      | 11 + 27 of 72                      |
+| Computing      | 3-5    | 12 + 48 of 75                      | 12 + 48 of 75                      |
+| Computing      | 9-12   | 9 + 43 of 76                       | 9 + 43 of 76                       |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 6 of our courses with tests or program standards of Kansas. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 6 of our courses with tests or program standards of Kansas. What they found stands in the result of each course.
 
 ## Standards
 

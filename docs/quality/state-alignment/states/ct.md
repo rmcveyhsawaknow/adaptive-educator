@@ -6,7 +6,7 @@ Department of education: [Connecticut State Department of Education](https://por
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                              | With all courses                   |
 | -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
@@ -15,9 +15,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 6-8                | 77 + 49 of 126                     | 77 + 49 of 126                     |
 | Math           | 9-12               | 52 + 107 of 192                    | 52 + 107 of 192                    |
 | Math           | More than one band | 0 + 0 of 1                         | 0 + 0 of 1                         |
-| English        | K-2                | 46 + 88 of 224                     | 46 + 88 of 224                     |
-| English        | 3-5                | 70 + 156 of 262                    | 70 + 156 of 262                    |
-| English        | 6-8                | 81 + 94 of 273                     | 81 + 94 of 273                     |
+| English        | K-2                | 44 + 81 of 224                     | 44 + 81 of 224                     |
+| English        | 3-5                | 2 + 13 of 262                      | 2 + 13 of 262                      |
+| English        | 6-8                | 81 + 88 of 273                     | 81 + 88 of 273                     |
 | English        | 9-12               | 53 + 65 of 228                     | 53 + 65 of 228                     |
 | English        | More than one band | 0 + 0 of 1                         | 0 + 0 of 1                         |
 | Science        | K-2                | 8 + 24 of 33                       | 8 + 24 of 33                       |
@@ -28,8 +28,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5                | 17 + 91 of 123                     | 17 + 91 of 123                     |
 | Social studies | 6-8                | 32 + 78 of 126                     | 32 + 78 of 126                     |
 | Social studies | 9-12               | 14 + 102 of 169                    | 14 + 102 of 169                    |
+| Computing      | K-2                | 4 + 6 of 18                        | 4 + 6 of 18                        |
+| Computing      | 3-5                | 9 + 12 of 21                       | 9 + 12 of 21                       |
+| Computing      | 6-8                | 10 + 9 of 23                       | 10 + 9 of 23                       |
+| Computing      | 9-12               | 6 + 18 of 30                       | 6 + 18 of 30                       |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
 
 ## Standards
 

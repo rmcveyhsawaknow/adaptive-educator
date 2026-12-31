@@ -6,7 +6,7 @@ Department of education: [Tennessee Department of Education](https://www.tn.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                              | With all courses                   |
 | -------------- | ------ | ---------------------------------- | ---------------------------------- |
@@ -14,9 +14,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 78 + 38 of 117                     | 78 + 38 of 117                     |
 | Math           | 6-8    | 74 + 55 of 129                     | 74 + 55 of 129                     |
 | Math           | 9-12   | 89 + 205 of 344                    | 89 + 205 of 344                    |
-| English        | K-2    | 45 + 118 of 286                    | 45 + 118 of 286                    |
-| English        | 3-5    | 60 + 161 of 260                    | 60 + 161 of 260                    |
-| English        | 6-8    | 67 + 104 of 233                    | 67 + 104 of 233                    |
+| English        | K-2    | 44 + 113 of 286                    | 44 + 113 of 286                    |
+| English        | 3-5    | 0 + 21 of 260                      | 0 + 21 of 260                      |
+| English        | 6-8    | 67 + 100 of 233                    | 67 + 100 of 233                    |
 | English        | 9-12   | 20 + 66 of 135                     | 20 + 66 of 135                     |
 | Science        | K-2    | 4 + 37 of 55                       | 4 + 37 of 55                       |
 | Science        | 3-5    | 9 + 43 of 59                       | 9 + 43 of 59                       |

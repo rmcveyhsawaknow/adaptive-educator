@@ -6,7 +6,7 @@ Department of education: [Iowa Department of Education](https://educate.iowa.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                              | With all courses                   |
 | -------------- | ------ | ---------------------------------- | ---------------------------------- |
@@ -14,9 +14,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 83 + 31 of 114                     | 83 + 31 of 114                     |
 | Math           | 6-8    | 72 + 51 of 123                     | 72 + 51 of 123                     |
 | Math           | 9-12   | 71 + 136 of 284                    | 71 + 136 of 284                    |
-| English        | K-2    | 38 + 96 of 242                     | 38 + 96 of 242                     |
-| English        | 3-5    | 69 + 152 of 267                    | 69 + 152 of 267                    |
-| English        | 6-8    | 78 + 109 of 289                    | 78 + 109 of 289                    |
+| English        | K-2    | 36 + 89 of 242                     | 36 + 89 of 242                     |
+| English        | 3-5    | 2 + 17 of 267                      | 2 + 17 of 267                      |
+| English        | 6-8    | 78 + 103 of 289                    | 78 + 103 of 289                    |
 | English        | 9-12   | 53 + 69 of 232                     | 53 + 69 of 232                     |
 | Science        | K-2    | 8 + 30 of 39                       | 8 + 30 of 39                       |
 | Science        | 3-5    | 27 + 24 of 51                      | 27 + 24 of 51                      |
@@ -26,8 +26,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5    | 2 + 47 of 71                       | 2 + 47 of 71                       |
 | Social studies | 6-8    | 5 + 70 of 142                      | 5 + 70 of 142                      |
 | Social studies | 9-12   | 5 + 102 of 212                     | 5 + 102 of 212                     |
+| Computing      | K-2    | 4 + 6 of 18                        | 4 + 6 of 18                        |
+| Computing      | 3-5    | 9 + 12 of 21                       | 9 + 12 of 21                       |
+| Computing      | 6-8    | 10 + 9 of 23                       | 10 + 9 of 23                       |
+| Computing      | 9-12   | 9 + 33 of 58                       | 9 + 33 of 58                       |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Iowa itself.
+Not compared: Arts and Career and technical education. No course was compared with a test of Iowa itself.
 
 ## Standards
 

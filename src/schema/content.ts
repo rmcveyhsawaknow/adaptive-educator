@@ -72,7 +72,7 @@ export const modalitySchema = z.enum(['read', 'watch', 'listen', 'interact', 'ha
 /** The own standards of one state, such as "state.tx.math". */
 const stateFramework = z
   .string()
-  .regex(/^state\.[a-z]{2}\.(math|ela|science|social-studies)$/, 'Write it like "state.tx.math"')
+  .regex(/^state\.[a-z]{2}\.(math|ela|science|social-studies|computing)$/, 'Write it like "state.tx.math"')
 
 export const standardSchema = z.strictObject({
   framework: z
