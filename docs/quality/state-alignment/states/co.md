@@ -6,17 +6,17 @@ Department of education: [Colorado Department of Education](https://ed.cde.state
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 58 + 10 of 77, and 9 with a helper    | 58 + 10 of 77, and 9 with a helper    |
-| Math           | 3-5                | 95 + 11 of 114                        | 95 + 11 of 114                        |
+| Math           | 3-5                | 106 + 8 of 114                        | 106 + 8 of 114                        |
 | Math           | 6-8                | 114 + 10 of 126                       | 114 + 10 of 126                       |
 | Math           | 9-12               | 138 + 23 of 193, and 3 with a helper  | 138 + 23 of 193, and 3 with a helper  |
-| English        | K-2                | 99 + 48 of 347, and 68 with a helper  | 99 + 48 of 347, and 68 with a helper  |
-| English        | 3-5                | 73 + 47 of 352, and 36 with a helper  | 73 + 47 of 352, and 36 with a helper  |
-| English        | 6-8                | 105 + 48 of 290, and 46 with a helper | 105 + 48 of 290, and 46 with a helper |
+| English        | K-2                | 106 + 50 of 347, and 71 with a helper | 106 + 50 of 347, and 71 with a helper |
+| English        | 3-5                | 159 + 55 of 352, and 88 with a helper | 159 + 55 of 352, and 88 with a helper |
+| English        | 6-8                | 106 + 53 of 290, and 46 with a helper | 106 + 53 of 290, and 46 with a helper |
 | English        | 9-12               | 35 + 83 of 198                        | 35 + 83 of 198                        |
 | Science        | K-2                | 29 + 37 of 73, and 5 with a helper    | 29 + 37 of 73, and 5 with a helper    |
 | Science        | 3-5                | 58 + 24 of 86, and 2 with a helper    | 58 + 24 of 86, and 2 with a helper    |
@@ -24,7 +24,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12               | 46 + 66 of 116                        | 46 + 66 of 116                        |
 | Science        | More than one band | 0 + 1 of 3                            | 0 + 1 of 3                            |
 | Social studies | K-2                | 7 + 14 of 24                          | 7 + 14 of 24                          |
-| Social studies | 3-5                | 4 + 15 of 24                          | 4 + 15 of 24                          |
+| Social studies | 3-5                | 3 + 13 of 24                          | 3 + 13 of 24                          |
 | Social studies | 6-8                | 0 + 18 of 24                          | 0 + 18 of 24                          |
 | Social studies | 9-12               | 1 + 11 of 18                          | 1 + 11 of 18                          |
 
