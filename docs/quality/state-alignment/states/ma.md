@@ -6,23 +6,23 @@ Department of education: [Massachusetts Department of Elementary and Secondary E
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 44 + 27 of 79, and 7 with a helper    | 44 + 27 of 79, and 7 with a helper    |
+| Math           | K-2    | 58 + 11 of 79, and 9 with a helper    | 58 + 11 of 79, and 9 with a helper    |
 | Math           | 3-5    | 99 + 16 of 115                        | 99 + 16 of 115                        |
-| Math           | 6-8    | 121 + 12 of 135                       | 121 + 12 of 135                       |
+| Math           | 6-8    | 116 + 15 of 135                       | 116 + 15 of 135                       |
 | Math           | 9-12   | 325 + 220 of 672, and 9 with a helper | 325 + 220 of 672, and 9 with a helper |
-| English        | K-2    | 72 + 41 of 235, and 16 with a helper  | 72 + 41 of 235, and 16 with a helper  |
-| English        | 3-5    | 57 + 28 of 275, and 31 with a helper  | 57 + 28 of 275, and 31 with a helper  |
+| English        | K-2    | 53 + 43 of 235, and 16 with a helper  | 53 + 43 of 235, and 16 with a helper  |
+| English        | 3-5    | 57 + 27 of 275, and 31 with a helper  | 57 + 27 of 275, and 31 with a helper  |
 | English        | 6-8    | 82 + 57 of 282, and 35 with a helper  | 82 + 57 of 282, and 35 with a helper  |
 | English        | 9-12   | 52 + 79 of 252                        | 52 + 79 of 252                        |
-| Science        | K-2    | 4 + 26 of 32                          | 4 + 26 of 32                          |
-| Science        | 3-5    | 15 + 32 of 49                         | 15 + 32 of 49                         |
+| Science        | K-2    | 16 + 12 of 32, and 2 with a helper    | 16 + 12 of 32, and 2 with a helper    |
+| Science        | 3-5    | 27 + 19 of 49, and 1 with a helper    | 27 + 19 of 49, and 1 with a helper    |
 | Science        | 6-8    | 23 + 37 of 73                         | 23 + 37 of 73                         |
 | Science        | 9-12   | 14 + 47 of 84                         | 14 + 47 of 84                         |
-| Social studies | K-2    | 26 + 44 of 154, and 7 with a helper   | 26 + 44 of 154, and 7 with a helper   |
+| Social studies | K-2    | 25 + 45 of 154, and 7 with a helper   | 25 + 45 of 154, and 7 with a helper   |
 | Social studies | 3-5    | 18 + 61 of 234, and 17 with a helper  | 18 + 61 of 234, and 17 with a helper  |
 | Social studies | 6-8    | 5 + 60 of 176                         | 5 + 60 of 176                         |
 | Social studies | 9-12   | 12 + 179 of 398                       | 12 + 179 of 398                       |

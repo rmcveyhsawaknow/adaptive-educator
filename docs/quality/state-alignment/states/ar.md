@@ -6,25 +6,25 @@ Department of education: [Arkansas Department of Education, Division of Elementa
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2                | 27 + 41 of 77, and 5 with a helper   | 27 + 41 of 77, and 5 with a helper   |
+| Math           | K-2                | 43 + 23 of 77, and 7 with a helper   | 43 + 23 of 77, and 7 with a helper   |
 | Math           | 3-5                | 76 + 20 of 97                        | 76 + 20 of 97                        |
-| Math           | 6-8                | 88 + 25 of 116                       | 88 + 25 of 116                       |
+| Math           | 6-8                | 85 + 26 of 116                       | 85 + 26 of 116                       |
 | Math           | 9-12               | 53 + 115 of 264                      | 53 + 115 of 264                      |
 | Math           | More than one band | 43 + 55 of 101, and 1 with a helper  | 43 + 55 of 101, and 1 with a helper  |
-| English        | K-2                | 64 + 67 of 221, and 16 with a helper | 64 + 67 of 221, and 16 with a helper |
-| English        | 3-5                | 44 + 60 of 206, and 6 with a helper  | 44 + 60 of 206, and 6 with a helper  |
+| English        | K-2                | 41 + 55 of 221, and 16 with a helper | 41 + 55 of 221, and 16 with a helper |
+| English        | 3-5                | 43 + 53 of 206, and 6 with a helper  | 43 + 53 of 206, and 6 with a helper  |
 | English        | 6-8                | 84 + 72 of 279, and 31 with a helper | 84 + 72 of 279, and 31 with a helper |
 | English        | 9-12               | 62 + 180 of 331                      | 62 + 180 of 331                      |
-| Science        | K-2                | 8 + 27 of 36                         | 8 + 27 of 36                         |
-| Science        | 3-5                | 25 + 20 of 45                        | 25 + 20 of 45                        |
+| Science        | K-2                | 23 + 6 of 36, and 6 with a helper    | 23 + 6 of 36, and 6 with a helper    |
+| Science        | 3-5                | 38 + 6 of 45, and 1 with a helper    | 38 + 6 of 45, and 1 with a helper    |
 | Science        | 6-8                | 34 + 33 of 67                        | 34 + 33 of 67                        |
 | Science        | 9-12               | 89 + 139 of 258                      | 89 + 139 of 258                      |
-| Social studies | K-2                | 34 + 57 of 109                       | 34 + 57 of 109                       |
-| Social studies | 3-5                | 13 + 77 of 104                       | 13 + 77 of 104                       |
+| Social studies | K-2                | 41 + 50 of 109                       | 41 + 50 of 109                       |
+| Social studies | 3-5                | 14 + 76 of 104                       | 14 + 76 of 104                       |
 | Social studies | 6-8                | 2 + 68 of 144                        | 2 + 68 of 144                        |
 | Social studies | 9-12               | 11 + 94 of 298                       | 11 + 94 of 298                       |
 
