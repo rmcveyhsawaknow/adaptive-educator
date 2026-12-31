@@ -56,6 +56,7 @@ Rules for ratings:
 - **Evidence for every rating.** Name the place in the course, such as `lessons/same-amount`, step `why-it-works`, and say what is there. For a gap, say where you looked.
 - Start at 2. Go up or down only for a reason that the evidence shows.
 - One wrong statement or answer key makes `S1` at most 1. A lab that refuses a right move or accepts a wrong one does the same for `S1` and `T4`. Say in the evidence whether the text or the lab is wrong. An unclear or misleading sentence that is not wrong makes `S1` 2.
+- When a learner starts an ordered lab with a later part, the lab may ask for an earlier step first. That binds nothing and can wait, as long as it names the step to do first and does not count a miss. A counted miss, untrue words, or refusing a right end result is a lab that refuses a right move.
 - Every learner has to meet it. Steps that only some learners see, such as the `others` of a practice step, count as a bonus and never as the only teaching or practice.
 - When only a part of a course has a state test, rate `X1` and `X2` for that part and name it. Use `null` when no part has one.
 - `X1` and `X2` rest on the tests listed in the result. Compare at least three states that do not share a test. For `X2`, look at typed answers, several right answers and written reasons. One missing kind is a 2, two are a 1.

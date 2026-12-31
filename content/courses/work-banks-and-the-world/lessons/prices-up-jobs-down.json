@@ -5,7 +5,7 @@
   "summary": "Explain inflation, deflation and unemployment.",
   "skills": ["social-studies.economics.prices-and-jobs"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -59,6 +59,13 @@
       "type": "text",
       "title": "Up and down",
       "body": "If the prices of *most* things keep rising, we call it **inflation**. Then the same money buys less. If prices keep falling, we call it **deflation**. One thing that gets more expensive is not inflation yet.",
+      "sources": ["stl-inflation"]
+    },
+    {
+      "id": "falling",
+      "type": "text",
+      "title": "When prices fall",
+      "body": "Falling prices sound good. The same 20 cedis buy more. But **deflation** can be a problem, too. If people think that a machine will cost less next month, they wait. Then shops sell less, and some workers may lose their jobs.",
       "sources": ["stl-inflation"]
     },
     {
@@ -194,6 +201,89 @@
           "sources": ["bls-unemp"]
         }
       ]
+    },
+    {
+      "id": "try-up-or-down",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "up-down-one",
+        "type": "match",
+        "skills": ["social-studies.economics.prices-and-jobs"],
+        "prompt": "What is it called?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Most things cost **more** each year.",
+            "right": "inflation"
+          },
+          {
+            "id": "b",
+            "left": "Most things cost **less** each year.",
+            "right": "deflation"
+          },
+          {
+            "id": "c",
+            "left": "Only tomatoes cost more, because it rained too little.",
+            "right": "neither one"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about most things? Do they go up or down?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Inflation and deflation are about most prices, and not about one thing. With inflation, your money buys less. With deflation, it buys more.",
+        "sources": ["stl-inflation"],
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "try-unemployed",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "who-is-unemployed",
+        "type": "multi",
+        "skills": ["social-studies.economics.prices-and-jobs"],
+        "prompt": "Who is counted as **unemployed**? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Afia lost her job and asks for work each week."
+          },
+          {
+            "id": "b",
+            "text": "Kojo is 9 years old and goes to school.",
+            "feedback": "He is a child and does not look for a job."
+          },
+          {
+            "id": "c",
+            "text": "Ben has finished school and looks for his first job."
+          },
+          {
+            "id": "d",
+            "text": "Nana is 75 and has stopped working.",
+            "feedback": "She does not look for work any more."
+          },
+          {
+            "id": "e",
+            "text": "Esi has a job for three days a week.",
+            "feedback": "She has a job."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Check three things for each person: no job, can work, looks for work.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three things must be true: no job, able to work, and looking for work. That fits Afia and Ben.",
+        "sources": ["bls-unemp"],
+        "difficulty": 0.1
+      }
     },
     {
       "id": "why",
