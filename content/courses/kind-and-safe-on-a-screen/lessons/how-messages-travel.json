@@ -1,0 +1,214 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-messages-travel",
+  "title": "Say it from far away",
+  "summary": "See how devices are joined, and pick a way to send a message.",
+  "skills": ["computing.systems.first-messages"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tell",
+        "type": "choice",
+        "skills": ["computing.data.first-private"],
+        "prompt": "A pop-up says: “Tap now!” You do not know what it is. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do not tap. Show it to a grown-up."
+          },
+          {
+            "id": "b",
+            "text": "Tap on it one time to see what it is.",
+            "feedback": "It may be a trick."
+          },
+          {
+            "id": "c",
+            "text": "Tap two times.",
+            "feedback": "It may be a trick."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Do you know what it is?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You do not know who sent it.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "How did it get there?",
+      "transcript": "Grandpa is far away. You draw a fish on your tablet. He sees it on his phone. How did it get there?"
+    },
+    {
+      "id": "joined",
+      "type": "image",
+      "title": "All joined",
+      "image": {
+        "src": "media/joined.svg",
+        "alt": "A laptop, a screen, a tablet and a phone, all joined to one box in the middle. One has a cable. The others have no cable."
+      },
+      "body": "Devices can be joined. Some have a cable. Some have none: they use radio waves that you cannot see. Joined devices are a **network**. They can share pictures, words and sound.",
+      "sources": ["csta"]
+    },
+    {
+      "id": "world",
+      "type": "text",
+      "title": "All over the world",
+      "body": "Many networks are joined, too, all over the world. That is the **internet**. So your fish can go to Grandpa.",
+      "sources": ["csta"]
+    },
+    {
+      "id": "ways",
+      "type": "image",
+      "title": "Pick a way",
+      "image": {
+        "src": "media/ways.svg",
+        "alt": "Four ways: a call, a video call, a message and a letter."
+      },
+      "body": "You can pick a way. In a call, you hear each other. In a video call, you see each other, too. A message or an email can wait until Grandpa has time to read it."
+    },
+    {
+      "id": "social",
+      "type": "text",
+      "title": "Many can see it",
+      "body": "There is one more way: *social media*. A person puts a photo or a film on a page. Many people can see it, and they can write back."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Your aunt is asleep now. You want to show her your new drawing. Which way do you pick?",
+      "work": ["A call wakes her up.", "She must see the drawing."],
+      "answer": "You take a photo and send a message with a grown-up. She can look at it later."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "see-and-hear",
+        "type": "choice",
+        "skills": ["computing.systems.first-messages"],
+        "prompt": "You want to show Grandma how you dance, and hear what she says right away. What do you pick?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a letter",
+            "feedback": "It takes days, and you cannot hear her."
+          },
+          {
+            "id": "b",
+            "text": "an email",
+            "feedback": "You cannot hear her right away."
+          },
+          {
+            "id": "c",
+            "text": "a video call"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How can she see you and talk to you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You see and hear each other at once.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "which-joined",
+          "type": "choice",
+          "skills": ["computing.systems.first-messages"],
+          "prompt": "What can two joined computers do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "share a picture"
+            },
+            {
+              "id": "b",
+              "text": "share a sandwich",
+              "feedback": "You cannot send food by cable."
+            },
+            {
+              "id": "c",
+              "text": "take a nap",
+              "feedback": "They do not sleep like you."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can go by cable or radio waves?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Pictures, words and sound can go from one to the other.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "no-net",
+          "type": "choice",
+          "skills": ["computing.systems.first-messages"],
+          "prompt": "The internet is off today. What can you still do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "send an email to a friend",
+              "feedback": "An email needs the internet."
+            },
+            {
+              "id": "b",
+              "text": "look at a drawing you saved on the tablet"
+            },
+            {
+              "id": "c",
+              "text": "make a video call to someone far away",
+              "feedback": "A video call needs the internet."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is in the tablet already?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is saved in your tablet. It does not have to come from far away.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "When is a message better than a call? Say your own answer first. Then read on.",
+      "work": ["Your friend is in school now.", "A message can wait."],
+      "answer": "When the other one has no time right now."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Ask a grown-up: who did you write to today? Did you call, or send a message?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you use kind words."
+    }
+  ]
+}

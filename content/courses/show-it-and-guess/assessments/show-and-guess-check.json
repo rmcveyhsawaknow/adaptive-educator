@@ -1,0 +1,707 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "show-and-guess-check",
+  "minutes": 19,
+  "title": "Show what you know",
+  "summary": "Eighteen questions and tasks about data, graphs, patterns and machines that guess.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "collect",
+      "title": "Collect and sort",
+      "domains": ["computing.data.collect-sort"],
+      "floor": 0.25
+    },
+    {
+      "id": "show",
+      "title": "Two ways to show it",
+      "domains": ["computing.data.show-two-ways"],
+      "floor": 0.25
+    },
+    {
+      "id": "guess",
+      "title": "Guess what comes next",
+      "domains": ["computing.data.guess-from-graph"],
+      "floor": 0.25
+    },
+    {
+      "id": "model",
+      "title": "Models",
+      "domains": ["computing.data.pattern-model"],
+      "floor": 0.25
+    },
+    {
+      "id": "machines",
+      "title": "Machines that guess",
+      "domains": ["computing.data.machines-guess"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-collect-way",
+      "type": "choice",
+      "skills": ["computing.data.collect-sort"],
+      "prompt": "You want to know how many birds come to your window. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Watch, and make a mark for each bird."
+        },
+        {
+          "id": "b",
+          "text": "Ask your friend how many birds there are in the sky.",
+          "feedback": "Your friend does not see your window."
+        },
+        {
+          "id": "c",
+          "text": "Draw one nice bird.",
+          "feedback": "That does not tell how many come."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How can you find out how many?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One mark for each bird. Then you count the marks.",
+      "difficulty": -4.8
+    },
+    {
+      "id": "t-count-fruit",
+      "type": "choice",
+      "skills": ["computing.data.collect-sort"],
+      "prompt": "Look at the picture. Sort by kind. How many are in the group “banana”?",
+      "image": {
+        "src": "media/t-fruit.svg",
+        "alt": "Ten foods: apples, bananas and carrots, mixed up."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "5",
+          "feedback": "That is the group “apple”."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "feedback": "That is the group “carrot”."
+        },
+        {
+          "id": "c",
+          "text": "3"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look only for bananas.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 3 bananas in the picture.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "t-data-day",
+      "type": "choice",
+      "skills": ["computing.data.collect-sort"],
+      "prompt": "You go to a store. Which one is data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the smell of the bread",
+          "feedback": "You did not write it down or count it."
+        },
+        {
+          "id": "b",
+          "text": "the door",
+          "feedback": "A door is a thing."
+        },
+        {
+          "id": "c",
+          "text": "the price on the milk"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one can you write in a list?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A price is a number that tells you something. It is data.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "t-sort-does",
+      "type": "match",
+      "skills": ["computing.data.collect-sort"],
+      "prompt": "Sort by what each thing does. Which one goes in which group?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "it flies",
+          "right": "a kite"
+        },
+        {
+          "id": "p2",
+          "left": "it rolls",
+          "right": "a ball"
+        },
+        {
+          "id": "p3",
+          "left": "it rings",
+          "right": "a bell"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What can you do with it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A kite flies, a ball rolls and a bell rings.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "t-dots",
+      "type": "task",
+      "skills": ["computing.data.show-two-ways"],
+      "prompt": "Show the data with cards and with bars.",
+      "goal": "Four kids like the drum. Two kids like the bell. Make two graphs of it. On the row “Drum”, lay one card “drum” for each kid who likes it. On the row “Bell”, lay one card “bell” for each kid who likes it. In the bar graph, set bar 1 for the drum and bar 2 for the bell. At the end, take a close look at the row “Drum” and at the row “Bell”.",
+      "difficulty": -3.1,
+      "explanation": "4 cards and 2 cards. Bar 1 goes up to 4, and bar 2 goes up to 2. Both graphs tell the same.",
+      "points": 2,
+      "materials": [
+        {
+          "id": "drum-row",
+          "name": "Row “Drum”",
+          "equipment": "row"
+        },
+        {
+          "id": "bell-row",
+          "name": "Row “Bell”",
+          "equipment": "row"
+        },
+        {
+          "id": "drumcard",
+          "name": "Card “drum”",
+          "equipment": "word-card",
+          "quantity": 5
+        },
+        {
+          "id": "bellcard",
+          "name": "Card “bell”",
+          "equipment": "word-card",
+          "quantity": 3
+        },
+        {
+          "id": "band-bars",
+          "name": "Bar graph",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 2,
+            "most": 6,
+            "step": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "do",
+          "title": "Show the data with cards and with bars",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "see-drum",
+              "instruction": "Lay one card “drum” for each kid who likes the drum. Then take a close look at the row “Drum”.",
+              "action": "inspect",
+              "target": "drum-row",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "drumcard-drumcard-drumcard-drumcard"
+              },
+              "feedback": "Four kids like the drum. So you need four cards.",
+              "stays": true,
+              "until": ["drum-row", "drumcard"]
+            },
+            {
+              "id": "see-bell",
+              "instruction": "Lay one card “bell” for each kid who likes the bell. Then take a close look at the row “Bell”.",
+              "action": "inspect",
+              "target": "bell-row",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "bellcard-bellcard"
+              },
+              "feedback": "Two kids like the bell. So you need two cards.",
+              "stays": true,
+              "until": ["bell-row", "bellcard"]
+            },
+            {
+              "id": "set-drum",
+              "instruction": "Set bar 1 so that it tells the same as the cards for the drum.",
+              "action": "set",
+              "target": "band-bars",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 4
+              },
+              "feedback": "Bar 1 must tell the same as the cards for the drum."
+            },
+            {
+              "id": "set-bell",
+              "instruction": "Set bar 2 so that it tells the same as the cards for the bell.",
+              "action": "set",
+              "target": "band-bars",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 2
+              },
+              "feedback": "Bar 2 must tell the same as the cards for the bell."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-same-hats",
+      "type": "choice",
+      "skills": ["computing.data.show-two-ways"],
+      "prompt": "Look at the bar graph: red 2, blue 4, green 1. Think of a picture graph of the same data. What does it have?",
+      "image": {
+        "src": "media/t-hats.svg",
+        "alt": "A bar graph, Hats in the box: red 2, blue 4, green 1."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "4 red hats, 2 blue hats, 1 green hat",
+          "feedback": "You mixed up red and blue."
+        },
+        {
+          "id": "b",
+          "text": "2 red hats, 4 blue hats, 1 green hat"
+        },
+        {
+          "id": "c",
+          "text": "2 red hats, 1 blue hat, 4 green hats",
+          "feedback": "You mixed up blue and green."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Read one bar after the other.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One hat for each one in the box: 2, 4 and 1.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-find-same",
+      "type": "choice",
+      "skills": ["computing.data.show-two-ways"],
+      "prompt": "Red: 2 hats. Blue: 4 hats. Green: 1 hat. Which picture tells the same?",
+      "image": {
+        "src": "media/t-hats-pictures.svg",
+        "alt": "Three boxes A, B and C with red, blue and green hats in rows."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "A has 4 red hats."
+        },
+        {
+          "id": "b",
+          "text": "B"
+        },
+        {
+          "id": "c",
+          "text": "C",
+          "feedback": "C has 4 green hats."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Count the red hats first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "B has 2 red, 4 blue and 1 green hat.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "t-need-title",
+      "type": "choice",
+      "skills": ["computing.data.show-two-ways"],
+      "prompt": "Your graph should tell all people what it is about. What do you put at the top?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a title"
+        },
+        {
+          "id": "b",
+          "text": "a tally",
+          "feedback": "That is how you count."
+        },
+        {
+          "id": "c",
+          "text": "one more bar",
+          "feedback": "That does not tell what it is about."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "It has words.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A title says what the graph is about.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "t-guess-books",
+      "type": "choice",
+      "skills": ["computing.data.guess-from-graph"],
+      "prompt": "Look at the graph. How many books do you think it will be in week 4?",
+      "image": {
+        "src": "media/t-books.svg",
+        "alt": "Books we have read. Week 1: 3, week 2: 5, week 3: 7, week 4 a question mark."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "7",
+          "feedback": "That is week 3."
+        },
+        {
+          "id": "b",
+          "text": "3",
+          "feedback": "That is week 1."
+        },
+        {
+          "id": "c",
+          "text": "9"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many more are there each week?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3, 5, 7: it goes up by 2 each week. So the next one is 9.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "t-guess-soup",
+      "type": "choice",
+      "skills": ["computing.data.guess-from-graph"],
+      "prompt": "Look at the graph. Tomorrow will be a hot day. How many bowls of soup do you think they will sell?",
+      "image": {
+        "src": "media/t-soup.svg",
+        "alt": "Bowls of soup sold: 9 on each cold day, 3 on each hot day."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "9",
+          "feedback": "That is how it is on cold days."
+        },
+        {
+          "id": "c",
+          "text": "10",
+          "feedback": "They never sold that many."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look at the bars for “hot”.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "On each hot day, they sold 3 bowls.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "t-guess-why",
+      "type": "choice",
+      "skills": ["computing.data.guess-from-graph"],
+      "prompt": "Look at the graph. Why do you think they sell more soup on a cold day?",
+      "image": {
+        "src": "media/t-soup.svg",
+        "alt": "Bowls of soup sold: 9 on each cold day, 3 on each hot day."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The sign says so.",
+          "feedback": "Look at the bars: what do they show?"
+        },
+        {
+          "id": "b",
+          "text": "The bars for cold days are all taller."
+        },
+        {
+          "id": "c",
+          "text": "Soup is my best food.",
+          "feedback": "That is about you. What does the graph show?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you see in the graph?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 bowls on each cold day and 3 on each hot day: that is the pattern.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "t-model-next",
+      "type": "choice",
+      "skills": ["computing.data.pattern-model"],
+      "prompt": "This model shows a pattern: rain, rainbow, rain. What comes next?",
+      "image": {
+        "src": "media/t-moon.svg",
+        "alt": "Four boxes: rain, a rainbow, rain and a question mark."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "rain",
+          "feedback": "Rain was the last one."
+        },
+        {
+          "id": "b",
+          "text": "snow",
+          "feedback": "Snow is not in the pattern."
+        },
+        {
+          "id": "c",
+          "text": "a rainbow"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Say the pattern out loud.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rain and rainbow take turns.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "t-model-frog",
+      "type": "order",
+      "skills": ["computing.data.pattern-model"],
+      "prompt": "Make a model of how a hen comes to be. Put the parts in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "an egg"
+        },
+        {
+          "id": "b",
+          "text": "a chick comes out"
+        },
+        {
+          "id": "c",
+          "text": "the chick grows to be a hen"
+        },
+        {
+          "id": "d",
+          "text": "the hen lays a new egg"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is there before the chick?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First the egg. At the end there is a new egg, and it starts again.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-model-need",
+      "type": "choice",
+      "skills": ["computing.data.pattern-model"],
+      "prompt": "You make a model of your week. It must show when you have music class. Which parts do you need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the days and the music class"
+        },
+        {
+          "id": "b",
+          "text": "the days and all your shoes",
+          "feedback": "Shoes do not tell when the class is."
+        },
+        {
+          "id": "c",
+          "text": "your bed and your cup",
+          "feedback": "They do not show days."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What tells you when it is?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You need just the parts that show when the class is. The rest can stay out.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "t-ai-examples",
+      "type": "choice",
+      "skills": ["computing.data.machines-guess"],
+      "prompt": "A computer must find all kinds of buses in photos. Which photos help it more?",
+      "options": [
+        {
+          "id": "a",
+          "text": "one red bus, many times",
+          "feedback": "Then it knows just that one bus."
+        },
+        {
+          "id": "b",
+          "text": "many buses, big and small"
+        },
+        {
+          "id": "c",
+          "text": "many red cars",
+          "feedback": "A car is not a bus."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Will it know a blue bus?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It must see many kinds, so that it can find a new one.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "t-ai-uses",
+      "type": "match",
+      "skills": ["computing.data.machines-guess"],
+      "prompt": "What does AI help with? Which one goes with which?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "It hears you.",
+          "right": "You ask a phone for a song."
+        },
+        {
+          "id": "p2",
+          "left": "It sees.",
+          "right": "A computer finds all photos of Grandma."
+        },
+        {
+          "id": "p3",
+          "left": "It picks a way.",
+          "right": "A map tells you where to turn."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Do you talk, look or drive?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "AI can work with sound, with pictures and with maps.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "t-ai-soon",
+      "type": "choice",
+      "skills": ["computing.data.machines-guess"],
+      "prompt": "Think of a time when you are big. A bus drives with AI. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can make no mistake.",
+          "feedback": "AI makes guesses. A guess can be wrong."
+        },
+        {
+          "id": "b",
+          "text": "People must still check it."
+        },
+        {
+          "id": "c",
+          "text": "It drives for fun.",
+          "feedback": "A machine does not have fun."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is a guess right each time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "AI can help more and more, but it can be wrong.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "t-ai-check",
+      "type": "choice",
+      "skills": ["computing.data.machines-guess"],
+      "prompt": "An app looks at your drawing of a horse. It says: “A dog!” What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It must be a dog.",
+          "feedback": "You know what you drew."
+        },
+        {
+          "id": "b",
+          "text": "You must draw it as a dog.",
+          "feedback": "Your drawing can stay as it is."
+        },
+        {
+          "id": "c",
+          "text": "The app made a wrong guess."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who knows what you drew?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "AI guesses from its examples, and it can be wrong.",
+      "difficulty": -1.6
+    }
+  ]
+}

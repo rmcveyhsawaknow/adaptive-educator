@@ -1,0 +1,193 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "fix-the-robot",
+  "minutes": 10,
+  "title": "Fix the robot",
+  "summary": "Run a program with a bug, find the bug, fix it, and tell what you did.",
+  "skills": ["computing.programming.first-bugs"],
+  "difficulty": -2.1,
+  "goal": "First run a program with a bug on the board “Long way”: repeat 2, forward, end. Fix it, so that the robot stops at the green ring on E1. Then run one with a bug on the board “Turn”: forward, turn right, forward. Fix it, so that the robot stops at the green ring on B2. At the end, the row tells what you did: plan, build, test, fix, again.",
+  "materials": [
+    {
+      "id": "long-board",
+      "name": "Board “Long way”",
+      "equipment": "program-board",
+      "values": {
+        "columns": 5,
+        "rows": 2,
+        "start-way": 1,
+        "goal-column": 5,
+        "goal-row": 1
+      }
+    },
+    {
+      "id": "turn-board",
+      "name": "Board “Turn”",
+      "equipment": "program-board",
+      "values": {
+        "columns": 3,
+        "rows": 3,
+        "start-way": 1,
+        "goal-column": 2,
+        "goal-row": 2
+      }
+    },
+    {
+      "id": "forward",
+      "name": "Forward block",
+      "equipment": "block-forward",
+      "quantity": 3
+    },
+    {
+      "id": "left",
+      "name": "Turn left block",
+      "equipment": "block-left"
+    },
+    {
+      "id": "right",
+      "name": "Turn right block",
+      "equipment": "block-right"
+    },
+    {
+      "id": "repeat",
+      "name": "Repeat block",
+      "equipment": "block-repeat"
+    },
+    {
+      "id": "end",
+      "name": "End block",
+      "equipment": "block-end"
+    },
+    {
+      "id": "tell-row",
+      "name": "What I did",
+      "equipment": "row"
+    },
+    {
+      "id": "test",
+      "name": "Word “test”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "plan",
+      "name": "Word “plan”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "again",
+      "name": "Word “test again”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fix",
+      "name": "Word “fix”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "build",
+      "name": "Word “build”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "loop",
+      "title": "A bug in a repeat",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "run-short",
+          "instruction": "The board “Long way”: lay repeat 2, forward, end. This program has a bug. Switch it on and watch.",
+          "action": "switch-on",
+          "target": "long-board",
+          "check": {
+            "type": "equals",
+            "property": "program",
+            "value": "repeat-2-forward-end"
+          },
+          "hint": "Set the repeat to 2. Then forward. Then end.",
+          "feedback": "Lay just this program first: repeat 2, forward, end."
+        },
+        {
+          "id": "fix-short",
+          "instruction": "The robot should stop at the green ring on E1. Find the bug and fix it. Switch it on again.",
+          "action": "switch-on",
+          "target": "long-board",
+          "check": {
+            "type": "equals",
+            "property": "at-goal",
+            "value": true
+          },
+          "hint": "From A to E: how many moves is that?",
+          "feedback": "The robot is not at the green ring. Where did it stop? Count the moves from A1 to E1."
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "title": "A bug in a turn",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "run-turn",
+          "instruction": "Now the board “Turn”: lay forward, turn right, forward. This program has a bug, too. Switch it on and watch.",
+          "action": "switch-on",
+          "target": "turn-board",
+          "check": {
+            "type": "equals",
+            "property": "program",
+            "value": "forward-right-forward"
+          },
+          "hint": "You can take blocks from the other board.",
+          "feedback": "Lay just this program first: forward, turn right, forward."
+        },
+        {
+          "id": "fix-turn",
+          "instruction": "The green ring is on B2, one row up. Find the bug and fix it. A new block goes to the end. Give it place 2 in the program. Switch it on again.",
+          "action": "switch-on",
+          "target": "turn-board",
+          "check": {
+            "type": "equals",
+            "property": "at-goal",
+            "value": true
+          },
+          "hint": "The robot looks right at the start. Which turn makes it look up? Put it between the two forward blocks: that is place 2.",
+          "feedback": "The robot is not at the green ring. Go step by step: forward, turn, forward. Is the turn at the end? Then give it place 2 in the program."
+        }
+      ]
+    },
+    {
+      "id": "tell",
+      "title": "Tell what you did",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "tell-it",
+          "instruction": "Tell how a program is made. Lay the five cards in order, from the plan to the test after the fix.",
+          "action": "set",
+          "target": "tell-row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "plan-build-test-fix-again"
+          },
+          "hint": "You cannot test before you build. You test again at the end.",
+          "feedback": "Read it out loud. Can you do each step after the one before it?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 10,
+    "passScore": 0.6
+  },
+  "sources": ["csta"]
+}
