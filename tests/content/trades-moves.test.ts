@@ -1795,6 +1795,13 @@ describe('what was still untrue or unnoticed (#1294)', () => {
     expect(place.alarm?.rule).toMatchObject({ step: dead, before: work })
     place.goOn()
     redo(dead)
+    // In the conduit course, the meter has to be shown to work again after the new zero, too.
+    if (course === 'conduit-and-the-code') {
+      attempt(work)
+      expect(place.alarm?.rule).toMatchObject({ step: task ? 't-meter-again' : 'meter-again' })
+      place.goOn()
+      redo(task ? 't-meter-again' : 'meter-again')
+    }
     // The rest can be done without another stop.
     for (const step of steps.slice(steps.findIndex((step) => step.id === work))) {
       attempt(step.id)

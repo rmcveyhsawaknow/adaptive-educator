@@ -768,12 +768,16 @@
                 "max": 1,
                 "unit": "V"
               },
-              "feedback": "There is still voltage on the board. Check the breaker.",
+              "feedback": "There is still voltage on the board, or you tested it before your lock was on.",
               "until": ["panel", "lock"],
               "given": [
                 {
                   "target": "panel",
-                  "check": { "type": "equals", "property": "locked", "value": true },
+                  "check": {
+                    "type": "equals",
+                    "property": "locked",
+                    "value": true
+                  },
                   "feedback": "A zero counts only while the breaker is locked. Without your lock, someone can switch it on right after your test. Lock it first, and then test."
                 }
               ]
