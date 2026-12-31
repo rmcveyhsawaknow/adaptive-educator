@@ -5,7 +5,7 @@
   "summary": "Compare two fractions with one half, or give them parts of the same size.",
   "skills": ["math.fractions.compare"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 13,
   "steps": [
     {
       "id": "hook",
@@ -22,6 +22,78 @@
         "alt": "A strip with 3 of 8 parts shaded ends before the dashed middle line. A strip with 4 of 6 parts shaded ends after it."
       },
       "body": "Look at the middle first. $\\frac{3}{8}$ is less than one half. $\\frac{4}{6}$ is more than one half. So $\\frac{4}{6}$ is greater."
+    },
+    {
+      "id": "try-half",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "with-one-half",
+        "type": "choice",
+        "skills": ["math.fractions.compare"],
+        "prompt": "Compare both with one half. Which is greater, $\\frac{3}{8}$ or $\\frac{5}{9}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{5}{9}$"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{3}{8}$",
+            "feedback": "Half of 8 is 4. So 3 eighths are less than one half."
+          },
+          {
+            "id": "c",
+            "text": "They are equal",
+            "feedback": "One of them is less than one half, and the other one is more."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is half of 8? What is half of 9?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 eighths are one half, so $\\frac{3}{8}$ is less. 4 and a half ninths are one half, so $\\frac{5}{9}$ is more.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-seven-twelfths",
+        "type": "choice",
+        "skills": ["math.fractions.compare"],
+        "prompt": "**Why** is $\\frac{7}{12}$ greater than $\\frac{2}{5}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "7 is greater than 2.",
+            "feedback": "The top number alone does not tell. $\\frac{7}{100}$ has a 7 on top, and it is much less."
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{7}{12}$ is more than one half, and $\\frac{2}{5}$ is less."
+          },
+          {
+            "id": "c",
+            "text": "12 is greater than 5.",
+            "feedback": "A larger bottom number means smaller parts."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is each one more or less than one half?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 twelfths are one half, so 7 twelfths are more. 2 and a half fifths are one half, so 2 fifths are less.",
+        "difficulty": -0.4
+      }
     },
     {
       "id": "thirds-fourths",

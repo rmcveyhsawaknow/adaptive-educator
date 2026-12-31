@@ -2,10 +2,10 @@
   "$schema": "../../../../src/schema/json/lesson.schema.json",
   "id": "multiply-in-parts",
   "title": "Multiply in parts",
-  "summary": "Break big numbers into parts that you can multiply.",
+  "summary": "Break a long number into parts that you can multiply.",
   "skills": ["math.place-value.multi-digit-multiply"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 10,
   "steps": [
     {
       "id": "recall",
@@ -46,8 +46,8 @@
     {
       "id": "hook",
       "type": "text",
-      "title": "Enough chairs?",
-      "body": "A hall has 26 rows with 34 chairs in each. 900 people want to come. Are there enough chairs?"
+      "title": "Enough bricks?",
+      "body": "A truck brings 1,206 bricks at a time. It comes 3 times. The wall needs 3,500 bricks. Are there enough?"
     },
     {
       "id": "groups-of-tens",
@@ -145,142 +145,135 @@
       ]
     },
     {
-      "id": "area",
-      "type": "image",
-      "title": "Cut it into parts",
-      "image": {
-        "src": "media/area-34-26.svg",
-        "alt": "A box cut in four. On top: 30 and 4. At the side: 20 and 6. The parts: 600, 80, 180 and 24."
-      },
-      "body": "Think of the chairs as a big rectangle, 34 wide and 26 deep. Cut it into four easy parts. 34 is 30 + 4, and 26 is 20 + 6. Each part is a small times problem."
-    },
-    {
-      "id": "tens",
+      "id": "one-digit",
       "type": "text",
-      "title": "Tens times tens",
-      "body": "How do you do 30 × 20? It is 3 tens times 2 tens. 3 × 2 = 6. Ten times ten is a hundred. So it is 6 hundreds, or 600."
+      "title": "Part by part",
+      "body": "Break the long number into its places. 1,206 × 3 is 3,000 + 600 + 18 = 3,618. So there are enough bricks. Check it by rounding: 1,200 × 3 = 3,600. That is close."
     },
     {
       "id": "worked",
       "type": "example",
-      "problem": "What is 34 × 26?",
-      "work": ["20 × 30 = 600 and 20 × 4 = 80", "6 × 30 = 180 and 6 × 4 = 24", "600 + 80 + 180 + 24 = 884"],
-      "answer": "34 × 26 = 884. So 884 chairs are not enough for 900 people."
+      "problem": "What is 4,215 × 4?",
+      "work": [
+        "4,000 × 4 = 16,000 and 200 × 4 = 800",
+        "10 × 4 = 40 and 5 × 4 = 20",
+        "16,000 + 800 + 40 + 20 = 16,860"
+      ],
+      "answer": "4,215 × 4 = 16,860. Rounding fits: 4,000 × 4 = 16,000."
     },
     {
-      "id": "one-digit",
-      "type": "text",
-      "title": "Long numbers",
-      "body": "It works for a long number, too. 1,206 × 3 is 3,000 + 600 + 18 = 3,618. Check it by rounding: 1,200 × 3 = 3,600. That is close."
-    },
-    {
-      "id": "try-parts",
+      "id": "try-three-digits",
       "type": "check",
       "title": "Your turn",
       "item": {
-        "id": "missing-part",
+        "id": "six-by-467",
         "type": "numeric",
         "skills": ["math.place-value.multi-digit-multiply"],
-        "prompt": "The picture shows 45 × 23. One part is missing. What number goes in place of the question mark?",
-        "image": {
-          "src": "media/area-23-45.svg",
-          "alt": "A box cut in four. On top: 40 and 5. At the side: 20 and 3. The parts: a question mark, 100, 120 and 15."
-        },
-        "answer": 800,
+        "prompt": "What is 467 × 6?",
+        "answer": 2802,
         "hints": [
           {
-            "text": "What is written above this part? What is written next to it?",
+            "text": "Cut 467 into 400, 60 and 7. Multiply each part by 6.",
             "cost": 0.25
           }
         ],
-        "explanation": "The part is 40 wide and 20 deep. 4 tens × 2 tens = 8 hundreds.",
+        "explanation": "400 × 6 = 2,400, 60 × 6 = 360, and 7 × 6 = 42. Together that is 2,802.",
         "difficulty": -0.6,
         "mistakes": [
           {
-            "answer": 80,
-            "feedback": "4 × 2 = 8. But these are tens times tens."
+            "answer": 2760,
+            "feedback": "You have 400 × 6 and 60 × 6. Which part is missing?"
           },
           {
-            "answer": 8000,
-            "feedback": "Ten times ten is a hundred, not a thousand."
-          },
-          {
-            "answer": 60,
-            "feedback": "You added 40 and 20. Here you multiply."
+            "answer": 2442,
+            "feedback": "You have 400 × 6 and 7 × 6. What about the 60?"
           }
         ]
-      },
-      "others": [
-        {
-          "id": "six-buses",
-          "type": "numeric",
-          "skills": ["math.place-value.multi-digit-multiply"],
-          "prompt": "A bus has 52 seats. How many seats do 6 of these buses have?",
-          "answer": 312,
-          "hints": [
-            {
-              "text": "Break 52 into 50 and 2.",
-              "cost": 0.25
-            }
-          ],
-          "explanation": "6 × 50 = 300 and 6 × 2 = 12. 300 + 12 = 312.",
-          "difficulty": -1.1,
-          "mistakes": [
-            {
-              "answer": 302,
-              "feedback": "6 × 2 = 12, not 2. Add all of it."
-            },
-            {
-              "answer": 58,
-              "feedback": "You added. There are 6 buses with 52 seats each."
-            }
-          ]
-        },
-        {
-          "id": "mosaic",
-          "type": "numeric",
-          "skills": ["math.place-value.multi-digit-multiply"],
-          "prompt": "A wall picture has 47 rows of 63 small tiles. How many tiles is that?",
-          "answer": 2961,
-          "hints": [
-            {
-              "text": "You need four parts. What are they?",
-              "cost": 0.25
-            }
-          ],
-          "explanation": "40 × 60 = 2,400. 40 × 3 = 120. 7 × 60 = 420. 7 × 3 = 21. In all: 2,961.",
-          "difficulty": -0.1,
-          "mistakes": [
-            {
-              "answer": 2421,
-              "feedback": "You have 40 × 60 and 7 × 3. Two parts are missing."
-            },
-            {
-              "answer": 110,
-              "feedback": "You added. There are 47 rows, and each has 63 tiles."
-            }
-          ]
-        }
-      ]
+      }
+    },
+    {
+      "id": "try-four-digits",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "four-by-3058",
+        "type": "numeric",
+        "skills": ["math.place-value.multi-digit-multiply"],
+        "prompt": "A dam lets out 3,058 liters of water each second. How many liters is that in 4 seconds?",
+        "answer": 12232,
+        "hints": [
+          {
+            "text": "3,058 is 3,000 + 50 + 8. Multiply each part by 4.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3,000 × 4 = 12,000, 50 × 4 = 200, and 8 × 4 = 32. Together that is 12,232.",
+        "difficulty": -0.4,
+        "mistakes": [
+          {
+            "answer": 1432,
+            "feedback": "You left out the 0 in the hundreds place. 3,058 is not 358."
+          },
+          {
+            "answer": 12032,
+            "feedback": "You have 12,000 and 32. What is 50 × 4?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-parts",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-214-by-3",
+        "type": "choice",
+        "skills": ["math.place-value.multi-digit-multiply"],
+        "prompt": "Which line shows **why** 214 × 3 is 642?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 × 3 + 1 × 3 + 4 × 3",
+            "feedback": "That is only 21. What is the 2 worth in 214? What is the 1 worth?"
+          },
+          {
+            "id": "b",
+            "text": "200 × 3 + 14",
+            "feedback": "Here only the 200 is taken 3 times. The 14 is taken only once."
+          },
+          {
+            "id": "c",
+            "text": "200 × 3 + 10 × 3 + 4 × 3"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Pull 214 apart. Then every part has to be taken 3 times.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "214 is 200 + 10 + 4. Each part is taken 3 times: 600 + 30 + 12 = 642.",
+        "difficulty": -0.4
+      }
     },
     {
       "id": "why",
       "type": "example",
       "title": "Think about it",
-      "problem": "Kofi says: “34 × 26 is 30 × 20 and 4 × 6, so it is 624.” Look at the picture again. Which chairs did Kofi forget?\n\nWrite or say your own answer first. Then compare.",
+      "problem": "Ben writes: “2,035 × 4 is 80 + 120 + 20 = 220.” How can you see at once that this is wrong? What did Ben do?\n\nWrite or say your own answer first. Then compare.",
       "work": [
-        "34 is 30 and 4. 26 is 20 and 6. That makes four parts.",
-        "Kofi has 30 × 20 = 600 and 4 × 6 = 24.",
-        "Two parts are missing: 30 × 6 = 180 and 4 × 20 = 80.",
-        "600 + 24 + 180 + 80 = 884."
+        "Round first: 2,000 × 4 = 8,000. So 220 is far too small.",
+        "Ben took the 2 for 2 tens. It stands for 2 thousands.",
+        "The parts are 2,000 × 4 = 8,000, 30 × 4 = 120 and 5 × 4 = 20."
       ],
-      "answer": "Kofi forgot two parts. 34 × 26 is 884."
+      "answer": "2,035 × 4 = 8,140."
     },
     {
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, you go the other way and share big numbers."
+      "body": "Next, both numbers have two digits."
     }
   ]
 }

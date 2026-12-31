@@ -1,8 +1,8 @@
 # Review of Money, choices and trade
 
 - Verdict: passed
-- Fingerprint: 2620bb3e7101be11
-- Reviewed: 2026-12-30
+- Fingerprint: 2afdc89696574957
+- Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers on costs. “Think about it” now shows a model answer in several lessons. Every lesson, the labs and the test were played to the end in 3D, and in flat view with the keyboard. Every new number and answer was worked out again. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/256#issuecomment-8174182409).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the list of skills to know first changed. It now names multiplying. Every change was read. It was read, and nothing had to be played.
+- 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), rechecked by the Quality team, not the author. More of grade 4 math for Delaware and Texas. New: the lessons on profit and on a plan to spend, save and share, and new questions in one lesson and the test. The page of the Consumer Financial Protection Bureau on certificates of deposit was opened. It supports what the lesson says about them. The changed lessons and the test were played in flat view with the keyboard on a desktop. Both new lessons were played in 3D, too. Can wait: fixed and variable expenses have no source. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at. The summary of the test names the right number of questions now.

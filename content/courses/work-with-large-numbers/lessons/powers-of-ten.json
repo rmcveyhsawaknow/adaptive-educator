@@ -5,7 +5,7 @@
   "summary": "Write powers of ten, and see how the digits move.",
   "skills": ["math.place-value.powers-of-ten"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -100,6 +100,76 @@
         "5 tens turn into 5 tenths. 2 ones turn into 2 hundredths. 8 tenths turn into 8 thousandths."
       ],
       "answer": "52.8 ÷ $10^{2}$ = 0.528."
+    },
+    {
+      "id": "try-divide",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "divide-by-hundred",
+        "type": "numeric",
+        "skills": ["math.place-value.powers-of-ten"],
+        "prompt": "What is 63.5 ÷ $10^{2}$?",
+        "answer": 0.635,
+        "hints": [
+          {
+            "text": "Two places. To the left, or to the right?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each digit moves two places to the right. 6 tens turn into 6 tenths, 3 ones into 3 hundredths, and 5 tenths into 5 thousandths. That is 0.635.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 6350,
+            "feedback": "You multiplied. To divide, the digits move to the right."
+          },
+          {
+            "answer": 6.35,
+            "feedback": "That is only one place. The exponent is 2."
+          },
+          {
+            "answer": 0.0635,
+            "feedback": "That is three places. The exponent is 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-three-places",
+        "type": "choice",
+        "skills": ["math.place-value.powers-of-ten"],
+        "prompt": "8.2 × $10^{3}$ = 8,200. **Why** do the digits move three places to the left?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each time ten makes a digit worth 10 times as much, and there are three tens."
+          },
+          {
+            "id": "b",
+            "text": "Because three zeros are written at the end of 8.2",
+            "feedback": "8.2000 is still 8.2. Look at what the 8 is worth."
+          },
+          {
+            "id": "c",
+            "text": "Because 3 is added to each digit",
+            "feedback": "The digits stay 8 and 2. Only their places change."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does one time ten do to a digit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$10^{3}$ is 10 × 10 × 10. Each ten moves the digits one place, so the 8 goes from the ones to the thousands.",
+        "difficulty": 0.1
+      }
     },
     {
       "id": "try-shift",

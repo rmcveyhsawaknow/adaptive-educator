@@ -5,7 +5,7 @@
   "summary": "Read and write numbers up to a million, and say what each digit is worth.",
   "skills": ["math.place-value.large-numbers"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "steps": [
     {
       "id": "recall",
@@ -64,6 +64,40 @@
       "body": "What a digit is worth depends on its place. Each place is worth **10 times** as much as the place to its right. Look at the 3: 3,000 is 10 times as much as 300."
     },
     {
+      "id": "try-ten-times",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "eight-ten-times",
+        "type": "numeric",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "In 48,316 the 8 is worth 8,000. In 85,120 the 8 is one place further left. How many **times** as much is it worth there?",
+        "answer": 10,
+        "hints": [
+          {
+            "text": "What is the 8 worth in 85,120? How many times does 8,000 fit into it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In 85,120 the 8 is worth 80,000. That is 10 times 8,000. One place to the left always means 10 times as much.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 72000,
+            "feedback": "You took 8,000 away from 80,000. “How many times” asks how often 8,000 fits."
+          },
+          {
+            "answer": 100,
+            "feedback": "100 times would be two places further left."
+          },
+          {
+            "answer": 80000,
+            "feedback": "That is what the 8 is worth there. How many times 8,000 is it?"
+          }
+        ]
+      }
+    },
+    {
       "id": "parts",
       "type": "text",
       "title": "Pull it apart",
@@ -79,6 +113,80 @@
         "Check with the expanded form: 70,000 + 50 + 2."
       ],
       "answer": "It is 70,052. The zeros hold the empty places open."
+    },
+    {
+      "id": "try-write",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "write-in-digits",
+        "type": "numeric",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "Write “three hundred five thousand, eighty-one” in digits.",
+        "answer": 305081,
+        "hints": [
+          {
+            "text": "Write the thousands group first. The next group needs three digits.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The thousands group is 305. Eighty-one has no hundreds, so its group is 081. That gives 305,081.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 30581,
+            "feedback": "The last group needs three digits. Which zero is missing?"
+          },
+          {
+            "answer": 305810,
+            "feedback": "That ends in eight hundred ten."
+          },
+          {
+            "answer": 305801,
+            "feedback": "That ends in eight hundred one."
+          },
+          {
+            "answer": 350081,
+            "feedback": "That is three hundred fifty thousand."
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-name",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "name-of-620014",
+        "type": "choice",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "How do you read 620,014?",
+        "options": [
+          {
+            "id": "a",
+            "text": "six hundred two thousand, fourteen",
+            "feedback": "That is 602,014. Look at the tens of the thousands group."
+          },
+          {
+            "id": "b",
+            "text": "six hundred twenty thousand, fourteen"
+          },
+          {
+            "id": "c",
+            "text": "six hundred twenty thousand, one hundred four",
+            "feedback": "That is 620,104. Which digits stand after the comma?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Read the group before the comma first. Then say “thousand”.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first group is 620, so it is six hundred twenty thousand. The second group is 014, so it is fourteen.",
+        "difficulty": -0.5
+      }
     },
     {
       "id": "try-worth",

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "room-check",
-  "minutes": 23,
+  "minutes": 25,
   "title": "Show what you can do",
-  "summary": "Eighteen questions and a task about area, perimeter and volume.",
+  "summary": "Twenty questions and a task about area, perimeter, formulas and volume.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -13,13 +13,13 @@
       "id": "area",
       "title": "Area",
       "domains": ["math.measurement.area"],
-      "floor": 0.15
+      "floor": 0.12
     },
     {
       "id": "perimeter",
       "title": "Perimeter",
       "domains": ["math.measurement.perimeter"],
-      "floor": 0.15
+      "floor": 0.12
     },
     {
       "id": "volume",
@@ -171,6 +171,37 @@
           "feedback": "You added the sides."
         }
       ]
+    },
+    {
+      "id": "check-area-rule",
+      "type": "choice",
+      "skills": ["math.measurement.area"],
+      "prompt": "A tray holds r rows with 6 square tiles in each. Each tile is 1 square inch. Which rule gives its area in square inches?",
+      "options": [
+        {
+          "id": "a",
+          "text": "r × 6"
+        },
+        {
+          "id": "b",
+          "text": "r + 6",
+          "feedback": "That is only one row and one column of the edge. Each of the r rows has 6 tiles."
+        },
+        {
+          "id": "c",
+          "text": "2 × r + 2 × 6",
+          "feedback": "That is the way around the tray."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many tiles are in 2 rows? How many are in 3 rows?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 rows have 2 × 6 tiles, 3 rows have 3 × 6. So r rows have r × 6 tiles.",
+      "difficulty": -0.9
     },
     {
       "id": "check-four-sides",
@@ -344,6 +375,37 @@
           "feedback": "That is the perimeter of the first one. How much *longer* is it?"
         }
       ]
+    },
+    {
+      "id": "check-perimeter-rule",
+      "type": "choice",
+      "skills": ["math.measurement.perimeter"],
+      "prompt": "Which rule gives the perimeter of **every** square with the side s?",
+      "options": [
+        {
+          "id": "a",
+          "text": "s × s",
+          "feedback": "That is the area of the square."
+        },
+        {
+          "id": "b",
+          "text": "4 × s"
+        },
+        {
+          "id": "c",
+          "text": "2 × s",
+          "feedback": "That is only two of its sides."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Draw a square. How many equal sides do you walk along?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A square has 4 equal sides, so it is 4 × s once around.",
+      "difficulty": -1.2
     },
     {
       "id": "check-units",

@@ -5,7 +5,7 @@
   "summary": "Find all the factors of a number.",
   "skills": ["math.operations.factors-multiples"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 9,
+  "minutes": 11,
   "steps": [
     {
       "id": "hook",
@@ -133,6 +133,76 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-pairs",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "pairs-of-40",
+        "type": "multi",
+        "skills": ["math.operations.factors-multiples"],
+        "prompt": "Which of these are factor pairs of 40? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 and 20"
+          },
+          {
+            "id": "b",
+            "text": "6 and 7",
+            "feedback": "6 × 7 = 42."
+          },
+          {
+            "id": "c",
+            "text": "5 and 8"
+          },
+          {
+            "id": "d",
+            "text": "3 and 13",
+            "feedback": "3 × 13 = 39."
+          },
+          {
+            "id": "e",
+            "text": "4 and 10"
+          }
+        ],
+        "answers": ["a", "c", "e"],
+        "hints": [
+          {
+            "text": "Multiply the two numbers. Do you get 40?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × 20, 4 × 10 and 5 × 8 all make 40. With 1 × 40, these are all the pairs.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "try-missing-pair",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "last-pair-of-30",
+        "type": "numeric",
+        "skills": ["math.operations.factors-multiples"],
+        "prompt": "You look for all factor pairs of 30. You have 1 and 30, 2 and 15, and 3 and 10. One pair is missing. What is the **larger** number of that pair?",
+        "answer": 6,
+        "hints": [
+          {
+            "text": "Does 4 work? Does 5 work?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 does not work. 5 × 6 = 30, so the last pair is 5 and 6.",
+        "difficulty": -0.4,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "5 belongs to the pair. What is its partner?"
+          }
+        ]
+      }
     },
     {
       "id": "why",

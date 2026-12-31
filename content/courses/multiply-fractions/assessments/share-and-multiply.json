@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "share-and-multiply",
-  "minutes": 25,
+  "minutes": 32,
   "title": "Show what you can do",
-  "summary": "Nineteen questions on multiplying, sharing and dividing fractions, and on line plots.",
+  "summary": "Twenty-two questions and a task on multiplying, sharing and dividing fractions, on line plots, and on stem-and-leaf plots.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -19,7 +19,7 @@
       "id": "line-plots",
       "title": "Line plots",
       "domains": ["math.data.line-plots"],
-      "floor": 0.15
+      "floor": 0.12
     },
     {
       "id": "as-division",
@@ -268,6 +268,230 @@
           "feedback": "You added only $\\frac{3}{4}$ and 1. There are 4 cans of one kind and 2 of the other."
         }
       ]
+    },
+    {
+      "id": "check-make-whole-plot",
+      "type": "task",
+      "skills": ["math.data.line-plots"],
+      "prompt": "Make a line plot from a list.",
+      "explanation": "The lengths go from 5 to 6 and a half feet in halves. Each rope gets one mark, and the place over 6 feet stays empty.",
+      "difficulty": -0.2,
+      "points": 1,
+      "goal": "Six ropes are measured, in feet: $5\\frac{1}{2}$, 5, $6\\frac{1}{2}$, $5\\frac{1}{2}$, 5, $5\\frac{1}{2}$. Make a line plot. Put the card with the line that fits best on the chart “Line of the plot”. Then lay one mark for each rope on the pile for its length. Each mark stands for one X.",
+      "materials": [
+        {
+          "id": "t-marks",
+          "name": "Mark",
+          "equipment": "counter",
+          "quantity": 6,
+          "values": {
+            "value": 1
+          }
+        },
+        {
+          "id": "over-5",
+          "name": "Pile for 5 feet",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "over-5-1",
+          "name": "Pile for 5 1/2 feet",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "over-6",
+          "name": "Pile for 6 feet",
+          "equipment": "tray"
+        },
+        {
+          "id": "over-6-1",
+          "name": "Pile for 6 1/2 feet",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-chart",
+          "name": "Line of the plot",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-ones",
+          "name": "From 5 to 7 feet, in whole feet",
+          "equipment": "card"
+        },
+        {
+          "id": "t-halves",
+          "name": "From 5 to 6 1/2 feet, in halves",
+          "equipment": "card"
+        },
+        {
+          "id": "t-far",
+          "name": "From 0 to 50 feet, in fives",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-make-whole-plot-stage",
+          "title": "Make the plot",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-line",
+              "instruction": "Put the card with the line that fits on the chart “Line of the plot”.",
+              "action": "place",
+              "target": "t-halves",
+              "to": "t-chart",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Every length needs its own mark, and the line goes from the shortest one to the longest one.",
+              "find": true
+            },
+            {
+              "id": "t-stack-5",
+              "instruction": "Lay the marks on the pile for 5 feet.",
+              "action": "place",
+              "target": "t-marks",
+              "to": "over-5",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 2
+              },
+              "feedback": "How many ropes in the list are 5 feet long?"
+            },
+            {
+              "id": "t-stack-5-1",
+              "instruction": "Lay the marks on the pile for 5 1/2 feet.",
+              "action": "place",
+              "target": "t-marks",
+              "to": "over-5-1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 3
+              },
+              "feedback": "How many ropes in the list are 5 1/2 feet long?"
+            },
+            {
+              "id": "t-stack-6-1",
+              "instruction": "Lay the marks on the pile for 6 1/2 feet.",
+              "action": "place",
+              "target": "t-marks",
+              "to": "over-6-1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "How many ropes in the list are 6 1/2 feet long?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-stem-count",
+      "type": "numeric",
+      "skills": ["math.data.line-plots"],
+      "prompt": "How many people read **23 or more** books?",
+      "image": {
+        "src": "media/stem-test.svg",
+        "alt": "A plot called Books read in a year. Stem 1 has the leaves 5 and 8. Stem 2 has 0, 3, 3 and 7. Stem 3 has 1 and 6. The key says that 2 and 3 mean 23 books."
+      },
+      "answer": 5,
+      "hints": [
+        {
+          "text": "Each leaf is one person. Start at stem 2, leaf 3.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "23, 23 and 27 are at stem 2. 31 and 36 are at stem 3. That is 5 people.",
+      "difficulty": -0.6,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "20 is at stem 2, too, but it is less than 23."
+        },
+        {
+          "answer": 3,
+          "feedback": "Go on to stem 3."
+        }
+      ]
+    },
+    {
+      "id": "check-stems",
+      "type": "match",
+      "skills": ["math.data.line-plots"],
+      "prompt": "Make a stem-and-leaf plot of these times, in seconds: 5.2, 4.8, 6.1, 5.0, 4.3, 5.2, 6.9. The key is 5 | 2 means 5.2. Match each stem with its leaves.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Stem 4",
+          "right": "3 8"
+        },
+        {
+          "id": "p2",
+          "left": "Stem 5",
+          "right": "0 2 2"
+        },
+        {
+          "id": "p3",
+          "left": "Stem 6",
+          "right": "1 9"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which times start with 4? Write their tenths in order.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4.3 and 4.8 share stem 4. 5.0, 5.2 and 5.2 share stem 5. 6.1 and 6.9 share stem 6.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-frequency",
+      "type": "match",
+      "skills": ["math.data.line-plots"],
+      "prompt": "Make a frequency table of these shoe sizes: 4, 6, 5, 4, 5, 4, 7, 5, 6, 4, 5, 5. Match each size with how often it comes up.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Size 4",
+          "right": "4 times"
+        },
+        {
+          "id": "p2",
+          "left": "Size 5",
+          "right": "5 times"
+        },
+        {
+          "id": "p3",
+          "left": "Size 6",
+          "right": "2 times"
+        },
+        {
+          "id": "p4",
+          "left": "Size 7",
+          "right": "1 time"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Cross out each number in the list as you count it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are four 4s, five 5s, two 6s and one 7. Together that is 12, as many as there are numbers in the list.",
+      "difficulty": -0.5
     },
     {
       "id": "check-share-cheese",

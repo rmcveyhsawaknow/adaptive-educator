@@ -1,8 +1,8 @@
 # Review of Time, mass and units
 
 - Verdict: passed
-- Fingerprint: ca4dedf3fd08be15
-- Reviewed: 2026-12-30
+- Fingerprint: 8dbf618f5802d36f
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -45,3 +45,4 @@
 - 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers on 2 meters. “Think about it” now shows a model answer in several lessons. Every lesson and the test were played to the end in 3D, and in flat view with the keyboard. The labs did not change. Every new number and answer was worked out again. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/216#issuecomment-8174176568).
 - 2026-12-29: Rechecked after [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. Changed: the lab “Weigh and pour”, and the list of standards. 4.NBT.A.3 is gone from the list, and `big-numbers` teaches it. The beaker now has to stay on the scale. Tried in the flat view: when the beaker is taken off after its step, the lab says that something is gone from the scale, and it ends once the beaker is back. Each changed lab was played to the end in 3D, and in flat view with the keyboard. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/216#issuecomment-8180503524).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A step and a question on things that do not start at 0. The lesson says that brass is about three times as heavy as aluminum. The task on the clock counts 1 point. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
+- 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), rechecked by the Quality team, not the author. More of grade 4 math for Delaware and Texas. New: a lesson on changing units both ways, and new questions in one lesson and the test. The changed lessons and the test were played in flat view with the keyboard on a desktop. The new lesson was played in 3D, too. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at. The summary of the test names the right number of questions now.

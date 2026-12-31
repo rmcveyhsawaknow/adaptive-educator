@@ -1,7 +1,7 @@
 # Review of Multiply and share fractions
 
 - Verdict: passed
-- Fingerprint: 7ed4334adae3568f
+- Fingerprint: 62e7ab963a58bc77
 - Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,3 +39,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: Rechecked after [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. Only the feedback to a wrong strip in the lab “Change the recipe” changed. It now names the milk strip, and it fits the step. Each changed lab was played to the end in 3D, and in flat view with the keyboard. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/242#issuecomment-8180504186).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A question asks where an X goes on a line with eighths. A test question has other numbers than the lesson. A reply in the lab names both strips. The numbers were worked out again. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The question on the mark for 1/2 inch asks for the number of the mark. The answer is 4, and it does not stand in the question. The three replies to wrong numbers are true. The lesson was played in 3D and in flat view with the keyboard on a desktop.
+- 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), rechecked by the Quality team, not the author. More of grade 4 math for Delaware and Texas. New: a lesson on frequency tables and stem-and-leaf plots, the lab “Stack the marks”, and a test task that makes a whole line plot. The review asked for a better list in one test question, and it has one now. The changed lessons and the test were played in flat view with the keyboard on a desktop. The new lesson, the lab and the task were played in 3D, too. In code, wrong ways were tried in the lab: a card with the wrong line, and a mark too many on three piles. Each one was noticed and could be put right. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at. The summary of the test names the right number of questions now.
