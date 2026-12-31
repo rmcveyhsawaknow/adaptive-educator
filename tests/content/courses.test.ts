@@ -2792,6 +2792,33 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
     expect(session.feedback?.kind).toBe('order')
   })
 
+  it.each([
+    // The house on the map gives a column and a row, and nobody has set them yet.
+    ['maps-that-show-why', 'a-town-and-the-world', 'home-across'],
+    ['maps-that-show-why', 'a-town-and-the-world', 'home-down'],
+    // The misses follow from the slope.
+    ['data-and-chance', 'the-fish-count', 'trend-start'],
+    ['lift-load-and-store', 'two-crates-and-a-forklift', 'strap'],
+    ['microbes-and-the-clean-lab', 'trace-the-yellow-germ', 'set-warm'],
+  ])('counts no miss in %s, %s for %s, which only moved along', async (course, lab, step) => {
+    const { session, upTo } = await startLab(course, lab)
+    upTo(step)
+    expect(session.isDone(step)).toBe(false)
+    session.check()
+    expect(session.feedback?.kind).toBe('order')
+  })
+
+  it('counts every card in a row, also one with a hyphen in its id', async () => {
+    const { session, world, upTo } = await startLab('read-short-words', 'build-words')
+    upTo('build-rainbow')
+    const { target } = session.step!
+    world.pointAt(target)
+    world.perform('pick-up:letter-p')
+    world.perform(`receive:${target}`)
+    session.check()
+    expect(session.feedback?.text).toMatch(/^Not finished yet/)
+  })
+
   it('tells a learner who skipped a Check on the globe to show the climates again', async () => {
     const { session, world, upTo } = await startLab('people-on-the-move', 'layers-routes-and-letters')
     upTo('climate-layer')
