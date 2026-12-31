@@ -3,6 +3,7 @@ import { canSay, mathInWords } from './math-words.ts'
 
 // Text as someone would write it on a board: fractions as 3/4, and one line for each part of a list.
 
+const GREEK: Record<string, string> = { pi: 'π', lambda: 'λ', theta: 'θ', phi: 'φ', varphi: 'φ', psi: 'ψ' }
 const SIGNS: Record<string, string> = { times: '×', div: '÷', pm: '±', approx: '≈', rightarrow: '→' }
 
 /** For a formula that has no good words. The full text stands beside the room. */
@@ -17,6 +18,11 @@ function mathOnBoard(tex: string): string {
     )
     .replace(/\\text\{([^{}]*)\}/g, '$1')
     .replace(/\\(times|div|pm|approx|rightarrow)(?![a-zA-Z])/g, (_, sign: string) => ` ${SIGNS[sign]!} `)
+    .replace(/\\(pi|lambda|theta|phi|varphi|psi)(?![a-zA-Z])/g, (_, letter: string) => GREEK[letter]!)
+    .replace(/\\[,;:! ]/g, ' ')
+    // A ket, such as |1⟩.
+    .replace(/\s*\\rangle(?![a-zA-Z])/g, '⟩')
+    .replace(/\\langle(?![a-zA-Z])\s*/g, '⟨')
     .replace(/\\(sin|cos|tan|log|ln)(?![a-zA-Z_^])/g, ' $1')
     .replace(/\s*([=<>+])\s*/g, ' $1 ')
     .replace(/\s+/g, ' ')

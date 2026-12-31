@@ -9,18 +9,18 @@
     "summary": { "$ref": "#/definitions/__schema6" },
     "kind": { "$ref": "#/definitions/__schema7" },
     "cut": { "$ref": "#/definitions/__schema8" },
-    "tilt": { "$ref": "#/definitions/__schema15" },
-    "person": { "$ref": "#/definitions/__schema17" },
-    "layers": { "$ref": "#/definitions/__schema19" },
-    "groups": { "$ref": "#/definitions/__schema23" },
-    "parts": { "$ref": "#/definitions/__schema26" },
-    "steps": { "$ref": "#/definitions/__schema35" },
-    "settings": { "$ref": "#/definitions/__schema38" },
-    "speed": { "$ref": "#/definitions/__schema47" },
-    "readings": { "$ref": "#/definitions/__schema49" },
-    "facts": { "$ref": "#/definitions/__schema52" },
-    "simplifies": { "$ref": "#/definitions/__schema55" },
-    "sources": { "$ref": "#/definitions/__schema57" }
+    "tilt": { "$ref": "#/definitions/__schema17" },
+    "person": { "$ref": "#/definitions/__schema19" },
+    "layers": { "$ref": "#/definitions/__schema21" },
+    "groups": { "$ref": "#/definitions/__schema25" },
+    "parts": { "$ref": "#/definitions/__schema28" },
+    "steps": { "$ref": "#/definitions/__schema37" },
+    "settings": { "$ref": "#/definitions/__schema40" },
+    "speed": { "$ref": "#/definitions/__schema49" },
+    "readings": { "$ref": "#/definitions/__schema51" },
+    "facts": { "$ref": "#/definitions/__schema54" },
+    "simplifies": { "$ref": "#/definitions/__schema57" },
+    "sources": { "$ref": "#/definitions/__schema59" }
   },
   "required": ["id", "name", "summary", "kind", "cut", "parts", "simplifies", "sources"],
   "additionalProperties": false,
@@ -52,7 +52,8 @@
         "axis": { "$ref": "#/definitions/__schema9" },
         "at": { "$ref": "#/definitions/__schema10" },
         "keeps": { "$ref": "#/definitions/__schema11" },
-        "removes": { "$ref": "#/definitions/__schema14" }
+        "removes": { "$ref": "#/definitions/__schema14" },
+        "faces": { "$ref": "#/definitions/__schema15" }
       },
       "required": ["axis", "at", "keeps", "removes"],
       "additionalProperties": false,
@@ -81,26 +82,31 @@
       "allOf": [{ "$ref": "#/definitions/__schema5" }]
     },
     "__schema15": {
-      "description": "From how far above the learner looks at it at first, in radians. 0.2 unless set",
+      "description": "Set when the shapes bring closed faces of their own at the cut. Then the view adds none in the color of the kind",
       "allOf": [{ "$ref": "#/definitions/__schema16" }]
     },
-    "__schema16": { "type": "number", "minimum": 0, "maximum": 1.2 },
+    "__schema16": { "type": "string", "const": "own" },
     "__schema17": {
-      "description": "It shows a person or a part of one, so a learner can choose the color of the skin",
+      "description": "From how far above the learner looks at it at first, in radians. 0.2 unless set",
       "allOf": [{ "$ref": "#/definitions/__schema18" }]
     },
-    "__schema18": { "type": "boolean", "const": true },
+    "__schema18": { "type": "number", "minimum": 0, "maximum": 1.2 },
     "__schema19": {
-      "description": "More views, from the outside in, for a model with more to take off than one shell",
+      "description": "It shows a person or a part of one, so a learner can choose the color of the skin",
       "allOf": [{ "$ref": "#/definitions/__schema20" }]
     },
-    "__schema20": {
+    "__schema20": { "type": "boolean", "const": true },
+    "__schema21": {
+      "description": "More views, from the outside in, for a model with more to take off than one shell",
+      "allOf": [{ "$ref": "#/definitions/__schema22" }]
+    },
+    "__schema22": {
       "minItems": 1,
       "maxItems": 4,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema21" }
+      "items": { "$ref": "#/definitions/__schema23" }
     },
-    "__schema21": {
+    "__schema23": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema3" },
@@ -113,24 +119,24 @@
         },
         "hides": {
           "description": "Ids of the parts that come off, besides those of the layers before it",
-          "allOf": [{ "$ref": "#/definitions/__schema22" }]
+          "allOf": [{ "$ref": "#/definitions/__schema24" }]
         }
       },
       "required": ["id", "name", "hides"],
       "additionalProperties": false
     },
-    "__schema22": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema3" } },
-    "__schema23": {
+    "__schema24": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema3" } },
+    "__schema25": {
       "description": "Parts that do one job together, shown as a legend",
-      "allOf": [{ "$ref": "#/definitions/__schema24" }]
+      "allOf": [{ "$ref": "#/definitions/__schema26" }]
     },
-    "__schema24": {
+    "__schema26": {
       "minItems": 1,
       "maxItems": 8,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema25" }
+      "items": { "$ref": "#/definitions/__schema27" }
     },
-    "__schema25": {
+    "__schema27": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema3" },
@@ -139,65 +145,65 @@
       "required": ["id", "name"],
       "additionalProperties": false
     },
-    "__schema26": {
+    "__schema28": {
       "minItems": 2,
       "maxItems": 40,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema27" }
+      "items": { "$ref": "#/definitions/__schema29" }
     },
-    "__schema27": {
+    "__schema29": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema3" },
-        "name": { "$ref": "#/definitions/__schema28" },
-        "about": { "$ref": "#/definitions/__schema29" },
-        "layer": { "$ref": "#/definitions/__schema30" },
-        "cut": { "$ref": "#/definitions/__schema31" },
-        "group": { "$ref": "#/definitions/__schema33" },
-        "sources": { "$ref": "#/definitions/__schema34" }
+        "name": { "$ref": "#/definitions/__schema30" },
+        "about": { "$ref": "#/definitions/__schema31" },
+        "layer": { "$ref": "#/definitions/__schema32" },
+        "cut": { "$ref": "#/definitions/__schema33" },
+        "group": { "$ref": "#/definitions/__schema35" },
+        "sources": { "$ref": "#/definitions/__schema36" }
       },
       "required": ["id", "name", "about", "layer"],
       "additionalProperties": false
     },
-    "__schema28": {
+    "__schema30": {
       "type": "string",
       "maxLength": 40,
       "pattern": "^[^\\r\\n]*$",
       "description": "Short, because it stands beside the model",
       "allOf": [{ "$ref": "#/definitions/__schema5" }]
     },
-    "__schema29": {
+    "__schema31": {
       "type": "string",
       "maxLength": 400,
       "pattern": "^[^\\r\\n]*$",
       "description": "What a person would see and what it does. It is all that a learner without the picture gets"
     },
-    "__schema30": {
+    "__schema32": {
       "type": "string",
       "enum": ["shell", "inside", "outside"],
       "description": "\"shell\" is made clear or cut open. \"inside\" is what that shows. \"outside\" stands beside the shell and looks the same in every view, unless `cut` is true"
     },
-    "__schema31": {
+    "__schema33": {
       "description": "Cut open together with the shell, though it is no part of it, such as oil in a case",
-      "allOf": [{ "$ref": "#/definitions/__schema32" }]
+      "allOf": [{ "$ref": "#/definitions/__schema34" }]
     },
-    "__schema32": { "type": "boolean" },
-    "__schema33": { "description": "Id of a group", "allOf": [{ "$ref": "#/definitions/__schema3" }] },
-    "__schema34": {
-      "description": "Ids of the sources that back this",
-      "allOf": [{ "$ref": "#/definitions/__schema22" }]
-    },
-    "__schema35": {
-      "description": "A process, one step at a time. Left out when nothing in it moves or changes",
-      "allOf": [{ "$ref": "#/definitions/__schema36" }]
-    },
+    "__schema34": { "type": "boolean" },
+    "__schema35": { "description": "Id of a group", "allOf": [{ "$ref": "#/definitions/__schema3" }] },
     "__schema36": {
+      "description": "Ids of the sources that back this",
+      "allOf": [{ "$ref": "#/definitions/__schema24" }]
+    },
+    "__schema37": {
+      "description": "A process, one step at a time. Left out when nothing in it moves or changes",
+      "allOf": [{ "$ref": "#/definitions/__schema38" }]
+    },
+    "__schema38": {
       "minItems": 1,
       "maxItems": 10,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema37" }
+      "items": { "$ref": "#/definitions/__schema39" }
     },
-    "__schema37": {
+    "__schema39": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema3" },
@@ -210,7 +216,7 @@
         },
         "parts": {
           "description": "The parts this step is about. The others step back",
-          "allOf": [{ "$ref": "#/definitions/__schema22" }]
+          "allOf": [{ "$ref": "#/definitions/__schema24" }]
         },
         "at": {
           "type": "number",
@@ -224,50 +230,50 @@
         },
         "sources": {
           "description": "Ids of the sources that back this",
-          "allOf": [{ "$ref": "#/definitions/__schema22" }]
+          "allOf": [{ "$ref": "#/definitions/__schema24" }]
         }
       },
       "required": ["id", "name", "body", "parts", "at", "sources"],
       "additionalProperties": false
     },
-    "__schema38": {
+    "__schema40": {
       "minItems": 1,
       "maxItems": 4,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema39" }
+      "items": { "$ref": "#/definitions/__schema41" }
     },
-    "__schema39": {
+    "__schema41": {
       "type": "object",
       "properties": {
-        "property": { "$ref": "#/definitions/__schema40" },
-        "name": { "$ref": "#/definitions/__schema41" },
-        "min": { "$ref": "#/definitions/__schema42" },
-        "max": { "$ref": "#/definitions/__schema43" },
-        "step": { "$ref": "#/definitions/__schema44" },
-        "value": { "$ref": "#/definitions/__schema45" },
-        "unit": { "$ref": "#/definitions/__schema46" }
+        "property": { "$ref": "#/definitions/__schema42" },
+        "name": { "$ref": "#/definitions/__schema43" },
+        "min": { "$ref": "#/definitions/__schema44" },
+        "max": { "$ref": "#/definitions/__schema45" },
+        "step": { "$ref": "#/definitions/__schema46" },
+        "value": { "$ref": "#/definitions/__schema47" },
+        "unit": { "$ref": "#/definitions/__schema48" }
       },
       "required": ["property", "name", "min", "max", "step", "value"],
       "additionalProperties": false
     },
-    "__schema40": { "allOf": [{ "$ref": "#/definitions/__schema3" }] },
-    "__schema41": {
+    "__schema42": { "allOf": [{ "$ref": "#/definitions/__schema3" }] },
+    "__schema43": {
       "type": "string",
       "maxLength": 40,
       "pattern": "^[^\\r\\n]*$",
       "description": "In lowercase, as in \"Set the throttle\"",
       "allOf": [{ "$ref": "#/definitions/__schema5" }]
     },
-    "__schema42": { "type": "number" },
-    "__schema43": { "type": "number" },
-    "__schema44": { "type": "number", "exclusiveMinimum": 0 },
-    "__schema45": { "type": "number", "description": "At the start" },
-    "__schema46": { "maxLength": 20, "allOf": [{ "$ref": "#/definitions/__schema5" }] },
-    "__schema47": {
+    "__schema44": { "type": "number" },
+    "__schema45": { "type": "number" },
+    "__schema46": { "type": "number", "exclusiveMinimum": 0 },
+    "__schema47": { "type": "number", "description": "At the start" },
+    "__schema48": { "maxLength": 20, "allOf": [{ "$ref": "#/definitions/__schema5" }] },
+    "__schema49": {
       "description": "How fast the process runs on the screen. Needed when there are steps",
-      "allOf": [{ "$ref": "#/definitions/__schema48" }]
+      "allOf": [{ "$ref": "#/definitions/__schema50" }]
     },
-    "__schema48": {
+    "__schema50": {
       "type": "object",
       "properties": {
         "setting": {
@@ -290,20 +296,20 @@
       "required": ["from", "to"],
       "additionalProperties": false
     },
-    "__schema49": {
+    "__schema51": {
       "description": "Numbers that follow a setting in a straight line, such as the engine speed",
-      "allOf": [{ "$ref": "#/definitions/__schema50" }]
+      "allOf": [{ "$ref": "#/definitions/__schema52" }]
     },
-    "__schema50": {
+    "__schema52": {
       "minItems": 1,
       "maxItems": 4,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema51" }
+      "items": { "$ref": "#/definitions/__schema53" }
     },
-    "__schema51": {
+    "__schema53": {
       "type": "object",
       "properties": {
-        "property": { "$ref": "#/definitions/__schema40" },
+        "property": { "$ref": "#/definitions/__schema42" },
         "name": { "maxLength": 40, "allOf": [{ "$ref": "#/definitions/__schema5" }] },
         "setting": {
           "description": "The setting that changes it",
@@ -316,35 +322,35 @@
       "required": ["property", "name", "setting", "from", "to"],
       "additionalProperties": false
     },
-    "__schema52": {
+    "__schema54": {
       "description": "Each needs a source",
-      "allOf": [{ "$ref": "#/definitions/__schema53" }]
+      "allOf": [{ "$ref": "#/definitions/__schema55" }]
     },
-    "__schema53": {
+    "__schema55": {
       "minItems": 1,
       "maxItems": 8,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema54" }
+      "items": { "$ref": "#/definitions/__schema56" }
     },
-    "__schema54": {
+    "__schema56": {
       "type": "object",
       "properties": {
         "text": { "type": "string", "maxLength": 400, "pattern": "^[^\\r\\n]*$" },
-        "sources": { "$ref": "#/definitions/__schema22" }
+        "sources": { "$ref": "#/definitions/__schema24" }
       },
       "required": ["text", "sources"],
       "additionalProperties": false
     },
-    "__schema55": {
+    "__schema57": {
       "minItems": 1,
       "maxItems": 12,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema56" },
+      "items": { "$ref": "#/definitions/__schema58" },
       "description": "Where the model differs from the real thing, so nobody learns a simplification as a fact"
     },
-    "__schema56": { "type": "string", "maxLength": 300, "pattern": "^[^\\r\\n]*$" },
-    "__schema57": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema58" } },
-    "__schema58": {
+    "__schema58": { "type": "string", "maxLength": 300, "pattern": "^[^\\r\\n]*$" },
+    "__schema59": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema60" } },
+    "__schema60": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema3" },
@@ -363,20 +369,20 @@
         },
         "license": {
           "description": "Required when use is \"adapted\". Only these licenses are accepted",
-          "allOf": [{ "$ref": "#/definitions/__schema59" }]
+          "allOf": [{ "$ref": "#/definitions/__schema61" }]
         },
         "quotes": {
           "minItems": 1,
           "maxItems": 8,
           "type": "array",
-          "items": { "$ref": "#/definitions/__schema60" },
+          "items": { "$ref": "#/definitions/__schema62" },
           "description": "The words of the source that back the model, exactly as they are there"
         }
       },
       "required": ["id", "title", "publisher", "url", "accessed", "use", "quotes"],
       "additionalProperties": false
     },
-    "__schema59": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] },
-    "__schema60": { "type": "string", "maxLength": 300, "pattern": "^[^\\r\\n]*$" }
+    "__schema61": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] },
+    "__schema62": { "type": "string", "maxLength": 300, "pattern": "^[^\\r\\n]*$" }
   }
 }

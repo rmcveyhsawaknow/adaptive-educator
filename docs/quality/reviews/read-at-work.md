@@ -1,7 +1,7 @@
 # Review of Read and write at work
 
 - Verdict: passed
-- Fingerprint: d1b83bdffb46f076
+- Fingerprint: ee3d7ca1a63f420b
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - 2026-12-29: corrections after the state evaluation. Every change was read again and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/294#issuecomment-8183679895).
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `find-a-fault-with-a-manual`, small models, notes and sentences go to a cooler, a logbook, a wastebasket, an easel and a desk. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The goal of the lab says that a report has four parts and that two are filled here. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

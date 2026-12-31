@@ -1,7 +1,7 @@
 # Review of Listen, ask, answer
 
 - Verdict: passed
-- Fingerprint: 33737cb38f0a29e6
+- Fingerprint: ad9fdc667dba667a
 - Reviewed: 2026-12-30
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -35,3 +35,4 @@ Nothing had to be fixed before release.
 
 - 2026-12-29, [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). The sample answers no longer add a reason that the talk did not give, and the talk says “almost all” wild tuatara. Three cards of the lab have clearer names. The lab was played to 100% in 3D and in flat view, and the lessons in flat view.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `a-show-for-radio-kea`, cards and things go to a magnifying glass and a radio studio. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. In the lab, "Show me where" no longer gives away three cards. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

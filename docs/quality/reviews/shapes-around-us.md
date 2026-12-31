@@ -1,8 +1,8 @@
 # Review of Shapes around us
 
 - Verdict: passed
-- Fingerprint: 77e354480a18d7d7
-- Reviewed: 2026-12-29
+- Fingerprint: e6bd841a6f81b0d3
+- Reviewed: 2026-12-30
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -35,3 +35,4 @@ Nothing had to be fixed before release.
 - 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#883](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/883)): the lab `the-shape-table`, what a square and a hexagon are, and a new question on solid shapes. The changed lesson, the test and the lab were played again. A cube on the tray for flat shapes now stops the end of the lab, and the lab says which tray to look at, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again. Can wait: In `the-shape-table`, a wrong cube at the very start gets the words for the triangle ("A triangle is flat"). They are true, but not about the cube.
 - 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The test now has a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. The test was played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time.
 - 2026-12-29: changed in [#977](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/977) for [#971](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/971). In the lab `the-shape-table`, the cube is opened and closed first and then sorted. On the solid tray it counts as right. On the flat tray the learner reads "A closed cube is solid", and can go on. The lab and the lesson `same-size-new-look` were played again, in flat view and in 3D. The earlier rechecks had missed that the lab refused a cube on the solid tray.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A shape cut from paper is called flat, and the worked example is a drum. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.

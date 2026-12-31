@@ -1,7 +1,7 @@
 # Review of Take part in a democracy
 
 - Verdict: passed
-- Fingerprint: 069748c0ac3f11a3
+- Fingerprint: f668f79a0c7ce6bf
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ Nothing had to be corrected in the first review. The point that can wait is in t
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `the-council-of-alder-falls`, small models and cards go to a town hall, a state house, a mirror, a crowd, a ballot box, a council, a microphone and a tap. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. In the lab `the-council-of-alder-falls`, the place “Not the town alone” is the country’s Capitol and no longer a state house, and four instructions no longer ask who decides. This fits the lessons, in which the nation sets the limit for lead and two countries settle the river by a treaty. The change was read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A reply in the lab says that two countries have to agree on a matter across their border. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

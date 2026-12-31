@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { DEV_URL, disableWebGL, expect, test } from './helpers'
+import { DEV_URL, disableWebGL, expect, test, ON_A_BUSY_MACHINE } from './helpers'
 
 const LESSON = `${DEV_URL}/#course=sample-fractions&lesson=one-part`
 const title = (page: Page) => page.locator('.lesson h2')
@@ -126,7 +126,7 @@ test('the sample lesson plays from start to finish by keyboard alone', async ({ 
   await expect(title(page)).toHaveText('Lesson done')
   await expect(page.getByRole('link', { name: 'Next: Build a whole from strips' })).toBeVisible()
   await expect
-    .poll(async () => (await recorded(page)).map(({ verb }) => verb))
+    .poll(async () => (await recorded(page)).map(({ verb }) => verb), ON_A_BUSY_MACHINE)
     .toEqual(['started', 'answered', 'completed'])
 })
 
@@ -152,7 +152,7 @@ test('a quick check gives feedback, then explains and offers another way', async
   await expect(title(page)).toHaveText('Worked example')
   await expect(page.getByRole('progressbar')).toBeInViewport()
   await expect
-    .poll(async () => (await recorded(page)).flatMap(({ attempt }) => attempt ?? []))
+    .poll(async () => (await recorded(page)).flatMap(({ attempt }) => attempt ?? []), ON_A_BUSY_MACHINE)
     .toEqual([1, 2])
 })
 
@@ -182,7 +182,7 @@ test('the board of the room shows the open step', async ({ page }) => {
   })
   await withLearner(page)
   await page.goto(LESSON)
-  await expect(page.locator('[data-scene=ready]')).toBeVisible()
+  await expect(page.locator('[data-scene=ready]')).toBeVisible(ON_A_BUSY_MACHINE)
   const scene = page.locator('.scene-box canvas')
   // Nothing moves by itself, so two pictures only differ by what is on the board. One picture can take more than
   // a second on a busy machine.
@@ -477,7 +477,7 @@ for (const [ageBand, how] of [
     await withVoices(page)
     await withLearner(page, ageBand)
     await page.goto(`${DEV_URL}/#course=sample-fractions&lab=fraction-strips`)
-    await expect(page.locator('[data-scene=ready]')).toBeVisible()
+    await expect(page.locator('[data-scene=ready]')).toBeVisible(ON_A_BUSY_MACHINE)
     await page.getByRole('button', { name: 'Start', exact: true }).click()
     const look = (id: string) => page.locator(`.env-actions [data-action="inspect:${id}"]`).press('Enter')
     const lab = page.locator('.lab')
@@ -492,3 +492,116 @@ for (const [ageBand, how] of [
       )
       .toEqual([ageBand === 'k-2', true])
   })
+
+const spoken = async (page: Page) => (await said(page)).filter(({ text }) => text !== '(stop)')
+
+/** A learner whose reading is far below the grade of the check. */
+async function withWeakReader(page: Page) {
+  await withLearner(page)
+  await page.evaluate(async () => {
+    const path = '/src/app/storage/store.ts'
+    const { openStore } = await import(/* @vite-ignore */ path)
+    const store = await openStore()
+    const { id } = await store.activeProfile()
+    const file = await (await fetch('/content/skills/ela.json')).json()
+    const skill = file.skills.find(
+      ({ aptitudes }: { aptitudes: { verbal?: number } }) => aptitudes.verbal! >= 0.6,
+    ).id
+    const now = Date.now()
+    const time = { lastSeen: now, updated: now, lastSuccess: 0, successDays: 0, halfLife: 7 }
+    const low = { ability: -5, uncertainty: 0.4, startAbility: -5, startUncertainty: 1 }
+    await store.saveEngine(id, {
+      mastery: [{ skill, ...low, ...time, attempts: 12, information: 6, weighted: 6 }],
+    })
+    store.close()
+  })
+}
+const toCheck = async (page: Page) => {
+  await page.goto(LESSON)
+  await expect(title(page)).toBeVisible()
+  const offer = page.getByRole('group', { name: 'Reading aloud' })
+  for (let i = 0; i < 12 && !(await page.getByRole('button', { name: 'Check my answer' }).isVisible()); i++)
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Check my answer' })).toBeVisible()
+  return offer
+}
+
+/** The place on the open step is on the device. */
+const saved = async (page: Page) => {
+  const step = await page.evaluate(() => {
+    const words = document.querySelector('.lesson')!.textContent!.match(/Step (\d+) of/)!
+    return Number(words[1])
+  })
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const path = '/src/app/storage/store.ts'
+        const { openStore } = await import(/* @vite-ignore */ path)
+        const store = await openStore()
+        const { id } = await store.activeProfile()
+        const [{ state, course, activity }] = await store.bookmarks(id)
+        store.close()
+        const lesson = await (await fetch(`/content/courses/${course}/lessons/${activity}.json`)).json()
+        return lesson.steps.findIndex((one: { id: string }) => one.id === state.step) + 1
+      }),
+    )
+    .toBe(step)
+}
+
+test('a weak reader is asked whether to hear a check, and can ask for it always', async ({ page }) => {
+  await disableWebGL(page)
+  await withVoices(page)
+  await withWeakReader(page)
+  const offer = await toCheck(page)
+  await expect(offer).toContainText('Would you like to hear this question?')
+  expect(await spoken(page)).toEqual([])
+  await offer.getByRole('button', { name: 'Always' }).press('Enter')
+  await expect(offer).toHaveCount(0)
+  await expect(title(page)).toBeFocused()
+  expect(await spoken(page)).toHaveLength(1)
+  await expect(page.getByText('Questions are read to you from now on.')).toBeVisible()
+  await page.goto(`${DEV_URL}/#settings`)
+  await expect(page.getByRole('radio', { name: 'On', exact: true }).first()).toBeVisible()
+})
+
+test('a no to hearing a check counts for the lesson, and other learners are not asked', async ({
+  page,
+}) => {
+  await disableWebGL(page)
+  await withVoices(page)
+  await withWeakReader(page)
+  const offer = await toCheck(page)
+  await offer.getByRole('button', { name: 'No' }).click()
+  await expect(offer).toHaveCount(0)
+  await page.locator('.lesson-actions').getByRole('button', { name: 'Back' }).click()
+  await page.getByRole('button', { name: 'Next', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Check my answer' })).toBeVisible()
+  await expect(offer).toHaveCount(0)
+  await saved(page)
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Check my answer' })).toBeVisible()
+  await expect(offer).toHaveCount(0)
+  expect(await spoken(page)).toEqual([])
+})
+
+test('a check that was heard stays heard, and is not offered again', async ({ page }) => {
+  await disableWebGL(page)
+  await withVoices(page)
+  await withWeakReader(page)
+  const offer = await toCheck(page)
+  await offer.getByRole('button', { name: 'Yes' }).click()
+  await expect.poll(async () => (await spoken(page)).length).toBe(1)
+  await expect(title(page)).toBeFocused()
+  await page.locator('.lesson-actions').getByRole('button', { name: 'Back' }).click()
+  await page.getByRole('button', { name: 'Next', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Check my answer' })).toBeVisible()
+  await expect(offer).toHaveCount(0)
+})
+
+test('an assessment opens while the engine is still loading', async ({ page }) => {
+  await disableWebGL(page)
+  await withWeakReader(page)
+  await page.route('**/content/skills/**', () => {}) // never answers
+  await page.goto(`${DEV_URL}/#course=sample-fractions&assessment=unit-check`)
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
+})

@@ -5,7 +5,7 @@
   "summary": "Write a report with parts, facts and examples.",
   "skills": ["ela.writing.explain-topic"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -68,20 +68,97 @@
       "id": "kinds",
       "type": "text",
       "title": "Four ways to explain",
-      "body": "There are many ways to explain. Here are some for the octopus:\n\n- *A fact:* An octopus has three hearts.\n\n- *What a word means:* Two of them move blood past the gills, the parts that take oxygen from the water.\n\n- *An example:* Some octopuses build a shelter from coconut shells.\n\n- *A comparison:* Our blood has iron in it and is red. The blood of an octopus has copper in it and looks blue.\n\nYou can also use someone’s exact words. Put quotation marks around them, and say who said it.",
+      "body": "There are many ways to explain. Here are some for the octopus:\n\n- *A fact:* An octopus has three hearts.\n\n- *What a word means:* Two of them move blood past the gills, the parts that take oxygen from the water.\n\n- *An example:* An octopus can use things that it finds. For example, some octopuses build a shelter from coconut shells.\n\n- *A comparison:* Our blood has iron in it and is red. The blood of an octopus has copper in it and looks blue.\n\nYou can also use someone’s exact words. Put quotation marks around them, and say who said it.",
       "sources": ["smithsonian-octopus", "nhm-octopus"]
     },
     {
       "id": "exact",
       "type": "text",
       "title": "Exact words and links",
-      "body": "Use the exact word. “Cells under its skin change its color” is better than “stuff in its skin”. Lead the reader with words such as *for example, in contrast, also* and *because*.",
+      "body": "Use the exact word. “Cells under its skin change its color” is better than “stuff in its skin.” Lead the reader with words such as *for example, in contrast, also* and *because*.",
       "sources": ["nhm-octopus"]
+    },
+    {
+      "id": "try-link",
+      "type": "check",
+      "title": "Find the link",
+      "item": {
+        "id": "contrast-link",
+        "type": "choice",
+        "skills": ["ela.writing.explain-topic"],
+        "prompt": "“The bus leaves every ten minutes. ___, the ferry leaves only twice a day.” Which link fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "For example",
+            "feedback": "Is the ferry an example of a bus?"
+          },
+          {
+            "id": "b",
+            "text": "Therefore",
+            "feedback": "Does the ferry leave so rarely because of the bus?"
+          },
+          {
+            "id": "c",
+            "text": "In other words",
+            "feedback": "Does the second sentence say the same thing again?"
+          },
+          {
+            "id": "d",
+            "text": "In contrast"
+          }
+        ],
+        "answer": "d",
+        "hints": [
+          {
+            "text": "Are the bus and the ferry alike here, or different?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The second sentence shows a difference. “In contrast” tells the reader to look for it.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "try-exact",
+      "type": "check",
+      "title": "Find the exact word",
+      "item": {
+        "id": "exact-snail",
+        "type": "choice",
+        "skills": ["ela.writing.explain-topic"],
+        "prompt": "A report says: “A snail has **a thing on its back** that keeps it safe.” Which words are exact?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a hard shell"
+          },
+          {
+            "id": "b",
+            "text": "something round",
+            "feedback": "What is it, and how does it feel?"
+          },
+          {
+            "id": "c",
+            "text": "a nice little part",
+            "feedback": "“Nice” is an opinion. What is this part called?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is this part of a snail called?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“A hard shell” names the part and tells how it is. Now the reader knows what keeps the snail safe.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "worked",
       "type": "example",
-      "problem": "Write the part “A quick disguise”.",
+      "problem": "Write the part “A quick disguise.”",
       "work": [
         "Begin with the main idea: “An octopus can change its color in a moment.”",
         "Explain how: “Thousands of tiny cells under its skin help it to do this.”",
@@ -92,12 +169,6 @@
       "sources": ["nhm-octopus"]
     },
     {
-      "id": "write",
-      "type": "text",
-      "title": "Write your own",
-      "body": "Choose a topic. Find facts in two books or on two good pages, and write down where you found them. Make two headings, and write a few sentences for each. Say it in your own words."
-    },
-    {
       "id": "try-heading",
       "type": "check",
       "title": "Your turn",
@@ -105,7 +176,7 @@
         "id": "under-heading",
         "type": "choice",
         "skills": ["ela.writing.explain-topic"],
-        "prompt": "A report on bicycles has the headings “How the brakes work” and “How the gears help”. Under which heading does this go? “Two rubber pads press on the rim, and the wheel slows down.”",
+        "prompt": "A report on bicycles has the headings “How the brakes work” and “How the gears help.” Under which heading does this go? “Two rubber pads press on the rim, and the wheel slows down.”",
         "options": [
           {
             "id": "a",
@@ -170,42 +241,43 @@
           "difficulty": -0.5
         },
         {
-          "id": "contrast-link",
+          "id": "find-comparison",
           "type": "choice",
           "skills": ["ela.writing.explain-topic"],
-          "prompt": "“The bus leaves every ten minutes. ___, the ferry leaves only twice a day.” Which link fits best?",
+          "prompt": "Which sentence explains with a **comparison**?",
           "options": [
             {
               "id": "a",
-              "text": "For example",
-              "feedback": "Is the ferry an example of a bus?"
+              "text": "Hail falls from thunderstorms.",
+              "feedback": "That is a fact. Is one thing set beside another one?"
             },
             {
               "id": "b",
-              "text": "Therefore",
-              "feedback": "Does the ferry leave so rarely because of the bus?"
+              "text": "“Hail” means balls of ice that fall from a cloud.",
+              "feedback": "That tells what a word means."
             },
             {
               "id": "c",
-              "text": "In other words",
-              "feedback": "Does the second sentence say the same thing again?"
-            },
-            {
-              "id": "d",
-              "text": "In contrast"
+              "text": "Some hailstones are as large as golf balls."
             }
           ],
-          "answer": "d",
+          "answer": "c",
           "hints": [
             {
-              "text": "Are the bus and the ferry alike here, or different?",
+              "text": "Which sentence sets one thing beside another one?",
               "cost": 0.25
             }
           ],
-          "explanation": "The second sentence shows a difference. “In contrast” tells the reader to look for it.",
-          "difficulty": 0.5
+          "explanation": "It sets a hailstone beside a golf ball. Now the reader can see how large it is.",
+          "difficulty": 0.4
         }
       ]
+    },
+    {
+      "id": "write",
+      "type": "text",
+      "title": "Write your own",
+      "body": "This is a longer job. Take half an hour or more for it, today or on another day. Choose a topic. Find facts in two books or on two good pages, and write down where you found them. Make two headings, and write a few sentences for each. Say it in your own words."
     },
     {
       "id": "why",

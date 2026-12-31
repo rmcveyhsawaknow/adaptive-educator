@@ -1,10 +1,10 @@
 # Review of Shape metal
 
 - Verdict: passed
-- Fingerprint: 8655a7b996bfb7a3
+- Fingerprint: bb4fb7be5f338568
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1111#issuecomment-8223869216
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266
 
 ## Points
 
@@ -37,3 +37,7 @@ The state evaluation ([#1416](https://github.com/rmcveyhsawaknow/adaptive-educat
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No machinist has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A new required question on three teeth in the steel, a new one in the test, and one on turns. The numbers were worked out again. This review asked for a clearer end of the task, and it says now to look at the plate when every machine is off. Points and floors were counted again: the task with the model cannot fill the part of its skill alone. The owner approved the changed safety sentences on 2026-12-30 at 22:45 UTC (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266). The rest of the list stands as signed before (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1111#issuecomment-8223869216). Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.

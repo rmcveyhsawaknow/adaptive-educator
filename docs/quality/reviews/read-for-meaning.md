@@ -1,7 +1,7 @@
 # Review of Reading for meaning
 
 - Verdict: passed
-- Fingerprint: 92c67bf932c4c4cf
+- Fingerprint: 9b76e24a44b1a9de
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -22,12 +22,12 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
-| Lab "Evidence chart" | A wrong card on a claim was accepted | Stops release | [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993) |
+| Place                       | What was wrong                                                                                                        | Level         | Fixed in                                                              |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------- | --------------------------------------------------------------------- |
+| Lab "Evidence chart"        | A wrong card on a claim was accepted                                                                                  | Stops release | [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993) |
 | Lesson "Point to the words" | While the options were rewritten, one said that bees live in hives, and called it true. Most kinds of bees live alone | Stops release | [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993) |
-| Lesson "Find the main idea" | In the same way, one option said that a seed bank got its samples back. The passage says that it asked for them | Stops release | [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993) |
-| Check | The length of an option gave the right answer away | Fix first | [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993) |
+| Lesson "Find the main idea" | In the same way, one option said that a seed bank got its samples back. The passage says that it asked for them       | Stops release | [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993) |
+| Check                       | The length of an option gave the right answer away                                                                    | Fix first     | [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993) |
 
 ## Not checked
 
@@ -43,3 +43,4 @@
 - 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. Three test questions, one hint of the lab and one headline question have clearer words. The changed lesson, the lab and the test were played again in 3D and in flat view.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `evidence-chart`, cards go to scenes such as an otter, a ship and a kelp forest. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. The lesson `how-a-text-is-built` tells what the learner does in the lab now, and no longer announces a chart. The change was read. The lab did not change.
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The summary of the unit changed. Every change was read. It was read, and nothing had to be played.

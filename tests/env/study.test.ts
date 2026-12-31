@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import {
   Box3,
   Mesh,
+  MeshBasicMaterial,
   Raycaster,
   Vector3,
   type BufferGeometry,
@@ -367,6 +368,21 @@ describe('the drawn petrol engine', async () => {
       .find((child) => child instanceof Mesh) as Mesh<BufferGeometry, Material>
     expect(material.clippingPlanes).toHaveLength(1)
     expect(material.clipShadows).toBe(true)
+  })
+
+  it('fills the cut in the color of its kind, unless it has faces of its own there', () => {
+    const fills = (cut: Partial<typeof PETROL_ENGINE.cut>) => {
+      const view = new StudyModelView({ ...PETROL_ENGINE, cut: { ...PETROL_ENGINE.cut, ...cut } })
+      view.dress(fresh.clone(), finishes)
+      const caps: boolean[] = []
+      view.parts.barrel!.traverse((node) => {
+        const { material } = node as Mesh<BufferGeometry, MeshBasicMaterial>
+        if (material instanceof MeshBasicMaterial) caps.push(material.vertexColors)
+      })
+      return caps
+    }
+    expect(fills({})).toContain(false)
+    expect(fills({ faces: 'own' })).not.toContain(false)
   })
 
   it('moves as its rules say', () => {

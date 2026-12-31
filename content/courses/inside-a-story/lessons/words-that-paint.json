@@ -5,7 +5,7 @@
   "summary": "Similes, metaphors, idioms and proverbs.",
   "skills": ["ela.vocabulary.figurative"],
   "modalities": ["read", "listen", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -73,6 +73,43 @@
       "sources": ["poets-glossary", "mw-ice"]
     },
     {
+      "id": "try-idiom",
+      "type": "check",
+      "title": "What does it mean?",
+      "item": {
+        "id": "idiom-from-context",
+        "type": "choice",
+        "skills": ["ela.vocabulary.figurative"],
+        "prompt": "“The box was too heavy for Ines. ‘Can you **give me a hand**?’ she asked. Soon two friends were carrying it with her.” What did Ines ask for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A hand to hold",
+            "feedback": "What did her friends do after she asked?"
+          },
+          {
+            "id": "b",
+            "text": "A new box",
+            "feedback": "They carried the same box. What did her friends do?"
+          },
+          {
+            "id": "c",
+            "text": "Some help"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What happened right after she asked?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After she asks, two friends carry the box with her. So “give me a hand” means “help me”.",
+        "difficulty": -0.1,
+        "sources": ["mw-hand"]
+      }
+    },
+    {
       "id": "proverb",
       "type": "text",
       "title": "Proverbs",
@@ -80,10 +117,52 @@
       "sources": ["mw-hands"]
     },
     {
+      "id": "try-proverb",
+      "type": "check",
+      "title": "What does it teach?",
+      "item": {
+        "id": "early-bird",
+        "type": "choice",
+        "skills": ["ela.vocabulary.figurative"],
+        "prompt": "“Ana was at the market before all the others. She got the last basket of cherries. ‘**The early bird catches the worm**,’ said the farmer.” What does this proverb teach?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Birds get up before people do",
+            "feedback": "That is about real birds. What did Ana do, and what did she get?"
+          },
+          {
+            "id": "b",
+            "text": "Those who come first get the best chance"
+          },
+          {
+            "id": "c",
+            "text": "Eat worms only in the morning",
+            "feedback": "Nobody eats a worm here. What did Ana do, and what did she get?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did Ana get, and why did she get it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ana came early, and she got the cherries. The proverb is true for more than birds: come early, and you have a better chance.",
+        "difficulty": -0.4
+      }
+    },
+    {
       "id": "listen",
       "type": "narrated",
       "title": "Hear the pictures",
       "transcript": "Listen for the pictures. The night was a blanket over the village. The wind sang like an old flute. Nilu’s heart was a drum of its own. Did you find one simile and two metaphors?"
+    },
+    {
+      "id": "found",
+      "type": "text",
+      "title": "Did you find them?",
+      "body": "“The wind sang like an old flute” has the word *like*. So it is the simile. “The night was a blanket” and “Nilu’s heart was a drum” say that one thing *is* another. Those are the two metaphors."
     },
     {
       "id": "worked",
@@ -164,36 +243,35 @@
           "difficulty": -1.1
         },
         {
-          "id": "idiom-from-context",
+          "id": "desk-island",
           "type": "choice",
           "skills": ["ela.vocabulary.figurative"],
-          "prompt": "“The box was too heavy for Ines. ‘Can you **give me a hand**?’ she asked. Soon two friends were carrying it with her.” What did Ines ask for?",
+          "prompt": "“Grandma’s desk was an island in a sea of paper.” What does it mean?",
           "options": [
             {
               "id": "a",
-              "text": "A hand to hold",
-              "feedback": "What did her friends do after she asked?"
+              "text": "The desk stood in water",
+              "feedback": "Is there real water in the room? What lies all around the desk?"
             },
             {
               "id": "b",
-              "text": "A new box",
-              "feedback": "They carried the same box. What did her friends do?"
+              "text": "There was paper all around the desk"
             },
             {
               "id": "c",
-              "text": "Some help"
+              "text": "Grandma’s desk was far away",
+              "feedback": "How far away it is, the words do not say. What lies all around the desk?"
             }
           ],
-          "answer": "c",
+          "answer": "b",
           "hints": [
             {
-              "text": "What happened right after she asked?",
+              "text": "What is all around an island? What is all around the desk?",
               "cost": 0.25
             }
           ],
-          "explanation": "After she asks, two friends carry the box with her. So “give me a hand” means “help me”.",
-          "difficulty": -0.1,
-          "sources": ["mw-hand"]
+          "explanation": "Water lies all around an island. In the same way, paper lay all around the desk.",
+          "difficulty": 0.2
         }
       ]
     },

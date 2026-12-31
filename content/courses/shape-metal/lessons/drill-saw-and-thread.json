@@ -5,7 +5,7 @@
   "summary": "Pick the right speed, the right blade, and the right hole for a thread.",
   "skills": ["practical.machining.drill-tap"],
   "modalities": ["read", "interact"],
-  "minutes": 17,
+  "minutes": 18,
   "steps": [
     {
       "id": "recall",
@@ -177,31 +177,124 @@
           "sources": ["or-speed"]
         },
         {
-          "id": "teeth",
+          "id": "odd-bit",
           "type": "numeric",
           "skills": ["practical.machining.drill-tap"],
-          "prompt": "A steel sheet is 3/16 inch thick. At least three teeth of the saw have to be in it. How many teeth to the inch does the blade need at least?",
-          "answer": 16,
-          "unit": "teeth/in",
+          "prompt": "You drill a harder steel with a bit 3/8 inch wide. The edge may move 60 feet a minute. How many turns a minute do you set?",
+          "answer": 640,
+          "unit": "turns/min",
           "hints": [
             {
-              "text": "How far apart may two teeth be?",
+              "text": "3/8 inch is 0.375 inch.",
               "cost": 0.25
             }
           ],
-          "explanation": "Three teeth in 3/16 inch is one tooth in 1/16 inch. So there are 16 in one inch.",
+          "explanation": "4 × 60 = 240, and 240 ÷ 0.375 = 640.",
           "difficulty": 2.2,
-          "sources": ["saw-teeth"],
           "mistakes": [
             {
-              "answer": 3,
-              "feedback": "These are the teeth in the sheet. Count for a whole inch."
+              "answer": 90,
+              "feedback": "You multiplied by 3/8. Divide by it."
             },
             {
-              "answer": 9,
-              "feedback": "You multiplied 3 by 3. How many sixteenths are in an inch?"
+              "answer": 240,
+              "feedback": "This fits a bit 1 inch wide."
             }
-          ]
+          ],
+          "sources": ["or-speed"]
+        }
+      ]
+    },
+    {
+      "id": "try-teeth",
+      "type": "check",
+      "title": "Three teeth in the steel",
+      "item": {
+        "id": "teeth",
+        "type": "numeric",
+        "skills": ["practical.machining.drill-tap"],
+        "prompt": "A steel sheet is 3/16 inch thick. At least three teeth of the saw have to be in it. How many teeth to the inch does the blade need at least?",
+        "answer": 16,
+        "unit": "teeth/in",
+        "hints": [
+          {
+            "text": "How far apart may two teeth be?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three teeth in 3/16 inch is one tooth in 1/16 inch. So there are 16 in one inch.",
+        "difficulty": 1.9,
+        "sources": ["saw-teeth"],
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "These are the teeth in the sheet. Count for a whole inch."
+          },
+          {
+            "answer": 9,
+            "feedback": "You multiplied 3 by 3. How many sixteenths are in an inch?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "fine-coarse",
+          "type": "choice",
+          "skills": ["practical.machining.drill-tap"],
+          "prompt": "You saw a thin sheet after a thick bar. What kind of blade do you take now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one with finer teeth"
+            },
+            {
+              "id": "b",
+              "text": "one with coarser teeth",
+              "feedback": "Then fewer than three teeth are in the sheet."
+            },
+            {
+              "id": "c",
+              "text": "the same one, but faster",
+              "feedback": "The speed does not change how many teeth are in the sheet."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many teeth have to be in the steel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At least three teeth have to be in the steel, so in a thin sheet they have to stand closer together.",
+          "difficulty": 1.4,
+          "sources": ["saw-teeth"]
+        },
+        {
+          "id": "thinnest",
+          "type": "numeric",
+          "skills": ["practical.machining.drill-tap"],
+          "prompt": "A blade has 24 teeth to the inch. How thick does a sheet have to be at least, so that three teeth are in it? Answer in inches, as a decimal.",
+          "answer": 0.125,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "How far apart are two teeth?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One tooth takes 1/24 inch. Three of them take 3/24 inch, which is 1/8 inch, or 0.125.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "You divided 24 by 3. Turn it around."
+            },
+            {
+              "answer": 0.042,
+              "feedback": "This is the room for one tooth."
+            }
+          ],
+          "sources": ["saw-teeth"]
         }
       ]
     },

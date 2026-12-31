@@ -5,6 +5,8 @@ import { readStatus, type Issue } from '../scripts/wiki-status.ts'
 
 const REPOSITORY = 'https://github.com/rmcveyhsawaknow/adaptive-educator'
 const BOARD = 'https://github.com/users/rmcveyhsawaknow/projects/13'
+/** Where people can give money. The same account as in .github/FUNDING.yml. */
+const SPONSORS = 'https://github.com/sponsors/rmcveyhsawaknow'
 /** The public app. */
 const SITE = 'https://rmcveyhsawaknow.github.io/adaptive-educator/'
 const PICTURES = 'https://raw.githubusercontent.com/wiki/rmcveyhsawaknow/adaptive-educator/'
@@ -16,13 +18,13 @@ const issue = (number: number, title: string, more: Partial<Issue> = {}): Issue 
   milestone: 'M5 Pathways and expansion',
   ...more,
 })
-/** Any course that is still a draft. Which ones are drafts changes with each release. */
+/** Any course that is still a draft, if there is one. Which ones are drafts changes with each release. */
 const DRAFT = readdirSync('content/courses')
   .map((id) => JSON.parse(readFileSync(`content/courses/${id}/course.json`, 'utf8')))
-  .find(({ title, status }) => status === 'draft' && /^[\w ]+$/.test(title)).title as string
+  .find(({ title, status }) => status === 'draft' && /^[\w ]+$/.test(title))?.title as string | undefined
 const ISSUES = [
   issue(214, 'Course: Multiply and divide (grades 3-5)', { labels: ['type:content'] }),
-  issue(300, `Course: ${DRAFT} (grades 9-12)`, { state: 'closed' }),
+  issue(300, `Course: ${DRAFT ?? 'No draft left'} (grades 9-12)`, { state: 'closed' }),
   issue(9001, 'Course: Not written (grades 6-8)'),
   issue(9002, 'Course: Given up (grades 6-8)', { state: 'closed' }),
   issue(9003, 'Request: Beekeeping', { labels: ['course-request'], milestone: undefined }),
@@ -42,6 +44,7 @@ describe('the wiki', () => {
       else if (
         !link!.startsWith(REPOSITORY) &&
         link !== BOARD &&
+        link !== SPONSORS &&
         // A screen of the app is its address and one of these names.
         !/^(#(course|labs|pathway|standards))?$/.test(link!.replace(SITE, '')) &&
         !link!.startsWith(PICTURES)
@@ -86,7 +89,9 @@ describe('the status', () => {
 
   it('says where a course and its issue differ', () => {
     expect(about('Multiply and divide')).toContain('has no review label')
-    expect(about(DRAFT)).toContain('is a draft, but its issue is closed')
+    // When every course is published, nothing may be called a draft.
+    if (DRAFT) expect(about(DRAFT)).toContain('is a draft, but its issue is closed')
+    else expect(status.differences.join()).not.toContain('is a draft')
     expect(about('Wire a light')).toContain('has no course issue')
   })
 

@@ -1,3 +1,5 @@
+import type { Coach } from '../../engine/coach.ts'
+import type { Item } from '../../schema/content.ts'
 import { partsResult, partsResultInWords } from '../assessment/parts-view.ts'
 import { AssessmentSession, type AssessmentResult } from '../assessment/session.ts'
 import { createAssessmentView } from '../assessment/view.ts'
@@ -7,6 +9,7 @@ import { settingOf, studyOf } from '../place.ts'
 import { Narrator } from '../narrator.ts'
 import type { ActivityRoute } from '../router.ts'
 import type { ScreenScene, ShowScreen } from '../screen.ts'
+import { readingOffer } from '../reading-offer.ts'
 import { findSpeaker } from '../speech.ts'
 import { boardText } from '../text/board-text.ts'
 
@@ -27,6 +30,14 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
   const session = new AssessmentSession({ assessment, course: courseId, state, tasks: true, record })
   const back = { name: 'course', course: courseId } as const
   const band = learner?.preferences.look ?? learner?.profile.ageBand
+  // The engine only says here whether to offer to read aloud, so the questions do not wait for it.
+  let coach: Coach<Item> | undefined
+  const offer = readingOffer(context, (skills) => !!coach?.offersReading(skills))
+  if (offer && band !== 'k-2')
+    import('../engine.ts')
+      .then(({ loadCoach }) => loadCoach(context, { course: courseId, activity: id }))
+      .then((loaded) => (coach = loaded))
+      .catch((error: unknown) => console.warn('The engine did not load, so nothing is offered.', error))
   const media = (src: string) => content.media(courseId, src)
   // Movement is turned down, so nothing in the room takes the attention.
   const room = settingOf(content, course, assessment.place).then((usual) => ({ ...usual, calm: true }))
@@ -76,6 +87,7 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
           : null,
       ),
     narrator: new Narrator(speaker),
+    readingOffer: offer,
     narrate: () => learner?.preferences.narration ?? band === 'k-2',
     onProgress() {
       const now = session.snapshot()

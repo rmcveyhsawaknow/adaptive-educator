@@ -3,7 +3,7 @@
 import { applyLook, button, el, icon, iconButton, loading, mainNav, note, toast, type NavItem } from '../ui'
 import { Content, NotFoundError, OldVersionError } from './content.ts'
 import { describePlace, openContribute, openFeedback } from './feedback.ts'
-import { isPortable, startOffline } from './offline.ts'
+import { isPortable, isPreview, startOffline } from './offline.ts'
 import { hrefTo, parseRoute, type Route } from './router.ts'
 import { SceneHost } from './scene-host.ts'
 import type { AppContext, Screen, ShowScreen, TabId } from './screen.ts'
@@ -74,7 +74,9 @@ export async function startApp(root: HTMLElement): Promise<void> {
     back,
     el('a', { class: 'app-name', href: '#home' }, NAME),
     iconButton('help', 'Report a problem', () =>
-      openFeedback(describePlace(parseRoute(location.hash), shown?.step?.())),
+      openFeedback(
+        describePlace(parseRoute(location.hash), shown?.step?.()) + (isPreview ? ', release preview' : ''),
+      ),
     ),
     el(
       'a',
@@ -89,6 +91,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
   let guestSound: Preferences['sound'] = 'off'
   /** Everything that is still being saved. */
   let saving: Promise<unknown> = Promise.resolve()
+  /** Apart from the events, which can wait for the engine to download. */
+  let choosing: Promise<unknown> = Promise.resolve()
   /** Keeps what a learner chose in or beside the scene. */
   const saveChoice = (id: string, choice: (now: Preferences) => Partial<Preferences>) => {
     // At once, because another screen can open before the choice is saved.
@@ -98,7 +102,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       context.learner = { ...learner, preferences: { ...preferences, ...choice(preferences) } }
     }
     // One after the other, and from what is stored now, so quick changes or a second tab lose nothing.
-    saving = saving
+    choosing = choosing
       .then(async () => {
         await store.setPreferences(id, choice(await store.preferences(id)))
         await context.reloadLearner()
@@ -244,24 +248,20 @@ export async function startApp(root: HTMLElement): Promise<void> {
     },
     onReplaced: () => notice('The app was updated in another tab. Reload to go on.', reload()),
   })
+  if (isPreview) {
+    const close = notice(
+      `This is a preview of the next release (${import.meta.env.VITE_REVISION ?? 'made on this computer'}). Progress here is separate from the live site. `,
+      button('Hide', { kind: 'quiet', onPress: () => close() }),
+    )
+  }
   const store = await openStore({
+    name: isPreview ? 'adaptive-educator-preview' : undefined,
     onClosed: () => notice('The app was updated in another tab. Reload to go on.', reload()),
     onBlocked: () => notice('Close the other tabs that show this app, so it can finish its update.'),
   })
   const content = new Content()
-  let log: Promise<EventLog> | undefined
   /** The engine is downloaded with the first event, and not before. */
-  const openLog = async () => {
-    try {
-      const { loadEngine } = await import('./engine.ts')
-      return new EventLog(store, await loadEngine(content))
-    } catch (error) {
-      // What the learner did matters more than what the engine makes of it. The next event tries again.
-      console.error('The engine did not load, so this is saved without it.', error)
-      log = undefined
-      return new EventLog(store)
-    }
-  }
+  const log = new EventLog(store, async () => (await import('./engine.ts')).loadEngine(content))
   if (!store.persistent)
     notice(
       'This browser is not letting us save. You can still learn, but progress ends when you close the page. ',
@@ -284,15 +284,13 @@ export async function startApp(root: HTMLElement): Promise<void> {
     record: (...events) => {
       const { learner } = context
       if (!learner) return
-      const save = (log ??= openLog())
-        .then((open) => open.record(learner.profile.id, ...events))
-        .catch((error: unknown) => {
-          console.error(error)
-          toast('Your last step could not be saved.')
-        })
+      const save = log.record(learner.profile.id, ...events).catch((error: unknown) => {
+        console.error(error)
+        toast('Your last step could not be saved.')
+      })
       saving = Promise.all([saving, save])
     },
-    saved: () => saving,
+    saved: () => Promise.all([saving, choosing]),
     cue: (cues) => void scene.cue(cues).catch(console.error),
     content,
     learner: undefined,
@@ -325,6 +323,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
   }
   if (!learnerId) rememberLearner((await store.activeProfile())?.id)
   await context.reloadLearner()
+  saving = Promise.all([saving, log.recover().catch(console.error)])
   // Leaving the page is leaving the screen, so a lesson can record where the learner stopped.
   addEventListener('pagehide', leave)
   addEventListener('pageshow', ({ persisted }) => persisted && void open())

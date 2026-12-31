@@ -5,7 +5,7 @@
   "summary": "Back up an idea with several pieces of evidence, and pick the strongest.",
   "skills": ["ela.informational.several-proofs"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 9,
+  "minutes": 12,
   "place": {
     "bay": "desk"
   },
@@ -186,6 +186,113 @@
       ]
     },
     {
+      "id": "cite",
+      "type": "text",
+      "title": "Say where it is from",
+      "body": "Evidence is worth more when others can check it. So **cite** your source: say who wrote it, where it stands, and the page or the year. A short note in parentheses is enough: “The well was dug in 1802 (Diaz, *Old Wells*, page 7).” (This book is made up.) Then anyone can open the book and look."
+    },
+    {
+      "id": "try-cite",
+      "type": "check",
+      "title": "Which one can be checked?",
+      "item": {
+        "id": "exact-words",
+        "type": "choice",
+        "skills": ["ela.informational.several-proofs"],
+        "prompt": "Which way to cite is the best one?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Everybody knows that the workers stayed well.",
+            "feedback": "Who says so? Where can I check it?"
+          },
+          {
+            "id": "b",
+            "text": "It says somewhere that nobody at the brewery was very ill.",
+            "feedback": "Where? A reader wants to look it up."
+          },
+          {
+            "id": "c",
+            "text": "In his book from 1855, Snow writes that no worker at the brewery was badly ill."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one can a reader look up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says who wrote it, where, and when. So everybody can check it.",
+        "difficulty": 0.95,
+        "sources": ["snow-1855"]
+      },
+      "others": [
+        {
+          "id": "cite-why",
+          "type": "choice",
+          "skills": ["ela.informational.several-proofs"],
+          "prompt": "Why do you name the author and the page?",
+          "options": [
+            {
+              "id": "a",
+              "text": "so that the reader can find the place"
+            },
+            {
+              "id": "b",
+              "text": "so that the text looks longer",
+              "feedback": "Would a careful reader care about that?"
+            },
+            {
+              "id": "c",
+              "text": "so that the claim must be true",
+              "feedback": "A source can be wrong, too. What can the reader do with it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can a reader do with a name and a page?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A reader can go there and check the words.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "cite-gap",
+          "type": "choice",
+          "skills": ["ela.informational.several-proofs"],
+          "prompt": "“Most of the bridge was built at night (Okafor).” The writer has used two books by Okafor. (They are made up.) What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a second author who says the same",
+              "feedback": "That would be more evidence. But can the reader find this one?"
+            },
+            {
+              "id": "b",
+              "text": "the opinion of the writer about the bridge",
+              "feedback": "Does that help to find the place?"
+            },
+            {
+              "id": "c",
+              "text": "which book it is, and the page"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "The reader has both books. Where should they look?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The name alone leaves two books and hundreds of pages. The title and the page lead to the place.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
       "id": "try-several",
       "type": "check",
       "title": "Two at once",
@@ -227,36 +334,35 @@
       },
       "others": [
         {
-          "id": "exact-words",
+          "id": "same-kind",
           "type": "choice",
           "skills": ["ela.informational.several-proofs"],
-          "prompt": "Which way to cite is the best one?",
+          "prompt": "You claim that a new crosswalk makes a street safer. You have the words of one neighbor. What helps **most** to back it up?",
           "options": [
             {
               "id": "a",
-              "text": "Everybody knows that the workers stayed well.",
-              "feedback": "Who says so? Where can I check it?"
+              "text": "the words of a second neighbor who says the same",
+              "feedback": "That is more of the same kind. What would be of another kind?"
             },
             {
               "id": "b",
-              "text": "It says somewhere that nobody at the brewery was very ill.",
-              "feedback": "Where? A reader wants to look it up."
+              "text": "a count of near misses before and after"
             },
             {
               "id": "c",
-              "text": "In his book from 1855, Snow writes that no worker at the brewery was badly ill."
+              "text": "a photo of the new crosswalk",
+              "feedback": "It shows that the crosswalk is there. Does it show that the street is safer?"
             }
           ],
-          "answer": "c",
+          "answer": "b",
           "hints": [
             {
-              "text": "Which one can a reader look up?",
+              "text": "Which one is of another kind, and speaks about safety?",
               "cost": 0.25
             }
           ],
-          "explanation": "It says who wrote it, where, and when. So everybody can check it.",
-          "difficulty": 0.45,
-          "sources": ["snow-1855"]
+          "explanation": "A count and the words of a neighbor are of two kinds. If both point the same way, the claim stands better.",
+          "difficulty": 0.45
         },
         {
           "id": "one-against",

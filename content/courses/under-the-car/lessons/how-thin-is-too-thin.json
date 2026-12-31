@@ -5,7 +5,7 @@
   "summary": "Measure a brake disc, compare it with its limit, and decide.",
   "skills": ["practical.auto.brake-disc"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -202,6 +202,109 @@
               "feedback": "This is for one tenth only."
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "try-exact",
+      "type": "check",
+      "title": "How exact is exact enough?",
+      "item": {
+        "id": "only-22",
+        "type": "choice",
+        "skills": ["practical.auto.brake-disc"],
+        "prompt": "The limit of a disc is 22.0 millimeters. Sam holds a ruler to it and writes down “22 mm”, to the nearest millimeter. What does he know?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The disc is exactly at the limit.",
+            "feedback": "A ruler does not show this so exactly."
+          },
+          {
+            "id": "b",
+            "text": "Too little. It could be anything from 21.5 to 22.5."
+          },
+          {
+            "id": "c",
+            "text": "The disc is above the limit.",
+            "feedback": "It could just as well be below."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which thicknesses would he also call 22?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "To the nearest millimeter, everything from 21.5 to 22.5 becomes 22. The limit lies in the middle of this, so he needs a micrometer.",
+        "difficulty": 2.0,
+        "sources": ["measure-disc"]
+      },
+      "others": [
+        {
+          "id": "which-tool",
+          "type": "choice",
+          "skills": ["practical.auto.brake-disc"],
+          "prompt": "A limit is given in tenths of a millimeter. Which tool fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a tape measure",
+              "feedback": "It shows whole millimeters."
+            },
+            {
+              "id": "b",
+              "text": "a ruler",
+              "feedback": "It shows whole millimeters."
+            },
+            {
+              "id": "c",
+              "text": "a micrometer"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which tool shows steps that are smaller than a tenth?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A micrometer shows hundredths, so it shows clearly on which side of the limit a disc lies.",
+          "difficulty": 1.5,
+          "sources": ["measure-disc"]
+        },
+        {
+          "id": "more-digits",
+          "type": "choice",
+          "skills": ["practical.auto.brake-disc"],
+          "prompt": "One worker writes “23 mm”, and another one writes “23.0 mm” for the same disc. What more does the second number tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The disc is thicker.",
+              "feedback": "Both numbers have the same size."
+            },
+            {
+              "id": "b",
+              "text": "It was measured to a tenth of a millimeter."
+            },
+            {
+              "id": "c",
+              "text": "Nothing. A zero at the end never matters.",
+              "feedback": "In a measurement, it shows how closely somebody looked."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Why would anybody write this zero?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“23.0” says that the thickness lies between 22.95 and 23.05. “23” leaves room from 22.5 to 23.5.",
+          "difficulty": 2.5,
+          "sources": ["measure-disc"]
         }
       ]
     },

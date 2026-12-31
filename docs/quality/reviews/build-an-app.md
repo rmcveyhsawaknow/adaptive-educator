@@ -1,8 +1,8 @@
 # Review of Build an app
 
 - Verdict: passed
-- Fingerprint: 99fe9b1dfdec4bce
-- Reviewed: 2026-12-29
+- Fingerprint: 3ae262c3207afc7d
+- Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -37,3 +37,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: corrections after the state evaluation (#1064, #1065). Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/309#issuecomment-8183028532).
 - 2026-12-29: the points of #1148. Every change was read again, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/309#issuecomment-8186136113).
 - 2026-12-29: the point of #1226. The change was read, wrong moves were tried in code, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/309#issuecomment-8190357774).
+- 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The goal of the task says that the last program that runs counts. The floor for data is 0.2. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.

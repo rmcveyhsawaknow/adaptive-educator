@@ -5,7 +5,7 @@
   "summary": "Multiply, divide and add numbers in scientific notation.",
   "skills": ["math.numbers.scientific-notation"],
   "modalities": ["read", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -147,34 +147,34 @@
           "difficulty": 1
         },
         {
-          "id": "add-sci",
+          "id": "multiply-small",
           "type": "choice",
           "skills": ["math.numbers.scientific-notation"],
-          "prompt": "What is $6 \\times  10^4 + 5 \\times  10^3$?",
+          "prompt": "What is $(6 \\times 10^4) \\times (5 \\times 10^{-7})$ in scientific notation?",
           "options": [
             {
               "id": "a",
-              "text": "$11 \\times  10^7$",
-              "feedback": "You added the exponents. That is for multiplying, not for adding."
+              "text": "$30 \\times 10^{-3}$",
+              "feedback": "It has the right value. But 30 is not less than 10."
             },
             {
               "id": "b",
-              "text": "$6.5 \\times  10^4$"
+              "text": "$3 \\times 10^{-2}$"
             },
             {
               "id": "c",
-              "text": "$1.1 \\times  10^5$",
-              "feedback": "You added 6 and 5. But the powers are not the same. $5 \\times  10^3$ is $0.5 \\times  10^4$."
+              "text": "$3 \\times 10^{-4}$",
+              "feedback": "30 is 3 × 10. So the exponent goes up by one, not down."
             }
           ],
           "answer": "b",
           "hints": [
             {
-              "text": "Write both numbers with $10^4$.",
+              "text": "Multiply 6 by 5. Then add the exponents, 4 and −7.",
               "cost": 0.25
             }
           ],
-          "explanation": "60,000 + 5,000 = 65,000.",
+          "explanation": "6 × 5 = 30, and 4 + (−7) = −3. $30 \\times 10^{-3} = 3 \\times 10^{-2}$.",
           "difficulty": 1.7
         }
       ]
@@ -185,6 +185,106 @@
       "problem": "Add 250,000 and $3 \\times  10^6$.",
       "work": ["First write 250,000 with the same power: $0.25 \\times  10^6$.", "0.25 + 3 = 3.25."],
       "answer": "$3.25 \\times  10^6$. Check: 250,000 + 3,000,000 = 3,250,000."
+    },
+    {
+      "id": "try-add",
+      "type": "check",
+      "title": "Now add",
+      "item": {
+        "id": "add-sci",
+        "type": "choice",
+        "skills": ["math.numbers.scientific-notation"],
+        "prompt": "What is $6 \\times  10^4 + 5 \\times  10^3$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$11 \\times  10^7$",
+            "feedback": "You added the exponents. That is for multiplying, not for adding."
+          },
+          {
+            "id": "b",
+            "text": "$6.5 \\times  10^4$"
+          },
+          {
+            "id": "c",
+            "text": "$1.1 \\times  10^5$",
+            "feedback": "You added 6 and 5. But the powers are not the same. $5 \\times  10^3$ is $0.5 \\times  10^4$."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Write both numbers with $10^4$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60,000 + 5,000 = 65,000.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "add-same",
+          "type": "choice",
+          "skills": ["math.numbers.scientific-notation"],
+          "prompt": "What is $3 \\times 10^5 + 4 \\times 10^5$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$7 \\times 10^5$"
+            },
+            {
+              "id": "b",
+              "text": "$7 \\times 10^{10}$",
+              "feedback": "You added the exponents. That is for multiplying, not for adding."
+            },
+            {
+              "id": "c",
+              "text": "$12 \\times 10^5$",
+              "feedback": "You multiplied 3 by 4. Add them."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "The powers are the same. What do you do with 3 and 4?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "300,000 + 400,000 = 700,000.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "subtract-far",
+          "type": "choice",
+          "skills": ["math.numbers.scientific-notation"],
+          "prompt": "What is $5 \\times 10^{-3} - 2 \\times 10^{-4}$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3 \\times 10^{-3}$",
+              "feedback": "The powers are not the same. $2 \\times 10^{-4}$ is $0.2 \\times 10^{-3}$."
+            },
+            {
+              "id": "b",
+              "text": "$3 \\times 10^{1}$",
+              "feedback": "You subtracted the exponents. That is for dividing."
+            },
+            {
+              "id": "c",
+              "text": "$4.8 \\times 10^{-3}$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Write both numbers with $10^{-3}$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.005 − 0.0002 = 0.0048.",
+          "difficulty": 2.2
+        }
+      ]
     },
     {
       "id": "units",

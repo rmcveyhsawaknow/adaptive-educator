@@ -5,7 +5,7 @@
   "summary": "Measure in centimeters and millimeters.",
   "skills": ["practical.measuring.metric-ruler"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 9,
+  "minutes": 12,
   "steps": [
     {
       "id": "hook",
@@ -170,6 +170,47 @@
           ]
         }
       ]
+    },
+    {
+      "id": "not-zero",
+      "type": "text",
+      "title": "When it does not start at 0",
+      "body": "Sometimes the end of a ruler is broken, or a thing lies a bit further along. Then read *both* ends. A bar goes from 20 mm to 38 mm. How far is that? Take the start away from the end: 38 − 20 = 18. So it is 18 mm long."
+    },
+    {
+      "id": "try-start",
+      "type": "check",
+      "title": "Not from 0",
+      "item": {
+        "id": "from-both-ends",
+        "type": "numeric",
+        "skills": ["practical.measuring.metric-ruler"],
+        "prompt": "A crayon does **not** start at 0 on the ruler. It starts at 3 cm, and it ends at 9 cm and 4 mm. How long is it, in millimeters?",
+        "answer": 64,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "Write both ends in millimeters first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It starts at 30 mm and ends at 94 mm. 94 − 30 = 64.",
+        "difficulty": -0.3,
+        "mistakes": [
+          {
+            "answer": 94,
+            "feedback": "That is where it ends. It starts at 30 mm."
+          },
+          {
+            "answer": 124,
+            "feedback": "You added the start and the end. Take the start away."
+          },
+          {
+            "answer": 91,
+            "feedback": "The start is 3 cm. That is 30 mm, not 3 mm."
+          }
+        ]
+      }
     },
     {
       "id": "do-it",

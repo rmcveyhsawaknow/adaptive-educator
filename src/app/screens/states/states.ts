@@ -22,6 +22,7 @@ import {
   gradesNotCompared,
   groupTests,
   isOld,
+  oldestDay,
   listed,
   endOfTest,
   notFoundInWords,
@@ -335,8 +336,20 @@ function graduation({ graduation: entry }: StateFacts, state: string): Child[] {
   return entry.diplomas.map(diplomaCard)
 }
 
+function oldNote(facts: StateFacts): Child {
+  const day = oldestDay(facts)
+  return (
+    day &&
+    note(
+      'info',
+      `We read some of these facts more than a year ago, the oldest on ${dayInWords(day)}. States change their standards and tests, so open the official page before you rely on one.`,
+    )
+  )
+}
+
 const factsOf = (facts: StateFacts & { coverage?: StateCoverage }, grades: GradeChoice): Child[] => [
   el('h2', {}, facts.name),
+  oldNote(facts),
   !facts.coverage &&
     note(
       'info',

@@ -120,7 +120,9 @@ export function layCircuit(world: World, board: string, circuit: string) {
     world.perform(`pick-up:${id}`)
     const used = wires.split(',').filter(Boolean).map(Number)
     const names = ['control', 'second-control'].slice(0, used.length - 1)
-    for (const [i, wire] of used.entries()) world.set(id, names[i] ?? 'qubit', wire)
+    // A tile for a board with one qubit has no setting for the qubit.
+    for (const [i, wire] of used.entries())
+      if (world.value(id, names[i] ?? 'qubit') !== wire) world.set(id, names[i] ?? 'qubit', wire)
     if (setting) world.set(id, kind === 'mark' ? 'result' : 'angle', Number(setting))
     world.perform(`receive:${board}`)
   }
@@ -144,7 +146,9 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
   if (!('property' in check) || !('value' in check)) return
   const { property, value } = check
   const fits = world.things.filter(({ equipment = '' }) =>
-    /^(letter-tile|tone-bar|word-card|beat-block|event-card|picture-.+|toy-.+|museum-.+|art-.+)$/.test(equipment),
+    /^(letter-tile|tone-bar|word-card|beat-block|event-card|picture-.+|toy-.+|museum-.+|art-.+)$/.test(
+      equipment,
+    ),
   )
   const wanted =
     property === 'pieces'
@@ -154,7 +158,8 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
     // The kind that lay here comes first, and what lies on another row stays there.
     const free = fits.filter(({ id }) => world.placeOf(id).at !== 'on')
     const alike = free.filter(({ equipment }) => lay.some((piece) => piece.equipment === equipment))
-    const next = [...alike, ...free, ...fits].find(
+    // Any tone will do, so the ones from the end are taken: a later step needs the first one.
+    const next = [...(part || row !== 'tune-row' ? alike : alike.toReversed()), ...free, ...fits].find(
       ({ id, equipment, values, material }) =>
         !onRow(id) &&
         (part === '' ||
@@ -241,6 +246,16 @@ const SETTINGS: Record<string, Record<string, number>> = {
   'a-margin': { 'dial-a': 0.2 },
 }
 
+/** Parts of a test's model that lie inside. The goal asks to cut it open first, and no step gives a point for that. */
+const INSIDE = new Set([
+  'test-laptop-memory',
+  'test-pump-piston',
+  'test-light-batteries',
+  'test-eye-pupil',
+  'test-plant-root-hairs',
+  'test-garden-roots',
+])
+
 /** What a step asks for before the deed that ends it, as settings of the same thing in this order. */
 const DRILL: [string, string][] = [
   ['lever', 'down'],
@@ -279,6 +294,13 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
       .actionsFor(target)
       .find(({ deed }) => deed.action === 'set' && deed.property === property && deed.value === value)
     if (next) world.perform(next.id)
+  }
+  if (INSIDE.has(target)) {
+    const cut = world.things
+      .filter(({ id, equipment }) => equipment === STUDY_MODEL && target.startsWith(`${id}-`))
+      .flatMap(({ id }) => world.actionsFor(id))
+      .find(({ deed }) => deed.property === 'view' && deed.value === 'cutaway')
+    if (cut) world.perform(cut.id)
   }
   const inRange = (value: unknown) =>
     check.type === 'range' && Number(value) >= check.min && Number(value) <= check.max

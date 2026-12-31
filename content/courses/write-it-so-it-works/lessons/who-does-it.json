@@ -5,7 +5,7 @@
   "summary": "Use verb forms that work as nouns and adjectives, and choose between active and passive.",
   "skills": ["ela.language.verbs-at-work"],
   "modalities": ["read", "interact"],
-  "minutes": 9,
+  "minutes": 12,
   "place": {
     "bay": "desk"
   },
@@ -60,6 +60,108 @@
       "sources": ["towson-verbals"]
     },
     {
+      "id": "try-verbals",
+      "type": "check",
+      "title": "What job does it do?",
+      "item": {
+        "id": "infinitive-job",
+        "type": "choice",
+        "skills": ["ela.language.verbs-at-work"],
+        "prompt": "“Our plan is *to sell* the bread at noon.” What job does “to sell” do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is the main verb of the sentence.",
+            "feedback": "The main verb is “is.”"
+          },
+          {
+            "id": "b",
+            "text": "It describes the bread.",
+            "feedback": "Does it tell what the bread is like?"
+          },
+          {
+            "id": "c",
+            "text": "It works as a noun and names the plan."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What could stand in its place?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You could put a noun there: “Our plan is a *sale*.” So this infinitive works as a noun.",
+        "difficulty": 0.95,
+        "sources": ["towson-verbals"]
+      },
+      "others": [
+        {
+          "id": "verbal-job",
+          "type": "choice",
+          "skills": ["ela.language.verbs-at-work"],
+          "prompt": "“*Swimming* keeps you fit.” What job does the word “swimming” do here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It works as a noun: it is what keeps you fit."
+            },
+            {
+              "id": "b",
+              "text": "It works as the main verb of the sentence.",
+              "feedback": "The main verb is “keeps.”"
+            },
+            {
+              "id": "c",
+              "text": "It describes a person who is in the water.",
+              "feedback": "Is there a person in the sentence?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Could you put a noun such as “sport” in its place?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is the subject, just as in “Sport keeps you fit.” So it is a gerund.",
+          "difficulty": 0.45,
+          "sources": ["towson-verbals"]
+        },
+        {
+          "id": "two-jobs",
+          "type": "choice",
+          "skills": ["ela.language.verbs-at-work"],
+          "prompt": "“The *falling* leaves made *raking* hard.” What jobs do the two words do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both work as nouns.",
+              "feedback": "What does “falling” tell about the leaves?"
+            },
+            {
+              "id": "b",
+              "text": "Both work as adjectives.",
+              "feedback": "What was hard? That is a thing, so it needs a noun."
+            },
+            {
+              "id": "c",
+              "text": "The first works as an adjective, and the second as a noun."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Put another word in each place: “the *brown* leaves,” “made *work* hard.”",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Falling” describes the leaves, so it is a participle. “Raking” names what was hard, so it is a gerund.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
       "id": "voices",
       "type": "image",
       "title": "Active and passive",
@@ -74,7 +176,7 @@
       "id": "choose",
       "type": "text",
       "title": "When to use which?",
-      "body": "Most of the time, active is better. It is shorter, and everybody can see who does what. But the passive has its uses. You do not know who did it: “My bike was stolen.” Or the person does not matter: “The bridge was built in 1920.” Watch out when it *hides* someone: “The window was broken,” says your brother.",
+      "body": "Most of the time, active is better. It is shorter, and everybody can see who does what. But the passive has its uses. You do not know who did it: “My bike was stolen.” Or the person does not matter: “The bridge was built in 1920.” Do not jump from one to the other without a reason. “Mia wrote the letter, and then it was mailed by her” makes the reader stop. “Mia wrote the letter and mailed it” stays in one voice. Watch out when the passive *hides* someone: “The window was broken,” says your brother.",
       "sources": ["ccss-l8", "nara-passive"]
     },
     {
@@ -126,68 +228,35 @@
       },
       "others": [
         {
-          "id": "verbal-job",
+          "id": "who-acts",
           "type": "choice",
           "skills": ["ela.language.verbs-at-work"],
-          "prompt": "“*Swimming* keeps you fit.” What job does the word “swimming” do here?",
+          "prompt": "“The bell was rung by Mr. Ito.” Who does something here?",
           "options": [
             {
               "id": "a",
-              "text": "It works as a noun: it is what keeps you fit."
+              "text": "the bell",
+              "feedback": "Something is done to it."
             },
             {
               "id": "b",
-              "text": "It works as the main verb of the sentence.",
-              "feedback": "The main verb is “keeps.”"
+              "text": "Mr. Ito"
             },
             {
               "id": "c",
-              "text": "It describes a person who is in the water.",
-              "feedback": "Is there a person in the sentence?"
+              "text": "nobody",
+              "feedback": "Look at the words after “by.”"
             }
           ],
-          "answer": "a",
+          "answer": "b",
           "hints": [
             {
-              "text": "Could you put a noun such as “sport” in its place?",
+              "text": "Who rings?",
               "cost": 0.25
             }
           ],
-          "explanation": "It is the subject, just as in “Sport keeps you fit.” So it is a gerund.",
-          "difficulty": 0.45,
-          "sources": ["towson-verbals"]
-        },
-        {
-          "id": "infinitive-job",
-          "type": "choice",
-          "skills": ["ela.language.verbs-at-work"],
-          "prompt": "“Our plan is *to sell* the bread at noon.” What job does “to sell” do?",
-          "options": [
-            {
-              "id": "a",
-              "text": "It is the main verb of the sentence.",
-              "feedback": "The main verb is “is.”"
-            },
-            {
-              "id": "b",
-              "text": "It describes the bread.",
-              "feedback": "Does it tell what the bread is like?"
-            },
-            {
-              "id": "c",
-              "text": "It works as a noun and names the plan."
-            }
-          ],
-          "answer": "c",
-          "hints": [
-            {
-              "text": "What could stand in its place?",
-              "cost": 0.25
-            }
-          ],
-          "explanation": "You could put a noun there: “Our plan is a *sale*.” So this infinitive works as a noun.",
-          "difficulty": 0.95,
-          "sources": ["towson-verbals"]
+          "explanation": "Mr. Ito rings the bell. But the subject of the sentence is the bell, so the sentence is passive.",
+          "difficulty": 0.45
         },
         {
           "id": "passive-good",

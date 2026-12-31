@@ -5,7 +5,7 @@
   "summary": "Find out how a group helps some animals to stay alive.",
   "skills": ["science.life.groups"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 8,
+  "minutes": 10,
   "steps": [
     {
       "id": "hook",
@@ -46,6 +46,43 @@
       "sources": ["usgs-wolves"]
     },
     {
+      "id": "try-jobs",
+      "type": "check",
+      "title": "Three jobs",
+      "item": {
+        "id": "three-jobs",
+        "type": "match",
+        "skills": ["science.life.groups"],
+        "prompt": "Match each group with its job.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Muskoxen make a circle.",
+            "right": "keep the calves safe"
+          },
+          {
+            "id": "p2",
+            "left": "Prairie dogs bark.",
+            "right": "warn the others"
+          },
+          {
+            "id": "p3",
+            "left": "Wolves run after an elk.",
+            "right": "get food"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look for the word that says what they do.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A group can have different jobs.",
+        "difficulty": -1.8,
+        "sources": ["nps-muskox", "nps-prairie", "usgs-wolves"]
+      }
+    },
+    {
       "id": "worked",
       "type": "example",
       "problem": "“Living in a group helps muskoxen to survive.” How can you back up this claim?",
@@ -56,6 +93,42 @@
       ],
       "answer": "The group makes a circle, so wolves can’t reach the calves. One muskox alone could not do this. That is **evidence** for the claim.",
       "sources": ["nps-muskox"]
+    },
+    {
+      "id": "try-evidence",
+      "type": "check",
+      "title": "Which one is evidence?",
+      "item": {
+        "id": "meerkat-guard",
+        "type": "choice",
+        "skills": ["science.life.groups"],
+        "prompt": "Claim: “Living in a group helps meerkats to stay safe.” Which fact is evidence for it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Meerkats have brown fur.",
+            "feedback": "Would one meerkat alone have other fur? What does the group do?"
+          },
+          {
+            "id": "b",
+            "text": "One meerkat stands guard while the others look for food."
+          },
+          {
+            "id": "c",
+            "text": "Meerkats eat insects.",
+            "feedback": "That tells what they eat. What does the group do for safety?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for something that one animal alone could not do.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One animal watches, and the others can eat. A meerkat alone would have to do both at once.",
+        "difficulty": -0.7
+      }
     },
     {
       "id": "try-job",
@@ -95,38 +168,6 @@
       },
       "others": [
         {
-          "id": "three-jobs",
-          "type": "match",
-          "skills": ["science.life.groups"],
-          "prompt": "Match each group with its job.",
-          "pairs": [
-            {
-              "id": "p1",
-              "left": "Muskoxen make a circle.",
-              "right": "keep the calves safe"
-            },
-            {
-              "id": "p2",
-              "left": "Prairie dogs bark.",
-              "right": "warn the others"
-            },
-            {
-              "id": "p3",
-              "left": "Wolves run after an elk.",
-              "right": "get food"
-            }
-          ],
-          "hints": [
-            {
-              "text": "Look for the word that says what they do.",
-              "cost": 0.25
-            }
-          ],
-          "explanation": "A group can have different jobs.",
-          "difficulty": -1.8,
-          "sources": ["nps-muskox", "nps-prairie", "usgs-wolves"]
-        },
-        {
           "id": "ten-wolves",
           "type": "choice",
           "skills": ["science.life.groups"],
@@ -157,6 +198,37 @@
           "explanation": "From four wolves on, more wolves do not help much with the hunt.",
           "difficulty": -0.8,
           "sources": ["usgs-wolves"]
+        },
+        {
+          "id": "in-the-middle",
+          "type": "choice",
+          "skills": ["science.life.groups"],
+          "prompt": "Muskoxen stand in a circle. Who is in the middle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the calves"
+            },
+            {
+              "id": "b",
+              "text": "the wolves",
+              "feedback": "They stand outside. The horns point at them."
+            },
+            {
+              "id": "c",
+              "text": "the largest adults",
+              "feedback": "They stand on the outside and look out."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who needs to be kept safe?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The calves are in the middle, and the adults stand around them.",
+          "difficulty": -1.8
         }
       ]
     },

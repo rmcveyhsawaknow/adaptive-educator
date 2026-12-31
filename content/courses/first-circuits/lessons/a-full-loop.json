@@ -5,7 +5,7 @@
   "summary": "Find out when a bulb lights, and why.",
   "skills": ["science.electricity.simple-circuit"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 11,
   "steps": [
     {
       "id": "hook",
@@ -26,6 +26,42 @@
       "title": "Not without a bulb",
       "body": "Never join the two ends of a battery with only a wire or a piece of metal. That is a **short circuit**. The wire and the battery can get so hot that they burn you. There must always be a bulb or a motor in the loop.",
       "sources": ["lincolnshire", "exploratorium"]
+    },
+    {
+      "id": "try-short",
+      "type": "check",
+      "title": "Only a wire?",
+      "item": {
+        "id": "only-a-wire",
+        "type": "choice",
+        "skills": ["science.electricity.simple-circuit"],
+        "prompt": "Kim wants to try a small battery. There is a wire on the table, but no bulb. Kim wants to join the two ends of the battery with the wire. What is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is fine, since the battery is small.",
+            "feedback": "Read the step above again. What can happen to the wire and the battery?"
+          },
+          {
+            "id": "b",
+            "text": "It is fine, since no current flows without a bulb.",
+            "feedback": "The wire is a full loop. So current does flow, and a lot of it."
+          },
+          {
+            "id": "c",
+            "text": "Kim must not do that. It is a short circuit."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What must always be in the loop?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "That is a short circuit. The wire and the battery can get so hot that they burn you. There must always be a bulb or a motor in the loop.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "loop",

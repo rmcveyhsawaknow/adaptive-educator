@@ -20,7 +20,7 @@ They go on the issue of the course.
 | --- | --- |
 | `review:needed` | The author is done. A reviewer can start |
 | `review:changes` | The reviewer found something. The author is next |
-| `review:passed` | The review passed and its file is merged |
+| `review:passed` | The review passed and its file is merged. The issue closes by itself after the release that has the course |
 
 Trades courses also get `needs-owner` while they wait for the sign-off.
 

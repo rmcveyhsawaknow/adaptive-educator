@@ -5,7 +5,7 @@
   "summary": "See how parts inside a body work together.",
   "skills": ["science.life.body-structures"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 12,
   "steps": [
     {
       "id": "recall",
@@ -65,6 +65,89 @@
       "type": "text",
       "title": "More parts with jobs",
       "body": "A body part with a job of its own, such as the heart, is an **organ**. The stomach and the intestines break down food. The brain gets messages from your eyes and ears, and it tells your muscles what to do. Bones hold you up."
+    },
+    {
+      "id": "try-organs",
+      "type": "check",
+      "title": "Which part does what?",
+      "item": {
+        "id": "organ-and-job",
+        "type": "match",
+        "skills": ["science.life.body-structures"],
+        "prompt": "Match each organ to its job.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "heart",
+            "right": "pumps blood"
+          },
+          {
+            "id": "p2",
+            "left": "lungs",
+            "right": "take in oxygen"
+          },
+          {
+            "id": "p3",
+            "left": "stomach",
+            "right": "breaks down food"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one do you feel beating?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each organ has its own job, and the body needs all of them.",
+        "difficulty": -1.1
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You run up the stairs. Your heart beats faster, and you breathe faster. Why does that help?",
+      "work": [
+        "Your legs work hard. So their muscles need more oxygen.",
+        "You breathe faster. So more oxygen gets into your lungs.",
+        "Your heart beats faster. So the blood brings the oxygen to your legs sooner."
+      ],
+      "answer": "The lungs and the heart work together to bring your muscles more oxygen."
+    },
+    {
+      "id": "try-dog",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "dog-runs",
+        "type": "choice",
+        "skills": ["science.life.body-structures"],
+        "prompt": "A dog runs after a ball, again and again. What do its lungs and its heart do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The lungs work harder, and the heart slows down.",
+            "feedback": "Then the oxygen would not get to the legs in time."
+          },
+          {
+            "id": "b",
+            "text": "Both slow down, to save energy.",
+            "feedback": "Its muscles need more oxygen now, not less."
+          },
+          {
+            "id": "c",
+            "text": "Both work faster."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do its muscles need more of?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Its muscles need more oxygen. The lungs take in more air, and the heart moves the blood faster.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "roots-inside",
@@ -136,86 +219,8 @@
         ],
         "explanation": "The tubes carry water up. If they are closed, the parts at the top dry out.",
         "difficulty": -0.4
-      }
-    },
-    {
-      "id": "worked",
-      "type": "example",
-      "problem": "You run up the stairs. Your heart beats faster, and you breathe faster. Why does that help?",
-      "work": [
-        "Your legs work hard. So their muscles need more oxygen.",
-        "You breathe faster. So more oxygen gets into your lungs.",
-        "Your heart beats faster. So the blood brings the oxygen to your legs sooner."
-      ],
-      "answer": "The lungs and the heart work together to bring your muscles more oxygen."
-    },
-    {
-      "id": "try-dog",
-      "type": "check",
-      "title": "Your turn",
-      "item": {
-        "id": "dog-runs",
-        "type": "choice",
-        "skills": ["science.life.body-structures"],
-        "prompt": "A dog runs after a ball, again and again. What do its lungs and its heart do?",
-        "options": [
-          {
-            "id": "a",
-            "text": "The lungs work harder, and the heart slows down.",
-            "feedback": "Then the oxygen would not get to the legs in time."
-          },
-          {
-            "id": "b",
-            "text": "Both slow down, to save energy.",
-            "feedback": "Its muscles need more oxygen now, not less."
-          },
-          {
-            "id": "c",
-            "text": "Both work faster."
-          }
-        ],
-        "answer": "c",
-        "hints": [
-          {
-            "text": "What do its muscles need more of?",
-            "cost": 0.25
-          }
-        ],
-        "explanation": "Its muscles need more oxygen. The lungs take in more air, and the heart moves the blood faster.",
-        "difficulty": -0.6
       },
       "others": [
-        {
-          "id": "organ-and-job",
-          "type": "match",
-          "skills": ["science.life.body-structures"],
-          "prompt": "Match each organ to its job.",
-          "pairs": [
-            {
-              "id": "p1",
-              "left": "heart",
-              "right": "pumps blood"
-            },
-            {
-              "id": "p2",
-              "left": "lungs",
-              "right": "take in oxygen"
-            },
-            {
-              "id": "p3",
-              "left": "stomach",
-              "right": "breaks down food"
-            }
-          ],
-          "hints": [
-            {
-              "text": "Which one do you feel beating?",
-              "cost": 0.25
-            }
-          ],
-          "explanation": "Each organ has its own job, and the body needs all of them.",
-          "difficulty": -1.1
-        },
         {
           "id": "blocked-tubes",
           "type": "choice",
@@ -246,6 +251,37 @@
           ],
           "explanation": "There is water in the soil, and the roots can take it in. But it does not get up to the leaves.",
           "difficulty": -0.1
+        },
+        {
+          "id": "water-comes-in",
+          "type": "choice",
+          "skills": ["science.life.body-structures"],
+          "prompt": "Which part of a plant takes in water from the soil?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the flower",
+              "feedback": "The flower is far from the soil. It makes seeds."
+            },
+            {
+              "id": "b",
+              "text": "the roots"
+            },
+            {
+              "id": "c",
+              "text": "the holes in the leaves",
+              "feedback": "There, air gets in and water gets out."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which part is in the soil?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The roots are in the soil. Their fine hairs help them to take in more water.",
+          "difficulty": -0.9
         }
       ]
     },

@@ -997,6 +997,12 @@ export const modelSchema = z
           .union([z.literal(1), z.literal(-1)])
           .describe('The side that stays: 1 above the cut, -1 below it'),
         removes: label.max(60).describe('What is cut away, in words, such as "the front half"'),
+        faces: z
+          .literal('own')
+          .optional()
+          .describe(
+            'Set when the shapes bring closed faces of their own at the cut. Then the view adds none in the color of the kind',
+          ),
       })
       .describe('The cut of the cutaway view'),
     tilt: z

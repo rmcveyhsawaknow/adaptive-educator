@@ -825,7 +825,7 @@ describe('the lab of A closer look at stories', () => {
     expect(session.isDone('prove-proud')).toBe(false)
     expect(session.feedback).toMatchObject({
       kind: 'miss',
-      text: expect.stringMatching(/^Look only at the cards that begin with “Line”/),
+      text: expect.stringMatching(/^Look only at the cards that begin with “Line.”/),
     })
     attempt('prove-proud')
     attempt('prove-like')
@@ -1044,7 +1044,7 @@ describe('the labs that the second evaluation of grades 3 to 8 played', () => {
     world.setValue('net', 'lock', 'open')
     act('net', 'inspect')
     expect(session.isDone('look-arrived')).toBe(false)
-    expect(session.feedback?.text).toMatch(/Lock it/)
+    expect(session.feedback?.text).toMatch(/lock the message, and send it again/)
     world.setValue('net', 'lock', 'locked')
     attempt('look-arrived')
     expect(session.isDone('look-arrived')).toBe(true)
@@ -1496,7 +1496,7 @@ describe('the lab of Tens and ones', () => {
     upTo('answer-ones')
     const spare = world.things.find(
       ({ id, equipment, values }) =>
-        equipment === 'base-ten' && values?.cubes === 1 && world.placeOf(id).at === 'home',
+        equipment === 'base-ten' && values?.cubes === 10 && world.placeOf(id).at === 'home',
     )!.id
     act(spare, 'pick-up')
     act('first-mat', 'place', spare)
@@ -1767,6 +1767,12 @@ describe('the lab of Forces and magnets', () => {
     settle('apart')
     expect(world.value('magnets', 'pulls')).toBe(false)
     settle('closer')
+    // Magnets that pull each other are not the push that the goal asks for.
+    const turn = (way: string) => world.perform(`choose.facing.${way}:magnets`)
+    turn('south')
+    refuses('see-push', /pull each other again/)
+    turn('north')
+    settle('see-push')
     world.set('carts', 'mass-1', 2)
     settle('slow-cart')
     refuses('see-slow', /red cart should have a mass of 1 kg/)
@@ -2130,8 +2136,8 @@ describe('the lab of Places and people', () => {
 })
 
 describe('the music desk of Make art and music', () => {
-  it('takes the rhythm that was asked for, and wants five letters for an own tune', async () => {
-    const { session, world, upTo, attempt } = await startLab('art-and-music', 'music-desk')
+  it('takes the rhythm that was asked for, and wants an own tune that ends on C', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('art-and-music', 'music-desk')
     const lay = (row: string, ...ids: string[]) =>
       ids.forEach((id) => {
         world.perform(`pick-up:${id}`)
@@ -2148,6 +2154,13 @@ describe('the music desk of Make art and music', () => {
     session.check()
     expect(session.isDone('own-tune')).toBe(false)
     attempt('own-tune')
+    session.check()
+    // A tune that ends on another note does not come home.
+    act('home', 'place', 'd')
+    expect(session.isDone('own-end')).toBe(false)
+    act('d', 'pick-up')
+    world.perform('put-back:d')
+    attempt('own-end')
     expect(session.result).toBeTruthy()
   })
 })
@@ -2784,10 +2797,15 @@ describe('the labs that were left after the state evaluation (#1148)', () => {
     ['light-warmth-and-a-push', 'light-and-push', 'torch', 'view', 'complete'],
     ['light-warmth-and-a-push', 'light-and-push', 'torch', 'step', 1],
     ['light-warmth-and-a-push', 'light-and-push', 'push-box', 'ground', 'ice'],
+    ['store-it', 'through-the-evening', 'water', 'at', 180],
+    ['store-it', 'through-the-evening', 'cell', 'view', 'complete'],
+    ['store-it', 'through-the-evening', 'cell', 'current', 5],
+    ['store-it', 'through-the-evening', 'cell', 'step', 5],
     ['made-for-living-there', 'test-and-sort', 'bean', 'view', 'complete'],
-    ['made-for-living-there', 'test-and-sort', 'test-plant', 'light', 0],
-    ['made-for-living-there', 'test-and-sort', 'test-plant', 'days', 0],
-    ['made-for-living-there', 'test-and-sort', 'test-plant', 'water', 60],
+    ['made-for-living-there', 'test-and-sort', 'plant-one', 'light', 0],
+    ['made-for-living-there', 'test-and-sort', 'plant-one', 'days', 0],
+    ['made-for-living-there', 'test-and-sort', 'plant-two', 'water', 60],
+    ['made-for-living-there', 'test-and-sort', 'plant-two', 'light', 6],
     ['our-days-our-land-our-earth', 'hill-light-water', 'hill', 'view', 'complete'],
     ['our-days-our-land-our-earth', 'hill-light-water', 'hill', 'step', 1],
     ['how-do-we-know', 'ask-the-past', 'clay-lamp', 'view', 'complete'],
@@ -2974,5 +2992,29 @@ describe('labs after the state evaluation (#1448)', () => {
         'Then more drops hit the ice and freeze on it, so it gets thicker. ' +
         'In the end, it is too heavy for the wind, and it falls.',
     )
+  })
+})
+
+describe('the labs for grades 6 to 8 after the state evaluation', () => {
+  it('tells at once when a cup too many stands on the mixing mat', async () => {
+    const { session, upTo, act } = await startLab('ratios-and-percent', 'drink-stand')
+    upTo('a-across')
+    act('mix', 'place', 'syrup-7')
+    expect(session.feedback?.text).toMatch(/too much|more than/i)
+  })
+
+  it('sorts the two penguins of the second test to different computers', async () => {
+    const { session, upTo, act } = await startLab('what-data-can-tell', 'teach-a-machine')
+    upTo('test-late')
+    act('now-right', 'place', 't-late')
+    expect(session.isDone('test-late')).toBe(false)
+    act('now-wrong', 'place', 't-late')
+    expect(session.isDone('test-late')).toBe(true)
+  })
+
+  it('takes the parts of the last page in any order', async () => {
+    const { session, act } = await startLab('write-it-so-it-works', 'the-last-page')
+    act('fixed', 'place', 'fix-bridge')
+    expect(session.isDone('put-fix')).toBe(true)
   })
 })
