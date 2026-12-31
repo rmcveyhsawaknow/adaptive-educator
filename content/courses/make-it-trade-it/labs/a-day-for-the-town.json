@@ -1,0 +1,315 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-day-for-the-town",
+  "minutes": 9,
+  "title": "A day for the town",
+  "summary": "Sort goods and services, send milk and beans on their way, and share a big job.",
+  "skills": [
+    "social-studies.economics.near-and-far",
+    "social-studies.civics.leaders-and-helpers",
+    "social-studies.economics.make-and-sell"
+  ],
+  "goal": "Goods are at the market, and services are at the town hall. The train shows the way of the beans. The tags go from low to high. Each team has its part of the job.",
+  "difficulty": -1.9,
+  "materials": [
+    {
+      "id": "market",
+      "name": "Market “Goods”",
+      "equipment": "scene-market",
+      "only": true
+    },
+    {
+      "id": "hall",
+      "name": "Town hall “Services”",
+      "equipment": "scene-town-hall",
+      "only": true
+    },
+    {
+      "id": "loaf",
+      "name": "Bread",
+      "equipment": "thing-bread"
+    },
+    {
+      "id": "boots",
+      "name": "Warm boots",
+      "equipment": "thing-boots"
+    },
+    {
+      "id": "hair-cut",
+      "name": "Cut hair",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "fix-pipe",
+      "name": "Fix a pipe",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "way",
+      "name": "Train",
+      "equipment": "row",
+      "values": {
+        "train": 1
+      }
+    },
+    {
+      "id": "cow",
+      "name": "A cow gives milk",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "truck",
+      "name": "A truck takes the milk to the city",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "shop",
+      "name": "A shop in the city sells it",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "grow",
+      "name": "Beans grow on our farm",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "ship",
+      "name": "A ship takes them over the sea",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "far",
+      "name": "People in a far land eat them",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "tags",
+      "name": "Shelf",
+      "equipment": "row"
+    },
+    {
+      "id": "pen",
+      "name": "Pen: 1 dollar",
+      "equipment": "word-card"
+    },
+    {
+      "id": "cap",
+      "name": "Cap: 9 dollars",
+      "equipment": "word-card"
+    },
+    {
+      "id": "coat",
+      "name": "Coat: 40 dollars",
+      "equipment": "word-card"
+    },
+    {
+      "id": "crew",
+      "name": "Tray “Road crew”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "kids",
+      "name": "Tray “Kids”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "cut-tree",
+      "name": "Cut up a big tree",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "pick-paper",
+      "name": "Pick up paper",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "sell",
+      "title": "What do they sell?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-loaf",
+          "instruction": "Bread. You can hold it. Is it goods, or is it a service? Put it at the market for goods, or at the town hall for services.",
+          "action": "place",
+          "target": "loaf",
+          "to": "market",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Goods are things that you can hold."
+        },
+        {
+          "id": "put-hair",
+          "instruction": "A man cuts your hair. Is that goods, or is it a service? Put it at the market for goods, or at the town hall for services.",
+          "action": "place",
+          "target": "hair-cut",
+          "to": "hall",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "He does something for you. What do we call that?"
+        },
+        {
+          "id": "put-boots",
+          "instruction": "Warm boots. Are they goods, or are they a service? Put them at the market for goods, or at the town hall for services.",
+          "action": "place",
+          "target": "boots",
+          "to": "market",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Can you hold them?"
+        },
+        {
+          "id": "put-pipe",
+          "instruction": "A woman fixes a pipe. Is that goods, or is it a service? Put it at the market for goods, or at the town hall for services.",
+          "action": "place",
+          "target": "fix-pipe",
+          "to": "hall",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "She does something for you."
+        }
+      ]
+    },
+    {
+      "id": "way",
+      "title": "On the way",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "milk-way",
+          "instruction": "How does milk get to a city? Put three blocks on the train, first to last: the shop, the cow and the truck.",
+          "action": "set",
+          "target": "way",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "cow-truck-shop"
+          },
+          "feedback": "Where does the milk come from? What is last?"
+        },
+        {
+          "id": "bean-way",
+          "instruction": "Clear the train. We sell beans to a far land. Put three blocks on the train, first to last: the ship, the people in the far land, and our farm.",
+          "action": "set",
+          "target": "way",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "grow-ship-far"
+          },
+          "feedback": "Where do the beans grow? Who gets them at the end?"
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "title": "Price tags",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "low-high",
+          "instruction": "Read the three price tags. Put them on the shelf from the lowest price to the highest.",
+          "action": "set",
+          "target": "tags",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "pen-cap-coat"
+          },
+          "feedback": "Look for the smallest number first."
+        }
+      ]
+    },
+    {
+      "id": "job",
+      "title": "Share the job",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-tree",
+          "instruction": "A storm made a mess in the park. Who should cut up the big tree: the road crew, or the kids? Put the card on the right tray.",
+          "action": "place",
+          "target": "cut-tree",
+          "to": "crew",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Who has the tools for a big tree?"
+        },
+        {
+          "id": "put-paper",
+          "instruction": "The tree is gone now, and the crew has left. Some paper is still on the grass. Who can pick it up: the road crew, or the kids? Put the card on the right tray.",
+          "action": "place",
+          "target": "pick-paper",
+          "to": "kids",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "The crew has left. Who else can help?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["fdic", "frbsl"]
+}

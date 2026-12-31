@@ -10,6 +10,7 @@ import {
   SphereGeometry,
   Vector3,
 } from 'three'
+import { keepWithoutRoom } from '../interaction/backdrop'
 import { FOAM, Particles } from '../effects'
 import { fireExtinguisher, firstAidKit } from '../equipment/models'
 import { setTableIn } from '../equipment/set-table'
@@ -362,7 +363,7 @@ export const create: SceneModule['create'] = async (_context, { bay = '' }, worl
 
   const foam = new Particles()
   foam.object.name = 'foam'
-  scene.add(foam.object)
+  scene.add(keepWithoutRoom(foam.object))
   const point = new Vector3()
 
   const liquidIn = (object: Object3D, radius: number, base: number) => {

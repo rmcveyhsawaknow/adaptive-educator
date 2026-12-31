@@ -1,6 +1,7 @@
 import { Box3, Color, Light, PerspectiveCamera, Sphere, Vector3, type Scene } from 'three'
 import type { StudyModel } from '../../schema/content'
 import type { Inset } from '../core/stage'
+import { NOTHING_TAKEN, type PagePart } from '../interaction/page'
 import type { World } from '../interaction/world'
 import { COLOR } from '../look'
 import { mountBars, type Bars } from './bars'
@@ -44,6 +45,7 @@ export class StudyCover {
   readonly #camera: PerspectiveCamera
   readonly #labels: Labels
   readonly #bars: Bars
+  readonly #taken: NonNullable<PagePart['taken']>
   readonly #sizes: ResizeObserver
   readonly #frame = document.createElement('div')
   readonly #caption = document.createElement('span')
@@ -68,7 +70,9 @@ export class StudyCover {
     orbit: StudyOrbit,
     scene: Scene,
     camera: PerspectiveCamera,
+    taken: PagePart['taken'] = () => NOTHING_TAKEN,
   ) {
+    this.#taken = taken
     this.#model = model
     this.#view = view
     this.#scene = scene
@@ -96,7 +100,20 @@ export class StudyCover {
   update({ subject, close, parts, eye, pose, phase, share }: Attention): void {
     const { clientWidth: width, clientHeight: height } = this.element
     if (!width || !height) return
-    if (this.#isAsBefore([width, height, subject, close, pose, phase, this.#view.looks])) {
+    const words = this.#taken()
+    if (
+      this.#isAsBefore([
+        width,
+        height,
+        words.width,
+        words.height,
+        subject,
+        close,
+        pose,
+        phase,
+        this.#view.looks,
+      ])
+    ) {
       this.#same++
       // The first of these frames makes the copy of the close-up.
       this.closeUp &&= this.#same > 1 ? undefined : { ...this.closeUp, copy: this.#copy }
@@ -134,6 +151,7 @@ export class StudyCover {
       area: {
         width: width - this.#bars.side - EDGE,
         top: this.#bars.top,
+        topLeft: words.height ? Math.max(this.#bars.top, words.height + EDGE) : undefined,
         bottom,
         // Only when the close-up reaches into the column.
         bottomLeft:

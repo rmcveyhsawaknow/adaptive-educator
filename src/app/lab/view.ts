@@ -5,6 +5,7 @@ import type { Course, Hazard, Lab } from '../../schema/content.ts'
 import { button, choices, el, note, progress, type Child } from '../../ui'
 import '../lesson/lesson.css'
 import type { Narrator } from '../narrator.ts'
+import type { SceneStep } from '../screen.ts'
 import { neededThings, thingsToLeave } from '../text/item-words.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import { speakable } from '../text/speakable.ts'
@@ -24,6 +25,8 @@ export interface LabViewOptions {
   after?: (passed: boolean) => Promise<Child[]>
   /** The words on the button that calls `onExit`. */
   exit?: string
+  /** Puts the step over the 3D view, or takes it away. */
+  onStep?: (step: SceneStep | null) => void
   onAgain: (guidance: Guidance) => void
   onExit: () => void
 }
@@ -54,7 +57,7 @@ function duration(seconds: number): string {
 
 export function createLabView(options: LabViewOptions): LabView {
   const { lab, sources, start, narrator, narrate = false, nextUp, after, onAgain, onExit } = options
-  const { exit = 'Back to the course' } = options
+  const { exit = 'Back to the course', onStep } = options
   const element = el('section', { class: 'lesson lab', 'aria-label': lab.title })
   let title = el('h2', { tabindex: -1 }, lab.title)
   let session: ProcedureSession | undefined
@@ -301,6 +304,7 @@ export function createLabView(options: LabViewOptions): LabView {
     else if (session.result) drawResult()
     else if (session.alarm) drawAlarm(session.alarm)
     else drawStep()
+    onStep?.(sceneStep())
     shown = state
     // A stop and the end take the learner to the words, wherever they were working.
     if (move || (changed && !state.startsWith('step') && state !== 'intro')) {
@@ -345,6 +349,20 @@ export function createLabView(options: LabViewOptions): LabView {
       const now = changed && !help.join(' ').endsWith(aloud(state)) && aloud(state)
       const words = [...help, now].filter(Boolean).join(' ')
       narrator.play({ words }, changed && !alarm && !result ? heard : undefined)
+    }
+  }
+
+  /** The same words as on the page, in short, for over the picture. */
+  const sceneStep = (): SceneStep | null => {
+    if (!session || broken || session.result) return null
+    const { alarm, step, feedback, guidance: level, progress: how } = session
+    if (alarm) return { title: 'Stop', isStop: true, words: inlineMarkdown(alarm.name) }
+    if (!step) return null
+    const alone = level === 'independent'
+    return {
+      title: alone ? 'Your goal' : `Step ${Math.min(how.done + 1, how.of)} of ${how.of}`,
+      words: inlineMarkdown(alone ? lab.goal.split('\n')[0]! : step.instruction),
+      ...(feedback && { said: { kind: feedback.kind, words: inlineMarkdown(feedback.text) } }),
     }
   }
 

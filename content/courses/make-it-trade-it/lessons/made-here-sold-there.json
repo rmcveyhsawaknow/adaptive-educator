@@ -1,0 +1,275 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "made-here-sold-there",
+  "title": "Made here, sold there",
+  "summary": "Tell which goods we buy from far lands, and which ones we sell to them.",
+  "skills": ["social-studies.economics.near-and-far"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-service",
+        "type": "choice",
+        "skills": ["social-studies.economics.near-and-far"],
+        "prompt": "A man washes your windows. What is that?",
+        "options": [
+          {
+            "id": "a",
+            "text": "goods",
+            "feedback": "Can you hold it?"
+          },
+          {
+            "id": "b",
+            "text": "a service"
+          },
+          {
+            "id": "c",
+            "text": "a trade of TVs",
+            "feedback": "Does he sell TVs?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Can you hold it, or does he do it for you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He does something for you. That is a service.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "The ship goes back",
+      "transcript": "A ship brings TVs to us. Then it goes back over the sea. Is it empty? No! We sell things, too."
+    },
+    {
+      "id": "both",
+      "type": "image",
+      "title": "Out and in",
+      "image": {
+        "src": "media/both-ways.svg",
+        "alt": "Two boxes with arrows. From our land to far lands: airplanes and soybeans. From far lands to our land: TVs and bananas."
+      },
+      "body": "Look at the arrows. We make airplanes and grow soybeans. We sell some of them to far lands. That is an **export**. We buy TVs and bananas from far lands. That is an **import**.",
+      "sources": ["frbsl", "usitc"]
+    },
+    {
+      "id": "why-both",
+      "type": "text",
+      "title": "Why do both?",
+      "body": "Why do we not make it all here? In some lands it is warm all year, so bananas grow well. Some lands know well how to make TVs. We know well how to make airplanes. So each land sells what it does well.",
+      "sources": ["frbsl", "usitc"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A farm in Iowa grows soybeans. A ship takes them to China. Do we buy or sell?",
+      "work": ["Where do the beans grow? Here.", "Who gets them? People in a far land."],
+      "answer": "We sell them.",
+      "sources": ["frbsl"]
+    },
+    {
+      "id": "try-arrow",
+      "type": "check",
+      "title": "Out or in?",
+      "item": {
+        "id": "sold-far-away",
+        "type": "choice",
+        "skills": ["social-studies.economics.near-and-far"],
+        "prompt": "Look at the picture. Which goods are made or grown **here** and sold **far away**?",
+        "image": {
+          "src": "media/both-ways.svg",
+          "alt": "Two boxes with arrows. From our land to far lands: airplanes and soybeans. From far lands to our land: TVs and bananas."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "TVs",
+            "feedback": "Look at the way of the arrow."
+          },
+          {
+            "id": "b",
+            "text": "bananas",
+            "feedback": "They come to us."
+          },
+          {
+            "id": "c",
+            "text": "soybeans"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which arrow goes out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The arrow with the soybeans goes from our land to far lands.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "bought-from-far",
+          "type": "choice",
+          "skills": ["social-studies.economics.near-and-far"],
+          "prompt": "Look at the picture. What do we **buy** from far lands?",
+          "image": {
+            "src": "media/both-ways.svg",
+            "alt": "Two boxes with arrows. From our land to far lands: airplanes and soybeans. From far lands to our land: TVs and bananas."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "TVs"
+            },
+            {
+              "id": "b",
+              "text": "airplanes",
+              "feedback": "Look at the way of the arrow."
+            },
+            {
+              "id": "c",
+              "text": "soybeans",
+              "feedback": "That arrow goes out."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which arrow comes in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The arrow with the TVs comes to our land.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "toy-land-both",
+          "type": "choice",
+          "skills": ["social-studies.economics.near-and-far"],
+          "prompt": "Toy Land makes toys and has no corn. Farm Land grows corn and makes no toys. What does Toy Land sell, and what does it buy?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It sells corn and buys toys.",
+              "feedback": "Who grows the corn?"
+            },
+            {
+              "id": "b",
+              "text": "It sells toys and buys corn."
+            },
+            {
+              "id": "c",
+              "text": "It sells both.",
+              "feedback": "Does it have corn?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does Toy Land make?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It sells what it makes and buys what it does not have.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Buy or sell?",
+      "item": {
+        "id": "here-or-there-made",
+        "type": "match",
+        "skills": ["social-studies.economics.near-and-far"],
+        "prompt": "We are in the United States. Find the pairs.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A plane made here flies for a far land.",
+            "right": "We sell it."
+          },
+          {
+            "id": "p2",
+            "left": "Bananas come here on a ship.",
+            "right": "We buy them."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who made it? Who gets it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What goes out, we sell. What comes in, we buy.",
+        "difficulty": -1.9,
+        "sources": ["usitc"]
+      }
+    },
+    {
+      "id": "try-who-gains",
+      "type": "check",
+      "title": "Who gets what?",
+      "item": {
+        "id": "both-gain",
+        "type": "choice",
+        "skills": ["social-studies.economics.near-and-far"],
+        "prompt": "We sell beans to a far land. What do **we** get, and what do **they** get?",
+        "options": [
+          {
+            "id": "a",
+            "text": "We get money. They get food."
+          },
+          {
+            "id": "b",
+            "text": "We get beans. They get beans.",
+            "feedback": "We gave the beans away."
+          },
+          {
+            "id": "c",
+            "text": "No one gets a thing.",
+            "feedback": "Then why do they trade?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do they pay with?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both get what they need. So both want to trade.",
+        "difficulty": -1.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A label in your shirt says: “Made in Vietnam.” What does that tell you? Say your own answer first. Then read on.",
+      "work": ["Vietnam is a far land.", "People there made the shirt. A ship took it here."],
+      "answer": "We bought it from a far land."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look for the words “Made in” on three things at home. Which one came from far away?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you see how a city and a farm need each other."
+    }
+  ]
+}

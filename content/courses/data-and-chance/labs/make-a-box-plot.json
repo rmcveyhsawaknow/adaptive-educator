@@ -84,7 +84,7 @@
   "stages": [
     {
       "id": "ends",
-      "title": "The two ends",
+      "title": "Ends, median and box",
       "ordered": false,
       "steps": [
         {
@@ -114,14 +114,7 @@
           },
           "hint": "Look at the end of your ordered list.",
           "feedback": "The right end is the greatest of the eleven numbers."
-        }
-      ]
-    },
-    {
-      "id": "middle",
-      "title": "The median",
-      "ordered": false,
-      "steps": [
+        },
         {
           "id": "set-mid",
           "instruction": "Set “Line in the box” to the median of the eleven numbers.",
@@ -135,14 +128,7 @@
           },
           "hint": "Which number has five on each side in the ordered list?",
           "feedback": "In order, the sixth of the eleven numbers is in the middle."
-        }
-      ]
-    },
-    {
-      "id": "draw-box",
-      "title": "The box",
-      "ordered": false,
-      "steps": [
+        },
         {
           "id": "left-a",
           "instruction": "On the graph “Box”, move point A left or right to the lower quartile.",
@@ -213,7 +199,45 @@
             "value": 18
           },
           "hint": "Are A and B at height 1, and C and D at height 3?",
-          "feedback": "The box goes from the lower quartile to the upper one. A and B are at height 1, C and D at height 3. Move back what has slipped, and look again."
+          "feedback": "The box goes from the lower quartile to the upper one. A and B are at height 1, C and D at height 3. Move back what has slipped, and look again.",
+          "given": [
+            {
+              "target": "box",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 1
+              },
+              "feedback": "Point A has slipped up or down. The lower side of the box is level, at height 1. Move it back, and look again."
+            },
+            {
+              "target": "box",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 1
+              },
+              "feedback": "Point B has slipped up or down. The lower side of the box is level, at height 1. Move it back, and look again."
+            },
+            {
+              "target": "box",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 3
+              },
+              "feedback": "Point C has slipped up or down. The upper side of the box is level, at height 3. Move it back, and look again."
+            },
+            {
+              "target": "box",
+              "check": {
+                "type": "equals",
+                "property": "y4",
+                "value": 3
+              },
+              "feedback": "Point D has slipped up or down. The upper side of the box is level, at height 3. Move it back, and look again."
+            }
+          ]
         }
       ]
     }

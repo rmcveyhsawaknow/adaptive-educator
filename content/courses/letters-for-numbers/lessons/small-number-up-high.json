@@ -5,7 +5,7 @@
   "summary": "Write repeated multiplication in a short way, and work it out.",
   "skills": ["math.numbers.exponents"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "steps": [
     {
       "id": "hook",
@@ -39,6 +39,81 @@
         "alt": "A square of 4 rows with 4 tiles, 4 squared is 16. A cube with 3 small cubes along each edge, 3 cubed is 27."
       },
       "body": "Two powers have names of their own. $4^2$ is “4 squared”: the tiles in a square with 4 on each side. $3^3$ is “3 cubed”: the small cubes in a cube with 3 along each edge."
+    },
+    {
+      "id": "try-write-power",
+      "type": "check",
+      "title": "Write it short",
+      "item": {
+        "id": "write-power",
+        "type": "numeric",
+        "skills": ["math.numbers.exponents"],
+        "prompt": "Write 7 × 7 × 7 × 7 × 7 as a power of 7. Which exponent do you need?",
+        "answer": 5,
+        "mistakes": [
+          {
+            "answer": 35,
+            "feedback": "That is 7 × 5. The exponent says how often the 7 stands there."
+          },
+          {
+            "answer": 4,
+            "feedback": "You counted the × signs. Count the sevens."
+          },
+          {
+            "answer": 7,
+            "feedback": "7 is the base. The exponent says how often it stands there."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many times is 7 there as a factor?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The 7 is there five times as a factor, so it is $7^5$.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "try-two-bases",
+      "type": "check",
+      "title": "Which power is it?",
+      "item": {
+        "id": "match-powers",
+        "type": "match",
+        "skills": ["math.numbers.exponents"],
+        "prompt": "Write each product with powers. Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "3 × 3 × 3 × 3",
+            "right": "$3^4$"
+          },
+          {
+            "id": "p2",
+            "left": "4 × 4 × 4",
+            "right": "$4^3$"
+          },
+          {
+            "id": "p3",
+            "left": "3 × 3 × 4 × 4 × 4",
+            "right": "$3^2 \\times 4^3$"
+          },
+          {
+            "id": "p4",
+            "left": "3 × 3 × 3 × 4",
+            "right": "$3^3 \\times 4$"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Count the threes and the fours one after the other.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each base gets its own exponent. It says how often this number is a factor. A single 4 needs no exponent.",
+        "difficulty": 0.7
+      }
     },
     {
       "id": "worked",

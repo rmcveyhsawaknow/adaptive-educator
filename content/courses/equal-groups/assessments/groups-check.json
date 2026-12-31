@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "groups-check",
-  "minutes": 11,
+  "minutes": 14,
   "title": "Show what you know about groups",
-  "summary": "Thirteen questions. You can draw dots to help you.",
+  "summary": "Fifteen questions. In three of them, you use cards or tiles. You can draw dots to help you.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -262,6 +262,79 @@
       "difficulty": -2.1
     },
     {
+      "id": "a-write-double",
+      "type": "task",
+      "skills": ["math.operations.equal-groups"],
+      "prompt": "Write an even number as a sum.",
+      "explanation": "9 and 9 make 18: $9 + 9 = 18$.",
+      "difficulty": -1.6,
+      "points": 1,
+      "goal": "18 is even. Write a sum with two parts that are the same. Lay the cards in the row: first the two parts with a plus, then the equal sign, then 18. At the end, look closely at the row.",
+      "materials": [
+        {
+          "id": "row",
+          "name": "Row for writing",
+          "equipment": "row"
+        },
+        {
+          "id": "nine",
+          "name": "Card “9”",
+          "equipment": "word-card",
+          "quantity": 2
+        },
+        {
+          "id": "eight",
+          "name": "Card “8”",
+          "equipment": "word-card",
+          "quantity": 2
+        },
+        {
+          "id": "ten",
+          "name": "Card “10”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "plus",
+          "name": "Card “+”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "equals",
+          "name": "Card “=”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "eighteen",
+          "name": "Card “18”",
+          "equipment": "word-card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "w",
+          "title": "Write it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-write-double",
+              "instruction": "Write 18 as two parts that are the same: the two parts with a plus, then the equal sign and 18. Then look closely at the row for writing.",
+              "action": "inspect",
+              "target": "row",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "nine-plus-nine-equals-eighteen"
+              },
+              "feedback": "Which number do you need two times to get 18? It is 9.",
+              "until": ["nine", "eight", "ten", "plus", "equals", "eighteen"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
       "id": "a-equal-plates",
       "type": "choice",
       "skills": ["math.operations.equal-groups"],
@@ -361,6 +434,80 @@
       ],
       "explanation": "There are 4 rows with 4 in each. That is $4 + 4 + 4 + 4 = 16$.",
       "difficulty": -1.6
+    },
+    {
+      "id": "a-write-rows",
+      "type": "task",
+      "skills": ["math.operations.equal-groups"],
+      "prompt": "Write the sum for rows.",
+      "explanation": "Three rows of 4: $4 + 4 + 4 = 12$.",
+      "difficulty": -1.6,
+      "points": 1,
+      "goal": "Chairs stand in 3 rows. Each row has 4 chairs. Write how many chairs there are. Lay the cards in the row for writing: first one number for each row, with a plus between them, then the equal sign, then how many there are. At the end, look closely at the row for writing.",
+      "materials": [
+        {
+          "id": "row",
+          "name": "Row for writing",
+          "equipment": "row"
+        },
+        {
+          "id": "four",
+          "name": "Card “4”",
+          "equipment": "word-card",
+          "quantity": 4
+        },
+        {
+          "id": "three",
+          "name": "Card “3”",
+          "equipment": "word-card",
+          "quantity": 3
+        },
+        {
+          "id": "plus",
+          "name": "Card “+”",
+          "equipment": "word-card",
+          "quantity": 3
+        },
+        {
+          "id": "equals",
+          "name": "Card “=”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "twelve",
+          "name": "Card “12”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "seven",
+          "name": "Card “7”",
+          "equipment": "word-card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "w",
+          "title": "Write it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-write-rows",
+              "instruction": "Write a sum for 3 rows with 4 chairs in each: one number for each row, then the equal sign and the sum. Then look closely at the row for writing.",
+              "action": "inspect",
+              "target": "row",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "four-plus-four-plus-four-equals-twelve"
+              },
+              "feedback": "There are 3 rows, and each has 4 chairs. So lay 4, plus, 4, plus, 4, equals, 12.",
+              "until": ["four", "three", "plus", "equals", "twelve", "seven"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "a-squares-3-6",

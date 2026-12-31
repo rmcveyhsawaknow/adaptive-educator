@@ -1,0 +1,219 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-yardstick-for-your-money",
+  "title": "A yardstick for your money",
+  "summary": "Use an index as a benchmark, and compare index funds with managed funds.",
+  "skills": ["social-studies.economics.investment-choices"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“We made 9%!”",
+      "body": "A fund sends a proud letter: “9% this year!” Mr. Osei is happy, until his daughter asks: “And what did the market do?” It had made 14%."
+    },
+    {
+      "id": "index",
+      "type": "text",
+      "title": "What is an index?",
+      "body": "An **index** follows the prices of a fixed group of stocks or bonds. The *S&P 500* follows about 500 large US companies from all industries. The *Dow Jones Industrial Average* follows only 30 very large ones. Others follow small firms, bonds, or the firms of one country, such as the *Nikkei 225* in Japan.\n\nInvestors use an index as a **benchmark**, a yardstick. Choose one that is like your own mix. A bond fund should not be measured with the S&P 500.\n\nLook up two of them today: Which firms are in them? How did each do in the last year, and in the last ten?",
+      "sources": ["smart"]
+    },
+    {
+      "id": "try-bench",
+      "type": "check",
+      "title": "Choose the yardstick",
+      "item": {
+        "id": "benchmark",
+        "type": "match",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Match each fund with the fairest benchmark.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a fund of large US companies",
+            "right": "S&P 500"
+          },
+          {
+            "id": "b",
+            "left": "a fund of US bonds",
+            "right": "a US bond index"
+          },
+          {
+            "id": "c",
+            "left": "a fund of Japanese companies",
+            "right": "Nikkei 225"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the fund own?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A yardstick has to measure the same kind of thing.",
+        "difficulty": 2.3,
+        "sources": ["smart"]
+      },
+      "others": [
+        {
+          "id": "index-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.investment-choices"],
+          "prompt": "What does a stock index show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ow a group of stocks did as a whole"
+            },
+            {
+              "id": "b",
+              "text": "hich stock you should buy today",
+              "feedback": "It gives no advice."
+            },
+            {
+              "id": "c",
+              "text": "ow much tax you owe on your stocks",
+              "feedback": "It has nothing to do with tax."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "One stock, or many?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It sums up many prices in one number.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "beat",
+          "type": "numeric",
+          "skills": ["social-studies.economics.investment-choices"],
+          "prompt": "Fund: \\$5,000 grew to \\$5,450 in a year. Its benchmark grew by 11.5%. By how many percentage points did the fund miss its benchmark?",
+          "answer": 2.5,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "This is the return of the fund. Compare it with 11.5."
+            },
+            {
+              "answer": 20.5,
+              "feedback": "Take the difference."
+            }
+          ],
+          "hints": [
+            {
+              "text": "First the return of the fund: 450 ÷ 5,000.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "450 ÷ 5,000 = 9%, and 11.5 − 9 = 2.5.",
+          "difficulty": 2.75,
+          "unit": "percentage points"
+        }
+      ]
+    },
+    {
+      "id": "active",
+      "type": "text",
+      "title": "Beat it, or buy it?",
+      "body": "An **actively managed** fund pays experts who try to beat the index. An **index fund** simply buys all that is in the index. It needs no star, few trades and little research, so it costs much less.\n\nAn **exchange-traded fund**, or *ETF*, is a fund that you can buy and sell all day, like a stock. Many ETFs follow an index.\n\nBefore costs, all investors together get just what the market gives. So after costs, the *average* managed fund must fall behind. Some do win in a year. It is hard to know in advance which.",
+      "sources": ["smart"]
+    },
+    {
+      "id": "compare",
+      "type": "image",
+      "title": "The same market, two funds",
+      "image": {
+        "src": "media/index.svg",
+        "alt": "Table. The index made 10 percent. Index fund: costs 0.1 percent, after costs 9.9. Fund with a manager: costs 0.9 percent, after costs 8.6."
+      },
+      "body": "The manager here was a little less lucky than the market, and cost more. (The numbers are made up.)"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What must the manager do?",
+      "problem": "An index fund costs 0.1% and a managed fund 1.1%. The market makes 8%. How well must the manager choose, just to be equal?",
+      "work": ["Index fund: 8 − 0.1 = 7.9%.", "The manager needs 7.9 + 1.1 = 9.0% before costs."],
+      "answer": "The manager has to beat the market by a full point, *every year*. That is hard."
+    },
+    {
+      "id": "try-manager",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "manager-needs",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "The market makes 6.5%. An index fund costs 0.2%, and a managed fund costs 1.0%. What return before costs does the managed fund need to be equal, in percent?",
+        "answer": 7.3,
+        "mistakes": [
+          {
+            "answer": 7.5,
+            "feedback": "The index fund has costs, too."
+          },
+          {
+            "answer": 6.3,
+            "feedback": "This is the index fund after costs. Add the costs of the managed fund."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the index fund leave? Then add 1.0.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6.5 − 0.2 = 6.3, and 6.3 + 1.0 = 7.3.",
+        "difficulty": 2.3,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Why does it cost less?",
+      "item": {
+        "id": "why-cheaper",
+        "type": "choice",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Which reason explains best why an index fund has a lower expense ratio?",
+        "options": [
+          {
+            "id": "a",
+            "text": "t holds fewer stocks than a managed fund.",
+            "feedback": "It often holds more."
+          },
+          {
+            "id": "b",
+            "text": "he government pays a part of its costs.",
+            "feedback": "It does not."
+          },
+          {
+            "id": "c",
+            "text": "t copies a list and pays no one to choose."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What work is left out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No research, no star manager and few trades. A computer can follow the list.",
+        "difficulty": 2.75,
+        "sources": ["smart"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Your own worst enemy”. Most people do worse than the funds they own. How is that possible?"
+    }
+  ]
+}

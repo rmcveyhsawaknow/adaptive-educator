@@ -1,0 +1,225 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "five-doors-to-the-market",
+  "title": "Five doors to the market",
+  "summary": "Compare ways to buy investments, and work out your own net worth.",
+  "skills": ["social-studies.economics.investment-choices"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A present from the boss?",
+      "body": "Malik’s employer offers: “Buy our stock for 15% less!” A bank has a man at a desk who sells funds. An app says: “Start with \\$5.” All of them lead to the same market. So does it matter which door he takes?"
+    },
+    {
+      "id": "doors",
+      "type": "image",
+      "title": "Five doors",
+      "image": {
+        "src": "media/doors.svg",
+        "alt": "Table. Broker: wide choice, alone. Plan at work: match, few choices. Firm’s stock: cheaper, one basket. Fund company: simple. Adviser: knows you, costs most."
+      },
+      "body": "An **employer plan** often adds money of its own. A **stock option** is the right to buy the firm’s stock later at a price fixed today. If the price rises, you gain. If it falls, the option is worth nothing. The man in the bank is a salesperson, and what he sells is not insured like a deposit.",
+      "sources": ["smart", "k401"]
+    },
+    {
+      "id": "try-door",
+      "type": "check",
+      "title": "Which door?",
+      "item": {
+        "id": "door-match",
+        "type": "match",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Match each person with the door that fits best.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Her employer adds 50 cents to each dollar.",
+            "right": "plan at work"
+          },
+          {
+            "id": "b",
+            "left": "He knows what he wants, and wants low costs.",
+            "right": "online broker"
+          },
+          {
+            "id": "c",
+            "left": "They sell a farm, and have three children and many questions.",
+            "right": "adviser"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Free money, low cost, or help?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First take what the employer adds. After that, it depends on how much help you need.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "door-tie",
+          "type": "choice",
+          "skills": ["social-studies.economics.investment-choices"],
+          "prompt": "What is the main danger of buying a lot of stock from your own employer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ou are not allowed to work there any more.",
+              "feedback": "You are."
+            },
+            {
+              "id": "b",
+              "text": "ay and savings hang on one firm."
+            },
+            {
+              "id": "c",
+              "text": "ou have to go to all meetings of the firm.",
+              "feedback": "You may, but you need not."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What if the firm has a bad year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If it fails, you lose the job and the savings at once.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "option",
+          "type": "numeric",
+          "skills": ["social-studies.economics.investment-choices"],
+          "prompt": "Malik has an option on 100 shares at \\$30 each. The price is now \\$42. He uses the option, sells at once, and pays 25% tax on the gain. How many dollars does he keep?",
+          "answer": 900,
+          "mistakes": [
+            {
+              "answer": 1200,
+              "feedback": "Take off the tax."
+            },
+            {
+              "answer": 4200,
+              "feedback": "He has to pay \\$30 for each share."
+            },
+            {
+              "answer": 300,
+              "feedback": "This is the tax."
+            }
+          ],
+          "hints": [
+            {
+              "text": "The gain for one share is 42 − 30.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 × 100 = 1,200. 25% of it is 300. He keeps 900. At a price of \\$28, the option would have been worth nothing.",
+          "difficulty": 2.75,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "net",
+      "type": "text",
+      "title": "Where do you stand?",
+      "body": "**Net worth** is what you *own* minus what you *owe*. Your home, savings, car and funds are **assets**. Loans and card balances are **liabilities**. A paycheck is not in the list, because it is income. A young person who has a student loan may well be below zero. What counts is the direction, year after year."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Malik’s net worth",
+      "problem": "A statement on one day:",
+      "work": [
+        "Assets: savings 3,200 + car 6,500 + plan at work 4,800 = \\$14,500.",
+        "Liabilities: car loan 5,100 + card 900 + student loan 11,000 = \\$17,000.",
+        "14,500 − 17,000 = −\\$2,500."
+      ],
+      "answer": "Below zero, but last year it was −\\$8,000. He is on a good way."
+    },
+    {
+      "id": "try-net",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "net-worth",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Assets: savings \\$2,400, funds \\$7,100, car \\$9,000. Liabilities: car loan \\$6,300, card \\$1,200. Monthly pay: \\$3,000. What is the net worth, in dollars?",
+        "answer": 11000,
+        "mistakes": [
+          {
+            "answer": 14000,
+            "feedback": "Pay is income, and not an asset."
+          },
+          {
+            "answer": 18500,
+            "feedback": "Take off what is owed."
+          },
+          {
+            "answer": 26000,
+            "feedback": "Debts are taken off."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Add what is owned. Take off what is owed. Leave out the pay.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "18,500 − 7,500 = 11,000.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-net-moves",
+      "type": "check",
+      "title": "What changes it?",
+      "item": {
+        "id": "net-moves",
+        "type": "multi",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Which of these raise net worth *today*? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "aying 7% less for the same car"
+          },
+          {
+            "id": "b",
+            "text": " rise in the price of a fund that you own"
+          },
+          {
+            "id": "c",
+            "text": "sing savings to pay off a card",
+            "feedback": "Both sides fall by the same sum."
+          },
+          {
+            "id": "d",
+            "text": " gift of \\$100 that you save"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Does it change what you own, what you owe, or both?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If you pay a debt from savings, both fall together. It still helps, because the interest stops.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the lab: “A mix for each goal”. Then a first check."
+    }
+  ]
+}

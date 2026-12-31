@@ -1,4 +1,5 @@
 import { Mesh, MeshBasicMaterial, SphereGeometry, Vector3 } from 'three'
+import { keepWithoutRoom } from '../interaction/backdrop'
 import { Particles, SAWDUST, SPARKS } from '../effects'
 import { fireExtinguisher, firstAidKit } from '../equipment/models'
 import { buildShop, placed, WALL, type Bay } from '../equipment/shop'
@@ -354,7 +355,7 @@ export const create: SceneModule['create'] = async (_context, { bay = '' }, worl
   arc.raycast = () => {}
   arc.name = 'arc'
   particles.object.name = 'particles'
-  scene.add(particles.object, arc)
+  scene.add(keepWithoutRoom(particles.object), keepWithoutRoom(arc))
   let arcLeft = 0
   let plate = ''
   const point = new Vector3()

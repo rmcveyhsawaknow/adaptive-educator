@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "know-why-check",
-  "minutes": 15,
+  "minutes": 16,
   "title": "Do it, and tell why",
-  "summary": "Eighteen questions. In three of them, you write with cards. You can draw blocks.",
+  "summary": "Twenty-one questions. In three of them, you write with cards. You can draw blocks.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -84,7 +84,7 @@
       "explanation": "One hundred, one ten and seven ones: 117.",
       "difficulty": -2.6,
       "points": 1,
-      "goal": "Write “one hundred seventeen” with the number cards.",
+      "goal": "Write “one hundred seventeen” in the row with the number cards. At the end, look closely at the row.",
       "materials": [
         {
           "id": "row-a",
@@ -126,7 +126,9 @@
                 "property": "order",
                 "value": "one-one-seven"
               },
-              "feedback": "One hundred, one ten and seven ones. Each place needs one card."
+              "feedback": "One hundred, one ten and seven ones. Each place needs one card.",
+              "until": ["one", "seven", "zero"],
+              "stays": true
             }
           ]
         }
@@ -199,6 +201,36 @@
       ],
       "explanation": "$4 - 1 = 3$, $5 - 5 = 0$, $3 + 2 = 5$ and $3 - 1 = 2$.",
       "difficulty": -3.7
+    },
+    {
+      "id": "b-fast-10",
+      "type": "match",
+      "skills": ["math.operations.sums-by-heart"],
+      "prompt": "Say each answer. Then find it.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$5 + 4$",
+          "right": "9"
+        },
+        {
+          "id": "p2",
+          "left": "$8 - 2$",
+          "right": "6"
+        },
+        {
+          "id": "p3",
+          "left": "$3 + 7$",
+          "right": "10"
+        },
+        {
+          "id": "p4",
+          "left": "$9 - 5$",
+          "right": "4"
+        }
+      ],
+      "explanation": "4 and 4 is 8, so $5 + 4$ is 9. 6 and 2 is 8. 3 and 7 make ten. 4 and 5 is 9.",
+      "difficulty": -3.4
     },
     {
       "id": "b-fast-plus",
@@ -471,7 +503,7 @@
       "explanation": "8 hundreds, 3 tens and no ones: 830. As a sum, it is $800 + 30$.",
       "difficulty": -1.6,
       "points": 1,
-      "goal": "Write “eight hundred thirty” with number cards. Then write the same number as a sum.",
+      "goal": "Write “eight hundred thirty” in the row with number cards. Then look closely at the row. Now clear the row. Write the same number as a sum, and start with the hundreds. At the end, look closely at the row again.",
       "materials": [
         {
           "id": "row-b",
@@ -543,7 +575,9 @@
                 "property": "order",
                 "value": "eighthundred-plus-thirty"
               },
-              "feedback": "Take it apart: 800 and 30. A plus goes between them."
+              "feedback": "Take it apart: 800 and 30. A plus goes between them.",
+              "until": ["eight", "three", "zero", "eighthundred", "thirty", "plus"],
+              "stays": true
             }
           ]
         }
@@ -558,7 +592,7 @@
       "explanation": "You say and write “four hundred twelve”.",
       "difficulty": -1.6,
       "points": 1,
-      "goal": "Write 412 in words. Use the word cards.",
+      "goal": "Write 412 in words. Lay the word cards in the row. At the end, look closely at the row.",
       "materials": [
         {
           "id": "row-c",
@@ -612,7 +646,9 @@
                 "property": "order",
                 "value": "wfour-whundred-wtwelve"
               },
-              "feedback": "Four hundreds come first. The rest is 12."
+              "feedback": "Four hundreds come first. The rest is 12.",
+              "until": ["wfour", "whundred", "wtwelve", "wtwenty", "wtwo"],
+              "stays": true
             }
           ]
         }
@@ -746,6 +782,56 @@
         }
       ],
       "explanation": "2 hundreds are 200, and 14 tens are 140. Together that is 340. Nothing came or left.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-why-turn-sum",
+      "type": "choice",
+      "skills": ["math.place-value.sums-within-1000"],
+      "prompt": "Ida wants $8 + 350$. She does $350 + 8$. Why is the sum the same?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both have the same two parts. They just stand in a new order."
+        },
+        {
+          "id": "b",
+          "text": "Both have a 5.",
+          "feedback": "That is so, but it does not tell why the sum is the same."
+        },
+        {
+          "id": "c",
+          "text": "350 is more than 8.",
+          "feedback": "That is so. But why may she turn them around?"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The same two parts go together. The order does not change how many there are.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-why-pair-sum",
+      "type": "choice",
+      "skills": ["math.place-value.sums-within-1000"],
+      "prompt": "Ty adds $75 + 40 + 25$. He takes 75 and 25 first. Why is that right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He must always take the ends first.",
+          "feedback": "He may take any two first. Why?"
+        },
+        {
+          "id": "b",
+          "text": "40 does not count.",
+          "feedback": "It does count. He adds it at the end."
+        },
+        {
+          "id": "c",
+          "text": "With plus, you may take any two parts first."
+        }
+      ],
+      "answer": "c",
+      "explanation": "75 and 25 is 100. Then 40 more is 140. No part gets lost.",
       "difficulty": -1.6
     }
   ]

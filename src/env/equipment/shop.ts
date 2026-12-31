@@ -9,6 +9,7 @@ import {
   SphereGeometry,
   Vector3,
 } from 'three'
+import { keepWithoutRoom } from '../interaction/backdrop'
 import type { World } from '../interaction/world'
 import { COLOR, contactShadows, Kit, lightRoom, SIZE, type Vec3 } from '../look'
 import type { ModelSet } from './models'
@@ -194,11 +195,13 @@ export function buildShop(
   for (const [station, make] of Object.entries(plans)) {
     const x = bayX(station)
     const bay = make()
+    /** The floor and the wall, apart from what stands there, so that they can be hidden. */
+    const shell = new Kit()
     const kit = new Kit()
     if (!outdoors || bay.ground !== undefined)
-      kit.box([BAY_WIDTH, 0.1, 5.4], bay.ground ?? floor, { at: [0, -0.05, 0] })
+      shell.box([BAY_WIDTH, 0.1, 5.4], bay.ground ?? floor, { at: [0, -0.05, 0] })
     if (!outdoors)
-      kit
+      shell
         .box([BAY_WIDTH, SIZE.wallHeight, 0.12], bay.wall ?? ends, {
           at: [0, SIZE.wallHeight / 2, WALL - 0.06],
         })
@@ -210,7 +213,8 @@ export function buildShop(
       kit.box([1.36, 0.92, 0.04], COLOR.pine, { at: [boardX, boardY, boardZ - 0.01] })
     }
     bay.build(kit)
-    const group = new Group().add(kit.build(), contactShadows(bay.shadows))
+    const furniture = new Group().add(kit.build(), contactShadows(bay.shadows))
+    const group = new Group().add(shell.build(), keepWithoutRoom(furniture, station))
     group.position.x = x
     scene.add(group)
 

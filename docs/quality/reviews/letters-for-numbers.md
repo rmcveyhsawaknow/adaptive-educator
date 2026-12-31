@@ -1,7 +1,7 @@
 # Review of Letters for numbers
 
 - Verdict: passed
-- Fingerprint: f41878c684594a12
+- Fingerprint: 07da81fee006f857
 - Reviewed: 2026-12-31
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -45,3 +45,4 @@ The state evaluation found these after the first review.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The goal of the lab names the last job. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The goal of the lab `garden-shop` asks for the 28 tiles, which the lab waits for. The lab was played in 3D and in flat view with the keyboard on a desktop.
 - 2026-12-31, [#1656](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1656), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. New lesson "Does it make sense?", new labs "Draw the answers" and "From rule to graph", new steps in other lessons and new questions in the check. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The lessons, the check and the labs were played with the keyboard in 3D and in flat view, and the new and changed lessons also on a screen 390 pixels wide. The new labs were played in code with wrong cards, in another order and with settings undone. Corrected before the merge: the names of two charts. The lesson now says what the level and the upright axis are for. No fault is left.
+- 2026-12-31, [#1692](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1692), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. New steps on writing powers and on the parts of an expression, and new questions in the check. Two labs have no fixed order any more. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the check were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. The changed labs were played in 3D and in flat view, and in code with wrong cards, in another order and with settings undone. No fault is left.

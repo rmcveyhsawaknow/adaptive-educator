@@ -1,0 +1,263 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "money-from-your-boss",
+  "title": "Money from your boss",
+  "summary": "Use the employer match, compare pensions with savings plans, and read a vesting schedule.",
+  "skills": ["social-studies.economics.retirement-income"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“No, thanks” to \\$1,200",
+      "body": "Jess earns \\$40,000. Her employer offers: “For each dollar that you save, we add 50 cents, up to 6% of your pay.” Jess says: “Later.” What does “later” cost her each year?"
+    },
+    {
+      "id": "match",
+      "type": "image",
+      "title": "How the match works",
+      "image": {
+        "src": "media/match.svg",
+        "alt": "Table for pay of 40,000 dollars. You save 0, 1,200, 2,400 or 4,000 dollars. The employer adds 0, 600, 1,200 and again 1,200."
+      },
+      "body": "The **match** is extra pay, but only for those who save. At 6%, Jess gets all of it: \\$1,200 a year. That is a return of 50% on the first day.",
+      "sources": ["k401"]
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "match-sum",
+        "type": "numeric",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Pay is \\$52,000. The employer adds 100% of what you save, up to 4% of pay. You save 6%. How many dollars go into the plan in a year, with the match?",
+        "answer": 5200,
+        "mistakes": [
+          {
+            "answer": 6240,
+            "feedback": "The match stops at 4% of pay."
+          },
+          {
+            "answer": 3120,
+            "feedback": "Add the match."
+          },
+          {
+            "answer": 2080,
+            "feedback": "This is the match alone."
+          }
+        ],
+        "hints": [
+          {
+            "text": "6% from you, and 4% from the employer.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3,120 + 2,080 = 5,200.",
+        "difficulty": 2.6,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "match-first",
+          "type": "choice",
+          "skills": ["social-studies.economics.retirement-income"],
+          "prompt": "How much should you save in the plan at least, if you can?",
+          "options": [
+            {
+              "id": "a",
+              "text": "s little as possible, because you will leave some day",
+              "feedback": "Your own part always goes with you."
+            },
+            {
+              "id": "b",
+              "text": "nough to get the full match"
+            },
+            {
+              "id": "c",
+              "text": "ll of your pay until the plan is full",
+              "feedback": "You need money for today."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When does the employer stop adding?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Up to that point, each dollar brings an extra part. After it, compare with other accounts.",
+          "difficulty": 2.1
+        },
+        {
+          "id": "match-later",
+          "type": "numeric",
+          "skills": ["social-studies.economics.retirement-income"],
+          "prompt": "Jess waits for five years before she joins. She would have got \\$1,200 a year from her employer. Each of these payments would have grown to six times its size by the time she is old. How many dollars does the waiting cost her, counting only the employer’s part?",
+          "answer": 36000,
+          "mistakes": [
+            {
+              "answer": 6000,
+              "feedback": "This is without the growth."
+            },
+            {
+              "answer": 7200,
+              "feedback": "She misses five years."
+            }
+          ],
+          "hints": [
+            {
+              "text": "5 × 1,200, times 6.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6,000 × 6 = 36,000.",
+          "difficulty": 3.1,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "optout",
+      "type": "text",
+      "title": "Opt in or opt out?",
+      "body": "In some plans, you have to *sign up*. Many people mean to, and never do. In others, you are *in* from the first day, and have to say no to get out. The money is the same, but far more people save in the second kind, because doing nothing now works *for* them. US law asks most new plans to do it this way.",
+      "sources": ["enroll"]
+    },
+    {
+      "id": "try-optout",
+      "type": "check",
+      "title": "Why does it matter?",
+      "item": {
+        "id": "opt-out",
+        "type": "choice",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "A firm changes its plan from “sign up” to “in, unless you say no”. What probably happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "any more workers save."
+          },
+          {
+            "id": "b",
+            "text": "he workers earn more on each dollar saved.",
+            "feedback": "The return stays the same."
+          },
+          {
+            "id": "c",
+            "text": "obody may leave the plan any more.",
+            "feedback": "All can still say no."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do people do who never decide?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People who do nothing are now savers. It uses the same laziness that kept them out before.",
+        "difficulty": 2.6,
+        "sources": ["enroll"]
+      }
+    },
+    {
+      "id": "types",
+      "type": "text",
+      "title": "Two promises",
+      "body": "A **defined benefit** plan, or *pension*, promises a monthly sum for life, from pay and years of work. The employer carries the risk. Many teachers and police officers have one. But it needs many years in one job, and few private firms still offer it.\n\nA **defined contribution** plan, such as a 401(k), promises only what goes *in*. You carry the risk, and you can take it with you.\n\nFederal rules protect both: plans must inform you, and act in your interest. A federal agency insures many private pensions up to a limit. It does not insure a 401(k) against falling prices.",
+      "sources": ["pension"]
+    },
+    {
+      "id": "vest",
+      "type": "text",
+      "title": "When is it yours?",
+      "body": "What *you* put in is always yours. The employer’s part may become yours step by step. This is **vesting**. In a 401(k), it may take at most three years for all at once, or up to six years in steps.",
+      "sources": ["vesting", "pension"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Leave now or wait?",
+      "problem": "A plan vests 20% after two years, and 20% more each year after that. The employer has put in \\$6,000. Sam leaves after four years.",
+      "work": ["After 2 years 20%, after 3 years 40%, after 4 years 60%.", "60% of 6,000 = \\$3,600."],
+      "answer": "Sam keeps \\$3,600 of the match and all of his own money, and loses \\$2,400. One more year would have been worth \\$1,200."
+    },
+    {
+      "id": "try-vest",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "vesting",
+        "type": "numeric",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "All of the match vests after three years, and nothing before. Ana put in \\$4,000, and her employer added \\$2,000. She leaves after 30 months. How many dollars does she take with her? Leave out any growth.",
+        "answer": 4000,
+        "mistakes": [
+          {
+            "answer": 6000,
+            "feedback": "30 months are less than three years."
+          },
+          {
+            "answer": 5000,
+            "feedback": "This plan has no steps."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is 30 months three years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Her own \\$4,000 are always hers. The \\$2,000 are lost. In six more months, they would have been hers.",
+        "difficulty": 3.1,
+        "unit": "dollars",
+        "sources": ["vesting"]
+      }
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Pension or 401(k)?",
+      "item": {
+        "id": "plan-types",
+        "type": "match",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Match each sentence with the plan.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“You get \\$1,900 a month for as long as you live.”",
+            "right": "pension"
+          },
+          {
+            "id": "b",
+            "left": "“Your account stood at \\$48,000 last Friday.”",
+            "right": "401(k)"
+          },
+          {
+            "id": "c",
+            "left": "“You pay us \\$90,000 today, and we pay you \\$520 a month.”",
+            "right": "annuity"
+          }
+        ],
+        "hints": [
+          {
+            "text": "A promise from work, an account, or a contract with an insurance company?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An **annuity** is bought from an insurance company. It turns a sum into payments, often for life.",
+        "difficulty": 2.6,
+        "sources": ["pension", "annuity"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Three legs of a chair”. Will Social Security be enough?"
+    }
+  ]
+}

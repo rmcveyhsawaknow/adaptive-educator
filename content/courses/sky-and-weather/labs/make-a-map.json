@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "make-a-map",
+  "minutes": 8,
+  "title": "Make a map of an island",
+  "summary": "Pick the symbols for land and water, and put them where they belong.",
+  "skills": ["science.earth.maps-landforms"],
+  "goal": "The key tells what each symbol means. The island map has mountains at the top, a lake and flat land below, and the woods and the farm by the river.",
+  "difficulty": -1.6,
+  "materials": [
+    {
+      "id": "key-high",
+      "name": "Key “High land”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "key-water",
+      "name": "Key “Water”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "key-flat",
+      "name": "Key “Flat land”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "peaks",
+      "name": "Brown peaks",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "blue",
+      "name": "Blue",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "green",
+      "name": "Green",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "map-top",
+      "name": "Map: top",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "map-left",
+      "name": "Map: bottom left",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "map-right",
+      "name": "Map: bottom right",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "sym-peaks",
+      "name": "Three brown peaks",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "sym-lake",
+      "name": "Round blue spot",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "sym-flat",
+      "name": "Wide green part",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "river-map",
+      "name": "Map of the river land",
+      "equipment": "town-map",
+      "values": {
+        "river": 3
+      }
+    },
+    {
+      "id": "woods",
+      "name": "Woods",
+      "equipment": "town-forest"
+    },
+    {
+      "id": "farm",
+      "name": "Farm",
+      "equipment": "town-farm"
+    }
+  ],
+  "stages": [
+    {
+      "id": "key",
+      "title": "Make the key",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "key-peaks",
+          "instruction": "First make a key. What shows high land: brown peaks, blue or green? Put it on “High land”.",
+          "action": "place",
+          "target": "peaks",
+          "to": "key-high",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "A mountain has a peak."
+        },
+        {
+          "id": "key-blue",
+          "instruction": "What shows water: brown peaks, blue or green? Put it on “Water”.",
+          "action": "place",
+          "target": "blue",
+          "to": "key-water",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "What color is water on most maps?"
+        },
+        {
+          "id": "key-green",
+          "instruction": "What shows flat land: brown peaks, blue or green? Put it on “Flat land”.",
+          "action": "place",
+          "target": "green",
+          "to": "key-flat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "One is left."
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "title": "Make the map",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-peaks",
+          "instruction": "You fly over the island. At the top, there are three high mountains. Which symbol do you put at the top of the map?",
+          "action": "place",
+          "target": "sym-peaks",
+          "to": "map-top",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Look at your key. What shows high land?"
+        },
+        {
+          "id": "put-lake",
+          "instruction": "At the bottom left, there is water with land all around it. Which symbol do you put there?",
+          "action": "place",
+          "target": "sym-lake",
+          "to": "map-left",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Water with land all around is a lake. Look at your key."
+        },
+        {
+          "id": "put-flat",
+          "instruction": "At the bottom right, the land is flat. You see fields. Which symbol do you put there?",
+          "action": "place",
+          "target": "sym-flat",
+          "to": "map-right",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Look at your key. What shows flat land?"
+        }
+      ]
+    },
+    {
+      "id": "near",
+      "title": "A closer look",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-woods",
+          "instruction": "Now a map of the land by the river. The river is blue. Put the woods on the map.",
+          "action": "place",
+          "target": "woods",
+          "to": "river-map",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Pick up the woods. Put them on the map of the river land."
+        },
+        {
+          "id": "woods-place",
+          "instruction": "The woods are on the right side of the river. Move them there, to D or E.",
+          "action": "set",
+          "target": "woods",
+          "check": {
+            "type": "range",
+            "property": "across",
+            "min": 4,
+            "max": 5
+          },
+          "feedback": "The river is in C. What is on its right side?",
+          "stays": true
+        },
+        {
+          "id": "put-farm",
+          "instruction": "Put the farm on the map.",
+          "action": "place",
+          "target": "farm",
+          "to": "river-map",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Pick up the farm. Put it on the map of the river land."
+        },
+        {
+          "id": "farm-place",
+          "instruction": "The farm is right next to the river, on the left side. Move it to B.",
+          "action": "set",
+          "target": "farm",
+          "check": {
+            "type": "equals",
+            "property": "across",
+            "value": 2
+          },
+          "feedback": "B is right next to the river.",
+          "stays": true
+        },
+        {
+          "id": "look",
+          "instruction": "Look closely at your map. Is all of it there?",
+          "action": "inspect",
+          "target": "river-map",
+          "check": {
+            "type": "equals",
+            "property": "pieces",
+            "value": 2
+          },
+          "feedback": "You need the woods and the farm."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  }
+}

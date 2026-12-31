@@ -5,7 +5,7 @@
   "summary": "Read a scatter plot, and say how two things go together.",
   "skills": ["math.data.scatter-plots"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -115,6 +115,46 @@
       "type": "text",
       "title": "Clusters and outliers",
       "body": "Look closer at the geyser. There are two groups: short eruptions and long ones. Such a group is a **cluster**. And a dot far away from all the others would be an outlier. Ask what happened there. Was it a mistake, or something special?"
+    },
+    {
+      "id": "try-shapes",
+      "type": "check",
+      "title": "Name the pattern",
+      "item": {
+        "id": "name-shapes",
+        "type": "match",
+        "skills": ["math.data.scatter-plots"],
+        "prompt": "Which words fit which picture? Match.",
+        "image": {
+          "src": "media/three-shapes.svg",
+          "alt": "Three scatter plots. In S, five dots lie at the lower left and five at the upper right. In T, the dots go down, then up. In U, they go down in a row."
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "S",
+            "right": "two clusters"
+          },
+          {
+            "id": "p2",
+            "left": "T",
+            "right": "a nonlinear association, along a curve"
+          },
+          {
+            "id": "p3",
+            "left": "U",
+            "right": "a negative, linear association"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Follow the dots from left to right. Do they make a line, a curve or groups?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In S, the dots lie in two groups. In T, they go down and up again, so no line fits. In U, they go down near a line.",
+        "difficulty": 1
+      }
     },
     {
       "id": "worked",

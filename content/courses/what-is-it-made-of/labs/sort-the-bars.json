@@ -1,0 +1,241 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "sort-the-bars",
+  "minutes": 9,
+  "title": "Sort the bars",
+  "summary": "Test four bars with a magnet. Then sort all of them by three rules.",
+  "skills": ["science.matter.describe-materials"],
+  "goal": "You tested all four bars with the magnet. Then each card lies on the tray that fits its bar.",
+  "difficulty": -1.6,
+  "materials": [
+    {
+      "id": "tester",
+      "name": "Tester with a magnet",
+      "equipment": "sample-tester"
+    },
+    {
+      "id": "b-iron",
+      "name": "Iron bar",
+      "equipment": "material-sample",
+      "values": {
+        "material": 1
+      }
+    },
+    {
+      "id": "b-wood",
+      "name": "Wood bar",
+      "equipment": "material-sample",
+      "values": {
+        "material": 4
+      }
+    },
+    {
+      "id": "b-glass",
+      "name": "Glass bar",
+      "equipment": "material-sample",
+      "values": {
+        "material": 6
+      }
+    },
+    {
+      "id": "b-rubber",
+      "name": "Rubber bar",
+      "equipment": "material-sample",
+      "values": {
+        "material": 7
+      }
+    },
+    {
+      "id": "mag-tray",
+      "name": "Tray “Hard, and the magnet pulls it”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "clear-tray",
+      "name": "Tray “Hard, and I can see through it”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "plain-tray",
+      "name": "Tray “Hard, no magnet, not clear”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "bend-tray",
+      "name": "Tray “It bends”",
+      "equipment": "tray",
+      "only": true
+    }
+  ],
+  "stages": [
+    {
+      "id": "test",
+      "title": "Test all four in the same way",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "test-iron",
+          "instruction": "Put the iron bar in the tester. What does the magnet do?",
+          "action": "place",
+          "target": "b-iron",
+          "to": "tester",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "The tester holds one bar at a time."
+        },
+        {
+          "id": "out-iron",
+          "instruction": "Take the iron bar out again.",
+          "action": "pick-up",
+          "target": "b-iron",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "test-wood",
+          "instruction": "Put the wood bar in the tester. What does the magnet do?",
+          "action": "place",
+          "target": "b-wood",
+          "to": "tester",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "The tester holds one bar at a time."
+        },
+        {
+          "id": "out-wood",
+          "instruction": "Take the wood bar out again.",
+          "action": "pick-up",
+          "target": "b-wood",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "test-glass",
+          "instruction": "Put the glass bar in the tester. What does the magnet do?",
+          "action": "place",
+          "target": "b-glass",
+          "to": "tester",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "The tester holds one bar at a time."
+        },
+        {
+          "id": "out-glass",
+          "instruction": "Take the glass bar out again.",
+          "action": "pick-up",
+          "target": "b-glass",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "test-rubber",
+          "instruction": "Put the rubber bar in the tester. What does the magnet do?",
+          "action": "place",
+          "target": "b-rubber",
+          "to": "tester",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "The tester holds one bar at a time."
+        },
+        {
+          "id": "out-rubber",
+          "instruction": "Take the rubber bar out again.",
+          "action": "pick-up",
+          "target": "b-rubber",
+          "check": {
+            "type": "done"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "title": "Sort them",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "sort-iron",
+          "instruction": "The iron bar is hard, and the magnet moved to it. Which tray fits: the magnet pulls it, you can see through it, no magnet and not clear, or it bends?",
+          "action": "place",
+          "target": "b-iron",
+          "to": "mag-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "What did the magnet do?"
+        },
+        {
+          "id": "sort-glass",
+          "instruction": "The glass bar is hard. The magnet did not move. You can see your hand behind it. Which tray fits: the magnet pulls it, you can see through it, no magnet and not clear, or it bends?",
+          "action": "place",
+          "target": "b-glass",
+          "to": "clear-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "You can see your hand. So it is clear."
+        },
+        {
+          "id": "sort-wood",
+          "instruction": "The wood bar is hard. The magnet did not move. You can not see your hand behind it. Which tray fits: the magnet pulls it, you can see through it, no magnet and not clear, or it bends?",
+          "action": "place",
+          "target": "b-wood",
+          "to": "plain-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "No magnet, and you can not see your hand."
+        },
+        {
+          "id": "sort-rubber",
+          "instruction": "You press the rubber bar at both ends. It makes a round shape. Which tray fits: the magnet pulls it, you can see through it, no magnet and not clear, or it bends?",
+          "action": "place",
+          "target": "b-rubber",
+          "to": "bend-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "What is it like when you press it?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  }
+}

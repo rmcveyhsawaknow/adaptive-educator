@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "time-a-swing",
+  "minutes": 10,
+  "title": "Time a swing",
+  "summary": "Watch and measure a swing, find the pattern, and test what you predict from it.",
+  "skills": ["science.forces.balanced-forces"],
+  "difficulty": -0.6,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "A weight swings on a string. One swing is there **and** back. The stopwatch always times ten swings.\n\n1. Set the string to 20 cm. Time ten swings with the stopwatch.\n2. Round the time to whole seconds, and use the pattern. Show on the bar graph how long 10, 20 and 30 swings take. Bar 1 is 10 swings, Bar 2 is 20, and Bar 3 is 30. Look closely at the graph.\n3. Set the string to 80 cm, and time ten swings.\n4. Now predict: how long will ten swings take with a string of 40 cm? Put the card on the chart “I predict”. Then set the string to 40 cm, and time it. Were you right?",
+  "materials": [
+    {
+      "id": "pendulum",
+      "name": "Weight on a string",
+      "equipment": "pendulum"
+    },
+    {
+      "id": "stopwatch",
+      "name": "Stopwatch",
+      "equipment": "stopwatch"
+    },
+    {
+      "id": "swings",
+      "name": "Graph of swings",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 36,
+        "step": 1
+      }
+    },
+    {
+      "id": "predict-chart",
+      "name": "I predict",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "less-card",
+      "name": "Less than 9 seconds",
+      "equipment": "card"
+    },
+    {
+      "id": "between-card",
+      "name": "Between 9 and 18 seconds",
+      "equipment": "card"
+    },
+    {
+      "id": "more-card",
+      "name": "More than 18 seconds",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "measure-stage",
+      "title": "Watch and measure",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "short-string",
+          "instruction": "Set the string to 20 cm.",
+          "action": "set",
+          "target": "pendulum",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 20,
+            "max": 20
+          },
+          "feedback": "The string has to be 20 cm long."
+        },
+        {
+          "id": "time-one",
+          "instruction": "Time ten swings with the stopwatch. How many seconds do you read?",
+          "action": "measure",
+          "target": "pendulum",
+          "with": "stopwatch",
+          "check": {
+            "type": "range",
+            "property": "time",
+            "min": 8.5,
+            "max": 9.5,
+            "unit": "s"
+          },
+          "hint": "Pick up the stopwatch. Then use it on the pendulum.",
+          "feedback": "Set the string to 20 cm first. Then time it."
+        }
+      ]
+    },
+    {
+      "id": "pattern-stage",
+      "title": "Use the pattern",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "ten-swings",
+          "instruction": "Ten swings take about 9 seconds. Set Bar 1 to 9.",
+          "action": "set",
+          "target": "swings",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 9,
+            "max": 9
+          },
+          "feedback": "Bar 1 shows ten swings, in whole seconds. You read almost 9."
+        },
+        {
+          "id": "twenty-swings",
+          "instruction": "Set Bar 2 to the seconds for 20 swings.",
+          "action": "set",
+          "target": "swings",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 18,
+            "max": 18
+          },
+          "hint": "Each ten swings take 9 seconds.",
+          "feedback": "20 swings are two times ten swings."
+        },
+        {
+          "id": "thirty-swings",
+          "instruction": "Set Bar 3 to the seconds for 30 swings.",
+          "action": "set",
+          "target": "swings",
+          "check": {
+            "type": "range",
+            "property": "bar-3",
+            "min": 27,
+            "max": 27
+          },
+          "hint": "Add 9 seconds once more.",
+          "feedback": "30 swings are three times ten swings."
+        },
+        {
+          "id": "look-swings",
+          "instruction": "Look closely at the graph. By how much does each bar grow?",
+          "action": "inspect",
+          "target": "swings",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Each bar should be 9 seconds more than the one before. Put the bars right. Then look again.",
+          "given": [
+            {
+              "target": "swings",
+              "check": {
+                "type": "range",
+                "property": "bar-1",
+                "min": 9,
+                "max": 9
+              },
+              "feedback": "Each bar should be 9 seconds more than the one before. Put the bars right. Then look again."
+            },
+            {
+              "target": "swings",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 18,
+                "max": 18
+              },
+              "feedback": "Each bar should be 9 seconds more than the one before. Put the bars right. Then look again."
+            },
+            {
+              "target": "swings",
+              "check": {
+                "type": "range",
+                "property": "bar-3",
+                "min": 27,
+                "max": 27
+              },
+              "feedback": "Each bar should be 9 seconds more than the one before. Put the bars right. Then look again."
+            }
+          ],
+          "until": ["swings"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "predict-stage",
+      "title": "Predict, and test it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "long-string",
+          "instruction": "Set the string to 80 cm.",
+          "action": "set",
+          "target": "pendulum",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 80,
+            "max": 80
+          },
+          "feedback": "The string has to be 80 cm long."
+        },
+        {
+          "id": "time-long",
+          "instruction": "Time ten swings. Are they faster or slower now?",
+          "action": "measure",
+          "target": "pendulum",
+          "with": "stopwatch",
+          "check": {
+            "type": "range",
+            "property": "time",
+            "min": 17.5,
+            "max": 18.5,
+            "unit": "s"
+          },
+          "hint": "Pick up the stopwatch. Then use it on the pendulum.",
+          "feedback": "Set the string to 80 cm first. Then time it."
+        },
+        {
+          "id": "put-predict",
+          "instruction": "40 cm is longer than 20 cm, and shorter than 80 cm. How long will ten swings take? Put the card on the chart “I predict”.",
+          "action": "place",
+          "target": "between-card",
+          "to": "predict-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Look at your two times: about 9 seconds with the short string, and about 18 with the long one. The new string is between them.",
+          "find": true
+        },
+        {
+          "id": "middle-string",
+          "instruction": "Set the string to 40 cm.",
+          "action": "set",
+          "target": "pendulum",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 40,
+            "max": 40
+          },
+          "feedback": "The string has to be 40 cm long."
+        },
+        {
+          "id": "time-middle",
+          "instruction": "Time ten swings. Does the time fit what you predicted?",
+          "action": "measure",
+          "target": "pendulum",
+          "with": "stopwatch",
+          "check": {
+            "type": "range",
+            "property": "time",
+            "min": 12.2,
+            "max": 13.2,
+            "unit": "s"
+          },
+          "hint": "Pick up the stopwatch. Then use it on the pendulum.",
+          "feedback": "Set the string to 40 cm first. Then time it."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 10,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "demonstration-table"
+  }
+}

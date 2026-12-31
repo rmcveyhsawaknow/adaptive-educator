@@ -1,0 +1,275 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "two-people-one-plan",
+  "minutes": 20,
+  "title": "Two people, one plan",
+  "summary": "Build a budget for two, cut it after a loss of income, and decide what to talk about.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.savings-plan"],
+  "difficulty": 2.05,
+  "goal": "Hana and Luis move in together. All numbers are made up. Do parts 1 to 3 in order.\n\n1. *The plan.* Together they take home \\$4,000 a month. On the chart “Plan”, set bar 1, “fixed costs”, to \\$2,100. Set bar 2, “food and the like”, to 25% of the income. Set bar 3, “savings”, to 10% of the income. Set bar 4, “free money”, to all that is left.\n2. *The goal.* They want \\$3,600 for emergencies. Set the line “Months” to how long it takes with the savings from bar 3.\n3. *A bad month.* Luis loses \\$500 of pay a month. Fixed costs stay. Food can go down by \\$100. The free money goes first, and then the savings. Set the line “Savings now” to what they can still save.\n4. *Talk about it?* Five things stand for choices. Bring each to “Talk about it first” if it changes the shared plan, or to “Free choice” if it is paid from one’s own free money.",
+  "materials": [
+    {
+      "id": "plan",
+      "name": "Chart “Plan”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 2500,
+        "step": 50
+      }
+    },
+    {
+      "id": "months",
+      "name": "Line “Months”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 24,
+        "step": 1,
+        "start": 0,
+        "label-every": 3
+      }
+    },
+    {
+      "id": "now",
+      "name": "Line “Savings now”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 500,
+        "step": 50,
+        "start": 0
+      }
+    },
+    {
+      "id": "talk",
+      "name": "Round table “Talk about it first”",
+      "equipment": "place-round-table",
+      "only": true
+    },
+    {
+      "id": "free",
+      "name": "Open gate “Free choice”",
+      "equipment": "place-open-gate",
+      "only": true
+    },
+    {
+      "id": "x-car",
+      "name": "Car “Luis wants a loan for a car”",
+      "equipment": "thing-car"
+    },
+    {
+      "id": "x-swing",
+      "name": "Clipboard “Hana wants to cosign for a friend”",
+      "equipment": "thing-clipboard"
+    },
+    {
+      "id": "x-book",
+      "name": "Book “Hana buys a novel”",
+      "equipment": "thing-law-book"
+    },
+    {
+      "id": "x-old",
+      "name": "Invoice “Luis finds an old debt”",
+      "equipment": "thing-invoice"
+    },
+    {
+      "id": "x-speaker",
+      "name": "Speaker “Luis buys music with his own free money”",
+      "equipment": "thing-speaker"
+    }
+  ],
+  "stages": [
+    {
+      "id": "plan-stage",
+      "title": "The plan",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-fixed",
+          "instruction": "Set bar 1, “fixed costs”, to \\$2,100.",
+          "action": "set",
+          "target": "plan",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 2100
+          },
+          "hint": "The number stands in the task.",
+          "feedback": "2,100."
+        },
+        {
+          "id": "set-food",
+          "instruction": "Set bar 2, “food and the like”, to 25% of \\$4,000.",
+          "action": "set",
+          "target": "plan",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 1000
+          },
+          "hint": "25% is a quarter.",
+          "feedback": "4,000 ÷ 4."
+        },
+        {
+          "id": "set-save",
+          "instruction": "Set bar 3, “savings”, to 10% of \\$4,000.",
+          "action": "set",
+          "target": "plan",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 400
+          },
+          "hint": "10% is a tenth.",
+          "feedback": "4,000 ÷ 10."
+        },
+        {
+          "id": "set-free",
+          "instruction": "Set bar 4, “free money”, to all that is left.",
+          "action": "set",
+          "target": "plan",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 500
+          },
+          "hint": "Add the first three bars.",
+          "feedback": "The first three bars make 3,500."
+        }
+      ]
+    },
+    {
+      "id": "goal-stage",
+      "title": "The goal",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-months",
+          "instruction": "They want \\$3,600. Set the line “Months” to how long it takes with the savings from bar 3.",
+          "action": "set",
+          "target": "months",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 9
+          },
+          "hint": "How many times does bar 3 fit into 3,600?",
+          "feedback": "3,600 ÷ 400.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "bad-stage",
+      "title": "A bad month",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-now",
+          "instruction": "Luis loses \\$500 of pay. Food goes down by \\$100, and the free money goes first. Set the line “Savings now” to what they can still save.",
+          "action": "set",
+          "target": "now",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 400
+          },
+          "hint": "How much is missing after food and free money?",
+          "feedback": "Food gives 100 and free money gives up to 500. That is more than the 500 they need. So do they have to touch the savings?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "talk-stage",
+      "title": "Talk about it?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-car",
+          "instruction": "“Luis wants a loan for a car”. Bring it to “Talk about it first” or “Free choice”.",
+          "action": "place",
+          "target": "x-car",
+          "to": "talk",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it change the shared plan?",
+          "feedback": "A new payment each month changes the plan for both."
+        },
+        {
+          "id": "put-cosign",
+          "instruction": "“Hana wants to cosign for a friend”. Bring it to “Talk about it first” or “Free choice”.",
+          "action": "place",
+          "target": "x-swing",
+          "to": "talk",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it change the shared plan?",
+          "feedback": "If the friend does not pay, she has to. This can hit both."
+        },
+        {
+          "id": "put-book",
+          "instruction": "“Hana buys a novel”. Bring it to “Talk about it first” or “Free choice”.",
+          "action": "place",
+          "target": "x-book",
+          "to": "free",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it change the shared plan?",
+          "feedback": "It is a small thing, and her own free money pays for it."
+        },
+        {
+          "id": "put-old",
+          "instruction": "“Luis finds an old debt”. Bring it to “Talk about it first” or “Free choice”.",
+          "action": "place",
+          "target": "x-old",
+          "to": "talk",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it change the shared plan?",
+          "feedback": "A debt belongs on the table, and early."
+        },
+        {
+          "id": "put-music",
+          "instruction": "“Luis buys music with his own free money”. Bring it to “Talk about it first” or “Free choice”.",
+          "action": "place",
+          "target": "x-speaker",
+          "to": "free",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it change the shared plan?",
+          "feedback": "The free part needs no reason."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  },
+  "sources": ["newlyweds"]
+}

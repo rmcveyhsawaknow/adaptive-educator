@@ -4,11 +4,13 @@ import type { PlaceView } from '../env/place-view.ts'
 import type { QuestionCard } from '../env/question-card.ts'
 import type { EnvironmentGuide, GuidePreference, RoomChoices } from '../env/registry.ts'
 import { button, el, sceneLayout } from '../ui'
+import type { IconName } from '../ui/icons.ts'
 import { captions } from './captions.ts'
 import type { EventPlace, Exploration } from '../engine/events.ts'
 import type { Cue } from './lesson/cues.ts'
 import { Narrator } from './narrator.ts'
-import type { Screen } from './screen.ts'
+import { SceneWords } from './scene-words.ts'
+import type { SceneStep, Screen } from './screen.ts'
 import type { StudyPanel } from './study/panel.ts'
 import { findSpeaker } from './speech.ts'
 import type { Preferences } from './storage/schema.ts'
@@ -21,6 +23,8 @@ export interface SceneChoice extends GuidePreference {
   flatView: boolean
   sound: Preferences['sound']
   captions: boolean
+  /** Shows the room around the things of a lab. */
+  background: boolean
 }
 
 export interface SceneHostOptions {
@@ -30,10 +34,24 @@ export interface SceneHostOptions {
   onFlat: (flat: boolean) => void
   /** The learner turned the sound of the rooms on or off. */
   onSound: (sound: Preferences['sound']) => void
+  /** The learner showed or hid the room around the things of a lab. */
+  onBackground: (shown: boolean) => void
   /** The learner looked at something on the study model of an activity. */
   onExplore: (place: EventPlace, what: Exploration) => void
   /** A learner changed something in their own room, such as its colors. */
   onRoom: (change: RoomChoices, learner?: string) => void
+}
+
+/** A button over the scene. On a narrow screen only its icon is seen. */
+function iconButton(kind: string, icon: IconName, onPress: () => void): HTMLButtonElement {
+  const made = button('', { icon, onPress })
+  made.classList.add('scene-icon', kind)
+  made.append(el('span'))
+  return made
+}
+function name(button: HTMLButtonElement, words: string) {
+  button.lastChild!.textContent = words
+  button.title = words
 }
 
 export class SceneHost {
@@ -44,7 +62,7 @@ export class SceneHost {
   readonly #overlay = el('div')
   readonly #status = el('p', { class: 'scene-status', role: 'status' })
   readonly #switch = button('')
-  readonly #soundSwitch = button('Turn sound on', { icon: 'listen', onPress: () => this.#toggleSound() })
+  readonly #soundSwitch = iconButton('scene-sound', 'listen', () => this.#toggleSound())
   /** The words of a voice and the names of sounds. The page has them too, so screen readers skip it. */
   readonly #caption = el('p', { class: 'scene-caption', 'aria-hidden': 'true' })
   /** The list of what can be done in the place, and why it is flat when the learner did not ask for that. */
@@ -52,6 +70,21 @@ export class SceneHost {
   /** Holds the list and the notes about it. */
   readonly #aside = el('div', {}, this.#actions)
   readonly #box: HTMLElement
+  /** The picture and what lies over it. On a small screen the words about the step stand below it. */
+  readonly #view = el('div', { class: 'scene-view' })
+  readonly #backgroundSwitch = iconButton('scene-background', 'picture', () => this.#toggleBackground())
+  readonly #buttons = el(
+    'div',
+    { class: 'scene-buttons' },
+    this.#soundSwitch,
+    this.#backgroundSwitch,
+    this.#switch,
+  )
+  readonly #words = new SceneWords(this.#buttons)
+  #background = true
+  /** In a lesson the board of the room shows cards. */
+  #canHideRoom = false
+  #unfollow = () => {}
   readonly #options: SceneHostOptions
   #engine: Promise<{ view: PlaceView; guide: EnvironmentGuide }> | undefined
   /** The last choice given to the view, which also goes flat by itself. */
@@ -78,19 +111,14 @@ export class SceneHost {
     this.#options = options
     this.#switch.classList.add('scene-switch')
     this.#switch.hidden = true // it has no name until the room is known
+    this.#backgroundSwitch.hidden = true // the same
     this.#switch.addEventListener('click', () => void this.#toggle())
-    this.#soundSwitch.classList.add('scene-sound')
-    // On a narrow screen only the icon is seen.
-    const words = el('span', {}, this.#soundSwitch.lastChild!)
-    this.#soundSwitch.append(words)
     captions.follow((caption) => {
       this.#caption.textContent = this.#options.choice().captions ? (caption?.text ?? '') : ''
       this.#engine?.then(({ view }) => view.duck(!!caption?.isVoice)).catch(() => {})
     })
-    const layout = sceneLayout(
-      [this.#canvas, this.#overlay, this.#status, this.#soundSwitch, this.#switch],
-      [this.panel, this.#aside],
-    )
+    const layout = sceneLayout([this.#view, this.#words.element], [this.panel, this.#aside])
+    this.#view.append(this.#canvas, this.#overlay, this.#status, this.#buttons)
     this.element = layout.element
     this.#box = layout.scene
     this.#hide()
@@ -123,6 +151,9 @@ export class SceneHost {
     const turn = ++this.#turn
     this.#study?.destroy()
     this.#study = undefined
+    this.#unfollow()
+    this.#unfollow = () => {}
+    this.#words.clear()
     Promise.resolve(setting).catch(() => {}) // it is looked at below, after the code has loaded
     if (this.#narrator?.playing) this.#narrator.stop()
     if (!setting) return this.#hide()
@@ -130,7 +161,7 @@ export class SceneHost {
     this.element.dataset.scene = 'loading'
     this.#box.hidden = false
     this.#box.inert = decoration
-    this.#box.append(this.#caption)
+    this.#view.append(this.#caption)
     const { sound, learner } = this.#options.choice()
     if (learner !== this.#listener) this.#loudness = 'quiet'
     this.#listener = learner
@@ -158,6 +189,12 @@ export class SceneHost {
       await guide.enter(place)
       if (turn !== this.#turn) return
       if (decoration && view.state.flat) return this.#hide()
+      const world = view.shown?.world
+      this.#unfollow =
+        world?.subscribe((outcome) => outcome && this.#words.happened(outcome.message)) ?? this.#unfollow
+      this.#canHideRoom = studies?.type === 'lab'
+      this.#backgroundSwitch.hidden = !!view.state.flat || !this.#canHideRoom
+      this.#setBackground(this.#options.choice().background)
       if (studies) await this.#explain(view, studies, turn)
       if (turn !== this.#turn) return
       this.element.dataset.scene = view.state.flat ? 'flat' : 'ready'
@@ -201,6 +238,23 @@ export class SceneHost {
     this.#engine?.then(({ view }) => view.present(card)).catch(() => {})
   }
 
+  /** The step of a lab, for over the picture. */
+  tell(step: SceneStep | null): void {
+    this.#words.tell(step)
+  }
+
+  #toggleBackground() {
+    this.#options.onBackground(!this.#background)
+    this.#setBackground(!this.#background)
+  }
+
+  #setBackground(isShown: boolean) {
+    this.#background = isShown
+    name(this.#backgroundSwitch, isShown ? 'Hide background' : 'Show background')
+    this.#backgroundSwitch.classList.toggle('is-off', !isShown)
+    this.#engine?.then(({ view }) => view.showRoom(isShown || !this.#canHideRoom)).catch(() => {})
+  }
+
   async #toggle() {
     const { view } = await this.#engine!
     this.#flat = !view.state.flat
@@ -218,9 +272,7 @@ export class SceneHost {
   #setSound(sound: Preferences['sound'], isMuted = false) {
     this.#sound = sound
     if (sound !== 'off') this.#loudness = sound
-    const words = sound === 'off' ? 'Turn sound on' : 'Turn sound off'
-    this.#soundSwitch.lastChild!.textContent = words
-    this.#soundSwitch.title = words
+    name(this.#soundSwitch, sound === 'off' ? 'Turn sound on' : 'Turn sound off')
     this.#soundSwitch.classList.toggle('is-off', sound === 'off')
     this.#level = isMuted ? 0 : LEVELS[sound]
     this.#engine?.then(({ view }) => view.setSound(this.#level)).catch(() => {})
@@ -259,9 +311,19 @@ export class SceneHost {
       const updateSwitch = ({ flat, can3D }: PlaceView['state']) => {
         this.#switch.textContent = flat ? 'Show in 3D' : 'Flat view'
         this.#switch.hidden = !can3D
+        this.#backgroundSwitch.hidden = !!flat || !this.#canHideRoom
+        // The flat view is made of cards and words, and the page has the step beside it.
+        this.#words.isWanted = !flat
       }
       const view = new PlaceView(
-        { view: this.#box, canvas: this.#canvas, overlay: this.#overlay, panel: this.#actions },
+        {
+          view: this.#view,
+          canvas: this.#canvas,
+          overlay: this.#overlay,
+          panel: this.#actions,
+          taken: () => this.#words.taken,
+          onMotion: (words) => this.#words.moves(words),
+        },
         { flat: this.#flat, onChange: updateSwitch, onSound: (name) => captions.sound(name) },
       )
       updateSwitch(view.state)

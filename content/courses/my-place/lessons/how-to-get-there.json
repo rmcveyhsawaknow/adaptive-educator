@@ -1,0 +1,274 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-to-get-there",
+  "title": "How do you get there?",
+  "summary": "Pick a way to travel that fits, and say why.",
+  "skills": ["geography.movement.why-move"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-kite-japan",
+        "type": "choice",
+        "skills": ["geography.movement.why-move"],
+        "prompt": "How did kites get to Japan long ago?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The wind blew them there.",
+            "feedback": "Who had the idea?"
+          },
+          {
+            "id": "b",
+            "text": "They came by phone.",
+            "feedback": "Were there phones?"
+          },
+          {
+            "id": "c",
+            "text": "Men from China brought them."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who went to Japan?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People took the idea with them.",
+        "difficulty": -2.4,
+        "sources": ["loc-kites"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "So many ways",
+      "transcript": "You want to see your friend next door. Do you take a plane? No! But how do you get to a land over the sea?"
+    },
+    {
+      "id": "ways",
+      "type": "image",
+      "title": "Four ways to go",
+      "image": {
+        "src": "media/ways-to-go.svg",
+        "alt": "Four ways to go. On foot: slow. Car: fast. Ship: slow, but big. Plane: very fast."
+      },
+      "body": "Look at the four ways. Ask three things. How far is it? What is on the way: a road, or the sea? How big or heavy is the thing?"
+    },
+    {
+      "id": "goods",
+      "type": "text",
+      "title": "What fits?",
+      "body": "A ship is slow, but it holds a lot. So bananas and TVs come by ship. A letter that must be there tomorrow goes by plane. Mail for Supai goes on a mule, because no road goes there.",
+      "sources": ["usitc-bananas", "si-mules"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shop needs 1,000 heavy bikes from a land over the sea. What fits best?",
+      "work": ["Is there a road? No, there is the sea.", "Is it heavy? Yes, very."],
+      "answer": "A ship. It is slow, but it can take them all."
+    },
+    {
+      "id": "try-fit",
+      "type": "check",
+      "title": "What fits?",
+      "item": {
+        "id": "trip-and-way",
+        "type": "match",
+        "skills": ["geography.movement.why-move"],
+        "prompt": "Which way fits best?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "You go to the house next door.",
+            "right": "on foot"
+          },
+          {
+            "id": "p2",
+            "left": "You take four friends to a lake, one hour away.",
+            "right": "by car"
+          },
+          {
+            "id": "p3",
+            "left": "You must be in a land over the sea by tomorrow.",
+            "right": "by plane"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How far is it? What is on the way?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Near, a road, or far over the sea: the way has to fit.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "next-door-way",
+          "type": "choice",
+          "skills": ["geography.movement.why-move"],
+          "prompt": "You take a pie to the family next door. How do you go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on foot"
+            },
+            {
+              "id": "b",
+              "text": "by ship",
+              "feedback": "Is there a sea between you?"
+            },
+            {
+              "id": "c",
+              "text": "by plane",
+              "feedback": "How far is it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How far is it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is so near that you can walk.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "ship-not-plane",
+          "type": "choice",
+          "skills": ["geography.movement.why-move"],
+          "prompt": "Why do most bananas come by ship and not by plane?",
+          "image": {
+            "src": "media/ways-to-go.svg",
+            "alt": "Four ways to go. On foot: slow. Car: fast. Ship: slow, but big. Plane: very fast."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Bananas can not fly in a plane.",
+              "feedback": "They can. But how many fit?"
+            },
+            {
+              "id": "b",
+              "text": "A ship can take a lot at one time."
+            },
+            {
+              "id": "c",
+              "text": "A ship is faster.",
+              "feedback": "Look at the picture. Is a ship fast?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is a ship good at?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A ship is slow, but it holds very, very much.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-move-why",
+      "type": "check",
+      "title": "Why do they go?",
+      "item": {
+        "id": "who-moves-why",
+        "type": "match",
+        "skills": ["geography.movement.why-move"],
+        "prompt": "Why do they go?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Dad has a new job in a far town.",
+            "right": "for work"
+          },
+          {
+            "id": "p2",
+            "left": "Grandma is sick. Mom takes the train to her.",
+            "right": "to help family"
+          },
+          {
+            "id": "p3",
+            "left": "A truck takes apples to a shop.",
+            "right": "to be sold"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do they do when they are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People move for work or family. Goods move because someone wants to buy them.",
+        "difficulty": -1.9
+      }
+    },
+    {
+      "id": "try-then",
+      "type": "check",
+      "title": "Then and now",
+      "item": {
+        "id": "travel-then-now",
+        "type": "choice",
+        "skills": ["geography.movement.why-move"],
+        "prompt": "Long ago, a trip over the sea took weeks. Now it takes some hours. What changed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The sea got small.",
+            "feedback": "Can the sea get small?"
+          },
+          {
+            "id": "b",
+            "text": "People run fast now.",
+            "feedback": "Can you run over the sea?"
+          },
+          {
+            "id": "c",
+            "text": "Now there are planes."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is very fast?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With a plane, far places feel near.",
+        "difficulty": -1.9
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A bridge breaks. The road to your town is shut. What can still get to you? Say your own answer first. Then read on.",
+      "work": ["News can: by phone.", "Goods can not, if there is just one road."],
+      "answer": "You must wait for some goods, or they must come in a new way."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "How did your family get to where you live now? Draw the way: on foot, by car, by ship or by plane."
+    },
+    {
+      "id": "lab",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the first lab, you make a graph and show the way of the kite. In the next lab, you sort places and trips."
+    }
+  ]
+}

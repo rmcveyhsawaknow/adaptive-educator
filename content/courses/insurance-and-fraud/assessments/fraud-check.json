@@ -1,0 +1,516 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "fraud-check",
+  "minutes": 30,
+  "title": "Show what you know: fraud and rights",
+  "summary": "Thirteen questions and one task about fraud, identity theft and help for consumers.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "u-fraud",
+      "type": "multi",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "Which of these are insurance fraud? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "etting fire to your own car for the money"
+        },
+        {
+          "id": "b",
+          "text": "iding a crash to get a lower premium"
+        },
+        {
+          "id": "c",
+          "text": "hoosing a higher deductible",
+          "feedback": "This is a normal choice."
+        },
+        {
+          "id": "d",
+          "text": "aking premiums for a policy that does not exist"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "Where is the lie?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both buyers and sellers can commit insurance fraud.",
+      "difficulty": 1.55,
+      "sources": ["false-claim"]
+    },
+    {
+      "id": "u-punish",
+      "type": "choice",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "Pat adds a camera that never existed to an honest claim. What can happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "othing, because the rest of the claim is true.",
+          "feedback": "One lie is enough."
+        },
+        {
+          "id": "b",
+          "text": "o payment, a fine or prison, and a criminal record"
+        },
+        {
+          "id": "c",
+          "text": "he company only takes the camera off the list, by law.",
+          "feedback": "It can refuse all, and call the police."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is a small lie on a claim a crime?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Adding to a real claim is fraud, too. Punishments differ by state and by sum.",
+      "difficulty": 2.0,
+      "sources": ["false-claim"]
+    },
+    {
+      "id": "u-levels",
+      "type": "numeric",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "In a pyramid, each person brings in three. How many new people does level 6 need?",
+      "answer": 729,
+      "mistakes": [
+        {
+          "answer": 18,
+          "feedback": "Multiply again and again."
+        },
+        {
+          "answer": 243,
+          "feedback": "This is level 5."
+        }
+      ],
+      "hints": [
+        {
+          "text": "3 × 3 × 3 × 3 × 3 × 3.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3⁶ = 729. The next levels need 2,187 and 6,561.",
+      "difficulty": 2.0,
+      "unit": "people"
+    },
+    {
+      "id": "u-mlm",
+      "type": "choice",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "A firm sells soap through private sellers. What is the clearest sign that it is really a pyramid?",
+      "options": [
+        {
+          "id": "a",
+          "text": "he soap costs a little more than in the store.",
+          "feedback": "Many honest goods do."
+        },
+        {
+          "id": "b",
+          "text": "he sellers meet once a month in a hotel.",
+          "feedback": "Honest firms do this, too."
+        },
+        {
+          "id": "c",
+          "text": "he sellers earn mostly by bringing in new sellers."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does the money come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the money comes from new members and not from soap, someone at the bottom must lose.",
+      "difficulty": 2.45,
+      "sources": ["pyramid"]
+    },
+    {
+      "id": "u-schemes",
+      "type": "match",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "Match each story with its name.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "A firm sends a bill for a service that nobody ordered.",
+          "right": "false billing"
+        },
+        {
+          "id": "b",
+          "left": "A copy of the boss’s signature stands on a contract.",
+          "right": "forgery"
+        },
+        {
+          "id": "c",
+          "left": "A café hides half of its sales from the tax office.",
+          "right": "tax fraud"
+        },
+        {
+          "id": "d",
+          "left": "A mail from “your bank” links to a false page.",
+          "right": "phishing"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is false: the bill, the paper, the return or the sender?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each scheme has a different lie at its center.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "u-url",
+      "type": "choice",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "Your bank is at “hillbank.example”. Which address really belongs to it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "elp.hillbank.example"
+        },
+        {
+          "id": "b",
+          "text": "illbank.safe-login.example",
+          "feedback": "The end counts: safe-login.example."
+        },
+        {
+          "id": "c",
+          "text": "illbank-help-center.example",
+          "feedback": "This is another name, which anyone can buy."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Read the end of the address.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the part right before the first single slash shows the owner. Here it has to end in hillbank.example.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "u-protect",
+      "type": "multi",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "What lowers the risk of identity theft? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": " different password for each account"
+        },
+        {
+          "id": "b",
+          "text": "hredding old bank papers"
+        },
+        {
+          "id": "c",
+          "text": "he same PIN for all cards",
+          "feedback": "One leak opens all."
+        },
+        {
+          "id": "d",
+          "text": "ooking at your credit report each year"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What makes it harder for a thief, or faster to notice?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Good passwords and a shredder keep thieves out. The report shows early if one got in.",
+      "difficulty": 1.55,
+      "sources": ["stolen"]
+    },
+    {
+      "id": "u-numbers",
+      "type": "match",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "Match each request with the best answer.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Your lender asks for your Social Security number on a loan form.",
+          "right": "give it, after you checked the lender"
+        },
+        {
+          "id": "b",
+          "left": "A school club asks for your Social Security number.",
+          "right": "ask why, and offer another ID"
+        },
+        {
+          "id": "c",
+          "left": "A caller asks for your PIN.",
+          "right": "refuse, whoever it is"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who needs it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A lender checks your credit with the number. A club does not need it. A PIN is for you alone.",
+      "difficulty": 2.0,
+      "sources": ["stolen"]
+    },
+    {
+      "id": "u-freeze",
+      "type": "choice",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "What does a credit freeze do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t stops all payments with your cards.",
+          "feedback": "Your cards still work."
+        },
+        {
+          "id": "b",
+          "text": "t keeps lenders from seeing your report."
+        },
+        {
+          "id": "c",
+          "text": "t stops interest on your debts for a year.",
+          "feedback": "It has nothing to do with interest."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a lender need before it says yes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without the report, a lender will not open a new account, so a thief can’t borrow in your name.",
+      "difficulty": 2.0,
+      "sources": ["freeze", "scammed"]
+    },
+    {
+      "id": "u-steps",
+      "type": "order",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "Someone is shopping with your card number. Put the steps in order, so that the damage stays small.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Block the card."
+        },
+        {
+          "id": "b",
+          "text": "Report the theft and get a written report."
+        },
+        {
+          "id": "c",
+          "text": "Use the report to dispute the false debts."
+        },
+        {
+          "id": "d",
+          "text": "Check your credit reports again after some months."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What stops it? What do you need before you can dispute?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First you stop the loss. The report is the proof for the dispute. Later you make sure that nothing new appears.",
+      "difficulty": 2.45,
+      "sources": ["stolen", "scammed"]
+    },
+    {
+      "id": "u-help",
+      "type": "match",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "Match each problem with the office.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a toy that breaks into sharp parts",
+          "right": "Consumer Product Safety Commission"
+        },
+        {
+          "id": "b",
+          "left": "a lender that breaks its own contract",
+          "right": "Consumer Financial Protection Bureau"
+        },
+        {
+          "id": "c",
+          "left": "an insurance company that does not pay",
+          "right": "state insurance department"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is it about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Goods, loans and insurance each have an office that watches them.",
+      "difficulty": 1.55,
+      "sources": ["recall", "cfpb", "handbook"]
+    },
+    {
+      "id": "u-redlining",
+      "type": "choice",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "Which is an example of redlining?",
+      "options": [
+        {
+          "id": "a",
+          "text": " bank refuses a loan because the person has no income.",
+          "feedback": "This is about ability to pay."
+        },
+        {
+          "id": "b",
+          "text": " bank asks more interest from people with many late payments.",
+          "feedback": "This is about their record."
+        },
+        {
+          "id": "c",
+          "text": " bank refuses all loans in one Latino neighborhood."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is it about the person, or about where people of one group live?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The people are judged by their neighborhood, and not by their own record. This is illegal.",
+      "difficulty": 2.45,
+      "sources": ["redlining"]
+    },
+    {
+      "id": "u-ladder",
+      "type": "order",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "A shop will not repair a new phone. Put the steps in order, from the easiest to the hardest.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Talk to the shop with your receipt."
+        },
+        {
+          "id": "b",
+          "text": "Write a formal complaint with a date."
+        },
+        {
+          "id": "c",
+          "text": "Ask your state’s consumer office for help."
+        },
+        {
+          "id": "d",
+          "text": "File a case in small claims court."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What costs least time and money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Most disputes end at the first or second step. The court is the last one.",
+      "difficulty": 2.0,
+      "sources": ["handbook", "small-claims"]
+    },
+    {
+      "id": "u-task",
+      "type": "task",
+      "skills": ["social-studies.economics.fraud-and-rights"],
+      "prompt": "Help Gus with a message.",
+      "explanation": "No office asks for gift cards. Gus finds the real number himself. 2% of 5,000 is 100 people, so the thieves get \\$40,000 for a few minutes of work. That is why they go on.",
+      "difficulty": 2.0,
+      "points": 2,
+      "goal": "Gus gets a message: “Tax office! Pay \\$400 in gift cards today, or you go to jail.” Do both parts.\n\n1. Three things show what Gus could do. Bring the one that is right to the target “Do this”.\n2. The trick works on 2% of the people who get it. The thieves send 5,000 messages. Set the line “People who pay” to how many pay.",
+      "materials": [
+        {
+          "id": "g-pay",
+          "name": "Coins “Buy the gift cards”",
+          "equipment": "thing-coins"
+        },
+        {
+          "id": "g-call",
+          "name": "Phone “Look up the real tax office and call it”",
+          "equipment": "thing-phone"
+        },
+        {
+          "id": "g-mail",
+          "name": "Laptop “Click the link and answer”",
+          "equipment": "thing-laptop"
+        },
+        {
+          "id": "do",
+          "name": "Target “Do this”",
+          "equipment": "scene-target",
+          "only": true
+        },
+        {
+          "id": "paid",
+          "name": "Line “People who pay”",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 200,
+            "step": 10,
+            "start": 0,
+            "label-every": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "task-stage",
+          "title": "The message",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "task-do",
+              "instruction": "Bring the thing that is right to the target “Do this”.",
+              "action": "place",
+              "target": "g-call",
+              "to": "do",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which one does not use the message at all?",
+              "find": true
+            },
+            {
+              "id": "task-paid",
+              "instruction": "The trick works on 2% of 5,000 people. Set the line “People who pay” to this number.",
+              "action": "set",
+              "target": "paid",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 100
+              },
+              "feedback": "1% of 5,000 is 50.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
