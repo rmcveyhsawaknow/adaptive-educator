@@ -1,0 +1,326 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-trade-moves",
+  "title": "What trade moves",
+  "summary": "You follow workers, money and materials when trade opens or closes, and find out what a rule does to growth.",
+  "skills": ["social-studies.economics.global-trade"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tariff",
+        "type": "choice",
+        "skills": ["social-studies.economics.global-trade"],
+        "prompt": "A country puts a tariff on foreign shoes. What do its buyers notice?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Shoes get cheaper, because the state earns money.",
+            "feedback": "The state earns, but who pays?"
+          },
+          {
+            "id": "b",
+            "text": "Shoes get dearer, also those made at home."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, since only foreign firms pay a tariff.",
+            "feedback": "They pass it on in the price."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who pays in the end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The buyers pay more, and the shoemakers at home can raise their prices, too.",
+        "difficulty": 1.9,
+        "sources": ["econlib-tariff"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A field becomes a flower farm",
+      "body": "In a made-up valley, farmers grew corn for the next town. Then a road and a port opened. Now they grow *flowers* for a country far away, and eat corn that came by ship. Nobody gave an order. What moved?"
+    },
+    {
+      "id": "resources",
+      "type": "text",
+      "title": "Trade moves resources",
+      "body": "To make anything, people need **resources**: workers, land, machines, materials, and money to invest. When trade opens, these go where they earn the most.\n\n- *Inside a country*, they move from things that others make more cheaply to things that it does best: from corn to flowers.\n- *Between countries*, money goes to build factories and ports where costs are low. Materials travel to where they are used. People, too, may move for work.\n\nSo each country makes **fewer kinds of goods, and more of each**. And it depends more on others.",
+      "sources": ["imf-trade"]
+    },
+    {
+      "id": "growth",
+      "type": "text",
+      "title": "What this does to growth",
+      "body": "- **Growth goes up** when resources move to where they make more, when firms can sell to more people, and when ideas and better machines come in.\n- **It costs**: a machine for corn cuts no flowers. A worker of 55 does not learn a new job in a week. For years, some land, machines and people may stand still.\n- **It is a risk**: a country that lives on one good falls hard when its price falls.\n- **It can use up nature**: water for flowers is missing elsewhere.",
+      "sources": ["imf-trade", "unctad-fish"]
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "What a rule does to it",
+      "body": "- A **tariff** keeps workers and money in the protected trade. They are then missing where the country could do better. It also makes parts dearer for other firms.\n- A **quota** is a limit on how much may come in. It works in a similar way, but the state earns no tax from it.\n- A **trade deal** lowers tariffs on both sides. Exports grow, and trades that lived behind the wall shrink.\n- A **subsidy** is public money for a trade. Its goods get cheaper abroad, and the taxpayers pay.\n\nOther countries often *answer*: “A tariff on our steel? Then one on your beans.” So farmers can pay for a rule that was made for steel.",
+      "sources": ["econlib-tariff"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A wall for steel",
+      "problem": "The made-up country of Tarn has 10,000 steelworkers, and 200,000 people who make cars, cans and tools *from* steel. It puts a tariff of 25% on foreign steel. Follow the resources, and judge the effect on growth.",
+      "work": [
+        "*Steel*: more is made at home. Workers and money move there, or stay there. 1,500 jobs are saved.",
+        "*Users of steel*: their costs rise. They sell less, above all abroad. 4,000 jobs go.",
+        "*Answer*: another country puts a tariff on Tarn’s beans. Farmers sell less.",
+        "*Growth*: resources have moved from trades that did well to one that needs a wall. So it grows more slowly.",
+        "*For it*: Tarn no longer depends on others for steel in a crisis. This can be worth a price, but the price should be named."
+      ],
+      "answer": "2,500 jobs fewer in all, and slower growth, for more safety. (All numbers are made up. In real life, economists estimate them, and they argue about the size.)",
+      "sources": ["econlib-tariff"]
+    },
+    {
+      "id": "try-move",
+      "type": "check",
+      "title": "Follow the resources",
+      "item": {
+        "id": "where-do-they-go",
+        "type": "choice",
+        "skills": ["social-studies.economics.global-trade"],
+        "prompt": "A made-up island opens its trade. It has warm beaches and poor soil. Until now, a tariff had protected its wheat. Where do its workers and its money go?",
+        "options": [
+          {
+            "id": "a",
+            "text": "into more wheat, since the island now has to compete with others",
+            "feedback": "Its soil is poor. Others grow wheat for less."
+          },
+          {
+            "id": "b",
+            "text": "out of wheat, and into hotels and boats for visitors"
+          },
+          {
+            "id": "c",
+            "text": "nowhere, since trade moves goods, and not people or money",
+            "feedback": "Goods are made by people and money, so these move, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What can the island do better than others?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Resources move to what the island does best. Wheat comes by ship. The wheat farmers pay the price of the change.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "which-resource",
+          "type": "match",
+          "skills": ["social-studies.economics.global-trade"],
+          "prompt": "Match each case with the resource that moves.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "A firm builds a plant abroad",
+              "right": "money"
+            },
+            {
+              "id": "b",
+              "left": "Cobalt goes to a battery plant",
+              "right": "material"
+            },
+            {
+              "id": "c",
+              "left": "Nurses take jobs overseas",
+              "right": "workers"
+            },
+            {
+              "id": "d",
+              "left": "Corn fields turn into flower fields",
+              "right": "land"
+            }
+          ],
+          "hints": [
+            {
+              "text": "What is used in a new way or a new place?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All of these are resources. Trade changes where and for what they are used.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "one-good",
+          "type": "choice",
+          "skills": ["social-studies.economics.global-trade"],
+          "prompt": "After the opening, 80% of the island’s income comes from visitors. What should its government think about?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing, since the island now does what it does best",
+              "feedback": "And if nobody travels for a year?"
+            },
+            {
+              "id": "b",
+              "text": "bringing back the tariff on wheat, so that all is as it was before",
+              "feedback": "Then it loses the gains, too."
+            },
+            {
+              "id": "c",
+              "text": "what happens when visitors stay away, and what else the island could sell"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is the risk when all depends on one thing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Trade makes a country richer *and* more dependent. A second trade and some savings lower the risk.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "try-policy",
+      "type": "check",
+      "title": "Follow the rule",
+      "item": {
+        "id": "policy-effect",
+        "type": "match",
+        "skills": ["social-studies.economics.global-trade"],
+        "prompt": "Match each rule with its most likely effect.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Tariff on cotton",
+            "right": "dearer shirts at home"
+          },
+          {
+            "id": "b",
+            "left": "Deal that ends tariffs",
+            "right": "exports grow"
+          },
+          {
+            "id": "c",
+            "left": "Subsidy for sugar",
+            "right": "costs taxpayers"
+          },
+          {
+            "id": "d",
+            "left": "Limit on foreign cars",
+            "right": "fewer cars to choose"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who pays? What gets dearer, and what grows?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Every rule moves resources, and each one has someone who pays.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-growth",
+      "type": "check",
+      "title": "What about growth?",
+      "item": {
+        "id": "growth-effect",
+        "type": "choice",
+        "skills": ["social-studies.economics.global-trade"],
+        "prompt": "A country protects its makers of computers with a tariff of 60% for 20 years. Its other firms all use computers. What happens most likely to its growth?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It rises, since the computer makers earn more, and all others earn just as much as before.",
+            "feedback": "The others pay more for each computer."
+          },
+          {
+            "id": "b",
+            "text": "It falls behind: all firms pay more for their computers, and work with old ones for longer."
+          },
+          {
+            "id": "c",
+            "text": "It stays as it was, since a tariff only moves money from buyers to makers.",
+            "feedback": "It also changes what firms buy, and how well they work."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who uses computers?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The gain is with one trade, and the cost is with all others. Supporters could say: “A new trade needs time to grow.” But 20 years?",
+        "difficulty": 2.5,
+        "sources": ["econlib-tariff"]
+      }
+    },
+    {
+      "id": "try-answer",
+      "type": "check",
+      "title": "And the others?",
+      "item": {
+        "id": "counter-tariff",
+        "type": "choice",
+        "skills": ["social-studies.economics.global-trade"],
+        "prompt": "Country A puts a tariff on machines from country B. A month later, bean farmers in A sell much less. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "because machines and beans are made from the same materials, which are now dearer",
+            "feedback": "They are not."
+          },
+          {
+            "id": "b",
+            "text": "because B has answered with a tariff on beans"
+          },
+          {
+            "id": "c",
+            "text": "because farmers have moved to the machine factories",
+            "feedback": "Not within a month."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would you do if you were B?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Trade rules are a game with more than one player. The cost can land on someone who has nothing to do with machines.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Your state thinks about a rule: “Schools may buy only furniture made in this country.” Which resources stay or move? Who gains, who pays, and what does it do to growth?\n\nThink first. Then open the answer and compare.",
+      "work": [
+        "What do the schools do with their money now?",
+        "Who else would have used the wood and the workers?"
+      ],
+      "answer": "One answer: “Furniture makers here sell more, so workers, wood and money stay in this trade. Schools pay more for each chair, so they buy fewer books or put off repairs. Other trades here sell less to schools. Other states may do the same, and then our makers lose buyers there. Growth is a little slower in all, but one trade and its towns are safer. I would allow it for a few years, and then look again.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “A bad month and a full ship”. In its last part, you plan a trade yourself."
+    }
+  ]
+}
