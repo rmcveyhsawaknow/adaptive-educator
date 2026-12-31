@@ -8,7 +8,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["practical.welding.gas-ready", "practical.welding.gas-cut", "practical.welding.plasma"],
   "difficulty": 1.9,
-  "goal": "Two strips have to be cut. Both are 1/4 inch thick. The large model on its own stand is there to be looked at. Begin there: set its view to cutaway, look closely at the part that keeps the cutting oxygen back, and set the step in which the steel burns.\n\n1. *Make the gas safe.* Check the bottles, and test all joints, before anything burns. Test the joints before you repair one. Each time before you open the bottles, loosen the screws of both regulators, and look closely. A screw is loose when its pressure is 0.\n2. *Cut the mild steel* with the gas torch. The chart of the tip says: oxygen 30 psi, acetylene 3 psi.\n3. *Shut the gas down.* Do this before you go to the next machine. Close both bottles, and loosen both screws. Then look closely that both bottles are closed. If you change the cutting set after that, look again.\n4. *Cut the stainless steel* with the plasma cutter. Its chart says: 45 amps, about 40 inches a minute, air at 80 to 100 psi.\n\nIf a cut is bad, change one thing, and try again.\n\nThis shop leaves some things out. In a real one:\n\n- You clear away what can burn, and clamp the metal.\n- You stand beside the gauges when you open a bottle.\n- You clear each hose before you light the torch. When a bottle is closed, you empty its hose before you loosen the screw. You do this at the end, too.\n- You heat the edge until it glows.\n- For plasma, you put the work clamp on clean metal, and wear ear protection.\n- A fan pulls the smoke away, and somebody watches for fire.\n- A trained person stands beside you.",
+  "goal": "Two strips have to be cut. Both are 1/4 inch thick. Do parts 1 to 5 in order.\n\n1. *Make the gas safe.* Check the bottles, and test all joints, before anything burns. Test the joints before you repair one. Each time before you open the bottles, loosen the screws of both regulators, and look closely. A screw is loose when its pressure is 0.\n2. *Cut the mild steel* with the gas torch. The chart of the tip says: oxygen 30 psi, acetylene 3 psi.\n3. *Shut the gas down.* Do this before you go to the next machine. Close both bottles, and loosen both screws. Then look closely that both bottles are closed. If you change the cutting set after that, look again.\n4. *Cut the stainless steel* with the plasma cutter. Its chart says: 45 amps, about 40 inches a minute, air at 80 to 100 psi.\n5. *Look inside.* Go to the large model on its own stand. Set its view to cutaway, look closely at the part that keeps the cutting oxygen back, and set the step in which the steel burns.\n\nIf a cut is bad, change one thing, and try again.\n\nThis shop leaves some things out. In a real one:\n\n- You clear away what can burn, and clamp the metal.\n- You stand beside the gauges when you open a bottle.\n- You clear each hose before you light the torch. When a bottle is closed, you empty its hose before you loosen the screw. You do this at the end, too.\n- You heat the edge until it glows.\n- For plasma, you put the work clamp on clean metal, and wear ear protection.\n- A fan pulls the smoke away, and somebody watches for fire.\n- A trained person stands beside you.",
   "materials": [
     {
       "id": "model",
@@ -64,51 +64,6 @@
     }
   ],
   "stages": [
-    {
-      "id": "look",
-      "title": "The large model",
-      "ordered": true,
-      "steps": [
-        {
-          "id": "see-inside",
-          "instruction": "Set the view of the large model to cutaway.",
-          "action": "set",
-          "target": "model",
-          "check": {
-            "type": "equals",
-            "property": "view",
-            "value": "cutaway"
-          },
-          "hint": "The view is one of its settings.",
-          "feedback": "Choose the view in which the front half is gone."
-        },
-        {
-          "id": "find-pin",
-          "instruction": "Look closely at the part that keeps the cutting oxygen back.",
-          "action": "inspect",
-          "target": "model-valve",
-          "check": {
-            "type": "done"
-          },
-          "hint": "It is dark, and sits under the lever.",
-          "feedback": "What does the lever push down?",
-          "find": true
-        },
-        {
-          "id": "see-cut",
-          "instruction": "Set the step in which the steel burns.",
-          "action": "set",
-          "target": "model",
-          "check": {
-            "type": "equals",
-            "property": "step",
-            "value": 4
-          },
-          "hint": "The lever is down in this step.",
-          "feedback": "It is the step with the light blue jet."
-        }
-      ]
-    },
     {
       "id": "bottles",
       "title": "Bottles and joints",
@@ -724,6 +679,51 @@
           "hint": "Nobody may start the arc by accident.",
           "feedback": "The machine was still on.",
           "stays": true
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "title": "The large model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-inside",
+          "instruction": "Set the view of the large model to cutaway.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view in which the front half is gone."
+        },
+        {
+          "id": "find-pin",
+          "instruction": "Look closely at the part that keeps the cutting oxygen back.",
+          "action": "inspect",
+          "target": "model-valve",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is dark, and sits under the lever.",
+          "feedback": "What does the lever push down?",
+          "find": true
+        },
+        {
+          "id": "see-cut",
+          "instruction": "Set the step in which the steel burns.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "The lever is down in this step.",
+          "feedback": "It is the step with the light blue jet."
         }
       ]
     }
