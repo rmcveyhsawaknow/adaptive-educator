@@ -69,10 +69,19 @@ export const gradeBandSchema = z.enum(['k-2', '3-5', '6-8', '9-12', 'adult', 'co
 
 export const modalitySchema = z.enum(['read', 'watch', 'listen', 'interact', 'hands-on'])
 
+/** The own standards of one state, such as "state.tx.math". */
+const stateFramework = z
+  .string()
+  .regex(/^state\.[a-z]{2}\.(math|ela|science|social-studies)$/, 'Write it like "state.tx.math"')
+
 export const standardSchema = z.strictObject({
-  framework: id.describe('Standards framework, for example "ccss-math" or "ngss"'),
+  framework: z
+    .union([id, stateFramework])
+    .describe(
+      'Standards framework, for example "ccss-math" or "ngss". "target" for our own learning targets, and "state.tx.math" for a standard that only one state asks for',
+    ),
   code: label
-    .max(60)
+    .max(80)
     .regex(/^\S(.*\S)?$/, 'Remove the spaces around the code')
     .describe('The published code only. Do not copy the text of the standard (docs/licensing.md)'),
 })

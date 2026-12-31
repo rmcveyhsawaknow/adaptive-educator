@@ -100,6 +100,15 @@ Geography for Life has no list yet. Cite its codes from the publisher's page.
 
 In these files `4.NF.B.3.a` is the short form of the official `CCSS.Math.Content.4.NF.B.3.a`.
 
+### Standards of one state, and our own targets
+
+Most courses name shared standards. Two more names are allowed, for what no shared set holds:
+
+- `"framework": "state.tx.math"` with the state's own code, for something only that state asks for. The parts are the postal code and `math`, `ela`, `science` or `social-studies`.
+- `"framework": "target"` with a code such as `math/double-in-the-head`, for something that several states ask for in different words. Our targets are in `content/standards/targets/`, in our own words.
+
+[How they count](../quality/state-alignment.md#our-own-targets) is in the guide of the evaluation. Name one only when the course teaches, practices and tests it.
+
 ## After grade 12
 
 No national standard exists for college and career courses in the United States. A skill of grade 13 to 16 names a public framework instead, so that a reader can see which topic it matches:

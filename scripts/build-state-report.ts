@@ -1,6 +1,7 @@
 // Writes the report on how our courses fit each US state (#356): docs/quality/state-alignment/report.md and one page
 // for each state in docs/quality/state-alignment/states/.
 //   node scripts/build-state-report.ts
+// It also writes the ledger of what is left (standards-gaps.ts), so that both come from the same evaluations.
 // It counts what the evaluations and the state facts say, keeps the counts in report.json, and builds the pages from
 // that file and the state facts. So the text cannot name a number that the data does not have.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -17,8 +18,9 @@ import type { StandardsCount as Count } from '../src/schema/content-index.ts'
 import type { Coverage } from '../src/schema/coverage.ts'
 import { STATE_SUBJECTS, STATES, type StateCode, type StateSubject } from '../src/schema/state-names.ts'
 import type { StateFacts } from '../src/schema/states.ts'
-import { MAIN_SUBJECTS, middle, sum, within } from './alignment.ts'
-import { coverageFor, evaluatedCourses, readLinks } from './build-coverage.ts'
+import { countWith, MAIN_SUBJECTS, middle, sum, within } from './alignment.ts'
+import { coverageFor, evaluatedCourses, readLinks, stateReadings } from './build-coverage.ts'
+import { covered, readHistory, writeLedger, type HistoryLine } from './standards-gaps.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const FOLDER = join(ROOT, 'docs/quality/state-alignment')
@@ -27,7 +29,9 @@ const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
 
 type Band = keyof typeof GRADE_BANDS
 const BANDS = Object.keys(GRADE_BANDS) as Band[]
-type Counts = Partial<Record<StateSubject, Partial<Record<Band, Count>>>>
+/** Standards for grades of more than one band, such as one list for all grades. */
+const ACROSS = 'More than one band'
+type Counts = Partial<Record<StateSubject, Partial<Record<Band | typeof ACROSS, Count>>>>
 interface Group {
   name: string
   page: string
@@ -61,22 +65,21 @@ const GROUPS = [
   ['Trades', 'trades'],
 ] as const
 
-/** The counts of one state by subject and grade band. An entry that reaches beyond one band is left out. */
+/** The counts of one state by subject and grade band. An entry that reaches beyond one band is counted by itself. */
 export function countsOf(coverage: Coverage | undefined): Counts {
   const counts: Counts = {}
   for (const [subject, entries] of Object.entries(coverage?.subjects ?? {}) as [
     StateSubject,
     NonNullable<Coverage['subjects'][StateSubject]>,
   ][])
-    for (const { grades, covered, part, total } of entries) {
-      const band = BANDS.find((name) =>
-        grades.every((grade) => grade >= GRADE_BANDS[name][0] && grade <= GRADE_BANDS[name][1]),
-      )
-      if (!band) continue
-      const count = ((counts[subject] ??= {})[band] ??= [0, 0, 0])
-      count[0] += covered.length
-      count[1] += part.length
-      count[2] += total
+    for (const { grades, covered, helper = [], part, total } of entries) {
+      const band =
+        BANDS.find((name) =>
+          grades.every((grade) => grade >= GRADE_BANDS[name][0] && grade <= GRADE_BANDS[name][1]),
+        ) ?? ACROSS
+      const bands = (counts[subject] ??= {})
+      const [all, some, sum, helped = 0] = bands[band] ?? [0, 0, 0]
+      bands[band] = countWith(all + covered.length, some + part.length, sum + total, helped + helper.length)
     }
   return counts
 }
@@ -84,6 +87,7 @@ export function countsOf(coverage: Coverage | undefined): Counts {
 function collect(): Report {
   const results = readdirSync(join(FOLDER, 'courses')).map((file) => json(join(FOLDER, 'courses', file)))
   const read = readLinks()
+  const readings = stateReadings()
   const today = evaluatedCourses()
   const all = evaluatedCourses(true)
   const current = new Set(all.map(({ course }) => course))
@@ -123,8 +127,8 @@ function collect(): Report {
       (Object.keys(STATES) as StateCode[]).map((state) => [
         state,
         {
-          today: countsOf(coverageFor(state, today, read)),
-          all: countsOf(coverageFor(state, all, read)),
+          today: countsOf(coverageFor(state, today, read, readings)),
+          all: countsOf(coverageFor(state, all, read, readings)),
           compared: results.filter(({ tests }) =>
             tests.some((test: { state: string }) => test.state === state),
           ).length,
@@ -144,7 +148,9 @@ const table = (head: string[], rows: string[][]) =>
 const link = (text: string, url: string) =>
   `[${cell(text).replaceAll('[', '\\[').replaceAll(']', '\\]')}](<${url}>)`
 const words = (count: Count | undefined) =>
-  count ? `${count[0]} + ${count[1]} of ${count[2]}` : 'Not compared'
+  count
+    ? `${count[0]} + ${count[1]} of ${count[2]}${count[3] ? `, and ${count[3]} with a helper` : ''}`
+    : 'Not compared'
 const issue = (number: number) => `[#${number}](${ISSUES}${number})`
 const HOW =
   'The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught.'
@@ -260,12 +266,14 @@ ${
     ? table(
         ['Subject', 'Grades', 'Today', 'With all courses'],
         subjects.flatMap((subject) =>
-          BANDS.filter((band) => all[subject]![band]).map((band) => [
-            AREA_NAMES[subject],
-            band,
-            words(within(today[subject]?.[band], all[subject]![band])),
-            words(all[subject]![band]),
-          ]),
+          ([...BANDS, ACROSS] as const)
+            .filter((band) => all[subject]![band])
+            .map((band) => [
+              AREA_NAMES[subject],
+              band,
+              words(within(today[subject]?.[band], all[subject]![band])),
+              words(all[subject]![band]),
+            ]),
         ),
       )
     : 'The standards of this state could not be compared.'
@@ -292,7 +300,11 @@ ${diplomas}
 }
 
 /** The summary for all states. */
-export function summary(report: Report, facts: readonly StateFacts[]): string {
+export function summary(
+  report: Report,
+  facts: readonly StateFacts[],
+  history: readonly HistoryLine[] = [],
+): string {
   const count = (test: (state: StateFacts) => boolean) => facts.filter(test).length
   const has = (state: StateFacts, relation: string, subject: StateSubject) => {
     const known = state.standards[subject]
@@ -337,6 +349,7 @@ Written on ${report.written} for the 50 states and Washington, D.C. (${issue(356
 - **Checks:** In ${total('courses') - total('gap')} courses nobody can pass the final check with every question on one skill wrong. In ${total('gap')} it is still possible.
 - **Standards:** Of ${total('codes')} standards and parts that the courses name, ${total('full')} are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
 - **States:** In the middle state the published courses cover ${main.map((subject) => shares(subject)).join(', ')}. A code that is covered in part still needs other teaching.
+- **What is left:** [One page](gaps.md) lists every standard of every state that is not covered in full yet, and why.
 - **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
 
 ## What states ask for
@@ -384,6 +397,30 @@ ${table(['State', ...main.map((subject) => AREA_NAMES[subject])], rows('all'))}
 
 ${table(['State', ...main.map((subject) => AREA_NAMES[subject])], rows('today'))}
 
+## The way so far
+
+Standards covered in full, of all standards in math, English, science and social studies. A line stands here for each day on which a count changed. When a state covers less than before, the line says why.
+
+${table(
+  ['Day', 'All states', 'State in the middle', 'Lowest', 'Highest', 'Why less'],
+  history.map(({ date, why, states }) => {
+    const all = Object.values(states).map((counts) => ({
+      full: covered(counts),
+      total: Object.values(counts).reduce((sum, count) => sum + count, 0),
+    }))
+    const shares = all.map(({ full, total }) => (100 * full) / total).sort((a, b) => a - b)
+    const percent = (value: number | undefined) => `${(value ?? 0).toFixed(1)}%`
+    return [
+      date,
+      all.reduce((sum, { full }) => sum + full, 0).toLocaleString('en-US'),
+      percent(shares[Math.floor(shares.length / 2)]),
+      percent(shares[0]),
+      percent(shares.at(-1)),
+      cell(why ?? ''),
+    ]
+  }),
+)}
+
 ## How it was done
 
 1. The facts about each state were read on the state's own pages between ${days[0]} and ${days.at(-1)}. Every fact in [the state files](../../../content/standards/states/) has its source and date.
@@ -408,7 +445,7 @@ export async function pages(report: Report): Promise<Map<string, string>> {
   const facts = (Object.keys(STATES) as StateCode[]).map(
     (state) => json(join(ROOT, `content/standards/states/${state}.json`)) as StateFacts,
   )
-  const all = new Map([['report.md', await text(summary(report, facts))]])
+  const all = new Map([['report.md', await text(summary(report, facts, readHistory()))]])
   for (const state of facts) all.set(`states/${state.id}.md`, await text(statePage(state, report)))
   return all
 }
@@ -420,6 +457,8 @@ if (import.meta.main) {
     await format(JSON.stringify(report), { parser: 'json', printWidth: 108 }),
   )
   mkdirSync(join(FOLDER, 'states'), { recursive: true })
+  await writeLedger()
+  // The report shows the history, which the ledger writes.
   const all = await pages(report)
   for (const [path, markdown] of all) writeFileSync(join(FOLDER, path), markdown)
   console.log(

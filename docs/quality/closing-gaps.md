@@ -1,0 +1,78 @@
+# Closing a standards gap
+
+How one line of [the ledger](state-alignment.md#the-ledger) becomes a standard that is covered in full. Every team that works on [M19 or M20](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1516) does it this way. The skill `close-standards-gap` walks an agent through the same steps.
+
+## The loop
+
+| Step        | Who                                           | What                                                                                                     | Done when                                                         |
+| ----------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 1. List     | Content                                       | `npm run standards:gaps -- tx math 4 --missing`                                                          | You have every open line and what each course lacks               |
+| 2. Choose   | Content                                       | The smallest change that closes the most lines ([below](#the-smallest-change))                           | Each line has a course and a place, or a reason why not           |
+| 3. Write    | Content                                       | Teach, practice and test what is missing                                                                 | `npm run content:check`, `content:lint` and the course tests pass |
+| 4. Review   | A session that did not write it               | [Content review](content-review.md#after-a-change) of what changed                                       | The fingerprint in the review is the new one                      |
+| 5. Evaluate | Four roles that neither wrote nor reviewed it | [The evaluation](state-alignment.md#after-a-correction) of the changed courses, once for the whole group | The result in `courses/` fits the course as it is now             |
+| 6. Count    | The session that evaluated                    | `node scripts/build-coverage.ts`, then `node scripts/build-state-report.ts`                              | The line is `full`, and `npm test` passes                         |
+
+Between steps 3 and 5 the standards of a changed course are `waiting`, and the counts are lower. So change all courses of one list together, and evaluate them together.
+
+## The smallest change
+
+Look at the status of the line, then take the first row that fits.
+
+| Status       | First look                                        | Then                                                                                                                                              |
+| ------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `waiting`    | Is an evaluation already planned?                 | Ask for one. Write nothing                                                                                                                        |
+| `deepen`     | Which course lacks the least? `--missing` says it | Add exactly that to this one course. Nearly always it is a practice item or a test item, and seldom a new lesson                                  |
+| `no-course`  | Does a course teach the standards next to it?     | A new lesson there. A new course only when several such lines belong together                                                                     |
+| `state-adds` | Is it a general skill, or about the state?        | A general skill goes into the course that covers the shared standard. What is about the state goes into a [supplement](#what-only-one-state-asks) |
+| `both`       | The same as `deepen` and `state-adds`             | Do both in one change                                                                                                                             |
+| `state-only` | The same question                                 | The same answer                                                                                                                                   |
+| `unlinked`   | Can the document of the state be read?            | Two readers, by [the guide](state-alignment.md#reading-for-the-ledger)                                                                            |
+
+One course has to cover all of a standard. Two halves in two courses stay `part`.
+
+Take lines from the top of `gaps/work.json` first when the goal is all states. Take the list of the state when the goal is one state.
+
+## What "covered in full" takes
+
+An evaluator splits the standard into the things it asks for. For **each** of them, for **every** learner:
+
+1. **Taught** in a lesson, before it is asked. An explanation after an answer does not count.
+2. **Practiced** with feedback, in a lesson or a lab. An item in `others`, which only some learners get, does not count.
+3. **Tested** in the assessment, in the learner's own answer. Where the standard says explain or justify, the learner has to find the reason.
+
+The gaps found in December 2026 were nearly all of these kinds:
+
+| What was missing                                                 | What closes it                                                                                     |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Practice only in `others`, the items that only some learners get | Make the item one that everybody gets, or add one                                                  |
+| The test asks the result, never the reason                       | An item in which the learner chooses the reason, the picture or the equation that shows why        |
+| The test stays in the easy range, such as multiples of 10        | One practice item and one test item at the full range of the standard                              |
+| One of several named things left out, such as pounds and ounces  | Teach it in one step, practice it, test it                                                         |
+| Drawing or making something is only described                    | A `set`, `place` or `mark` step in the lab where the learner does it and the app checks the result |
+| Only the harder direction, or only the easier one                | The other direction, in practice and in the test                                                   |
+
+## Naming standards
+
+- Name a standard in `course.json` only when the course teaches **and** tests all of it. Otherwise leave it off, and the evaluator records it under `alsoTeaches`.
+- What several states ask and no shared set has is a [target](state-alignment.md#our-own-targets): `{ "framework": "target", "code": "math/order-decimals" }`. What one state alone asks has the state's code: `{ "framework": "state.tx.math", "code": "111.6.b.10.B" }`.
+- Read the standard at its source, not only our note in the ledger. The note is a few words long. Never copy the text into the repository.
+
+## What only one state asks
+
+- **A general skill** that happens to be in one state's list, such as profit in Texas, is good for every learner. It goes into a normal course, which names the state's code.
+- **About the state itself**, such as its history, constitution or rivers, goes into a supplement that only learners of that state see. Supplements are not built yet ([#1560](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1560)). Until then, leave these lines open and say so.
+
+## Rules that always hold
+
+- Nobody reviews or evaluates what they wrote, and nobody reviews and evaluates the same change.
+- A change never makes a course easier to pass. Added test items are counted in the pass rule.
+- Sources, reuse and reading level follow [the authoring guide](../content/authoring.md). OpenStax and other pages that bar AI use are never opened.
+- Any change to a safety text, a hazard or a safe setting of a trades course needs the owner's sign-off again. Leave such a line open and list it, rather than wait with the others.
+- What needs another person to judge is a [helper task](state-alignment.md#standards-that-need-another-person). The app cannot show one yet ([#1558](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1558)), so such lines stay open.
+- What needs equipment that no lab has is an issue for Environments. Go on with the other lines.
+- A line that cannot be closed gets a reason on the issue. No line disappears.
+
+## What goes on the issue at the end
+
+The list before and after, by status. For each line that is still open, the reason. How many agent sessions each step took, and what went wrong, so that the next team does not repeat it.

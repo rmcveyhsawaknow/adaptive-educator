@@ -908,14 +908,14 @@ After an assessment, the learner can look over a practical task. Each step that 
 | A hazard stopped the learner at this step | "This does not count because of a danger", with the `name` and `teaching` of the hazard. A critical one comes first |
 | A safety rule of the room did | "This does not count, because something here was not safe." |
 | The step has `stays`, was right at its turn, and is not so at the end | "This was right, but something you did later undid it." For a setting, the `feedback` follows, because it says which value is right |
-| Only something in `given` was missing, and still is | The `feedback` of that |
+| Only something in `given` was missing, and still is | The `feedback` of that. A test for a later step does not count as a try of one that went wrong before |
 | Anything else | The `feedback` of the step |
 
 So the `feedback` of a step does not have to cover dangers and later changes. It has to be true when nobody did the step, and when somebody did it wrong.
 
 ## Levers and triggers
 
-The trigger of the plasma cutter, the lever of the gas cutting set, the lever of the drill press and the table of the mill are let go after their work. A `set` step that asks for the press counts when the learner has pressed, also when they let go before they look or go on. One press counts for one step. A step that asks to let go counts only while the control is let go.
+The trigger of the plasma cutter, the lever of the gas cutting set, the lever of the drill press and the table of the mill are let go after their work. A `set` step that asks for the press counts when the learner has pressed, also when they let go before they look or go on. One press counts for one step. A step that asks to let go counts only while the control is let go. In a practical task, the settings of the same machine that were right during the press have served and may be changed afterwards, such as the clamps of the mill. This also holds for a press that no step asks for, such as the lever of a drill press that runs. A setting with `stays` still has to be right at the end.
 
 For new equipment, add `momentary: true` to such a control. Leave it out for a valve, a guard or anything else that has to stay as it was set.
 

@@ -6,26 +6,26 @@ Department of education: [Alabama State Department of Education](https://www.ala
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 17 + 75 of 123  | 17 + 75 of 123   |
-| Math           | 3-5    | 32 + 87 of 139  | 32 + 87 of 139   |
-| Math           | 6-8    | 36 + 143 of 314 | 36 + 143 of 314  |
-| Math           | 9-12   | 22 + 132 of 352 | 22 + 132 of 352  |
-| English        | K-2    | 9 + 64 of 356   | 9 + 64 of 356    |
-| English        | 3-5    | 28 + 119 of 279 | 28 + 119 of 279  |
-| English        | 6-8    | 1 + 66 of 148   | 1 + 66 of 148    |
-| English        | 9-12   | 8 + 56 of 161   | 8 + 56 of 161    |
-| Science        | K-2    | 6 + 22 of 31    | 6 + 22 of 31     |
-| Science        | 3-5    | 13 + 28 of 47   | 13 + 28 of 47    |
-| Science        | 6-8    | 12 + 37 of 78   | 12 + 37 of 78    |
-| Science        | 9-12   | 10 + 57 of 242  | 10 + 57 of 242   |
-| Social studies | K-2    | 5 + 27 of 67    | 5 + 27 of 67     |
-| Social studies | 3-5    | 0 + 18 of 129   | 0 + 18 of 129    |
-| Social studies | 6-8    | 0 + 42 of 202   | 0 + 42 of 202    |
-| Social studies | 9-12   | 4 + 63 of 611   | 4 + 63 of 611    |
+| Subject        | Grades | Today            | With all courses |
+| -------------- | ------ | ---------------- | ---------------- |
+| Math           | K-2    | 28 + 90 of 123   | 28 + 90 of 123   |
+| Math           | 3-5    | 58 + 80 of 139   | 58 + 80 of 139   |
+| Math           | 6-8    | 130 + 175 of 314 | 130 + 175 of 314 |
+| Math           | 9-12   | 43 + 184 of 352  | 43 + 184 of 352  |
+| English        | K-2    | 29 + 221 of 356  | 29 + 221 of 356  |
+| English        | 3-5    | 53 + 184 of 279  | 53 + 184 of 279  |
+| English        | 6-8    | 5 + 90 of 148    | 5 + 90 of 148    |
+| English        | 9-12   | 11 + 104 of 161  | 11 + 104 of 161  |
+| Science        | K-2    | 8 + 21 of 31     | 8 + 21 of 31     |
+| Science        | 3-5    | 22 + 21 of 47    | 22 + 21 of 47    |
+| Science        | 6-8    | 18 + 51 of 78    | 18 + 51 of 78    |
+| Science        | 9-12   | 19 + 140 of 242  | 19 + 140 of 242  |
+| Social studies | K-2    | 6 + 30 of 67     | 6 + 30 of 67     |
+| Social studies | 3-5    | 0 + 38 of 129    | 0 + 38 of 129    |
+| Social studies | 6-8    | 1 + 72 of 202    | 1 + 72 of 202    |
+| Social studies | 9-12   | 6 + 147 of 611   | 6 + 147 of 611   |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of Alabama. What they found stands in the result of each course.
 

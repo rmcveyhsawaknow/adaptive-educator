@@ -83,6 +83,38 @@ A standard is judged for this course alone. Several courses can cover it togethe
 
 Do not copy the text of a standard into a result. [The standards map](../content/standards.md) says what may be quoted.
 
+### Standards that need another person
+
+Some standards ask for something a browser cannot judge, such as speaking to a group or writing a long text. The app has no server and keeps no recordings ([privacy](../privacy.md)). Such a standard can be covered **with a helper**: the course teaches and practices it, and ends in a task that a person near the learner checks against a list.
+
+Only these kinds may use a helper task:
+
+| Kind                                                                                   | Examples in the shared standards             |
+| -------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Speaking and listening to other people                                                 | `SL.*.1`, `SL.*.4`, `SL.*.6`                 |
+| A text of the learner's own that is longer than an answer, with planning and revising  | `W.*.1` to `W.*.6`, `W.*.10`                 |
+| Reading aloud                                                                          | `RF.*.4`                                     |
+| Making or trying something with real materials, where the doing itself is the standard | `NGSS` engineering design with a built model |
+| Working or deciding together, or acting in a community                                 | `D4.6` to `D4.8`                             |
+
+A standard that the app can test itself may not use one. "It would be easier" is no reason. When only a part of a standard needs a person, the app tests the rest, and the helper task holds only that part.
+
+A helper task must have:
+
+1. **What to do**, in steps the learner can follow, with the time and the things it takes.
+2. **What the helper looks for:** three to six things that can be seen or heard, each a yes or no. "Good job" or "speaks well" is not one. Together they hold everything the standard asks for that the app has not tested.
+3. **What counts as done:** all points, or which ones. A point that is missing leads back to a named step of the course.
+4. **Who can help**, in words for the age: "Ask a grown-up you know well, a teacher or someone in your class." For young children it is a grown-up they already know. The task never asks for a stranger, a message, a recording or a name.
+
+The reviewer of curriculum records such a standard as `full` with `"helper": true` and names the task under `tested`. The count shows it in its own column, next to what is covered in the app alone.
+
+Two examples:
+
+- **Speaking, `SL.4.4`** (telling about a topic in an order that makes sense, with facts and details that fit, clearly and at a pace others can follow). The lesson shows two talks and asks which order works. The learner puts cards for their own talk in order, and the app checks that each fact belongs to the topic. Then the helper task: give the talk in two minutes. The helper ticks: said what the talk is about at the start; gave at least three facts; every fact was about the topic; the helper could follow every sentence without asking to repeat. Three of four, with the last one among them, is done. An app question alone, such as "Which talk is in a good order?", would be `part`.
+- **Writing, `W.4.1`** (an opinion with reasons, grouped and linked, and an ending). The app tests what can be chosen: which reason supports the opinion, which linking word fits, which ending belongs. The learner then writes a text on paper or in the app, where it stays on the device. The helper ticks: the first sentences say the opinion; there are at least two reasons; each reason has a fact or an example; a word such as "because" or "for example" links them; the ending comes back to the opinion. All five are needed, because each is named in the standard.
+
+The app cannot yet show such a task ([#1558](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1558)). Until it can, a course that lacks only this stays `part`.
+
 ## From a course to a state
 
 Ratings are not repeated for 51 places. A script joins the coverage of each code with the link between that code and the state's own standard (#350):
@@ -113,21 +145,115 @@ A practical course often names few coded standards. Compare it with the state's 
 - Every link rests on the document named under `documents` and on that rule. Learning Commons lists skills for math in 48 places and for English in kindergarten to grade 2 in 12 places. All other links rest on the wording alone.
 - Many English, science and social studies standards of states with their own wording are still "not checked". The reviewer of curriculum reads those that a course names, together with the course.
 - Computer science, arts and practical skills have no open data, so they are "not checked" everywhere until a reviewer reads them.
-- `standards` counts what the state asks for in each grade. `total` is higher than the number of codes where a state uses one code for several standards, as Maine does in social studies. `repeated` lists those codes.
-- Two reviewers who did not write the script judged 566 links from all 51 places in December 2026. 12 claimed too much and 158 claimed too little. The script was corrected for the patterns they found, and links after the correction have not been judged again. Five of the 12 are still there: three "same" that should be "partly", because Learning Commons lists the same skills for both (Arkansas HSN.CN.A.1, Oklahoma HSN.CN.A.2, West Virginia 7.SP.C.8.c), and two "partly" that name a standard with little in common (Mississippi WHST.11-12.1.a, Wyoming 4.NF.C.7).
-- They found 84 of 88 standards in the official documents of 40 places. Arizona, Kentucky, Maine, Michigan, New York, Virginia and Nevada could not be compared, because their sites could not be read.
+- `standards` counts what the state asks for in each grade. `total` is higher than the number of codes where a state uses one code for several standards. `repeated` lists those codes.
+- The open data marks some standards as headings, gives some no code, or uses one code again below every heading. `NOT_HEADINGS` and `codeOf` in the script put that right for California, Georgia, Maine, Michigan, Mississippi, North Dakota and Texas. A code of Maine such as `6-8 Geography 1 F2` is made of the state's own headings and numbers, so a person finds it in the document.
+- Practices that a state lists once for all grades, such as "make sense of problems", are not counted, in any state. The indicators of West Virginia for social studies are practices of this kind.
+- Wyoming science has 87 standards. That is the whole list: we compared it with the state's document in December 2026.
+- Two reviewers who did not write the script judged 566 links from all 51 places in December 2026. 12 claimed too much and 158 claimed too little. The script was corrected for the patterns they found, and links after the correction have not been judged again. The five that were left are corrected in the readings for the ledger.
+- The reviewers found 84 of 88 standards in the official documents of 40 places. Arizona, Kentucky, Maine, Michigan, New York, Virginia and Nevada could not be compared, because their sites could not be read. Their pages in the app say so (`UNPROVEN` in `scripts/build-coverage.ts`). The science document of Arizona was not found on a page we may read, so the page counts none, while the ledger holds the 173 standards of the open data.
 
-For some subjects the linked document is not the newest one in our [state facts](../content/states.md), because a new one has been adopted since or takes effect later: Idaho and Indiana social studies, Indiana, Louisiana, North Carolina, South Dakota and Utah math, Louisiana, Montana, North Carolina, Ohio, Oregon and Tennessee English, Oklahoma, Ohio and Tennessee social studies, and Florida, Virginia and Washington science. Washington math and English still link to the Common Core. In the other direction, Maryland and Minnesota math, Kentucky English and Oklahoma science already link to the new document. Say in the report which document was used.
+#### Documents that start later
+
+The count uses the document that a state teaches from this school year. In four subjects the state has moved on and the open data has not: Idaho, Indiana and Oklahoma social studies, and the added science courses of Virginia. Their pages say so (`OLDER` in `scripts/build-coverage.ts`, with the reason).
+
+These start later. Whoever writes for one of these states works from the new document, because the old one will be gone when the course is done. [#1637](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1637) changes the count over.
+
+| Starts in | Already in the open data (1.18.0) | Not there yet |
+| --- | --- | --- |
+| 2027-28 | Louisiana math and English, Montana English, North Carolina English, Ohio English and social studies to grade 8, South Dakota math, Washington math and English | Indiana math, Tennessee social studies |
+| 2028-29 | Oregon English | North Carolina math, Washington science |
+| 2029-30 | | Florida science, Tennessee English |
+| Not set | | Utah math |
+
+Maryland and Minnesota math and Kentucky English already link to the document that starts later, because the open data has made the change.
 
 ### What a reviewer reads
 
-For the standards that a group of courses names, a reviewer reads the links the script left open. The results are in `docs/quality/state-alignment/read/<group>.json`: for each state, set and code a level and the state's codes. Here `none` is allowed, because somebody read the state's list and found nothing that fits. A pair that is in neither place is "not checked", for example where the open data has only headings (Kansas and Maine social studies, Wisconsin science). For math and English the reader got the likeliest standards and not the whole list, so a `none` there is weaker. The script wins where both have a link.
+For the standards that a group of courses names, a reviewer reads the links the script left open. The results are in `docs/quality/state-alignment/read/<group>.json`: for each state, set and code a level and the state's codes. Here `none` is allowed, because somebody read the state's list and found nothing that fits. A pair that is in neither place is "not checked". For math and English the reader got the likeliest standards and not the whole list, so a `none` there is weaker. The script wins where both have a link.
+
+### Reading for the ledger
+
+The way to 100 percent needs an answer for every standard, and not only for those a course names ([#1516](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1516)). These answers are kept by the state's own code in `docs/quality/state-alignment/read/states/<state>.json`:
+
+| Answer                                  | Meaning                                                                                                                                                       |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `{ "same": ["4.NF.A.1", "4.NF.A.2"] }`  | These together ask for everything the state asks here. All of them have to be covered. A state that asks for less than the shared standard counts as the same |
+| `{ "part": ["4.NF.A.1"], "adds": "…" }` | These ask for some of it. `adds` says what the state wants besides                                                                                            |
+| `{ "only": "…" }`                       | Nothing of ours fits. The text says what the state asks for                                                                                                   |
+
+- The names are codes of the four shared sets, of any subject, or [targets](#our-own-targets) such as `math/double-in-the-head`.
+- `adds` and `only` are in our own words, never the text of the standard.
+- Where a standard has an answer here, only that counts, over the script and over the older readings. For a code that stands for several standards, the answer is about all of them, so it is not `repeated` any more.
+
+How a round of reading goes:
+
+1. Two readers judge every standard on its own, without seeing each other's answers. Different texts are read once, also when several states use them.
+2. Where they disagree about the level, a lead who has read neither decides. When the lead cannot tell, the weaker answer stands. Where both see the same level but name other codes, all codes of both count for `same`, and the shorter list for `part`.
+3. [The sample](#the-sample-of-each-round) is judged before the answers are merged.
+
+In December 2026 the two readers disagreed about the level in 7 of 100 cases in math, 10 in English, 12 in science and 13 in social studies. The sample held 4,901 links. By at least one of the two reviewers, 93 claimed too much (1.9 in 100). A second round read 947 texts: standards of seven states that had never been counted, and Wisconsin science, which had been read by its headings only. Of a first sample of 164 links, 5 claimed too much, so two reviewers judged all 773 of them: 14 did (1.8 in 100), and they are corrected. All readers were AI agents. No teacher has checked the answers yet ([#359](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/359)).
+
+### The sample of each round
+
+A link that claims too much makes a state look more covered than it is. So two reviewers who took no part in the round judge a random sample: at least 30 links (`same` or `part`) for each state and subject, or all of them where there are fewer.
+
+- **Too much:** a learner who passes a fair test on the linked standards, plus what `adds` says, would still lack something the state clearly asks. One of the two reviewers is enough for a link to count here, and it is corrected.
+- **Too little:** the state asks for no more than the linked standards. It is corrected when both say so, and does not stop the round.
+- At most 2 in 100 links of the round may claim too much. Above that, the round is read again for the pattern that was found, and sampled again.
+
+The results are in `docs/quality/state-alignment/read/checks.json`, one entry for each round with the date that the readings carry in `read`. `npm test` fails when a round has no sample or too many wrong links.
+
+### Our own targets
+
+When at least two states ask for the same thing and no shared standard holds it, it gets a target in `content/standards/targets/<subject>.json`: an id, a sentence in our own words and the grades. The readings of the states point to it, so one lesson on the target closes it in all of them. Search the list before you add one.
+
+A course names a target as `{ "framework": "target", "code": "math/double-in-the-head" }`. What only one state asks for is named by the state's code: `{ "framework": "state.tx.math", "code": "111.6.b.2.A" }`. The evaluation uses the same names. `npm run content:check` refuses a code that does not exist.
 
 ### The numbers for each state
 
 `node scripts/build-coverage.ts` joins the evaluations with the links and writes `content/standards/coverage/<state>.json` for the page about the states ([fields](../content/states.md)). Run it after an evaluation is added and after a course is published. It uses only published courses whose evaluation fits the course as it is now, and no results of the trial. A code that a state uses for several standards counts as partly covered at most.
 
 To add a new version, download `nodes.jsonl` and `relationships.jsonl` from Learning Commons and run `node scripts/build-crosswalk.ts <folder>`.
+
+## What counts toward 100 percent
+
+The goal is that every state reaches 100 percent. The number means something only when nobody can move it by leaving things out.
+
+- **Counted:** every standard for math, English, science and social studies, kindergarten to grade 12, in the document that the state uses this school year. Electives in the same document count too.
+- **Not counted yet:** other subjects, such as computing, arts, health and physical education ([#1535](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1535)).
+- **Leaving the count:** a standard leaves only with a written reason in `docs/quality/state-alignment/out.json`, by state, subject and code. The page of the state shows the reason. "The state withdrew it" is one. "It is hard to teach in an app" is not.
+- **Covered** is the sum of covered in the app alone and covered [with a helper](#standards-that-need-another-person). Both are always shown.
+- 100 percent is our own count, made by AI reviewers. No state has approved it.
+
+### The ledger
+
+`npm run standards:gaps` writes [one page for all states](state-alignment/gaps.md) and a list for each state in `docs/quality/state-alignment/gaps/`. It uses the same evaluations and links as the counts on the page. Every standard has exactly one status:
+
+| Status        | Meaning                                                                   | What closes it                         |
+| ------------- | ------------------------------------------------------------------------- | -------------------------------------- |
+| `full`        | Covered in the app alone                                                  | Nothing. Keep it                       |
+| `full-helper` | Covered with a helper task                                                | Nothing. Keep it                       |
+| `deepen`      | A course names the shared standard behind it and covers it in part        | Deepen that course                     |
+| `state-adds`  | The course is complete, but the state asks for more                       | Teach what the state adds              |
+| `both`        | The course covers a part, and the state asks for more                     | Both                                   |
+| `no-course`   | Linked to a shared standard that no published course teaches              | A new lesson or course                 |
+| `unlinked`    | Nobody has read and linked it yet                                         | Two readers                            |
+| `state-only`  | Read, and only this state asks for it                                     | Content for this state                 |
+| `repeated`    | The state uses the code for several standards, and one of them is covered | A reader who says what all of them ask |
+| `waiting`     | Was covered, and the course was changed since                             | A new evaluation of the course         |
+| `out`         | Left the count                                                            | The reason stands beside it            |
+
+- Of several links, the one with the least work left decides.
+- `npm run standards:gaps -- tx math 4` prints the open standards of Texas for grade 4 math, with the courses behind them. Leave out the grade or the subject for more. Add `--missing` to see what each course lacks. [Closing a standards gap](closing-gaps.md) says how a line gets closed.
+- `docs/quality/state-alignment/gaps/work.json` turns the list around: for each shared standard, how many state standards it would cover at once and in how many states. Take the top of that list first.
+
+### A count may not drop unnoticed
+
+`docs/quality/state-alignment/history.json` keeps the counts of every state for each day on which one changed, and [the report](state-alignment/report.md#the-way-so-far) shows them. The scripts compare the new counts with the last line:
+
+- When a course was changed and lost its evaluation, its standards are `waiting`, and the script writes the name of the course as the reason.
+- For any other drop, such as a link that claimed too much or a state with new standards, the script stops and asks. Give the reason in one sentence with the issue: `npm run standards:gaps -- --why "…"`, then run `node scripts/build-state-report.ts` again.
+- `npm test` fails when a drop has no reason, or when the last line is not the ledger.
 
 ## When roles disagree
 
@@ -165,7 +291,7 @@ A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-stri
 | `guide`                 | The date of this page. `trial` stood for the two results made with its first draft                                                                |
 | `reviewers`             | For each role, `ai` or `person`, and the date                                                                                                     |
 | `ratings`               | Question, rating, evidence with places, and what to improve                                                                                       |
-| `coverage`              | Code, `full`, `part` or `none`, where it is taught, practiced and tested, and what is missing                                                     |
+| `coverage`              | Code, `full`, `part` or `none`, where it is taught, practiced and tested, and what is missing. `helper` when a person has to check it             |
 | `alsoTeaches`           | The answer to `C3`                                                                                                                                |
 | `tests`, `notCompared`  | The state tests that were compared, and those that could not be, each with an official link                                                       |
 | `mistakes`              | Place, what is wrong, how it shows, and the level                                                                                                 |
@@ -181,6 +307,8 @@ node scripts/build-coverage.ts
 node scripts/build-state-report.ts
 ```
 
+The second one also writes [the ledger](#the-ledger).
+
 `npm test` fails when the pages do not say what the data says.
 
 ## The yearly check
@@ -190,8 +318,8 @@ States change standards, tests and rules for graduation every year, most of them
 1. Run `npm run content:old -- --links`. It lists the facts that are older than a year or will be in two months, and opens every link once. That takes a few minutes. Without `-- --links` it only looks at the dates.
 2. Links it calls **gone** need a new address. Links it **could not check** answered with an error or refused a script. Open them by hand.
 3. Read the official page of each old fact again, by the rules in [Facts about each state](../content/states.md). Correct what changed, and set `checked` to the day you read it, also when nothing changed. Never change a date without reading the page.
-4. When a state has new standards, list both versions, with `until` on the old one. The courses are still compared with the old one until step 5 is done. Add the state and subject to `OLDER` in `scripts/build-coverage.ts`, so that the page says so, and take them out after step 5.
-5. For new standards of a state, get the new version of the open data and run `node scripts/build-crosswalk.ts <folder>` ([where the links come from](#where-the-links-come-from)).
+4. When a state has new standards, list both versions, with `until` on the old one. The courses are still compared with the old one until step 5 is done. When its school year has begun and step 5 cannot be done yet, add the state and subject with the reason to `OLDER` in `scripts/build-coverage.ts`, so that the page says so.
+5. In the summer before a new document starts ([list](#documents-that-start-later)), get the new version of the open data and run `node scripts/build-crosswalk.ts <folder>` ([where the links come from](#where-the-links-come-from)).
 6. Run `node scripts/build-coverage.ts` and `node scripts/build-state-report.ts`, also when only dates changed. Then run `npm run content:check` and `npm test`, and open State standards for one state that changed.
 
 State standards shows a notice for each state with facts older than a year. It goes away when they have been read again.

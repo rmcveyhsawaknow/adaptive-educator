@@ -1,5 +1,5 @@
 import './standards.css'
-import { button, card, el, note, type Child } from '../../ui'
+import { button, card, el, note, reach, type Child } from '../../ui'
 import type { StandardsCount } from '../../schema/content-index.ts'
 import { STATES } from '../../schema/state-names.ts'
 import { openContribute, openReviewOffer } from '../feedback.ts'
@@ -25,10 +25,19 @@ const FRAMEWORKS: [area: string, names: string][] = [
 ]
 
 const count = (value: StandardsCount | null | undefined) =>
-  value ? `${value[0]} + ${value[1]} of ${value[2]}` : 'Not compared'
+  value
+    ? [
+        reach({ full: value[0], helper: value[3], part: value[1], total: value[2] }),
+        `${value[0]} + ${value[1]} of ${value[2]}${value[3] ? `, and ${value[3]} with a helper` : ''}`,
+      ]
+    : ['Not compared']
 
 /** A table that scrolls by itself on a small screen, also with the keyboard. */
-function table(caption: string, head: string[], rows: [first: Child, ...rest: string[]][]): HTMLElement {
+function table(
+  caption: string,
+  head: string[],
+  rows: [first: Child, ...rest: (string | Child[])[]][],
+): HTMLElement {
   return el(
     'div',
     { class: 'standards-scroll', role: 'region', 'aria-label': caption, tabindex: 0 },
@@ -41,7 +50,12 @@ function table(caption: string, head: string[], rows: [first: Child, ...rest: st
         'tbody',
         {},
         ...rows.map(([first, ...rest]) =>
-          el('tr', {}, el('th', { scope: 'row' }, first), ...rest.map((cell) => el('td', {}, cell))),
+          el(
+            'tr',
+            {},
+            el('th', { scope: 'row' }, first),
+            ...rest.map((cell) => el('td', {}, ...[cell].flat())),
+          ),
         ),
       ),
     ),
@@ -119,6 +133,8 @@ export const standards: ShowScreen = async ({ content, learner }) => {
         'Four AI reviewers judged each course: a subject expert, a teacher, a reviewer of standards and a test specialist. These are roles. None of them is a licensed teacher.',
         'We read each state’s own pages for its standards, tests and graduation rules. Each fact has its source and date.',
         'A standard counts as covered in full only when a course teaches it, lets learners practice it and tests it.',
+        'We count every standard for math, English, science and social studies, from kindergarten to grade 12, in the document each state uses. A standard may leave the count only for a reason that we show, such as “the state withdrew it”.',
+        'Some standards need another person, such as giving a talk. They count only when a course teaches them and ends in a task that a helper checks against a list. We count these separately. No course has such a task yet.',
         'When a course changes, it no longer counts until it is compared again.',
       ),
       words(onGitHub('state-alignment.md', 'Read the full method (on GitHub)')),
@@ -143,7 +159,7 @@ export const standards: ShowScreen = async ({ content, learner }) => {
 
       el('h2', {}, 'Every state'),
       words(
-        'The first number counts standards covered in full, the second those covered in part. The rest is not covered or was not checked. A state’s name opens its full page on GitHub.',
+        'The first number counts standards covered in full, the second those covered in part. The rest is not covered or was not checked. The bar shows the same: solid for covered in full, striped for in part, and empty for what is left on the way to every standard. A state’s name opens its full page on GitHub.',
       ),
       table(
         'Standards covered by our courses, by state and subject',

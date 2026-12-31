@@ -63,6 +63,31 @@ export function progress(
   )
 }
 
+export interface Reach {
+  /** Done in full. */
+  full: number
+  /** Done with another person. */
+  helper?: number
+  /** Done in part. */
+  part: number
+  total: number
+}
+
+/** The way to all of something, in three parts. The numbers must stand beside it in words, which screen readers read. */
+export function reach({ full, helper = 0, part, total }: Reach): HTMLElement {
+  const piece = (name: string, value: number) =>
+    value > 0 && el('span', { class: name, style: `flex-grow: ${value}` })
+  const rest = Math.max(0, total - full - helper - part)
+  return el(
+    'div',
+    { class: 'reach', 'aria-hidden': 'true' },
+    piece('full', full),
+    piece('helper', helper),
+    piece('part', part),
+    piece('rest', rest),
+  )
+}
+
 export interface Estimate {
   /** All three run from 0 to 1. `low` and `high` are the range the true value is likely in. */
   low: number

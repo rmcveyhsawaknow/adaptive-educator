@@ -17,7 +17,7 @@ describe('the counts by grade band', () => {
     missing: [],
   })
 
-  test('add up the grades of a band, and leave out what reaches beyond it', () => {
+  test('add up the grades of a band, and count what reaches beyond it by itself', () => {
     const math = [
       entry([3], 1, 2, 10),
       entry([4, 5], 2, 0, 5),
@@ -25,7 +25,7 @@ describe('the counts by grade band', () => {
       entry([9, 10, 11, 12], 0, 1, 3),
     ]
     expect(countsOf({ id: 'tx', compared: '2026-12-29', subjects: { math } })).toEqual({
-      math: { '3-5': [3, 2, 15], '9-12': [0, 1, 3] },
+      math: { '3-5': [3, 2, 15], '9-12': [0, 1, 3], 'More than one band': [4, 4, 8] },
     })
   })
 

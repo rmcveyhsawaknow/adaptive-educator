@@ -1,9 +1,20 @@
 import './states.css'
-import { button, card, el, icon, loading, note, uniqueId, type Child, type IconName } from '../../../ui'
+import {
+  button,
+  card,
+  el,
+  icon,
+  loading,
+  note,
+  reach,
+  uniqueId,
+  type Child,
+  type IconName,
+} from '../../../ui'
 import { STATE_SUBJECTS, STATES, type StateCode, type StateSubject } from '../../../schema/state-names.ts'
 import type { StateFacts } from '../../../schema/states.ts'
 import type { CoverageCount, StateCoverage, StateList } from '../../../schema/content-index.ts'
-import { OldVersionError } from '../../content.ts'
+import { OldVersionError, type Content } from '../../content.ts'
 import { hrefTo } from '../../router.ts'
 import type { ShowScreen } from '../../screen.ts'
 import {
@@ -22,6 +33,7 @@ import {
   gradesNotCompared,
   groupTests,
   isOld,
+  leftFor,
   oldestDay,
   listed,
   endOfTest,
@@ -76,6 +88,11 @@ const wordOf = (entries: readonly CoverageCount[], complete = true) => {
   const word = coverageWord(sumCoverage(entries), complete)
   return el('span', { class: 'state-word' }, icon(WORD_ICONS[word]), COVERAGE_WORDS[word])
 }
+/** The way to everything a state asks for. The words below it carry the same numbers. */
+const reachOf = (entries: readonly CoverageCount[]) => {
+  const { total, covered, helper, part } = sumCoverage(entries)
+  return total > 0 && reach({ full: covered, helper, part, total })
+}
 const fitting = (entries: readonly CoverageCount[] | undefined, grades: GradeChoice) =>
   (entries ?? []).filter((entry) => fitsGrades(entry.grades, grades))
 
@@ -94,7 +111,12 @@ function coveragePart(entries: readonly CoverageCount[]): Child[] {
         el('h4', {}, capital(gradesInWords(entry.grades))),
         wordOf([entry]),
         el('p', {}, coverageInWords(sumCoverage([entry]))),
-        entry.missing.length > 0 && el('p', {}, `Not covered yet: ${entry.missing.join(', ')}`),
+        entry.missing.length > 0 &&
+          el(
+            'p',
+            {},
+            `Not covered yet: ${entry.missing.join(', ')}${entry.untaught ? `, and ${entry.untaught} more` : ''}`,
+          ),
         text(entry.note),
       ),
     ),
@@ -174,12 +196,23 @@ const whatWordsMean = () =>
       'Partly: some are not covered yet or not checked, or only part of a standard is taught.',
       'Not covered yet: we compared, and no course teaches it.',
       'Not checked: we do not know yet.',
+      'The bar runs to every standard the state has. The solid part is covered in full, the striped part in part, and the empty part is not covered or not checked. Upright bars mean covered with a helper.',
       'AI reviewers in four roles read the courses. They are not licensed teachers.',
     ]),
   )
 
 /** A heading that opens what is below it. On paper everything is open (states.css). */
 function opening(title: string, detail: string | Child[], ...content: Child[]): HTMLElement {
+  return openingWith(title, detail, content)
+}
+
+/** `onOpen` gets the empty panel each time a person opens it. */
+function openingWith(
+  title: string,
+  detail: string | Child[],
+  content: Child[],
+  onOpen?: (panel: HTMLElement) => void,
+): HTMLElement {
   const id = uniqueId('state')
   const panel = el('div', { id, class: 'state-panel closed' }, ...content)
   const handle = el(
@@ -191,6 +224,7 @@ function opening(title: string, detail: string | Child[], ...content: Child[]): 
   handle.addEventListener('click', () => {
     const closed = panel.classList.toggle('closed')
     handle.setAttribute('aria-expanded', String(!closed))
+    if (!closed) onOpen?.(panel)
   })
   return el(
     'div',
@@ -249,6 +283,7 @@ function subjectCard(
     coverage
       ? [
           wordOf(counts, left.length === 0),
+          reachOf(counts),
           small(coverageInWords(sumCoverage(counts))),
           counts.length > 0 && left.length > 0 && small(`Not compared yet: ${gradesInWords(left)}.`),
           counts.some(({ older }) => older) &&
@@ -347,7 +382,72 @@ function oldNote(facts: StateFacts): Child {
   )
 }
 
-const factsOf = (facts: StateFacts & { coverage?: StateCoverage }, grades: GradeChoice): Child[] => [
+const kept = (children: Child[]) => children.filter((child) => child != null && child !== false)
+
+/** What each subject still needs, grade by grade. It is loaded only when somebody opens it. */
+const whatIsLeft = ({ id, name }: StateFacts, grades: GradeChoice, content: Content) =>
+  openingWith(
+    'What is left',
+    `How many standards of ${name} are not covered in full, and what they need`,
+    // On paper every panel is open, so this can be read when nobody opened it before.
+    [el('p', {}, 'Open this part before you print, to have it on paper.')],
+    (panel) => {
+      panel.replaceChildren(loading('Loading what is left', 3))
+      void content
+        .standardsLeft()
+        .then((all) => {
+          const subjects = all[id] ?? {}
+          const parts = STATE_SUBJECTS.flatMap((subject): Child[] => {
+            const groups = subjects[subject]?.filter((group) => fitsGrades(group.grades, grades))
+            if (!groups?.length) return []
+            const { total, left, needs } = leftFor(groups, 'all', name)
+            return [
+              el('h4', {}, AREA_NAMES[subject]),
+              el('p', {}, left > 0 ? `${left} of ${total} are left:` : `All ${total} are covered.`),
+              bullets(needs),
+              groups.length > 1 &&
+                left > 0 &&
+                bullets(
+                  groups.map((group) => {
+                    const mine = leftFor([group], 'all', name)
+                    const words = capital(gradesInWords(group.grades))
+                    return mine.left > 0
+                      ? `${words}: ${mine.left} of ${mine.total} left. ${listed(mine.needs)}.`
+                      : `${words}: all ${mine.total} are covered.`
+                  }),
+                ),
+            ]
+          })
+          panel.replaceChildren(
+            ...(kept(
+              parts.length > 0
+                ? [
+                    ...parts,
+                    small(
+                      'States cut their standards into pieces of different size, so do not rank states by these numbers.',
+                    ),
+                  ]
+                : [el('p', {}, 'We have no count for these grades.')],
+            ) as Node[]),
+          )
+        })
+        .catch((error: unknown) => {
+          console.error(error)
+          panel.replaceChildren(
+            note(
+              'info',
+              'This list did not load. Check your connection, then close and open this part again.',
+            ),
+          )
+        })
+    },
+  )
+
+const factsOf = (
+  facts: StateFacts & { coverage?: StateCoverage },
+  grades: GradeChoice,
+  content: Content,
+): Child[] => [
   el('h2', {}, facts.name),
   oldNote(facts),
   !facts.coverage &&
@@ -375,7 +475,13 @@ const factsOf = (facts: StateFacts & { coverage?: StateCoverage }, grades: Grade
     ),
   !!facts.coverage && grades === 'all' && coverageTable(facts.coverage, facts),
   ...STATE_SUBJECTS.map((subject) => subjectCard(facts.name, subject, facts, grades, facts.coverage)),
+  !!facts.coverage && whatIsLeft(facts, grades, content),
   !!facts.coverage && whatWordsMean(),
+  !!facts.coverage?.unproven &&
+    note(
+      'info',
+      `Our list of the standards of ${facts.name} comes from a public data set. We could not open the state’s own documents to check it, so something may be missing.`,
+    ),
   !!facts.coverage &&
     small(
       `The oldest of these comparisons is from ${dayInWords(facts.coverage.compared)}.${isOld(facts.coverage.compared) ? ' Standards or courses may have changed since.' : ''}`,
@@ -465,7 +571,7 @@ export const states: ShowScreen = ({ content }) => {
           : []
       shown = code
       const children = facts
-        ? factsOf(facts, grades.select.value as GradeChoice)
+        ? factsOf(facts, grades.select.value as GradeChoice, content)
         : [el('h2', {}, name), note('info', `We have not read the pages of ${name} yet. Ask your school.`)]
       results.replaceChildren(...children.filter((child) => child != null && child !== false))
       for (const handle of handles()) if (open.includes(handle.textContent)) handle.click()

@@ -6,26 +6,27 @@ Department of education: [Florida Department of Education](https://www.fldoe.org
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 4 + 52 of 75    | 4 + 52 of 75     |
-| Math           | 3-5    | 11 + 67 of 109  | 11 + 67 of 109   |
-| Math           | 6-8    | 4 + 85 of 114   | 4 + 85 of 114    |
-| Math           | 9-12   | 10 + 110 of 337 | 10 + 110 of 337  |
-| English        | K-2    | 2 + 31 of 79    | 2 + 31 of 79     |
-| English        | 3-5    | 8 + 52 of 78    | 8 + 52 of 78     |
-| English        | 6-8    | 6 + 44 of 72    | 6 + 44 of 72     |
-| English        | 9-12   | 8 + 51 of 96    | 8 + 51 of 96     |
-| Science        | K-2    | 0 + 19 of 68    | 0 + 19 of 68     |
-| Science        | 3-5    | 1 + 28 of 111   | 1 + 28 of 111    |
-| Science        | 6-8    | 4 + 36 of 109   | 4 + 36 of 109    |
-| Science        | 9-12   | 9 + 48 of 210   | 9 + 48 of 210    |
-| Social studies | K-2    | 16 + 23 of 90   | 16 + 23 of 90    |
-| Social studies | 3-5    | 2 + 39 of 175   | 2 + 39 of 175    |
-| Social studies | 6-8    | 0 + 65 of 293   | 0 + 65 of 293    |
-| Social studies | 9-12   | 2 + 54 of 874   | 2 + 54 of 874    |
+| Subject        | Grades             | Today           | With all courses |
+| -------------- | ------------------ | --------------- | ---------------- |
+| Math           | K-2                | 13 + 60 of 75   | 13 + 60 of 75    |
+| Math           | 3-5                | 27 + 76 of 109  | 27 + 76 of 109   |
+| Math           | 6-8                | 49 + 59 of 114  | 49 + 59 of 114   |
+| Math           | 9-12               | 25 + 166 of 337 | 25 + 166 of 337  |
+| English        | K-2                | 4 + 41 of 79    | 4 + 41 of 79     |
+| English        | 3-5                | 12 + 55 of 78   | 12 + 55 of 78    |
+| English        | 6-8                | 10 + 40 of 72   | 10 + 40 of 72    |
+| English        | 9-12               | 9 + 66 of 96    | 9 + 66 of 96     |
+| English        | More than one band | 0 + 3 of 4      | 0 + 3 of 4       |
+| Science        | K-2                | 1 + 28 of 68    | 1 + 28 of 68     |
+| Science        | 3-5                | 4 + 47 of 111   | 4 + 47 of 111    |
+| Science        | 6-8                | 5 + 48 of 109   | 5 + 48 of 109    |
+| Science        | 9-12               | 12 + 84 of 210  | 12 + 84 of 210   |
+| Social studies | K-2                | 16 + 27 of 90   | 16 + 27 of 90    |
+| Social studies | 3-5                | 3 + 57 of 175   | 3 + 57 of 175    |
+| Social studies | 6-8                | 2 + 88 of 293   | 2 + 88 of 293    |
+| Social studies | 9-12               | 3 + 162 of 874  | 3 + 162 of 874   |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Florida itself.
 

@@ -6,26 +6,26 @@ Department of education: [Wisconsin Department of Public Instruction](https://dp
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 20 + 50 of 72   | 20 + 50 of 72    |
-| Math           | 3-5    | 32 + 46 of 79   | 32 + 46 of 79    |
-| Math           | 6-8    | 46 + 35 of 81   | 46 + 35 of 81    |
-| Math           | 9-12   | 41 + 90 of 152  | 41 + 90 of 152   |
-| English        | K-2    | 18 + 65 of 208  | 18 + 65 of 208   |
-| English        | 3-5    | 27 + 114 of 196 | 27 + 114 of 196  |
-| English        | 6-8    | 19 + 73 of 154  | 19 + 73 of 154   |
-| English        | 9-12   | 11 + 44 of 110  | 11 + 44 of 110   |
-| Science        | K-2    | 0 + 14 of 185   | 0 + 14 of 185    |
-| Science        | 3-5    | 0 + 26 of 184   | 0 + 26 of 184    |
-| Science        | 6-8    | 0 + 34 of 62    | 0 + 34 of 62     |
-| Science        | 9-12   | 0 + 35 of 62    | 0 + 35 of 62     |
-| Social studies | K-2    | 2 + 38 of 63    | 2 + 38 of 63     |
-| Social studies | 3-5    | 6 + 37 of 63    | 6 + 37 of 63     |
-| Social studies | 6-8    | 2 + 50 of 64    | 2 + 50 of 64     |
-| Social studies | 9-12   | 6 + 34 of 64    | 6 + 34 of 64     |
+| Math           | 3-5    | 33 + 46 of 79   | 33 + 46 of 79    |
+| Math           | 6-8    | 48 + 33 of 81   | 48 + 33 of 81    |
+| Math           | 9-12   | 43 + 87 of 152  | 43 + 87 of 152   |
+| English        | K-2    | 27 + 106 of 208 | 27 + 106 of 208  |
+| English        | 3-5    | 37 + 124 of 196 | 37 + 124 of 196  |
+| English        | 6-8    | 30 + 66 of 154  | 30 + 66 of 154   |
+| English        | 9-12   | 16 + 56 of 110  | 16 + 56 of 110   |
+| Science        | K-2    | 5 + 44 of 104   | 5 + 44 of 104    |
+| Science        | 3-5    | 8 + 43 of 110   | 8 + 43 of 110    |
+| Science        | 6-8    | 7 + 33 of 61    | 7 + 33 of 61     |
+| Science        | 9-12   | 6 + 35 of 62    | 6 + 35 of 62     |
+| Social studies | K-2    | 5 + 36 of 63    | 5 + 36 of 63     |
+| Social studies | 3-5    | 8 + 38 of 63    | 8 + 38 of 63     |
+| Social studies | 6-8    | 5 + 47 of 64    | 5 + 47 of 64     |
+| Social studies | 9-12   | 11 + 37 of 64   | 11 + 37 of 64    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 25 of our courses with tests or program standards of Wisconsin. What they found stands in the result of each course.
 
