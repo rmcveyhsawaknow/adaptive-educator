@@ -41,16 +41,16 @@ Setup has five steps: grade, nickname, goals, interests and space. Learners up t
 
 ## Age bands
 
-| | K-2 | 3-5 | 6-8 | 9-12 | Adult |
-| --- | --- | --- | --- | --- | --- |
-| Narration at start | On | Offered on every screen | Off, one tap | Off, one tap | Off, one tap |
-| Smallest target | 64 px | 56 px | 48 px | 48 px | 48 px |
-| Body text | 21 px | 18 px | 16 px | 16 px | 16 px |
-| Text per screen | One short sentence | Two or three short sentences | A short paragraph | A paragraph and a worked example | A paragraph, starting from a real task |
-| Typing | Never needed | Optional | Yes | Yes | Yes |
-| Main tabs | Today, Labs, Try, Me | Today, Courses, Labs, Strengths, Try-outs | Today, Courses, Labs, Strengths, Paths | Same as 6-8 | Same as 6-8 |
-| Strengths | Things done | Three areas, no numbers | Ranked with confidence | Ranked, with evidence | Ranked, next to baseline |
-| Pathways | Try-outs | Try-outs | Suggestions | Suggestions and next steps | Compare paths |
+|                    | K-2                  | 3-5                                       | 6-8                                    | 9-12                             | Adult                                  |
+| ------------------ | -------------------- | ----------------------------------------- | -------------------------------------- | -------------------------------- | -------------------------------------- |
+| Narration at start | On                   | Offered on every screen                   | Off, one tap                           | Off, one tap                     | Off, one tap                           |
+| Smallest target    | 64 px                | 56 px                                     | 48 px                                  | 48 px                            | 48 px                                  |
+| Body text          | 21 px                | 18 px                                     | 16 px                                  | 16 px                            | 16 px                                  |
+| Text per screen    | One short sentence   | Two or three short sentences              | A short paragraph                      | A paragraph and a worked example | A paragraph, starting from a real task |
+| Typing             | Never needed         | Optional                                  | Yes                                    | Yes                              | Yes                                    |
+| Main tabs          | Today, Labs, Try, Me | Today, Courses, Labs, Strengths, Try-outs | Today, Courses, Labs, Strengths, Paths | Same as 6-8                      | Same as 6-8                            |
+| Strengths          | Things done          | Three areas, no numbers                   | Ranked with confidence                 | Ranked, with evidence            | Ranked, next to baseline               |
+| Pathways           | Try-outs             | Try-outs                                  | Suggestions                            | Suggestions and next steps       | Compare paths                          |
 
 The learner can change the band under Look and wording in Settings without changing the level of the work.
 
@@ -267,6 +267,8 @@ Route: `settings`, page `states`. For parents and teachers. It shows how the cou
 - **The order below them** is coverage by subject, what the state tests, what it asks to graduate, the links to its department of education, and how we checked.
 - **Four words** say how well something is covered: Covered, Partly, Not covered yet, Not checked. Each has its own icon shape. Not checked is never shown as zero. A subject whose standards we did not find on the state's pages says Not found instead. While any standard is not checked, a line above the subjects says that the comparison goes on.
 - **A subject opens in place.** It lists the grades, then what is missing, then the courses that cover the rest.
+- **A bar** for each subject runs to every standard of the state: solid for covered in full, upright bars for covered with a helper, striped for in part, empty for the rest. The same numbers stand below it in words, never as a percent.
+- **What is left** opens below the subjects. It says by subject and grade how many standards need a deeper course, a new course, or something this state alone asks. Its file holds all states and is loaded only when somebody opens it.
 - **Counts** are state standards that published courses teach and test, out of all state standards in that subject and grade. If the total is not known, the page gives no count and no word other than Not checked.
 - **Every fact** has its official link and the day it was read. A fact that was not found says so. One read more than a year ago says that it may have changed. A test or rule that is about to change names the school year.
 - **Words to keep:** no state has approved or endorsed this app, AI reviewers are not licensed teachers, and a result does not show that a child is ready for a state test. The line about teachers changes only once real teachers have checked the results (#359).
@@ -286,6 +288,8 @@ The choice of a state says where a child may live, so it stays inside the open p
 ![State standards: the way in, empty, missing fact, loading and error](wireframes/15-state-standards-states.png)
 
 ![State standards on a wide screen](wireframes/15-state-standards-wide.png)
+
+![The bars, and what is left, on a phone](images/state-standards-what-is-left.webp)
 
 The counts in the pictures are samples. The Texas tests and credits come from the [Texas Education Agency](https://tea.texas.gov/student-readiness-and-high-school/high-school-graduation-requirements), read on 27 December 2026, and so does the [change in 2027-28](https://tea.texas.gov/data-reports/student-assessment-overview/house-bill-8-student-assessment).
 
@@ -329,10 +333,10 @@ Route: `fields`, in the Paths tab. `#fields=<field>` and `#fields=industry.<indu
 
 **By age**
 
-| | K-2 | 3-5 | 6 and up, and after grade 12 |
-| --- | --- | --- | --- |
-| On the learner's page | Pictures of places people work, inside Try | Names and things to try | Names, My progress and Need |
-| On the page for grown-ups | Both overlays | Both overlays | Not needed |
+|                           | K-2                                        | 3-5                     | 6 and up, and after grade 12 |
+| ------------------------- | ------------------------------------------ | ----------------------- | ---------------------------- |
+| On the learner's page     | Pictures of places people work, inside Try | Names and things to try | Names, My progress and Need  |
+| On the page for grown-ups | Both overlays                              | Both overlays           | Not needed                   |
 
 **Words to keep**
 
@@ -374,6 +378,7 @@ Route: `standards`. For educators, and made to be shared: the owner asked for on
 - **What it is not** comes before any number: no state has endorsed the app, and AI reviewers made the comparison. The line about teachers changes only once real teachers have checked the results (#359).
 - **The main button** opens State standards, where one state is chosen. The table of all states here gives the same numbers for everyone, so it records no choice.
 - **Numbers** come from the report (`docs/quality/state-alignment/report.json`) through `content/alignment.json`. Never write one into the page. A share in percent is given only for the state in the middle and never for a single state, because it would look like an official score (decision 15).
+- **Bars** in the table of all states show the same numbers as the words below them, and are hidden from screen readers.
 - **Offer to review a course** opens the contributor form after the usual warning (P9).
 
 ### Wide screens
@@ -386,20 +391,20 @@ From 900 px the panel moves beside the scene, in the same reading order. Main ta
 
 Checked against the rules in [privacy.md](../privacy.md).
 
-| Rule | How the screens meet it |
-| --- | --- |
-| P1 No accounts | No sign-in anywhere. Setup asks for a grade, not an age or birth date. Fields and industries offers adults ten-year age groups, not a birth date |
-| P2 Data stays on the device | Welcome and My data both say so. My data saves a progress file and erases the learner. Welcome opens a file. The state on State standards is never stored. The age group and followed fields stay on the device and are in My data |
-| P3 No personal data fields | Setup stores a nickname, an avatar from a set, an age band and preferences. The grade is saved only as the level where the engine starts. It suggests made-up names and says not to use a real one |
-| P4 Free text is never sent | The nickname, course search and typed answers are the only text fields. None is added to a link |
-| P5 Only this site is contacted | No screen needs another host. Narration needs care, see below |
-| P6 No contact between users | No messages, other users or leaderboards. The classroom says its classmates are computer characters |
-| P7 No device sensors | No screen asks for one. Answers are never spoken |
-| P8 Links out are deliberate | Only the real next steps on a pathway and the official pages on State standards link out, and only when pressed. Sources on Fields and industries do the same, and no age, view or strength is in an address |
-| P9 Feedback warns first | Report a problem is in the header of every screen, so the report can name the place. It opens a warning first (`src/app/feedback.ts`) |
-| P10 No persuasion tricks | No streaks, points or countdowns. Finishing the plan offers Stop here first. Fields and industries never says a job is safe, best or running out |
-| P11 Strengths are the learner's own | Each shows its evidence. My data has Reset my strengths. On a shared device the learner list warns that anyone can open a profile. Fits you gives its reason, and there is no mark for a poor fit |
-| P12 The privacy page stays true | The issue that builds each screen updates `privacy.html`. Setup (#18) added what it saves and how reading aloud works |
+| Rule                                | How the screens meet it                                                                                                                                                                                                            |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P1 No accounts                      | No sign-in anywhere. Setup asks for a grade, not an age or birth date. Fields and industries offers adults ten-year age groups, not a birth date                                                                                   |
+| P2 Data stays on the device         | Welcome and My data both say so. My data saves a progress file and erases the learner. Welcome opens a file. The state on State standards is never stored. The age group and followed fields stay on the device and are in My data |
+| P3 No personal data fields          | Setup stores a nickname, an avatar from a set, an age band and preferences. The grade is saved only as the level where the engine starts. It suggests made-up names and says not to use a real one                                 |
+| P4 Free text is never sent          | The nickname, course search and typed answers are the only text fields. None is added to a link                                                                                                                                    |
+| P5 Only this site is contacted      | No screen needs another host. Narration needs care, see below                                                                                                                                                                      |
+| P6 No contact between users         | No messages, other users or leaderboards. The classroom says its classmates are computer characters                                                                                                                                |
+| P7 No device sensors                | No screen asks for one. Answers are never spoken                                                                                                                                                                                   |
+| P8 Links out are deliberate         | Only the real next steps on a pathway and the official pages on State standards link out, and only when pressed. Sources on Fields and industries do the same, and no age, view or strength is in an address                       |
+| P9 Feedback warns first             | Report a problem is in the header of every screen, so the report can name the place. It opens a warning first (`src/app/feedback.ts`)                                                                                              |
+| P10 No persuasion tricks            | No streaks, points or countdowns. Finishing the plan offers Stop here first. Fields and industries never says a job is safe, best or running out                                                                                   |
+| P11 Strengths are the learner's own | Each shows its evidence. My data has Reset my strengths. On a shared device the learner list warns that anyone can open a profile. Fits you gives its reason, and there is no mark for a poor fit                                  |
+| P12 The privacy page stays true     | The issue that builds each screen updates `privacy.html`. Setup (#18) added what it saves and how reading aloud works                                                                                                              |
 
 One point for the improvements team: some browsers offer speech voices that run on a server, which would send lesson text off the device. The security policy may not stop that. Use only voices the browser marks as local, or bundled audio. `findSpeaker()` in `src/app/speech.ts` does this, so use it for all reading aloud.
 

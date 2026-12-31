@@ -49,12 +49,12 @@
             "type": "object",
             "properties": {
               "framework": {
-                "description": "Standards framework, for example \"ccss-math\" or \"ngss\"",
-                "allOf": [{ "$ref": "#/definitions/__schema2" }]
+                "anyOf": [{ "$ref": "#/definitions/__schema2" }, { "$ref": "#/definitions/__schema8" }],
+                "description": "Standards framework, for example \"ccss-math\" or \"ngss\". \"target\" for our own learning targets, and \"state.tx.math\" for a standard that only one state asks for"
               },
               "code": {
                 "type": "string",
-                "maxLength": 60,
+                "maxLength": 80,
                 "allOf": [
                   { "type": "string", "pattern": "^[^\\r\\n]*$" },
                   { "type": "string", "pattern": "^\\S(.*\\S)?$" }
@@ -69,14 +69,14 @@
         "aptitudes": {
           "type": "object",
           "properties": {
-            "verbal": { "$ref": "#/definitions/__schema8" },
-            "quantitative": { "$ref": "#/definitions/__schema10" },
-            "spatial": { "$ref": "#/definitions/__schema11" },
-            "mechanical": { "$ref": "#/definitions/__schema12" },
-            "procedural": { "$ref": "#/definitions/__schema13" },
-            "scientific": { "$ref": "#/definitions/__schema14" },
-            "creative": { "$ref": "#/definitions/__schema15" },
-            "social": { "$ref": "#/definitions/__schema16" }
+            "verbal": { "$ref": "#/definitions/__schema9" },
+            "quantitative": { "$ref": "#/definitions/__schema11" },
+            "spatial": { "$ref": "#/definitions/__schema12" },
+            "mechanical": { "$ref": "#/definitions/__schema13" },
+            "procedural": { "$ref": "#/definitions/__schema14" },
+            "scientific": { "$ref": "#/definitions/__schema15" },
+            "creative": { "$ref": "#/definitions/__schema16" },
+            "social": { "$ref": "#/definitions/__schema17" }
           },
           "additionalProperties": false,
           "description": "How much each kind of strength matters here. Adds up to 1. See docs/adaptive/skill-graph.md"
@@ -96,14 +96,15 @@
     },
     "__schema6": { "type": "string", "maxLength": 160, "pattern": "^[^\\r\\n]*$" },
     "__schema7": { "type": "string", "enum": ["easier", "on-grade", "harder"] },
-    "__schema8": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
-    "__schema9": { "type": "number", "minimum": 0, "maximum": 1 },
-    "__schema10": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
-    "__schema11": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
-    "__schema12": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
-    "__schema13": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
-    "__schema14": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
-    "__schema15": { "allOf": [{ "$ref": "#/definitions/__schema9" }] },
-    "__schema16": { "allOf": [{ "$ref": "#/definitions/__schema9" }] }
+    "__schema8": { "type": "string", "pattern": "^state\\.[a-z]{2}\\.(math|ela|science|social-studies)$" },
+    "__schema9": { "allOf": [{ "$ref": "#/definitions/__schema10" }] },
+    "__schema10": { "type": "number", "minimum": 0, "maximum": 1 },
+    "__schema11": { "allOf": [{ "$ref": "#/definitions/__schema10" }] },
+    "__schema12": { "allOf": [{ "$ref": "#/definitions/__schema10" }] },
+    "__schema13": { "allOf": [{ "$ref": "#/definitions/__schema10" }] },
+    "__schema14": { "allOf": [{ "$ref": "#/definitions/__schema10" }] },
+    "__schema15": { "allOf": [{ "$ref": "#/definitions/__schema10" }] },
+    "__schema16": { "allOf": [{ "$ref": "#/definitions/__schema10" }] },
+    "__schema17": { "allOf": [{ "$ref": "#/definitions/__schema10" }] }
   }
 }

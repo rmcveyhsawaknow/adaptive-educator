@@ -74,21 +74,46 @@ export interface ContentIndex {
 
 type CoverageEntry = NonNullable<Coverage['subjects'][StateSubject]>[number]
 /** The page counts what is covered and names what is missing. */
-export type CoverageCount = Omit<CoverageEntry, 'covered' | 'part' | 'courses'> & {
+export type CoverageCount = Omit<CoverageEntry, 'covered' | 'helper' | 'part' | 'courses'> & {
   covered: number
+  /** Covered with a task that a helper checks. */
+  helper?: number
   part: number
   courses: { id: string; title: string }[]
 }
 export interface StateCoverage {
   compared: string
+  /** The state's own documents could not be read, so its list may have mistakes. */
+  unproven?: true
   subjects: Partial<Record<StateSubject, CoverageCount[]>>
 }
 
 /** The facts about each state, by postal code, with the shared standards by name. */
 export type StateList = Partial<Record<StateCode, StateFacts & { coverage?: StateCoverage }>>
 
-/** Codes covered in full, codes covered in part, and all codes. */
-export type StandardsCount = [covered: number, part: number, total: number]
+/** Codes covered in full, codes covered in part, all codes, and codes covered with a task that a helper checks. */
+export type StandardsCount = [covered: number, part: number, total: number, helper?: number]
+
+/** What a standard that is not covered in full still needs (scripts/standards-gaps.ts). */
+export type Need =
+  | 'waiting'
+  | 'deepen'
+  | 'state-adds'
+  | 'both'
+  | 'no-course'
+  | 'unlinked'
+  | 'state-only'
+  | 'repeated'
+  | 'out'
+/** The standards of each state that are left, by subject and grades. They say how many need what, and how many there are. */
+export type StandardsLeft = Partial<
+  Record<
+    StateCode,
+    Partial<
+      Record<StateSubject, { grades: number[]; total: number; left: Partial<Record<Need, number>> }[]>
+    >
+  >
+>
 
 /** The report on state standards in short (scripts/alignment.ts), for the page about it. */
 export interface AlignmentReport {

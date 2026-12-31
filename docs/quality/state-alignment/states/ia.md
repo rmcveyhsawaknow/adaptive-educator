@@ -6,26 +6,26 @@ Department of education: [Iowa Department of Education](https://educate.iowa.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 22 + 56 of 91   | 22 + 56 of 91    |
-| Math           | 3-5    | 61 + 53 of 114  | 61 + 53 of 114   |
-| Math           | 6-8    | 68 + 53 of 123  | 68 + 53 of 123   |
-| Math           | 9-12   | 65 + 117 of 284 | 65 + 117 of 284  |
-| English        | K-2    | 32 + 87 of 242  | 32 + 87 of 242   |
-| English        | 3-5    | 65 + 153 of 267 | 65 + 153 of 267  |
-| English        | 6-8    | 70 + 103 of 289 | 70 + 103 of 289  |
-| English        | 9-12   | 49 + 71 of 232  | 49 + 71 of 232   |
+| Math           | K-2    | 27 + 58 of 91   | 27 + 58 of 91    |
+| Math           | 3-5    | 64 + 50 of 114  | 64 + 50 of 114   |
+| Math           | 6-8    | 72 + 51 of 123  | 72 + 51 of 123   |
+| Math           | 9-12   | 71 + 136 of 284 | 71 + 136 of 284  |
+| English        | K-2    | 38 + 96 of 242  | 38 + 96 of 242   |
+| English        | 3-5    | 69 + 152 of 267 | 69 + 152 of 267  |
+| English        | 6-8    | 78 + 109 of 289 | 78 + 109 of 289  |
+| English        | 9-12   | 53 + 69 of 232  | 53 + 69 of 232   |
 | Science        | K-2    | 8 + 30 of 39    | 8 + 30 of 39     |
-| Science        | 3-5    | 26 + 25 of 51   | 26 + 25 of 51    |
-| Science        | 6-8    | 33 + 34 of 67   | 33 + 34 of 67    |
-| Science        | 9-12   | 26 + 42 of 71   | 26 + 42 of 71    |
-| Social studies | K-2    | 8 + 31 of 64    | 8 + 31 of 64     |
-| Social studies | 3-5    | 0 + 40 of 71    | 0 + 40 of 71     |
-| Social studies | 6-8    | 5 + 48 of 142   | 5 + 48 of 142    |
-| Social studies | 9-12   | 1 + 49 of 212   | 1 + 49 of 212    |
+| Science        | 3-5    | 27 + 24 of 51   | 27 + 24 of 51    |
+| Science        | 6-8    | 34 + 33 of 67   | 34 + 33 of 67    |
+| Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
+| Social studies | K-2    | 8 + 40 of 64    | 8 + 40 of 64     |
+| Social studies | 3-5    | 2 + 47 of 71    | 2 + 47 of 71     |
+| Social studies | 6-8    | 5 + 70 of 142   | 5 + 70 of 142    |
+| Social studies | 9-12   | 5 + 102 of 212  | 5 + 102 of 212   |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Iowa itself.
 

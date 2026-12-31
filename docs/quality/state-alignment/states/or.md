@@ -6,26 +6,27 @@ Department of education: [Oregon Department of Education](https://www.oregon.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 17 + 51 of 71   | 17 + 51 of 71    |
-| Math           | 3-5    | 20 + 57 of 80   | 20 + 57 of 80    |
-| Math           | 6-8    | 32 + 44 of 78   | 32 + 44 of 78    |
-| Math           | 9-12   | 7 + 44 of 55    | 7 + 44 of 55     |
-| English        | K-2    | 41 + 93 of 255  | 41 + 93 of 255   |
-| English        | 3-5    | 67 + 153 of 267 | 67 + 153 of 267  |
-| English        | 6-8    | 61 + 122 of 271 | 61 + 122 of 271  |
-| English        | 9-12   | 38 + 92 of 229  | 38 + 92 of 229   |
-| Science        | K-2    | 8 + 27 of 39    | 8 + 27 of 39     |
-| Science        | 3-5    | 25 + 25 of 50   | 25 + 25 of 50    |
-| Science        | 6-8    | 25 + 34 of 60   | 25 + 34 of 60    |
-| Science        | 9-12   | 29 + 35 of 71   | 29 + 35 of 71    |
-| Social studies | K-2    | 5 + 26 of 70    | 5 + 26 of 70     |
-| Social studies | 3-5    | 2 + 40 of 94    | 2 + 40 of 94     |
-| Social studies | 6-8    | 0 + 34 of 84    | 0 + 34 of 84     |
-| Social studies | 9-12   | 1 + 35 of 83    | 1 + 35 of 83     |
+| Subject        | Grades             | Today           | With all courses |
+| -------------- | ------------------ | --------------- | ---------------- |
+| Math           | K-2                | 20 + 50 of 71   | 20 + 50 of 71    |
+| Math           | 3-5                | 36 + 44 of 80   | 36 + 44 of 80    |
+| Math           | 6-8                | 43 + 34 of 78   | 43 + 34 of 78    |
+| Math           | 9-12               | 7 + 40 of 55    | 7 + 40 of 55     |
+| English        | K-2                | 47 + 99 of 255  | 47 + 99 of 255   |
+| English        | 3-5                | 68 + 155 of 267 | 68 + 155 of 267  |
+| English        | 6-8                | 79 + 104 of 271 | 79 + 104 of 271  |
+| English        | 9-12               | 52 + 79 of 229  | 52 + 79 of 229   |
+| English        | More than one band | 0 + 0 of 1      | 0 + 0 of 1       |
+| Science        | K-2                | 8 + 30 of 39    | 8 + 30 of 39     |
+| Science        | 3-5                | 27 + 23 of 50   | 27 + 23 of 50    |
+| Science        | 6-8                | 30 + 30 of 60   | 30 + 30 of 60    |
+| Science        | 9-12               | 33 + 35 of 71   | 33 + 35 of 71    |
+| Social studies | K-2                | 8 + 36 of 70    | 8 + 36 of 70     |
+| Social studies | 3-5                | 3 + 40 of 94    | 3 + 40 of 94     |
+| Social studies | 6-8                | 2 + 36 of 84    | 2 + 36 of 84     |
+| Social studies | 9-12               | 3 + 54 of 83    | 3 + 54 of 83     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Oregon. What they found stands in the result of each course.
 

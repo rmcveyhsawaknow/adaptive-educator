@@ -1,6 +1,6 @@
 This page gives the direction and the order. The [status page](Status) shows progress, and the [issues](https://github.com/rmcveyhsawaknow/adaptive-educator/issues) are the source of truth for the work. There are no promised dates. The [community board](Community-board) sorts the same work for learners, parents, educators, employers and funders.
 
-_Order last checked on December 30, 2026._
+_Order last checked on December 31, 2026._
 
 The planned courses are written: about 300 are [live](https://rmcveyhsawaknow.github.io/adaptive-educator/), each reviewed, and the courses for kindergarten to grade 12 and the trades are compared with state standards.
 
@@ -10,13 +10,15 @@ The planned courses are written: about 300 are [live](https://rmcveyhsawaknow.gi
 - **Correct the courses.** One list holds every open point that the state evaluation found ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)).
 - **Publish the last finished courses** once their safety sentences are approved ([#233](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/233), [#235](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/235), [#619](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/619)).
 
+- **Know what every state standard still needs.** The goal is that the app covers every standard of every state in math, English, science and social studies, from kindergarten to grade 12. A standard counts when a published course teaches it, lets learners practice it and tests it. What another person has to check, such as giving a talk, counts with a task for a helper and stands by itself. The count is our own, made by AI reviewers. No state has approved it ([#1516](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1516)).
+
 ## Next
 
 These are proposals in order of what the evaluation found. Each starts with a small trial.
 
 1. **Labs where a choice has consequences**, so that doing the lab teaches something that reading cannot.
 2. **Questions like the real tests**: typed answers, several right answers and explaining.
-3. **Deeper cover of the standards**, first by extending courses that cover a standard only in part ([#344](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/344)).
+3. **Every standard of every state.** First by extending courses that cover a shared standard only in part and by writing the ones that are missing ([#1517](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1517)), then with what each state adds ([#1518](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1518)).
 4. **The same evaluation for the courses after high school.**
 5. **Tests with real people and real devices** ([#1466](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1466)).
 
@@ -49,6 +51,9 @@ These are proposals in order of what the evaluation found. Each starts with a sm
 | M15 Health and care | First courses for work in care, nursing support and the lab | [#718](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/718) |
 | M16 Data, AI and security | First courses in data work, models, fairness and defending a network | [#1189](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1189) |
 | M17 Logistics | First courses in supply chains, stock, routes, safe handling and trade papers | [#1281](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1281) |
+| M18 Every state standard accounted for | One list that says for each standard of each state what covers it or what it still needs | [#1516](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1516) |
+| M19 Shared standards covered in full | The standards that many states share, taught, practiced and tested | [#1517](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1517) |
+| M20 Every state to 100 percent | What each state adds, state by state | [#1518](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1518) |
 
 ## Not planned
 

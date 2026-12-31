@@ -76,7 +76,7 @@ The end of every lab, the Labs page and Today show steps from [the engine](adapt
 
 ## Content
 
-Four files are made by the build: `alignment.json` with the report on state standards in short, `index.json` with all courses, `fields.json` with [fields, industries and the need for people](content/fields.md), and `states.json` with [the facts about each state](content/states.md).
+Files made by the build: `alignment.json` with the report on state standards in short, `standards-left.json` with [what each state still needs](quality/closing-gaps.md), `index.json` with all courses, `fields.json` with [fields, industries and the need for people](content/fields.md), and `states.json` with [the facts about each state](content/states.md).
 
 `context.content` reads course data (`src/app/content.ts`). `scripts/content-files.ts` puts the files of `content/` into the build and writes an index of the courses. A build has published courses only. `npm run dev` also shows drafts.
 

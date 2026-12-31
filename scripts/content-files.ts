@@ -16,7 +16,8 @@ import type {
 import type { Coverage } from '../src/schema/coverage.ts'
 import { needRecords } from '../src/schema/fields.ts'
 import type { StateFacts } from '../src/schema/states.ts'
-import { buildAlignment } from './alignment.ts'
+import { STATES, type StateCode } from '../src/schema/state-names.ts'
+import { buildAlignment, buildLeft } from './alignment.ts'
 import { validateContent, type ContentLibrary } from '../src/schema/validate.ts'
 
 /** Every file under the folder by its path with forward slashes. Only JSON files carry their text. */
@@ -96,14 +97,19 @@ const fieldsOf = ({ fields }: ContentLibrary, kind: 'courses' | 'pathways', id: 
   return list.length > 0 && { fields: list }
 }
 
-const countCoverage = ({ courses }: ContentLibrary, { compared, subjects }: Coverage): StateCoverage => ({
+const countCoverage = (
+  { courses }: ContentLibrary,
+  { compared, unproven, subjects }: Coverage,
+): StateCoverage => ({
   compared,
+  ...(unproven && { unproven }),
   subjects: Object.fromEntries(
     Object.entries(subjects).map(([subject, entries]) => [
       subject,
-      entries.map(({ covered, part, courses: ids = [], ...entry }) => ({
+      entries.map(({ covered, helper, part, courses: ids = [], ...entry }) => ({
         ...entry,
         covered: covered.length,
+        ...(helper && { helper: helper.length }),
         part: part.length,
         courses: ids.map((id) => ({ id, title: courses.get(id)!.course.title })),
       })),
@@ -307,12 +313,21 @@ export function shippedPathway(pathway: Pathway, index: ContentIndex): Pathway {
 /** The counts behind the report on state standards, which scripts/build-state-report.ts keeps beside its pages. */
 const REPORT = join(import.meta.dirname, '../docs/quality/state-alignment/report.json')
 const readAlignment = () => buildAlignment(JSON.parse(readFileSync(REPORT, 'utf8')))
+/** What each state still needs, out of the ledger that `npm run standards:gaps` keeps. */
+const LEDGER = join(import.meta.dirname, '../docs/quality/state-alignment/gaps')
+const readLeft = () =>
+  buildLeft(
+    (Object.keys(STATES) as StateCode[]).map((state) =>
+      JSON.parse(readFileSync(join(LEDGER, `${state}.json`), 'utf8')),
+    ),
+  )
 
 /** Files that are not in the folder but made from it, by address. */
 const MADE: Record<string, (library: ContentLibrary, files: Map<string, string>) => object> = {
   '/content/index.json': (library) => buildIndex(library, true),
   '/content/states.json': (library, files) => buildStates(library, files.get(SOURCES)),
   '/content/alignment.json': readAlignment,
+  '/content/standards-left.json': readLeft,
   '/content/fields.json': buildFields,
   '/content/labs.json': (library) => buildLabs(library, true),
 }
@@ -340,6 +355,8 @@ export function contentFiles(root = 'content', drafts = !!process.env.DRAFTS): P
       this.emitFile({ type: 'asset', fileName: 'content/states.json', source: states })
       const alignment = JSON.stringify(readAlignment())
       this.emitFile({ type: 'asset', fileName: 'content/alignment.json', source: alignment })
+      const left = JSON.stringify(readLeft())
+      this.emitFile({ type: 'asset', fileName: 'content/standards-left.json', source: left })
       const fields = JSON.stringify(buildFields(library))
       this.emitFile({ type: 'asset', fileName: 'content/fields.json', source: fields })
       const labs = JSON.stringify(buildLabs(library, drafts))

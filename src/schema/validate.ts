@@ -544,8 +544,8 @@ function checkCoverage({ states, coverage, courses }: ContentLibrary, report: Re
         )
       // The page adds the entries up, so a code in two of them would count twice.
       const seen = new Set<string>()
-      entries.forEach(({ courses: named = [], covered, part, missing }, i) => {
-        const all = [...covered, ...part, ...missing]
+      entries.forEach(({ courses: named = [], covered, helper = [], part, missing }, i) => {
+        const all = [...covered, ...helper, ...part, ...missing]
         const twice = all.find((id) => seen.has(id))
         if (twice) report(file, ['subjects', subject, i], `"${twice}" already counts for other grades`)
         for (const id of all) seen.add(id)

@@ -34,7 +34,7 @@ export function standardsCited({ skills }: ContentLibrary, content: ReadonlyMap<
   const cited = [...skills.values()].flatMap((file) => file.skills.flatMap(({ standards }) => standards))
   return Object.fromEntries(
     [...content]
-      .filter(([path]) => /^standards\/(?!sources|states|coverage)/.test(path))
+      .filter(([path]) => /^standards\/(?!sources|states|coverage|targets)/.test(path))
       .map(([, text]) => JSON.parse(text) as { source: string; sets: { codes: string[] }[] })
       .map(({ source, sets }) => [
         source,
