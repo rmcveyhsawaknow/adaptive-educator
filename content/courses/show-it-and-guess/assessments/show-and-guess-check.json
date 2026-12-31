@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-and-guess-check",
-  "minutes": 17,
+  "minutes": 19,
   "title": "Show what you know",
-  "summary": "Sixteen questions and tasks about data, graphs, patterns and machines that guess.",
+  "summary": "Eighteen questions and tasks about data, graphs, patterns and machines that guess.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -105,6 +105,37 @@
         }
       ],
       "explanation": "There are 3 bananas in the picture.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "t-data-day",
+      "type": "choice",
+      "skills": ["computing.data.collect-sort"],
+      "prompt": "You go to a store. Which one is data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the smell of the bread",
+          "feedback": "You did not write it down or count it."
+        },
+        {
+          "id": "b",
+          "text": "the door",
+          "feedback": "A door is a thing."
+        },
+        {
+          "id": "c",
+          "text": "the price on the milk"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one can you write in a list?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A price is a number that tells you something. It is data.",
       "difficulty": -4.3
     },
     {
@@ -352,22 +383,22 @@
       "prompt": "Look at the graph. How many books do you think it will be in week 4?",
       "image": {
         "src": "media/t-books.svg",
-        "alt": "Books we have read. Week 1: 2, week 2: 4, week 3: 6, week 4 a question mark."
+        "alt": "Books we have read. Week 1: 3, week 2: 5, week 3: 7, week 4 a question mark."
       },
       "options": [
         {
           "id": "a",
-          "text": "6",
+          "text": "7",
           "feedback": "That is week 3."
         },
         {
           "id": "b",
-          "text": "2",
+          "text": "3",
           "feedback": "That is week 1."
         },
         {
           "id": "c",
-          "text": "8"
+          "text": "9"
         }
       ],
       "answer": "c",
@@ -377,7 +408,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "2, 4, 6: it goes up by 2 each week. So the next one is 8.",
+      "explanation": "3, 5, 7: it goes up by 2 each week. So the next one is 9.",
       "difficulty": -2.1
     },
     {
@@ -387,16 +418,16 @@
       "prompt": "Look at the graph. Tomorrow will be a hot day. How many bowls of soup do you think they will sell?",
       "image": {
         "src": "media/t-soup.svg",
-        "alt": "Bowls of soup sold: 8 on each cold day, 2 on each hot day."
+        "alt": "Bowls of soup sold: 9 on each cold day, 3 on each hot day."
       },
       "options": [
         {
           "id": "a",
-          "text": "2"
+          "text": "3"
         },
         {
           "id": "b",
-          "text": "8",
+          "text": "9",
           "feedback": "That is how it is on cold days."
         },
         {
@@ -412,7 +443,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "On each hot day, they sold 2 bowls.",
+      "explanation": "On each hot day, they sold 3 bowls.",
       "difficulty": -2.6
     },
     {
@@ -422,7 +453,7 @@
       "prompt": "Look at the graph. Why do you think they sell more soup on a cold day?",
       "image": {
         "src": "media/t-soup.svg",
-        "alt": "Bowls of soup sold: 8 on each cold day, 2 on each hot day."
+        "alt": "Bowls of soup sold: 9 on each cold day, 3 on each hot day."
       },
       "options": [
         {
@@ -447,7 +478,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "8 bowls on each cold day and 2 on each hot day: that is the pattern.",
+      "explanation": "9 bowls on each cold day and 3 on each hot day: that is the pattern.",
       "difficulty": -1.6
     },
     {
@@ -521,62 +552,62 @@
       "id": "t-model-need",
       "type": "choice",
       "skills": ["computing.data.pattern-model"],
-      "prompt": "You make a model of a day, to show when it is light and when it is dark. Which parts do you need?",
+      "prompt": "You make a model of your week. It must show when you have music class. Which parts do you need?",
       "options": [
         {
           "id": "a",
-          "text": "sun and moon"
+          "text": "the days and the music class"
         },
         {
           "id": "b",
-          "text": "sun and hat",
-          "feedback": "A hat does not show when it is dark."
+          "text": "the days and all your shoes",
+          "feedback": "Shoes do not tell when the class is."
         },
         {
           "id": "c",
           "text": "your bed and your cup",
-          "feedback": "They do not show light and dark."
+          "feedback": "They do not show days."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "What do you see in the sky?",
+          "text": "What tells you when it is?",
           "cost": 0.25
         }
       ],
-      "explanation": "The sun stands for light, the moon for dark. The rest can stay out.",
+      "explanation": "You need just the parts that show when the class is. The rest can stay out.",
       "difficulty": -2.6
     },
     {
       "id": "t-ai-examples",
       "type": "choice",
       "skills": ["computing.data.machines-guess"],
-      "prompt": "You want a computer to find buses in photos. What do you show it?",
+      "prompt": "A computer must find all kinds of buses in photos. Which photos help it more?",
       "options": [
         {
           "id": "a",
-          "text": "one photo of a cat",
-          "feedback": "Then it cannot learn what a bus is."
+          "text": "one red bus, many times",
+          "feedback": "Then it knows just that one bus."
         },
         {
           "id": "b",
-          "text": "many photos of buses"
+          "text": "many buses, big and small"
         },
         {
           "id": "c",
-          "text": "a song about a bus",
-          "feedback": "It must learn how a bus looks."
+          "text": "many red cars",
+          "feedback": "A car is not a bus."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What must it learn to see?",
+          "text": "Will it know a blue bus?",
           "cost": 0.25
         }
       ],
-      "explanation": "It learns from many examples.",
+      "explanation": "It must see many kinds, so that it can find a new one.",
       "difficulty": -2.1
     },
     {
@@ -609,6 +640,37 @@
       ],
       "explanation": "AI can work with sound, with pictures and with maps.",
       "difficulty": -2.6
+    },
+    {
+      "id": "t-ai-soon",
+      "type": "choice",
+      "skills": ["computing.data.machines-guess"],
+      "prompt": "Think of a time when you are big. A bus drives with AI. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can make no mistake.",
+          "feedback": "AI makes guesses. A guess can be wrong."
+        },
+        {
+          "id": "b",
+          "text": "People must still check it."
+        },
+        {
+          "id": "c",
+          "text": "It drives for fun.",
+          "feedback": "A machine does not have fun."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is a guess right each time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "AI can help more and more, but it can be wrong.",
+      "difficulty": -2.1
     },
     {
       "id": "t-ai-check",

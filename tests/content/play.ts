@@ -52,7 +52,7 @@ export const PROGRAMS: Record<string, string> = {
   'fix-short': 'repeat:4 forward end',
   'run-turn': 'forward right forward',
   'fix-turn': 'forward left forward',
-  'run-test-way': 'repeat:4 forward end',
+  'run-test-way': 'repeat:5 forward end',
 }
 
 /** Clears a program board and lays a program such as "repeat:4 forward end". */
