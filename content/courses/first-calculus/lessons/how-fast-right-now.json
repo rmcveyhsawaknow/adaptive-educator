@@ -5,7 +5,7 @@
   "summary": "Get from an average speed to the speed at one moment.",
   "skills": ["math.functions.derivatives", "math.functions.limits"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 19,
   "steps": [
     {
       "id": "recall",
@@ -56,6 +56,97 @@
       "type": "text",
       "title": "Not only for speed",
       "body": "The **average rate of change** of a function is the change in the values, divided by the change in x. You can find it from a table. A plant is 4 inches tall on day 2, 7 inches on day 5 and 18 inches on day 9. From day 2 to day 9, that is (18 − 4) ÷ (9 − 2) = 2 inches per day. With a graph, read two points and do the same. Then it is an estimate."
+    },
+    {
+      "id": "try-rate-table",
+      "type": "check",
+      "title": "From a table",
+      "item": {
+        "id": "table-rate",
+        "type": "numeric",
+        "skills": ["math.functions.derivatives"],
+        "prompt": "A lake is 31 feet deep on day 3, 30 on day 7, 24 on day 15 and 25 on day 20. What is the average rate of change from day 3 to day 15, in feet per day? Type a decimal.",
+        "answer": -0.58,
+        "mistakes": [
+          {
+            "answer": 0.58,
+            "feedback": "The lake gets lower, so the rate is negative."
+          },
+          {
+            "answer": -7,
+            "feedback": "This is the change. Divide it by the number of days."
+          },
+          {
+            "answer": -0.35,
+            "feedback": "This is the rate from day 3 to day 20."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which two rows do you need? Change in feet, divided by days.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "(24 − 31) ÷ (15 − 3) = −7 ÷ 12, or about −0.58. On average, the lake loses a bit more than half a foot per day.",
+        "difficulty": 2.6,
+        "tolerance": 0.006
+      }
+    },
+    {
+      "id": "from-graph",
+      "type": "image",
+      "title": "Estimate it from a graph",
+      "image": {
+        "src": "media/lake-level.svg",
+        "alt": "A curve over 12 months. It rises from 2 feet to 8 feet at 6 months and falls again. A is at 1 month, a bit below 4 feet. B is at 4 months, above 7 feet."
+      },
+      "body": "A graph gives only rough numbers. This is the depth of a pond over a year. Read A: 1 month, about 3.8 feet. Read B: 4 months, about 7.3 feet. The estimate is (7.3 − 3.8) ÷ (4 − 1), or about 1.2 feet per month. This is the slope of the straight line through A and B.",
+      "sources": ["im-a1-4-7"]
+    },
+    {
+      "id": "try-rate-graph",
+      "type": "check",
+      "title": "Now you",
+      "item": {
+        "id": "graph-rate",
+        "type": "choice",
+        "skills": ["math.functions.derivatives"],
+        "prompt": "Look at the pond again. Estimate the average rate of change from month 6 to month 12.",
+        "options": [
+          {
+            "id": "a",
+            "text": "about 1 foot per month",
+            "feedback": "The curve falls. So the rate is negative."
+          },
+          {
+            "id": "b",
+            "text": "about −1 foot per month"
+          },
+          {
+            "id": "c",
+            "text": "about −6 feet per month",
+            "feedback": "This is the whole change. Divide it by 6 months."
+          },
+          {
+            "id": "d",
+            "text": "0, because it ends as it began",
+            "feedback": "At month 6, it is at the top."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Read the depth at 6 and at 12. How many months lie between them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It falls from about 8 to about 2 feet in 6 months: −6 ÷ 6 = −1.",
+        "difficulty": 2.6,
+        "image": {
+          "src": "media/lake-level.svg",
+          "alt": "A curve over 12 months. It rises from 2 feet at 0 to 8 feet at 6 months and falls to 2 feet at 12 months."
+        }
+      }
     },
     {
       "id": "table",

@@ -1,0 +1,367 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "draw-from-the-rule",
+  "minutes": 15,
+  "title": "Draw from the rule",
+  "summary": "Find intercepts and vertex, and draw a line and two parabolas.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.functions.quadratic-graphs", "math.algebra.quadratics"],
+  "difficulty": 1.9,
+  "goal": "You get only the rules. Find the points that matter, and draw the graphs. Press Check each time you have set something.\n\n1. **A line.** Draw $y = 2x - 6$ on the graph “Line”. Move point A to where it crosses the y-axis, and point B to where it crosses the x-axis. The line runs through both.\n2. **A parabola.** Draw $y = x^2 - 2x - 3$ on the graph “Open upward”. First move point A to the left x-intercept, B to the right x-intercept, and C to the y-intercept. Then set the vertex of the curve and its stretch, so that it runs through all three points.\n3. **Another one.** Draw $y = -\\frac{1}{2}x^2 + 2x + 4$ on the graph “Open downward”. Complete the square to find the vertex, and set the curve.",
+  "materials": [
+    {
+      "id": "line",
+      "name": "Graph “Line”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -3,
+        "x-to": 8,
+        "y-from": -9,
+        "y-to": 6,
+        "points": 2,
+        "join": 1,
+        "start-x1": 1,
+        "start-y1": 2,
+        "start-x2": 5,
+        "start-y2": 3
+      }
+    },
+    {
+      "id": "cup",
+      "name": "Graph “Open upward”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -5,
+        "x-to": 6,
+        "y-from": -7,
+        "y-to": 8,
+        "points": 3,
+        "curve": 1,
+        "start-x1": -3,
+        "start-y1": 2,
+        "start-x2": 4,
+        "start-y2": 2,
+        "start-x3": 2,
+        "start-y3": 4,
+        "start-vertex-x": -2,
+        "start-vertex-y": 1,
+        "start-stretch": 0.5
+      }
+    },
+    {
+      "id": "cap",
+      "name": "Graph “Open downward”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -5,
+        "x-to": 8,
+        "y-from": -7,
+        "y-to": 10,
+        "curve": 1,
+        "start-vertex-x": 0,
+        "start-vertex-y": 1,
+        "start-stretch": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "line-stage",
+      "title": "The line",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "a-x",
+          "instruction": "Point A is where the line crosses the y-axis. Move it across.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 0
+          },
+          "hint": "What is x on the y-axis?",
+          "feedback": "On the y-axis, x is always 0."
+        },
+        {
+          "id": "a-y",
+          "instruction": "Move point A to its height.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": -6
+          },
+          "hint": "Put x = 0 into 2x − 6.",
+          "feedback": "For x = 0, only −6 is left."
+        },
+        {
+          "id": "b-x",
+          "instruction": "Point B is where the line crosses the x-axis. Move it across.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 3
+          },
+          "hint": "Solve 2x − 6 = 0.",
+          "feedback": "There, y is 0. So 2x is 6."
+        },
+        {
+          "id": "b-y",
+          "instruction": "Move point B to its height.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 0
+          },
+          "hint": "What is y on the x-axis?",
+          "feedback": "On the x-axis, y is always 0."
+        },
+        {
+          "id": "look-line",
+          "instruction": "Look closely at the graph “Line”. What slope does it have?",
+          "action": "inspect",
+          "target": "line",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when A and B are at their places.",
+          "given": [
+            {
+              "target": "line",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "line",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": -6,
+                "max": -6
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "line",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "line",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            }
+          ],
+          "until": ["line"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "cup-stage",
+      "title": "Open upward",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "left-x",
+          "instruction": "Point A is the left x-intercept of $y = x^2 - 2x - 3$. Move it across.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": -1
+          },
+          "hint": "Factor $x^2 - 2x - 3$.",
+          "feedback": "$(x - 3)(x + 1) = 0$. Which solution lies on the left?"
+        },
+        {
+          "id": "left-y",
+          "instruction": "Move point A to its height.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 0
+          },
+          "hint": "What is y on the x-axis?",
+          "feedback": "An x-intercept lies on the x-axis."
+        },
+        {
+          "id": "right-x",
+          "instruction": "Point B is the right x-intercept. Move it across.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 3
+          },
+          "hint": "Which x makes the other factor 0?",
+          "feedback": "$(x - 3)(x + 1) = 0$. Which solution lies on the right?"
+        },
+        {
+          "id": "right-y",
+          "instruction": "Move point B to its height.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 0
+          },
+          "hint": "What is y on the x-axis?",
+          "feedback": "An x-intercept lies on the x-axis."
+        },
+        {
+          "id": "c-x",
+          "instruction": "Point C is the y-intercept. Move it across.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 0
+          },
+          "hint": "What is x on the y-axis?",
+          "feedback": "On the y-axis, x is always 0."
+        },
+        {
+          "id": "c-y",
+          "instruction": "Move point C to its height.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": -3
+          },
+          "hint": "Put x = 0 into the rule.",
+          "feedback": "For x = 0, only −3 is left."
+        },
+        {
+          "id": "v-x",
+          "instruction": "Set how far across the vertex of the curve is.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "vertex-x",
+            "value": 1
+          },
+          "hint": "It lies in the middle of A and B.",
+          "feedback": "The middle of −1 and 3 is what you need."
+        },
+        {
+          "id": "v-y",
+          "instruction": "Set how high the vertex is.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "vertex-y",
+            "value": -4
+          },
+          "hint": "Put the x of the vertex into the rule.",
+          "feedback": "For x = 1, the rule gives 1 − 2 − 3."
+        },
+        {
+          "id": "v-a",
+          "instruction": "Set the stretch, so that the curve runs through A, B and C.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "stretch",
+            "value": 1
+          },
+          "hint": "Which number stands in front of $x^2$?",
+          "feedback": "The number in front of $x^2$ is 1, although nobody writes it."
+        }
+      ]
+    },
+    {
+      "id": "cap-stage",
+      "title": "Open downward",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cap-x",
+          "instruction": "Complete the square in $y = -\\frac{1}{2}x^2 + 2x + 4$. Set how far across the vertex is.",
+          "action": "set",
+          "target": "cap",
+          "check": {
+            "type": "equals",
+            "property": "vertex-x",
+            "value": 2
+          },
+          "hint": "Take $-\\frac{1}{2}$ out: $-\\frac{1}{2}(x^2 - 4x) + 4$.",
+          "feedback": "Half of 4 is 2. So the square is $(x - 2)^2$."
+        },
+        {
+          "id": "cap-y",
+          "instruction": "Set how high the vertex is.",
+          "action": "set",
+          "target": "cap",
+          "check": {
+            "type": "equals",
+            "property": "vertex-y",
+            "value": 6
+          },
+          "hint": "Inside, 4 is added and taken away. What is $-\\frac{1}{2}$ times −4?",
+          "feedback": "$-\\frac{1}{2}(x - 2)^2 + 2 + 4$. What is added in the end?"
+        },
+        {
+          "id": "cap-a",
+          "instruction": "Set the stretch.",
+          "action": "set",
+          "target": "cap",
+          "check": {
+            "type": "equals",
+            "property": "stretch",
+            "value": -0.5
+          },
+          "hint": "Which number stands in front of $x^2$?",
+          "feedback": "It is the number in front of $x^2$. The curve opens downward."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["im-a1", "im-a1-7-22"]
+}

@@ -6,27 +6,27 @@ Department of education: [New Mexico Public Education Department](https://web.pe
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today                              | With all courses                   |
-| -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
-| Math           | K-2                | 44 + 26 of 77, and 7 with a helper | 44 + 26 of 77, and 7 with a helper |
-| Math           | 3-5                | 84 + 30 of 114                     | 84 + 30 of 114                     |
-| Math           | 6-8                | 22 + 25 of 126                     | 22 + 25 of 126                     |
-| Math           | 9-12               | 52 + 107 of 192                    | 52 + 107 of 192                    |
-| English        | K-2                | 44 + 86 of 240                     | 44 + 86 of 240                     |
-| English        | 3-5                | 0 + 12 of 289                      | 0 + 12 of 289                      |
-| English        | 6-8                | 26 + 33 of 298                     | 26 + 33 of 298                     |
-| English        | 9-12               | 53 + 69 of 236                     | 53 + 69 of 236                     |
-| English        | More than one band | 0 + 0 of 1                         | 0 + 0 of 1                         |
-| Science        | K-2                | 8 + 24 of 34                       | 8 + 24 of 34                       |
-| Science        | 3-5                | 25 + 20 of 46                      | 25 + 20 of 46                      |
-| Science        | 6-8                | 30 + 29 of 60                      | 30 + 29 of 60                      |
-| Science        | 9-12               | 33 + 36 of 73                      | 33 + 36 of 73                      |
-| Social studies | K-2                | 9 + 43 of 81                       | 9 + 43 of 81                       |
-| Social studies | 3-5                | 9 + 45 of 91                       | 9 + 45 of 91                       |
-| Social studies | 6-8                | 5 + 82 of 238                      | 5 + 82 of 238                      |
-| Social studies | 9-12               | 38 + 214 of 379                    | 38 + 214 of 379                    |
+| Subject        | Grades             | Today                                 | With all courses                      |
+| -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
+| Math           | 3-5                | 84 + 30 of 114                        | 84 + 30 of 114                        |
+| Math           | 6-8                | 99 + 27 of 126                        | 99 + 27 of 126                        |
+| Math           | 9-12               | 23 + 51 of 192                        | 23 + 51 of 192                        |
+| English        | K-2                | 50 + 88 of 240, and 2 with a helper   | 50 + 88 of 240, and 2 with a helper   |
+| English        | 3-5                | 131 + 39 of 289, and 70 with a helper | 131 + 39 of 289, and 70 with a helper |
+| English        | 6-8                | 102 + 54 of 298, and 32 with a helper | 102 + 54 of 298, and 32 with a helper |
+| English        | 9-12               | 53 + 69 of 236                        | 53 + 69 of 236                        |
+| English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
+| Science        | K-2                | 8 + 24 of 34                          | 8 + 24 of 34                          |
+| Science        | 3-5                | 25 + 20 of 46                         | 25 + 20 of 46                         |
+| Science        | 6-8                | 30 + 29 of 60                         | 30 + 29 of 60                         |
+| Science        | 9-12               | 33 + 36 of 73                         | 33 + 36 of 73                         |
+| Social studies | K-2                | 9 + 43 of 81                          | 9 + 43 of 81                          |
+| Social studies | 3-5                | 9 + 45 of 91                          | 9 + 45 of 91                          |
+| Social studies | 6-8                | 8 + 89 of 238                         | 8 + 89 of 238                         |
+| Social studies | 9-12               | 38 + 214 of 379                       | 38 + 214 of 379                       |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 6 of our courses with tests or program standards of New Mexico. What they found stands in the result of each course.
 

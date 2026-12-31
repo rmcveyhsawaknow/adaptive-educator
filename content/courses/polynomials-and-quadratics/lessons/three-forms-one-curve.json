@@ -5,7 +5,7 @@
   "summary": "Choose the form that answers the question, and find the largest or smallest value.",
   "skills": ["math.functions.quadratic-graphs", "math.algebra.quadratics"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 19,
   "steps": [
     {
       "id": "recall",
@@ -80,6 +80,91 @@
         "So 4a = 8, and a = 2."
       ],
       "answer": "$y = 2(x - 2)^2 + 3$"
+    },
+    {
+      "id": "try-to-vertex",
+      "type": "check",
+      "title": "Complete the square",
+      "item": {
+        "id": "rewrite-min",
+        "type": "choice",
+        "skills": ["math.algebra.quadratics", "math.functions.quadratic-graphs"],
+        "prompt": "Write $y = x^2 + 6x + 2$ in vertex form. What is its smallest value?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$y = (x + 3)^2 + 2$, smallest value 2",
+            "feedback": "You added 9. So you must take it away again."
+          },
+          {
+            "id": "b",
+            "text": "$y = (x + 6)^2 - 34$, smallest value −34",
+            "feedback": "Take half of 6."
+          },
+          {
+            "id": "c",
+            "text": "$y = (x + 3)^2 - 7$, smallest value −7"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Half of 6 is 3. What do you add, and then take away?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$x^2 + 6x + 9 - 9 + 2 = (x + 3)^2 - 7$. The square is at least 0, so y is at least −7.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "number-in-front",
+      "type": "example",
+      "title": "With a number in front",
+      "problem": "A stand earns $E = -2x^2 + 24x - 40$ dollars a day at a price of x dollars. Complete the square. What is the best price?",
+      "work": [
+        "Take −2 out of the first two terms: $-2(x^2 - 12x) - 40$.",
+        "Half of 12 is 6, and its square is 36. Add 36 inside, and take it away again: $-2(x^2 - 12x + 36 - 36) - 40$.",
+        "Bring the −36 out. It is multiplied by −2: $-2(x - 6)^2 + 72 - 40$."
+      ],
+      "answer": "$E = -2(x - 6)^2 + 32$. The stand earns the most, 32 dollars, at 6 dollars.",
+      "sources": ["im-a1-7-22"]
+    },
+    {
+      "id": "try-front",
+      "type": "check",
+      "title": "Now you",
+      "item": {
+        "id": "rewrite-max",
+        "type": "choice",
+        "skills": ["math.algebra.quadratics", "math.functions.quadratic-graphs"],
+        "prompt": "The height of a jet of water is $h = -x^2 + 10x - 16$. Complete the square. How high does it get?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$h = -(x - 5)^2 + 9$, so 9"
+          },
+          {
+            "id": "b",
+            "text": "$h = -(x - 5)^2 - 41$, so −41",
+            "feedback": "The −25 inside is multiplied by −1 when you bring it out."
+          },
+          {
+            "id": "c",
+            "text": "$h = -(x - 5)^2 - 16$, so −16",
+            "feedback": "You added 25 inside the parentheses. What does this do to h?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Take −1 out of the first two terms. What completes $x^2 - 10x$?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$-(x^2 - 10x + 25 - 25) - 16 = -(x - 5)^2 + 25 - 16 = -(x - 5)^2 + 9$.",
+        "difficulty": 1.7
+      }
     },
     {
       "id": "try-forms",
@@ -285,7 +370,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: the lab “Shape the curve”. You will shape jets of water and a skate bowl."
+      "body": "Next come two labs. In “Draw from the rule”, you draw a line and two parabolas. In “Shape the curve”, you shape jets of water and a skate bowl."
     }
   ]
 }

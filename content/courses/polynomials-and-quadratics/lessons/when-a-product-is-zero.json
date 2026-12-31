@@ -5,7 +5,7 @@
   "summary": "Solve quadratic equations by factoring and with square roots.",
   "skills": ["math.algebra.quadratics"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -170,6 +170,42 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-root",
+      "type": "check",
+      "title": "Take the root",
+      "item": {
+        "id": "root-both",
+        "type": "choice",
+        "skills": ["math.algebra.quadratics"],
+        "prompt": "Solve $3(x - 4)^2 = 60$. x is there only once, so undo the steps.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$x = 4 + \\sqrt{20}$ and nothing else",
+            "feedback": "Which other number has the square 20?"
+          },
+          {
+            "id": "b",
+            "text": "$x = 4 \\pm \\sqrt{60}$",
+            "feedback": "Divide by 3 before you take the root."
+          },
+          {
+            "id": "c",
+            "text": "$x = 4 \\pm \\sqrt{20}$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Divide by 3 first. How many numbers have the square 20?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$(x - 4)^2 = 20$, so $x - 4 = \\pm\\sqrt{20}$, and $x = 4 \\pm \\sqrt{20}$.",
+        "difficulty": 1.7
+      }
     },
     {
       "id": "try-think",

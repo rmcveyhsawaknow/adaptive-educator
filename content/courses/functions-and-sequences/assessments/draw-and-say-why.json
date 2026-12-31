@@ -1,0 +1,561 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "draw-and-say-why",
+  "minutes": 16,
+  "title": "Draw it and say why",
+  "summary": "Nine tasks: draw two graphs, write rules and find the reasons.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "why-point",
+      "type": "choice",
+      "skills": ["math.functions.notation"],
+      "prompt": "The graph of p goes through (0, 6), (3, 0) and (5, 9). What is p(0)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3",
+          "feedback": "There, the **output** is 0. You need the point with the input 0."
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "0",
+          "feedback": "0 is the input here. How high is the graph above it?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the point above the input 0.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The graph is made of the points (x, p(x)). Above 0 it is 6 high, so p(0) = 6.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "why-sequence",
+      "type": "choice",
+      "skills": ["math.functions.sequences"],
+      "prompt": "Why is the list 5, 9, 13, 17 … a function?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each place 1, 2, 3 … has exactly one number."
+        },
+        {
+          "id": "b",
+          "text": "Each number is 4 more than the one before.",
+          "feedback": "That tells what kind of sequence it is. A list without a pattern is a function, too."
+        },
+        {
+          "id": "c",
+          "text": "It goes on forever.",
+          "feedback": "A list that ends is a function, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is the input, and how many outputs does it have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The input is the place, a whole number from 1 on. Each place holds exactly one number.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "why-dots",
+      "type": "choice",
+      "skills": ["math.functions.notation"],
+      "prompt": "The graph shows r(n). Which story fits the way it looks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "r(n) is the water in a bucket, in liters, after n minutes under a tap",
+          "feedback": "The bucket holds some water at every moment. Its graph has no gaps."
+        },
+        {
+          "id": "b",
+          "text": "r(n) is the distance after n hours of walking",
+          "feedback": "You are somewhere at every moment. Its graph has no gaps."
+        },
+        {
+          "id": "c",
+          "text": "r(n) is the cost of n bus tickets, at \\$2 each"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Can n be 2.5?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Tickets come in whole numbers. So there are single dots, and nothing between them.",
+      "difficulty": 2.2,
+      "image": {
+        "src": "media/t-look.svg",
+        "alt": "Five single dots that rise evenly, from (1, 2) to (5, 10). There is no line between them."
+      }
+    },
+    {
+      "id": "write-steps",
+      "type": "multi",
+      "skills": ["math.functions.sequences"],
+      "prompt": "A pond has 300 fish in year 1. Each year, 25 fish are added. Write the step-by-step rule for the fish in year n: pick the start **and** the step.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$f(n) = 25 \\cdot f(n - 1)$",
+          "feedback": "25 fish are added. Nothing is multiplied."
+        },
+        {
+          "id": "b",
+          "text": "f(1) = 300"
+        },
+        {
+          "id": "c",
+          "text": "$f(n) = f(n - 1) + 25$"
+        },
+        {
+          "id": "d",
+          "text": "f(1) = 325",
+          "feedback": "That is year 2."
+        }
+      ],
+      "answers": ["b", "c"],
+      "hints": [
+        {
+          "text": "What is there first? What does each year do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Year 1 has 300 fish. Each next year has 25 more than the year before.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "write-once",
+      "type": "choice",
+      "skills": ["math.functions.sequences"],
+      "prompt": "A sequence has k(1) = 7, and $k(n) = 4 \\cdot k(n - 1)$. Which rule gives k(n) at once?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$k(n) = 7 + 4(n - 1)$",
+          "feedback": "Each step multiplies by 4. It does not add 4."
+        },
+        {
+          "id": "b",
+          "text": "$k(n) = 7 \\cdot 4^{n - 1}$"
+        },
+        {
+          "id": "c",
+          "text": "$k(n) = 28^{n - 1}$",
+          "feedback": "For n = 1 this gives 1. It must give 7."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Test n = 1 and n = 2.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "k(1) = 7 and k(2) = 28. The 4 is used n − 1 times.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "write-back",
+      "type": "numeric",
+      "skills": ["math.functions.sequences"],
+      "prompt": "A sequence has the rule $u(n) = 30 - 9(n - 1)$. You write it step by step: u(1) = 30, and $u(n) = u(n - 1) + d$. Which number is d?",
+      "answer": -9,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "Is the next number greater or smaller?"
+        },
+        {
+          "answer": 21,
+          "feedback": "That is u(2). What changes from u(1) to u(2)?"
+        },
+        {
+          "answer": -10,
+          "feedback": "For n = 2, $9(n - 1)$ is 9."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What are u(1) and u(2)?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "u(1) = 30 and u(2) = 21. Each step takes 9 away, so d is −9.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "order-factor",
+      "type": "order",
+      "skills": ["math.functions.equal-steps"],
+      "prompt": "Put the steps in order. They show that $g(x) = 8 \\cdot 3^x$ grows by the same factor over each step of 2.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Write the output one step later: $g(x + 2) = 8 \\cdot 3^{x + 2}$"
+        },
+        {
+          "id": "b",
+          "text": "Split the power: $8 \\cdot 3^x \\cdot 3^2$"
+        },
+        {
+          "id": "c",
+          "text": "Divide by the old output, $8 \\cdot 3^x$"
+        },
+        {
+          "id": "d",
+          "text": "9 is left, with no x in it. So the factor is the same everywhere."
+        }
+      ],
+      "hints": [
+        {
+          "text": "You need the new output before you can divide it by the old one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The new output splits into the old one times $3^2$. When you divide, only 9 is left, whatever x is.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "make-corner",
+      "type": "task",
+      "skills": ["math.functions.pieces"],
+      "prompt": "Draw $y = |x + 3| + 1$ with three points.",
+      "explanation": "The corner is at (−3, 1), because $x + 3$ is 0 there. At −7 the rule gives 4 + 1, and at 2 it gives 5 + 1.",
+      "difficulty": 2.0,
+      "points": 1,
+      "goal": "On the graph, move point A to the corner of $y = |x + 3| + 1$. Point B stands at −7 across, and point C stands at 2 across. Leave them there, and move both to the height that the rule gives. Look closely at the graph when it is right.",
+      "materials": [
+        {
+          "id": "sheet",
+          "name": "Graph of the distance",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -8,
+            "x-to": 6,
+            "y-from": -3,
+            "y-to": 8,
+            "points": 3,
+            "start-x1": 0,
+            "start-y1": 5,
+            "start-x2": -7,
+            "start-y2": 0,
+            "start-x3": 2,
+            "start-y3": 0
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "make-corner-stage",
+          "title": "Draw the graph",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-corner-x",
+              "instruction": "Move point A across to the corner.",
+              "action": "set",
+              "target": "sheet",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": -3
+              },
+              "feedback": "The corner is where $x + 3$ is 0."
+            },
+            {
+              "id": "t-corner-y",
+              "instruction": "Move point A to the height of the corner.",
+              "action": "set",
+              "target": "sheet",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 1
+              },
+              "feedback": "At the corner, the absolute value is 0, and 1 is added."
+            },
+            {
+              "id": "t-left",
+              "instruction": "Point B stands at −7 across. Move it to its height.",
+              "action": "set",
+              "target": "sheet",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 5
+              },
+              "feedback": "For −7, the absolute value of −4 is 4, and 1 is added."
+            },
+            {
+              "id": "t-right",
+              "instruction": "Point C stands at 2 across. Move it to its height.",
+              "action": "set",
+              "target": "sheet",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 6
+              },
+              "feedback": "For 2, the absolute value of 5 is 5, and 1 is added."
+            },
+            {
+              "id": "t-look-corner",
+              "instruction": "Look closely at the graph when it is right.",
+              "action": "inspect",
+              "target": "sheet",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All three points have to be right when you look.",
+              "given": [
+                {
+                  "target": "sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": -3,
+                    "max": -3
+                  },
+                  "feedback": "All three points have to be right when you look."
+                },
+                {
+                  "target": "sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "All three points have to be right when you look."
+                },
+                {
+                  "target": "sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": -7,
+                    "max": -7
+                  },
+                  "feedback": "All three points have to be right when you look."
+                },
+                {
+                  "target": "sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 5,
+                    "max": 5
+                  },
+                  "feedback": "All three points have to be right when you look."
+                },
+                {
+                  "target": "sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "All three points have to be right when you look."
+                },
+                {
+                  "target": "sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "All three points have to be right when you look."
+                }
+              ],
+              "until": ["sheet"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "make-root",
+      "type": "task",
+      "skills": ["math.functions.pieces"],
+      "prompt": "Draw $y = \\sqrt{x + 2}$ with three points.",
+      "explanation": "The graph begins at (−2, 0), because the root needs 0 or more. The roots of 1 and 9 give the heights 1 and 3.",
+      "difficulty": 2.2,
+      "points": 1,
+      "goal": "On the graph, move point A to the place where the graph of $y = \\sqrt{x + 2}$ begins. Point B stands at −1 across, and point C stands at 7 across. Leave them there, and move both to the height that the rule gives. Look closely at the graph when it is right.",
+      "materials": [
+        {
+          "id": "sheet-two",
+          "name": "Graph of the root",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -5,
+            "x-to": 10,
+            "y-from": -3,
+            "y-to": 6,
+            "points": 3,
+            "start-x1": 2,
+            "start-y1": 5,
+            "start-x2": -1,
+            "start-y2": -2,
+            "start-x3": 7,
+            "start-y3": -2
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "make-root-stage",
+          "title": "Draw the graph",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-start-x",
+              "instruction": "Move point A across to where the graph begins.",
+              "action": "set",
+              "target": "sheet-two",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": -2
+              },
+              "feedback": "The root needs $x + 2$ to be 0 or more. So the smallest x is −2."
+            },
+            {
+              "id": "t-start-y",
+              "instruction": "Move point A to the height where the graph begins.",
+              "action": "set",
+              "target": "sheet-two",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 0
+              },
+              "feedback": "At the smallest x, the root is 0."
+            },
+            {
+              "id": "t-one",
+              "instruction": "Point B stands at −1 across. Move it to its height.",
+              "action": "set",
+              "target": "sheet-two",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 1
+              },
+              "feedback": "For −1, the root of 1 is 1."
+            },
+            {
+              "id": "t-three",
+              "instruction": "Point C stands at 7 across. Move it to its height.",
+              "action": "set",
+              "target": "sheet-two",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 3
+              },
+              "feedback": "For 7, the root of 9 is 3."
+            },
+            {
+              "id": "t-look-root",
+              "instruction": "Look closely at the graph when it is right.",
+              "action": "inspect",
+              "target": "sheet-two",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All three points have to be right when you look.",
+              "given": [
+                {
+                  "target": "sheet-two",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": -2,
+                    "max": -2
+                  },
+                  "feedback": "All three points have to be right when you look."
+                },
+                {
+                  "target": "sheet-two",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "All three points have to be right when you look."
+                },
+                {
+                  "target": "sheet-two",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": -1,
+                    "max": -1
+                  },
+                  "feedback": "All three points have to be right when you look."
+                },
+                {
+                  "target": "sheet-two",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "All three points have to be right when you look."
+                },
+                {
+                  "target": "sheet-two",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 7,
+                    "max": 7
+                  },
+                  "feedback": "All three points have to be right when you look."
+                },
+                {
+                  "target": "sheet-two",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 3,
+                    "max": 3
+                  },
+                  "feedback": "All three points have to be right when you look."
+                }
+              ],
+              "until": ["sheet-two"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

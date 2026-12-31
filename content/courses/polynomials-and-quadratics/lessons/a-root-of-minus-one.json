@@ -1,0 +1,290 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-root-of-minus-one",
+  "title": "A root of minus one",
+  "summary": "Solve every quadratic equation, also when no real number fits.",
+  "skills": ["math.algebra.quadratics"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-none",
+        "type": "choice",
+        "skills": ["math.algebra.quadratics"],
+        "prompt": "How many real solutions does $x^2 + 2x + 5 = 0$ have?",
+        "options": [
+          {
+            "id": "a",
+            "text": "none"
+          },
+          {
+            "id": "b",
+            "text": "one",
+            "feedback": "For one solution, the discriminant would be 0."
+          },
+          {
+            "id": "c",
+            "text": "two",
+            "feedback": "Work out $b^2 - 4ac$ again. Is it positive?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is $b^2 - 4ac$?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 − 20 = −16. The discriminant is negative.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No number fits",
+      "body": "Look for a number whose square is −1. A positive number times itself is positive. A negative number times itself is positive, too. And 0 times 0 is 0. So no number on the number line works. Is that the end?"
+    },
+    {
+      "id": "i",
+      "type": "text",
+      "title": "A new number",
+      "body": "Mathematicians did not stop. They gave the missing number a name: **i**, with\n\n$i^2 = -1$.\n\nIt does not lie on the number line. But you can calculate with it, as with any letter, and write −1 for $i^2$. A number such as 3i is called **imaginary**. A sum of a real and an imaginary number, such as 2 + 3i, is called a **complex number**. We write it as $a + bi$.",
+      "sources": ["im-a2-3-11", "im-a2-3-12"]
+    },
+    {
+      "id": "minus-nine",
+      "type": "example",
+      "title": "Roots of negative numbers",
+      "problem": "Solve $x^2 = -9$. Then solve $x^2 = -7$.",
+      "work": [
+        "−9 is 9 × (−1). So try 3i: $(3i)^2 = 9 \\times i^2 = -9$. It fits.",
+        "−3i fits, too: $(-3i)^2 = 9 \\times i^2 = -9$.",
+        "For −7, take the root of 7 and put i beside it."
+      ],
+      "answer": "$x = \\pm 3i$, and $x = \\pm i\\sqrt{7}$.",
+      "sources": ["im-a2-3-11"]
+    },
+    {
+      "id": "try-imaginary",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "root-minus-25",
+        "type": "choice",
+        "skills": ["math.algebra.quadratics"],
+        "prompt": "What are the solutions of $x^2 = -25$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "5 and −5",
+            "feedback": "Both have the square +25."
+          },
+          {
+            "id": "b",
+            "text": "5i and −5i"
+          },
+          {
+            "id": "c",
+            "text": "−5i only",
+            "feedback": "There are two. What is $(5i)^2$?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Write −25 as 25 × (−1).",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$(5i)^2 = 25 \\times (-1) = -25$, and $(-5i)^2$ is the same.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "by-square",
+      "type": "example",
+      "title": "Complete the square, as before",
+      "problem": "Solve $x^2 - 4x + 13 = 0$.",
+      "work": [
+        "Move the 13: $x^2 - 4x = -13$.",
+        "Add 4 on both sides: $(x - 2)^2 = -9$.",
+        "Take the root: $x - 2 = \\pm 3i$."
+      ],
+      "answer": "$x = 2 \\pm 3i$. These are two complex solutions: 2 + 3i and 2 − 3i.",
+      "sources": ["im-a2-3-17"]
+    },
+    {
+      "id": "by-formula",
+      "type": "example",
+      "title": "The formula works, too",
+      "problem": "Solve $x^2 + 2x + 5 = 0$ with the quadratic formula.",
+      "work": [
+        "a = 1, b = 2, c = 5. Under the root: 4 − 20 = −16.",
+        "$\\sqrt{-16}$ becomes 4i.",
+        "$x = \\frac{-2 \\pm 4i}{2}$. Divide **both** parts by 2."
+      ],
+      "answer": "$x = -1 \\pm 2i$",
+      "sources": ["im-a2-3-18"]
+    },
+    {
+      "id": "when",
+      "type": "text",
+      "title": "How do you know in advance?",
+      "body": "Look at the discriminant $b^2 - 4ac$ before you go on.\n\n- Positive or zero: the solutions are real. Write them as before.\n- Negative: the solutions are complex. They always come as a pair, $a + bi$ and $a - bi$.\n\nThe graph tells the same story: with a negative discriminant, the curve never meets the x-axis.",
+      "sources": ["im-a2-3-18"]
+    },
+    {
+      "id": "try-formula",
+      "type": "check",
+      "title": "Write it as a ± bi",
+      "item": {
+        "id": "formula-complex",
+        "type": "choice",
+        "skills": ["math.algebra.quadratics"],
+        "prompt": "Solve $x^2 - 6x + 25 = 0$.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$x = 3 \\pm 8i$",
+            "feedback": "Divide both parts by 2, also the 8i."
+          },
+          {
+            "id": "b",
+            "text": "$x = 3 \\pm 4$",
+            "feedback": "The number under the root is −64. What does the minus sign do?"
+          },
+          {
+            "id": "c",
+            "text": "$x = 3 \\pm 4i$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Under the root stands 36 − 100.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$x = \\frac{6 \\pm \\sqrt{-64}}{2} = \\frac{6 \\pm 8i}{2} = 3 \\pm 4i$.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "which-complex",
+          "type": "choice",
+          "skills": ["math.algebra.quadratics"],
+          "prompt": "Which equation has complex solutions that are not real?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x^2 - 16 = 0$",
+              "feedback": "4 and −4 fit, and both are real."
+            },
+            {
+              "id": "b",
+              "text": "$x^2 + 16 = 0$"
+            },
+            {
+              "id": "c",
+              "text": "$x^2 - 16x = 0$",
+              "feedback": "0 and 16 fit, and both are real."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "For which one must a square be negative?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$x^2 = -16$ gives ±4i.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "two-x-square",
+          "type": "numeric",
+          "skills": ["math.algebra.quadratics"],
+          "prompt": "The solutions of $2x^2 + 4x + 10 = 0$ are $-1 \\pm bi$ with a positive number b. What is b?",
+          "answer": 2,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "This is $\\sqrt{64}$. Divide by 2a, which is 4."
+            },
+            {
+              "answer": 4,
+              "feedback": "Divide by 2a, and not by 2."
+            },
+            {
+              "answer": 64,
+              "feedback": "Take the root, and then divide by 2a."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Work out $\\sqrt{b^2 - 4ac}$, and divide by 2a.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "16 − 80 = −64, so the root is 8i. And 8i ÷ 4 = 2i.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "try-square",
+      "type": "check",
+      "title": "Complete the square",
+      "item": {
+        "id": "square-complex",
+        "type": "choice",
+        "skills": ["math.algebra.quadratics"],
+        "prompt": "Solve $(x + 5)^2 = -3$.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$x = -5 \\pm i\\sqrt{3}$"
+          },
+          {
+            "id": "b",
+            "text": "$x = 5 \\pm i\\sqrt{3}$",
+            "feedback": "From x + 5, take the 5 away on both sides."
+          },
+          {
+            "id": "c",
+            "text": "There is no solution at all.",
+            "feedback": "There is no **real** one. Which numbers have the square −3?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Take the root on both sides. What is $\\sqrt{-3}$?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$x + 5 = \\pm i\\sqrt{3}$, so $x = -5 \\pm i\\sqrt{3}$.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Test the solution $x = 2 + 3i$ in $x^2 - 4x + 13 = 0$. Does it really give 0?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["$(2 + 3i)^2 = 4 + 12i + 9i^2 = 4 + 12i - 9 = -5 + 12i$", "$-4(2 + 3i) = -8 - 12i$"],
+      "answer": "−5 + 12i − 8 − 12i + 13 = 0. The parts with i cancel, and −5 − 8 + 13 is 0. So it fits."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The path of a ball”. You will see what all these solutions look like."
+    }
+  ]
+}
