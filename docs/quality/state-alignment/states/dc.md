@@ -6,28 +6,28 @@ Department of education: [Office of the State Superintendent of Education](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math             | K-2                | 58 + 13 of 101, and 9 with a helper   | 58 + 13 of 101, and 9 with a helper   |
-| Math             | 3-5                | 98 + 11 of 138                        | 98 + 11 of 138                        |
-| Math             | 6-8                | 22 + 23 of 150                        | 22 + 23 of 150                        |
-| Math             | 9-12               | 137 + 23 of 200, and 3 with a helper  | 137 + 23 of 200, and 3 with a helper  |
-| English          | K-2                | 96 + 9 of 224, and 36 with a helper   | 96 + 9 of 224, and 36 with a helper   |
-| English          | 3-5                | 135 + 15 of 262, and 76 with a helper | 135 + 15 of 262, and 76 with a helper |
-| English          | 6-8                | 11 + 23 of 273, and 10 with a helper  | 11 + 23 of 273, and 10 with a helper  |
-| English          | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
+| Math             | K-2                | 10 + 22 of 101                        | 10 + 22 of 101                        |
+| Math             | 3-5                | 113 + 10 of 138                       | 113 + 10 of 138                       |
+| Math             | 6-8                | 126 + 0 of 150                        | 126 + 0 of 150                        |
+| Math             | 9-12               | 138 + 22 of 200, and 3 with a helper  | 138 + 22 of 200, and 3 with a helper  |
+| English          | K-2                | 30 + 8 of 224, and 6 with a helper    | 30 + 8 of 224, and 6 with a helper    |
+| English          | 3-5                | 139 + 10 of 262, and 78 with a helper | 139 + 10 of 262, and 78 with a helper |
+| English          | 6-8                | 125 + 16 of 273, and 38 with a helper | 125 + 16 of 273, and 38 with a helper |
+| English          | 9-12               | 65 + 32 of 228, and 36 with a helper  | 65 + 32 of 228, and 36 with a helper  |
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| Science          | K-2                | 22 + 5 of 33, and 5 with a helper     | 22 + 5 of 33, and 5 with a helper     |
-| Science          | 3-5                | 41 + 3 of 45, and 1 with a helper     | 41 + 3 of 45, and 1 with a helper     |
-| Science          | 6-8                | 41 + 14 of 59                         | 41 + 14 of 59                         |
+| Science          | K-2                | 2 + 4 of 33                           | 2 + 4 of 33                           |
+| Science          | 3-5                | 26 + 9 of 45, and 2 with a helper     | 26 + 9 of 45, and 2 with a helper     |
+| Science          | 6-8                | 54 + 5 of 59                          | 54 + 5 of 59                          |
 | Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies   | K-2                | 11 + 50 of 94                         | 11 + 50 of 94                         |
-| Social studies   | 3-5                | 3 + 55 of 151                         | 3 + 55 of 151                         |
-| Social studies   | 6-8                | 8 + 78 of 215                         | 8 + 78 of 215                         |
+| Social studies   | K-2                | 6 + 31 of 94                          | 6 + 31 of 94                          |
+| Social studies   | 3-5                | 3 + 57 of 151                         | 3 + 57 of 151                         |
+| Social studies   | 6-8                | 8 + 79 of 215                         | 8 + 79 of 215                         |
 | Social studies   | 9-12               | 0 + 77 of 338                         | 0 + 77 of 338                         |
-| Personal finance | 9-12               | 0 + 20 of 57                          | 1 + 45 of 57                          |
+| Personal finance | 9-12               | 0 + 20 of 57                          | 2 + 49 of 57                          |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 19 of our courses with tests or program standards of District of Columbia. What they found stands in the result of each course.
 

@@ -6,24 +6,24 @@ Department of education: [Maryland State Department of Education](https://msde.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                    | With all courses                         |
 | ---------------- | ------ | ---------------------------------------- | ---------------------------------------- |
-| Math             | K-2    | 63 + 35 of 112, and 9 with a helper      | 63 + 35 of 112, and 9 with a helper      |
-| Math             | 3-5    | 123 + 47 of 198                          | 123 + 47 of 198                          |
-| Math             | 6-8    | 22 + 54 of 192                           | 22 + 54 of 192                           |
-| Math             | 9-12   | 99 + 42 of 159                           | 99 + 42 of 159                           |
-| English          | K-2    | 261 + 249 of 1035, and 124 with a helper | 261 + 249 of 1035, and 124 with a helper |
-| English          | 3-5    | 451 + 415 of 1287, and 247 with a helper | 451 + 415 of 1287, and 247 with a helper |
-| English          | 6-8    | 32 + 129 of 993, and 41 with a helper    | 32 + 129 of 993, and 41 with a helper    |
-| English          | 9-12   | 114 + 290 of 597                         | 114 + 290 of 597                         |
-| Science          | K-2    | 49 + 35 of 118, and 10 with a helper     | 49 + 35 of 118, and 10 with a helper     |
-| Science          | 3-5    | 79 + 49 of 162, and 1 with a helper      | 79 + 49 of 162, and 1 with a helper      |
-| Science          | 6-8    | 98 + 63 of 225                           | 98 + 63 of 225                           |
-| Science          | 9-12   | 64 + 127 of 250                          | 64 + 127 of 250                          |
-| Social studies   | K-2    | 23 + 79 of 161                           | 23 + 79 of 161                           |
-| Social studies   | 3-5    | 4 + 45 of 114                            | 4 + 45 of 114                            |
+| Math             | K-2    | 13 + 33 of 112                           | 13 + 33 of 112                           |
+| Math             | 3-5    | 138 + 49 of 198                          | 138 + 49 of 198                          |
+| Math             | 6-8    | 165 + 21 of 192                          | 165 + 21 of 192                          |
+| Math             | 9-12   | 101 + 40 of 159                          | 101 + 40 of 159                          |
+| English          | K-2    | 112 + 87 of 1035, and 26 with a helper   | 112 + 87 of 1035, and 26 with a helper   |
+| English          | 3-5    | 462 + 405 of 1287, and 255 with a helper | 462 + 405 of 1287, and 255 with a helper |
+| English          | 6-8    | 418 + 191 of 993, and 108 with a helper  | 418 + 191 of 993, and 108 with a helper  |
+| English          | 9-12   | 150 + 230 of 597, and 95 with a helper   | 150 + 230 of 597, and 95 with a helper   |
+| Science          | K-2    | 3 + 13 of 118                            | 3 + 13 of 118                            |
+| Science          | 3-5    | 51 + 51 of 162, and 6 with a helper      | 51 + 51 of 162, and 6 with a helper      |
+| Science          | 6-8    | 125 + 49 of 225                          | 125 + 49 of 225                          |
+| Science          | 9-12   | 63 + 129 of 250                          | 63 + 129 of 250                          |
+| Social studies   | K-2    | 16 + 54 of 161                           | 16 + 54 of 161                           |
+| Social studies   | 3-5    | 5 + 58 of 114                            | 5 + 58 of 114                            |
 | Social studies   | 6-8    | 2 + 75 of 183                            | 2 + 75 of 183                            |
 | Social studies   | 9-12   | 0 + 141 of 279                           | 0 + 141 of 279                           |
 | Computing        | K-2    | 10 + 21 of 54                            | 24 + 20 of 54, and 10 with a helper      |
@@ -31,8 +31,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 6-8    | 11 + 41 of 66                            | 11 + 41 of 66                            |
 | Computing        | 9-12   | 6 + 41 of 64                             | 6 + 41 of 64                             |
 | Personal finance | 3-5    | 0 + 12 of 14                             | 0 + 12 of 14                             |
-| Personal finance | 6-8    | 0 + 14 of 18                             | 0 + 16 of 18                             |
-| Personal finance | 9-12   | 0 + 13 of 19                             | 0 + 16 of 19                             |
+| Personal finance | 6-8    | 0 + 14 of 18                             | 0 + 17 of 18                             |
+| Personal finance | 9-12   | 0 + 13 of 19                             | 0 + 17 of 19                             |
 
 Not compared: Arts and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of Maryland. What they found stands in the result of each course.
 

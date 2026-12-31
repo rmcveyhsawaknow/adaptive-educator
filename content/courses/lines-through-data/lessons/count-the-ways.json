@@ -5,7 +5,7 @@
   "summary": "You count orders and groups, and use both to find chances.",
   "skills": ["math.data.events"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 20,
   "steps": [
     {
       "id": "recall",
@@ -50,6 +50,40 @@
         "10 × 9 × 8 = 720."
       ],
       "answer": "720 ways. A choice in which the order counts is a **permutation**."
+    },
+    {
+      "id": "try-orders",
+      "type": "check",
+      "title": "Count the orders",
+      "item": {
+        "id": "order-songs",
+        "type": "numeric",
+        "skills": ["math.data.events"],
+        "prompt": "A band has 7 songs. It picks one for the start, one for the middle and one for the end. How many programs are possible?",
+        "answer": 210,
+        "mistakes": [
+          {
+            "answer": 35,
+            "feedback": "This counts groups. Here the order counts."
+          },
+          {
+            "answer": 21,
+            "feedback": "You added, or took only two of the places. Multiply for each place."
+          },
+          {
+            "answer": 343,
+            "feedback": "A song can’t come twice."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many songs are left for the second place?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 × 6 × 5 = 210. The order counts, so it is a permutation.",
+        "difficulty": 1.9
+      }
     },
     {
       "id": "groups",
@@ -166,6 +200,51 @@
         "4 of 120."
       ],
       "answer": "$\\frac{4}{120} = \\frac{1}{30}$, or about 3.3%. It is the number of groups that fit, divided by the number of all groups."
+    },
+    {
+      "id": "chance-order",
+      "type": "example",
+      "title": "A chance with orders",
+      "problem": "Ten friends draw lots for first, second and third prize. What is the chance that Ana is first, Ben second and Cam third?",
+      "work": [
+        "All orders are equally likely. There are 10 × 9 × 8 = 720.",
+        "Only one of them is Ana, Ben, Cam."
+      ],
+      "answer": "$\\frac{1}{720}$, or about 0.14%. If only the group counts, it is 6 of 720, because the three can stand in 6 orders. That is $\\frac{1}{120}$, as with the groups."
+    },
+    {
+      "id": "try-chance-order",
+      "type": "check",
+      "title": "Order and chance",
+      "item": {
+        "id": "chance-places",
+        "type": "numeric",
+        "skills": ["math.data.events"],
+        "prompt": "Six dogs run a race, and each order is equally likely. The chance that Rex wins and Kira comes second is 1 out of … what?",
+        "answer": 30,
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "This counts pairs without an order."
+          },
+          {
+            "answer": 36,
+            "feedback": "Rex can’t be first *and* second."
+          },
+          {
+            "answer": 720,
+            "feedback": "Only the first two places matter here."
+          }
+        ],
+        "hints": [
+          {
+            "text": "In how many ways can first and second place be filled?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 × 5 = 30 ways to fill the first two places, and one of them is Rex, Kira. So the chance is $\\frac{1}{30}$.",
+        "difficulty": 2.5
+      }
     },
     {
       "id": "try-chance",

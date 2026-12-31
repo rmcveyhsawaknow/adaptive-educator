@@ -6,25 +6,25 @@ Department of education: [Montana Office of Public Instruction](https://opi.mt.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 55 + 16 of 81, and 9 with a helper    | 55 + 16 of 81, and 9 with a helper    |
-| Math           | 3-5                | 91 + 13 of 118                        | 91 + 13 of 118                        |
-| Math           | 6-8                | 16 + 26 of 101                        | 16 + 26 of 101                        |
-| Math           | 9-12               | 66 + 50 of 145                        | 66 + 50 of 145                        |
-| English        | K-2                | 87 + 19 of 224, and 35 with a helper  | 87 + 19 of 224, and 35 with a helper  |
-| English        | 3-5                | 124 + 30 of 262, and 72 with a helper | 124 + 30 of 262, and 72 with a helper |
-| English        | 6-8                | 10 + 26 of 274, and 8 with a helper   | 10 + 26 of 274, and 8 with a helper   |
-| English        | 9-12               | 39 + 79 of 228                        | 39 + 79 of 228                        |
+| Math           | K-2                | 6 + 28 of 81                          | 6 + 28 of 81                          |
+| Math           | 3-5                | 105 + 13 of 118                       | 105 + 13 of 118                       |
+| Math           | 6-8                | 90 + 11 of 101                        | 90 + 11 of 101                        |
+| Math           | 9-12               | 69 + 51 of 145                        | 69 + 51 of 145                        |
+| English        | K-2                | 27 + 11 of 224, and 6 with a helper   | 27 + 11 of 224, and 6 with a helper   |
+| English        | 3-5                | 127 + 28 of 262, and 72 with a helper | 127 + 28 of 262, and 72 with a helper |
+| English        | 6-8                | 110 + 34 of 274, and 35 with a helper | 110 + 34 of 274, and 35 with a helper |
+| English        | 9-12               | 45 + 54 of 228, and 34 with a helper  | 45 + 54 of 228, and 34 with a helper  |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| Science        | K-2                | 19 + 6 of 30, and 4 with a helper     | 19 + 6 of 30, and 4 with a helper     |
-| Science        | 3-5                | 34 + 7 of 42, and 1 with a helper     | 34 + 7 of 42, and 1 with a helper     |
-| Science        | 6-8                | 30 + 19 of 52                         | 30 + 19 of 52                         |
+| Science        | K-2                | 2 + 4 of 30                           | 2 + 4 of 30                           |
+| Science        | 3-5                | 23 + 10 of 42, and 1 with a helper    | 23 + 10 of 42, and 1 with a helper    |
+| Science        | 6-8                | 42 + 10 of 52                         | 42 + 10 of 52                         |
 | Science        | 9-12               | 29 + 29 of 61                         | 29 + 29 of 61                         |
-| Social studies | K-2                | 12 + 9 of 35                          | 12 + 9 of 35                          |
-| Social studies | 3-5                | 6 + 24 of 59                          | 6 + 24 of 59                          |
+| Social studies | K-2                | 3 + 12 of 35                          | 3 + 12 of 35                          |
+| Social studies | 3-5                | 11 + 23 of 59                         | 11 + 23 of 59                         |
 | Social studies | 6-8                | 6 + 16 of 33                          | 6 + 16 of 33                          |
 | Social studies | 9-12               | 12 + 26 of 47                         | 12 + 26 of 47                         |
 | Computing      | K-2                | 4 + 19 of 35                          | 18 + 11 of 35, and 6 with a helper    |
@@ -32,7 +32,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing      | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |
 | Computing      | 9-12               | 9 + 33 of 57                          | 9 + 33 of 57                          |
 
-Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Montana itself.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 3 of our courses with tests or program standards of Montana. What they found stands in the result of each course.
 
 ## Standards
 

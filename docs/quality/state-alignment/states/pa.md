@@ -6,34 +6,34 @@ Department of education: [Pennsylvania Department of Education](https://www.pa.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                | With all courses                     |
 | ---------------- | ------ | ------------------------------------ | ------------------------------------ |
-| Math             | K-2    | 18 + 8 of 32, and 6 with a helper    | 18 + 8 of 32, and 6 with a helper    |
-| Math             | 3-5    | 25 + 7 of 41                         | 25 + 7 of 41                         |
-| Math             | 6-8    | 5 + 15 of 31                         | 5 + 15 of 31                         |
-| Math             | 9-12   | 29 + 14 of 47, and 2 with a helper   | 29 + 14 of 47, and 2 with a helper   |
-| English          | K-2    | 36 + 15 of 164, and 46 with a helper | 36 + 15 of 164, and 46 with a helper |
-| English          | 3-5    | 58 + 18 of 168, and 55 with a helper | 58 + 18 of 168, and 55 with a helper |
-| English          | 6-8    | 5 + 23 of 162, and 8 with a helper   | 5 + 23 of 162, and 8 with a helper   |
-| English          | 9-12   | 15 + 60 of 108                       | 15 + 60 of 108                       |
-| Science          | K-2    | 23 + 9 of 65, and 4 with a helper    | 23 + 9 of 65, and 4 with a helper    |
-| Science          | 3-5    | 41 + 14 of 84, and 1 with a helper   | 41 + 14 of 84, and 1 with a helper   |
-| Science          | 6-8    | 46 + 19 of 121                       | 46 + 19 of 121                       |
-| Science          | 9-12   | 42 + 48 of 157                       | 42 + 48 of 157                       |
-| Social studies   | K-2    | 22 + 39 of 222                       | 22 + 39 of 222                       |
-| Social studies   | 3-5    | 19 + 60 of 222, and 1 with a helper  | 19 + 60 of 222, and 1 with a helper  |
-| Social studies   | 6-8    | 18 + 88 of 252                       | 18 + 88 of 252                       |
-| Social studies   | 9-12   | 17 + 158 of 429                      | 17 + 158 of 429                      |
+| Math             | K-2    | 1 + 14 of 32                         | 1 + 14 of 32                         |
+| Math             | 3-5    | 33 + 7 of 41                         | 33 + 7 of 41                         |
+| Math             | 6-8    | 31 + 0 of 31                         | 31 + 0 of 31                         |
+| Math             | 9-12   | 30 + 13 of 47, and 2 with a helper   | 30 + 13 of 47, and 2 with a helper   |
+| English          | K-2    | 20 + 7 of 164, and 4 with a helper   | 20 + 7 of 164, and 4 with a helper   |
+| English          | 3-5    | 60 + 19 of 168, and 55 with a helper | 60 + 19 of 168, and 55 with a helper |
+| English          | 6-8    | 58 + 24 of 162, and 29 with a helper | 58 + 24 of 162, and 29 with a helper |
+| English          | 9-12   | 22 + 34 of 108, and 24 with a helper | 22 + 34 of 108, and 24 with a helper |
+| Science          | K-2    | 2 + 5 of 65                          | 2 + 5 of 65                          |
+| Science          | 3-5    | 24 + 19 of 84, and 3 with a helper   | 24 + 19 of 84, and 3 with a helper   |
+| Science          | 6-8    | 64 + 12 of 121                       | 64 + 12 of 121                       |
+| Science          | 9-12   | 43 + 47 of 157                       | 43 + 47 of 157                       |
+| Social studies   | K-2    | 10 + 30 of 222                       | 10 + 30 of 222                       |
+| Social studies   | 3-5    | 21 + 62 of 222, and 1 with a helper  | 21 + 62 of 222, and 1 with a helper  |
+| Social studies   | 6-8    | 27 + 88 of 252                       | 27 + 88 of 252                       |
+| Social studies   | 9-12   | 20 + 155 of 429                      | 20 + 155 of 429                      |
 | Computing        | K-2    | 4 + 6 of 18                          | 9 + 5 of 18, and 4 with a helper     |
 | Computing        | 3-5    | 9 + 12 of 21                         | 9 + 12 of 21                         |
 | Computing        | 6-8    | 10 + 9 of 23                         | 10 + 9 of 23                         |
 | Computing        | 9-12   | 9 + 33 of 58                         | 9 + 33 of 58                         |
 | Personal finance | K-2    | 1 + 11 of 19                         | 1 + 11 of 19                         |
 | Personal finance | 3-5    | 0 + 17 of 26                         | 0 + 17 of 26                         |
-| Personal finance | 6-8    | 1 + 20 of 41                         | 1 + 30 of 41                         |
-| Personal finance | 9-12   | 0 + 25 of 61                         | 3 + 45 of 61                         |
+| Personal finance | 6-8    | 1 + 20 of 41                         | 1 + 32 of 41                         |
+| Personal finance | 9-12   | 0 + 25 of 61                         | 3 + 47 of 61                         |
 
 Not compared: Arts and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of Pennsylvania. What they found stands in the result of each course.
 

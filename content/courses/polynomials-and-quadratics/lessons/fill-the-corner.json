@@ -5,7 +5,7 @@
   "summary": "Complete the square to solve any quadratic equation.",
   "skills": ["math.algebra.quadratics"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -172,6 +172,40 @@
           "difficulty": 2.15
         }
       ]
+    },
+    {
+      "id": "try-front",
+      "type": "check",
+      "title": "A number in front",
+      "item": {
+        "id": "front-two",
+        "type": "numeric",
+        "skills": ["math.algebra.quadratics"],
+        "prompt": "Solve $2x^2 + 16x - 40 = 0$ by completing the square. What is the *positive* solution?",
+        "answer": 2,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "This is x + 4. What is x?"
+          },
+          {
+            "answer": -10,
+            "feedback": "This is the negative one."
+          },
+          {
+            "answer": 10,
+            "feedback": "x + 4 = 6 or x + 4 = −6. Solve the first one."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Divide each term by 2 first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Divide by 2: $x^2 + 8x = 20$. Add 16: $(x + 4)^2 = 36$. So x + 4 is 6 or −6, and x is 2 or −10.",
+        "difficulty": 2.3
+      }
     },
     {
       "id": "try-steps",
