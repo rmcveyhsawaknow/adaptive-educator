@@ -6,24 +6,24 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 213 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2                | 30 + 66 of 123, and 9 with a helper  | 30 + 66 of 123, and 9 with a helper  |
-| Math             | 3-5                | 41 + 67 of 137                       | 41 + 67 of 137                       |
-| Math             | 6-8                | 9 + 36 of 97                         | 9 + 36 of 97                         |
-| Math             | More than one band | 76 + 132 of 268                      | 76 + 132 of 268                      |
-| English          | K-2                | 43 + 53 of 182, and 26 with a helper | 43 + 53 of 182, and 26 with a helper |
-| English          | 3-5                | 48 + 80 of 175, and 21 with a helper | 48 + 80 of 175, and 21 with a helper |
-| English          | 6-8                | 10 + 36 of 162, and 6 with a helper  | 10 + 36 of 162, and 6 with a helper  |
-| English          | 9-12               | 20 + 127 of 210                      | 20 + 127 of 210                      |
+| Math             | 3-5                | 51 + 74 of 137                       | 51 + 74 of 137                       |
+| Math             | 6-8                | 56 + 38 of 97                        | 56 + 38 of 97                        |
+| Math             | More than one band | 112 + 115 of 268                     | 112 + 115 of 268                     |
+| English          | K-2                | 44 + 51 of 182, and 27 with a helper | 44 + 51 of 182, and 27 with a helper |
+| English          | 3-5                | 48 + 81 of 175, and 22 with a helper | 48 + 81 of 175, and 22 with a helper |
+| English          | 6-8                | 29 + 72 of 162, and 9 with a helper  | 29 + 72 of 162, and 9 with a helper  |
+| English          | 9-12               | 21 + 131 of 210                      | 21 + 131 of 210                      |
 | Science          | K-2                | 37 + 16 of 69, and 7 with a helper   | 37 + 16 of 69, and 7 with a helper   |
 | Science          | 3-5                | 47 + 13 of 99, and 1 with a helper   | 47 + 13 of 99, and 1 with a helper   |
-| Science          | 6-8                | 50 + 26 of 133                       | 50 + 26 of 133                       |
+| Science          | 6-8                | 62 + 21 of 133                       | 62 + 21 of 133                       |
 | Science          | 9-12               | 50 + 96 of 200                       | 50 + 96 of 200                       |
-| Social studies   | K-2                | 11 + 23 of 55                        | 11 + 23 of 55                        |
-| Social studies   | 3-5                | 1 + 28 of 69                         | 1 + 28 of 69                         |
+| Social studies   | K-2                | 11 + 24 of 55                        | 11 + 24 of 55                        |
+| Social studies   | 3-5                | 2 + 29 of 69                         | 2 + 29 of 69                         |
 | Social studies   | 6-8                | 1 + 52 of 127                        | 1 + 52 of 127                        |
 | Social studies   | 9-12               | 0 + 117 of 265                       | 0 + 117 of 265                       |
 | Computing        | K-2                | 13 + 22 of 57                        | 26 + 24 of 57, and 7 with a helper   |
