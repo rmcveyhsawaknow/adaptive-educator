@@ -17,7 +17,7 @@ import { standardSchema } from '../src/schema/content.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const read = (path: string) => JSON.parse(readFileSync(join(ROOT, path), 'utf8'))
-const SHARED = ['ccss-math', 'ccss-ela', 'ngss', 'c3', 'csta-2017']
+const SHARED = ['ccss-math', 'ccss-ela', 'ngss', 'c3', 'csta-2017', 'npfe-2021']
 const codesOf = (shared: string): string[] =>
   read(`content/standards/${shared}.json`).sets.flatMap(({ codes }: { codes: string[] }) => codes)
 
@@ -160,7 +160,7 @@ const readingSchema = z.strictObject({
   read: z.iso.date(),
   by: z.enum(['ai', 'person']),
   subjects: z.partialRecord(
-    z.enum(['math', 'ela', 'science', 'social-studies', 'computing']),
+    z.enum(['math', 'ela', 'science', 'social-studies', 'computing', 'personal-finance']),
     z.record(
       z.string(),
       z.union([

@@ -100,7 +100,7 @@ Only these kinds may use a helper task:
 
 A standard that the app can test itself may not use one. "It would be easier" is no reason. When only a part of a standard needs a person, the app tests the rest, and the helper task holds only that part.
 
-In a research project the app tests what it can: finding facts in a source, sorting notes, judging whether a source can be trusted, naming the source, and telling the learner's own words from copied ones. The helper sees only the finished project: it answers the question, it uses facts from as many sources as the standard asks for, and each source is named. The learner gets the sources in the course or from the helper, so nobody has to search the web.
+In a research project the app tests what it can: finding facts in a source, sorting notes, judging whether a source can be trusted, naming the source, and telling the learner's own words from copied ones. The helper sees only the finished project: it answers the question, it uses facts from as many sources as the standard asks for, and each source is named. Finding the sources is part of these standards, so the learner may do it, for example in a library or in books at home. The task has to work without the web. It says to search the web only together with a grown-up.
 
 A helper task must have:
 
@@ -137,7 +137,7 @@ A practical course often names few coded standards. Compare it with the state's 
 
 ### Where the links come from
 
-`docs/quality/state-alignment/crosswalk/<state>.json` holds the links for math, English, science and social studies, and for [computing](#computing), which was read by hand. `scripts/build-crosswalk.ts` builds all 51 files from the open knowledge graph of [Learning Commons](https://docs.learningcommons.org/knowledge-graph/datasets/standards-crosswalks.md) (version 1.18.0, December 2026, CC BY 4.0). It compares the texts of the standards and stores only their codes.
+`docs/quality/state-alignment/crosswalk/<state>.json` holds the links for math, English, science and social studies, and for [computing](#computing) and [money skills](#money-skills), which were read by hand. `scripts/build-crosswalk.ts` builds all 51 files from the open knowledge graph of [Learning Commons](https://docs.learningcommons.org/knowledge-graph/datasets/standards-crosswalks.md) (version 1.18.0, December 2026, CC BY 4.0). It compares the texts of the standards and stores only their codes.
 
 | Level       | Rule                                                                                                                                                                                               |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -223,8 +223,8 @@ To add a new version, download `nodes.jsonl` and `relationships.jsonl` from Lear
 The goal is that every state reaches 100 percent. The number means something only when nobody can move it by leaving things out.
 
 - **Counted:** every standard for math, English, science and social studies, kindergarten to grade 12, in the document that the state uses this school year. Electives in the same document count too.
-- **Counted by itself:** computing, since December 31, 2026 ([#1639](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1639)). It has its own line on the page of a state, in the ledger and in the report, and is not in the sums of the four subjects above, so their numbers did not change. [Computing](#computing) says which lists count.
-- **Not counted yet:** money skills ([#1640](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1640)). Arts, health, languages and career programs have courses without a count. The owner chose this on December 31, 2026 ([#1535](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1535)).
+- **Counted by themselves:** computing ([#1639](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1639)) and money skills ([#1640](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1640)), since December 31, 2026. Each has its own line on the page of a state, in the ledger and in the report, and is not in the sums of the four subjects above, so their numbers did not change. [Computing](#computing) and [Money skills](#money-skills) say which lists count.
+- **Not counted:** arts, health, languages and career programs have courses without a count. The owner chose this on December 31, 2026 ([#1535](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1535)).
 - **Leaving the count:** a standard leaves only with a written reason in `docs/quality/state-alignment/out.json`, by state, subject and code. The page of the state shows the reason. "The state withdrew it" is one. "It is hard to teach in an app" is not.
 - **Covered** is the sum of covered in the app alone and covered [with a helper](#standards-that-need-another-person). Both are always shown.
 - 100 percent is our own count, made by AI reviewers. No state has approved it.
@@ -239,6 +239,17 @@ The open data has no computing standards, so these lists come from the documents
 - **What counts:** all standards of the computing document from kindergarten to grade 12, also those for students who choose more. Standards about using technology in every subject have documents of their own and do not count. The computing courses of Texas high schools belong to its career programs and do not count, so Texas has kindergarten to grade 8. Kansas counts from kindergarten, not from preschool. Alabama's standards have no codes. Ours give the grade and the number, such as `4.12`.
 - **How they were read:** as [below](#reading-for-the-ledger). 4,195 standards of the 22 states gave 3,970 different texts for a grade band, and 368 of them say the same as the national list nearly word for word. Two readers judged the other 3,602 and disagreed about the level in about 11 of 100. The sample held 657 links. By at least one of two reviewers 7 claimed too much (1.1 in 100), and they are corrected.
 - **What the courses cover:** two reviewers compared the eleven computing courses for grades 3 to 12 with the national list of 2017 and with our targets, and the stricter one stands. The results are under `alsoTeaches`. No course teaches computing in kindergarten to grade 2 yet.
+
+### Money skills
+
+The page of a state calls them personal finance. Some states have a list of money standards of their own, others put them into social studies or math. A standard counts once, in the document where it stands. Like computing, the lists were read in the documents of the states, and `build-crosswalk.ts` leaves them alone.
+
+- **The shared set** is the National Standards for Personal Financial Education of 2021, from the Council for Economic Education and the Jump$tart Coalition ([`npfe-2021.json`](../../content/standards/npfe-2021.json)). They say what a learner knows at the end of grades 4, 8 and 12. The document numbers the standards within a topic and a grade, so the codes are our short form: `EI` earning income, `SP` spending, `SV` saving, `IV` investing, `CR` credit and `RM` managing risk, then the grade and the number, such as `SP.8-3`.
+- **19 states have a list here.** Kansas and Rhode Island use the national list itself. The other 17 are Alabama, Connecticut, Delaware, Maryland, Missouri, New Jersey, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, South Carolina, South Dakota, Utah, Washington, Wisconsin and Washington, D.C. In Alabama, Connecticut, Missouri, Oregon, South Carolina, South Dakota, Utah and Washington, D.C. the list is for high school only.
+- **32 have none here.** Arkansas has a document, but the open data lists it with social studies, so it counts there. Many others put money skills into social studies. For Indiana, Kentucky, Tennessee and Vermont our tools could not open the document. For the rest we found none of their own. The facts of each state say which.
+- **What counts:** each numbered standard with its lettered points, as one. Washington's standards of 2016 count until schools change to the new ones, which were published in December 2026.
+- **How they were read:** as [below](#reading-for-the-ledger). The 1,781 standards of the 17 states gave 1,673 different texts for a grade band. The first sample held 450 links. By at least one of two reviewers 17 claimed too much (3.8 in 100), nearly all of them long standards with several points. Two reviewers then judged all other long ones. A second sample, judged point by point, still found 34 of 450. So all 367 linked standards with several points were read again, each point by itself, and a third sample found 5 of 450 (1.1 in 100). Everything that was found is corrected. [`checks.json`](state-alignment/read/checks.json) holds the third sample.
+- **What the courses cover:** two reviewers compared fourteen courses with the national list and with our targets, and the stricter one stands. Two of the courses, The whole economy and Work, wages and choosing a field, have no evaluation yet, so their results wait for it.
 
 ### The ledger
 

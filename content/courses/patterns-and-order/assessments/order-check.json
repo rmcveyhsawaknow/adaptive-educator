@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "order-check",
-  "minutes": 23,
+  "minutes": 27,
   "title": "Show what you can do",
-  "summary": "Twenty-one questions about factors, prime numbers, patterns, tables and brackets.",
+  "summary": "Twenty-four questions about factors, prime numbers, patterns, tables and brackets.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -480,6 +480,56 @@
       "difficulty": -0.6
     },
     {
+      "id": "check-add-table",
+      "type": "choice",
+      "skills": ["math.operations.patterns"],
+      "prompt": "In an addition table, you add a number to itself: 7 + 7, 8 + 8, 9 + 9. Why is the sum **never** odd?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14, 16 and 18 are even.",
+          "feedback": "That is true, but it shows only three of them."
+        },
+        {
+          "id": "b",
+          "text": "There are always two equal groups."
+        },
+        {
+          "id": "c",
+          "text": "One of the two numbers is always even.",
+          "feedback": "7 + 7 has no even number in it, and the sum is 14."
+        }
+      ],
+      "answer": "b",
+      "explanation": "A number that splits into two equal groups is even. A number plus itself always does.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "check-story-rule",
+      "type": "choice",
+      "skills": ["math.operations.patterns"],
+      "prompt": "A gym costs 12 dollars for each visit. Let v be the number of visits. Which table row and expression fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 visits: 36 dollars. The rule is v × 12."
+        },
+        {
+          "id": "b",
+          "text": "3 visits: 15 dollars. The rule is v + 12.",
+          "feedback": "You pay 12 dollars for **each** visit, not only once."
+        },
+        {
+          "id": "c",
+          "text": "3 visits: 36 dollars. The rule is v + 12.",
+          "feedback": "The row is right. But 3 + 12 is 15, so the rule does not fit the row."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Each visit costs 12 dollars. 3 visits cost 3 × 12 = 36, and v visits cost v × 12.",
+      "difficulty": -0.2
+    },
+    {
       "id": "check-simple-order",
       "type": "numeric",
       "skills": ["math.operations.order-of-operations"],
@@ -632,6 +682,44 @@
       ],
       "explanation": "The first part is the same. After it, 2 is added once.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-build-expression",
+      "type": "order",
+      "skills": ["math.operations.order-of-operations"],
+      "prompt": "Build the expression: “Add 16 and 5. Then take the sum 3 times.” Start with the 3. Put the parts in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "×"
+        },
+        {
+          "id": "c",
+          "text": "("
+        },
+        {
+          "id": "d",
+          "text": "16"
+        },
+        {
+          "id": "e",
+          "text": "+"
+        },
+        {
+          "id": "f",
+          "text": "5"
+        },
+        {
+          "id": "g",
+          "text": ")"
+        }
+      ],
+      "explanation": "The sum is taken 3 times as a whole, so it goes in brackets: 3 × (16 + 5).",
+      "difficulty": 0.1
     }
   ]
 }
