@@ -175,6 +175,45 @@
       ]
     },
     {
+      "id": "try-way",
+      "type": "check",
+      "title": "How long is the way?",
+      "item": {
+        "id": "way-third-turn",
+        "type": "numeric",
+        "skills": ["math.functions.unit-circle"],
+        "prompt": "You walk along the edge of the unit circle for a third of a full turn. How long is your way? Round to two decimal places.",
+        "answer": 2.09,
+        "tolerance": 0.006,
+        "mistakes": [
+          {
+            "answer": 120,
+            "feedback": "That is the angle in degrees. How long is the edge that belongs to it?"
+          },
+          {
+            "answer": 0.33,
+            "feedback": "That is the part of a turn. The whole way around is 2π, not 1."
+          },
+          {
+            "answer": 6.28,
+            "feedback": "That is the way once around. You walk only a third of it."
+          },
+          {
+            "answer": 1.05,
+            "feedback": "That is a third of half a turn. A full turn is 2π."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How long is the edge of a circle with the radius 1?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Once around is 2π, about 6.28. A third of it is $\\frac{2\\pi}{3}$, about 2.09. This length is also the angle in radians.",
+        "difficulty": 2.0
+      }
+    },
+    {
       "id": "why",
       "type": "example",
       "title": "Think about it",
