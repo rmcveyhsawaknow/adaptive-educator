@@ -194,3 +194,20 @@ for (const flat of [true, false])
     if (!flat) await expect(page.locator('.study-steps span')).toHaveText('Step 6')
     await expect(page.locator('body')).not.toContainText(/half past|o'clock|4:30/i)
   })
+
+test('the panel of a lab leaves out the names of the steps when the lab asks for that', async ({
+  page,
+}) => {
+  await disableWebGL(page)
+  await page.route('**/content/courses/how-long-what-time/labs/inside-the-clock.json', async (route) => {
+    const response = await route.fetch()
+    const lab = (await response.json()) as { materials: object[] }
+    const materials = lab.materials.map((material) => ({ ...material, stepNames: false }))
+    await route.fulfill({ response, json: { ...lab, materials } })
+  })
+  await page.goto(`${DEV_URL}/#course=how-long-what-time&lab=inside-the-clock`)
+  const panel = page.getByRole('region', { name: 'About the wind-up clock' })
+  for (let step = 1; step <= 4; step++) await panel.getByRole('button', { name: 'Next step' }).click()
+  await expect(panel.getByRole('heading', { name: 'Step 4 of 7', exact: true })).toBeVisible()
+  await expect(panel).not.toContainText('Half past three')
+})

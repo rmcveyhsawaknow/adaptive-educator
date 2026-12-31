@@ -924,9 +924,21 @@ function checkStudyMaterials(
   if (!model) return
   if (first.stepNames === false) {
     if (!model.steps) report(file, [...first.at, 'stepNames'], 'This model has no steps')
-    for (const { name, body } of model.steps ?? [])
-      if (body.toLowerCase().includes(name.toLowerCase()))
-        report(file, [...first.at, 'stepNames'], `The text of the step "${name}" still says its name`)
+    // Whole words only, with one kind of apostrophe, so "Click" is not found in "clicks".
+    const words = (text: string) =>
+      ` ${text
+        .toLowerCase()
+        .replaceAll('’', "'")
+        .match(/[\p{L}\p{N}']+/gu)
+        ?.join(' ')} `
+    for (const { name } of model.steps ?? [])
+      for (const { name: other, body } of model.steps ?? [])
+        if (words(body).includes(words(name)))
+          report(
+            file,
+            [...first.at, 'stepNames'],
+            `The text of the step "${other}" says the name "${name}"`,
+          )
   }
   const parts = new Set(model.parts.map((part) => `${first.id}-${part.id}`))
   materials.forEach(({ id }, i) => {

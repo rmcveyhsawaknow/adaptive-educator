@@ -1253,8 +1253,10 @@ describe('study models', () => {
       ).problems.map((problem) => JSON.stringify(problem))
     expect(quiet()).toEqual([])
     expect(quiet((m) => (m.steps[1].body = 'This is name 1.'))).toEqual([
-      expect.stringContaining('still says its name'),
+      expect.stringContaining('says the name'),
     ])
+    expect(quiet((m) => (m.steps[0].body = 'Next comes name 1.'))).toHaveLength(1)
+    expect(quiet((m) => (m.steps[1].body = 'It has name 10.'))).toEqual([])
     expect(
       quiet((m, lab) => {
         delete m.steps
