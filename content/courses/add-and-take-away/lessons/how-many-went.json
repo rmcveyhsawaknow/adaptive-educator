@@ -1,0 +1,226 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-many-went",
+  "title": "How many went away?",
+  "summary": "Some go away, and you find out how many. Or you know all of them and one part.",
+  "skills": ["math.operations.add-sub-stories"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-first-pears",
+        "type": "choice",
+        "skills": ["math.operations.add-sub-stories"],
+        "prompt": "Some pears are in a bowl. You eat 3. Now there are 9. How many were there first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "6",
+            "feedback": "You took 3 away one more time. Put them back."
+          },
+          {
+            "id": "b",
+            "text": "12"
+          },
+          {
+            "id": "c",
+            "text": "9",
+            "feedback": "9 is what is left now."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "They went away. Put them back.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Put the 3 back: 9 and 3 is 12.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Where did they go?",
+      "transcript": "15 birds sit on a roof. A dog barks, and some fly off. Now there are 9. How many flew off?"
+    },
+    {
+      "id": "bar",
+      "type": "image",
+      "title": "Draw the story",
+      "image": {
+        "src": "media/bar-gone.svg",
+        "alt": "A long bar says 15 birds at first. Below it are two parts: 9 left, and a part with a question mark, gone."
+      },
+      "body": "15 is all of them. 9 are left. The other part flew off. Write $15 - \\square = 9$. From 9 up to 15 is 6. So 6 flew off.",
+      "sources": ["ccss-1oa"]
+    },
+    {
+      "id": "try-went",
+      "type": "check",
+      "item": {
+        "id": "went-cookies",
+        "type": "choice",
+        "skills": ["math.operations.add-sub-stories"],
+        "prompt": "There are 14 cookies on a plate. The children eat some. Now there are 8. How many did they eat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "22",
+            "feedback": "You added. Some went away."
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "8",
+            "feedback": "8 is what is left."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "8 and how many make 14?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From 8 up to 14 is 6. They ate 6.",
+        "difficulty": -2.6
+      },
+      "others": [
+        {
+          "id": "went-balls",
+          "type": "choice",
+          "skills": ["math.operations.add-sub-stories"],
+          "prompt": "You have 9 balls. Some roll away. Now you have 7. How many rolled away?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2"
+            },
+            {
+              "id": "b",
+              "text": "7",
+              "feedback": "7 is what you still have."
+            },
+            {
+              "id": "c",
+              "text": "16",
+              "feedback": "You added. Some went away."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Count up from 7 to 9.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From 7 up to 9 is 2.",
+          "difficulty": -3.1
+        },
+        {
+          "id": "went-write",
+          "type": "choice",
+          "skills": ["math.operations.add-sub-stories"],
+          "prompt": "A shop has 17 lamps. It sells some. Now it has 9. Which one tells this story?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$9 - \\square = 17$",
+              "feedback": "The shop had 17 at first, not 9."
+            },
+            {
+              "id": "b",
+              "text": "$17 + \\square = 9$",
+              "feedback": "Some were sold. So they went away."
+            },
+            {
+              "id": "c",
+              "text": "$17 - \\square = 9$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What was there first? Did lamps come or go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First 17. Then some go away. 9 are left. So it is $17 - \\square = 9$, and the box is 8.",
+          "difficulty": -2.1
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "All and one part",
+      "image": {
+        "src": "media/bar-parts-14.svg",
+        "alt": "A long bar says 14 marbles. Below it are two parts: 5 blue, and a part with a question mark, red."
+      },
+      "body": "Here nothing goes away. You have 14 marbles. 5 are blue, and the others are red. How many are red? $14 - 5 = 9$."
+    },
+    {
+      "id": "try-part",
+      "type": "check",
+      "item": {
+        "id": "part-dogs",
+        "type": "choice",
+        "skills": ["math.operations.add-sub-stories"],
+        "prompt": "13 dogs are in a park. 6 are brown. The others are black. How many are black?",
+        "options": [
+          {
+            "id": "a",
+            "text": "19",
+            "feedback": "13 is all of them. The black ones are just a part."
+          },
+          {
+            "id": "b",
+            "text": "6",
+            "feedback": "6 are the brown ones."
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Draw a long bar for all the dogs. Then split it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "13 is all. Take the 6 brown ones away: 7 are black.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You have 12 stamps. You give some to Lee. Now you have 7. How many did you give away?",
+      "work": ["First 12, and 7 are left: $12 - \\square = 7$.", "From 7 up to 12 is 5."],
+      "answer": "You gave away 5 stamps."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Put 12 beans on a plate. Close your eyes. Someone takes some away. How many are gone?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, longer stories."
+    }
+  ]
+}

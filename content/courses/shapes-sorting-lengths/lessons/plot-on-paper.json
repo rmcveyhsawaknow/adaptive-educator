@@ -1,0 +1,179 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "plot-on-paper",
+  "title": "Make your own line plot",
+  "summary": "Measure real things, draw a line with inches, and ask about it.",
+  "skills": ["math.data.first-line-plots", "math.measurement.compare-and-sort"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Your things, your plot",
+      "transcript": "How long are the spoons and pens at your home? Get five of them, a ruler, paper and a grown-up."
+    },
+    {
+      "id": "draw",
+      "type": "image",
+      "title": "Draw the line",
+      "image": {
+        "src": "media/draw-plot.svg",
+        "alt": "A line with the numbers 2 to 7. One mark is above 3, two above 4 and one above 6."
+      },
+      "body": "Draw a long line. Make small lines on it, all the same way apart. Write the inches below: 1, 2, 3 and so on. Now put a mark above the length of each thing.",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "warm-up",
+      "type": "check",
+      "item": {
+        "id": "plot-first-step",
+        "type": "choice",
+        "skills": ["math.data.first-line-plots"],
+        "prompt": "You measured five pens. What do you need before you can put marks?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a line with numbers for the inches"
+          },
+          {
+            "id": "b",
+            "text": "a bar for each pen",
+            "feedback": "A line plot has marks, not bars."
+          },
+          {
+            "id": "c",
+            "text": "a list of the colors",
+            "feedback": "The plot shows how long the pens are."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where do the marks go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The marks go above the numbers. So the line comes first.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "plot-two-same",
+          "type": "choice",
+          "skills": ["math.data.first-line-plots"],
+          "prompt": "Two pens are 5 inches long. What do you put above the 5?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one mark",
+              "feedback": "Each pen gets its own mark."
+            },
+            {
+              "id": "b",
+              "text": "two marks"
+            },
+            {
+              "id": "c",
+              "text": "five marks",
+              "feedback": "5 tells how long they are, not how many."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "One mark is one pen.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each pen is one mark. So two marks.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "plot-line-spaces",
+          "type": "choice",
+          "skills": ["math.data.first-line-plots"],
+          "prompt": "Ivo writes 3, 4, 6, 7 below his line. A pen is 5 inches long. What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing. The mark goes above 4.",
+              "feedback": "The pen is 5 inches long, not 4."
+            },
+            {
+              "id": "b",
+              "text": "The pen is too long.",
+              "feedback": "5 inches is fine. Look at the numbers."
+            },
+            {
+              "id": "c",
+              "text": "The 5 is missing on the line."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Count along the line.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The line needs each number, also when it has no mark.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Your spoons are 6, 7 and 6 inches long. Where do the marks go?",
+      "work": [
+        "Two spoons are 6 inches long: two marks above 6.",
+        "One is 7 inches long: one mark above 7."
+      ],
+      "answer": "There are three marks, one for each spoon."
+    },
+    {
+      "id": "plot-all",
+      "type": "helper",
+      "title": "Measure and plot for your grown-up",
+      "skills": ["math.data.first-line-plots", "math.measurement.compare-and-sort"],
+      "difficulty": -2.1,
+      "body": "1. Measure five things to the nearest inch. Write the numbers down.\n2. Draw a line with the inches. The numbers have to be the same way apart.\n3. Put one mark above the right number for each thing.\n4. Ask your grown-up a question that the plot can answer. Then say the answer.",
+      "minutes": 10,
+      "things": [
+        "a ruler with inches",
+        "five things that are shorter than the ruler, such as spoons and pens",
+        "paper",
+        "a pencil"
+      ],
+      "lookFor": [
+        {
+          "id": "measured",
+          "text": "Measured each thing from the 0 of the ruler and picked the closest inch",
+          "back": "draw",
+          "must": true
+        },
+        {
+          "id": "line",
+          "text": "Drew a line with the inches in order, about the same way apart",
+          "back": "draw",
+          "must": true
+        },
+        {
+          "id": "marks",
+          "text": "Put one mark above the right number for each of the five things",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "asked",
+          "text": "Asked a question that the plot can answer, and gave the right answer",
+          "back": "worked",
+          "must": true
+        }
+      ],
+      "grownUp": true
+    }
+  ]
+}
