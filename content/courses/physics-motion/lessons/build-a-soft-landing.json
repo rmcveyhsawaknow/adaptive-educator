@@ -1,0 +1,223 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-a-soft-landing",
+  "title": "Build a soft landing",
+  "summary": "You build a capsule that keeps an egg whole, and make it better with each test.",
+  "skills": ["science.forces.momentum"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-crumple",
+        "type": "choice",
+        "skills": ["science.forces.momentum"],
+        "prompt": "Why do straws that bend in a crash protect an egg better than a steel tube that does not?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Straws are lighter, and light things can’t be harmed by a fall.",
+            "feedback": "The egg is in there, too."
+          },
+          {
+            "id": "b",
+            "text": "While they bend, the stop takes longer, and the force is smaller."
+          },
+          {
+            "id": "c",
+            "text": "Straws are stronger than steel.",
+            "feedback": "They are far weaker. That is why they bend."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens to the time of the stop?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Bending takes time and way. A steel tube stops at once, and the force on the egg is large.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "The task",
+      "body": "Build a capsule for an egg.\n\n- **Criterion**: the egg stays whole after a fall of 1.5 meters (5 feet).\n- **Constraints**: 20 straws, 2 sheets of paper, tape. The capsule fits into a shoe box.\n\nUse a boiled egg or a small water balloon for the first tests.\n\n*Stay safe.* Stand or sit on firm ground, and drop the capsule from a mark on the wall. If you can’t reach it, ask someone to drop it for you. Never climb, and never drop it from a window or stairs. Put a tray or old newspaper under it, and keep people and pets away.\n\nRaw eggs can carry germs that make you ill. So wipe up spills at once. Wash your hands and the surface with hot, soapy water. Do not eat the test eggs. If anyone near you is allergic to eggs, use a small water balloon.",
+      "sources": ["fda-eggs"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Numbers for the egg",
+      "problem": "An egg of 60 grams falls 1.5 meters. It lands at about 5.4 m/s. Say that its shell stands about 30 newtons. How long must the stop take, and how far must the capsule give way?",
+      "work": [
+        "Momentum: 0.06 × 5.4 = 0.32 kg·m/s.",
+        "Time: 0.32 ÷ 30 = 0.011 seconds.",
+        "Way: half of 5.4 is 2.7 m/s. 2.7 × 0.011 = 0.03 m."
+      ],
+      "answer": "The straws have to give way by at least 3 cm on the side that lands. (The 30 newtons are a rough guess. It depends on the egg, and on where it is hit.) So put most of your material there, and keep the egg away from the edge."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Before you build",
+      "item": {
+        "id": "capsule-plan",
+        "type": "multi",
+        "skills": ["science.forces.momentum"],
+        "prompt": "Which ideas make the stop **longer**? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "legs of straws that bend at the landing"
+          },
+          {
+            "id": "b",
+            "text": "paper wound tightly around the egg, in one hard layer",
+            "feedback": "It holds the shell, but it hardly gives way."
+          },
+          {
+            "id": "c",
+            "text": "a paper cone at the bottom that is crushed"
+          },
+          {
+            "id": "d",
+            "text": "a heavy stone at the bottom, so that it lands upright",
+            "feedback": "It lands upright, but at the same speed, with more mass."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "What gives way while the capsule stops?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Legs and cone are crushed, and this takes time. A paper parachute would help in another way: it lowers the speed before the landing.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "capsule-weak",
+          "type": "choice",
+          "skills": ["science.forces.momentum"],
+          "prompt": "The capsule tips over in the air and lands on the side without straws. The egg breaks. What do you change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "protect all sides, or make it fall upright"
+            },
+            {
+              "id": "b",
+              "text": "use an egg with a thicker shell, which can take more",
+              "feedback": "The task is the capsule."
+            },
+            {
+              "id": "c",
+              "text": "drop it from a lower mark",
+              "feedback": "Then the goal is not met."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which side has to be soft?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You never know which side lands first, unless you make sure of it.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "capsule-two-changes",
+          "type": "choice",
+          "skills": ["science.forces.momentum"],
+          "prompt": "Version 1 broke. For version 2, you add a parachute **and** longer legs, and the egg stays whole. The capsule is now too large for the box. What do you test next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "version 2 again, since it worked",
+              "feedback": "It does not fit into the box."
+            },
+            {
+              "id": "b",
+              "text": "one version with only the parachute, and one with only the legs"
+            },
+            {
+              "id": "c",
+              "text": "a third change on top of these two, so that you are on the safe side",
+              "feedback": "Then you know even less about what helped."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which of the two changes did you need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If one of them is enough, the capsule fits into the box, and you know why it works.",
+          "difficulty": 2.6
+        }
+      ]
+    },
+    {
+      "id": "drop-it",
+      "title": "Drop, look, improve",
+      "type": "helper",
+      "skills": ["science.forces.momentum"],
+      "difficulty": 2.3,
+      "body": "1. Draw your design, and mark which part gives way. Write next to it how many centimeters.\n2. Build it. Test it three times from the mark, with a boiled egg or a water balloon.\n3. Look at the capsule after each fall: what bent, and what did not?\n4. Change **one** thing. Say before why it should make the force smaller. Test again.\n5. Show your helper the last test, your drawing and your log.",
+      "minutes": 14,
+      "things": [
+        "20 straws, 2 sheets of paper and tape",
+        "boiled eggs, or small water balloons",
+        "a tray or old newspaper",
+        "a tape measure, paper and a pencil"
+      ],
+      "lookFor": [
+        {
+          "id": "design-drawn",
+          "text": "Showed a drawing that marked the part that gives way",
+          "must": true,
+          "back": "worked"
+        },
+        {
+          "id": "criterion-met",
+          "text": "Dropped the capsule from 1.5 meters, and the egg or balloon stayed whole",
+          "must": true,
+          "back": "rules"
+        },
+        {
+          "id": "inside-limits",
+          "text": "Used no more than 20 straws and 2 sheets, and it fitted into a shoe box",
+          "must": true,
+          "back": "rules"
+        },
+        {
+          "id": "one-change-reason",
+          "text": "Changed one thing after a test, and explained it with the time of the stop and the force",
+          "must": true,
+          "back": "try-plan"
+        },
+        {
+          "id": "log-kept",
+          "text": "Wrote down each test: what was changed, and what happened",
+          "must": true,
+          "back": "try-plan"
+        },
+        {
+          "id": "said-tradeoff",
+          "text": "Named one thing that the best version gives up, such as size or weight",
+          "back": "try-plan"
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}

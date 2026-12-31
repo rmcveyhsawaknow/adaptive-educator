@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "design-a-soft-landing",
+  "title": "Design a soft landing",
+  "summary": "You work out how long a stop must take, turn it into a design, and improve it with test data.",
+  "skills": ["science.forces.momentum"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-longer-stop",
+        "type": "choice",
+        "skills": ["science.forces.momentum"],
+        "prompt": "Two eggs fall from the same height. One lands on stone, and one on a pillow. What is **different**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the momentum that has to go",
+            "feedback": "Same mass and same speed: it is equal."
+          },
+          {
+            "id": "b",
+            "text": "the speed just before it touches the stone or the pillow",
+            "feedback": "They fell from the same height."
+          },
+          {
+            "id": "c",
+            "text": "the time of the stop, and so the force"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a pillow do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both lose the same momentum. On the pillow, it takes longer, so the force is smaller.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A package from the sky",
+      "body": "Food and medicine are dropped from planes where no road leads. The packages hit the ground at high speed. Some things may break, and some must not. How soft must the landing be? You can work it out before you build anything."
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "From the goal to the design",
+      "body": "1. **What can it stand?** Find the largest force that does no harm.\n2. **How much momentum must go?** Mass × speed at the landing.\n3. **How long must the stop take?** Time = momentum ÷ force.\n4. **How far does it move in this time?** Stopping evenly, it moves half the speed × time. So thick must the soft part be, and a bit more.\n5. **Build, test, change one thing, test again.**"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A box of vaccine",
+      "problem": "A box of 2 kg lands at 5 m/s. More than 400 N would break the bottles. How long must the stop take, and how thick must the cushion be at least?",
+      "work": [
+        "Momentum: 2 × 5 = 10 kg·m/s.",
+        "Time: 10 ÷ 400 = 0.025 seconds.",
+        "Way: half of 5 m/s is 2.5 m/s. 2.5 × 0.025 = 0.0625 m."
+      ],
+      "answer": "At least 0.025 seconds and 6.25 cm. No cushion can be crushed to nothing, so take one of 9 or 10 cm. That is the first design, and a test will tell the rest."
+    },
+    {
+      "id": "try-time",
+      "type": "check",
+      "title": "Your turn: the time",
+      "item": {
+        "id": "stop-time",
+        "type": "numeric",
+        "skills": ["science.forces.momentum"],
+        "prompt": "A camera of 0.5 kg lands at 6 m/s. It can stand at most 150 N. How many **milliseconds** must the stop take at least? (1 second has 1,000 milliseconds.)",
+        "answer": 20,
+        "mistakes": [
+          {
+            "answer": 0.02,
+            "feedback": "That is in seconds."
+          },
+          {
+            "answer": 50,
+            "feedback": "Work out the momentum first: 0.5 × 6."
+          },
+          {
+            "answer": 450,
+            "feedback": "Divide the momentum by the force."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Momentum ÷ force. Then turn seconds into milliseconds.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.5 × 6 = 3 kg·m/s. 3 ÷ 150 = 0.02 s, or 20 ms.",
+        "difficulty": 2.3,
+        "unit": "ms"
+      },
+      "others": [
+        {
+          "id": "stop-force",
+          "type": "numeric",
+          "skills": ["science.forces.momentum"],
+          "prompt": "A ball loses a momentum of 4 kg·m/s in 0.1 seconds. How large is the mean force, in newtons?",
+          "answer": 40,
+          "mistakes": [
+            {
+              "answer": 0.4,
+              "feedback": "Divide by the time."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Force = change of momentum ÷ time.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 ÷ 0.1 = 40 N.",
+          "difficulty": 1.9,
+          "unit": "N"
+        },
+        {
+          "id": "drop-height",
+          "type": "numeric",
+          "skills": ["science.forces.momentum"],
+          "prompt": "A cushion lets a box stop within 0.04 s. The box has 3 kg and can stand 300 N. What is the highest speed, in m/s, at which it may land?",
+          "answer": 4,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "That is the momentum. Divide it by the mass."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Force × time is the momentum that can go.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "300 × 0.04 = 12 kg·m/s. 12 ÷ 3 = 4 m/s.",
+          "difficulty": 2.8,
+          "unit": "m/s"
+        }
+      ]
+    },
+    {
+      "id": "try-way",
+      "type": "check",
+      "title": "Now the cushion",
+      "item": {
+        "id": "cushion-way",
+        "type": "numeric",
+        "skills": ["science.forces.momentum"],
+        "prompt": "The camera lands at 6 m/s and must stop within 20 ms. How many **centimeters** does it move while it stops evenly?",
+        "answer": 6,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "It gets slower all the time. On average, it has half of its speed."
+          },
+          {
+            "answer": 0.06,
+            "feedback": "That is in meters."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Mean speed: 3 m/s. Time: 0.02 s.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 × 0.02 = 0.06 m, or 6 cm. So the cushion must be able to give way by 6 cm.",
+        "difficulty": 2.4,
+        "unit": "cm"
+      }
+    },
+    {
+      "id": "try-refine",
+      "type": "check",
+      "title": "Improve it",
+      "item": {
+        "id": "refine-cushion",
+        "type": "choice",
+        "skills": ["science.forces.momentum"],
+        "prompt": "The first cushion is 9 cm of soft foam. In the test, the camera crushes it flat and hits the ground: 700 N. The limit is 150 N, and the box may not get larger. What do you try next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a softer foam of the same thickness, since soft things make a landing softer",
+            "feedback": "It was crushed flat already. Softer foam is flat even sooner."
+          },
+          {
+            "id": "b",
+            "text": "a firmer foam of the same thickness, so that it still gives way but is not crushed flat"
+          },
+          {
+            "id": "c",
+            "text": "no foam at all, but a harder box around the camera",
+            "feedback": "A hard box stops at once."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What went wrong: did it stop too early, or did the foam run out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The foam had used up its way before the camera stood still. A firmer foam takes more momentum out on each centimeter. If it is too firm, the force gets too high as well. So test it.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "Read the tests",
+      "item": {
+        "id": "foam-choice",
+        "type": "choice",
+        "skills": ["science.forces.momentum"],
+        "prompt": "Tests with a limit of 150 N and at most 120 g of foam. Soft: 700 N, 60 g. Medium: 170 N, 90 g. Firm: 210 N, 130 g. Medium with slots cut into it: 140 N, 80 g. What does the team learn?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Firm foam is best, because it was not crushed flat in any of the tests.",
+            "feedback": "210 N is above the limit, and so are 130 g."
+          },
+          {
+            "id": "b",
+            "text": "No foam can do it, since three of these four tests failed one limit or the other.",
+            "feedback": "Look at the last one."
+          },
+          {
+            "id": "c",
+            "text": "Medium foam with slots meets both limits, because the slots let it give way more easily."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Check each row against both limits.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "140 N is below 150, and 80 g is below 120. One change to the second best design did it.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A skateboarder wants knee pads. Describe how you would design them: what is the goal in numbers, which limits are there, which test would you do, and what would you change first if the force is too high?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What must a knee still be able to do?", "How can you test without a knee?"],
+      "answer": "One answer: “Goal: the force stays below 3,000 N when a 5 kg weight falls on it from 1 meter. Limits: the knee can bend, at most 300 g, at most \\$30. Test: a weight with a sensor falls on the pad, five times. If the force is too high, I look at whether the foam was crushed flat. If so, I take firmer or thicker foam. If not, a softer one.” Never test on a person."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Speed of a wave”. Not only things move. Patterns move, too."
+    }
+  ]
+}

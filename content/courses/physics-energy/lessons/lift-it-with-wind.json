@@ -1,0 +1,256 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "lift-it-with-wind",
+  "title": "Lift it with wind",
+  "summary": "You design, build and improve a small device that turns wind into height.",
+  "skills": ["science.energy.energy-conversion"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-one-change",
+        "type": "choice",
+        "skills": ["science.energy.energy-conversion"],
+        "prompt": "A model turbine is tested with 2 and 4 blades. Why must the tilt of the blades stay the same?",
+        "options": [
+          {
+            "id": "a",
+            "text": "because a tilt can’t be changed once the blades are glued to the hub",
+            "feedback": "It could. What would you learn from it then?"
+          },
+          {
+            "id": "b",
+            "text": "because you could not tell which change made the difference"
+          },
+          {
+            "id": "c",
+            "text": "because the tilt has no effect on the power",
+            "feedback": "It has a large effect."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "One change at a time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If both change, the difference could come from either of them.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "task",
+      "type": "text",
+      "title": "The task",
+      "body": "Build a pinwheel that turns wind into height. When you blow at it, or hold it in front of a fan, the axle winds up a thread and lifts a small load.\n\n- **Criterion**: it lifts 5 paper clips by 30 centimeters (1 foot) within one minute.\n- **Constraints**: only paper or cardboard, tape, thread, a straw, a thin stick and paper clips. One afternoon.\n\nEnergy of the moving air becomes energy of the turning wheel, and then energy of height."
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "How it can work",
+      "body": "- Cut 4 to 6 blades from cardboard, and tape them to a cork or a disk of cardboard. Tilt them all in the same direction.\n- Push the stick through the middle, and tape it fast, so that the stick turns with the wheel.\n- The stick lies in the straw as in a tunnel. Tape the straw to the edge of a table.\n- Tape the thread to the other end of the stick. The clips hang at the thread.\n\n*Stay safe.* Ask an adult to help with cutting and with the fan. The fan stays in its cage. Keep hair, sleeves and thread away from it.",
+      "sources": ["teach"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "How much energy is that?",
+      "problem": "5 paper clips have 5 grams together. They are lifted by 30 centimeters. The fan brings about 2 joules of moving air to the wheel each second, and the lift takes 20 seconds. How large is the efficiency?",
+      "work": [
+        "Energy of height: mass × 9.8 × height = 0.005 × 9.8 × 0.3 = 0.0147 joules.",
+        "Energy in: 2 × 20 = 40 joules.",
+        "Efficiency: 0.0147 ÷ 40 = 0.0004, or 0.04 percent."
+      ],
+      "answer": "Almost nothing arrives as height. Most of the air just blows past, and the stick rubs in the straw. That is bad for a power plant, and good for you: there is a lot to improve."
+    },
+    {
+      "id": "try-weak",
+      "type": "check",
+      "title": "Find the weak spot",
+      "item": {
+        "id": "pinwheel-weak",
+        "type": "choice",
+        "skills": ["science.energy.energy-conversion"],
+        "prompt": "Your wheel spins fast without a load. With 5 clips, it stands still. Which change most likely helps?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a longer thread, so that the clips have more room to move",
+            "feedback": "The wheel still has to pull just as hard."
+          },
+          {
+            "id": "b",
+            "text": "smaller blades, so that the wheel gets lighter and even faster",
+            "feedback": "It is fast already. It is not strong enough."
+          },
+          {
+            "id": "c",
+            "text": "wider blades with more tilt, so that the air pushes harder on the wheel"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is it too slow, or too weak?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without a load, it turns easily. To lift, it needs more push from the air. A thinner stick helps, too: then the thread pulls with less leverage.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "energy-chain",
+          "type": "choice",
+          "skills": ["science.energy.energy-conversion"],
+          "prompt": "Which chain of energy fits this device?",
+          "options": [
+            {
+              "id": "a",
+              "text": "moving air → turning wheel → height of the clips, and some heat"
+            },
+            {
+              "id": "b",
+              "text": "height of the clips → moving air → turning wheel",
+              "feedback": "Who pushes whom?"
+            },
+            {
+              "id": "c",
+              "text": "turning wheel → more moving air → even more turning → even more moving air",
+              "feedback": "Then it would run forever."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does the energy come from, and where does it end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The wind gives the energy. Some ends as height, and most stays in the air or becomes heat by rubbing.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "clip-time",
+          "type": "numeric",
+          "skills": ["science.energy.energy-conversion"],
+          "prompt": "Version 1 lifts 5 clips by 30 cm in 40 seconds. Version 2 lifts **10** clips by **45** cm in 30 seconds. How many times as much power goes into height?",
+          "answer": 4,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "That is the energy. The time is shorter, too."
+            },
+            {
+              "answer": 2,
+              "feedback": "The height has changed, and so has the time."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Energy: 2 times the mass and 1.5 times the height. Then compare the times.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Energy: 2 × 1.5 = 3 times. Time: 40 ÷ 30 = 1.33 times as fast. 3 × 1.33 = 4.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-log",
+      "type": "check",
+      "title": "Read a building log",
+      "item": {
+        "id": "building-log",
+        "type": "choice",
+        "skills": ["science.energy.energy-conversion"],
+        "prompt": "A log: “V1, 4 blades: 2 clips. V2, 6 blades: 4 clips. V3, 6 blades and oil in the straw: 7 clips. V4, 8 blades and oil: 6 clips.” What should the builder do next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Go on with 10 blades, since more blades have always helped so far.",
+            "feedback": "From V3 to V4, they did not."
+          },
+          {
+            "id": "b",
+            "text": "Go back to 6 blades with oil, and change something else, such as the tilt."
+          },
+          {
+            "id": "c",
+            "text": "Stop, because V3 reaches the goal of 5 clips and can’t be made any better.",
+            "feedback": "The goal is reached. But was the tilt ever tested?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which version was best, and what was changed after it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "V3 is the best so far. V4 changed one thing, the blades, and got worse. So keep what helped, and test the next thing.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "build-it",
+      "title": "Build, test, improve",
+      "type": "helper",
+      "skills": ["science.energy.energy-conversion"],
+      "difficulty": 2.3,
+      "body": "1. Draw your first design, and mark where energy changes its form.\n2. Build it, with an adult for cutting and for the fan.\n3. Test it with 2, 5 and more clips. Write down height and time.\n4. Change **one** thing, and say before why it should help. Test again. Do this at least twice.\n5. Show your helper the best version, the drawing and your log.",
+      "minutes": 14,
+      "things": [
+        "cardboard, tape, thread and a straw",
+        "a thin stick, such as a skewer without its point",
+        "paper clips",
+        "a fan in its cage, or your breath",
+        "a ruler and a clock"
+      ],
+      "lookFor": [
+        {
+          "id": "drawing-energy",
+          "text": "Marked in the drawing where the energy comes from, how it changes and where some is lost",
+          "must": true,
+          "back": "task"
+        },
+        {
+          "id": "lifts-load",
+          "text": "Showed a wheel that lifted a load by at least 30 centimeters",
+          "must": true,
+          "back": "task"
+        },
+        {
+          "id": "log-numbers",
+          "text": "Wrote down load, height and time for each test",
+          "must": true,
+          "back": "worked"
+        },
+        {
+          "id": "two-changes",
+          "text": "Changed one thing at a time, at least twice, and gave a reason each time",
+          "must": true,
+          "back": "try-log"
+        },
+        {
+          "id": "kept-limits",
+          "text": "Used only the materials on the list",
+          "must": true,
+          "back": "task"
+        },
+        {
+          "id": "next-step",
+          "text": "Said what they would change next, and what it would cost",
+          "back": "try-weak"
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}
