@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "geometry-check",
-  "minutes": 45,
+  "minutes": 52,
   "title": "Show what you can do",
-  "summary": "Thirty-five questions about moves, angles, roots, right triangles and powers.",
+  "summary": "Forty-one questions about moves, angles, roots, right triangles and powers.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -373,6 +373,38 @@
       "difficulty": 1.85
     },
     {
+      "id": "check-sum-reason",
+      "type": "order",
+      "skills": ["math.geometry.angle-relationships"],
+      "prompt": "Why do the angles a, b and c of every triangle make 180°? Put the reason in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Draw a line through the top corner c, parallel to the base."
+        },
+        {
+          "id": "b",
+          "text": "The left side cuts both parallel lines, so a equals the angle on the left of c."
+        },
+        {
+          "id": "c",
+          "text": "In the same way, b equals the angle on the right of c."
+        },
+        {
+          "id": "d",
+          "text": "At the top, these three angles make a straight line. So a + b + c = 180°."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you draw first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The parallel line brings copies of a and b to the top, beside c. There, all three make a straight line.",
+      "difficulty": 1.8
+    },
+    {
       "id": "check-third-side",
       "type": "numeric",
       "skills": ["math.geometry.angle-relationships"],
@@ -514,6 +546,35 @@
       ]
     },
     {
+      "id": "check-both-signs",
+      "type": "numeric",
+      "skills": ["math.numbers.square-roots"],
+      "prompt": "What is ∛125 + √81?",
+      "answer": 14,
+      "mistakes": [
+        {
+          "answer": 50.67,
+          "feedback": "You divided 125 by 3. Which number, taken three times as a factor, gives 125?"
+        },
+        {
+          "answer": 45.5,
+          "feedback": "√81 is not half of 81. Which number times itself gives 81?"
+        },
+        {
+          "answer": 206,
+          "feedback": "You left out both root signs."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Find each root first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 × 5 × 5 = 125, and 9 × 9 = 81. So 5 + 9 = 14.",
+      "difficulty": 1.1
+    },
+    {
       "id": "check-irrational",
       "type": "choice",
       "skills": ["math.numbers.square-roots"],
@@ -568,6 +629,73 @@
           "feedback": "You took half."
         }
       ]
+    },
+    {
+      "id": "check-expression",
+      "type": "choice",
+      "skills": ["math.numbers.square-roots"],
+      "prompt": "π is about 3.14, and √2 is about 1.41. Which whole number is closest to π × √2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3",
+          "feedback": "Multiply both numbers. 3 × 1 is too rough."
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "6",
+          "feedback": "That is about π × 2. You need the root of 2."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Multiply 3.1 by 1.4.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3.14 × 1.41 is about 4.4. That is closer to 4 than to 5.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-order-roots",
+      "type": "order",
+      "skills": ["math.numbers.square-roots"],
+      "prompt": "Put the numbers in order, from least to greatest.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "√15"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "√17"
+        },
+        {
+          "id": "d",
+          "text": "4.3"
+        },
+        {
+          "id": "e",
+          "text": "√20"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which numbers are less than 4? For the others, compare the squares: 4.3 × 4.3 = 18.49.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "√15 is about 3.87, √17 is about 4.12, and √20 is about 4.47.",
+      "difficulty": 1.6
     },
     {
       "id": "check-repeating",
@@ -688,6 +816,37 @@
       "difficulty": 1.2
     },
     {
+      "id": "check-backward-why",
+      "type": "choice",
+      "skills": ["math.geometry.pythagoras"],
+      "prompt": "Three poles are 8, 15 and 17 feet long, and 64 + 225 = 289. You tie them into a triangle. Why can you be sure of a right angle without measuring it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because the two short poles together are longer than the long one.",
+          "feedback": "That only shows that the poles can meet."
+        },
+        {
+          "id": "b",
+          "text": "Because a right triangle with legs of 8 and 15 has the same three sides, and three sides give one triangle."
+        },
+        {
+          "id": "c",
+          "text": "Because 17 is the largest number, and the right angle lies across from the longest side.",
+          "feedback": "That is true for right triangles. But why is this one a right triangle?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of a right triangle with legs of 8 and 15.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The right triangle with legs of 8 and 15 has a longest side of √289 = 17. Its three sides are the same as those of the poles. Three sides give only one triangle.",
+      "difficulty": 1.7
+    },
+    {
       "id": "check-proof",
       "type": "choice",
       "skills": ["math.geometry.pythagoras"],
@@ -801,6 +960,35 @@
           "feedback": "5 + (−3) is 2, not 8."
         }
       ]
+    },
+    {
+      "id": "check-power-zero",
+      "type": "numeric",
+      "skills": ["math.numbers.scientific-notation"],
+      "prompt": "Work out $\\frac{(7^2)^3}{7^6}$.",
+      "answer": 1,
+      "mistakes": [
+        {
+          "answer": 0,
+          "feedback": "The exponent is 0. What is $7^0$?"
+        },
+        {
+          "answer": 0.142857,
+          "feedback": "You added 2 and 3. For a power of a power, multiply."
+        },
+        {
+          "answer": 7,
+          "feedback": "2 × 3 is 6, and 6 − 6 is 0."
+        }
+      ],
+      "hints": [
+        {
+          "text": "First the power of a power. Then divide.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$(7^2)^3 = 7^6$. And $\\frac{7^6}{7^6} = 7^0 = 1$.",
+      "difficulty": 1.5
     },
     {
       "id": "check-negative",

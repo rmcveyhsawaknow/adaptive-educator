@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "lines-check",
-  "minutes": 33,
+  "minutes": 44,
   "title": "Show what you can do",
-  "summary": "Twenty-two questions about equations, lines, functions and systems.",
+  "summary": "Twenty-seven questions about equations, lines, functions and systems.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -184,6 +184,37 @@
       "difficulty": 1.8
     },
     {
+      "id": "check-why-similar",
+      "type": "choice",
+      "skills": ["math.algebra.slope"],
+      "prompt": "Between any two points of a straight line, rise ÷ run is the same. What is the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All these triangles have equal sides.",
+          "feedback": "They can be small or large."
+        },
+        {
+          "id": "b",
+          "text": "Rise and run are always equal.",
+          "feedback": "Then every line would have the slope 1."
+        },
+        {
+          "id": "c",
+          "text": "All these triangles are similar: they have the same angles."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Draw a small and a large triangle under one line. What is the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each triangle has a square corner, and the line meets each run at the same angle. So they are similar, and their sides have the same ratio.",
+      "difficulty": 1.4
+    },
+    {
       "id": "check-rule",
       "type": "choice",
       "skills": ["math.algebra.slope"],
@@ -213,6 +244,42 @@
       ],
       "explanation": "The slope goes with x. The point (0, −4) gives the start.",
       "difficulty": 0.88
+    },
+    {
+      "id": "check-derive",
+      "type": "order",
+      "skills": ["math.algebra.slope"],
+      "prompt": "A line starts at (0, b) and has the slope m. Why is its rule $y = mx + b$? Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Take any point (x, y) on the line."
+        },
+        {
+          "id": "b",
+          "text": "From the start to this point, the run is x, and the rise is y − b."
+        },
+        {
+          "id": "c",
+          "text": "Rise ÷ run is the slope: (y − b) ÷ x = m."
+        },
+        {
+          "id": "d",
+          "text": "Multiply both sides by x: y − b = mx."
+        },
+        {
+          "id": "e",
+          "text": "Add b to both sides: y = mx + b."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you need before you can talk about a rise and a run?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You begin with one point that stands for all points. Its triangle gives the slope. Then you solve for y.",
+      "difficulty": 1.6
     },
     {
       "id": "check-rates",
@@ -248,6 +315,159 @@
       ],
       "explanation": "B prints 100 pages in 5 minutes. That is 20 pages a minute. A prints 18.",
       "difficulty": 1.3
+    },
+    {
+      "id": "check-draw-rate",
+      "type": "task",
+      "skills": ["math.algebra.slope"],
+      "prompt": "Draw the graph of a proportional relationship.",
+      "goal": "4 pounds of rice cost \\$10. The price is proportional to the weight. On the graph, the pounds go across, and the dollars go up. Put point A at 0 pounds, B at 2 pounds and C at 6 pounds. Then lay the card with the slope on the chart “Slope”.",
+      "materials": [
+        {
+          "id": "price",
+          "name": "Price of rice",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 10,
+            "y-from": 0,
+            "y-to": 20,
+            "points": 3,
+            "start-x1": 7,
+            "start-y1": 1,
+            "start-x2": 8,
+            "start-y2": 1,
+            "start-x3": 9,
+            "start-y3": 1
+          }
+        },
+        {
+          "id": "cslope",
+          "name": "Slope",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "c-flip",
+          "name": "0.4",
+          "equipment": "card"
+        },
+        {
+          "id": "c-right",
+          "name": "2.5",
+          "equipment": "card"
+        },
+        {
+          "id": "c-ten",
+          "name": "10",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "c-draw",
+          "title": "Draw it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "c-x-a",
+              "instruction": "Set how far across point A is.",
+              "action": "set",
+              "target": "price",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 0
+              },
+              "hint": "Pounds go across.",
+              "feedback": "Point A belongs at 0 across."
+            },
+            {
+              "id": "c-y-a",
+              "instruction": "Set how far up point A is.",
+              "action": "set",
+              "target": "price",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 0
+              },
+              "hint": "What do 0 pounds cost?",
+              "feedback": "0 pounds cost nothing."
+            },
+            {
+              "id": "c-x-b",
+              "instruction": "Set how far across point B is.",
+              "action": "set",
+              "target": "price",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 2
+              },
+              "hint": "Pounds go across.",
+              "feedback": "Point B belongs at 2 across."
+            },
+            {
+              "id": "c-y-b",
+              "instruction": "Set how far up point B is.",
+              "action": "set",
+              "target": "price",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 5
+              },
+              "hint": "Half of 4 pounds.",
+              "feedback": "2 pounds cost half of \\$10."
+            },
+            {
+              "id": "c-x-c",
+              "instruction": "Set how far across point C is.",
+              "action": "set",
+              "target": "price",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 6
+              },
+              "hint": "Pounds go across.",
+              "feedback": "Point C belongs at 6 across."
+            },
+            {
+              "id": "c-y-c",
+              "instruction": "Set how far up point C is.",
+              "action": "set",
+              "target": "price",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 15
+              },
+              "hint": "What does one pound cost?",
+              "feedback": "6 pounds cost 6 × \\$2.50."
+            },
+            {
+              "id": "c-slope",
+              "instruction": "Lay the slope on the chart.",
+              "action": "place",
+              "target": "c-right",
+              "to": "cslope",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Rise ÷ run.",
+              "feedback": "10 ÷ 4 = 2.5 dollars for each pound."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "One pound costs 10 ÷ 4 = \\$2.50. So the points are (0, 0), (2, 5) and (6, 15), and the slope is 2.5.",
+      "difficulty": 1.2
     },
     {
       "id": "check-function",
@@ -508,6 +728,153 @@
       "difficulty": 1
     },
     {
+      "id": "check-draw-story",
+      "type": "task",
+      "skills": ["math.functions.linear-functions"],
+      "prompt": "Draw the graph of a story.",
+      "goal": "A drone starts on the ground. It climbs steadily to 60 meters in 20 seconds. It stays at that height for 30 seconds. Then it sinks to the ground in 40 seconds. On the graph, the seconds go across, and the meters go up. Set the corners. A is the start. At B, the climb ends. At C, the drone begins to sink. At D, it is on the ground again.",
+      "materials": [
+        {
+          "id": "drone",
+          "name": "Drone",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 100,
+            "x-step": 10,
+            "y-from": 0,
+            "y-to": 80,
+            "y-step": 10,
+            "points": 4,
+            "start-x1": 40,
+            "start-y1": 10,
+            "start-x2": 60,
+            "start-y2": 10,
+            "start-x3": 70,
+            "start-y3": 10,
+            "start-x4": 80,
+            "start-y4": 10
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "d-draw",
+          "title": "Draw it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "d-x-a",
+              "instruction": "Set how far across A is.",
+              "action": "set",
+              "target": "drone",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 0
+              },
+              "hint": "Seconds go across.",
+              "feedback": "Point A belongs at 0 across."
+            },
+            {
+              "id": "d-y-a",
+              "instruction": "Set how far up A is.",
+              "action": "set",
+              "target": "drone",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 0
+              },
+              "hint": "Where does the drone start?",
+              "feedback": "It starts on the ground."
+            },
+            {
+              "id": "d-x-b",
+              "instruction": "Set how far across B is.",
+              "action": "set",
+              "target": "drone",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 20
+              },
+              "hint": "How long does it climb?",
+              "feedback": "Point B belongs at 20 across."
+            },
+            {
+              "id": "d-y-b",
+              "instruction": "Set how far up B is.",
+              "action": "set",
+              "target": "drone",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 60
+              },
+              "hint": "How high does it climb?",
+              "feedback": "It climbs to 60 meters."
+            },
+            {
+              "id": "d-x-c",
+              "instruction": "Set how far across C is.",
+              "action": "set",
+              "target": "drone",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 50
+              },
+              "hint": "Add the 30 seconds.",
+              "feedback": "Point C belongs at 50 across."
+            },
+            {
+              "id": "d-y-c",
+              "instruction": "Set how far up C is.",
+              "action": "set",
+              "target": "drone",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 60
+              },
+              "hint": "Does the height change?",
+              "feedback": "It stays at 60 meters until it begins to sink."
+            },
+            {
+              "id": "d-x-d",
+              "instruction": "Set how far across D is.",
+              "action": "set",
+              "target": "drone",
+              "check": {
+                "type": "equals",
+                "property": "x4",
+                "value": 90
+              },
+              "hint": "Add the 40 seconds.",
+              "feedback": "Point D belongs at 90 across."
+            },
+            {
+              "id": "d-y-d",
+              "instruction": "Set how far up D is.",
+              "action": "set",
+              "target": "drone",
+              "check": {
+                "type": "equals",
+                "property": "y4",
+                "value": 0
+              },
+              "hint": "Where is it now?",
+              "feedback": "It is on the ground again."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "The corners are (0, 0), (20, 60), (50, 60) and (90, 0). The climb is steeper than the way down, because it is faster.",
+      "difficulty": 1.4
+    },
+    {
       "id": "check-compare",
       "type": "choice",
       "skills": ["math.functions.linear-functions"],
@@ -568,6 +935,36 @@
       ],
       "explanation": "The crossing point is on both lines, so it fits both equations: 7 + 3 = 10, and 7 − 4 = 3.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-estimate",
+      "type": "numeric",
+      "skills": ["math.algebra.systems"],
+      "prompt": "These are the lines $y = 1.5x - 1$ and $y = -x + 6$. Estimate the solution. About how much is **y**? Type a decimal with one digit after the point.",
+      "image": {
+        "src": "media/test-near.svg",
+        "alt": "Two lines on a grid, one rising and one falling. They cross between 2 and 3 across, and between 3 and 4 up."
+      },
+      "answer": 3.2,
+      "mistakes": [
+        {
+          "answer": 2.8,
+          "feedback": "That is about how far across it is. The question asks for y."
+        },
+        {
+          "answer": 4,
+          "feedback": "The crossing is lower than 4. Read up again."
+        }
+      ],
+      "tolerance": 0.25,
+      "hints": [
+        {
+          "text": "Find the crossing. Then read how far *up* it is.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lines cross at about 2.8 across and 3.2 up. Test it: 1.5 × 2.8 − 1 = 3.2, and −2.8 + 6 = 3.2.",
+      "difficulty": 1.4
     },
     {
       "id": "check-lines",

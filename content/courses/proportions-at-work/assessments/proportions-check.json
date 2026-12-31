@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "proportions-check",
-  "minutes": 30,
+  "minutes": 37,
   "title": "Show what you can do",
-  "summary": "Twenty questions about proportions, percent change and scale.",
+  "summary": "Twenty-five questions about proportions, percent change and scale.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -34,6 +34,32 @@
           "feedback": "You multiplied by $\\frac{3}{4}$. In a whole hour, it paints more."
         }
       ]
+    },
+    {
+      "id": "check-map-rate",
+      "type": "numeric",
+      "skills": ["math.ratios.proportions"],
+      "prompt": "On a trail map, $\\frac{2}{5}$ inch stands for $\\frac{1}{2}$ mile. How many miles does one inch stand for? Type a decimal.",
+      "answer": 1.25,
+      "mistakes": [
+        {
+          "answer": 0.8,
+          "feedback": "That is the inches for one mile. You want the miles for one inch."
+        },
+        {
+          "answer": 0.2,
+          "feedback": "You multiplied. One inch stands for more than $\\frac{2}{5}$ inch does."
+        }
+      ],
+      "unit": "miles",
+      "hints": [
+        {
+          "text": "You want miles for one inch. Which number do you divide by?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Divide miles by inches: $\\frac{1}{2}$ ÷ $\\frac{2}{5}$ = $\\frac{1}{2}$ × $\\frac{5}{2}$ = $\\frac{5}{4}$ = 1.25.",
+      "difficulty": 1.2
     },
     {
       "id": "check-table",
@@ -135,6 +161,56 @@
       ]
     },
     {
+      "id": "check-k-table",
+      "type": "numeric",
+      "skills": ["math.ratios.proportions"],
+      "prompt": "A table shows weeks x and centimeters y that a vine has grown: 4 and 30, 6 and 45, 10 and 75. What is k in y = kx?",
+      "answer": 7.5,
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "That is for 4 weeks."
+        },
+        {
+          "answer": 15,
+          "feedback": "That is the step between the first two rows. But x grows by 2 there."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Divide y by x in one row. Test another row.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30 ÷ 4 = 7.5, 45 ÷ 6 = 7.5 and 75 ÷ 10 = 7.5 centimeters each week.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-k-lines",
+      "type": "numeric",
+      "skills": ["math.ratios.proportions"],
+      "prompt": "The number lines show how a pump fills a tank. Let x be the minutes and y the gallons. What is k in y = kx?",
+      "image": {
+        "src": "media/test-line.svg",
+        "alt": "Two number lines. Above: 0, 4, 8, 12, 16 minutes. Below: 0, 18, 36, 54, 72 gallons."
+      },
+      "answer": 4.5,
+      "mistakes": [
+        {
+          "answer": 18,
+          "feedback": "That is for 4 minutes. How much is it for one minute?"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Take one pair that belongs together.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "18 ÷ 4 = 4.5 gallons each minute. Another pair gives the same: 72 ÷ 16 = 4.5.",
+      "difficulty": 1.1
+    },
+    {
       "id": "check-equation",
       "type": "choice",
       "skills": ["math.ratios.proportions"],
@@ -166,6 +242,31 @@
       "difficulty": 1
     },
     {
+      "id": "check-k-rule",
+      "type": "numeric",
+      "skills": ["math.ratios.proportions"],
+      "prompt": "The rule $m = \\frac{3}{5}c$ gives the cups of milk m for c cups of flour. What is the constant of proportionality? Type a decimal.",
+      "answer": 0.6,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "The c is multiplied by the whole fraction."
+        },
+        {
+          "answer": 1.67,
+          "feedback": "You divided 5 by 3."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is c multiplied by?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "c is multiplied by $\\frac{3}{5}$, and that is 0.6. One cup of flour goes with 0.6 cups of milk.",
+      "difficulty": 0.7
+    },
+    {
       "id": "check-point",
       "type": "choice",
       "skills": ["math.ratios.proportions"],
@@ -195,6 +296,45 @@
       ],
       "explanation": "The first number is the hours, and the second is the dollars. One hour pays 60 ÷ 5 = \\$12.",
       "difficulty": 0.9
+    },
+    {
+      "id": "check-unit-point",
+      "type": "multi",
+      "skills": ["math.ratios.proportions"],
+      "prompt": "The graph shows how far a turtle walks: hours go across, and kilometers go up. P is (1, 1.5), and Q is (4, 6). Which sentences are true? Pick every right answer.",
+      "image": {
+        "src": "media/test-point.svg",
+        "alt": "A line from (0, 0) through P at (1, 1.5) and Q at (4, 6)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "P shows the unit rate: 1.5 kilometers in one hour."
+        },
+        {
+          "id": "b",
+          "text": "Q shows that the turtle walks 4 kilometers in 6 hours.",
+          "feedback": "Hours go across, so they come first."
+        },
+        {
+          "id": "c",
+          "text": "The constant k is 1.5."
+        },
+        {
+          "id": "d",
+          "text": "The turtle walks 6 kilometers each hour.",
+          "feedback": "Those 6 kilometers take 4 hours."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which point has x = 1?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When x is 1, y is the constant. So P tells both: the unit rate and k. Q says 6 kilometers in 4 hours, and 6 ÷ 4 is 1.5 again.",
+      "difficulty": 1.1
     },
     {
       "id": "check-solve",

@@ -5,7 +5,7 @@
   "summary": "Fit a line to dots, and use it to predict.",
   "skills": ["math.data.scatter-plots"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -75,6 +75,42 @@
       "problem": "A trend line for young trees is y = 0.4x + 1.2. Here, x is the age in years, and y is the height in meters. How tall is a 5-year-old tree, by this line? What does 0.4 mean?",
       "work": ["0.4 × 5 = 2, and 2 + 1.2 = 3.2.", "0.4 is the slope: the change for one more year."],
       "answer": "About 3.2 meters. The trees grow about 0.4 meters each year."
+    },
+    {
+      "id": "try-meaning",
+      "type": "check",
+      "title": "What do the numbers mean?",
+      "item": {
+        "id": "mean-each",
+        "type": "match",
+        "skills": ["math.data.scatter-plots"],
+        "prompt": "A trend line for a tank of water is y = 90 − 6x. Here, x is the time in hours, and y is the water in liters. What does each number mean? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "90",
+            "right": "the water at the start, in liters"
+          },
+          {
+            "id": "p2",
+            "left": "−6",
+            "right": "the change in each hour, in liters"
+          },
+          {
+            "id": "p3",
+            "left": "90 − 6 × 5",
+            "right": "the water that the line predicts after 5 hours"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Put 0 in for x. What is left? Then put 1 in for x.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The slope is −6: in each hour, about 6 liters less. The start is 90: for x = 0, the line gives 90 liters.",
+        "difficulty": 1.2
+      }
     },
     {
       "id": "try-predict",

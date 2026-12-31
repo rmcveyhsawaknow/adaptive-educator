@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-the-corners-land",
+  "title": "Where the corners land",
+  "summary": "Slide, flip and turn figures with the numbers of their corners.",
+  "skills": ["math.geometry.transformations"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-same",
+        "type": "choice",
+        "skills": ["math.geometry.transformations"],
+        "prompt": "A square slides, flips and turns. Which of these can be different afterwards?",
+        "options": [
+          {
+            "id": "a",
+            "text": "its area",
+            "feedback": "No move stretches the square."
+          },
+          {
+            "id": "b",
+            "text": "the direction of its sides"
+          },
+          {
+            "id": "c",
+            "text": "the size of its angles",
+            "feedback": "Its corners are still right angles."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did you see with the tracing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Moves keep lengths, angles and areas. Only the place and the direction can change.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No paper, no tracing",
+      "body": "A game shows a ship with hundreds of corners. It turns when you press a key. The computer has no tracing paper. It only has numbers. How does it know where each corner goes?"
+    },
+    {
+      "id": "numbers",
+      "type": "text",
+      "title": "What the numbers do",
+      "body": "Look back at the picture “Three moves”. The triangle “start” has a corner at (4, 1). Slide it 5 down: (4, −4). Only the second number changes. Flip it over the y-axis: (−4, 1). The first number changes its sign. Give it a half turn around (0, 0): (−4, −1). Both signs change. A quarter turn to the left (**counterclockwise**) makes (−1, 4): the numbers trade places, and the new first one changes its sign."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A corner of a triangle is at (2, 5). Slide the triangle 3 to the left and 4 down. Then flip it over the x-axis. Where does the corner land?",
+      "work": [
+        "3 to the left: 2 − 3 = −1. 4 down: 5 − 4 = 1. Now it is at (−1, 1).",
+        "The x-axis goes left and right. So up and down trade places: (−1, −1)."
+      ],
+      "answer": "(−1, −1)"
+    },
+    {
+      "id": "try-slide",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "slide-point",
+        "type": "choice",
+        "skills": ["math.geometry.transformations"],
+        "prompt": "A corner is at (−3, 4). The figure slides 5 to the right and 6 down. Then it is flipped over the y-axis. Where does the corner land?",
+        "options": [
+          {
+            "id": "a",
+            "text": "(2, −2)",
+            "feedback": "That is after the slide. Now flip it."
+          },
+          {
+            "id": "b",
+            "text": "(−2, −2)"
+          },
+          {
+            "id": "c",
+            "text": "(2, 2)",
+            "feedback": "That is a flip over the x-axis."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Do one move at a time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After the slide, it is at (2, −2). A flip over the y-axis changes the sign of the first number.",
+        "difficulty": 1.2
+      },
+      "others": [
+        {
+          "id": "slide-only",
+          "type": "choice",
+          "skills": ["math.geometry.transformations"],
+          "prompt": "A corner is at (2, −1). The figure slides 4 to the left and 3 up. Where does the corner land?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(6, 2)",
+              "feedback": "To the left, the first number gets smaller."
+            },
+            {
+              "id": "b",
+              "text": "(−2, 2)"
+            },
+            {
+              "id": "c",
+              "text": "(−2, −4)",
+              "feedback": "Up, the second number gets larger."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which number changes when you go left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 − 4 = −2, and −1 + 3 = 2.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "back-to-start",
+          "type": "choice",
+          "skills": ["math.geometry.transformations"],
+          "prompt": "After a slide 5 to the right and a flip over the x-axis, a corner is at (3, −4). Where was it before?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(−2, 4)"
+            },
+            {
+              "id": "b",
+              "text": "(8, 4)",
+              "feedback": "Undo the slide: go 5 to the left."
+            },
+            {
+              "id": "c",
+              "text": "(−2, −4)",
+              "feedback": "You undid the slide. Now undo the flip, too."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Undo the last move first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Go backward. The flip took it from (3, 4). And 3 − 5 = −2, so it began at (−2, 4).",
+          "difficulty": 1.7
+        }
+      ]
+    },
+    {
+      "id": "try-quarter",
+      "type": "check",
+      "title": "A quarter turn",
+      "item": {
+        "id": "quarter-turn",
+        "type": "choice",
+        "skills": ["math.geometry.transformations"],
+        "prompt": "The point (3, 2) makes a quarter turn to the left, counterclockwise, around (0, 0). Where does it land?",
+        "options": [
+          {
+            "id": "a",
+            "text": "(−2, 3)"
+          },
+          {
+            "id": "b",
+            "text": "(2, −3)",
+            "feedback": "That is a quarter turn to the right."
+          },
+          {
+            "id": "c",
+            "text": "(−3, −2)",
+            "feedback": "That is a half turn."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Sketch it. In which quarter of the grid does it land?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The numbers trade places, and the new first one changes its sign.",
+        "difficulty": 1.6
+      },
+      "others": [
+        {
+          "id": "turn-then-flip",
+          "type": "choice",
+          "skills": ["math.geometry.transformations"],
+          "prompt": "The point (1, 4) makes a quarter turn to the left, counterclockwise, around (0, 0). Then it is flipped over the x-axis. Where does it land?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(−4, 1)",
+              "feedback": "That is after the turn. Now flip it."
+            },
+            {
+              "id": "b",
+              "text": "(4, 1)",
+              "feedback": "That is a flip over the y-axis."
+            },
+            {
+              "id": "c",
+              "text": "(−4, −1)"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Do one move at a time.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The turn takes it to (−4, 1). A flip over the x-axis changes the sign of the second number.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "turn-on-axis",
+          "type": "choice",
+          "skills": ["math.geometry.transformations"],
+          "prompt": "The point (5, 0) makes a quarter turn to the left, counterclockwise, around (0, 0). Where does it land?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(0, 5)"
+            },
+            {
+              "id": "b",
+              "text": "(0, −5)",
+              "feedback": "That is a quarter turn to the right."
+            },
+            {
+              "id": "c",
+              "text": "(−5, 0)",
+              "feedback": "That is a half turn."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "The point starts on the right. A clock hand would go down. Which way do you go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From the right side, a turn to the left leads straight up. It stays 5 away from the center.",
+          "difficulty": 1.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Try it",
+      "problem": "Flip a figure over the y-axis, and then flip the image over the x-axis. Which single move does the same?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Follow one corner, such as (4, 1).", "First flip: (−4, 1). Second flip: (−4, −1)."],
+      "answer": "Both signs have changed. That is a half turn around (0, 0). It works for every corner, because each flip changes one of the two signs."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Same shape, new size”. What happens when you make a figure larger?"
+    }
+  ]
+}

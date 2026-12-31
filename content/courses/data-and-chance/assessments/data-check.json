@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "data-check",
-  "minutes": 50,
+  "minutes": 55,
   "title": "Show what you can do",
-  "summary": "Thirty-eight questions about data, samples, chance and trends.",
+  "summary": "Forty-one questions about data, samples, chance and trends.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -522,6 +522,37 @@
       "difficulty": 1.1
     },
     {
+      "id": "check-poor-fit",
+      "type": "choice",
+      "skills": ["math.data.probability"],
+      "prompt": "You think that a thumbtack lands point up and point down equally often. In 500 drops, it lands point up 310 times. What is the best explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That is luck. After 500 more drops, it will be 500 and 500.",
+          "feedback": "Tries do not make up for others. And with 500 drops, 310 is far from 250."
+        },
+        {
+          "id": "b",
+          "text": "500 drops are too few to compare with the model.",
+          "feedback": "With 500 drops, you expect a number near 250."
+        },
+        {
+          "id": "c",
+          "text": "The two ways are not equally likely, because a thumbtack is not the same on both sides."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many do you expect? Are there two equal sides, as on a coin?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You expected about 250. 310 is far off, and 500 tries are many. So the model does not fit: the shape of the tack makes one way more likely. A better model is 310 ÷ 500 = 0.62.",
+      "difficulty": 1.3
+    },
+    {
       "id": "check-dice",
       "type": "numeric",
       "skills": ["math.data.probability"],
@@ -744,6 +775,37 @@
       ],
       "explanation": "For x = 0, the line gives 40.",
       "difficulty": 1.4
+    },
+    {
+      "id": "check-slope-meaning",
+      "type": "choice",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "A trend line for used phones is y = 400 − 90x. x is the age in years, and y is the price in dollars. What does −90 mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A phone costs 90 dollars at the end.",
+          "feedback": "The line gives other prices for other ages."
+        },
+        {
+          "id": "b",
+          "text": "Each year, the price falls by about 90 dollars."
+        },
+        {
+          "id": "c",
+          "text": "A new phone costs 90 dollars less than 400.",
+          "feedback": "For x = 0, the line gives 400."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to y when x goes up by 1?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The slope tells the change for one more year. It is negative, so the price falls.",
+      "difficulty": 1.35
     },
     {
       "id": "check-fit",
@@ -1086,6 +1148,157 @@
           "feedback": "You went only from the left side of the box to the median."
         }
       ]
+    },
+    {
+      "id": "check-make-box",
+      "type": "task",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "Set the five marks of a box plot.",
+      "goal": "Eight buses are late by 14, 5, 19, 9, 17, 7, 15 and 10 minutes. Set the five marks of a box plot, one on each line: the left end, the left side of the box, the line in the box, the right side of the box, and the right end.",
+      "materials": [
+        {
+          "id": "t-low",
+          "name": "Left end",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 20,
+            "step": 1,
+            "start": 0,
+            "label-every": 5
+          }
+        },
+        {
+          "id": "t-q1",
+          "name": "Left side of the box",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 20,
+            "step": 1,
+            "start": 0,
+            "label-every": 5
+          }
+        },
+        {
+          "id": "t-mid",
+          "name": "Line in the box",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 20,
+            "step": 1,
+            "start": 0,
+            "label-every": 5
+          }
+        },
+        {
+          "id": "t-q3",
+          "name": "Right side of the box",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 20,
+            "step": 1,
+            "start": 0,
+            "label-every": 5
+          }
+        },
+        {
+          "id": "t-high",
+          "name": "Right end",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 20,
+            "step": 1,
+            "start": 0,
+            "label-every": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-marks",
+          "title": "Five marks",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-set-low",
+              "instruction": "Set the left end.",
+              "action": "set",
+              "target": "t-low",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 5
+              },
+              "hint": "Put the numbers in order first.",
+              "feedback": "The left end is the least number, 5."
+            },
+            {
+              "id": "t-set-q1",
+              "instruction": "Set the left side of the box.",
+              "action": "set",
+              "target": "t-q1",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 8
+              },
+              "hint": "Look at the lower four numbers.",
+              "feedback": "The lower four are 5, 7, 9 and 10. Halfway between 7 and 9 is 8."
+            },
+            {
+              "id": "t-set-mid",
+              "instruction": "Set the line in the box.",
+              "action": "set",
+              "target": "t-mid",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 12
+              },
+              "hint": "Two numbers are in the middle.",
+              "feedback": "The median lies halfway between 10 and 14: at 12."
+            },
+            {
+              "id": "t-set-q3",
+              "instruction": "Set the right side of the box.",
+              "action": "set",
+              "target": "t-q3",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 16
+              },
+              "hint": "Look at the upper four numbers.",
+              "feedback": "The upper four are 14, 15, 17 and 19. Halfway between 15 and 17 is 16."
+            },
+            {
+              "id": "t-set-high",
+              "instruction": "Set the right end.",
+              "action": "set",
+              "target": "t-high",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 19
+              },
+              "hint": "Which number is the last in order?",
+              "feedback": "The right end is the greatest number, 19."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "In order: 5, 7, 9, 10, 14, 15, 17, 19. The median is 12, and the quartiles are 8 and 16. So the box goes from 8 to 16, with a line at 12.",
+      "difficulty": 1
     },
     {
       "id": "check-report",

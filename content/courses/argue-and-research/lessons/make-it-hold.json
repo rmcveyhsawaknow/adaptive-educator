@@ -5,7 +5,7 @@
   "summary": "Link your sentences, find the right tone, and end well.",
   "skills": ["ela.writing.argument"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -66,10 +66,87 @@
       "body": "Choose the link that is true. “The test was hard. *Therefore*, everyone passed” sounds odd, because a hard test is no reason to pass. “The test was hard. *However*, everyone passed” makes sense. A wrong link is worse than none."
     },
     {
+      "id": "try-true-link",
+      "type": "check",
+      "title": "Which link is true?",
+      "item": {
+        "id": "link-fits",
+        "type": "match",
+        "skills": ["ela.writing.argument"],
+        "prompt": "Which link word joins each pair in a way that is true? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "The path is dark. ___, few people use it at night.",
+            "right": "Therefore"
+          },
+          {
+            "id": "p2",
+            "left": "The path is dark. ___, many people still use it.",
+            "right": "However"
+          },
+          {
+            "id": "p3",
+            "left": "Few people use the path ___ it is dark.",
+            "right": "because"
+          },
+          {
+            "id": "p4",
+            "left": "Several paths in town are dark. ___, the one by the river has no lamps.",
+            "right": "For example"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is the second part a result, a surprise, a reason, or one case?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The empty path is a result. The many people are a surprise. “Because” brings the reason. And the path by the river is one case of a dark path.",
+        "difficulty": 1
+      }
+    },
+    {
       "id": "style",
       "type": "text",
       "title": "The right tone",
       "body": "Now the tone. You write to people who do not know you, so use a **formal style**. Write whole sentences. Leave out slang, and do not shout with capital letters. Not “Trees are SO awesome, you guys”, but “Trees make a street more pleasant”. Formal does not mean hard words. Clear words are best."
+    },
+    {
+      "id": "try-style",
+      "type": "check",
+      "title": "Keep the style",
+      "item": {
+        "id": "keep-formal",
+        "type": "choice",
+        "skills": ["ela.writing.argument"],
+        "prompt": "A letter to the mayor begins: “We would like to report a problem on Pine Street. The street has no lamps between the school and the bridge.” Which sentence goes on in the same style?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It’s crazy dark there, no kidding!",
+            "feedback": "Would you say this to the mayor?"
+          },
+          {
+            "id": "b",
+            "text": "FIX IT BEFORE SOMEBODY GETS HURT!!!",
+            "feedback": "The letter has been calm so far. What do capitals sound like?"
+          },
+          {
+            "id": "c",
+            "text": "In winter, children walk home there in the dark."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Read all three sentences in a row. Do they sound like one person?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is a calm, whole sentence with clear words, like the two before it. And it gives the mayor a reason to act.",
+        "difficulty": 1
+      }
     },
     {
       "id": "ending",
@@ -201,8 +278,8 @@
     {
       "id": "try",
       "type": "text",
-      "title": "Write your own",
-      "body": "Now write your own argument on paper. This takes longer than the lesson, about an hour. You can also spread it over a few days. Choose something that you want to change at home, at school or in town. Then check your text: Is the claim clear? Does each reason have evidence with a source? Is the other side told fairly, and answered? Do the link words fit? Does the ending come back to the claim? This app cannot read it, so ask someone to go through the list with you."
+      "title": "Get ready for your own",
+      "body": "At the end of this course, you write an argument of your own, and a helper checks its parts. Choose your claim now. What do you want to change at home, at school or in town? Who could say no, and why? Write down one sentence for each."
     },
     {
       "id": "why",

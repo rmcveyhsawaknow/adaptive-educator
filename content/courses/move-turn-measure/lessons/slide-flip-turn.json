@@ -2,7 +2,7 @@
   "$schema": "../../../../src/schema/json/lesson.schema.json",
   "id": "slide-flip-turn",
   "title": "Slide, flip, turn",
-  "summary": "Move figures on a grid, and say where their corners land.",
+  "summary": "Move figures with paper, and find out what stays the same.",
   "skills": ["math.geometry.transformations"],
   "modalities": ["read", "watch", "interact"],
   "minutes": 15,
@@ -62,64 +62,6 @@
           }
         ],
         "unit": "units"
-      }
-    },
-    {
-      "id": "stays",
-      "type": "text",
-      "title": "What stays the same",
-      "body": "Nothing about the figure changes! Each line stays a line, and each side keeps its length. Each angle keeps its size. Parallel lines stay parallel. Only the place or the direction is new."
-    },
-    {
-      "id": "numbers",
-      "type": "text",
-      "title": "What the numbers do",
-      "body": "Look at the corner (4, 1) of “start”. Slide it 5 down: (4, −4). Only the second number changes. Flip it over the y-axis: (−4, 1). The first number changes its sign. Give it a half turn around (0, 0): (−4, −1). Both signs change. A quarter turn to the left (**counterclockwise**) makes (−1, 4): the numbers trade places, and the new first one changes its sign."
-    },
-    {
-      "id": "worked",
-      "type": "example",
-      "problem": "A corner of a triangle is at (2, 5). Slide the triangle 3 to the left and 4 down. Then flip it over the x-axis. Where does the corner land?",
-      "work": [
-        "3 to the left: 2 − 3 = −1. 4 down: 5 − 4 = 1. Now it is at (−1, 1).",
-        "The x-axis goes left and right. So up and down trade places: (−1, −1)."
-      ],
-      "answer": "(−1, −1)"
-    },
-    {
-      "id": "try-slide",
-      "type": "check",
-      "title": "Your turn",
-      "item": {
-        "id": "slide-point",
-        "type": "choice",
-        "skills": ["math.geometry.transformations"],
-        "prompt": "A corner is at (−3, 4). The figure slides 5 to the right and 6 down. Then it is flipped over the y-axis. Where does the corner land?",
-        "options": [
-          {
-            "id": "a",
-            "text": "(2, −2)",
-            "feedback": "That is after the slide. Now flip it."
-          },
-          {
-            "id": "b",
-            "text": "(−2, −2)"
-          },
-          {
-            "id": "c",
-            "text": "(2, 2)",
-            "feedback": "That is a flip over the x-axis."
-          }
-        ],
-        "answer": "b",
-        "hints": [
-          {
-            "text": "Do one move at a time.",
-            "cost": 0.25
-          }
-        ],
-        "explanation": "After the slide, it is at (2, −2). A flip over the y-axis changes the sign of the first number.",
-        "difficulty": 1.2
       },
       "others": [
         {
@@ -152,108 +94,128 @@
           ],
           "explanation": "Lengths and angles stay the same in every slide, flip and turn.",
           "difficulty": 0.9
+        },
+        {
+          "id": "paper-both",
+          "type": "choice",
+          "skills": ["math.geometry.transformations"],
+          "prompt": "You flip a triangle over, and then you turn it. One of its angles was 53°. What is the angle now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "127°",
+              "feedback": "A flip does not change what is inside the triangle."
+            },
+            {
+              "id": "b",
+              "text": "53°"
+            },
+            {
+              "id": "c",
+              "text": "It depends on how far you turn.",
+              "feedback": "Turn a sheet of paper. Do its corners change?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does your tracing bend when you move it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A flip and a turn move the triangle as it is. The angle is still 53°.",
+          "difficulty": 1.4
         }
       ]
     },
     {
-      "id": "try-quarter",
+      "id": "try-angle",
       "type": "check",
-      "title": "A quarter turn",
+      "title": "Now the angles",
       "item": {
-        "id": "quarter-turn",
-        "type": "choice",
+        "id": "image-angle",
+        "type": "numeric",
         "skills": ["math.geometry.transformations"],
-        "prompt": "The point (3, 2) makes a quarter turn to the left, counterclockwise, around (0, 0). Where does it land?",
-        "options": [
+        "prompt": "Now flip the tracing over. Measure the angle at the image of the corner (1, 1) with a protractor or the corner of a sheet of paper. How many degrees is it?",
+        "answer": 90,
+        "mistakes": [
           {
-            "id": "a",
-            "text": "(−2, 3)"
+            "answer": 180,
+            "feedback": "A straight line has 180°. Look at the corner itself."
           },
           {
-            "id": "b",
-            "text": "(2, −3)",
-            "feedback": "That is a quarter turn to the right."
+            "answer": -90,
+            "feedback": "An angle in a figure is never negative. How wide is the corner open?"
           },
           {
-            "id": "c",
-            "text": "(−3, −2)",
-            "feedback": "That is a half turn."
+            "answer": 45,
+            "feedback": "Lay the corner of a sheet of paper on it. Does it fit?"
           }
         ],
-        "answer": "a",
+        "unit": "degrees",
         "hints": [
           {
-            "text": "Sketch it. In which quarter of the grid does it land?",
+            "text": "Compare it with the corner of a sheet of paper.",
             "cost": 0.25
           }
         ],
-        "explanation": "The numbers trade places, and the new first one changes its sign.",
-        "difficulty": 1.6
-      },
-      "others": [
-        {
-          "id": "turn-then-flip",
-          "type": "choice",
-          "skills": ["math.geometry.transformations"],
-          "prompt": "The point (1, 4) makes a quarter turn to the left, counterclockwise, around (0, 0). Then it is flipped over the x-axis. Where does it land?",
-          "options": [
-            {
-              "id": "a",
-              "text": "(−4, 1)",
-              "feedback": "That is after the turn. Now flip it."
-            },
-            {
-              "id": "b",
-              "text": "(4, 1)",
-              "feedback": "That is a flip over the y-axis."
-            },
-            {
-              "id": "c",
-              "text": "(−4, −1)"
-            }
-          ],
-          "answer": "c",
-          "hints": [
-            {
-              "text": "Do one move at a time.",
-              "cost": 0.25
-            }
-          ],
-          "explanation": "The turn takes it to (−4, 1). A flip over the x-axis changes the sign of the second number.",
-          "difficulty": 1.8
-        },
-        {
-          "id": "turn-on-axis",
-          "type": "choice",
-          "skills": ["math.geometry.transformations"],
-          "prompt": "The point (5, 0) makes a quarter turn to the left, counterclockwise, around (0, 0). Where does it land?",
-          "options": [
-            {
-              "id": "a",
-              "text": "(0, 5)"
-            },
-            {
-              "id": "b",
-              "text": "(0, −5)",
-              "feedback": "That is a quarter turn to the right."
-            },
-            {
-              "id": "c",
-              "text": "(−5, 0)",
-              "feedback": "That is a half turn."
-            }
-          ],
-          "answer": "a",
-          "hints": [
-            {
-              "text": "The point starts on the right. A clock hand would go down. Which way do you go?",
-              "cost": 0.25
-            }
-          ],
-          "explanation": "From the right side, a turn to the left leads straight up. It stays 5 away from the center.",
-          "difficulty": 1.2
-        }
-      ]
+        "explanation": "The angle at (1, 1) is a right angle, 90°. After the flip, it opens to the other side, but it is still 90°.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "try-parallel",
+      "type": "check",
+      "title": "And parallel lines",
+      "item": {
+        "id": "parallel-image",
+        "type": "choice",
+        "skills": ["math.geometry.transformations"],
+        "prompt": "Draw two parallel lines, 2 units apart. Trace both, and give the tracing a quarter turn. What do you find?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The images cross.",
+            "feedback": "Measure how far apart they are at two places."
+          },
+          {
+            "id": "b",
+            "text": "The images are parallel, but farther apart.",
+            "feedback": "Lay a ruler across them. What does it show?"
+          },
+          {
+            "id": "c",
+            "text": "The images are parallel, and still 2 units apart."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Measure the distance between the images at two places.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both lines turn together. They have a new direction, but they stay parallel, 2 units apart.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "stays",
+      "type": "text",
+      "title": "What stays the same",
+      "body": "Nothing about the figure changes! Each line stays a line, and each side keeps its length. Each angle keeps its size. Parallel lines stay parallel. Only the place or the direction is new."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Where is it now?",
+      "problem": "A tile has a side of 6 inches and a corner of 60°. The other side beside this corner is 4 inches long. Someone turns the tile and slides it across the floor. What do you know about it now?",
+      "work": [
+        "A turn and a slide keep each length: the sides are still 6 and 4 inches long.",
+        "They keep each angle: the corner is still 60°.",
+        "Only the place and the direction are new."
+      ],
+      "answer": "You know every side and every angle without measuring again."
     },
     {
       "id": "try-which",
@@ -296,18 +258,10 @@
       }
     },
     {
-      "id": "why",
-      "type": "example",
-      "title": "Try it",
-      "problem": "Flip a figure over the y-axis, and then flip the image over the x-axis. Which single move does the same?\n\nWrite or say your own answer first. Then compare.",
-      "work": ["Follow one corner, such as (4, 1).", "First flip: (−4, 1). Second flip: (−4, −1)."],
-      "answer": "Both signs have changed. That is a half turn around (0, 0). It works for every corner, because each flip changes one of the two signs."
-    },
-    {
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: “Same shape, new size”. What happens when you make a figure larger?"
+      "body": "Next: “Where the corners land”. You can move a figure with numbers alone."
     }
   ]
 }

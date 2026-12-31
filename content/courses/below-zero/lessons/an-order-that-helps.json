@@ -1,0 +1,263 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "an-order-that-helps",
+  "title": "An order that helps",
+  "summary": "Change the order of a calculation to make it easy, and know when you may.",
+  "skills": ["math.numbers.integer-operations"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sign",
+        "type": "numeric",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "What is −7 × 9?",
+        "answer": -63,
+        "mistakes": [
+          {
+            "answer": 63,
+            "feedback": "One of the two numbers is negative. What sign does the answer get?"
+          },
+          {
+            "answer": 2,
+            "feedback": "You added. Multiply 7 by 9 first."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many minus signs are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 × 9 = 63, and one minus sign makes it negative.",
+        "difficulty": 0.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Faster than the calculator",
+      "body": "Noor sees −25 × 13 × 4 on the board. She says “−1,300” before anyone has typed the first number. How did she do it?"
+    },
+    {
+      "id": "any-order",
+      "type": "text",
+      "title": "Add in any order",
+      "body": "You can add in any order, and that can save work. For −38 + 17 + 38, start with −38 + 38 = 0. Then only 17 is left. With a subtraction, first write it as adding the opposite: 9 − 14 + 5 = 9 + (−14) + 5 = 14 + (−14) = 0.",
+      "sources": ["im-subtract"]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Choose an easy order",
+      "item": {
+        "id": "easy-order",
+        "type": "choice",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "You want to work out −5.8 + 3 − 4.2 in your head. Which way is easy and right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "First 5.8 − 4.2 = 1.6, then add 3.",
+            "feedback": "You left out the minus sign of 5.8. It moves together with its number."
+          },
+          {
+            "id": "b",
+            "text": "First −5.8 + (−4.2) = −10, then add 3."
+          },
+          {
+            "id": "c",
+            "text": "First 3 + 4.2 = 7.2, then subtract 5.8.",
+            "feedback": "You subtract 4.2. As a sum, that is + (−4.2)."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Write − 4.2 as + (−4.2) first. Which two numbers fit together well?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Write the subtraction as adding the opposite: −5.8 + 3 + (−4.2). Now you can add in any order. −5.8 and −4.2 make −10, and −10 + 3 = −7.",
+        "difficulty": 0.8
+      }
+    },
+    {
+      "id": "group",
+      "type": "text",
+      "title": "Multiply in any order",
+      "body": "You can multiply in any order, too. For −4 × 7 × (−25), start with −4 × (−25) = 100. Then 100 × 7 = 700. Dividing by 6 is the same as multiplying by $\\frac{1}{6}$. So a division may move as well, as long as it stays a division: −60 × 17 ÷ 6 = −60 ÷ 6 × 17 = −10 × 17 = −170."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Work out −8 × 3.7 × 1.25 in your head.",
+      "work": ["8 × 1.25 = 10. So put these two next to each other: −8 × 1.25 = −10.", "−10 × 3.7 = −37."],
+      "answer": "−37."
+    },
+    {
+      "id": "try-group",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "group-first",
+        "type": "numeric",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "Find an easy order. What is −0.5 × 37 × (−2)?",
+        "answer": 37,
+        "mistakes": [
+          {
+            "answer": -37,
+            "feedback": "Count the minus signs. There are two."
+          },
+          {
+            "answer": 34.5,
+            "feedback": "You added the numbers. Multiply them."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which two numbers give 1?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−0.5 × (−2) = 1, and 1 × 37 = 37.",
+        "difficulty": 0.9
+      },
+      "others": [
+        {
+          "id": "group-fives",
+          "type": "numeric",
+          "skills": ["math.numbers.integer-operations"],
+          "prompt": "Find an easy order. What is −5 × 9 × 2?",
+          "answer": -90,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "There is one minus sign. What does it do to the answer?"
+            },
+            {
+              "answer": 6,
+              "feedback": "You added the numbers. Multiply them."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which two numbers give −10?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "−5 × 2 = −10, and −10 × 9 = −90.",
+          "difficulty": 0.4
+        },
+        {
+          "id": "group-parts",
+          "type": "numeric",
+          "skills": ["math.numbers.integer-operations"],
+          "prompt": "Find an easy order. What is −1.5 × 7 × (−4) × (−5)?",
+          "answer": -210,
+          "mistakes": [
+            {
+              "answer": 210,
+              "feedback": "Count the minus signs. There are three."
+            },
+            {
+              "answer": 42,
+              "feedback": "You left out the −5."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Start with −4 × (−5).",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "−4 × (−5) = 20. −1.5 × 20 = −30. And −30 × 7 = −210.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-divide",
+      "type": "check",
+      "title": "Divide first",
+      "item": {
+        "id": "divide-first",
+        "type": "numeric",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "Find an easy order. What is −70 × 13 ÷ (−7)?",
+        "answer": 130,
+        "mistakes": [
+          {
+            "answer": -130,
+            "feedback": "Count the minus signs. There are two."
+          },
+          {
+            "answer": -910,
+            "feedback": "That is −70 × 13. Now divide it by −7."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which number is easy to divide by −7?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−70 ÷ (−7) = 10, and 10 × 13 = 130. You may divide first, because dividing by −7 is multiplying by $−\\frac{1}{7}$.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "When does it go wrong?",
+      "item": {
+        "id": "order-limit",
+        "type": "choice",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "Ben changes 5 − 12 into 12 − 5, “because the order does not matter”. What is wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. Both are 7.",
+            "feedback": "5 − 12 is below zero. Look at the number line."
+          },
+          {
+            "id": "b",
+            "text": "You can never change the order with negative numbers.",
+            "feedback": "You can. −12 + 5 and 5 + (−12) are the same."
+          },
+          {
+            "id": "c",
+            "text": "The minus sign belongs to the 12, and it has to move along."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Write 5 − 12 as a sum first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 − 12 is 5 + (−12). You may turn that into −12 + 5, and both are −7. But 12 − 5 is 7.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Back to Noor",
+      "body": "What did Noor do first with −25 × 13 × 4? Find two more calculations like it for a friend."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Fractions, decimals and signs”. You put it all together."
+    }
+  ]
+}

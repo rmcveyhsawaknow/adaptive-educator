@@ -5,7 +5,7 @@
   "summary": "Describe two numbers that change together with a rule, a table and a graph.",
   "skills": ["math.algebra.expressions"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -74,6 +74,42 @@
       "type": "text",
       "title": "Who follows whom?",
       "body": "Which number follows the other? The time goes on by itself, so t is the **independent variable**. The water follows the time, so w is the **dependent variable**. On a graph, the independent one goes across."
+    },
+    {
+      "id": "try-names",
+      "type": "check",
+      "title": "Which one follows?",
+      "item": {
+        "id": "who-follows-all",
+        "type": "choice",
+        "skills": ["math.algebra.expressions"],
+        "prompt": "A candle burns down. Let t be the hours and h its height. Which sentence is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "t depends on h, so t is the dependent variable.",
+            "feedback": "Does the time go on because the candle gets shorter?"
+          },
+          {
+            "id": "b",
+            "text": "h depends on t, so h is the dependent variable."
+          },
+          {
+            "id": "c",
+            "text": "Both are independent, because both change.",
+            "feedback": "What happens to the height as the time goes on?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which number follows from the other one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The time goes on by itself, so t is independent. The height follows it, so h is dependent. On a graph, t goes across.",
+        "difficulty": 0.5
+      }
     },
     {
       "id": "worked",
@@ -187,6 +223,47 @@
       "body": "Not every rule multiplies. Leo is 3 years older than his sister. Let s be her age and a be his age. Then $a = s + 3$. Test a rule with two pairs of numbers. One pair can fit by accident."
     },
     {
+      "id": "try-make-table",
+      "type": "check",
+      "title": "Make the table",
+      "item": {
+        "id": "fill-rule-table",
+        "type": "match",
+        "skills": ["math.algebra.expressions"],
+        "prompt": "A parcel weighs 2 pounds when it is empty. Each book in it weighs 1.5 pounds. With b books, the weight is $w = 1.5b + 2$. Fill in the table for w. Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "b = 0",
+            "right": "2"
+          },
+          {
+            "id": "p2",
+            "left": "b = 2",
+            "right": "5"
+          },
+          {
+            "id": "p3",
+            "left": "b = 4",
+            "right": "8"
+          },
+          {
+            "id": "p4",
+            "left": "b = 6",
+            "right": "11"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Multiply b by 1.5 first. Then add 2.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Put each b into the rule: 1.5 × 2 + 2 = 5, 1.5 × 4 + 2 = 8 and 1.5 × 6 + 2 = 11. With no books, only the 2 pounds of the box are left.",
+        "difficulty": 0.7
+      }
+    },
+    {
       "id": "try-graph",
       "type": "check",
       "title": "Find the rule",
@@ -236,7 +313,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: “Open the parentheses”. Two expressions can look different and still always give the same number."
+      "body": "Next is the lab “From rule to graph”. You will write a rule yourself, and draw it."
     }
   ]
 }

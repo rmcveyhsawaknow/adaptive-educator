@@ -5,7 +5,7 @@
   "summary": "Read a two-way table, and see if two things go together.",
   "skills": ["math.data.scatter-plots"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -52,6 +52,64 @@
         "alt": "A table. With a pet: 36 often outside, 24 not often, 60 in all. Without: 16 often, 24 not often, 40 in all. Total: 52, 48 and 100."
       },
       "body": "A **two-way table** counts each student in two ways: with or without a pet, and often outside or not. Look at the 36. These students have a pet *and* are often outside."
+    },
+    {
+      "id": "make-table",
+      "type": "example",
+      "title": "Make a table",
+      "problem": "60 people are asked if they have a bike and if they live near a park. 25 live near a park, and 15 of these have a bike. In all, 33 have a bike. Make the table.",
+      "work": [
+        "Draw it: a row for “near a park” and one for “not near”, a column for “bike” and one for “no bike”, and a total for each.",
+        "Write what you know: 15 in the first cell, 25 as the first total, 33 below “bike”, and 60 in the corner.",
+        "Now each row and each column must add up. Near a park without a bike: 25 − 15 = 10. Not near, with a bike: 33 − 15 = 18.",
+        "Not near in all: 60 − 25 = 35. So without a bike: 35 − 18 = 17."
+      ],
+      "answer": "Near a park: 15, 10, total 25. Not near: 18, 17, total 35. Total: 33, 27, 60. Check: 33 + 27 = 60."
+    },
+    {
+      "id": "try-fill",
+      "type": "check",
+      "title": "Fill in a table",
+      "item": {
+        "id": "fill-bus",
+        "type": "match",
+        "skills": ["math.data.scatter-plots"],
+        "prompt": "110 students tell if they come by bus. Fill in the table, and then match.",
+        "image": {
+          "src": "media/bus-table.svg",
+          "alt": "A table. Grade 7: bus unknown, no bus 18, total 60. Grade 8: bus 30, no bus unknown, total unknown. Total: bus unknown, no bus unknown, 110 in all."
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "grade 7, by bus",
+            "right": "42"
+          },
+          {
+            "id": "p2",
+            "left": "grade 8, in all",
+            "right": "50"
+          },
+          {
+            "id": "p3",
+            "left": "grade 8, without the bus",
+            "right": "20"
+          },
+          {
+            "id": "p4",
+            "left": "by bus, in all",
+            "right": "72"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look for a row or a column where only one number is missing.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60 − 18 = 42. 110 − 60 = 50. 50 − 30 = 20. 42 + 30 = 72. Check the last column of cells: 18 + 20 = 38, and 72 + 38 = 110.",
+        "difficulty": 1.2
+      }
     },
     {
       "id": "percent",

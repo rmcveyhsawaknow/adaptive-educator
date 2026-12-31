@@ -5,7 +5,7 @@
   "summary": "Find the slope of a line from a picture and from two points.",
   "skills": ["math.algebra.slope"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -69,6 +69,46 @@
         "alt": "A line through (0, 0). Two triangles sit under it: one is 2 wide and 1 high, the other is 4 wide and 2 high."
       },
       "body": "Does it matter where you measure? Look at the two triangles. One has $\\frac{1}{2}$, the other $\\frac{2}{4}$. That is the same number. The triangles have the same angles. Such triangles are **similar**: one is the other in a larger or smaller size. So a line has the *same* slope everywhere."
+    },
+    {
+      "id": "try-triangles",
+      "type": "check",
+      "title": "Why is it the same?",
+      "item": {
+        "id": "why-same-slope",
+        "type": "choice",
+        "skills": ["math.algebra.slope"],
+        "prompt": "Two triangles sit under the same line. In the first, you get rise ÷ run = 3 ÷ 4. Without measuring, you know what the second one gives. Why?",
+        "image": {
+          "src": "media/same-triangles.svg",
+          "alt": "A line through (0, 0) and (8, 6). Two triangles sit under it, one behind the other. Each is 4 wide and 3 high."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The triangles have the same angles, so they are similar. Their sides have the same ratio."
+          },
+          {
+            "id": "b",
+            "text": "Both triangles have the same size.",
+            "feedback": "They can have different sizes. What is still the same?"
+          },
+          {
+            "id": "c",
+            "text": "Both have a square corner, and that is enough.",
+            "feedback": "A steep triangle and a flat one can both have a square corner. Which other angle is the same here?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Compare the angles of the triangles.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both have a square corner, and the line makes the same angle with both runs. So the triangles are similar, and rise ÷ run is the same: 3 ÷ 4.",
+        "difficulty": 1.1
+      }
     },
     {
       "id": "points",

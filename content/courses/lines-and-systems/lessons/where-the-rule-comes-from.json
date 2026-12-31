@@ -1,0 +1,273 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-the-rule-comes-from",
+  "title": "Where the rule comes from",
+  "summary": "Use similar triangles to get the rule of a line, and draw the graph of a steady rate.",
+  "skills": ["math.algebra.slope"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-parts",
+        "type": "choice",
+        "skills": ["math.algebra.slope"],
+        "prompt": "What do you know about the line $y = 4x - 6$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It starts at 4 and goes down 6 each step.",
+            "feedback": "Which number is multiplied by x?"
+          },
+          {
+            "id": "b",
+            "text": "It starts at −6 and goes up 4 each step."
+          },
+          {
+            "id": "c",
+            "text": "It starts at 6 and goes up 4 each step.",
+            "feedback": "Look at the sign in front of the 6."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Put in x = 0 first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The number with x is the slope, 4. The other number is the y-intercept, −6.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who says so?",
+      "body": "You use $y = mx + b$ for every line. But why should *every* line have a rule like that? Someone must have found a reason. You can find it, too, with one triangle."
+    },
+    {
+      "id": "through-zero",
+      "type": "text",
+      "title": "A line through (0, 0)",
+      "body": "Take a line through (0, 0) with the slope m. Pick *any* point on it, and call it (x, y). Go from (0, 0) to this point: the run is x, and the rise is y. This triangle is similar to all other triangles under the line. So rise ÷ run is always m:\n\n$\\frac{y}{x} = m$. Multiply both sides by x, and you get $y = mx$."
+    },
+    {
+      "id": "any-start",
+      "type": "image",
+      "title": "A line that starts at b",
+      "image": {
+        "src": "media/any-point.svg",
+        "alt": "A line that starts at the height b. A triangle goes from the start to the point (x, y). It is x wide and y minus b high."
+      },
+      "body": "Now let the line start at the height b. From the start to any point (x, y), the run is still x. But the rise is only the part *above* b. That is y − b. So $\\frac{y - b}{x} = m$. Multiply by x: $y - b = mx$. Add b: $y = mx + b$."
+    },
+    {
+      "id": "try-pieces",
+      "type": "check",
+      "title": "Build a rule",
+      "item": {
+        "id": "name-the-pieces",
+        "type": "match",
+        "skills": ["math.algebra.slope"],
+        "prompt": "A line starts at (0, 5) and has the slope 2. You go from its start to any point (x, y) on it. Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "the run",
+            "right": "x"
+          },
+          {
+            "id": "p2",
+            "left": "the rise",
+            "right": "y − 5"
+          },
+          {
+            "id": "p3",
+            "left": "rise ÷ run",
+            "right": "2"
+          },
+          {
+            "id": "p4",
+            "left": "the rule you get",
+            "right": "y = 2x + 5"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How high is the start? How much higher is the point?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The run is x, since you start at 0. The rise is what is above 5. So (y − 5) ÷ x = 2. That gives y − 5 = 2x, and y = 2x + 5.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "Why any point?",
+      "item": {
+        "id": "which-reason",
+        "type": "choice",
+        "skills": ["math.algebra.slope"],
+        "prompt": "You take *any* point (x, y) on a line through (0, 0). Why does $\\frac{y}{x}$ always give the slope, no matter which point you take?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All points have the same height.",
+            "feedback": "Then the line would be level."
+          },
+          {
+            "id": "b",
+            "text": "You have tested two points, and it was right for both.",
+            "feedback": "Two tests are a good sign. But what about all the other points?"
+          },
+          {
+            "id": "c",
+            "text": "The triangles from (0, 0) to each point are similar, so rise ÷ run is the same."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Draw the triangles from (0, 0) to two points. What do they share?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each point makes a triangle with the run x and the rise y. They all have the same angles, so they are similar. That is why the ratio never changes.",
+        "difficulty": 1.3
+      },
+      "others": [
+        {
+          "id": "steady-ratio",
+          "type": "choice",
+          "skills": ["math.algebra.slope"],
+          "prompt": "A line goes through (0, 0) and (3, 12). Which other point lies on it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(4, 13)",
+              "feedback": "You added 1 to both. But the ratio must stay the same."
+            },
+            {
+              "id": "b",
+              "text": "(5, 20)"
+            },
+            {
+              "id": "c",
+              "text": "(12, 3)",
+              "feedback": "You mixed up run and rise."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is 12 ÷ 3?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 ÷ 3 = 4, and 20 ÷ 5 = 4. The ratio is the same.",
+          "difficulty": 0.7
+        },
+        {
+          "id": "find-b-from-reason",
+          "type": "numeric",
+          "skills": ["math.algebra.slope"],
+          "prompt": "A line has the slope 3. From its start (0, b) to the point (4, 10), the rise is 10 − b. What is b?",
+          "answer": -2,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "3 × 4 = 12 is more than 10. So does the line start above or below 0?"
+            },
+            {
+              "answer": 12,
+              "feedback": "That is the rise. What is b, if 10 − b = 12?"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Write rise ÷ run = 3 with these numbers.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "(10 − b) ÷ 4 = 3, so 10 − b = 12, and b = −2.",
+          "difficulty": 1.7
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Draw a steady rate",
+      "problem": "6 meters of rope cost \\$9. The price is proportional to the length. Draw the graph, and find its slope.",
+      "work": [
+        "0 meters cost nothing: draw (0, 0).",
+        "6 meters cost \\$9: draw (6, 9).",
+        "Both points are on one line. Draw it with a ruler.",
+        "Slope: 9 ÷ 6 = 1.5."
+      ],
+      "answer": "The line goes through (0, 0) and (6, 9), and its slope is 1.5. That is the price of one meter: \\$1.50. The point (1, 1.5) is on the line, too."
+    },
+    {
+      "id": "try-draw",
+      "type": "check",
+      "title": "Which points?",
+      "item": {
+        "id": "points-of-rate",
+        "type": "multi",
+        "skills": ["math.algebra.slope"],
+        "prompt": "4 bags of soil weigh 10 kilograms. The weight is proportional to the number of bags. You draw the graph, with bags across and kilograms up. Which points do you draw? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "(0, 0)"
+          },
+          {
+            "id": "b",
+            "text": "(2, 5)"
+          },
+          {
+            "id": "c",
+            "text": "(10, 4)",
+            "feedback": "Bags go across, so they come first."
+          },
+          {
+            "id": "d",
+            "text": "(5, 11)",
+            "feedback": "You added 1 to both. One more bag brings 2.5 kilograms."
+          },
+          {
+            "id": "e",
+            "text": "(6, 15)"
+          }
+        ],
+        "answers": ["a", "b", "e"],
+        "hints": [
+          {
+            "text": "How much does one bag weigh?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each bag weighs 10 ÷ 4 = 2.5 kilograms. So 0 bags weigh 0, 2 bags weigh 5, and 6 bags weigh 15. The slope is 2.5.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Tell it",
+      "body": "Tell someone where $y = mx + b$ comes from. Use a drawing with one line and one triangle. Which part is the hardest to explain?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One in, one out”. You will learn which rules are functions."
+    }
+  ]
+}
