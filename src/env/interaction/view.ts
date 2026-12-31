@@ -17,6 +17,8 @@ import {
 } from 'three'
 import type { LabAction } from '../../schema/content'
 import type { FrameInfo } from '../core/stage'
+import { Backdrop } from './backdrop'
+import { NOTHING_TAKEN, type PagePart } from './page'
 import { GamepadReader, listen, type Command } from './input'
 import {
   shown as shownValue,
@@ -191,6 +193,8 @@ export class InteractionView {
   readonly #unsubscribe: () => void
   readonly #gamepad = new GamepadReader()
   readonly #raycaster = new Raycaster()
+  readonly #backdrop: Backdrop
+  readonly #taken: NonNullable<PagePart['taken']>
   readonly #movables = new Map<string, Movable>()
   readonly #subjects = new Map<Object3D, string>()
   readonly #outlineMaterial = new MeshBasicMaterial({ color: 0xffd23f, side: BackSide })
@@ -235,8 +239,10 @@ export class InteractionView {
     camera: PerspectiveCamera,
     canvas: HTMLCanvasElement,
     overlay: HTMLElement,
+    taken: PagePart['taken'] = () => NOTHING_TAKEN,
   ) {
     this.#setup = setup
+    this.#taken = taken
     this.#world = setup.world
     this.#pointed = setup.world.pointed
     this.#tidied = setup.world.tidied
@@ -266,6 +272,8 @@ export class InteractionView {
         now: { ...home, position: home.position.clone(), quaternion: home.quaternion.clone() },
       })
     }
+
+    this.#backdrop = new Backdrop(scene, setup.world, setup.objects, camera, this.#raycaster)
 
     this.#bubble.className = 'env-bubble'
 
@@ -305,6 +313,11 @@ export class InteractionView {
   get #orbit(): Orbit | undefined {
     const { orbit } = this.#setup
     return orbit?.active ? orbit : undefined
+  }
+
+  /** Shows the room around the things, or a plain wall. */
+  showRoom(isShown: boolean): void {
+    this.#backdrop.show(isShown)
   }
 
   command(command: Command): void {
@@ -374,6 +387,7 @@ export class InteractionView {
           : 'pointer'
         : ''
     }
+    this.#backdrop.update()
     this.#follow()
     this.#moveThings(delta, reducedMotion)
     // An environment may build a thing again, for example in another color, which drops its outline.
@@ -1172,7 +1186,15 @@ export class InteractionView {
       x = width - right >= left ? right + bubble.offsetWidth / 2 : left - bubble.offsetWidth / 2
     }
     const left = MathUtils.clamp(x - bubble.offsetWidth / 2, 8, Math.max(8, width - bubble.offsetWidth - 8))
-    const top = MathUtils.clamp(y - bubble.offsetHeight, 8, Math.max(8, height - bubble.offsetHeight - 8))
+    // The words and buttons of the page stay in sight, as far as the bubble fits below them.
+    const taken = this.#taken()
+    const above = left < taken.width ? Math.max(taken.height, taken.strip) : taken.strip
+    const least = Math.min(above + 8, height - bubble.offsetHeight - 8)
+    const top = MathUtils.clamp(
+      y - bubble.offsetHeight,
+      Math.max(8, least),
+      Math.max(8, height - bubble.offsetHeight - 8),
+    )
     bubble.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`
   }
 }

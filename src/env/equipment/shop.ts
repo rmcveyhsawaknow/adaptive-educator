@@ -9,6 +9,7 @@ import {
   SphereGeometry,
   Vector3,
 } from 'three'
+import { insteadOfRoom } from '../interaction/backdrop'
 import type { World } from '../interaction/world'
 import { COLOR, contactShadows, Kit, lightRoom, SIZE, type Vec3 } from '../look'
 import type { ModelSet } from './models'
@@ -148,6 +149,16 @@ export interface ShopPlan {
   tableBay: string
 }
 
+/** The bench top and the tool board of a bay by themselves, for when the room is hidden. */
+function standIn({ bench, board }: Bay): Object3D {
+  const [x, y, z] = bench.at
+  const kit = new Kit().box([bench.width + 0.1, 0.04, bench.depth + 0.1], COLOR.oak, {
+    at: [x, y - 0.022, z],
+  })
+  if (board) kit.box([1.36, 0.92, 0.04], COLOR.pine, { at: [board[0], board[1], board[2] - 0.01] })
+  return kit.build()
+}
+
 export interface Shop {
   scene: Scene
   camera: PerspectiveCamera
@@ -211,6 +222,7 @@ export function buildShop(
     }
     bay.build(kit)
     const group = new Group().add(kit.build(), contactShadows(bay.shadows))
+    group.add(insteadOfRoom(standIn(bay), station))
     group.position.x = x
     scene.add(group)
 

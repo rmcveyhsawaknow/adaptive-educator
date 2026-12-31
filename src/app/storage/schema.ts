@@ -60,6 +60,8 @@ export const preferencesSchema = z.strictObject({
   sound: z._default(z.enum(['off', 'quiet', 'normal', 'loud']), 'off'),
   /** Shows what a voice says, and names sounds. */
   captions: z._default(z.boolean(), true),
+  /** Shows the room around the things of a lab. Off leaves a plain wall. */
+  background: z._default(z.boolean(), true),
   /** How the page about fields and industries lays them out. */
   fieldsAs: z._default(z.enum(['map', 'list']), 'map'),
   /** Picked by an adult, for their working years. Null is "not given". docs/privacy.md, P13. */

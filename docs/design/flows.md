@@ -178,7 +178,7 @@ On the page of one course:
 
 ### 8. Lesson
 
-Route: `lesson`. The scene is on top and the reading panel below it on a phone, side by side on a wide screen. Text never floats over the scene.
+Route: `lesson`. The scene is on top and the reading panel below it on a phone, side by side on a wide screen. Text does not float over the scene, except for what a study model is doing while it runs ([9](#9-lab)).
 
 - The panel works before the scene has loaded, and after it has failed.
 - Two misses bring a different way in: build it, hear it, or see a worked example. More misses bring an easier question with a hint, then a worked example, then a lesson to go back to ([rules](../adaptive/lessons.md)).
@@ -194,6 +194,8 @@ Route: `lesson`. The scene is on top and the reading panel below it on a phone, 
 Route: `lab`. The scene gets the most room. One step is shown at a time, with a tool tray. Moves work in two taps, tool then target, so nothing needs dragging or fast reflexes.
 
 - Actions opens a list of every possible move. It is the keyboard, switch and screen reader route, and it drives the flat view.
+- **The words over the scene (#1694).** The step, what just happened and what the lab says about the last try stand in the top left corner of the 3D view, so that nobody has to look away from the model. On a small screen they stand below the picture. While a study model runs, they say which step of its process it is at. The panel has the same words in full, so screen readers skip these.
+- **Hide background (#1694)** takes the room away and leaves the things of this station in front of a plain wall. The choice is remembered, and it is in the settings too. It changes only the picture: the list of actions and the lab stay as they are.
 - An unsafe step pauses the scene, says what would happen in real life, and lets the learner fix it.
 - Time is shown and stored. It does not lower the score, because rushing is unsafe in a shop.
 
