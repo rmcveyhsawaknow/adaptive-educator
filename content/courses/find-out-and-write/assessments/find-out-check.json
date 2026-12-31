@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "find-out-check",
-  "minutes": 35,
+  "minutes": 45,
   "title": "Show what you can do",
-  "summary": "Thirty-three questions about research, reports, opinions, stories, and repairs.",
+  "summary": "Forty-three questions about research, reports, opinions, stories, and repairs.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -154,6 +154,37 @@
       "difficulty": -0.1
     },
     {
+      "id": "check-sides",
+      "type": "choice",
+      "skills": ["ela.writing.small-research"],
+      "prompt": "Your question: “Should our town build a dam?” Which two smaller questions look at it from **two different sides**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“How high would the dam be?” and “How wide would the dam be at the top?”",
+          "feedback": "Both are about its size."
+        },
+        {
+          "id": "b",
+          "text": "“Who would get power from it?” and “What would happen to the fish?”"
+        },
+        {
+          "id": "c",
+          "text": "“What is a dam?” and “How do you spell it?”",
+          "feedback": "Do they help to say if the town should build one?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which two questions could lead to different answers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One looks at what the dam is good for, and the other at what it could harm.",
+      "difficulty": -0.3
+    },
+    {
       "id": "check-group",
       "type": "choice",
       "skills": ["ela.writing.notes-and-sources"],
@@ -248,6 +279,37 @@
       "explanation": "It has the title, who made the page, and where to find it.",
       "difficulty": -0.1,
       "sources": ["nasa-leap", "jpl-leap"]
+    },
+    {
+      "id": "check-own-note",
+      "type": "choice",
+      "skills": ["ela.writing.notes-and-sources"],
+      "prompt": "You sort notes for a report on snails under “What snails eat” and “When snails come out.” Where does this note go? “After the rain, I counted nine snails on our path. Before it, none.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nowhere, since it is not from a book",
+          "feedback": "You counted them. That is a fact, too."
+        },
+        {
+          "id": "b",
+          "text": "What snails eat",
+          "feedback": "Did you see them eat?"
+        },
+        {
+          "id": "c",
+          "text": "When snails come out"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the note tell about snails?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It tells that they come out after rain. What you have seen yourself can be a note.",
+      "difficulty": -0.4
     },
     {
       "id": "check-heading",
@@ -377,6 +439,68 @@
       "sources": ["nasa-leap", "jpl-leap"]
     },
     {
+      "id": "check-report-term",
+      "type": "choice",
+      "skills": ["ela.writing.report-from-evidence"],
+      "prompt": "A report tells how rain gets into the ground. Which sentence uses the **words of the subject**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wet stuff goes down into the brown stuff.",
+          "feedback": "What are their names?"
+        },
+        {
+          "id": "b",
+          "text": "The soil soaks up the rainwater."
+        },
+        {
+          "id": "c",
+          "text": "It all goes in, and then it is gone.",
+          "feedback": "What goes in, and where?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one could stand in a science book?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Soil,” “soaks up” and “rainwater” say just what is meant.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-report-picture",
+      "type": "choice",
+      "skills": ["ela.writing.report-from-evidence"],
+      "prompt": "A part of a report has the heading “How the moon seems to change its shape in a month.” What helps the reader **most**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a row of small drawings, one for each week"
+        },
+        {
+          "id": "b",
+          "text": "a photo of a rocket",
+          "feedback": "Does it show the shape of the moon?"
+        },
+        {
+          "id": "c",
+          "text": "a chart with the names of the planets",
+          "feedback": "Is the part about planets?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the heading speak about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The reader can see how the shape changes from week to week.",
+      "difficulty": -0.5
+    },
+    {
       "id": "check-opinion-start",
       "type": "choice",
       "skills": ["ela.writing.opinion-with-facts"],
@@ -472,6 +596,69 @@
       ],
       "explanation": "“First” and “For one thing” tell the reader: here comes a reason.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-reason-order",
+      "type": "order",
+      "skills": ["ela.writing.opinion-with-facts"],
+      "prompt": "Put this opinion text in order. The strongest reason comes last.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The library should open on Sundays."
+        },
+        {
+          "id": "b",
+          "text": "For one thing, many people like to read on a free day."
+        },
+        {
+          "id": "c",
+          "text": "Most important of all, some have no other day to come."
+        },
+        {
+          "id": "d",
+          "text": "Consequently, even three hours on a Sunday would help."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look at the first words of each sentence.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“For one thing” leads to the first reason, and “Most important of all” to the strongest one. “Consequently” leads to the end.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-opinion-end",
+      "type": "choice",
+      "skills": ["ela.writing.opinion-with-facts"],
+      "prompt": "A text says that dogs should be allowed at the market: they are calm on a leash, and more people would come. Which **ending** is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Another good reason is that dogs like the smell of cheese.",
+          "feedback": "That is a new reason."
+        },
+        {
+          "id": "b",
+          "text": "Dogs are animals with four legs and a tail.",
+          "feedback": "What does the writer want?"
+        },
+        {
+          "id": "c",
+          "text": "Calm dogs and more guests: the market can only win if we let them in."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one has both reasons in it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It picks up both reasons and says the opinion in new words.",
+      "difficulty": -0.4
     },
     {
       "id": "check-time",
@@ -596,6 +783,100 @@
       ],
       "explanation": "She wants someone near her, and she listens to each sound.",
       "difficulty": -0.6
+    },
+    {
+      "id": "check-story-opening",
+      "type": "choice",
+      "skills": ["ela.writing.story-with-pace"],
+      "prompt": "Which **opening** tells who is there, where they are, and what is going on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What a day that was, and what a great surprise it was for us all!",
+          "feedback": "Whose day? What happened?"
+        },
+        {
+          "id": "b",
+          "text": "Rosa and I stood on the pier, and our boat was leaving without us."
+        },
+        {
+          "id": "c",
+          "text": "Boats leave from the pier at nine, at noon and at six.",
+          "feedback": "Is anyone there?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who? Where? What?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You meet Rosa and the one who says “I.” They are on a pier, and they have a problem.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-events",
+      "type": "order",
+      "skills": ["ela.writing.story-with-pace"],
+      "prompt": "Each event leads to the next. Put them in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "A strong wind breaks the window."
+        },
+        {
+          "id": "b",
+          "text": "So Papa puts a board over the hole."
+        },
+        {
+          "id": "c",
+          "text": "Now it is dark, and nobody sees the cat on the stairs."
+        },
+        {
+          "id": "d",
+          "text": "Papa steps on her tail, and she jumps into the soup."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Why is it dark?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The wind leads to the board, the board to the dark, and the dark to the cat.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-sensory",
+      "type": "choice",
+      "skills": ["ela.writing.story-with-pace"],
+      "prompt": "Which sentence lets you **feel** the beach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The beach was really great.",
+          "feedback": "What was it like on your skin?"
+        },
+        {
+          "id": "b",
+          "text": "The beach is two miles long.",
+          "feedback": "That is a fact. Can you feel it?"
+        },
+        {
+          "id": "c",
+          "text": "Hot sand burned under my feet."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What could you feel with your eyes closed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Hot” and “burned” are words for the skin.",
+      "difficulty": -0.4
     },
     {
       "id": "check-list",
@@ -906,6 +1187,38 @@
       ],
       "explanation": "The marks go around the words of the report. The comma comes before them.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-short-title",
+      "type": "choice",
+      "skills": ["ela.language.quotes-and-capitals"],
+      "prompt": "Omar sang a **song** with the title The Last Train Home. Which one is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Omar sang “The Last Train Home.”"
+        },
+        {
+          "id": "b",
+          "text": "Omar sang “the last Train home.”",
+          "feedback": "Look at the capital letters."
+        },
+        {
+          "id": "c",
+          "text": "Omar sang The Last Train Home.",
+          "feedback": "What shows that it is the title of a song?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is a song a short thing or a long one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A song is short, so its title goes in quotation marks. The first, the last and the important words have a capital letter.",
+      "sources": ["ccss-l5"],
+      "difficulty": -0.4
     },
     {
       "id": "check-ending-spell",

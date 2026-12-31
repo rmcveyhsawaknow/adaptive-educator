@@ -5,7 +5,7 @@
   "summary": "Plan, revise and edit what you write.",
   "skills": ["ela.writing.revise"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -198,6 +198,118 @@
           "difficulty": -0.1
         }
       ]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Plan",
+      "item": {
+        "id": "plan-market",
+        "type": "multi",
+        "skills": ["ela.writing.revise"],
+        "prompt": "You will write about **how our market works**. Which notes go into your plan? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Farmers come at five and set up tables"
+          },
+          {
+            "id": "b",
+            "text": "My cousin is tall",
+            "feedback": "Does it tell how the market works?"
+          },
+          {
+            "id": "c",
+            "text": "At noon, what is left is sold for half the price"
+          },
+          {
+            "id": "d",
+            "text": "I had a cold last week",
+            "feedback": "That is about you, not about the market."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "What does the reader want to know about the market?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both notes tell what happens at the market.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-fix-text",
+      "type": "check",
+      "title": "Make it better",
+      "item": {
+        "id": "fix-camp",
+        "type": "choice",
+        "skills": ["ela.writing.revise"],
+        "prompt": "“We put up the tent. It was a thing. The rain came. My sister likes tea.” Which one has been **revised** best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "We put up the tent! It was a thing! The rain came!",
+            "feedback": "Only the marks are new. Do you know more now?"
+          },
+          {
+            "id": "b",
+            "text": "We put up the tent. It was a nice thing. The rain came. My sister likes green tea.",
+            "feedback": "Do you need the tea?"
+          },
+          {
+            "id": "c",
+            "text": "We put up the tent. It was hard, since one pole was bent. Just then, the rain came."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one answers a question that you had?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The writer explained “a thing,” took out the tea, and added when the rain came.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "try-edit",
+      "type": "check",
+      "title": "Now edit",
+      "item": {
+        "id": "edit-camp",
+        "type": "choice",
+        "skills": ["ela.writing.revise"],
+        "prompt": "Now **edit**. Which one has no mistakes left?",
+        "options": [
+          {
+            "id": "a",
+            "text": "on monday we saw a fox.",
+            "feedback": "Look at the first letter, and at the day."
+          },
+          {
+            "id": "b",
+            "text": "On Monday, we saw a fox."
+          },
+          {
+            "id": "c",
+            "text": "On monday, we saw a fox",
+            "feedback": "Look at the day, and at the end."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Check: capital letters, commas, end marks.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It has a capital letter at the start and in “Monday,” and a period at the end.",
+        "difficulty": -0.7
+      }
     },
     {
       "id": "why",

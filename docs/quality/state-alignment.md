@@ -93,11 +93,14 @@ Only these kinds may use a helper task:
 | -------------------------------------------------------------------------------------- | -------------------------------------------- |
 | Speaking and listening to other people                                                 | `SL.*.1`, `SL.*.4`, `SL.*.6`                 |
 | A text of the learner's own that is longer than an answer, with planning and revising  | `W.*.1` to `W.*.6`, `W.*.10`                 |
+| A short research project of the learner's own, with notes from two or more sources       | `W.*.7`, `W.*.8`, from grade 3               |
 | Reading aloud                                                                          | `RF.*.4`                                     |
 | Making or trying something with real materials, where the doing itself is the standard | `NGSS` engineering design with a built model |
 | Working or deciding together, or acting in a community                                 | `D4.6` to `D4.8`                             |
 
 A standard that the app can test itself may not use one. "It would be easier" is no reason. When only a part of a standard needs a person, the app tests the rest, and the helper task holds only that part.
+
+In a research project the app tests what it can: finding facts in a source, sorting notes, judging whether a source can be trusted, naming the source, and telling the learner's own words from copied ones. The helper sees only the finished project: it answers the question, it uses facts from as many sources as the standard asks for, and each source is named. The learner gets the sources in the course or from the helper, so nobody has to search the web.
 
 A helper task must have:
 

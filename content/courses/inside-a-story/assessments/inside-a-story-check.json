@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "inside-a-story-check",
-  "minutes": 25,
+  "minutes": 28,
   "title": "Show what you can do",
-  "summary": "Twenty-one questions on characters, hints, themes, word pictures, poems, plays and narrators.",
+  "summary": "Twenty-four questions on characters, hints, themes, word pictures, poems, plays and narrators.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -142,6 +142,37 @@
       ],
       "explanation": "He will not say that he is lost. So nobody asks the way, and they walk in a circle.",
       "difficulty": -0.8
+    },
+    {
+      "id": "check-cause-chain",
+      "type": "choice",
+      "skills": ["ela.literature.characters"],
+      "prompt": "“Bela always wants to be first. The elevator door was already closing, but she did not wait for the next one. The door shut on her bag.” Why does the door shut on her bag?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The elevator is old, and its door is broken.",
+          "feedback": "Does the story say so?"
+        },
+        {
+          "id": "b",
+          "text": "She is in too much of a hurry."
+        },
+        {
+          "id": "c",
+          "text": "Someone behind her pushed her in.",
+          "feedback": "Who else is in the story?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is Bela like?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Bela wants to be first. So she does not wait, and the door catches her bag.",
+      "difficulty": -1.3
     },
     {
       "id": "check-yusuf",
@@ -395,6 +426,69 @@
       "explanation": "The fox does not know how the grapes taste. It only says so to feel better. People do that too.",
       "difficulty": -0.1,
       "sources": ["dict-fox"]
+    },
+    {
+      "id": "check-summary-build",
+      "type": "order",
+      "skills": ["ela.literature.theme"],
+      "prompt": "“Mina found a wallet on the bus. She could have bought the shoes in the window. She took it to the driver. The next day, an old man thanked her with tears in his eyes.” Build a summary. Put it in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Mina finds a wallet."
+        },
+        {
+          "id": "b",
+          "text": "She thinks of what she could buy."
+        },
+        {
+          "id": "c",
+          "text": "But she hands it in."
+        },
+        {
+          "id": "d",
+          "text": "The owner is very thankful."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Go from the start to the end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Who and what, what makes it hard, what she does, how it ends.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-poem-theme",
+      "type": "choice",
+      "skills": ["ela.literature.theme"],
+      "prompt": "I built my tower fast and high.\\\nIt leaned, it fell, I don’t know why.\n\nI built again, one stone, then two.\\\nIt took all day. It stands there, too.\n\nWhat does the poem **teach**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stones are better than wood.",
+          "feedback": "Does the poem name wood?"
+        },
+        {
+          "id": "b",
+          "text": "High towers always fall.",
+          "feedback": "The second one still stands."
+        },
+        {
+          "id": "c",
+          "text": "Good work needs time."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was different the second time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The fast tower falls. The slow one stands.",
+      "difficulty": -0.4
     },
     {
       "id": "check-simile",

@@ -1,0 +1,240 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-the-chart-says",
+  "title": "What the chart says",
+  "summary": "Find the main idea in a picture, a chart and numbers, and put it together with what you hear.",
+  "skills": ["ela.speaking.heard-main-ideas"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Some of it is on the wall",
+      "body": "Aroha gives a talk. Behind her hangs a chart. She does not read it out loud. If you only listen, what do you miss?"
+    },
+    {
+      "id": "chart",
+      "type": "image",
+      "title": "A chart tells something, too",
+      "image": {
+        "src": "media/kea-listeners.svg",
+        "alt": "Bar chart, Listeners of Radio Kea. March 20, April 40, May 60, June 120."
+      },
+      "body": "Ask the same questions as for a talk. What is it about? Read the title. What is the main point? Look at the bars as a whole: **Radio Kea gets more listeners each month.** Which facts back this up? Read the numbers: 20, 40, 60, 120. (We made up the numbers.)"
+    },
+    {
+      "id": "talk",
+      "type": "narrated",
+      "title": "Listen: Aroha’s talk",
+      "transcript": "In March, almost nobody listened to us. Then we began to play music from our own school band. More people came. And in June, the whole school heard our show from the football game. So we will do more shows from outside."
+    },
+    {
+      "id": "join",
+      "type": "text",
+      "title": "Put them together",
+      "body": "The chart tells **how many**. The talk tells **why**. Only both together tell the whole story.\n\nWhen you **sum up**, take the main points from each: “Radio Kea has more listeners each month. The band helped, and the show from the game helped most. So they will do more shows from outside.”"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What does the chart tell you that Aroha did not say?",
+      "work": [
+        "She says: “In June, the whole school heard our show.”",
+        "Look at the bars for May and June.",
+        "60 and 120: that is two times as many."
+      ],
+      "answer": "“From May to June, the number of listeners doubled.”"
+    },
+    {
+      "id": "try-chart",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "chart-main",
+        "type": "choice",
+        "skills": ["ela.speaking.heard-main-ideas"],
+        "prompt": "What is the **main idea** of this chart?",
+        "image": {
+          "src": "media/kea-listeners.svg",
+          "alt": "Bar chart, Listeners of Radio Kea. March 20, April 40, May 60, June 120."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "In May, there were 60 listeners.",
+            "feedback": "That is one fact. Look at all four bars."
+          },
+          {
+            "id": "b",
+            "text": "More people listened each month."
+          },
+          {
+            "id": "c",
+            "text": "Radio Kea is on the air each Friday.",
+            "feedback": "Can you see that in the chart?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do the four bars show together?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each bar is taller than the one before.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "chart-fact",
+          "type": "choice",
+          "skills": ["ela.speaking.heard-main-ideas"],
+          "prompt": "How many listeners were there in April?",
+          "image": {
+            "src": "media/kea-listeners.svg",
+            "alt": "Bar chart, Listeners of Radio Kea. March 20, April 40, May 60, June 120."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "20",
+              "feedback": "That is the number for March."
+            },
+            {
+              "id": "b",
+              "text": "40"
+            },
+            {
+              "id": "c",
+              "text": "60",
+              "feedback": "That is the number for May."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Find the word “April” first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Find “April” and read the number on top of the bar.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "chart-true",
+          "type": "choice",
+          "skills": ["ela.speaking.heard-main-ideas"],
+          "prompt": "Ben sums up the chart: “Each month, 20 more people listened.” Is that true?",
+          "image": {
+            "src": "media/kea-listeners.svg",
+            "alt": "Bar chart, Listeners of Radio Kea. March 20, April 40, May 60, June 120."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, since each bar is taller.",
+              "feedback": "How much taller is the last one?"
+            },
+            {
+              "id": "b",
+              "text": "No, since the number went down in May.",
+              "feedback": "40 in April, 60 in May. Is that down?"
+            },
+            {
+              "id": "c",
+              "text": "No, since it went up by 60 in June."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Check each step, from one bar to the next.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From March to May, it is 20 more each time. But from 60 to 120, it is 60 more.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "try-both",
+      "type": "check",
+      "title": "Talk or chart?",
+      "item": {
+        "id": "talk-or-chart",
+        "type": "match",
+        "skills": ["ela.speaking.heard-main-ideas"],
+        "prompt": "Where did you learn it: from the chart, from the talk, or from both?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "120 people listened in June.",
+            "right": "only the chart"
+          },
+          {
+            "id": "b",
+            "left": "The school band played.",
+            "right": "only the talk"
+          },
+          {
+            "id": "c",
+            "left": "There were more listeners in June than in March.",
+            "right": "the chart and the talk"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Did Aroha say a number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The exact number stands in the chart. The band is in the talk. Both show that there are more listeners.",
+        "difficulty": -0.4
+      }
+    },
+    {
+      "id": "try-summary",
+      "type": "check",
+      "title": "Sum up both",
+      "item": {
+        "id": "sum-kea",
+        "type": "choice",
+        "skills": ["ela.speaking.heard-main-ideas"],
+        "prompt": "Which one sums up the talk **and** the chart best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "In March there were 20 listeners, in April 40, in May 60, and in June 120.",
+            "feedback": "Those are all the numbers. What do they mean, and why did it happen?"
+          },
+          {
+            "id": "b",
+            "text": "The band is good, and football is fun to listen to.",
+            "feedback": "Is that a main point of the chart?"
+          },
+          {
+            "id": "c",
+            "text": "The number of listeners grew from month to month, thanks to the band and the show from the game."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "You need how many **and** why.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The number comes from the chart, and the reasons come from the talk.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: is the speaker right?"
+    }
+  ]
+}

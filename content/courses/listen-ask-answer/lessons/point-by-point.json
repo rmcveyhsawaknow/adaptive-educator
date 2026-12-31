@@ -1,0 +1,260 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "point-by-point",
+  "title": "Point by point",
+  "summary": "Sum up what a speaker says, link each point to its reason, and ask and answer questions.",
+  "skills": ["ela.speaking.heard-reasons"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three points in one minute",
+      "body": "Some speakers want more than one thing. How do you keep track of what they say, and of why they say it?"
+    },
+    {
+      "id": "talk",
+      "type": "narrated",
+      "title": "Listen: Mr. Tane’s plan",
+      "transcript": "I want two things for our pool. First, it should open at seven. Forty people wrote to me that they start work at eight. Second, it needs a new roof. The old one drips, and last week a swim class had to stop. And I would like a slide. That would be just wonderful. We made up this talk."
+    },
+    {
+      "id": "chart",
+      "type": "text",
+      "title": "Make a small table",
+      "body": "Write each point on the left. Write next to it what backs it up.\n\n- **Open at seven:** forty people wrote that they start work at eight.\n\n- **A new roof:** the old one drips, and a class had to stop.\n\n- **A slide:** nothing. “Wonderful” only says that he likes it.\n\nThen say it in one or two sentences, with the reasons: “Mr. Tane wants the pool to open early, since forty people asked for it. He also wants…”"
+    },
+    {
+      "id": "ask",
+      "type": "text",
+      "title": "Ask, and answer with detail",
+      "body": "Ask about what is missing: “How much is a new roof?”\n\nIf someone asks **you**, do not just say yes or no. Say it in a whole sentence, and add a detail from the talk: “Yes, the roof drips. Last week, a class had to stop because of it.”"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Someone missed the talk and asks you: “Why does he want to open so early?”",
+      "work": [
+        "Find the point: open at seven.",
+        "Find what backs it up: forty people wrote to him.",
+        "Say both in a whole sentence."
+      ],
+      "answer": "“He wants to open at seven, because forty people wrote that they start work at eight.”"
+    },
+    {
+      "id": "try-link",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "point-support",
+        "type": "match",
+        "skills": ["ela.speaking.heard-reasons"],
+        "prompt": "What did Mr. Tane say to back up each point?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "The pool should open at seven.",
+            "right": "Forty people wrote to him."
+          },
+          {
+            "id": "b",
+            "left": "It needs a new roof.",
+            "right": "A class had to stop."
+          },
+          {
+            "id": "c",
+            "left": "He would like a slide.",
+            "right": "He gave no reason that you can check."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which reason has to do with time? Which one with water?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two points are backed up by facts. The third one is only a wish.",
+        "difficulty": -0.4
+      },
+      "others": [
+        {
+          "id": "tane-point",
+          "type": "choice",
+          "skills": ["ela.speaking.heard-reasons"],
+          "prompt": "“The hall needs more light. Two people fell on the stairs.” What backs up the point?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The hall needs more light.",
+              "feedback": "That is the point."
+            },
+            {
+              "id": "b",
+              "text": "There are stairs in the hall.",
+              "feedback": "What happened there?"
+            },
+            {
+              "id": "c",
+              "text": "Two people fell on the stairs."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the speaker want? What shows why?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The point is what the speaker wants. The falls show why.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "tane-not-backed",
+          "type": "choice",
+          "skills": ["ela.speaking.heard-reasons"],
+          "prompt": "“Our town needs more trees. They give shade: under the oak, it is ten degrees cooler. They clean the air. And they make us all kinder.” Which point would you **ask** about first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Trees give shade.",
+              "feedback": "There is a number for that."
+            },
+            {
+              "id": "b",
+              "text": "Trees make us all kinder."
+            },
+            {
+              "id": "c",
+              "text": "Under the oak, it is cooler.",
+              "feedback": "You can check that with a thermometer."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one has nothing to back it up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It sounds nice, but nothing in the talk shows it.",
+          "difficulty": 0.1
+        }
+      ]
+    },
+    {
+      "id": "try-sum-points",
+      "type": "check",
+      "title": "Sum up the speaker",
+      "item": {
+        "id": "sum-tane",
+        "type": "choice",
+        "skills": ["ela.speaking.heard-reasons"],
+        "prompt": "Who sums up Mr. Tane’s talk best, with his points **and** his reasons?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“He wants the pool to open at seven, he wants a new roof, and he would like a slide. He seems to be a nice man.”",
+            "feedback": "Those are his points. What backs them up?"
+          },
+          {
+            "id": "b",
+            "text": "“Forty people start work at eight, the roof drips, and last week a swim class had to stop.”",
+            "feedback": "These are reasons. What for?"
+          },
+          {
+            "id": "c",
+            "text": "“He wants to open early for the people who work at eight, and to fix the roof, since it drips. For the slide, he gave no reason.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for each point with its “because.”",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It names each point and says how it is backed up.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "try-question",
+      "type": "check",
+      "title": "Ask him",
+      "item": {
+        "id": "ask-roof",
+        "type": "choice",
+        "skills": ["ela.speaking.heard-reasons"],
+        "prompt": "You want to **check** what Mr. Tane said about the roof. What do you ask him?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Do you like to swim, and how often do you go there?”",
+            "feedback": "Would that tell you anything about the roof?"
+          },
+          {
+            "id": "b",
+            "text": "“Where does it drip, and how often has a class had to stop?”"
+          },
+          {
+            "id": "c",
+            "text": "“Why do you want a slide, and how high should it be?”",
+            "feedback": "That is about another point."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which question is about the roof?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The answer tells you how bad the roof is.",
+        "difficulty": -0.4
+      }
+    },
+    {
+      "id": "try-detail",
+      "type": "check",
+      "title": "Answer with a detail",
+      "item": {
+        "id": "answer-detail",
+        "type": "choice",
+        "skills": ["ela.speaking.heard-reasons"],
+        "prompt": "Your friend asks you: “Did anyone ask for the early start?” Which answer helps most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Yes, someone did. I am quite sure that I heard it.”",
+            "feedback": "Your friend still does not know who, or why."
+          },
+          {
+            "id": "b",
+            "text": "“Yes, and he also said that a slide would be just wonderful.”",
+            "feedback": "Does that answer the question?"
+          },
+          {
+            "id": "c",
+            "text": "“Yes, forty people wrote to him. They start work at eight.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What would your friend like to know next?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It answers the question in a whole sentence and adds a detail from the talk.",
+        "difficulty": -0.4
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you talk with others."
+    }
+  ]
+}

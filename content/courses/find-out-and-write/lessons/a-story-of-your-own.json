@@ -1,0 +1,187 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-story-of-your-own",
+  "title": "A story of your own",
+  "summary": "You write a story with speech, senses and pace, and your helper reads it.",
+  "skills": ["ela.writing.story-with-pace"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One moment",
+      "body": "Choose one moment that you can still feel: the dive, the dark stairs, the first day. It can be true, or you can make it up."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Plan it",
+      "body": "- **Open:** who, where, and what is going on. Who tells it, *I* or a voice from outside?\n\n- **Chain:** three or four events. Each one leads to the next.\n\n- **Pace:** where do you jump over time? Where do you go slowly?\n\n- **End:** what has changed?"
+    },
+    {
+      "id": "tools",
+      "type": "text",
+      "title": "Your tools",
+      "body": "- **speech** that shows how someone feels\n\n- words for what one can **see, hear, smell, taste** or **feel**\n\n- words for **when**: *meanwhile, a moment later, that night*"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Where should this story be slow? “We hiked all day. A tree lay over the river. I walked over it.”",
+      "work": [
+        "The hike: jump over it. “By evening, we stood at the river.”",
+        "The tree: slow. What do you see, hear and feel?"
+      ],
+      "answer": "“By evening, we stood at the river. The tree was wet and thinner than my foot. Under me, the water roared. I took one step.”"
+    },
+    {
+      "id": "try-ready",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ready-slow",
+        "type": "choice",
+        "skills": ["ela.writing.story-with-pace"],
+        "prompt": "Your story: Eva waits a week for a letter. It comes. She opens it. Where do you **go slowly**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "In the week of waiting, day by day",
+            "feedback": "Would you like to read all of that?"
+          },
+          {
+            "id": "b",
+            "text": "When she tears open the letter"
+          },
+          {
+            "id": "c",
+            "text": "When she buys milk on Monday",
+            "feedback": "Does this lead to the letter?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which moment would you hold your breath for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There the reader wants to know what comes. So each small thing counts.",
+        "difficulty": -0.5
+      },
+      "others": [
+        {
+          "id": "ready-jump",
+          "type": "choice",
+          "skills": ["ela.writing.story-with-pace"],
+          "prompt": "Which words **jump over** the week?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Seven days later"
+            },
+            {
+              "id": "b",
+              "text": "At that moment",
+              "feedback": "That is right now."
+            },
+            {
+              "id": "c",
+              "text": "Then she sat down",
+              "feedback": "That is the next small step."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which words take you a week ahead?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The reader is there at once.",
+          "difficulty": -1.0
+        },
+        {
+          "id": "ready-voice",
+          "type": "choice",
+          "skills": ["ela.writing.story-with-pace"],
+          "prompt": "“I tore it open.” Now a **voice from outside** tells it. Which one is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You tore it open.",
+              "feedback": "Who is “you”?"
+            },
+            {
+              "id": "b",
+              "text": "I tore it open, and Eva did, too.",
+              "feedback": "Who is “I” now?"
+            },
+            {
+              "id": "c",
+              "text": "Eva tore it open."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who is Eva for the voice from outside?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The voice from outside says “Eva” or “she.”",
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": "own-story",
+      "title": "Your story, and your helper",
+      "type": "helper",
+      "skills": ["ela.writing.story-with-pace"],
+      "difficulty": -0.4,
+      "body": "1. Write your story. One page is enough.\n2. Read it aloud to your helper.\n3. Your helper tells you which moment they could see best, and where they got lost.\n4. Make one place slower, or one place shorter. Read it again.",
+      "minutes": 14,
+      "things": ["paper or a screen to write on"],
+      "lookFor": [
+        {
+          "id": "opening",
+          "text": "Told at the start who is there, where, and what is going on",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "chain",
+          "text": "Told events that lead from one to the next, so that the helper could follow",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "speech-shows",
+          "text": "Used speech that shows how someone feels",
+          "back": "tools",
+          "must": true
+        },
+        {
+          "id": "senses-used",
+          "text": "Used words for at least two senses",
+          "back": "tools",
+          "must": true
+        },
+        {
+          "id": "pace-used",
+          "text": "Went slowly at one moment, and jumped over time at another",
+          "back": "worked"
+        },
+        {
+          "id": "story-end",
+          "text": "Ended with something that grows out of the story",
+          "back": "plan",
+          "must": true
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "every-word-check",
-  "minutes": 22,
+  "minutes": 32,
   "title": "Show what you can do",
-  "summary": "Twenty questions about the jobs of words, about words that fit together, and about joining ideas.",
+  "summary": "Thirty-one questions about the jobs of words, about words that fit together, and about joining ideas.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -166,6 +166,73 @@
       "difficulty": -1.3
     },
     {
+      "id": "check-four-jobs",
+      "type": "match",
+      "skills": ["ela.language.word-jobs"],
+      "prompt": "“The sleepy cat quickly hides.” Match each word with its job in this sentence.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "cat",
+          "right": "names an animal"
+        },
+        {
+          "id": "b",
+          "left": "sleepy",
+          "right": "tells what kind"
+        },
+        {
+          "id": "c",
+          "left": "hides",
+          "right": "tells what someone does"
+        },
+        {
+          "id": "d",
+          "left": "quickly",
+          "right": "tells how"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Begin with what happens.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Cat” is a noun, “sleepy” an adjective, “hides” a verb and “quickly” an adverb.",
+      "difficulty": -1.0
+    },
+    {
+      "id": "check-use-abstract",
+      "type": "choice",
+      "skills": ["ela.language.word-jobs"],
+      "prompt": "“Our ___ began when we were both five years old.” Which word fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "friendly",
+          "feedback": "“Friendly” tells what someone is like. Here you need a name."
+        },
+        {
+          "id": "b",
+          "text": "friendship"
+        },
+        {
+          "id": "c",
+          "text": "friend",
+          "feedback": "Did a friend begin?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can begin and go on for years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Friendship” names what they have together. You cannot touch it, so it is an abstract noun.",
+      "difficulty": -1.0
+    },
+    {
       "id": "check-plural",
       "type": "choice",
       "skills": ["ela.language.plurals-and-tenses"],
@@ -294,6 +361,68 @@
       "difficulty": -0.8
     },
     {
+      "id": "check-ed",
+      "type": "choice",
+      "skills": ["ela.language.plurals-and-tenses"],
+      "prompt": "“Last night, the bus ___ at our door.” Which word fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "stoped",
+          "feedback": "Say it. One “p” would sound like “hoped.”"
+        },
+        {
+          "id": "b",
+          "text": "stops",
+          "feedback": "“Last night” is in the past."
+        },
+        {
+          "id": "c",
+          "text": "stopped"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is it now, or in the past?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Stop” takes a second “p” and “-ed.”",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-when",
+      "type": "match",
+      "skills": ["ela.language.plurals-and-tenses"],
+      "prompt": "Match each start with its end.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Each morning, Nia",
+          "right": "rides to school."
+        },
+        {
+          "id": "b",
+          "left": "Last Monday, Nia",
+          "right": "rode to school."
+        },
+        {
+          "id": "c",
+          "left": "Next week, Nia",
+          "right": "will ride to school."
+        }
+      ],
+      "hints": [
+        {
+          "text": "“Ride” changes in its own way in the past.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Rides” is for what she does again and again, “rode” is the past, and “will ride” is the future.",
+      "difficulty": -0.8
+    },
+    {
       "id": "check-agree",
       "type": "choice",
       "skills": ["ela.language.agree-and-compare"],
@@ -418,6 +547,99 @@
       "difficulty": -0.8
     },
     {
+      "id": "check-adverb-needed",
+      "type": "choice",
+      "skills": ["ela.language.agree-and-compare"],
+      "prompt": "“The nurse spoke ___ to the ___ child.” Which two words fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "gently, scared"
+        },
+        {
+          "id": "b",
+          "text": "gentle, scared",
+          "feedback": "How did the nurse speak? That goes with a verb."
+        },
+        {
+          "id": "c",
+          "text": "gently, scaredly",
+          "feedback": "“Child” is a noun. What kind of child?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "“Spoke” is a verb. “Child” is a noun.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Gently” tells how the nurse spoke. “Scared” tells what kind of child.",
+      "difficulty": -1.0
+    },
+    {
+      "id": "check-heavier",
+      "type": "choice",
+      "skills": ["ela.language.agree-and-compare"],
+      "prompt": "There are two bags. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The blue bag is more heavy than the red one.",
+          "feedback": "“Heavy” ends in “y.” It is like “happy.”"
+        },
+        {
+          "id": "b",
+          "text": "The blue bag is heavier than the red one."
+        },
+        {
+          "id": "c",
+          "text": "The blue bag is the heaviest than the red one.",
+          "feedback": "“Heaviest” is for three or more."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How does “happy” change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For two things, “heavy” turns into “heavier.”",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-fastest",
+      "type": "choice",
+      "skills": ["ela.language.agree-and-compare"],
+      "prompt": "Four girls swim. Nobody swims as fast as Lin. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lin swims faster of all.",
+          "feedback": "“Faster” is for two."
+        },
+        {
+          "id": "b",
+          "text": "Lin swims the most fastest of all.",
+          "feedback": "Use one way only, not both."
+        },
+        {
+          "id": "c",
+          "text": "Lin swims the fastest of all."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many girls are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For more than two, “fast” takes “-est.”",
+      "difficulty": -0.8
+    },
+    {
       "id": "check-but",
       "type": "choice",
       "skills": ["ela.language.join-ideas"],
@@ -539,6 +761,132 @@
         }
       ],
       "explanation": "The ice is the reason. “Because” shows that.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-so",
+      "type": "choice",
+      "skills": ["ela.language.join-ideas"],
+      "prompt": "“The milk was sour, ___ we did not drink it.” Which word fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "so"
+        },
+        {
+          "id": "b",
+          "text": "or",
+          "feedback": "There is no choice here."
+        },
+        {
+          "id": "c",
+          "text": "but",
+          "feedback": "Sour milk is what makes them stop. Nothing goes another way."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Why did they not drink it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“So” shows what came of it.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-build-compound",
+      "type": "order",
+      "skills": ["ela.language.join-ideas"],
+      "prompt": "Build a **compound** sentence. Put the pieces in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Ravi knocked twice,"
+        },
+        {
+          "id": "b",
+          "text": "but"
+        },
+        {
+          "id": "c",
+          "text": "nobody"
+        },
+        {
+          "id": "d",
+          "text": "came to the door."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Begin with the piece that has a comma.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two whole ideas, joined with a comma and “but.”",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-build-complex",
+      "type": "order",
+      "skills": ["ela.language.join-ideas"],
+      "prompt": "Build a **complex** sentence. Put the pieces in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "After"
+        },
+        {
+          "id": "b",
+          "text": "the bell rang,"
+        },
+        {
+          "id": "c",
+          "text": "the whole class"
+        },
+        {
+          "id": "d",
+          "text": "went home."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which joining word begins with a capital letter?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“After the bell rang” leans on the rest. It cannot stand alone.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-simple",
+      "type": "choice",
+      "skills": ["ela.language.join-ideas"],
+      "prompt": "Which sentence is **simple**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "My aunt cooks, and my uncle bakes.",
+          "feedback": "Here are two whole ideas."
+        },
+        {
+          "id": "b",
+          "text": "My aunt and my uncle cook on Sundays."
+        },
+        {
+          "id": "c",
+          "text": "My aunt cooks because she likes it.",
+          "feedback": "“Because she likes it” leans on the rest."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one has just one idea?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has two people, but only one idea.",
       "difficulty": -1.3
     },
     {
