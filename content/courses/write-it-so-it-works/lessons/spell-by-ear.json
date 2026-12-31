@@ -1,0 +1,171 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "spell-by-ear",
+  "title": "Spell what you hear",
+  "summary": "You wrote words from hearing alone, checked each one, and repaired what was wrong.",
+  "skills": ["ela.language.one-voice"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "plan-first",
+      "type": "text",
+      "title": "From the ear to the page",
+      "body": "When you choose between two spellings, you see the right one. When you write a text, you do not. So now someone reads to you, and you write. A mistake here is not bad. It shows you which words belong on your own list."
+    },
+    {
+      "id": "sample",
+      "type": "example",
+      "title": "How to find it on your own",
+      "problem": "You have written: “It was a beautyful day, and the hole class stoped at the libary.” How do you find the mistakes?",
+      "work": [
+        "Look at one word at a time, from the end to the start.",
+        "*Libary*: say it slowly. There are two *r*: li-bra-ry.",
+        "*Stoped*: one short vowel, so the *p* is doubled: stopped.",
+        "*Hole* is a real word, but the wrong one: the *whole* class.",
+        "*Beautyful*: the *y* turns into *i*: beautiful."
+      ],
+      "answer": "“It was a beautiful day, and the whole class stopped at the library.” The computer would have missed “hole.”"
+    },
+    {
+      "id": "check-spelling",
+      "type": "check",
+      "title": "Warm up",
+      "item": {
+        "id": "spot-right",
+        "type": "choice",
+        "skills": ["ela.language.one-voice"],
+        "prompt": "You need the word for “a special day or event.” Which spelling is **right**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "occassion",
+            "feedback": "How many *s* are there?"
+          },
+          {
+            "id": "b",
+            "text": "ocassion",
+            "feedback": "How many *c* are there?"
+          },
+          {
+            "id": "c",
+            "text": "occasion"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Two *c*, and then?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*Occasion* has two *c* and one *s*.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "spot-easy",
+          "type": "choice",
+          "skills": ["ela.language.one-voice"],
+          "prompt": "You need the word for “someone whom you like and trust.” Which spelling is **right**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "friend"
+            },
+            {
+              "id": "b",
+              "text": "freind",
+              "feedback": "Its end is “end.”"
+            },
+            {
+              "id": "c",
+              "text": "frend",
+              "feedback": "One letter is missing. You cannot hear it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "It has the word “end” in it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fri**end** is there to the **end**.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "spot-hard",
+          "type": "choice",
+          "skills": ["ela.language.one-voice"],
+          "prompt": "You need the word for “to have room for someone.” Which spelling is **right**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "accomodate",
+              "feedback": "It needs a double letter in two places."
+            },
+            {
+              "id": "b",
+              "text": "accommodate"
+            },
+            {
+              "id": "c",
+              "text": "acommodate",
+              "feedback": "It needs a double letter in two places."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "It has room for two pairs of letters.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "*Accommodate* has two *c* and two *m*.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "your-words",
+      "title": "Write what you hear",
+      "type": "helper",
+      "skills": ["ela.language.one-voice"],
+      "difficulty": 1,
+      "body": "1. Give the screen to your helper, and do not look at step 2. Your helper reads it to you, one sentence at a time. Write it down.\n2. **For the helper to read:** “My friend was definitely surprised. The library is separate from the school. It is necessary to stop at the beginning of the bridge. We received two different letters. Their neighbors disappeared yesterday.”\n3. Read your text backward, word by word, and repair what looks wrong.\n4. Compare it with step 2. Write each word that you missed three times, and find a trick for it.\n5. Write two sentences of your own with words that you missed or find hard.",
+      "minutes": 11,
+      "things": ["paper and a pencil", "a dictionary or a list of words"],
+      "lookFor": [
+        {
+          "id": "wrote-all",
+          "text": "Wrote all five sentences from hearing, without looking",
+          "must": true,
+          "back": "plan-first"
+        },
+        {
+          "id": "most-right",
+          "text": "Spelled at least 27 of the 32 words right, after reading the text over",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "found-own",
+          "text": "Compared the text with the list, and marked each mistake",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "own-sentences",
+          "text": "Wrote two sentences of their own in which every word is spelled right",
+          "must": true,
+          "back": "sample"
+        }
+      ],
+      "enough": 4
+    }
+  ]
+}

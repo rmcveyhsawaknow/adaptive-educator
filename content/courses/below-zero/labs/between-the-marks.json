@@ -10,10 +10,10 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 12,
+    "targetMinutes": 13,
     "passScore": 0.7
   },
-  "minutes": 12,
+  "minutes": 13,
   "title": "Between the marks",
   "summary": "Put fractions and decimals below zero on a line and on a map, and write which one is lower.",
   "skills": ["math.numbers.negative-numbers"],
@@ -21,7 +21,7 @@
   "place": {
     "bay": "desk"
   },
-  "goal": "A team looks for old pots at the bottom of a lake.\n\n1. The number line goes from −3 to 3, with four small steps in each whole. The surface of the water is 0. The rope with a red flag ends at −1 3/4 meters. Show it on the line “Red rope”. The rope with a blue flag ends at −0.5 meters. Show it on the line “Blue rope”.\n2. On the map of the lake, the boat is at (0, 0), and there is a line for each half step. Set point A, a pot, at (−3.5, 1.5). Point B, a second pot, is at (2 1/2, −1 1/2).\n3. Write with cards on the rack which rope ends lower. Begin with the number of the lower one, then lay the sign, then the other number.\n4. At night, the air has −6.5 °C on the shore and −4 °C on the boat. On the rack “Air”, write with cards that it is warmer on the boat. Begin with the number of the boat.",
+  "goal": "A team looks for old pots at the bottom of a lake.\n\n1. The number line goes from −3 to 3, with four small steps in each whole. The surface of the water is 0. The rope with a red flag ends at −1 3/4 meters. Show it on the line “Red rope”. The rope with a blue flag ends at −0.5 meters. Show it on the line “Blue rope”.\n2. On the map of the lake, the boat is at (0, 0), and there is a line for each half step. Set point A, a pot, at (−3.5, 1.5). Point B, a second pot, is at (2 1/2, −1 1/2). Point C is a third pot. To find it, reflect pot A across both axes, one after the other.\n3. Write with cards on the rack which rope ends lower. Begin with the number of the lower one, then lay the sign, then the other number.\n4. At night, the air has −6.5 °C on the shore and −4 °C on the boat. On the rack “Air”, write with cards that it is warmer on the boat. Begin with the number of the boat.",
   "materials": [
     {
       "id": "red",
@@ -56,7 +56,7 @@
         "y-from": -3,
         "y-to": 3,
         "y-step": 0.5,
-        "points": 2
+        "points": 3
       }
     },
     {
@@ -75,14 +75,16 @@
       "equipment": "word-card"
     },
     {
-      "id": "rless",
-      "name": "Sign for the ropes “<”",
-      "equipment": "word-card"
+      "id": "less",
+      "name": "Sign “<”",
+      "equipment": "word-card",
+      "quantity": 2
     },
     {
-      "id": "rmore",
-      "name": "Sign for the ropes “>”",
-      "equipment": "word-card"
+      "id": "more",
+      "name": "Sign “>”",
+      "equipment": "word-card",
+      "quantity": 2
     },
     {
       "id": "air",
@@ -98,22 +100,12 @@
       "id": "aboat",
       "name": "Card “−4”",
       "equipment": "word-card"
-    },
-    {
-      "id": "aless",
-      "name": "Sign for the air “<”",
-      "equipment": "word-card"
-    },
-    {
-      "id": "amore",
-      "name": "Sign for the air “>”",
-      "equipment": "word-card"
     }
   ],
   "stages": [
     {
       "id": "rope-stage",
-      "title": "How deep do the ropes go?",
+      "title": "Ropes, pots and signs",
       "ordered": false,
       "steps": [
         {
@@ -145,14 +137,7 @@
           },
           "hint": "0.5 is one half. How many of the four small steps are that?",
           "feedback": "0.5 is halfway from 0 to −1. That is 2 small steps, on the negative side."
-        }
-      ]
-    },
-    {
-      "id": "pot-stage",
-      "title": "Where are the pots?",
-      "ordered": true,
-      "steps": [
+        },
         {
           "id": "a-x",
           "instruction": "Pot A is at (−3.5, 1.5). Move point A left or right first.",
@@ -204,14 +189,33 @@
           },
           "hint": "Is −1 1/2 above or below zero?",
           "feedback": "−1 1/2 is below zero, halfway between −1 and −2."
-        }
-      ]
-    },
-    {
-      "id": "sign-stage",
-      "title": "Which one is lower?",
-      "ordered": false,
-      "steps": [
+        },
+        {
+          "id": "c-x",
+          "instruction": "Pot C is pot A, reflected across both axes. Move point C left or right first.",
+          "action": "set",
+          "target": "lake",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 3.5
+          },
+          "hint": "One of the two mirrors changes the sign of the first number.",
+          "feedback": "Pot A is at −3.5 across. The y-axis is the mirror that changes the sign of this number."
+        },
+        {
+          "id": "c-y",
+          "instruction": "Now move point C up or down.",
+          "action": "set",
+          "target": "lake",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": -1.5
+          },
+          "hint": "The other mirror changes the sign of the second number.",
+          "feedback": "Pot A is at 1.5 up. The x-axis is the mirror that changes the sign of this number."
+        },
         {
           "id": "write-ropes",
           "instruction": "Write with cards on the rack “Ropes” which rope ends lower. Begin with the number of the lower one.",
@@ -220,7 +224,7 @@
           "check": {
             "type": "equals",
             "property": "order",
-            "value": "rlow-rless-rhigh"
+            "value": "rlow-less-rhigh"
           },
           "hint": "Look at the two number lines. Which rope is farther from the surface?",
           "feedback": "The lower rope has the smaller number, and that comes first. The open side of the sign points to the greater number."
@@ -233,7 +237,7 @@
           "check": {
             "type": "equals",
             "property": "order",
-            "value": "aboat-amore-ashore"
+            "value": "aboat-more-ashore"
           },
           "hint": "Warmer means a greater number. Which sign has its open side at the first number?",
           "feedback": "Begin with −4, the number of the boat. It is the greater one, so the open side of the sign is on its side."
