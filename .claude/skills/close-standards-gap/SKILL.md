@@ -41,6 +41,15 @@ For each line, check that every thing the standard asks for is there for **every
 - [ ] the reason is asked where the standard says explain, justify or understand
 - [ ] the item cannot be answered by guessing from the longest option, and wrong answers get feedback that is true for them
 
+**When a person has to judge it** (a talk, a discussion, reading aloud, a longer text of the learner's own, working together): only the kinds in "Standards that need another person" of `docs/quality/state-alignment.md` may use a helper task.
+
+- [ ] everything that the app can test is tested by the app, and the helper task holds only the rest
+- [ ] it is a `helper` step at the end of a lesson of its own, written by "A task for a helper" in `docs/content/authoring.md`. See `content/courses/sample-fractions/lessons/tell-a-helper.json`
+- [ ] the three to six points together hold everything that the standard asks for and the app has not tested
+- [ ] what the standard names is marked `must`, so that a learner cannot finish without it
+
+Such a line ends as `full-helper`, which counts and is shown in its own column. Join the lines of one course in one helper lesson where one talk or text fits them all, so that a family is not asked for ten tasks.
+
 Read the course as a whole before you add to it. Keep its story, its names and its level. When you add test items, look at the pass rule again: the course must not become easier to pass.
 
 Name a standard, target or state code in `course.json` only when all boxes are ticked.
