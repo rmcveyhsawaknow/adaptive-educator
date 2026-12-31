@@ -1,8 +1,8 @@
 # Review of Equations with roots, fractions and powers
 
 - Verdict: passed
-- Fingerprint: 986a63c3bbf891c9
-- Reviewed: 2026-12-30
+- Fingerprint: 5953ae48315dadf1
+- Reviewed: 2026-12-31
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -38,3 +38,4 @@
 
 - 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). In code, each point and line of the lab was moved after every step, also the given ones, and the lab no longer ends with a wrong graph. My first review had not moved the given points. The lab looks at the graphs “Zeros” and “Circle” again. Three small changes of wording are right. The lab was played to 100% in 3D and in flat view.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `catch-the-false-answer`, cards go to a fence, a paper basket and scales. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. New: sketch-with-few-points (lab), sketch-and-prove (test, 11). Taught, practiced by every learner and tested: HSA.SSE.A.1.b, HSA.SSE.B.4, HSA.APR.B.2, B.3, HSF.IF.C.7.c, HSF.IF.C.7.d, HSF.BF.B.4.a, HSN.RN.B.3, HSF.TF.C.8. The review asked for the true path of the curve in the lab: it already falls when it passes point D. This is done. Every new and changed step was read, every number, answer and reply was worked out again, and new sources and pictures were opened. The changed lessons, labs and tests were played in flat view with the keyboard on a desktop, the new ones in 3D, too.

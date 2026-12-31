@@ -1,8 +1,8 @@
 # Review of Proof and triangles
 
 - Verdict: passed
-- Fingerprint: 8812337adda61068
-- Reviewed: 2026-12-30
+- Fingerprint: 2d2a06c206a815ec
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), the points of [#1105](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105). Every change was read, every new number was worked out again, and every new source was opened. The lesson “A famous proof” is new. The changed lessons and the test were played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105#issuecomment-8201747725).
 - 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. One feedback in the test names the area of the triangle rightly now. The test was played again in 3D and in flat view.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `how-tall-is-the-tower`, cards go to three models, two pairs of triangles and foggy hills. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. New: prove-with-ratios (new lesson), say-why (test, 12). Taught, practiced by every learner and tested: HSG.CO.C.9, HSG.CO.C.10, HSG.SRT.B.4, HSG.SRT.C.7, HSG.SRT.C.8. The review asked for one right order in the proof about the perpendicular bisector, and for wrong options that are as long as the right one, which was the longest in 10 of 11. Both are done. Every new and changed step was read, every number, answer and reply was worked out again, and new sources and pictures were opened. The changed lessons, labs and tests were played in flat view with the keyboard on a desktop, the new ones in 3D, too.
