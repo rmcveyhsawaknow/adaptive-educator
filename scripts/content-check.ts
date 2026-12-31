@@ -3,6 +3,7 @@ import { needRecords } from '../src/schema/fields.ts'
 import { validateContent } from '../src/schema/validate.ts'
 import { readContentFolder } from './content-files.ts'
 import { linkProblems } from './states.ts'
+import { ownCodeProblems } from './state-codes.ts'
 import { readHosts } from './lists.ts'
 
 const hosts = readHosts()
@@ -13,6 +14,7 @@ const need = [...library.need.values()].flatMap(needRecords)
 problems.push(
   ...linkProblems(library.states, hosts.links),
   ...linkProblems(library.coverage, hosts.links, 'coverage'),
+  ...ownCodeProblems(library),
 )
 
 /** Escapes text for a GitHub Actions annotation, which shows the problem on the pull request. */

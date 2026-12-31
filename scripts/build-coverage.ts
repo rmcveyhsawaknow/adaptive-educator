@@ -19,6 +19,7 @@ import {
   type Evaluated,
   type Mark,
   type ReadLinks,
+  type Readings,
   type Subject,
 } from './state-links.ts'
 
@@ -45,6 +46,7 @@ export function coverageOfState(
   facts: Pick<StateFacts, 'standards'>,
   evaluated: readonly Evaluated[],
   read: readonly ReadLinks[] = [],
+  readings: Readings = {},
 ): Coverage | undefined {
   const subjects: Coverage['subjects'] = {}
   const used = new Set<Evaluated>()
@@ -57,7 +59,7 @@ export function coverageOfState(
     if (known?.status !== 'found') continue
 
     const marks = new Map<string, { mark: Mark; courses: Set<string> }>()
-    for (const [own, ways] of waysOf(crosswalk.id, links, read)) {
+    for (const [own, ways] of waysOf(crosswalk.id, subject, links, read, readings, reached)) {
       const mark = markOf(ways, reached)
       if (mark === undefined) continue
       const found = ways.flatMap(({ shared }) => shared.flatMap((key) => reached.get(key) ?? []))
@@ -67,7 +69,7 @@ export function coverageOfState(
 
     const title = links.documents.join('; ')
     const link = known.documents.find((document) => plain(document.title) === plain(title))?.link
-    const groups = groupsOf(links).map((group) => ({
+    const groups = groupsOf(links, readings[crosswalk.id]?.subjects[subject]).map((group) => ({
       ...group,
       found: group.own.filter((code) => marks.has(code)),
     }))
@@ -129,24 +131,40 @@ export function evaluatedCourses(all = false): Evaluated[] {
 }
 
 export const readLinks = (): ReadLinks[] =>
-  readdirSync(join(FOLDER, 'read')).map((file) => json(join(FOLDER, 'read', file)))
+  readdirSync(join(FOLDER, 'read'))
+    .filter((file) => /^(k-2|3-5|6-8|9-12|trades)\.json$/.test(file))
+    .map((file) => json(join(FOLDER, 'read', file)))
 
-export const coverageFor = (state: StateCode, evaluated: readonly Evaluated[], read = readLinks()) =>
+/** What was read for the ledger, by state. */
+export function stateReadings(): Readings {
+  const folder = join(FOLDER, 'read/states')
+  if (!existsSync(folder)) return {}
+  return Object.fromEntries(readdirSync(folder).map((file) => [file.slice(0, 2), json(join(folder, file))]))
+}
+
+export const coverageFor = (
+  state: StateCode,
+  evaluated: readonly Evaluated[],
+  read = readLinks(),
+  readings = stateReadings(),
+) =>
   coverageOfState(
     json(join(FOLDER, `crosswalk/${state}.json`)),
     json(join(ROOT, `content/standards/states/${state}.json`)),
     evaluated,
     read,
+    readings,
   )
 
 if (import.meta.main) {
   const evaluated = evaluatedCourses()
   const read = readLinks()
+  const readings = stateReadings()
   let count = 0
   mkdirSync(OUT, { recursive: true })
   for (const state of Object.keys(STATES) as StateCode[]) {
     const path = join(OUT, `${state}.json`)
-    const coverage = coverageFor(state, evaluated, read)
+    const coverage = coverageFor(state, evaluated, read, readings)
     if (coverage) {
       writeFileSync(path, await format(JSON.stringify(coverage), { parser: 'json', printWidth: 108 }))
       count++

@@ -15,6 +15,34 @@ export interface ReadLinks {
   >
 }
 
+/**
+ * What two readers and a lead found for one standard of a state. `same`: these shared standards and targets together
+ * ask for what the state asks. `part`: they ask for some of it, and `adds` says what the state wants besides.
+ * `only`: nothing of ours fits, and it says what the state asks for. All in our own words.
+ */
+export type Reading = { same: string[] } | { part: string[]; adds: string } | { only: string }
+/** One file in docs/quality/state-alignment/read/states/. */
+export interface StateReadings {
+  id: StateCode
+  read: string
+  by: 'ai' | 'person'
+  subjects: Partial<Record<Subject, Record<string, Reading>>>
+}
+export type Readings = Partial<Record<StateCode, StateReadings>>
+
+/** The framework id for the own standards of a state. */
+export const stateFramework = (state: StateCode, subject: Subject) => `state.${state}.${subject}`
+/** The framework id of our own learning targets (content/standards/targets/). */
+export const TARGET = 'target'
+
+/** The set that a code in a reading belongs to. The four shared sets write their codes in different ways. */
+export function frameworkOf(code: string): string {
+  if (code.includes('/')) return TARGET
+  if (/^D\d(\.|$)/.test(code)) return 'c3'
+  if (/^(K|\d|K-2|3-5|MS|HS)-(PS|LS|ESS|ETS)\d/.test(code)) return 'ngss'
+  return /^(RL|RI|RF|W|SL|L|RH|RST|WHST|CCRA)\./.test(code) ? 'ccss-ela' : 'ccss-math'
+}
+
 /** One evaluated course, as far as the counts need it. */
 export interface Evaluated {
   course: string
@@ -66,11 +94,17 @@ export interface Way {
   shared: string[]
 }
 
-/** All links of one subject, by the state's own code. The script wins where both have a link. */
+/**
+ * All links of one subject, by the state's own code. Where a standard was read for the ledger, only that counts.
+ * Elsewhere the script wins over an older reading. An evaluation against the state's own standard is always a way.
+ */
 export function waysOf(
   state: StateCode,
+  subject: Subject,
   links: SubjectLinks,
   read: readonly ReadLinks[],
+  readings: Readings = {},
+  reached: ReachedBy = new Map(),
 ): Map<string, Way[]> {
   const ways = new Map<string, Way[]>()
   const add = (level: 'same' | 'part', code: string, codes: readonly string[]) => {
@@ -85,6 +119,18 @@ export function waysOf(
       if (seen.has(code)) continue
       seen.add(code)
       if (level !== 'none') add(level, code, codes)
+    }
+  for (const [own, reading] of Object.entries(readings[state]?.subjects[subject] ?? {})) {
+    const level = 'same' in reading ? 'same' : 'part'
+    const codes = 'same' in reading ? reading.same : 'part' in reading ? reading.part : []
+    if (codes.length === 0) ways.delete(own)
+    else ways.set(own, [{ level, shared: codes.map((code) => keyOf(frameworkOf(code), code)) }])
+  }
+  const direct = `${stateFramework(state, subject)} `
+  for (const key of reached.keys())
+    if (key.startsWith(direct)) {
+      const own = key.slice(direct.length)
+      ways.set(own, [...(ways.get(own) ?? []), { level: 'same', shared: [key] }])
     }
   return ways
 }
@@ -111,11 +157,16 @@ export interface GradeGroup {
   own: string[]
   repeated: string[]
 }
-export function groupsOf(links: SubjectLinks): GradeGroup[] {
+/** A code that stands for several standards is no longer unclear once a reader said what all of them ask. */
+export function groupsOf(links: SubjectLinks, read: Readonly<Record<string, Reading>> = {}): GradeGroup[] {
   const placed = new Set<string>()
   return Object.entries(links.standards).map(([key, { codes, repeated = [] }]) => {
     const own = codes.filter((code) => !placed.has(code))
     own.forEach((code) => placed.add(code))
-    return { grades: key === '9-12' ? [9, 10, 11, 12] : key.split(',').map(Number), own, repeated }
+    return {
+      grades: key === '9-12' ? [9, 10, 11, 12] : key.split(',').map(Number),
+      own,
+      repeated: repeated.filter((code) => !Object.hasOwn(read, code)),
+    }
   })
 }

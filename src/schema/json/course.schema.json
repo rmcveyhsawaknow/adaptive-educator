@@ -16,12 +16,12 @@
     "skills": { "$ref": "#/definitions/__schema21" },
     "prerequisites": { "$ref": "#/definitions/__schema23" },
     "standards": { "$ref": "#/definitions/__schema25" },
-    "modalities": { "$ref": "#/definitions/__schema27" },
-    "minutes": { "$ref": "#/definitions/__schema29" },
-    "sources": { "$ref": "#/definitions/__schema30" },
-    "units": { "$ref": "#/definitions/__schema37" },
-    "model": { "$ref": "#/definitions/__schema40" },
-    "modelReason": { "$ref": "#/definitions/__schema41" }
+    "modalities": { "$ref": "#/definitions/__schema28" },
+    "minutes": { "$ref": "#/definitions/__schema30" },
+    "sources": { "$ref": "#/definitions/__schema31" },
+    "units": { "$ref": "#/definitions/__schema38" },
+    "model": { "$ref": "#/definitions/__schema41" },
+    "modelReason": { "$ref": "#/definitions/__schema42" }
   },
   "required": [
     "id",
@@ -169,12 +169,12 @@
       "type": "object",
       "properties": {
         "framework": {
-          "description": "Standards framework, for example \"ccss-math\" or \"ngss\"",
-          "allOf": [{ "$ref": "#/definitions/__schema2" }]
+          "anyOf": [{ "$ref": "#/definitions/__schema2" }, { "$ref": "#/definitions/__schema27" }],
+          "description": "Standards framework, for example \"ccss-math\" or \"ngss\". \"target\" for our own learning targets, and \"state.tx.math\" for a standard that only one state asks for"
         },
         "code": {
           "type": "string",
-          "maxLength": 60,
+          "maxLength": 80,
           "allOf": [
             { "type": "string", "pattern": "^[^\\r\\n]*$" },
             { "type": "string", "pattern": "^\\S(.*\\S)?$" }
@@ -185,47 +185,48 @@
       "required": ["framework", "code"],
       "additionalProperties": false
     },
-    "__schema27": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema28" } },
-    "__schema28": { "type": "string", "enum": ["read", "watch", "listen", "interact", "hands-on"] },
-    "__schema29": {
+    "__schema27": { "type": "string", "pattern": "^state\\.[a-z]{2}\\.(math|ela|science|social-studies)$" },
+    "__schema28": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema29" } },
+    "__schema29": { "type": "string", "enum": ["read", "watch", "listen", "interact", "hands-on"] },
+    "__schema30": {
       "type": "integer",
       "minimum": 1,
       "maximum": 9007199254740991,
       "description": "Total of all lessons, labs and assessments"
     },
-    "__schema30": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema31" } },
-    "__schema31": {
+    "__schema31": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema32" } },
+    "__schema32": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema2" },
         "title": { "$ref": "#/definitions/__schema4" },
         "publisher": { "$ref": "#/definitions/__schema4" },
-        "url": { "$ref": "#/definitions/__schema32" },
-        "accessed": { "$ref": "#/definitions/__schema33" },
-        "use": { "$ref": "#/definitions/__schema34" },
-        "license": { "$ref": "#/definitions/__schema35" }
+        "url": { "$ref": "#/definitions/__schema33" },
+        "accessed": { "$ref": "#/definitions/__schema34" },
+        "use": { "$ref": "#/definitions/__schema35" },
+        "license": { "$ref": "#/definitions/__schema36" }
       },
       "required": ["id", "title", "publisher", "url", "accessed", "use"],
       "additionalProperties": false
     },
-    "__schema32": { "type": "string", "format": "uri" },
-    "__schema33": {
+    "__schema33": { "type": "string", "format": "uri" },
+    "__schema34": {
       "type": "string",
       "format": "date",
       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
     },
-    "__schema34": {
+    "__schema35": {
       "type": "string",
       "enum": ["reference", "adapted"],
       "description": "\"reference\" for facts checked against it, \"adapted\" when its text or media is reused"
     },
-    "__schema35": {
+    "__schema36": {
       "description": "Required when use is \"adapted\". Only these licenses are accepted",
-      "allOf": [{ "$ref": "#/definitions/__schema36" }]
+      "allOf": [{ "$ref": "#/definitions/__schema37" }]
     },
-    "__schema36": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] },
-    "__schema37": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema38" } },
-    "__schema38": {
+    "__schema37": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] },
+    "__schema38": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema39" } },
+    "__schema39": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema2" },
@@ -234,14 +235,14 @@
         "activities": {
           "minItems": 1,
           "type": "array",
-          "items": { "$ref": "#/definitions/__schema39" },
+          "items": { "$ref": "#/definitions/__schema40" },
           "description": "In the order the learner does them"
         }
       },
       "required": ["id", "title", "summary", "activities"],
       "additionalProperties": false
     },
-    "__schema39": {
+    "__schema40": {
       "type": "object",
       "properties": {
         "type": { "type": "string", "enum": ["lesson", "lab", "assessment"] },
@@ -250,11 +251,11 @@
       "required": ["type", "id"],
       "additionalProperties": false
     },
-    "__schema40": {
+    "__schema41": {
       "description": "The study model of the main subject, a file in models/. \"none\" when no model would help",
       "allOf": [{ "$ref": "#/definitions/__schema2" }]
     },
-    "__schema41": {
+    "__schema42": {
       "description": "Why the course has no study model. Only with \"none\"",
       "allOf": [{ "$ref": "#/definitions/__schema5" }]
     }

@@ -19,7 +19,7 @@ import type { Coverage } from '../src/schema/coverage.ts'
 import { STATE_SUBJECTS, STATES, type StateCode, type StateSubject } from '../src/schema/state-names.ts'
 import type { StateFacts } from '../src/schema/states.ts'
 import { MAIN_SUBJECTS, middle, sum, within } from './alignment.ts'
-import { coverageFor, evaluatedCourses, readLinks } from './build-coverage.ts'
+import { coverageFor, evaluatedCourses, readLinks, stateReadings } from './build-coverage.ts'
 import { writeLedger } from './standards-gaps.ts'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -86,6 +86,7 @@ export function countsOf(coverage: Coverage | undefined): Counts {
 function collect(): Report {
   const results = readdirSync(join(FOLDER, 'courses')).map((file) => json(join(FOLDER, 'courses', file)))
   const read = readLinks()
+  const readings = stateReadings()
   const today = evaluatedCourses()
   const all = evaluatedCourses(true)
   const current = new Set(all.map(({ course }) => course))
@@ -125,8 +126,8 @@ function collect(): Report {
       (Object.keys(STATES) as StateCode[]).map((state) => [
         state,
         {
-          today: countsOf(coverageFor(state, today, read)),
-          all: countsOf(coverageFor(state, all, read)),
+          today: countsOf(coverageFor(state, today, read, readings)),
+          all: countsOf(coverageFor(state, all, read, readings)),
           compared: results.filter(({ tests }) =>
             tests.some((test: { state: string }) => test.state === state),
           ).length,

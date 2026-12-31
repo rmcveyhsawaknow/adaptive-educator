@@ -155,6 +155,26 @@ For some subjects the linked document is not the newest one in our [state facts]
 
 For the standards that a group of courses names, a reviewer reads the links the script left open. The results are in `docs/quality/state-alignment/read/<group>.json`: for each state, set and code a level and the state's codes. Here `none` is allowed, because somebody read the state's list and found nothing that fits. A pair that is in neither place is "not checked", for example where the open data has only headings (Kansas and Maine social studies, Wisconsin science). For math and English the reader got the likeliest standards and not the whole list, so a `none` there is weaker. The script wins where both have a link.
 
+### Reading for the ledger
+
+The way to 100 percent needs an answer for every standard, and not only for those a course names ([#1516](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1516)). These answers are kept by the state's own code in `docs/quality/state-alignment/read/states/<state>.json`:
+
+| Answer                                  | Meaning                                                                                                                                                       |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `{ "same": ["4.NF.A.1", "4.NF.A.2"] }`  | These together ask for everything the state asks here. All of them have to be covered. A state that asks for less than the shared standard counts as the same |
+| `{ "part": ["4.NF.A.1"], "adds": "…" }` | These ask for some of it. `adds` says what the state wants besides                                                                                            |
+| `{ "only": "…" }`                       | Nothing of ours fits. The text says what the state asks for                                                                                                   |
+
+- The names are codes of the four shared sets, of any subject, or [targets](#our-own-targets) such as `math/double-in-the-head`.
+- `adds` and `only` are in our own words, never the text of the standard.
+- Where a standard has an answer here, only that counts, over the script and over the older readings. For a code that stands for several standards, the answer is about all of them, so it is not `repeated` any more.
+
+### Our own targets
+
+When at least two states ask for the same thing and no shared standard holds it, it gets a target in `content/standards/targets/<subject>.json`: an id, a sentence in our own words and the grades. The readings of the states point to it, so one lesson on the target closes it in all of them. Search the list before you add one.
+
+A course names a target as `{ "framework": "target", "code": "math/double-in-the-head" }`. What only one state asks for is named by the state's code: `{ "framework": "state.tx.math", "code": "111.6.b.2.A" }`. The evaluation uses the same names. `npm run content:check` refuses a code that does not exist.
+
 ### The numbers for each state
 
 `node scripts/build-coverage.ts` joins the evaluations with the links and writes `content/standards/coverage/<state>.json` for the page about the states ([fields](../content/states.md)). Run it after an evaluation is added and after a course is published. It uses only published courses whose evaluation fits the course as it is now, and no results of the trial. A code that a state uses for several standards counts as partly covered at most.

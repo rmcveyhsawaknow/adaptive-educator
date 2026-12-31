@@ -9,7 +9,7 @@ import { format } from 'prettier'
 import { AREA_NAMES } from '../src/app/screens/states/words.ts'
 import { STATES, type StateCode } from '../src/schema/state-names.ts'
 import type { Crosswalk } from './build-crosswalk.ts'
-import { evaluatedCourses, readLinks } from './build-coverage.ts'
+import { evaluatedCourses, readLinks, stateReadings } from './build-coverage.ts'
 import {
   groupsOf,
   markOfWay,
@@ -18,7 +18,9 @@ import {
   waysOf,
   type Mark,
   type ReachedBy,
+  type Reading,
   type ReadLinks,
+  type Readings,
   type Subject,
   type SubjectLinks,
   type Way,
@@ -50,8 +52,8 @@ export interface Row {
   status: Status
   /** The shared standards that cover it together, on the way with the least work left. */
   shared: string[]
-  /** The state asks for more than these. */
-  adds?: true
+  /** The state asks for more than these. In our own words once somebody has read it. */
+  adds?: true | string
   /** The reason why it left the count. */
   reason?: string
 }
@@ -98,19 +100,25 @@ export function ledgerOf(
   reached: ReachedBy,
   read: readonly ReadLinks[] = [],
   out: Out = {},
+  readings: Readings = {},
 ): Ledger {
   return Object.fromEntries(
     (Object.entries(crosswalk.subjects) as [Subject, SubjectLinks][]).map(([subject, links]) => {
-      const ways = waysOf(crosswalk.id, links, read)
+      const ways = waysOf(crosswalk.id, subject, links, read, readings, reached)
+      const readHere = readings[crosswalk.id]?.subjects[subject] ?? {}
       const reasons = out[crosswalk.id]?.[subject] ?? {}
-      const groups = groupsOf(links)
+      const groups = groupsOf(links, readHere)
         .filter(({ own }) => own.length > 0)
         .map(({ grades, own, repeated }) => ({
           grades,
           rows: own.map((code): Row => {
             const reason = Object.hasOwn(reasons, code) ? reasons[code] : undefined
             if (reason) return { code, status: 'out', shared: [], reason }
-            return rowOf(code, ways.get(code) ?? [], reached, repeated.includes(code))
+            const row = rowOf(code, ways.get(code) ?? [], reached, repeated.includes(code))
+            const reading = Object.hasOwn(readHere, code) ? readHere[code]! : ({} as Reading)
+            if ('only' in reading && row.status === 'unlinked')
+              return { ...row, status: 'state-only', adds: reading.only }
+            return 'adds' in reading && row.adds ? { ...row, adds: reading.adds } : row
           }),
         }))
       return [subject, groups]
@@ -136,9 +144,10 @@ export const STATE_CODES = Object.keys(STATES) as StateCode[]
 export function allLedgers(): { reached: ReachedBy; ledgers: Map<StateCode, Ledger> } {
   const reached = reachedBy(evaluatedCourses())
   const read = readLinks()
+  const readings = stateReadings()
   const out = outOfCount()
   const ledgers = new Map(
-    STATE_CODES.map((state) => [state, ledgerOf(crosswalkOf(state), reached, read, out)]),
+    STATE_CODES.map((state) => [state, ledgerOf(crosswalkOf(state), reached, read, out, readings)]),
   )
   return { reached, ledgers }
 }
@@ -148,7 +157,7 @@ export const wordsOf = ({ shared, adds, reason }: Row, main?: string): string =>
   reason ??
   [
     ...shared.map((key) => (main && key.startsWith(`${main} `) ? key.slice(main.length + 1) : key)),
-    ...(adds ? ['more'] : []),
+    ...(adds ? [adds === true ? 'more' : `more: ${adds}`] : []),
   ].join(' + ')
 
 /** The file of one state: its codes by grade and status, with the shared standards behind each. */
