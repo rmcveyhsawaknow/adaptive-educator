@@ -1,7 +1,7 @@
 # Review of Energy moves
 
 - Verdict: passed
-- Fingerprint: be24a7874b655b40
+- Fingerprint: 03853b24cdb5272a
 - Reviewed: 2026-12-30
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -47,3 +47,4 @@
 - 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. In the lab `hand-bath`, the amount for the third try is checked by a close look, so a wrong amount gets an answer that fits. The lab was played again in 3D and in flat view.
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. The goal of the lab `inside-an-engine` now names everything that the lab waits for: both close looks, the step, the running engine and its speed. The step that asked for a look from outside is gone, because the goal never named it. The engine has to be running at the end. A new test plays the lab with nothing but the goal. The lab was played again in 3D and in flat view.
 - 2026-12-31, [#1705](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1705), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A new lesson "Plan a heat test", a new lab "Draw the energy", a step on joining the best parts of two designs, and six new questions in the check, two of them tasks. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the check were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. The changed labs were played in 3D and in flat view, and in code with wrong cards, in another order and with settings undone. The new tasks of the check were handed in with right and wrong cards and values, and in reverse. No fault is left.
+- 2026-12-31, [#1743](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1743), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. Three new questions in the check, on a fair test with mass, on how far the same heat warms more water, and on evidence for a change of energy. The steps of the lab "Draw the energy" name their numbers. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The lab was played in 3D and in flat view, and in code with wrong cards or values, in another order and with settings undone. No fault is left.

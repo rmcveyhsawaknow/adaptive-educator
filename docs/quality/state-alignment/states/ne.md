@@ -6,29 +6,29 @@ Department of education: [Nebraska Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 221 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                | With all courses                     |
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2    | 5 + 47 of 118                        | 5 + 47 of 118                        |
-| Math           | 3-5    | 81 + 30 of 115                       | 81 + 30 of 115                       |
+| Math           | K-2    | 62 + 40 of 118, and 9 with a helper  | 62 + 40 of 118, and 9 with a helper  |
+| Math           | 3-5    | 82 + 29 of 115                       | 82 + 29 of 115                       |
 | Math           | 6-8    | 96 + 26 of 126                       | 96 + 26 of 126                       |
-| Math           | 9-12   | 44 + 71 of 141                       | 44 + 71 of 141                       |
-| English        | K-2    | 18 + 19 of 264, and 3 with a helper  | 18 + 19 of 264, and 3 with a helper  |
-| English        | 3-5    | 68 + 59 of 233, and 70 with a helper | 68 + 59 of 233, and 70 with a helper |
+| Math           | 9-12   | 48 + 67 of 141                       | 48 + 67 of 141                       |
+| English        | K-2    | 58 + 64 of 264, and 48 with a helper | 58 + 64 of 264, and 48 with a helper |
+| English        | 3-5    | 69 + 59 of 233, and 70 with a helper | 69 + 59 of 233, and 70 with a helper |
 | English        | 6-8    | 70 + 47 of 215, and 35 with a helper | 70 + 47 of 215, and 35 with a helper |
 | English        | 9-12   | 28 + 54 of 139, and 26 with a helper | 28 + 54 of 139, and 26 with a helper |
-| Science        | K-2    | 2 + 7 of 42                          | 2 + 7 of 42                          |
-| Science        | 3-5    | 29 + 17 of 58, and 3 with a helper   | 29 + 17 of 58, and 3 with a helper   |
+| Science        | K-2    | 23 + 10 of 42, and 8 with a helper   | 23 + 10 of 42, and 8 with a helper   |
+| Science        | 3-5    | 49 + 7 of 58, and 2 with a helper    | 49 + 7 of 58, and 2 with a helper    |
 | Science        | 6-8    | 64 + 13 of 77                        | 64 + 13 of 77                        |
 | Science        | 9-12   | 50 + 118 of 225                      | 50 + 118 of 225                      |
-| Social studies | K-2    | 13 + 33 of 142                       | 13 + 33 of 142                       |
-| Social studies | 3-5    | 14 + 97 of 164                       | 14 + 97 of 164                       |
+| Social studies | K-2    | 23 + 69 of 142, and 1 with a helper  | 23 + 69 of 142, and 1 with a helper  |
+| Social studies | 3-5    | 14 + 98 of 164                       | 14 + 98 of 164                       |
 | Social studies | 6-8    | 19 + 84 of 145                       | 19 + 84 of 145                       |
 | Social studies | 9-12   | 5 + 59 of 91                         | 5 + 59 of 91                         |
 | Computing      | 9-12   | 2 + 18 of 31, and 2 with a helper    | 2 + 18 of 31, and 2 with a helper    |
 
-Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Nebraska itself.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Nebraska. What they found stands in the result of each course.
 
 ## Standards
 

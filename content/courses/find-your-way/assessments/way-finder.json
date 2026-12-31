@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "way-finder",
-  "minutes": 22,
+  "minutes": 25,
   "title": "Way finder check",
-  "summary": "Eleven questions and tasks about maps, coordinates and biomes.",
+  "summary": "Thirteen questions and tasks about maps, coordinates and biomes.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -138,6 +138,76 @@
       ],
       "explanation": "$8 \\times 25{,}000 = 200{,}000$ cm. That is 2,000 m, or 2 km.",
       "difficulty": 0.3
+    },
+    {
+      "id": "check-two-scales",
+      "type": "choice",
+      "skills": ["geography.maps.directions-scale"],
+      "prompt": "You want to know on which side of a museum the bus stop is. You have a map of the country (1:2,000,000) and a map of the city (1:15,000). Which one do you take, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the map of the country, because its number is larger",
+          "feedback": "What does 1 cm stand for on this map?"
+        },
+        {
+          "id": "b",
+          "text": "the map of the city, because it shows single buildings"
+        },
+        {
+          "id": "c",
+          "text": "either one, because both show the city",
+          "feedback": "How large is the museum on each map?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "On which map is a building large enough to see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 1:15,000, 1 cm is 150 meters, so buildings and stops have room. On the map of the country, the whole city is a small spot.",
+      "difficulty": 0.3
+    },
+    {
+      "id": "check-land-map",
+      "type": "multi",
+      "skills": ["geography.maps.directions-scale"],
+      "prompt": "Look at the map of a made-up land. Which sentences are true? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The desert lies south of the grassland."
+        },
+        {
+          "id": "b",
+          "text": "The three towns lie along a river."
+        },
+        {
+          "id": "c",
+          "text": "Ana is the town in the desert.",
+          "feedback": "Find Ana. Which area is around it?"
+        },
+        {
+          "id": "d",
+          "text": "The tundra is in the west.",
+          "feedback": "Find the arrow for north. Where is the tundra?"
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "North is up. Go through the sentences one by one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The desert is below the grassland, so it is south of it. Ana, Bel and Cor all stand on the river. Ana lies in the grassland, and the tundra is in the north.",
+      "difficulty": 0.2,
+      "image": {
+        "src": "media/check-land.svg",
+        "alt": "A map of a made-up land. Tundra in the north, grassland in the middle, desert in the south. A river runs south, with the towns Ana, Bel and Cor on it."
+      }
     },
     {
       "id": "check-degrees",
