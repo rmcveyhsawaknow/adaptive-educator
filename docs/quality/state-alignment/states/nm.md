@@ -6,17 +6,17 @@ Department of education: [New Mexico Public Education Department](https://web.pe
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
 | Math           | 3-5                | 99 + 15 of 114                        | 99 + 15 of 114                        |
-| Math           | 6-8                | 99 + 27 of 126                        | 99 + 27 of 126                        |
+| Math           | 6-8                | 119 + 7 of 126                        | 119 + 7 of 126                        |
 | Math           | 9-12               | 96 + 60 of 192, and 3 with a helper   | 96 + 60 of 192, and 3 with a helper   |
 | English        | K-2                | 79 + 44 of 240, and 17 with a helper  | 79 + 44 of 240, and 17 with a helper  |
-| English        | 3-5                | 60 + 26 of 289, and 31 with a helper  | 60 + 26 of 289, and 31 with a helper  |
-| English        | 6-8                | 101 + 50 of 298, and 32 with a helper | 101 + 50 of 298, and 32 with a helper |
+| English        | 3-5                | 60 + 27 of 289, and 31 with a helper  | 60 + 27 of 289, and 31 with a helper  |
+| English        | 6-8                | 102 + 47 of 298, and 36 with a helper | 102 + 47 of 298, and 36 with a helper |
 | English        | 9-12               | 53 + 69 of 236                        | 53 + 69 of 236                        |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 8 + 24 of 34                          | 8 + 24 of 34                          |

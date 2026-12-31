@@ -6,17 +6,17 @@ Department of education: [Tennessee Department of Education](https://www.tn.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 38 + 31 of 76, and 6 with a helper    | 38 + 31 of 76, and 6 with a helper    |
 | Math           | 3-5    | 96 + 20 of 117                        | 96 + 20 of 117                        |
-| Math           | 6-8    | 100 + 29 of 129                       | 100 + 29 of 129                       |
+| Math           | 6-8    | 120 + 9 of 129                        | 120 + 9 of 129                        |
 | Math           | 9-12   | 160 + 134 of 344, and 2 with a helper | 160 + 134 of 344, and 2 with a helper |
 | English        | K-2    | 79 + 57 of 286, and 27 with a helper  | 79 + 57 of 286, and 27 with a helper  |
-| English        | 3-5    | 56 + 29 of 260, and 37 with a helper  | 56 + 29 of 260, and 37 with a helper  |
-| English        | 6-8    | 88 + 50 of 233, and 31 with a helper  | 88 + 50 of 233, and 31 with a helper  |
+| English        | 3-5    | 58 + 28 of 260, and 38 with a helper  | 58 + 28 of 260, and 38 with a helper  |
+| English        | 6-8    | 86 + 50 of 233, and 35 with a helper  | 86 + 50 of 233, and 35 with a helper  |
 | English        | 9-12   | 20 + 66 of 135                        | 20 + 66 of 135                        |
 | Science        | K-2    | 4 + 37 of 55                          | 4 + 37 of 55                          |
 | Science        | 3-5    | 9 + 43 of 59                          | 9 + 43 of 59                          |

@@ -6,17 +6,17 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                | With all courses                     |
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2    | 42 + 36 of 94, and 7 with a helper   | 42 + 36 of 94, and 7 with a helper   |
 | Math           | 3-5    | 92 + 30 of 125                       | 92 + 30 of 125                       |
-| Math           | 6-8    | 93 + 36 of 134                       | 93 + 36 of 134                       |
+| Math           | 6-8    | 113 + 16 of 134                      | 113 + 16 of 134                      |
 | Math           | 9-12   | 92 + 64 of 192, and 3 with a helper  | 92 + 64 of 192, and 3 with a helper  |
 | English        | K-2    | 74 + 49 of 224, and 11 with a helper | 74 + 49 of 224, and 11 with a helper |
-| English        | 3-5    | 55 + 35 of 262, and 24 with a helper | 55 + 35 of 262, and 24 with a helper |
-| English        | 6-8    | 97 + 45 of 273, and 32 with a helper | 97 + 45 of 273, and 32 with a helper |
+| English        | 3-5    | 55 + 36 of 262, and 24 with a helper | 55 + 36 of 262, and 24 with a helper |
+| English        | 6-8    | 98 + 41 of 273, and 37 with a helper | 98 + 41 of 273, and 37 with a helper |
 | English        | 9-12   | 46 + 77 of 228                       | 46 + 77 of 228                       |
 | Science        | K-2    | 7 + 25 of 33                         | 7 + 25 of 33                         |
 | Science        | 3-5    | 24 + 20 of 44                        | 24 + 20 of 44                        |
