@@ -1,6 +1,6 @@
 {
   "course": "plan-and-wire-a-room",
-  "fingerprint": "9828b7a50c5ee91e",
+  "fingerprint": "a61e0f08679e7d51",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -91,10 +91,14 @@
         },
         {
           "place": "assessments/room-check#dead-again",
-          "note": "This makes it a 1: whoever switches off at the end but forgets to measure the board reads “There is still voltage on the board”, although it is dead."
+          "note": "Corrected and played: with the last test left out, or done before the breaker went off, the words now say to measure after the last change. This is true, also when the breaker is still on."
+        },
+        {
+          "place": "assessments/room-check#kill",
+          "note": "This makes it a 1: whoever never brings the power back reads “The breaker is still on” here and “The breaker did not stay on” at step live. It was off all the time."
         }
       ],
-      "improve": "Let the feedback of dead-again state the rule, as the same step in “Wire a light” does: the board has to be measured after the breaker is off, and has to show 0. Let the feedback of live and kill also fit someone who never switched on."
+      "improve": "Let the feedback of live and kill fit someone who never switched on, as the same step in “Electrical work after the first circuit” does now."
     },
     {
       "question": "S2",
@@ -237,10 +241,10 @@
         },
         {
           "place": "assessments/room-check#dead-again",
-          "note": "Played: who switches off at the end and forgets to measure the board reads “There is still voltage on the board.” The breaker is off, and nobody measured."
+          "note": "Played: who forgets the last test of the board, or makes it before the breaker is off, now reads that the board has to be measured after the last change. That is true in each case."
         }
       ],
-      "improve": "Say in the feedback what each wrong screw would do, as the labs of “Wire a light” do. Say at the last board test that it has to be measured after the breaker is off."
+      "improve": "Say in the feedback what each wrong screw would do, as the labs of “Wire a light” do."
     },
     {
       "question": "T4",
@@ -449,7 +453,11 @@
         },
         {
           "place": "assessments/room-check#dead-again",
-          "note": "Played in code: with the breaker switched on again at the end, nobody passes, and the review truly says that something undid the test. When the last test was simply left out, it still says that there is voltage on the board."
+          "note": "The old mistake is gone. Played in code: with the last test left out, with the board measured only before the power was cut, or with the breaker left on, nobody passes, and the reply is true each time. It asks for a dead board, measured after the last change. With the breaker switched on again, the review says that something undid the test, which is true as well."
+        },
+        {
+          "place": "assessments/room-check#check-outlets-task",
+          "note": "Safe rework costs nothing. Played in code: after the end, the left outlet is taken off under the lock after three tests, wired anew and measured. It is 23 of 23 steps."
         }
       ],
       "improve": "Raise the floor for cables to 0.45, above what the breaker model gives alone, and give devices a floor that the task alone does not reach."
@@ -585,17 +593,10 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "assessments/room-check#dead-again",
-      "what": "The review says that there is still voltage on the board when the board is dead and only the last test was left out.",
-      "evidence": "Played: all right, breaker off at the end, but the board not measured again: 22 of 23, and this critical step decides that the learner does not pass. The words are “There is still voltage on the board.” That is untrue, because the breaker is off and the feed is at 0. The same comes when the board was measured just before the breaker went off. The learner reads of a live board and not of a missing test. Not new, but missed before.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
       "place": "assessments/room-check#live",
       "what": "The review says that the breaker did not stay on, and also that it is still on, when nobody switched it on.",
-      "evidence": "Played: wiring and all tests right, but the power never brought back: 16 of 23. Step live reads “The breaker did not stay on. Lock it, prove the board dead, and look for the mistake.” Step kill reads “The breaker is still on.” Both are untrue, and they contradict each other. Level: the learner has left out all the tests with power, which the other words do say.",
-      "serious": "can wait"
+      "evidence": "Played again: wiring and first tests right, the power never brought back, and the board and the meter tested at the end: 17 of 23, with no critical step missing. Step live reads “The breaker did not stay on. Lock it, prove the board dead, and look for the mistake.” Step kill reads “The breaker is still on.” Both are untrue, and they contradict each other. The learner looks for a mistake in good wiring. The level is higher than before, because the same sentence was a “fix first” in “Electrical work after the first circuit” and has been mended there.",
+      "serious": "fix first"
     },
     {
       "role": "subject",
@@ -606,16 +607,16 @@
     },
     {
       "role": "teacher",
-      "place": "assessments/room-check#dead-again",
-      "what": "The reply to a missed last test of the board, “There is still voltage on the board”, is not true when the learner forgot the test.",
-      "evidence": "Played: all right, breaker off, then only the test outlet, or nothing more. The result is 22 or 21 of 23, the check is not passed because this step is critical, and the review says “There is still voltage on the board.” The breaker is off and the board is dead. The same stands there when the board was measured before the breaker went off. What is missing is the measurement. “Wire a light” has words that fit: measure it after your last change. The text is old and was missed before.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
       "place": "assessments/room-check#meter-again",
       "what": "A second try of the meter before the zero counts as the try after it.",
       "evidence": "Played: glasses, meter, lock, meter, board, then the work, and all else right. Every step counts, and nothing is said, although the meter was not tried after the first zero. The labs do not count such an early try. It can wait: leaving this try out costs one step here and does not decide the check, and the board is really measured under the lock.",
+      "serious": "can wait"
+    },
+    {
+      "role": "teacher",
+      "place": "labs/power-for-a-room#check-meter",
+      "what": "A try of the meter just before the lock does not count, and the lab then holds up safe work without saying why.",
+      "evidence": "Played: glasses, meter, lock, board, meter, then the lamp cable. The lab answers “Something else has to be done before that”, or with the steps shown asks to measure the board, which the learner has just done. After one more test of the board and the meter it goes on. It costs a little of the order score and nothing of safety, and lock first is the order that the goal names. The check gives the same order 23 of 23.",
       "serious": "can wait"
     },
     {
@@ -624,13 +625,6 @@
       "what": "The check can be passed with every question on cables and breakers wrong.",
       "evidence": "The model of the breaker gives 3 of the 7 points of this part, a share of 0.43, and the floor is 0.3. With all four questions wrong and the rest right, 28 of 32 points remain (88 percent) and every floor is reached. The size of the breaker for a wire can then be unknown.",
       "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/room-check#dead-again",
-      "what": "The result says that there is still voltage on the board when the learner only forgot the last test.",
-      "evidence": "Played in code: breaker off at the end, but the board not measured. The board is dead, and the learner does not pass, which is right. The reply is “There is still voltage on the board.” The same words were corrected at the first test of the board, but not here.",
-      "serious": "fix first"
     }
   ],
   "disagreements": [

@@ -79,10 +79,14 @@
         },
         {
           "place": "assessments/wiring-check#holder-dead",
-          "note": "This makes it a 1: whoever wires the switch into the white wire and measures the holder rightly, with the breaker on, reads “The breaker is off, so 0 volts says nothing about the switch”. The meter had shown 120 volts to ground."
+          "note": "Mended in the app and played: with the switch in the white wire and the holder measured with the breaker on, the later test of the dead board no longer changes the reason. The review says that there is still voltage from hot to ground, which is true. After a repair and a new test, all 19 steps count."
+        },
+        {
+          "place": "assessments/wiring-check#holder-dead",
+          "note": "This still makes it a 1: whoever never measures the holder and does not measure the board at the end reads “There is still voltage from hot to ground”, although the holder is dead."
         }
       ],
-      "improve": "Let the review give the reason of the try that failed, and not that of a later test for another step. Let the task and the two labs ask for the last try of the meter again after a relock."
+      "improve": "Let the feedback of holder-dead also fit someone who did not measure, such as “Measure the holder with the breaker on and the light off. Hot to ground has to be 0.” Let the task and the two labs ask for the last try of the meter again after a relock."
     },
     {
       "question": "S2",
@@ -237,10 +241,10 @@
         },
         {
           "place": "assessments/wiring-check#holder-dead",
-          "note": "Played: with the switch in the white wire, the learner measures the holder with the breaker on and reads 120 volts. The review says “The breaker is off, so 0 volts says nothing about the switch.” That is not what happened. The reply beside “choose-wire” is right."
+          "note": "Played again: with the switch in the white wire, the learner measures the holder with the breaker on, reads 120 volts, and later tests the dead board. The review now says that there is still voltage from hot to ground, and that the switch belongs in the black wire. That is the true reason. Who finds it, makes the board safe and repairs it gets 19 of 19."
         }
       ],
-      "improve": "Add `mistakes` to the two typed answers, for watts times volts and for a wrong decimal point. Let the review of “holder-dead” speak of the live holder when it was measured with the breaker on."
+      "improve": "Add `mistakes` to the two typed answers, for watts times volts and for a wrong decimal point."
     },
     {
       "question": "T4",
@@ -318,7 +322,7 @@
         },
         {
           "place": "assessments/wiring-check#wire-to-plan",
-          "note": "The whole procedure is done without hints, and the goal names its order: lock, prove dead, work. Played in code: a test before the lock, or a lock that comes off after the test, no longer counts, and new work is stopped until the board is tested again. The right order gets 19 of 19 steps, also with a new test after a relock. After a relock the zero has to be shown again, but not the last try of the meter."
+          "note": "The whole procedure is done without hints, and the goal names its order: lock, prove dead, work. Played in code: a test before the lock, or a lock that comes off after the test, no longer counts, and new work is stopped until the board is tested again. The right order gets 19 of 19 steps, also with a new test after a relock. After a relock the zero has to be shown again, but not the last try of the meter. With the switch in the white wire, both that step and the test of the dead lamp holder stay wrong, also after the last test of the board. A safe repair brings back all 19."
         }
       ],
       "improve": "Make a special case, such as a lock that is not yours, the main item of a practice step."
@@ -450,6 +454,14 @@
         {
           "place": "assessments/wiring-check#leave-dead",
           "note": "Played in code: with the breaker switched on again at the end, or on and off without a new test, nobody passes, and the review says that it was right until something undid it. That is true."
+        },
+        {
+          "place": "assessments/wiring-check#holder-dead",
+          "note": "The old mistake is gone. Played in code: switch in the white wire, holder measured with the breaker on, and then the dead board tested. The review now names the voltage and the wrong wire. Someone who never measured the holder with the light off still reads that a zero with the breaker off says nothing, which is true."
+        },
+        {
+          "place": "assessments/wiring-check#holder-dead",
+          "note": "Right work is not refused. Played in code: the holder first measured with the light on or with the breaker off and then rightly, measured twice, or measured again after the wire was corrected under the lock, is 19 of 19 steps each time."
         }
       ],
       "improve": "Give switches and outlets a floor, and ask one question each on outlet screws and GFCI. Raise the floor for lockout above what the task gives alone."
@@ -588,15 +600,8 @@
     {
       "role": "subject",
       "place": "assessments/wiring-check#holder-dead",
-      "what": "The review gives an untrue reason for the test of the lamp holder.",
-      "evidence": "Played: the switch in the white wire, the holder measured with the breaker on and the light off (120 volts to ground), then the breaker off and the board measured: 17 of 19. The step reads “The breaker is off, so 0 volts says nothing about the switch. Switch the breaker on first.” The breaker was on, and the meter did not show 0. The later test of the dead board has put its reason in place of the true one. The step choose-wire does name the wrong wire. Also, whoever stops after the light is off and never measures reads “There is still voltage from hot to ground”, although the holder is dead.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/wiring-check#holder-dead",
-      "what": "A learner who put the switch in the white wire reads a reason for the holder test that is not true.",
-      "evidence": "Played: everything right but the switch in the neutral wire. The holder is measured with the breaker on and the light off, and shows about 120 volts to ground. Then the breaker goes off, and the board is measured for the last time. The review says beside this step “The breaker is off, so 0 volts says nothing about the switch. Switch the breaker on first.” The learner had it on, and read 120 volts and not 0. The last test of the board is taken for a try of this step (src/env/procedure/task.ts, `#missing`), and it replaces the true reason, that there is still voltage from hot to ground. This is the main mistake that the course teaches about. The reply beside “choose-wire” is right, and the lost points are fair.",
+      "what": "The review says that there is still voltage at the lamp holder when nobody has measured it and it is dead.",
+      "evidence": "Played: all wired right, light off, breaker off, but neither the holder nor the board measured: 16 of 19. Step holder-dead reads “There is still voltage from hot to ground. The light has to be off, and its switch has to be in the black hot wire.” There is none, and the switch is in the right wire, so the learner looks for a mistake in good wiring. The same comes when they stop after the light is off. The other half of the old mistake is mended: a wrong holder measured with the breaker on now keeps its true reason.",
       "serious": "fix first"
     },
     {
@@ -607,11 +612,11 @@
       "serious": "can wait"
     },
     {
-      "role": "tests",
-      "place": "assessments/wiring-check#holder-dead",
-      "what": "The review can say that the breaker was off, although the learner measured with the breaker on.",
-      "evidence": "Played in code: switch in the white wire, power on, light off, and the holder measured. It shows about 120 volts to ground, so the step fails, which is right. After the last test of the dead board, the review says “The breaker is off, so 0 volts says nothing about the switch.” The learner had measured with the breaker on, and the real reason is the switch in the wrong wire. The review of the wire itself does say that, and nobody passes.",
-      "serious": "fix first"
+      "role": "teacher",
+      "place": "labs/wire-an-outlet#check-meter",
+      "what": "A try of the meter just before the lock does not count, and the lab then holds up safe work without saying why.",
+      "evidence": "Played here and in “Switch a light”: glasses, meter, lock, board, meter, then the first wire. The lab answers “Something else has to be done before that”, or with the steps shown asks to measure the board, which the learner has just done. After one more test of the board and the meter it goes on. It costs a little of the order score and nothing of safety, and lock first is the order that the lesson teaches. The check gives the same order 19 of 19.",
+      "serious": "can wait"
     }
   ],
   "disagreements": [
