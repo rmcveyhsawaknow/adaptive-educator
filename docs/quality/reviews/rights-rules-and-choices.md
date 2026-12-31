@@ -1,7 +1,7 @@
 # Review of Rights, rules and choices
 
 - Verdict: passed
-- Fingerprint: 94a5fbfd22ea962e
+- Fingerprint: 44892889002d82f1
 - Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. One point that can wait is in the [comme
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. In the lab `the-park-meeting`, four instructions say “the gate that fits” instead of “the right gate”. The change was read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the floor for ways to decide changed. It is 0.2. Every change was read. It was read, and nothing had to be played.
 - 2026-12-31, [#1549](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1549), rechecked by the Quality team, not the author. Deepened for the state standards: the reasons behind what people want, and the lesson “What is behind your view?” with a task that a helper checks. The example now shows how to check a belief. The test names its 28 questions and one task. The review asked for right options that do not stand out by their length, and they are shorter now. The changed lessons, labs and tests were played with the keyboard, in 3D and in flat view on a desktop. Can wait: no person has tried the task with the helper. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2026-12-31, [#1549](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1549), rechecked by the Quality team, not the author. Corrected: the goal of the lab “The park meeting” names the order of its parts. The task with the helper now asks for a view on the class, the school or the town. The lesson and the lab were played with the keyboard, in 3D and in flat view on a desktop. Can wait: no person has tried the task with a helper. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
