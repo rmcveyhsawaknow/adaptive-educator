@@ -6,27 +6,27 @@ Department of education: [South Carolina Department of Education](https://ed.sc.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today           | With all courses |
-| -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 11 + 49 of 90   | 11 + 49 of 90    |
-| Math           | 3-5                | 38 + 48 of 104  | 38 + 48 of 104   |
-| Math           | 6-8                | 51 + 55 of 131  | 51 + 55 of 131   |
-| Math           | 9-12               | 16 + 108 of 279 | 16 + 108 of 279  |
-| Math           | More than one band | 5 + 29 of 41    | 5 + 29 of 41     |
-| English        | K-2                | 24 + 163 of 358 | 24 + 163 of 358  |
-| English        | 3-5                | 30 + 223 of 366 | 30 + 223 of 366  |
-| English        | 6-8                | 40 + 165 of 287 | 40 + 165 of 287  |
-| English        | 9-12               | 44 + 231 of 371 | 44 + 231 of 371  |
-| Science        | K-2                | 14 + 77 of 115  | 14 + 77 of 115   |
-| Science        | 3-5                | 42 + 74 of 157  | 42 + 74 of 157   |
-| Science        | 6-8                | 52 + 120 of 201 | 52 + 120 of 201  |
-| Science        | 9-12               | 61 + 182 of 335 | 61 + 182 of 335  |
-| Social studies | K-2                | 2 + 26 of 44    | 2 + 26 of 44     |
-| Social studies | 3-5                | 0 + 30 of 76    | 0 + 30 of 76     |
-| Social studies | 6-8                | 0 + 59 of 96    | 0 + 59 of 96     |
-| Social studies | 9-12               | 1 + 70 of 151   | 1 + 70 of 151    |
+| Subject        | Grades             | Today                               | With all courses                    |
+| -------------- | ------------------ | ----------------------------------- | ----------------------------------- |
+| Math           | K-2                | 11 + 57 of 90                       | 11 + 57 of 90                       |
+| Math           | 3-5                | 43 + 44 of 104, and 3 with a helper | 43 + 44 of 104, and 3 with a helper |
+| Math           | 6-8                | 51 + 55 of 131                      | 51 + 55 of 131                      |
+| Math           | 9-12               | 16 + 108 of 279                     | 16 + 108 of 279                     |
+| Math           | More than one band | 5 + 29 of 41                        | 5 + 29 of 41                        |
+| English        | K-2                | 24 + 163 of 358                     | 24 + 163 of 358                     |
+| English        | 3-5                | 30 + 223 of 366                     | 30 + 223 of 366                     |
+| English        | 6-8                | 40 + 165 of 287                     | 40 + 165 of 287                     |
+| English        | 9-12               | 44 + 231 of 371                     | 44 + 231 of 371                     |
+| Science        | K-2                | 14 + 77 of 115                      | 14 + 77 of 115                      |
+| Science        | 3-5                | 42 + 74 of 157                      | 42 + 74 of 157                      |
+| Science        | 6-8                | 52 + 120 of 201                     | 52 + 120 of 201                     |
+| Science        | 9-12               | 61 + 182 of 335                     | 61 + 182 of 335                     |
+| Social studies | K-2                | 2 + 26 of 44                        | 2 + 26 of 44                        |
+| Social studies | 3-5                | 0 + 30 of 76                        | 0 + 30 of 76                        |
+| Social studies | 6-8                | 0 + 59 of 96                        | 0 + 59 of 96                        |
+| Social studies | 9-12               | 1 + 70 of 151                       | 1 + 70 of 151                       |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 30 of our courses with tests or program standards of South Carolina. What they found stands in the result of each course.
 
