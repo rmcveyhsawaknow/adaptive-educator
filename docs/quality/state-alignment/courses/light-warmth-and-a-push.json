@@ -1,6 +1,6 @@
 {
   "course": "light-warmth-and-a-push",
-  "fingerprint": "54bb695e3232e9e4",
+  "fingerprint": "23130027eb78b86a",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -40,6 +40,10 @@
         {
           "place": "lessons/what-makes-light#moon",
           "note": "All statements and keys are right, also in the other lessons and the check: the moon only bounces sunlight, a window lets light in, and a shadow is on the side away from the lamp."
+        },
+        {
+          "place": "labs/light-and-push#small-push",
+          "note": "Played after the change of words: 2 does not move the box and is the only push that counts here. The steps now say the number without the word newton, which stays right."
         }
       ],
       "improve": "Nothing that has to change."
@@ -115,14 +119,14 @@
         },
         {
           "place": "labs/light-and-push#put-clear-glass",
-          "note": "Each sorting step now asks aloud if the light goes through or stops, or if the thing gets warm or stays cooler. A child who only listens knows the two choices."
+          "note": "Each sorting step asks aloud if the light goes through or stops, or if the thing gets warm or stays cooler. But the trays show only words, and nothing reads them aloud (#1471)."
         },
         {
           "place": "labs/light-and-push#small-push",
-          "note": "Newtons come up for the first time in the lab, for ages 5 to 8, and never in a lesson."
+          "note": "The step no longer needs the newton. It says \"Set the push to 2\". The slider still shows the word newtons without a reason, which does no harm."
         }
       ],
-      "improve": "Say \"a small push\" and \"a big push\" next to the number of newtons, or show the newton in did-it-work first."
+      "improve": "Put a picture on each tray, or have its name read aloud when it is chosen."
     },
     {
       "question": "T2",
@@ -245,7 +249,7 @@
         },
         {
           "place": "labs/light-and-push#small-push",
-          "note": "The push is set in newtons. The standard compares pushes only as weaker or stronger."
+          "note": "The steps now say only “set the push to 2”, which is easier. The setting itself still counts in newtons (src/env/lab/forces.ts), while the standard compares pushes only as weaker or stronger."
         },
         {
           "place": "lessons/why-is-it-dark#path",
@@ -484,12 +488,12 @@
   "mistakes": [
     {
       "role": "teacher",
-      "place": "labs/light-and-push#small-push",
-      "what": "The unit newton is new in the lab and is needed to do the step.",
-      "evidence": "No lesson has the word. The step explains it in one sentence to children of 5 to 8, who then have to set a slider in newtons.",
-      "serious": "can wait"
+      "place": "labs/light-and-push#put-clear-glass",
+      "what": "A child who cannot read cannot tell the trays apart (#1471).",
+      "evidence": "The trays “Light goes through”, “Light stops”, “Gets warm” and “Stays cooler” show only words. src/app/lab/view.ts reads the goal, steps, hints and feedback aloud, but no names of trays. Played: clear glass on “Light stops” gets \"You can see through clear glass\", which the child may have known. Played: \"Show me where\" with the card in the hand only says that finding the place is the task.",
+      "serious": "fix first"
     }
   ],
   "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465"]
 }

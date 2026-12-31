@@ -10,16 +10,16 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 23 + 56 of 112  | 23 + 56 of 112   |
-| Math           | 3-5    | 52 + 71 of 175  | 52 + 71 of 175   |
+| Math           | K-2    | 22 + 57 of 112  | 22 + 57 of 112   |
+| Math           | 3-5    | 54 + 69 of 175  | 54 + 69 of 175   |
 | Math           | 6-8    | 70 + 55 of 153  | 70 + 55 of 153   |
 | Math           | 9-12   | 50 + 114 of 214 | 50 + 114 of 214  |
-| English        | K-2    | 15 + 70 of 198  | 15 + 70 of 198   |
-| English        | 3-5    | 21 + 98 of 174  | 21 + 98 of 174   |
+| English        | K-2    | 17 + 69 of 198  | 17 + 69 of 198   |
+| English        | 3-5    | 23 + 96 of 174  | 23 + 96 of 174   |
 | English        | 6-8    | 23 + 74 of 165  | 23 + 74 of 165   |
 | English        | 9-12   | 19 + 43 of 111  | 19 + 43 of 111   |
 | Science        | K-2    | 5 + 23 of 31    | 5 + 23 of 31     |
-| Science        | 3-5    | 17 + 22 of 42   | 17 + 22 of 42    |
+| Science        | 3-5    | 18 + 21 of 42   | 18 + 21 of 42    |
 | Science        | 6-8    | 18 + 34 of 54   | 18 + 34 of 54    |
 | Science        | 9-12   | 26 + 39 of 71   | 26 + 39 of 71    |
 | Social studies | K-2    | 11 + 18 of 70   | 11 + 18 of 70    |

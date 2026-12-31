@@ -1,41 +1,41 @@
 {
   "course": "start-to-code",
-  "fingerprint": "5e06c6fb26c2c669",
+  "fingerprint": "c8eb1c575e2ccf24",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     }
   ],
   "ratings": [
     {
       "question": "S1",
-      "rating": 2,
+      "rating": 3,
       "evidence": [
         {
           "place": "labs/fix-two-machines#get-gems",
-          "note": "With if gem, pick up and end inside the inner loop but before forward, the robot brings 2 gems. The feedback says that the blocks must be inside the loop, where they are. This misleads, but nothing wrong is accepted."
+          "note": "Fixed. Played with the three blocks before forward (2 gems) and outside the inner loop (1 gem): the feedback now says inside the loop and after forward, and why. Both are true."
         },
         {
           "place": "labs/fix-two-machines#see-gems",
-          "note": "Fixed. An empty if, and a program without if, bring 3 gems but are refused at the look with true words. The goal names the order at the end of the program, and the program it describes passes."
+          "note": "Pick up without an if brings 3 gems and is refused at the look with true words. Add 1 before turn right works too. The goal says so, and says that the last check wants the other order. Once the two change places, the lab passes."
         },
         {
           "place": "labs/fix-two-machines#repair-spiral",
@@ -50,7 +50,7 @@
           "note": "The file has not changed since every program and number was run by hand (26, 13, 56, 40, 2) and found right."
         }
       ],
-      "improve": "Give the three blocks in front of forward their own words: the robot has to look after it has walked, or it misses the gem on A1."
+      "improve": "Let the last check take both orders of turn right and add 1, so that the note in the goal can go."
     },
     {
       "question": "S2",
@@ -190,6 +190,10 @@
         {
           "place": "labs/fix-two-machines#see-gems",
           "note": "Played: pick up before if gem, or after its end, is now told where it must stand, and how the program ends."
+        },
+        {
+          "place": "labs/fix-two-machines#get-gems",
+          "note": "Played with the gem blocks before forward: the reply now says that the robot then looks at the square it is just leaving. That is what happens, and it helps to find the place."
         }
       ],
       "improve": "Let the first feedback of the robot step describe what the path shows, and name the place of the block only later."
@@ -212,10 +216,14 @@
         },
         {
           "place": "labs/fix-two-machines#see-gems",
-          "note": "Played at guided and independent: pick up before if gem, after its end, or outside the walking loop no longer ends the lab. Only a program that looks for a gem after each step passes."
+          "note": "Played at guided and independent: only a program that looks for a gem after each step passes. Add 1 before turn right still has to be swapped for the last look, but goal and step now say that it works as well and why it has to be changed."
+        },
+        {
+          "place": "labs/fix-two-machines#repair-spiral",
+          "note": "On my own, the goal shows the right end of the program, turn right, add 1, end, two lines below the task to find it. A learner who reads to the end does not have to look for the bug."
         }
       ],
-      "improve": "Let the learner build or run the changed ticket rule, so that the tests they wrote really fail and then pass."
+      "improve": "Let the learner build or run the changed ticket rule, so that the tests they wrote really fail and then pass. Say less in the goal about where the add block ends up."
     },
     {
       "question": "T5",
@@ -597,22 +605,7 @@
       "note": "Practice questions of a high school programming test. The page was not found."
     }
   ],
-  "mistakes": [
-    {
-      "role": "subject",
-      "place": "labs/fix-two-machines#get-gems",
-      "what": "The feedback does not fit the likely mistake of looking for the gem before the step forward.",
-      "evidence": "Played: set number 1, repeat 4, repeat number, if gem, pick up, end, forward, end, turn right, add 1, end brings 2 of 3 gems. The learner reads “The three blocks must be inside the loop that walks”, although they are. What is wrong is only that they stand before forward.",
-      "serious": "can wait"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/fix-two-machines#see-gems",
-      "what": "A repair that the lab has accepted has to be changed again without a reason.",
-      "evidence": "Played: add 1 before turn right brings the robot to A1, and the step repair-spiral takes it. With the gem blocks added it picks up only at gems and brings all three. The last look counts it as a wrong try, because the program has to end with turn right, add 1, end. The goal says so, but not that the other order works as well.",
-      "serious": "can wait"
-    }
-  ],
+  "mistakes": [],
   "disagreements": [
     {
       "about": "labs/fix-two-machines#get-gems, third evaluation: is a program without the asked block a wrong result?",
@@ -623,5 +616,5 @@
       "ended": "Both played it again and kept their view. The mistake is listed as “fix first”."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226"]
+  "issues": []
 }
