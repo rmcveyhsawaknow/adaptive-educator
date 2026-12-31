@@ -12,7 +12,7 @@ const TARGETS = join(ROOT, 'content/standards/targets')
 
 /** Our own learning targets, for what several states ask in different words and no shared standard holds. */
 export const targetsSchema = z.strictObject({
-  subject: z.enum(['math', 'ela', 'science', 'social-studies', 'computing']),
+  subject: z.enum(['math', 'ela', 'science', 'social-studies', 'computing', 'personal-finance']),
   targets: z.array(
     z.strictObject({
       id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),

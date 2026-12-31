@@ -6,30 +6,34 @@ Department of education: [New Jersey Department of Education](https://www.nj.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                                 | With all courses                      |
-| -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 44 + 28 of 82, and 7 with a helper    | 44 + 28 of 82, and 7 with a helper    |
-| Math           | 3-5    | 84 + 31 of 124                        | 84 + 31 of 124                        |
-| Math           | 6-8    | 99 + 30 of 129                        | 99 + 30 of 129                        |
-| Math           | 9-12   | 53 + 107 of 193                       | 53 + 107 of 193                       |
-| English        | K-2    | 46 + 161 of 287, and 5 with a helper  | 46 + 161 of 287, and 5 with a helper  |
-| English        | 3-5    | 102 + 72 of 253, and 63 with a helper | 102 + 72 of 253, and 63 with a helper |
-| English        | 6-8    | 66 + 71 of 211, and 22 with a helper  | 66 + 71 of 211, and 22 with a helper  |
-| English        | 9-12   | 28 + 70 of 135                        | 28 + 70 of 135                        |
-| Science        | K-2    | 8 + 24 of 33                          | 8 + 24 of 33                          |
-| Science        | 3-5    | 25 + 20 of 45                         | 25 + 20 of 45                         |
-| Science        | 6-8    | 30 + 29 of 59                         | 30 + 29 of 59                         |
-| Science        | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies | K-2    | 12 + 29 of 54                         | 12 + 29 of 54                         |
-| Social studies | 3-5    | 10 + 52 of 100                        | 10 + 52 of 100                        |
-| Social studies | 6-8    | 0 + 60 of 109                         | 0 + 60 of 109                         |
-| Social studies | 9-12   | 2 + 190 of 266                        | 2 + 190 of 266                        |
-| Computing      | K-2    | 3 + 15 of 34                          | 3 + 15 of 34                          |
-| Computing      | 3-5    | 7 + 18 of 38                          | 7 + 18 of 38                          |
-| Computing      | 6-8    | 8 + 23 of 47                          | 8 + 23 of 47                          |
-| Computing      | 9-12   | 3 + 27 of 44                          | 3 + 27 of 44                          |
+| Subject          | Grades | Today                                 | With all courses                      |
+| ---------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math             | K-2    | 44 + 28 of 82, and 7 with a helper    | 44 + 28 of 82, and 7 with a helper    |
+| Math             | 3-5    | 84 + 31 of 124                        | 84 + 31 of 124                        |
+| Math             | 6-8    | 99 + 30 of 129                        | 99 + 30 of 129                        |
+| Math             | 9-12   | 96 + 61 of 193, and 3 with a helper   | 96 + 61 of 193, and 3 with a helper   |
+| English          | K-2    | 78 + 101 of 287, and 37 with a helper | 78 + 101 of 287, and 37 with a helper |
+| English          | 3-5    | 102 + 72 of 253, and 63 with a helper | 102 + 72 of 253, and 63 with a helper |
+| English          | 6-8    | 66 + 71 of 211, and 22 with a helper  | 66 + 71 of 211, and 22 with a helper  |
+| English          | 9-12   | 28 + 70 of 135                        | 28 + 70 of 135                        |
+| Science          | K-2    | 8 + 24 of 33                          | 8 + 24 of 33                          |
+| Science          | 3-5    | 25 + 20 of 45                         | 25 + 20 of 45                         |
+| Science          | 6-8    | 30 + 29 of 59                         | 30 + 29 of 59                         |
+| Science          | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
+| Social studies   | K-2    | 12 + 29 of 54                         | 12 + 29 of 54                         |
+| Social studies   | 3-5    | 10 + 52 of 100                        | 10 + 52 of 100                        |
+| Social studies   | 6-8    | 0 + 60 of 109                         | 0 + 60 of 109                         |
+| Social studies   | 9-12   | 2 + 195 of 266                        | 2 + 195 of 266                        |
+| Computing        | K-2    | 3 + 15 of 34                          | 3 + 15 of 34                          |
+| Computing        | 3-5    | 7 + 18 of 38                          | 7 + 18 of 38                          |
+| Computing        | 6-8    | 8 + 23 of 47                          | 8 + 23 of 47                          |
+| Computing        | 9-12   | 3 + 27 of 44                          | 3 + 27 of 44                          |
+| Personal finance | K-2    | 0 + 7 of 9                            | 0 + 7 of 9                            |
+| Personal finance | 3-5    | 0 + 9 of 17                           | 0 + 9 of 17                           |
+| Personal finance | 6-8    | 0 + 23 of 44                          | 0 + 23 of 44                          |
+| Personal finance | 9-12   | 0 + 19 of 55                          | 0 + 19 of 55                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 26 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
 
@@ -44,6 +48,7 @@ Not compared: Arts and Career and technical education. The reviewers compared 26
 | Arts                           | [2020 New Jersey Student Learning Standards for Visual and Performing Arts](https://www.nj.gov/education/standards/vpa/index.shtml). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2022. Its use ends in spring 2028. A code looks like this: 1.5.5.Cr1a | 2026-12-28 |
 | Arts                           | [2026 New Jersey Student Learning Standards for Visual and Performing Arts](https://www.nj.gov/education/standards/vpa/index.shtml). Kindergarten to grade 12. Adopted in 2026. Schools start to use it in fall 2028. A code looks like this: 1.1.5.Cr1a                              | 2026-12-28 |
 | Computing                      | [2020 New Jersey Student Learning Standards for Computer Science and Design Thinking](https://www.nj.gov/education/standards/compsci/index.shtml). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2022. A code looks like this: 8.1.5.CS.1                | 2026-12-28 |
+| Personal finance               | [2020 New Jersey Student Learning Standards, 9.1 Personal Financial Literacy](https://www.nj.gov/education/standards/clicks/Docs/2020NJSLS-9.1FinancialLiteracy.pdf). Kindergarten to grade 12. Written by the state itself. Adopted in 2020. A code looks like this: 9.1.5.FP.1      | 2026-12-31 |
 | Career and technical education | [2020 New Jersey Student Learning Standards for Career Readiness, Life Literacies, and Key Skills](https://www.nj.gov/education/standards/clicks/index.shtml). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2022. A code looks like this: 9.4.5.CI.1    | 2026-12-28 |
 | Career and technical education | [Standard 9.3: Career and Technical Education](https://www.nj.gov/education/standards/clicks/index.shtml). A code looks like this: 9.3.12.AC.1                                                                                                                                        | 2026-12-28 |
 

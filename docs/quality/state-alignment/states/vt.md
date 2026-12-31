@@ -6,15 +6,15 @@ Department of education: [Vermont Agency of Education](https://education.vermont
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
 | Math           | 3-5                | 84 + 30 of 114                        | 84 + 30 of 114                        |
 | Math           | 6-8                | 99 + 27 of 126                        | 99 + 27 of 126                        |
-| Math           | 9-12               | 53 + 106 of 192                       | 53 + 106 of 192                       |
-| English        | K-2                | 50 + 83 of 224, and 2 with a helper   | 50 + 83 of 224, and 2 with a helper   |
+| Math           | 9-12               | 96 + 60 of 192, and 3 with a helper   | 96 + 60 of 192, and 3 with a helper   |
+| English        | K-2                | 83 + 38 of 224, and 19 with a helper  | 83 + 38 of 224, and 19 with a helper  |
 | English        | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
 | English        | 6-8                | 102 + 43 of 273, and 32 with a helper | 102 + 43 of 273, and 32 with a helper |
 | English        | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
@@ -26,9 +26,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 30 + 24 of 75                         | 30 + 24 of 75                         |
 | Social studies | 3-5                | 32 + 40 of 75                         | 32 + 40 of 75                         |
 | Social studies | 6-8                | 37 + 33 of 75                         | 37 + 33 of 75                         |
-| Social studies | 9-12               | 31 + 34 of 75                         | 31 + 34 of 75                         |
+| Social studies | 9-12               | 31 + 38 of 75                         | 31 + 38 of 75                         |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Vermont itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Vermont itself.
 
 ## Standards
 
@@ -40,6 +40,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [College, Career, and Civic Life (C3) Framework for Social Studies State Standards](https://education.vermont.gov/learning/content-areas/global-citizenship/social-studies). The same as: c3. Adopted in 2017.                      | 2026-12-28 |
 | Arts                           | [National Core Arts Standards](https://education.vermont.gov/student-learning/content-areas/visual-and-performing-arts). Kindergarten to grade 12. The same as: ncas. Adopted in 2016.                                              | 2026-12-28 |
 | Computing                      | [ISTE Standards for Students](https://education.vermont.gov/student-learning/content-areas/digital-learning). The same as: ISTE Standards for Students. Adopted in 2017.                                                            | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                      | 2026-12-31 |
 | Career and technical education | [Vermont CTE Critical Proficiencies](https://education.vermont.gov/learning/flexible-pathways/career-technical-education/career-and-technical-education).                                                                           | 2026-12-28 |
 
 ## Tests

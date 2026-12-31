@@ -10,7 +10,7 @@ The planned courses are written: about 300 are [live](https://rmcveyhsawaknow.gi
 - **Correct the courses.** One list holds every open point that the state evaluation found ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)).
 - **Publish the last finished courses** once their safety sentences are approved ([#233](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/233), [#235](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/235), [#619](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/619)).
 
-- **Know what every state standard still needs.** The goal is that the app covers every standard of every state in math, English, science and social studies, from kindergarten to grade 12. Computing is counted too, on its own line. A standard counts when a published course teaches it, lets learners practice it and tests it. What another person has to check, such as giving a talk, counts with a task for a helper and stands by itself. The count is our own, made by AI reviewers. No state has approved it ([#1516](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1516)).
+- **Know what every state standard still needs.** The goal is that the app covers every standard of every state in math, English, science and social studies, from kindergarten to grade 12. Computing and money skills are counted too, each on its own line. A standard counts when a published course teaches it, lets learners practice it and tests it. What another person has to check, such as giving a talk, counts with a task for a helper and stands by itself. The count is our own, made by AI reviewers. No state has approved it ([#1516](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1516)).
 
 ## Next
 

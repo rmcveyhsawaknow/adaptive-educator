@@ -6,48 +6,50 @@ Department of education: [Alabama State Department of Education](https://www.ala
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                                  | With all courses                       |
-| -------------- | ------ | -------------------------------------- | -------------------------------------- |
-| Math           | K-2    | 51 + 57 of 123, and 11 with a helper   | 51 + 57 of 123, and 11 with a helper   |
-| Math           | 3-5    | 92 + 46 of 139                         | 92 + 46 of 139                         |
-| Math           | 6-8    | 174 + 131 of 314                       | 174 + 131 of 314                       |
-| Math           | 9-12   | 45 + 182 of 352                        | 45 + 182 of 352                        |
-| English        | K-2    | 43 + 206 of 356, and 2 with a helper   | 43 + 206 of 356, and 2 with a helper   |
-| English        | 3-5    | 106 + 108 of 279, and 24 with a helper | 106 + 108 of 279, and 24 with a helper |
-| English        | 6-8    | 10 + 76 of 148, and 11 with a helper   | 10 + 76 of 148, and 11 with a helper   |
-| English        | 9-12   | 11 + 104 of 161                        | 11 + 104 of 161                        |
-| Science        | K-2    | 8 + 21 of 31                           | 8 + 21 of 31                           |
-| Science        | 3-5    | 22 + 21 of 47                          | 22 + 21 of 47                          |
-| Science        | 6-8    | 18 + 51 of 78                          | 18 + 51 of 78                          |
-| Science        | 9-12   | 19 + 140 of 242                        | 19 + 140 of 242                        |
-| Social studies | K-2    | 6 + 30 of 67                           | 6 + 30 of 67                           |
-| Social studies | 3-5    | 0 + 38 of 129                          | 0 + 38 of 129                          |
-| Social studies | 6-8    | 1 + 72 of 202                          | 1 + 72 of 202                          |
-| Social studies | 9-12   | 6 + 147 of 611                         | 6 + 147 of 611                         |
-| Computing      | K-2    | 1 + 11 of 35                           | 1 + 11 of 35                           |
-| Computing      | 3-5    | 13 + 26 of 67                          | 13 + 26 of 67                          |
-| Computing      | 6-8    | 11 + 55 of 97, and 1 with a helper     | 11 + 55 of 97, and 1 with a helper     |
-| Computing      | 9-12   | 4 + 30 of 45                           | 4 + 30 of 45                           |
+| Subject          | Grades | Today                                  | With all courses                       |
+| ---------------- | ------ | -------------------------------------- | -------------------------------------- |
+| Math             | K-2    | 51 + 57 of 123, and 11 with a helper   | 51 + 57 of 123, and 11 with a helper   |
+| Math             | 3-5    | 92 + 46 of 139                         | 92 + 46 of 139                         |
+| Math             | 6-8    | 198 + 107 of 314                       | 198 + 107 of 314                       |
+| Math             | 9-12   | 92 + 137 of 352                        | 92 + 137 of 352                        |
+| English          | K-2    | 78 + 164 of 356, and 18 with a helper  | 78 + 164 of 356, and 18 with a helper  |
+| English          | 3-5    | 106 + 108 of 279, and 24 with a helper | 106 + 108 of 279, and 24 with a helper |
+| English          | 6-8    | 10 + 76 of 148, and 11 with a helper   | 10 + 76 of 148, and 11 with a helper   |
+| English          | 9-12   | 11 + 104 of 161                        | 11 + 104 of 161                        |
+| Science          | K-2    | 8 + 21 of 31                           | 8 + 21 of 31                           |
+| Science          | 3-5    | 22 + 21 of 47                          | 22 + 21 of 47                          |
+| Science          | 6-8    | 18 + 51 of 78                          | 18 + 51 of 78                          |
+| Science          | 9-12   | 19 + 140 of 242                        | 19 + 140 of 242                        |
+| Social studies   | K-2    | 6 + 30 of 67                           | 6 + 30 of 67                           |
+| Social studies   | 3-5    | 0 + 38 of 129                          | 0 + 38 of 129                          |
+| Social studies   | 6-8    | 1 + 72 of 202                          | 1 + 72 of 202                          |
+| Social studies   | 9-12   | 6 + 156 of 611                         | 6 + 156 of 611                         |
+| Computing        | K-2    | 1 + 13 of 35                           | 1 + 13 of 35                           |
+| Computing        | 3-5    | 13 + 26 of 67                          | 13 + 26 of 67                          |
+| Computing        | 6-8    | 11 + 55 of 97, and 1 with a helper     | 11 + 55 of 97, and 1 with a helper     |
+| Computing        | 9-12   | 4 + 30 of 45                           | 4 + 30 of 45                           |
+| Personal finance | 9-12   | 0 + 18 of 32                           | 0 + 18 of 32                           |
 
 Not compared: Arts and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of Alabama. What they found stands in the result of each course.
 
 ## Standards
 
-| Subject                        | Document                                                                                                                                                                                             | Checked    |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Math                           | [2019 Alabama Course of Study: Mathematics](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2021.                           | 2026-12-28 |
-| English                        | [2021 Alabama Course of Study: English Language Arts](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2021. Schools have used it since fall 2022.                 | 2026-12-28 |
-| Science                        | [2023 Alabama Course of Study: Science](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2023.                                                                     | 2026-12-28 |
-| Science                        | [2015 Alabama Course of Study: Science](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Schools have used it since fall 2016.                                                | 2026-12-28 |
-| Social studies                 | [2024 Alabama Course of Study: Social Studies](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2024.                                                              | 2026-12-28 |
-| Social studies                 | [2010 Alabama Course of Study: Social Studies](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2010. Schools have used it since fall 2014.                        | 2026-12-28 |
-| Arts                           | [2024 Alabama Course of Study: Arts Education](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2024.                                                              | 2026-12-28 |
-| Arts                           | [2017 Alabama Course of Study: Arts Education](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2017. Schools have used it since fall 2018.                        | 2026-12-28 |
-| Computing                      | [2025 Alabama Course of Study: Digital Literacy and Computer Science](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2025.                                       | 2026-12-28 |
-| Computing                      | [2018 Alabama Course of Study: Digital Literacy and Computer Science](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2018. Schools have used it since fall 2019. | 2026-12-28 |
-| Career and technical education | [Alabama Courses of Study: Career and Technical Education](https://www.alabamaachieves.org/cte/cte-course-of-study/).                                                                                | 2026-12-28 |
+| Subject                        | Document                                                                                                                                                                                                            | Checked    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [2019 Alabama Course of Study: Mathematics](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2021.                                          | 2026-12-28 |
+| English                        | [2021 Alabama Course of Study: English Language Arts](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2021. Schools have used it since fall 2022.                                | 2026-12-28 |
+| Science                        | [2023 Alabama Course of Study: Science](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2023.                                                                                    | 2026-12-28 |
+| Science                        | [2015 Alabama Course of Study: Science](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Schools have used it since fall 2016.                                                               | 2026-12-28 |
+| Social studies                 | [2024 Alabama Course of Study: Social Studies](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2024.                                                                             | 2026-12-28 |
+| Social studies                 | [2010 Alabama Course of Study: Social Studies](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2010. Schools have used it since fall 2014.                                       | 2026-12-28 |
+| Arts                           | [2024 Alabama Course of Study: Arts Education](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2024.                                                                             | 2026-12-28 |
+| Arts                           | [2017 Alabama Course of Study: Arts Education](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2017. Schools have used it since fall 2018.                                       | 2026-12-28 |
+| Computing                      | [2025 Alabama Course of Study: Digital Literacy and Computer Science](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2025.                                                      | 2026-12-28 |
+| Computing                      | [2018 Alabama Course of Study: Digital Literacy and Computer Science](https://www.alabamaachieves.org/acad-stand/). Kindergarten to grade 12. Adopted in 2018. Schools have used it since fall 2019.                | 2026-12-28 |
+| Personal finance               | [2021 Alabama Course of Study: Personal Finance](https://www.alabamaachieves.org/wp-content/uploads/2022/09/CTE_2022923_PersonalFinanceCOS_V1.0.pdf). Grades 9 to 12. Written by the state itself. Adopted in 2021. | 2026-12-31 |
+| Career and technical education | [Alabama Courses of Study: Career and Technical Education](https://www.alabamaachieves.org/cte/cte-course-of-study/).                                                                                               | 2026-12-28 |
 
 ## Tests
 

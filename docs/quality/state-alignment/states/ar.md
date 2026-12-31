@@ -6,17 +6,17 @@ Department of education: [Arkansas Department of Education, Division of Elementa
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 26 + 42 of 77, and 5 with a helper    | 26 + 42 of 77, and 5 with a helper    |
 | Math           | 3-5                | 61 + 35 of 97                         | 61 + 35 of 97                         |
-| Math           | 6-8                | 72 + 41 of 116                        | 72 + 41 of 116                        |
-| Math           | 9-12               | 30 + 135 of 264                       | 30 + 135 of 264                       |
-| Math           | More than one band | 16 + 83 of 101                        | 16 + 83 of 101                        |
-| English        | K-2                | 32 + 118 of 221, and 1 with a helper  | 32 + 118 of 221, and 1 with a helper  |
-| English        | 3-5                | 100 + 64 of 206, and 25 with a helper | 100 + 64 of 206, and 25 with a helper |
+| Math           | 6-8                | 73 + 40 of 116                        | 73 + 40 of 116                        |
+| Math           | 9-12               | 53 + 115 of 264                       | 53 + 115 of 264                       |
+| Math           | More than one band | 43 + 55 of 101, and 1 with a helper   | 43 + 55 of 101, and 1 with a helper   |
+| English        | K-2                | 72 + 66 of 221, and 16 with a helper  | 72 + 66 of 221, and 16 with a helper  |
+| English        | 3-5                | 103 + 61 of 206, and 25 with a helper | 103 + 61 of 206, and 25 with a helper |
 | English        | 6-8                | 88 + 77 of 279, and 27 with a helper  | 88 + 77 of 279, and 27 with a helper  |
 | English        | 9-12               | 63 + 179 of 331                       | 63 + 179 of 331                       |
 | Science        | K-2                | 8 + 27 of 36                          | 8 + 27 of 36                          |
@@ -26,9 +26,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 34 + 57 of 109                        | 34 + 57 of 109                        |
 | Social studies | 3-5                | 12 + 78 of 104                        | 12 + 78 of 104                        |
 | Social studies | 6-8                | 2 + 68 of 144                         | 2 + 68 of 144                         |
-| Social studies | 9-12               | 11 + 89 of 298                        | 11 + 89 of 298                        |
+| Social studies | 9-12               | 11 + 94 of 298                        | 11 + 94 of 298                        |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Arkansas itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Arkansas itself.
 
 ## Standards
 
@@ -41,6 +41,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [2022 Approved Social Studies Standards](https://dese.ade.arkansas.gov/Offices/learning-services/curriculum-support/social-studies-standards-and-courses). Kindergarten to grade 12. Based on: c3. The state made changes. Adopted in 2022. Schools have used it since fall 2024. A code looks like this: C.1.3.1 | 2026-12-28 |
 | Arts                           | [2020 Fine Arts Standards](https://dese.ade.arkansas.gov/Offices/learning-services/curriculum-support/fine-arts-standards-and-courses/). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2020. Schools have used it since fall 2021. A code looks like this: CR.1                    | 2026-12-28 |
 | Computing                      | [Computer Science Standards and Courses](https://dese.ade.arkansas.gov/Offices/ar-comp-sci-initiative/computer-science-standards-and-courses). Kindergarten to grade 12. Schools have used it since fall 2025.                                                                                                    | 2026-12-28 |
+| Personal finance               | [Personal Finance (2017)](https://dese.ade.arkansas.gov/Files/20210427081238_Personal-Finance-Standards_PDF.pdf). Grades 9 to 12. Written by the state itself. Adopted in 2017. A code looks like this: PF.1.EI.1                                                                                                 | 2026-12-31 |
 | Career and technical education | [Career and technical education pathways](https://dcte.ade.arkansas.gov/Page/Pathways).                                                                                                                                                                                                                           | 2026-12-28 |
 
 ## Tests
