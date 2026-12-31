@@ -31,7 +31,7 @@
       "evidence": [
         {
           "place": "assessments/room-check#prove-dead",
-          "note": "What makes it a 1 is one line of the review. The new words “After your lock went on, the board was not proved dead” are true for someone who tested only before the lock. They are untrue for someone who once tried the board before the meter or without glasses, was stopped, and then did all three tests under the lock. The work itself is judged rightly: new tests earn 23 of 23."
+          "note": "Corrected and played: someone who tried the board before the meter or without glasses, was stopped and then did all right gets 22 of 23 and reads the danger that cost the step. This is true now. Tests from before the lock get true words as well."
         },
         {
           "place": "labs/power-for-a-room#prove-dead",
@@ -43,7 +43,7 @@
         },
         {
           "place": "assessments/room-check#meter-last",
-          "note": "Corrected and played: after a new zero, with or without the breaker switched in between, the meter has to be tested again. A meter test before the zero does not count."
+          "note": "Played: one more zero at the end, with nothing changed, costs nothing now. After the breaker was on, the board and then the meter have to be tested again, and the words say that something undid the earlier test."
         },
         {
           "place": "assessments/room-check#connect-left",
@@ -88,9 +88,13 @@
         {
           "place": "lessons/wire-and-test#way-in",
           "note": "The new step is right: 8,000 hours at 40 hours a week are 200 weeks, about 4 years. The Texas page could not be opened here; the hours, the master electrician and the test fit what I know."
+        },
+        {
+          "place": "assessments/room-check#dead-again",
+          "note": "This makes it a 1: whoever switches off at the end but forgets to measure the board reads “There is still voltage on the board”, although it is dead."
         }
       ],
-      "improve": "Let the feedback of the first zero in the task state the rule and not what the learner did, such as: glasses on, the meter is tried first, then the board under your lock, and it has to show 0."
+      "improve": "Let the feedback of dead-again state the rule, as the same step in “Wire a light” does: the board has to be measured after the breaker is off, and has to show 0. Let the feedback of live and kill also fit someone who never switched on."
     },
     {
       "question": "S2",
@@ -229,10 +233,14 @@
         },
         {
           "place": "assessments/room-check#prove-dead",
-          "note": "Played: who measures the board before the meter was tried is stopped with the true reason. After the right three tests, the review still says that the board was not proved dead after the lock went on, although it was."
+          "note": "Played again: who measures the board before the meter was tried, or without glasses, still loses this step, and the review now names just that danger. That is true."
+        },
+        {
+          "place": "assessments/room-check#dead-again",
+          "note": "Played: who switches off at the end and forgets to measure the board reads “There is still voltage on the board.” The breaker is off, and nobody measured."
         }
       ],
-      "improve": "Say in the feedback what each wrong screw would do, as the labs of “Wire a light” do."
+      "improve": "Say in the feedback what each wrong screw would do, as the labs of “Wire a light” do. Say at the last board test that it has to be measured after the breaker is off."
     },
     {
       "question": "T4",
@@ -421,7 +429,7 @@
         },
         {
           "place": "assessments/room-check#meter-again",
-          "note": "The test of the meter after the first zero counts only before the hot wire of the left outlet is set. Played in code, a later one costs one of 23 steps. If the right outlet is wired first, a late test still counts."
+          "note": "The test of the meter after the first zero counts only before the hot wire of the left outlet is set. Played in code, a later one or none costs one of 23 steps. If the right outlet is wired first, a late test still counts. Someone who tries the meter, locks, tries it again and then measures the board gets all 23 steps, although no try came after the zero."
         },
         {
           "place": "assessments/room-check#prove-dead",
@@ -437,7 +445,11 @@
         },
         {
           "place": "assessments/room-check#prove-dead",
-          "note": "The reworded reply fits someone who never tested under the lock. Played in code, it is untrue for one path: board measured before the meter was tried, stopped, and then all three tests done right. That costs one of 23 steps and still passes."
+          "note": "The old mistake is gone. Played in code: board measured before the meter was tried, and then all three tests done right. It still costs one of 23 steps and passes, and the review now names the real reason, a meter that nobody had tested."
+        },
+        {
+          "place": "assessments/room-check#dead-again",
+          "note": "Played in code: with the breaker switched on again at the end, nobody passes, and the review truly says that something undid the test. When the last test was simply left out, it still says that there is voltage on the board."
         }
       ],
       "improve": "Raise the floor for cables to 0.45, above what the breaker model gives alone, and give devices a floor that the task alone does not reach."
@@ -573,24 +585,38 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "assessments/room-check#prove-dead",
-      "what": "The review of the task can say that the board was not proved dead after the lock went on, when it was.",
-      "evidence": "Played: glasses, lock on, board measured first. The work stops, because the meter was not tried. Then meter, board at 0 volts, meter, and all the rest right: 22 of 23. The step is “Not yet” with “After your lock went on, the board was not proved dead.” The step earns nothing after the danger (`unsafe` in src/env/procedure/task.ts), and the review shows its usual feedback without naming the danger. The old case, tests before the lock and then only the lock, now gets true words. The danger itself gives the true reason, so nobody is led into unsafe work.",
+      "place": "assessments/room-check#dead-again",
+      "what": "The review says that there is still voltage on the board when the board is dead and only the last test was left out.",
+      "evidence": "Played: all right, breaker off at the end, but the board not measured again: 22 of 23, and this critical step decides that the learner does not pass. The words are “There is still voltage on the board.” That is untrue, because the breaker is off and the feed is at 0. The same comes when the board was measured just before the breaker went off. The learner reads of a live board and not of a missing test. Not new, but missed before.",
       "serious": "fix first"
     },
     {
       "role": "subject",
+      "place": "assessments/room-check#live",
+      "what": "The review says that the breaker did not stay on, and also that it is still on, when nobody switched it on.",
+      "evidence": "Played: wiring and all tests right, but the power never brought back: 16 of 23. Step live reads “The breaker did not stay on. Lock it, prove the board dead, and look for the mistake.” Step kill reads “The breaker is still on.” Both are untrue, and they contradict each other. Level: the learner has left out all the tests with power, which the other words do say.",
+      "serious": "can wait"
+    },
+    {
+      "role": "subject",
       "place": "assessments/room-check#meter-again",
-      "what": "After the lock was off and on again, the work may begin without a new try of the meter.",
-      "evidence": "Played: all three tests, lock off, lock on, only the board tested, then the work: 23 of 23 and no danger. The task itself asks for this try after the first zero. Level: the lock is on, the board is at 0 and the goal does not name the last try, so this is no work on a live board. In “Conduit and the code” the same gap is closed now, with `until` and a danger that names the last try. The lab does the same, guided and independent.",
+      "what": "The task can pass without a try of the meter after the zero.",
+      "evidence": "Played again: all three tests, lock off, lock on, only the board tested, then the work: 23 of 23 and no danger. The task itself asks for this try after the first zero, and the lab does the same, guided and independent. Level: the lock is on, the board is at 0, and 29 CFR 1910.333(b)(2)(iv)(B) asks for the check before and after only above 600 volts. In the task, glasses, meter, lock, meter, board and then the work also gives 23 of 23: the second try before the zero counts as the one after it. The lab stops this order.",
       "serious": "can wait"
     },
     {
       "role": "teacher",
-      "place": "assessments/room-check#prove-dead",
-      "what": "The new reply is not true for a learner who measured the board before trying the meter, or without glasses, and then did all three tests right.",
-      "evidence": "Played: glasses, lock, board, stop because nobody tried the meter, then meter, board, meter, and all else right. The result is 22 of 23, and the review says “After your lock went on, the board was not proved dead.” It was, right after the stop. The same stands there after a first try without glasses, where the learner has failed anyway. The point is lost rightly, and the stop gives the true reason, but the review does not. Words that fit each way would say what the step needs: glasses and lock on, meter tried, then 0 volts.",
+      "place": "assessments/room-check#dead-again",
+      "what": "The reply to a missed last test of the board, “There is still voltage on the board”, is not true when the learner forgot the test.",
+      "evidence": "Played: all right, breaker off, then only the test outlet, or nothing more. The result is 22 or 21 of 23, the check is not passed because this step is critical, and the review says “There is still voltage on the board.” The breaker is off and the board is dead. The same stands there when the board was measured before the breaker went off. What is missing is the measurement. “Wire a light” has words that fit: measure it after your last change. The text is old and was missed before.",
       "serious": "fix first"
+    },
+    {
+      "role": "teacher",
+      "place": "assessments/room-check#meter-again",
+      "what": "A second try of the meter before the zero counts as the try after it.",
+      "evidence": "Played: glasses, meter, lock, meter, board, then the work, and all else right. Every step counts, and nothing is said, although the meter was not tried after the first zero. The labs do not count such an early try. It can wait: leaving this try out costs one step here and does not decide the check, and the board is really measured under the lock.",
+      "serious": "can wait"
     },
     {
       "role": "tests",
@@ -601,17 +627,10 @@
     },
     {
       "role": "tests",
-      "place": "assessments/room-check#prove-dead",
-      "what": "The result can say that the board was not proved dead after the lock went on, although the learner did prove it.",
-      "evidence": "Played in code: lock on, board measured first (stopped, because the meter was not tried), then meter, board and meter in the right order. The step stays without its point because of the stop, and the result shows “After your lock went on, the board was not proved dead.” The learner passes with 22 of 23 steps, but the reply does not name the real reason, the order.",
-      "serious": "fix first"
-    },
-    {
-      "role": "tests",
       "place": "assessments/room-check#dead-again",
       "what": "The result says that there is still voltage on the board when the learner only forgot the last test.",
       "evidence": "Played in code: breaker off at the end, but the board not measured. The board is dead, and the learner does not pass, which is right. The reply is “There is still voltage on the board.” The same words were corrected at the first test of the board, but not here.",
-      "serious": "can wait"
+      "serious": "fix first"
     }
   ],
   "disagreements": [
