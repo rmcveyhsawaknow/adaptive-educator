@@ -462,13 +462,43 @@ export class ProcedureSession {
       this.#feedback = { kind: 'miss', text: this.#whatIsWrong(step) }
     } else if (isAgain || !this.#isAboutLater(open)) {
       const { target, property } = this.#changedLast ?? {}
-      const about = open.filter((one) => one.target === target && !this.#isSet(one))
+      // What nobody has worked on is no wrong answer.
+      const tried = open.filter((one) => !this.#isSet(one) && (isAgain || this.#worked.has(one.id)))
+      const about = tried.filter((one) => one.target === target)
       const wrong =
-        about.find(({ check }) => 'property' in check && check.property === property) ?? about[0] ?? step
-      if (isAgain || !this.#isForLater(wrong)) this.#miss(wrong)
+        about.find(({ check }) => 'property' in check && check.property === property) ??
+        about[0] ??
+        (isAgain ? step : tried[0])
+      if (!wrong) this.#feedback = { kind: 'order', text: this.#whatIsLeft(step) }
+      else if (!isAgain && this.#isBegun(wrong))
+        // It says the same for right and wrong cards, so nobody can try them out.
+        this.#feedback = {
+          kind: 'order',
+          text: `Not finished yet. More belongs ${this.#where(wrong.target)} the ${this.#nameOf(wrong.target)}.`,
+        }
+      else if (isAgain || !this.#isForLater(wrong)) this.#miss(wrong)
     }
     this.#touched.clear()
     this.#changed()
+  }
+
+  /** For a check when nothing was set since the last step that is done. */
+  #whatIsLeft({ target, find, instruction }: Step): string {
+    const nothing = 'There is nothing new to check yet.'
+    if (this.#guidance !== 'independent') return `${nothing} Next: ${instruction}`
+    // The name of what the learner has to find would give it away.
+    return `${nothing} ${find ? 'Something else is still to be done.' : `Work on the ${this.#nameOf(target)} next.`}`
+  }
+
+  /** A row of cards that has fewer than it needs. */
+  #isBegun({ target, check }: Step): boolean {
+    if (check.type !== 'equals' || check.property !== 'order' || typeof check.value !== 'string')
+      return false
+    const [unit = target] = this.#checks!.units(target)
+    const now = this.#world!.value(unit, 'order')
+    return (
+      now === 'none' || (typeof now === 'string' && now.split('-').length < check.value.split('-').length)
+    )
   }
 
   /**
@@ -622,7 +652,10 @@ export class ProcedureSession {
       kind: 'order',
       text:
         this.#guidance === 'independent'
-          ? 'Something else has to be done before that.'
+          ? // The name of a card, or of what the learner has to find, would give it away.
+            isSetting(first) && !first.find
+            ? `Another part comes first: the ${this.#nameOf(first.target)}.`
+            : 'Something else has to be done before that.'
           : `That comes later. First: ${first.instruction}`,
     }
     this.#changed()
@@ -946,6 +979,11 @@ export class ProcedureSession {
   #complete(step: Step, byLearner = true) {
     // The next step with the same control asks for another value, and nobody has worked on that yet.
     for (const one of this.#steps) if (one === step || isSame(one, step)) this.#worked.delete(one.id)
+    // What was changed last has its answer now.
+    if (isSetting(step)) {
+      this.#touchedLast.clear()
+      this.#touched.clear()
+    }
     this.#tick()
     this.#done.add(step.id)
     if (step.action === 'set') this.#world?.markRight(step.target)
