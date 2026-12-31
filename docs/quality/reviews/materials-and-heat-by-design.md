@@ -1,7 +1,7 @@
 # Review of Materials and heat by design
 
 - Verdict: passed
-- Fingerprint: 352fca8803cb8223
+- Fingerprint: adaa5e7065107971
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -40,3 +40,4 @@ Nothing had to be fixed. Two points can wait:
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lesson says that iron can rust only once, and no longer speaks of heat in store. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
 - 2026-12-31, [#1705](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1705), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A new lab "Design two devices", new steps on joining three sources and on limits that science sets, and four new questions in the check, two of them tasks. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the check were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. The changed labs were played in 3D and in flat view, and in code with wrong cards, in another order and with settings undone. The new tasks of the check were handed in with right and wrong cards and values, and in reverse. The goal of a lab now names the order of its parts. Corrected before the merge: a source in a question suggested that trees are cut for natural rubber.
+- 2026-12-31, [#1743](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1743), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. The steps of the lab "Design two devices" now name the numbers that they need. Every change was read. The lab was played in 3D and in flat view, and in code with wrong cards or values, in another order and with settings undone. No fault is left.

@@ -1,7 +1,7 @@
 # Review of Think like a historian
 
 - Verdict: passed
-- Fingerprint: 7486bcd0300ec55b
+- Fingerprint: 20788bc5e96fd90c
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@
 
 - 2026-12-29, [#1322](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1322), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): the study model passed, the page of the New York Public Library was taken out, and the page of the University of Nebraska on photography is cited in its place. It names the photo, its place and year, the argument about it and the aim of the photos. The test step of `check-save-field` looks at the model again at the end. In code, the step was changed after the last action, and no longer counted. The lab, the lessons and the check were played in 3D and flat.
 - 2026-12-29, [#1364](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1364), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): the lesson on views now tells of the demand for wheat in the First World War before a question asks for it. The page of the Kansas Historical Society backs it. The drought of the 1950s is called “another severe drought” with less harm, as on the page of the National Drought Mitigation Center. The lab, the lessons and the check were played in 3D and flat.
+- 2026-12-31, [#1743](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1743), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. New steps on the reader of a text and on two sources that disagree, and two new questions in the check. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the changed checks were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. No fault is left.

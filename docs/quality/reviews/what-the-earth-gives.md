@@ -1,7 +1,7 @@
 # Review of What the Earth gives, and what it can do
 
 - Verdict: passed
-- Fingerprint: 65454d5a0685acee
+- Fingerprint: a8d02155e5b3af1a
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@ Nothing had to be fixed. Two points can wait:
 
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.
 - 2026-12-31, [#1705](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1705), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. Three new labs, "Flood or river?", "Build a model of moving heat" and "Argue about a lake", two new questions in the lessons, and three new tasks in the check. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the check were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. The changed labs were played in 3D and in flat view, and in code with wrong cards, in another order and with settings undone. The new tasks of the check were handed in with right and wrong cards and values, and in reverse. The goal of a lab now names the order of its parts. No fault is left.
+- 2026-12-31, [#1743](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1743), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A new question on the way of the water in the Atlantic, and one in the check on what drives and shapes currents. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the changed checks were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. No fault is left.

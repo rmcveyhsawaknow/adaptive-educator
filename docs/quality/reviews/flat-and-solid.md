@@ -1,7 +1,7 @@
 # Review of Flat and solid
 
 - Verdict: passed
-- Fingerprint: 23358f1c86e7f842
+- Fingerprint: 97d44e6284b6a7da
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -45,3 +45,4 @@ The state evaluation found these after the first review.
 - 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: the number of questions in the summary of the check (27, counted), and the words of the task on the can, the cone and the ball. The goal no longer gives away the step. The task and the check were played in 3D and flat.
 - 2026-12-31, [#1701](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1701), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. What changed: the lab "Test it with water" now uses the cone in two more steps, and the task of the check on the can, the cone and the ball has a larger size, so that the lab does not give it away. All numbers were worked out again (402, 134 and 268 in the lab; 785, 262 and 523 in the task). The lab was played in code at all levels of help, with wrong settings and other orders, and the lab and the task were played in 3D and flat.
 - 2026-12-31, [#1724](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1724), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A new question on the slices of a circle and its area. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons were played with the keyboard in 3D and in flat view, and on a screen 390 pixels wide. No fault is left.
+- 2026-12-31, [#1743](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1743), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. The goal of the lab “The box maker” now names the order of its parts and says when to press Check. Every change was read. The lab was played in 3D and in flat view, and in code with wrong cards or values, in another order and with settings undone. No fault is left.
