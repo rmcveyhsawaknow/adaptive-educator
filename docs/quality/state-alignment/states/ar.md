@@ -6,27 +6,27 @@ Department of education: [Arkansas Department of Education, Division of Elementa
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today                                 | With all courses                      |
-| -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 26 + 42 of 77, and 5 with a helper    | 26 + 42 of 77, and 5 with a helper    |
-| Math           | 3-5                | 61 + 35 of 97                         | 61 + 35 of 97                         |
-| Math           | 6-8                | 73 + 40 of 116                        | 73 + 40 of 116                        |
-| Math           | 9-12               | 53 + 115 of 264                       | 53 + 115 of 264                       |
-| Math           | More than one band | 43 + 55 of 101, and 1 with a helper   | 43 + 55 of 101, and 1 with a helper   |
-| English        | K-2                | 72 + 66 of 221, and 16 with a helper  | 72 + 66 of 221, and 16 with a helper  |
-| English        | 3-5                | 103 + 61 of 206, and 25 with a helper | 103 + 61 of 206, and 25 with a helper |
-| English        | 6-8                | 88 + 77 of 279, and 27 with a helper  | 88 + 77 of 279, and 27 with a helper  |
-| English        | 9-12               | 63 + 179 of 331                       | 63 + 179 of 331                       |
-| Science        | K-2                | 8 + 27 of 36                          | 8 + 27 of 36                          |
-| Science        | 3-5                | 25 + 20 of 45                         | 25 + 20 of 45                         |
-| Science        | 6-8                | 34 + 33 of 67                         | 34 + 33 of 67                         |
-| Science        | 9-12               | 89 + 139 of 258                       | 89 + 139 of 258                       |
-| Social studies | K-2                | 34 + 57 of 109                        | 34 + 57 of 109                        |
-| Social studies | 3-5                | 12 + 78 of 104                        | 12 + 78 of 104                        |
-| Social studies | 6-8                | 2 + 68 of 144                         | 2 + 68 of 144                         |
-| Social studies | 9-12               | 11 + 94 of 298                        | 11 + 94 of 298                        |
+| Subject        | Grades             | Today                                | With all courses                     |
+| -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
+| Math           | K-2                | 27 + 41 of 77, and 5 with a helper   | 27 + 41 of 77, and 5 with a helper   |
+| Math           | 3-5                | 76 + 20 of 97                        | 76 + 20 of 97                        |
+| Math           | 6-8                | 73 + 40 of 116                       | 73 + 40 of 116                       |
+| Math           | 9-12               | 53 + 115 of 264                      | 53 + 115 of 264                      |
+| Math           | More than one band | 43 + 55 of 101, and 1 with a helper  | 43 + 55 of 101, and 1 with a helper  |
+| English        | K-2                | 64 + 67 of 221, and 16 with a helper | 64 + 67 of 221, and 16 with a helper |
+| English        | 3-5                | 44 + 59 of 206, and 6 with a helper  | 44 + 59 of 206, and 6 with a helper  |
+| English        | 6-8                | 86 + 72 of 279, and 27 with a helper | 86 + 72 of 279, and 27 with a helper |
+| English        | 9-12               | 63 + 179 of 331                      | 63 + 179 of 331                      |
+| Science        | K-2                | 8 + 27 of 36                         | 8 + 27 of 36                         |
+| Science        | 3-5                | 25 + 20 of 45                        | 25 + 20 of 45                        |
+| Science        | 6-8                | 34 + 33 of 67                        | 34 + 33 of 67                        |
+| Science        | 9-12               | 89 + 139 of 258                      | 89 + 139 of 258                      |
+| Social studies | K-2                | 34 + 57 of 109                       | 34 + 57 of 109                       |
+| Social studies | 3-5                | 13 + 77 of 104                       | 13 + 77 of 104                       |
+| Social studies | 6-8                | 2 + 68 of 144                        | 2 + 68 of 144                        |
+| Social studies | 9-12               | 11 + 94 of 298                       | 11 + 94 of 298                       |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Arkansas itself.
 
