@@ -1,7 +1,8 @@
 // What makes work safe has to be so to the end, and a proof counts only until something was changed (#1076).
 import { describe, expect, it } from 'vitest'
 import type { World } from '../../src/env/interaction/world'
-import type { Procedure, Step } from '../../src/env/procedure/checks'
+import { StepChecks, type Procedure, type Step } from '../../src/env/procedure/checks'
+import { Proofs } from '../../src/env/procedure/proofs'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { TaskSession } from '../../src/env/procedure/task'
 import { createWorld as science } from '../../src/env/rooms/science-lab.world'
@@ -271,10 +272,63 @@ describe('a proof that another one ends', () => {
     step('look', 'inspect', 'board'),
   ]
 
+  const change = (world: World) => {
+    flip(world, 'on')
+    flip(world, 'off')
+  }
+
+  it('goes on counting when the other one is shown once more, only to be sure', () => {
+    const { world, session } = lab(steps)
+    const { world: room, session: test } = task(steps)
+    for (const each of [world, room]) {
+      measure(each)
+      each.perform('inspect:meter')
+      measure(each)
+      each.perform('inspect:board')
+    }
+    expect(session.result?.passed).toBe(true)
+    expect(test.passed).toEqual(['dead', 'meter-works', 'look'])
+  })
+
+  it('does not count when it was shown before the first zero', () => {
+    const { world, session } = task(steps)
+    world.perform('inspect:meter')
+    measure(world)
+    expect(session.passed).toEqual(['dead'])
+  })
+
+  it('does not count for a new zero when it was shown before it', () => {
+    const { world, session } = task(steps)
+    measure(world)
+    world.perform('inspect:meter')
+    change(world)
+    world.perform('inspect:meter')
+    measure(world)
+    // Measuring once more does not mend it either.
+    measure(world)
+    expect(session.passed).toEqual(['dead'])
+  })
+
+  it('has to be shown again when one deed changes a thing and shows the other one anew', () => {
+    const works = [
+      step('tight', 'use', 'board', { until: ['board'] }),
+      step('meter-works', 'inspect', 'meter', { until: ['tight'] }),
+    ]
+    const proofs = new Proofs()
+    const checks = new StepChecks(bench(), works)
+    const tighten = () => proofs.follow(checks, works, { action: 'use', target: 'board' })
+    tighten()
+    proofs.follow(checks, works, { action: 'inspect', target: 'meter' })
+    expect([...proofs.lapsed]).toEqual([])
+    tighten()
+    expect([...proofs.lapsed]).toEqual(['meter-works'])
+  })
+
   it('has to be shown again after a new zero, in a lab', () => {
     const { world, session } = lab(steps)
     measure(world)
     world.perform('inspect:meter')
+    change(world)
     measure(world)
     world.perform('inspect:board')
     expect(session.result).toBeUndefined()
@@ -292,6 +346,7 @@ describe('a proof that another one ends', () => {
     world.perform('inspect:meter')
     world.perform('inspect:board')
     expect(session.passed).toEqual(['dead', 'meter-works', 'look'])
+    change(world)
     measure(world)
     expect(session.passed).toEqual(['dead', 'look'])
     world.perform('inspect:meter')

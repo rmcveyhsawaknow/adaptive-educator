@@ -6,6 +6,7 @@ import { INTERESTS, interestsAt, interestsKnown, type InterestProfile } from './
 import { isFollowed } from './pathways.ts'
 import type { EngineRecords, EngineState, PlanItem, PlanOption, PlanRecord, Track } from './records.ts'
 import { isAfterSchool, type SkillGraph, type SkillNode } from './skill-graph.ts'
+import { leansOf, ROUTE_LABELS, Routes, type Lean, type PathwayFamily } from './routes.ts'
 import { rankStrengths, STRENGTH_LABELS } from './strengths.ts'
 
 /** The numbers of the specification. Change docs/adaptive/model.md first. */
@@ -172,7 +173,8 @@ export class Planner {
       ...earlier,
       items: items.filter(
         (item) =>
-          item.done || (isStillWanted(item, state.records) && [item, ...(item.offer ?? [])].every(safe)),
+          item.done ||
+          (isStillWanted(item, state.records, time) && [item, ...(item.offer ?? [])].every(safe)),
       ),
       credit: plan?.credit ?? earlier.credit,
     }
@@ -291,11 +293,15 @@ interface ChosenField extends CatalogField {
 const isChosen = (records: Partial<EngineRecords>, id: string) =>
   records.fields?.[id]?.choice === 'followed'
 
-/** Not chosen for a path or a field that the learner has let go of since. */
+/** Not chosen for a path, a field or a route that the learner has let go of since. */
 const isStillWanted = (
-  { path, field }: { path?: string | undefined; field?: string | undefined },
+  { path, field, route }: Pick<PlanItem, 'path' | 'field' | 'route'>,
   records: Partial<EngineRecords>,
-) => (!path || isFollowed(records.pathways?.[path])) && (!field || isChosen(records, field))
+  time: number,
+) =>
+  (!path || isFollowed(records.pathways?.[path])) &&
+  (!field || isChosen(records, field)) &&
+  (!route || leansOf(records.routes, time)[route] > 0)
 
 /** An activity on the way to a skill. */
 export interface Step extends PlanOption {
@@ -359,6 +365,7 @@ interface Found {
   skill: SkillNode
   path?: string
   field?: string
+  route?: PathwayFamily
   reason: string
 }
 
@@ -377,6 +384,7 @@ class Draft {
   readonly #shares: Record<Track, number>
   readonly #names: ReadonlyMap<string, string>
   readonly #fields: readonly ChosenField[]
+  readonly #routes: Routes
   /** Activities in this plan, and how often each skill is in it. */
   readonly #used = new Set<string>()
   readonly #visits = new Map<string, number>()
@@ -413,6 +421,7 @@ class Draft {
     this.#shares = sharesFor(planner.secured(state, time, mastery))
     this.#waiting = new Set(this.#unchecked().map(({ id }) => id))
     this.#fields = planner.chosenFields(state.records)
+    this.#routes = new Routes(catalog, state.records, time)
     this.#names = new Map(catalog.subjects.map(({ id, name }) => [id, name]))
   }
 
@@ -528,7 +537,8 @@ class Draft {
     return kept
   }
 
-  #stillFits({ kind, skill, path, field, course, activity, subject, offer }: PlanItem): boolean {
+  #stillFits(item: PlanItem): boolean {
+    const { kind, skill, course, activity, subject, offer } = item
     if (kind === 'check')
       return !this.#placedOn(dayOf(this.#now)) && this.#unchecked().some(({ id }) => id === subject)
     const usable = (option: { course?: string | undefined; activity: string }) => {
@@ -536,7 +546,7 @@ class Draft {
       return !!offered && this.#isSafe(offered)
     }
     if (!usable({ course, activity }) || offer?.some((option) => !usable(option))) return false
-    if (!isStillWanted({ path, field }, this.#records)) return false
+    if (!isStillWanted(item, this.#records, this.#time)) return false
     if (kind === 'exploration') return true
     if (!skill || !this.#graph.has(skill)) return false
     if (kind === 'stretch') {
@@ -606,7 +616,7 @@ class Draft {
     if (track === 'exploration') return this.#explore(day)
     const found: Found | undefined = track === 'baseline' ? this.#baseline() : this.#stretch()
     if (!found) return undefined
-    const { skill, path, field, reason } = found
+    const { skill, path, field, route, reason } = found
     const { course, activity } = this.#activityFor(skill.id)!
     return {
       ...entry(course, activity, day),
@@ -614,6 +624,7 @@ class Draft {
       skill: skill.id,
       ...(path && { path }),
       ...(field && { field }),
+      ...(route && { route }),
       reason,
       done: false,
     }
@@ -824,8 +835,6 @@ class Draft {
       isFollowed(this.#records.pathways?.[id]),
     )
     const pathOf = ({ id }: SkillNode) => followed.find(({ skills }) => skills.includes(id))
-    const worth = (skill: SkillNode) =>
-      value(skill) + (pathOf(skill) || this.#fieldOf(skill) ? PLAN.followed : 0)
     const grade = this.#grade ?? 0
     const available = this.#graph.skills.filter((skill) => this.#isInReach(skill) && this.#wayTo(skill))
     const reachable = available.filter(
@@ -838,13 +847,22 @@ class Draft {
     )
     const pool = reachable.length ? reachable : available.filter((skill) => Math.abs(above(skill)) < 1)
     if (!pool.length) return undefined
+    // A path or field the learner named says more than a lean, so the lean only counts when they offer nothing.
+    const isNamed = (skill: SkillNode) => !!(pathOf(skill) || this.#fieldOf(skill))
+    const leans = !pool.some(isNamed)
+    const leanOf = ({ id }: SkillNode) => (leans ? this.#routes.ofSkill(id) : undefined)
+    const worth = (skill: SkillNode) =>
+      value(skill) + (isNamed(skill) ? PLAN.followed : (leanOf(skill)?.size ?? 0))
     const skill = pool.reduce((a, b) => (worth(b) > worth(a) + 1e-9 ? b : a))
+    const lean = leanOf(skill)
     const way = this.#wayTo(skill)!
-    if (way !== skill) return { skill: way, reason: safetyReason(skill) }
+    if (way !== skill)
+      return { skill: way, reason: safetyReason(skill), ...(lean && { route: lean.route }) }
     const path = pathOf(skill)
     if (path) return { skill, path: path.id, reason: `This is part of a path you follow: ${path.title}.` }
     const field = this.#fieldOf(skill)
     if (field) return { skill, field: field.id, reason: fieldReason(field, skill) }
+    if (lean) return { skill, route: lean.route, reason: routeReason(lean) }
     const strength = top.find(
       ({ dimension, sure }) => sure && (skill.aptitudes[dimension] ?? 0) >= PLAN.showsStrength,
     )
@@ -890,18 +908,27 @@ class Draft {
         course.interests ?? this.#catalog.subjects.find(({ id }) => id === course.subject)?.interests ?? {}
       return INTERESTS.reduce((sum, type) => sum + (profile[type] ?? 0) * liked[type], 0)
     }
-    const best = offered.reduce((a, b) => (match(b) > match(a) ? b : a))
-    const suited = interestsKnown(interests) && match(best) > 0
+    const isKnown = interestsKnown(interests)
+    const leanOf = ({ course, key, skill }: Offered) => this.#routes.ofActivity(course, skill, key)
+    const suits = (option: Offered) => (isKnown ? match(option) : 0) + (leanOf(option)?.size ?? 0)
+    const best = offered.reduce((a, b) => (suits(b) > suits(a) ? b : a))
+    const suited = suits(best) > 0
+    const lean = suited ? leanOf(best) : undefined
+    // The stronger of the two is the reason.
+    const chosen = lean && (!isKnown || match(best) < lean.size) ? lean : undefined
     const first = suited ? best : offered[0]!
     return {
       ...entry(first.course, first.activity, day),
       kind: 'exploration',
       skill: first.skill,
-      reason: suited
-        ? 'This fits what you like to do.'
-        : first.evidence
-          ? 'This is a change from your other work.'
-          : 'This is something new to try.',
+      ...(chosen && { route: chosen.route }),
+      reason: chosen
+        ? routeReason(chosen)
+        : suited
+          ? 'This fits what you like to do.'
+          : first.evidence
+            ? 'This is a change from your other work.'
+            : 'This is something new to try.',
       offer: offered.map(({ course, activity, skill }) => optionFor(course, activity, skill)),
       done: false,
     }
@@ -957,6 +984,8 @@ const optionFor = (course: CatalogCourse, activity: CatalogActivity, skill: stri
 const safetyReason = ({ name }: SkillNode) => `Safety comes first. This leads to: ${name}.`
 const fieldReason = ({ kind, title, own }: ChosenField, { id }: SkillNode) =>
   `This ${own.has(id) ? 'is part of' : 'leads to'} ${kind === 'field' ? 'a field' : 'an industry'} you chose: ${title}.`
+const routeReason = ({ route }: Lean) =>
+  `This is on the ${ROUTE_LABELS[route]} route, and you want more of that.`
 const IN_SAFETY = `${PLAN.safetyDomain}.`
 /** Asked a great many times for each plan, so it does not take the id apart. */
 const isSafety = (skill: string) => skill.startsWith(IN_SAFETY)

@@ -263,7 +263,7 @@ const procedureStepSchema = z.strictObject({
     .refine(uniqueValues, 'The same thing is listed twice')
     .optional()
     .describe(
-      'What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. An earlier step that has until itself can stand here, too: when it is shown anew, this one has to be shown again. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step',
+      'What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. An earlier step that has until itself can stand here, too: when it is shown for the first time, or again after it had ended, this one has to be shown again. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step',
     ),
   critical: z
     .boolean()
@@ -1248,6 +1248,28 @@ export const pathwaySchema = z
   })
   .describe('A route toward a trade, a technical field or advanced study')
 
+const routeSchema = z.strictObject({
+  pathway: id.describe('Pathway of this family that goes on from here'),
+  labs: z
+    .array(z.strictObject({ course: id, lab: id }))
+    .min(1)
+    .max(8)
+    .refine((labs) => uniqueValues(labs.map(({ course, lab }) => `${course}.${lab}`)), {
+      error: 'The same lab is listed twice',
+    })
+    .describe('Easiest first. The app picks the one that is nearest to the level of the learner'),
+})
+
+export const labPathSchema = z
+  .strictObject({
+    ...editorSchema,
+    id,
+    title: label.describe('The theme, for example "Light and power"'),
+    summary: plainText(200),
+    routes: z.strictObject({ trade: routeSchema, technical: routeSchema, advanced: routeSchema }),
+  })
+  .describe('One theme with a lab from a trade, one from technical work and one from advanced study')
+
 const skillSchema = z.strictObject({
   id: skillId.regex(/^[^.]+\.[^.]+\.[^.]+$/, 'Use three parts: subject, domain and skill'),
   name: label.describe('What the learner can do, for example "Compare fractions"'),
@@ -1285,6 +1307,7 @@ export const fileSchemas = {
   wing: wingSchema,
   journey: journeySchema,
   pathway: pathwaySchema,
+  'lab-path': labPathSchema,
   model: modelSchema,
 }
 
@@ -1308,6 +1331,7 @@ export type Lesson = z.infer<typeof lessonSchema>
 export type Lab = z.infer<typeof labSchema>
 export type Assessment = z.infer<typeof assessmentSchema>
 export type ItemBank = z.infer<typeof bankSchema>
+export type LabPath = z.infer<typeof labPathSchema>
 export type Pathway = z.infer<typeof pathwaySchema>
 export type Journey = z.infer<typeof journeySchema>
 export type Wing = z.infer<typeof wingSchema>

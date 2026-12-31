@@ -47,6 +47,6 @@ if (problems.length > 0) {
   if (unused.length > 0)
     console.log(`Codes with numbers that no field or industry uses: ${[...new Set(unused)].join(', ')}.`)
   console.log(
-    `Content is valid: ${library.subjects.size} subjects, ${library.courses.size} courses, ${library.banks.size} item banks, ${library.wings.size} museum wings, ${library.journeys.size} journeys, ${library.models.size} study models, ${library.pathways.size} pathways, ${library.fields.size} fields, ${library.industries.size} industries, ${need.length} need numbers, facts for ${library.states.size} of 51 states, coverage for ${library.coverage.size}.`,
+    `Content is valid: ${library.subjects.size} subjects, ${library.courses.size} courses, ${library.banks.size} item banks, ${library.wings.size} museum wings, ${library.journeys.size} journeys, ${library.models.size} study models, ${library.pathways.size} pathways, ${library.labPaths.size} lab paths, ${library.fields.size} fields, ${library.industries.size} industries, ${need.length} need numbers, facts for ${library.states.size} of 51 states, coverage for ${library.coverage.size}.`,
   )
 }

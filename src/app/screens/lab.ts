@@ -4,7 +4,7 @@ import type { Setting } from '../../env/registry.ts'
 import { createLabView } from '../lab/view.ts'
 import { Narrator } from '../narrator.ts'
 import { settingOf, studyOf } from '../place.ts'
-import { EXITS, hrefTo, type ActivityRoute, type Route } from '../router.ts'
+import { hrefTo, wayBack, type ActivityRoute } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
 import { goToWork } from '../lab/start.ts'
 import { afterLab } from './labs/after.ts'
@@ -27,7 +27,7 @@ export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId
   const activities = courses.find((card) => card.id === courseId)?.activities ?? []
   const following =
     activities[activities.findIndex((activity) => activity.type === 'lab' && activity.id === id) + 1]
-  const back: Route = from ? { name: from } : { name: 'course', course: courseId }
+  const { back, exit } = wayBack(courseId, from)
   const band = learner?.preferences.look ?? learner?.profile.ageBand
   const key = `${courseId}.${id}`
   let world: World | undefined
@@ -56,7 +56,7 @@ export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId
       if (world) begin(world, session)
       return session
     },
-    ...(from && { exit: EXITS[from] }),
+    ...(exit && { exit }),
     after: (passed) => afterLab(context, key, passed),
     nextUp: !from &&
       following && {
