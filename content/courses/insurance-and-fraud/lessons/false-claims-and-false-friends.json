@@ -1,0 +1,241 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "false-claims-and-false-friends",
+  "title": "False claims and false friends",
+  "summary": "Recognize insurance fraud, pyramid schemes, forgery, false bills and tax fraud.",
+  "skills": ["social-studies.economics.fraud-and-rights"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“Everybody does it”",
+      "body": "A thief takes Cal’s old bike. On the form, Cal writes: “bike and a new laptop.” There was no laptop. “The company is rich,” Cal says. What has Cal just done?"
+    },
+    {
+      "id": "claims",
+      "type": "text",
+      "title": "Insurance fraud",
+      "body": "**Insurance fraud** is a lie to get money from an insurance contract. *Buyers* do it: they add things that were not stolen, stage a crash, or hide an illness to pay less. *Sellers* do it: they take premiums for a company that does not exist, or keep the money. *Doctors or shops* do it: they bill for work that they never did.\n\nIt is a crime. Under federal law, health care fraud can bring up to 10 years in prison, and more if someone is badly hurt. States punish it, too, with fines, prison and a record. And honest people pay for it with higher premiums.",
+      "sources": ["false-claim", "health-fraud", "false-prison"]
+    },
+    {
+      "id": "try-fraud",
+      "type": "check",
+      "title": "Fraud or not?",
+      "item": {
+        "id": "fraud-which",
+        "type": "multi",
+        "skills": ["social-studies.economics.fraud-and-rights"],
+        "prompt": "Which of these are insurance fraud? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "laiming a laptop that was never there"
+          },
+          {
+            "id": "b",
+            "text": "elling policies of a made-up company"
+          },
+          {
+            "id": "c",
+            "text": "sking for a second estimate",
+            "feedback": "This is your right."
+          },
+          {
+            "id": "d",
+            "text": " clinic that bills for visits that never happened"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Who tells a lie, and to get what?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A lie for money is fraud, whether the buyer, the seller or a clinic tells it.",
+        "difficulty": 2.0,
+        "sources": ["false-claim"]
+      },
+      "others": [
+        {
+          "id": "fraud-who",
+          "type": "choice",
+          "skills": ["social-studies.economics.fraud-and-rights"],
+          "prompt": "Who pays for insurance fraud in the end?",
+          "options": [
+            {
+              "id": "a",
+              "text": "obody, because the companies have enough money",
+              "feedback": "They get it from premiums."
+            },
+            {
+              "id": "b",
+              "text": "he police, who have to pay for the damage",
+              "feedback": "They do not pay for it."
+            },
+            {
+              "id": "c",
+              "text": "ll customers, through higher premiums"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does the company get its money?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The pot is filled by all. Whoever takes too much from it makes it more expensive for everybody.",
+          "difficulty": 1.55,
+          "sources": ["false-claim"]
+        },
+        {
+          "id": "fraud-agent",
+          "type": "choice",
+          "skills": ["social-studies.economics.fraud-and-rights"],
+          "prompt": "An agent offers car insurance for half the usual price. You should pay cash today, and the policy “will come later”. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "heck the license with the state"
+            },
+            {
+              "id": "b",
+              "text": "ay half now, and half when the policy comes",
+              "feedback": "The first half may be gone."
+            },
+            {
+              "id": "c",
+              "text": "sk the agent for a photo of the office",
+              "feedback": "A photo is easy to fake."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who knows which companies are real?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each state licenses agents and companies. One call or one search shows if this one exists.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "pyramid",
+      "type": "image",
+      "title": "How fast it runs out of people",
+      "image": {
+        "src": "media/pyramid.svg",
+        "alt": "Table. Each person brings in six. Level 1: 6 people. Level 3: 216. Level 5: 7,776. Level 7: 279,936. Level 10: more than 60 million people."
+      },
+      "body": "In a **pyramid scheme**, you pay to join, and earn when you bring in others who pay. If each one brings in six, level 10 would need 60 million people. So it must break down, and most of those who joined last lose their money. It is illegal.",
+      "sources": ["pyramid"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Who wins?",
+      "problem": "Each person pays \\$500 to the one who brought them in. Each brings in six. It stops after level 3. Who has won?",
+      "work": [
+        "You at the top: 6 × 500 = \\$3,000.",
+        "Levels 1 and 2: 6 + 36 = 42 people win 3,000 − 500 = \\$2,500 each.",
+        "Level 3: 216 people lose \\$500 each."
+      ],
+      "answer": "216 of the 258 people who paid lose. That is 84%. No goods were made, so each dollar won is a dollar that someone lost."
+    },
+    {
+      "id": "try-pyramid",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "pyramid-count",
+        "type": "numeric",
+        "skills": ["social-studies.economics.fraud-and-rights"],
+        "prompt": "In another scheme, each person brings in four. How many new people does level 5 need?",
+        "answer": 1024,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "Each of them brings in four *more*: multiply again and again."
+          },
+          {
+            "answer": 256,
+            "feedback": "This is level 4."
+          },
+          {
+            "answer": 1364,
+            "feedback": "This is all levels together."
+          }
+        ],
+        "hints": [
+          {
+            "text": "4 × 4 × 4 × 4 × 4.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4⁵ = 1,024.",
+        "difficulty": 2.0,
+        "unit": "people"
+      }
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Five more schemes",
+      "body": "- **Multi-level marketing** sells real goods through sellers who also bring in new sellers. It can be legal. The warning sign: you earn more from new members than from goods.\n- *Forgery*: a false signature, check or paper\n- *False billing*: a bill for something that you never ordered, often sent to busy firms\n- *Tax fraud*: hiding income, making up children, or a helper who changes your return to get a larger refund\n- *Online shops* that take the money and send nothing\n\nIn all of them, someone hurries you, and wants a way of paying that can’t be taken back: gift cards, cash, crypto or a wire.",
+      "sources": ["pyramid", "handbook", "scammed"]
+    },
+    {
+      "id": "try-scheme",
+      "type": "check",
+      "title": "Name the scheme",
+      "item": {
+        "id": "schemes",
+        "type": "match",
+        "skills": ["social-studies.economics.fraud-and-rights"],
+        "prompt": "Match each story with its name.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“Pay \\$300, find five friends, and each of them pays you.”",
+            "right": "pyramid scheme"
+          },
+          {
+            "id": "b",
+            "left": "A shop gets a bill for “directory entry”. Nobody ordered it.",
+            "right": "false billing"
+          },
+          {
+            "id": "c",
+            "left": "Someone signs your name on a check.",
+            "right": "forgery"
+          },
+          {
+            "id": "d",
+            "left": "A helper puts two made-up children on a tax return.",
+            "right": "tax fraud"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where does the money come from? What is false?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A pyramid has no goods. A false bill asks for a debt that does not exist. Forgery is about a false paper, and tax fraud about a false return.",
+        "difficulty": 2.45
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Do not click”. The message looks as if it came from your bank."
+    }
+  ]
+}
