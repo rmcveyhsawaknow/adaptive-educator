@@ -5,9 +5,11 @@ import {
   barsOf,
   curveOf,
   dotsOf,
+  endOf,
   givenOf,
   heightsOf,
   linesOf,
+  pairsOf,
   partsOf,
   pointsOf,
   steepness,
@@ -49,6 +51,24 @@ function stroke(context: Context, points: [number, number][], closed = false) {
   for (const [i, [x, y]] of points.entries()) context[i ? 'lineTo' : 'moveTo'](x, y)
   if (closed) context.closePath()
   context.stroke()
+}
+
+/** The head of an arrow that ends at a place. */
+export function arrow(
+  context: Context,
+  scale: number,
+  [fromX, fromY]: [number, number],
+  [toX, toY]: [number, number],
+) {
+  const way = Math.atan2(toY - fromY, toX - fromX)
+  context.beginPath()
+  context.moveTo(toX, toY)
+  for (const side of [-1, 1]) {
+    const back = way + Math.PI + side * 0.42
+    context.lineTo(toX + Math.cos(back) * 0.026 * scale, toY + Math.sin(back) * 0.026 * scale)
+  }
+  context.closePath()
+  context.fill()
 }
 
 function drawGraph(context: Context, scale: number, values: Values | undefined, read: Read) {
@@ -137,17 +157,19 @@ function drawGraph(context: Context, scale: number, values: Values | undefined, 
       const [high, slope] = [curve(at), steepness(values, read, at)]
       draw((across) => high + slope * (across - at), COLOR.denim)
     }
-    if (joined === 'line') {
-      const [[ax, ay], [bx, by]] = points as [[number, number], [number, number]]
-      if (ax === bx) {
-        context.strokeStyle = hex(COLOR.teal)
-        context.lineWidth = 0.005 * scale
-        if (ay !== by)
-          stroke(context, [
-            [x(ax), y(axes.y.from)],
-            [x(ax), y(axes.y.to)],
-          ])
-      } else draw((at) => ay + ((by - ay) / (bx - ax)) * (at - ax), COLOR.teal)
+    for (const { how, first, ends } of pairsOf(values, read)) {
+      const [[ax, ay], [bx, by]] = ends
+      if (ax === bx && ay === by) continue
+      context.strokeStyle = context.fillStyle = hex(LINES[first ? 0 : 1]!)
+      context.lineWidth = 0.005 * scale
+      // A line goes on over both points, a ray over the second one only.
+      const from = how === 'line' ? endOf([ends[1], ends[0]], values) : ends[0]
+      const to = how === 'segment' ? ends[1] : endOf(ends, values)
+      stroke(context, [
+        [x(from[0]), y(from[1])],
+        [x(to[0]), y(to[1])],
+      ])
+      if (how === 'ray') arrow(context, scale, [x(from[0]), y(from[1])], [x(to[0]), y(to[1])])
     }
     if (joined === 'shape') {
       context.strokeStyle = hex(COLOR.teal)

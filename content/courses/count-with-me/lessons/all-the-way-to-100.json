@@ -1,0 +1,232 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "all-the-way-to-100",
+  "title": "All the way to 100",
+  "summary": "Say the last numbers before 100.",
+  "skills": ["math.counting.count-to-100"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tens-70",
+        "type": "choice",
+        "skills": ["math.counting.count-to-100"],
+        "prompt": "Count by tens: 50, 60, 70. What comes next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "80"
+          },
+          {
+            "id": "b",
+            "text": "71",
+            "feedback": "That is one more. Jump by ten."
+          },
+          {
+            "id": "c",
+            "text": "90",
+            "feedback": "You left one out."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Seven, seventy. Eight … ?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "We say 50, 60, 70, 80.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "The last steps",
+      "transcript": "You walk up a hill. It has one hundred steps. You are on step 95. What do you say now?"
+    },
+    {
+      "id": "rows",
+      "type": "image",
+      "title": "The last rows",
+      "image": {
+        "src": "media/last-rows.svg",
+        "alt": "Three rows of numbers. From 71 to 80, from 81 to 90, and from 91 to 100. The last number in each row has a color."
+      },
+      "body": "Look at the last row. Ninety-five, ninety-six, ninety-seven, ninety-eight, ninety-nine. And then? One hundred!",
+      "sources": ["ccss-kcc"]
+    },
+    {
+      "id": "nine",
+      "type": "text",
+      "title": "After a nine",
+      "body": "A number can end with nine. Then a new ten comes next. After 79 comes 80. After 89 comes 90. After 99 comes 100.",
+      "sources": ["ccss-kcc"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You count: 87, 88, 89. What is next?",
+      "work": ["89 ends with nine.", "So a new ten comes. After the eighties come the nineties."],
+      "answer": "Ninety comes next."
+    },
+    {
+      "id": "try-ones",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "next-after-99",
+        "type": "choice",
+        "skills": ["math.counting.count-to-100"],
+        "prompt": "Count on: 97, 98, 99. What comes next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "90",
+            "feedback": "That is where this row began. Go on from 99."
+          },
+          {
+            "id": "b",
+            "text": "100"
+          },
+          {
+            "id": "c",
+            "text": "910",
+            "feedback": "Nine and ten do not go side by side here. A new ten comes. What is ten tens?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "99 ends with nine. What comes after the nineties?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After 99 comes a new ten. Now there are ten tens. We say one hundred.",
+        "difficulty": -4.3
+      },
+      "others": [
+        {
+          "id": "next-after-91",
+          "type": "choice",
+          "skills": ["math.counting.count-to-100"],
+          "prompt": "Count on: 90, 91. What comes next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "92"
+            },
+            {
+              "id": "b",
+              "text": "80",
+              "feedback": "That is a step back by ten. Go on from 91."
+            },
+            {
+              "id": "c",
+              "text": "100",
+              "feedback": "You jumped too far. Say the very next one."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Say it out loud.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "We say 90, 91, 92.",
+          "difficulty": -4.8
+        },
+        {
+          "id": "missing-80",
+          "type": "choice",
+          "skills": ["math.counting.count-to-100"],
+          "prompt": "Someone counts: 78, 79, and then one is missing. Then comes 81. Which one is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "70",
+              "feedback": "That is where this ten began."
+            },
+            {
+              "id": "b",
+              "text": "82",
+              "feedback": "That comes after 81."
+            },
+            {
+              "id": "c",
+              "text": "80"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "79 ends with nine. What comes next?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After 79 comes 80. Then comes 81.",
+          "difficulty": -3.8
+        }
+      ]
+    },
+    {
+      "id": "try-tens",
+      "type": "check",
+      "title": "Now by tens",
+      "item": {
+        "id": "tens-after-90",
+        "type": "choice",
+        "skills": ["math.counting.count-to-100"],
+        "prompt": "Count by tens: 70, 80, 90. What comes next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "91",
+            "feedback": "That is one more. Jump by ten."
+          },
+          {
+            "id": "b",
+            "text": "110",
+            "feedback": "That is one jump too far."
+          },
+          {
+            "id": "c",
+            "text": "100"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "It is the last ten jump.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "We say 70, 80, 90, 100.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You count to 100 by ones. How many times do you start a new ten?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Take turns with someone. You say one number. They say the next one. Can you get to 100?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you count real things."
+    }
+  ]
+}

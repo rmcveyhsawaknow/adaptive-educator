@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "groups-check",
-  "minutes": 9,
+  "minutes": 11,
   "title": "Show what you know about groups",
-  "summary": "Ten questions. You can draw dots to help you.",
+  "summary": "Thirteen questions. You can draw dots to help you.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -231,6 +231,37 @@
       "difficulty": -2.1
     },
     {
+      "id": "a-double-sum",
+      "type": "choice",
+      "skills": ["math.operations.equal-groups"],
+      "prompt": "You split 20 into two groups that are the same. Which one tells it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$15 + 5 = 20$",
+          "feedback": "Are both groups the same?"
+        },
+        {
+          "id": "b",
+          "text": "$20 + 2 = 22$",
+          "feedback": "Split 20. Do not add more."
+        },
+        {
+          "id": "c",
+          "text": "$10 + 10 = 20$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Both numbers must be the same.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 is even. Two groups of 10 make 20.",
+      "difficulty": -2.1
+    },
+    {
       "id": "a-equal-plates",
       "type": "choice",
       "skills": ["math.operations.equal-groups"],
@@ -330,6 +361,116 @@
       ],
       "explanation": "There are 4 rows with 4 in each. That is $4 + 4 + 4 + 4 = 16$.",
       "difficulty": -1.6
+    },
+    {
+      "id": "a-squares-3-6",
+      "type": "choice",
+      "skills": ["math.operations.equal-groups"],
+      "prompt": "How many squares fill this rectangle?",
+      "image": {
+        "src": "media/rect-3-6.svg",
+        "alt": "A green rectangle cut into squares. There are 3 rows. Each row has 6 squares."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "9",
+          "feedback": "You added 3 and 6. There are 3 rows with 6 in each."
+        },
+        {
+          "id": "b",
+          "text": "18"
+        },
+        {
+          "id": "c",
+          "text": "12",
+          "feedback": "You left out one row."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Count one row. Then add the rows.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 3 rows with 6 squares: $6 + 6 + 6 = 18$.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-cut-task",
+      "type": "task",
+      "skills": ["math.operations.equal-groups"],
+      "prompt": "Now cut a rectangle into squares.",
+      "explanation": "4 rows with 6 squares: $6 + 6 + 6 + 6 = 24$.",
+      "difficulty": -1.6,
+      "points": 1,
+      "goal": "Make a rectangle that has 4 rows with 6 squares in each row. Then show on the line how many squares fill it.",
+      "materials": [
+        {
+          "id": "sheet",
+          "name": "Sheet with squares",
+          "equipment": "tile-grid"
+        },
+        {
+          "id": "line",
+          "name": "Number line",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 30,
+            "step": 1,
+            "label-every": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "cut",
+          "title": "Cut and count",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-rows",
+              "instruction": "Make 4 rows.",
+              "action": "set",
+              "target": "sheet",
+              "check": {
+                "type": "equals",
+                "property": "rows",
+                "value": 4
+              },
+              "feedback": "The rectangle needs 4 rows. A row goes across."
+            },
+            {
+              "id": "t-columns",
+              "instruction": "Put 6 squares in each row.",
+              "action": "set",
+              "target": "sheet",
+              "check": {
+                "type": "equals",
+                "property": "columns",
+                "value": 6
+              },
+              "feedback": "Each row needs 6 squares."
+            },
+            {
+              "id": "t-count",
+              "instruction": "How many squares is that? Show it on the line.",
+              "action": "set",
+              "target": "line",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 24
+              },
+              "feedback": "Add the rows: $6 + 6 + 6 + 6$. How far do you get?",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

@@ -1,0 +1,242 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "say-it-and-write-it",
+  "title": "Say it and write it",
+  "summary": "Go from digits to words and back.",
+  "skills": ["math.place-value.write-1000"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sum-form-650",
+        "type": "choice",
+        "skills": ["math.place-value.write-1000"],
+        "prompt": "Which sum is 650?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$60 + 50$",
+            "feedback": "That is just 110."
+          },
+          {
+            "id": "b",
+            "text": "$600 + 50$"
+          },
+          {
+            "id": "c",
+            "text": "$600 + 5$",
+            "feedback": "That is 605."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the 6 worth?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 hundreds and 5 tens: $600 + 50$.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "On the phone",
+      "transcript": "You read a number to someone on the phone: 728. They can not see it. What do you say?"
+    },
+    {
+      "id": "say",
+      "type": "text",
+      "title": "Say it",
+      "body": "Start with the hundreds: seven hundred. Then say the rest as you know it: twenty-eight. So it is “seven hundred twenty-eight”.",
+      "sources": ["ccss-2nbt"]
+    },
+    {
+      "id": "zeros",
+      "type": "text",
+      "title": "A quiet zero",
+      "body": "Is there a zero? Do not say it. 503 is “five hundred three”. 530 is “five hundred thirty”.",
+      "sources": ["ccss-2nbt"]
+    },
+    {
+      "id": "thousand",
+      "type": "text",
+      "title": "One thousand",
+      "body": "The last one is 1,000. We say “one thousand”. It has a 1 and three zeros. It is ten hundreds.",
+      "sources": ["ccss-2nbt"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How do you say 219?",
+      "work": ["The hundreds: two hundred.", "The rest: nineteen."],
+      "answer": "You say “two hundred nineteen”."
+    },
+    {
+      "id": "try-say",
+      "type": "check",
+      "title": "Say it",
+      "item": {
+        "id": "say-digits",
+        "type": "match",
+        "skills": ["math.place-value.write-1000"],
+        "prompt": "How do you say each number?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "340",
+            "right": "three hundred forty"
+          },
+          {
+            "id": "p2",
+            "left": "304",
+            "right": "three hundred four"
+          },
+          {
+            "id": "p3",
+            "left": "314",
+            "right": "three hundred fourteen"
+          },
+          {
+            "id": "p4",
+            "left": "430",
+            "right": "four hundred thirty"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look at each place.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Say the hundreds first. Then say the rest.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "say-500",
+          "type": "choice",
+          "skills": ["math.place-value.write-1000"],
+          "prompt": "How do you say 500?",
+          "options": [
+            {
+              "id": "a",
+              "text": "five",
+              "feedback": "That is just 5."
+            },
+            {
+              "id": "b",
+              "text": "fifty",
+              "feedback": "That is 50."
+            },
+            {
+              "id": "c",
+              "text": "five hundred"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which place is the 5 in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The 5 is in the hundreds place: five hundred.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "say-between",
+          "type": "choice",
+          "skills": ["math.place-value.write-1000"],
+          "prompt": "Which one is just after nine hundred ninety-nine?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one thousand"
+            },
+            {
+              "id": "b",
+              "text": "nine hundred",
+              "feedback": "That is where the nine hundreds began."
+            },
+            {
+              "id": "c",
+              "text": "ten thousand",
+              "feedback": "That is much more."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Three nines. What happens to all of them?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One more than 999 is 1,000. That is one thousand.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-thousand",
+      "type": "check",
+      "title": "The big one",
+      "item": {
+        "id": "thousand-write",
+        "type": "choice",
+        "skills": ["math.place-value.write-1000"],
+        "prompt": "How do you write “one thousand”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "100",
+            "feedback": "That is one hundred."
+          },
+          {
+            "id": "b",
+            "text": "1,000"
+          },
+          {
+            "id": "c",
+            "text": "1,100",
+            "feedback": "That is one thousand one hundred."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many zeros does it have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One thousand is a 1 and three zeros: 1,000.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Someone writes 60012 for “six hundred twelve”. What went wrong? Say your own answer first. Then read on.",
+      "work": ["They wrote 600. Then they put 12 next to it.", "But the 12 goes in the last two places."],
+      "answer": "It is 612: 6 hundreds, 1 ten, 2 ones."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "One person says a number under 1,000. The next one writes it. Check it, then swap."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you write numbers with cards."
+    }
+  ]
+}

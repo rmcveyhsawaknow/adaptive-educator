@@ -6,12 +6,12 @@ Department of education: [New Hampshire Department of Education](https://www.edu
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 21 + 47 of 77   | 21 + 47 of 77    |
-| Math           | 3-5                | 79 + 35 of 114  | 79 + 35 of 114   |
+| Math           | K-2                | 22 + 54 of 77   | 22 + 54 of 77    |
+| Math           | 3-5                | 84 + 30 of 114  | 84 + 30 of 114   |
 | Math           | 6-8                | 77 + 49 of 126  | 77 + 49 of 126   |
 | Math           | 9-12               | 52 + 107 of 192 | 52 + 107 of 192  |
 | English        | K-2                | 46 + 88 of 224  | 46 + 88 of 224   |
