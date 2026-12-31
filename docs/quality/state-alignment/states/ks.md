@@ -6,21 +6,21 @@ Department of education: [Kansas State Department of Education](https://www.ksde
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 197 published courses. "With all courses" counts the 206 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 60 + 14 of 84, and 10 with a helper   | 60 + 14 of 84, and 10 with a helper   |
 | Math             | 3-5                | 92 + 9 of 109                         | 92 + 9 of 109                         |
-| Math             | 6-8                | 106 + 20 of 133                       | 106 + 20 of 133                       |
-| Math             | 9-12               | 132 + 36 of 201, and 3 with a helper  | 132 + 36 of 201, and 3 with a helper  |
+| Math             | 6-8                | 18 + 29 of 133                        | 18 + 29 of 133                        |
+| Math             | 9-12               | 125 + 36 of 201, and 3 with a helper  | 125 + 36 of 201, and 3 with a helper  |
 | English          | K-2                | 113 + 21 of 293, and 37 with a helper | 113 + 21 of 293, and 37 with a helper |
-| English          | 3-5                | 165 + 23 of 321, and 75 with a helper | 165 + 23 of 321, and 75 with a helper |
-| English          | 6-8                | 100 + 46 of 276, and 35 with a helper | 100 + 46 of 276, and 35 with a helper |
+| English          | 3-5                | 164 + 23 of 321, and 75 with a helper | 164 + 23 of 321, and 75 with a helper |
+| English          | 6-8                | 11 + 27 of 276, and 10 with a helper  | 11 + 27 of 276, and 10 with a helper  |
 | English          | 9-12               | 46 + 60 of 172                        | 46 + 60 of 172                        |
 | Science          | K-2                | 22 + 5 of 33, and 5 with a helper     | 22 + 5 of 33, and 5 with a helper     |
 | Science          | 3-5                | 41 + 3 of 45, and 1 with a helper     | 41 + 3 of 45, and 1 with a helper     |
-| Science          | 6-8                | 49 + 10 of 59                         | 49 + 10 of 59                         |
+| Science          | 6-8                | 41 + 14 of 59                         | 41 + 14 of 59                         |
 | Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
 | Social studies   | K-2                | 1 + 9 of 15                           | 1 + 9 of 15                           |
 | Social studies   | 3-5                | 1 + 13 of 35                          | 1 + 13 of 35                          |

@@ -6,25 +6,25 @@ Department of education: [Minnesota Department of Education](https://education.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 197 published courses. "With all courses" counts the 206 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 32 + 32 of 79, and 1 with a helper    | 32 + 32 of 79, and 1 with a helper    |
-| Math           | 3-5    | 28 + 48 of 109                        | 28 + 48 of 109                        |
-| Math           | 6-8    | 49 + 45 of 107                        | 49 + 45 of 107                        |
-| Math           | 9-12   | 39 + 29 of 78                         | 39 + 29 of 78                         |
+| Math           | 3-5    | 28 + 44 of 109                        | 28 + 44 of 109                        |
+| Math           | 6-8    | 17 + 38 of 107                        | 17 + 38 of 107                        |
+| Math           | 9-12   | 38 + 29 of 78                         | 38 + 29 of 78                         |
 | English        | K-2    | 24 + 47 of 224, and 18 with a helper  | 24 + 47 of 224, and 18 with a helper  |
-| English        | 3-5    | 28 + 109 of 208, and 20 with a helper | 28 + 109 of 208, and 20 with a helper |
-| English        | 6-8    | 27 + 89 of 189, and 12 with a helper  | 27 + 89 of 189, and 12 with a helper  |
-| English        | 9-12   | 19 + 105 of 191                       | 19 + 105 of 191                       |
+| English        | 3-5    | 26 + 105 of 208, and 20 with a helper | 26 + 105 of 208, and 20 with a helper |
+| English        | 6-8    | 4 + 46 of 189, and 5 with a helper    | 4 + 46 of 189, and 5 with a helper    |
+| English        | 9-12   | 19 + 104 of 191                       | 19 + 104 of 191                       |
 | Science        | K-2    | 14 + 19 of 45, and 3 with a helper    | 14 + 19 of 45, and 3 with a helper    |
 | Science        | 3-5    | 27 + 10 of 40                         | 27 + 10 of 40                         |
-| Science        | 6-8    | 40 + 15 of 57                         | 40 + 15 of 57                         |
+| Science        | 6-8    | 35 + 17 of 57                         | 35 + 17 of 57                         |
 | Science        | 9-12   | 27 + 33 of 71                         | 27 + 33 of 71                         |
 | Social studies | K-2    | 6 + 32 of 59                          | 6 + 32 of 59                          |
 | Social studies | 3-5    | 1 + 38 of 68                          | 1 + 38 of 68                          |
-| Social studies | 6-8    | 3 + 55 of 104                         | 3 + 55 of 104                         |
+| Social studies | 6-8    | 3 + 54 of 104                         | 3 + 54 of 104                         |
 | Social studies | 9-12   | 0 + 62 of 167                         | 0 + 62 of 167                         |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Minnesota itself.

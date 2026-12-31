@@ -6,26 +6,26 @@ Department of education: [New Mexico Public Education Department](https://web.pe
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 197 published courses. "With all courses" counts the 206 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 58 + 10 of 77, and 9 with a helper    | 58 + 10 of 77, and 9 with a helper    |
 | Math           | 3-5                | 92 + 8 of 114                         | 92 + 8 of 114                         |
-| Math           | 6-8                | 114 + 10 of 126                       | 114 + 10 of 126                       |
-| Math           | 9-12               | 138 + 22 of 192, and 3 with a helper  | 138 + 22 of 192, and 3 with a helper  |
+| Math           | 6-8                | 22 + 23 of 126                        | 22 + 23 of 126                        |
+| Math           | 9-12               | 137 + 23 of 192, and 3 with a helper  | 137 + 23 of 192, and 3 with a helper  |
 | English        | K-2                | 96 + 16 of 240, and 36 with a helper  | 96 + 16 of 240, and 36 with a helper  |
 | English        | 3-5                | 135 + 28 of 289, and 76 with a helper | 135 + 28 of 289, and 76 with a helper |
-| English        | 6-8                | 103 + 51 of 298, and 36 with a helper | 103 + 51 of 298, and 36 with a helper |
+| English        | 6-8                | 11 + 28 of 298, and 10 with a helper  | 11 + 28 of 298, and 10 with a helper  |
 | English        | 9-12               | 53 + 69 of 236                        | 53 + 69 of 236                        |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 22 + 5 of 34, and 5 with a helper     | 22 + 5 of 34, and 5 with a helper     |
 | Science        | 3-5                | 41 + 3 of 46, and 1 with a helper     | 41 + 3 of 46, and 1 with a helper     |
-| Science        | 6-8                | 49 + 10 of 60                         | 49 + 10 of 60                         |
+| Science        | 6-8                | 41 + 14 of 60                         | 41 + 14 of 60                         |
 | Science        | 9-12               | 33 + 36 of 73                         | 33 + 36 of 73                         |
 | Social studies | K-2                | 12 + 40 of 81                         | 12 + 40 of 81                         |
 | Social studies | 3-5                | 15 + 27 of 91, and 2 with a helper    | 15 + 27 of 91, and 2 with a helper    |
-| Social studies | 6-8                | 10 + 86 of 238                        | 10 + 86 of 238                        |
+| Social studies | 6-8                | 7 + 85 of 238                         | 7 + 85 of 238                         |
 | Social studies | 9-12               | 38 + 216 of 379                       | 38 + 216 of 379                       |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 6 of our courses with tests or program standards of New Mexico. What they found stands in the result of each course.

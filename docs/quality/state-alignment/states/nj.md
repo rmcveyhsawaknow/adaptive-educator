@@ -6,21 +6,21 @@ Department of education: [New Jersey Department of Education](https://www.nj.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 197 published courses. "With all courses" counts the 206 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                | With all courses                     |
 | ---------------- | ------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2    | 58 + 12 of 82, and 9 with a helper   | 58 + 12 of 82, and 9 with a helper   |
 | Math             | 3-5    | 92 + 9 of 124                        | 92 + 9 of 124                        |
-| Math             | 6-8    | 117 + 10 of 129                      | 117 + 10 of 129                      |
-| Math             | 9-12   | 139 + 22 of 193, and 3 with a helper | 139 + 22 of 193, and 3 with a helper |
+| Math             | 6-8    | 24 + 24 of 129                       | 24 + 24 of 129                       |
+| Math             | 9-12   | 138 + 23 of 193, and 3 with a helper | 138 + 23 of 193, and 3 with a helper |
 | English          | K-2    | 85 + 77 of 287, and 55 with a helper | 85 + 77 of 287, and 55 with a helper |
-| English          | 3-5    | 97 + 68 of 253, and 69 with a helper | 97 + 68 of 253, and 69 with a helper |
-| English          | 6-8    | 66 + 72 of 211, and 23 with a helper | 66 + 72 of 211, and 23 with a helper |
+| English          | 3-5    | 97 + 67 of 253, and 69 with a helper | 97 + 67 of 253, and 69 with a helper |
+| English          | 6-8    | 6 + 33 of 211, and 8 with a helper   | 6 + 33 of 211, and 8 with a helper   |
 | English          | 9-12   | 28 + 70 of 135                       | 28 + 70 of 135                       |
 | Science          | K-2    | 22 + 5 of 33, and 5 with a helper    | 22 + 5 of 33, and 5 with a helper    |
 | Science          | 3-5    | 41 + 3 of 45, and 1 with a helper    | 41 + 3 of 45, and 1 with a helper    |
-| Science          | 6-8    | 49 + 10 of 59                        | 49 + 10 of 59                        |
+| Science          | 6-8    | 41 + 14 of 59                        | 41 + 14 of 59                        |
 | Science          | 9-12   | 33 + 35 of 71                        | 33 + 35 of 71                        |
 | Social studies   | K-2    | 16 + 24 of 54                        | 16 + 24 of 54                        |
 | Social studies   | 3-5    | 9 + 46 of 100                        | 9 + 46 of 100                        |

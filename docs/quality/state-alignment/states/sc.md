@@ -6,26 +6,26 @@ Department of education: [South Carolina Department of Education](https://ed.sc.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 197 published courses. "With all courses" counts the 206 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 30 + 32 of 90, and 6 with a helper    | 30 + 32 of 90, and 6 with a helper    |
 | Math             | 3-5                | 48 + 32 of 104, and 4 with a helper   | 48 + 32 of 104, and 4 with a helper   |
-| Math             | 6-8                | 71 + 35 of 131                        | 71 + 35 of 131                        |
-| Math             | 9-12               | 58 + 74 of 279                        | 58 + 74 of 279                        |
+| Math             | 6-8                | 17 + 36 of 131                        | 17 + 36 of 131                        |
+| Math             | 9-12               | 54 + 77 of 279                        | 54 + 77 of 279                        |
 | Math             | More than one band | 15 + 19 of 41                         | 15 + 19 of 41                         |
 | English          | K-2                | 56 + 79 of 358, and 55 with a helper  | 56 + 79 of 358, and 55 with a helper  |
-| English          | 3-5                | 69 + 109 of 366, and 79 with a helper | 69 + 109 of 366, and 79 with a helper |
-| English          | 6-8                | 49 + 111 of 287, and 49 with a helper | 49 + 111 of 287, and 49 with a helper |
-| English          | 9-12               | 44 + 231 of 371                       | 44 + 231 of 371                       |
+| English          | 3-5                | 67 + 105 of 366, and 77 with a helper | 67 + 105 of 366, and 77 with a helper |
+| English          | 6-8                | 12 + 46 of 287, and 16 with a helper  | 12 + 46 of 287, and 16 with a helper  |
+| English          | 9-12               | 40 + 228 of 371                       | 40 + 228 of 371                       |
 | Science          | K-2                | 46 + 28 of 115, and 17 with a helper  | 46 + 28 of 115, and 17 with a helper  |
 | Science          | 3-5                | 76 + 41 of 157, and 1 with a helper   | 76 + 41 of 157, and 1 with a helper   |
-| Science          | 6-8                | 97 + 78 of 201                        | 97 + 78 of 201                        |
+| Science          | 6-8                | 84 + 82 of 201                        | 84 + 82 of 201                        |
 | Science          | 9-12               | 61 + 182 of 335                       | 61 + 182 of 335                       |
 | Social studies   | K-2                | 1 + 26 of 44                          | 1 + 26 of 44                          |
 | Social studies   | 3-5                | 0 + 29 of 76                          | 0 + 29 of 76                          |
-| Social studies   | 6-8                | 0 + 59 of 96                          | 0 + 59 of 96                          |
+| Social studies   | 6-8                | 0 + 54 of 96                          | 0 + 54 of 96                          |
 | Social studies   | 9-12               | 1 + 73 of 151                         | 1 + 73 of 151                         |
 | Computing        | K-2                | 4 + 29 of 75                          | 15 + 39 of 75, and 8 with a helper    |
 | Computing        | 3-5                | 15 + 44 of 108                        | 22 + 40 of 108, and 1 with a helper   |

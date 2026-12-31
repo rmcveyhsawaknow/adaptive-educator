@@ -6,26 +6,26 @@ Department of education: [Oregon Department of Education](https://www.oregon.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 197 published courses. "With all courses" counts the 206 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 50 + 13 of 71, and 8 with a helper    | 50 + 13 of 71, and 8 with a helper    |
 | Math             | 3-5                | 59 + 10 of 80                         | 59 + 10 of 80                         |
-| Math             | 6-8                | 62 + 13 of 78                         | 62 + 13 of 78                         |
-| Math             | 9-12               | 28 + 18 of 55, and 1 with a helper    | 28 + 18 of 55, and 1 with a helper    |
+| Math             | 6-8                | 12 + 24 of 78                         | 12 + 24 of 78                         |
+| Math             | 9-12               | 27 + 18 of 55, and 1 with a helper    | 27 + 18 of 55, and 1 with a helper    |
 | English          | K-2                | 92 + 19 of 255, and 42 with a helper  | 92 + 19 of 255, and 42 with a helper  |
 | English          | 3-5                | 132 + 15 of 267, and 76 with a helper | 132 + 15 of 267, and 76 with a helper |
-| English          | 6-8                | 101 + 41 of 271, and 46 with a helper | 101 + 41 of 271, and 46 with a helper |
+| English          | 6-8                | 12 + 26 of 271, and 11 with a helper  | 12 + 26 of 271, and 11 with a helper  |
 | English          | 9-12               | 52 + 79 of 229                        | 52 + 79 of 229                        |
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science          | K-2                | 24 + 7 of 39, and 7 with a helper     | 24 + 7 of 39, and 7 with a helper     |
 | Science          | 3-5                | 46 + 4 of 50                          | 46 + 4 of 50                          |
-| Science          | 6-8                | 49 + 11 of 60                         | 49 + 11 of 60                         |
+| Science          | 6-8                | 41 + 15 of 60                         | 41 + 15 of 60                         |
 | Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
 | Social studies   | K-2                | 8 + 36 of 70                          | 8 + 36 of 70                          |
 | Social studies   | 3-5                | 5 + 32 of 94                          | 5 + 32 of 94                          |
-| Social studies   | 6-8                | 3 + 35 of 84                          | 3 + 35 of 84                          |
+| Social studies   | 6-8                | 3 + 34 of 84                          | 3 + 34 of 84                          |
 | Social studies   | 9-12               | 3 + 55 of 83                          | 3 + 55 of 83                          |
 | Personal finance | 9-12               | 0 + 8 of 16                           | 0 + 11 of 16                          |
 
