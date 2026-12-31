@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "show-it-with-counters",
+  "minutes": 8,
+  "title": "Show it with counters",
+  "summary": "Show a story with counters and with numbers. Then split 7 in two ways.",
+  "skills": ["math.operations.add-sub-10"],
+  "goal": "Show how 8 ducks swim and 3 fly off. Use counters. Then write it in the row. Split 7 counters in two parts, and find a new way.",
+  "difficulty": -4.3,
+  "materials": [
+    {
+      "id": "lake",
+      "name": "Lake with 8",
+      "equipment": "number-card",
+      "values": {
+        "number": 8
+      }
+    },
+    {
+      "id": "left",
+      "name": "Left pocket",
+      "equipment": "tray"
+    },
+    {
+      "id": "right",
+      "name": "Right pocket",
+      "equipment": "tray"
+    },
+    {
+      "id": "counter",
+      "name": "Counter",
+      "equipment": "counter",
+      "quantity": 10,
+      "values": {
+        "value": 1
+      }
+    },
+    {
+      "id": "nut",
+      "name": "Nut",
+      "equipment": "counter",
+      "quantity": 7,
+      "values": {
+        "value": 1
+      }
+    },
+    {
+      "id": "row",
+      "name": "Row for writing",
+      "equipment": "row"
+    },
+    {
+      "id": "eight",
+      "name": "Card “8”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "minus",
+      "name": "Card “−”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "three",
+      "name": "Card “3”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "plus",
+      "name": "Card “+”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "equals",
+      "name": "Card “=”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "five",
+      "name": "Card “5”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "story",
+      "title": "Ducks on the lake",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "eight-ducks",
+          "instruction": "Eight ducks swim on the lake. Put one counter for each duck on the lake.",
+          "action": "set",
+          "target": "lake",
+          "check": {
+            "type": "equals",
+            "property": "pieces",
+            "value": 8
+          },
+          "hint": "Say one number for each counter.",
+          "feedback": "There are eight ducks at first. Count the counters again."
+        },
+        {
+          "id": "three-fly",
+          "instruction": "Three ducks fly off. Show it on the lake.",
+          "action": "set",
+          "target": "lake",
+          "check": {
+            "type": "equals",
+            "property": "pieces",
+            "value": 5
+          },
+          "hint": "Take three counters off.",
+          "feedback": "Three of the eight ducks fly off. Take away three counters, no more."
+        },
+        {
+          "id": "write-story",
+          "instruction": "Now write the story in the row, from the start to the end.",
+          "action": "set",
+          "target": "row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "eight-minus-three-equals-five"
+          },
+          "hint": "How many were there first? Did ducks come or go?",
+          "feedback": "Start with all the ducks. Some go away, so use minus. After the equal sign comes how many are left."
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "title": "Two ways to make 7",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "four-left",
+          "instruction": "You have 7 nuts. Put 4 in the left pocket.",
+          "action": "place",
+          "target": "nut",
+          "to": "left",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 4
+          },
+          "hint": "Say one number for each nut.",
+          "feedback": "Count the nuts in the left pocket. There should be 4 now."
+        },
+        {
+          "id": "rest-right",
+          "instruction": "Put the rest of the 7 nuts in the right pocket.",
+          "action": "place",
+          "target": "nut",
+          "to": "right",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 3
+          },
+          "hint": "4 and how many make 7?",
+          "feedback": "Both pockets hold 7 nuts in all. Count on from 4 up to 7."
+        },
+        {
+          "id": "move-one",
+          "instruction": "Now a new way! Move one nut from the left pocket to the right pocket.",
+          "action": "place",
+          "target": "nut",
+          "to": "right",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 4
+          },
+          "hint": "The right pocket gets one more.",
+          "feedback": "One nut moves over. So the right pocket has one more than before.",
+          "stays": true
+        },
+        {
+          "id": "look-left",
+          "instruction": "Look closely at the left pocket. Are 3 nuts in it now?",
+          "action": "inspect",
+          "target": "left",
+          "check": {
+            "type": "range",
+            "property": "total",
+            "min": 3,
+            "max": 3
+          },
+          "hint": "$7 = 3 + 4$",
+          "feedback": "There are still 7 nuts. The right pocket has 4. So the left one needs 3."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-koa"]
+}

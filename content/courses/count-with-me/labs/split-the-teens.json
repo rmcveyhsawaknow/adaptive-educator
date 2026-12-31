@@ -1,0 +1,187 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "split-the-teens",
+  "minutes": 8,
+  "title": "Split the teens",
+  "summary": "Build 16 and 19 with a full ten. Then write each one with a plus.",
+  "skills": ["math.counting.write-numbers", "math.counting.count-objects"],
+  "goal": "Build 16: ten counters on the card, and the rest on the tray. Write it in the row with a plus. Then do the same with 19.",
+  "difficulty": -4.3,
+  "materials": [
+    {
+      "id": "ten-card",
+      "name": "Card with 10",
+      "equipment": "number-card",
+      "values": {
+        "number": 10
+      }
+    },
+    {
+      "id": "rest",
+      "name": "Tray for the rest",
+      "equipment": "tray"
+    },
+    {
+      "id": "counter",
+      "name": "Counter",
+      "equipment": "counter",
+      "quantity": 22
+    },
+    {
+      "id": "row",
+      "name": "Row for writing",
+      "equipment": "row"
+    },
+    {
+      "id": "sixteen",
+      "name": "Card “16”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "nineteen",
+      "name": "Card “19”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "ten",
+      "name": "Card “10”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "six",
+      "name": "Card “6”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "nine",
+      "name": "Card “9”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "equals",
+      "name": "Card “=”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "plus",
+      "name": "Card “+”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "build",
+      "title": "Build 16",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "fill-ten",
+          "instruction": "Take counters for the number 16. Start with the ten. Put 10 on the card.",
+          "action": "set",
+          "target": "ten-card",
+          "check": {
+            "type": "equals",
+            "property": "pieces",
+            "value": 10
+          },
+          "hint": "Say a number for each counter. Stop at ten.",
+          "feedback": "Count the counters on the card. There should be 10."
+        },
+        {
+          "id": "put-six",
+          "instruction": "How many more do you need for 16? Put them on the tray.",
+          "action": "place",
+          "target": "counter",
+          "to": "rest",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 6
+          },
+          "hint": "Start at ten. Count on to 16.",
+          "feedback": "Start at ten and count on: 11, 12 … Stop at 16. How many is that?"
+        },
+        {
+          "id": "write-16",
+          "instruction": "Now write it. Lay cards in the row: first 16, then the equal sign. Then 10, the plus sign, and the rest.",
+          "action": "set",
+          "target": "row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "sixteen-equals-ten-plus-six"
+          },
+          "hint": "16 is the same as 10 and … ?",
+          "feedback": "Read the row from left to right. It should say: 16 is the same as 10 and 6 more."
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "title": "Now 19",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "keep-ten",
+          "instruction": "Now make it 19. The ten stays. How many do you need on the tray? Put more on it.",
+          "action": "place",
+          "target": "counter",
+          "to": "rest",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 9
+          },
+          "hint": "Start at ten. Count on to 19.",
+          "feedback": "The ten stays. Count on from ten to 19. How many is that?",
+          "stays": true
+        },
+        {
+          "id": "write-19",
+          "instruction": "Write 19 the same way. Lay a new row.",
+          "action": "set",
+          "target": "row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "nineteen-equals-ten-plus-nine"
+          },
+          "hint": "19 is the same as 10 and … ?",
+          "feedback": "Read the row from left to right. It should say: 19 is the same as 10 and 9 more."
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "title": "Look again",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-ten",
+          "instruction": "Look closely at the card. Are there still 10?",
+          "action": "inspect",
+          "target": "ten-card",
+          "check": {
+            "type": "equals",
+            "property": "pieces",
+            "value": 10
+          },
+          "feedback": "19 has a ten in it. Put 10 counters on this card."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-kcc"]
+}

@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "measure-and-mark",
+  "minutes": 10,
+  "title": "Measure and mark",
+  "summary": "Measure five strips. Then make a line plot with one mark for each.",
+  "skills": ["math.data.first-line-plots"],
+  "goal": "You measure strips A, B, C, D and E with the ruler. Then you make a line plot. There is a pile for each length: 3, 4, 5 and 6 inches. Each strip gets one mark on the pile for its length.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "ruler",
+      "name": "Ruler",
+      "equipment": "ruler"
+    },
+    {
+      "id": "strip-a",
+      "name": "Strip A",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 3
+      }
+    },
+    {
+      "id": "strip-b",
+      "name": "Strip B",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 5
+      }
+    },
+    {
+      "id": "strip-c",
+      "name": "Strip C",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 3
+      }
+    },
+    {
+      "id": "strip-d",
+      "name": "Strip D",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 6
+      }
+    },
+    {
+      "id": "strip-e",
+      "name": "Strip E",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 3
+      }
+    },
+    {
+      "id": "marks",
+      "name": "Mark",
+      "equipment": "counter",
+      "quantity": 7,
+      "values": {
+        "value": 1
+      }
+    },
+    {
+      "id": "pile-3",
+      "name": "Pile for 3 inches",
+      "equipment": "tray"
+    },
+    {
+      "id": "pile-4",
+      "name": "Pile for 4 inches",
+      "equipment": "tray"
+    },
+    {
+      "id": "pile-5",
+      "name": "Pile for 5 inches",
+      "equipment": "tray"
+    },
+    {
+      "id": "pile-6",
+      "name": "Pile for 6 inches",
+      "equipment": "tray"
+    }
+  ],
+  "stages": [
+    {
+      "id": "measure",
+      "title": "Measure",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "measure-a",
+          "instruction": "Measure strip A with the ruler. Keep the number in mind, or write it down.",
+          "action": "measure",
+          "target": "strip-a",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 2.94,
+            "max": 3.06,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler. Then use it on strip A.",
+          "feedback": "Use the ruler on strip A."
+        },
+        {
+          "id": "measure-b",
+          "instruction": "Measure strip B with the ruler. Keep the number in mind, or write it down.",
+          "action": "measure",
+          "target": "strip-b",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 4.94,
+            "max": 5.06,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler. Then use it on strip B.",
+          "feedback": "Use the ruler on strip B."
+        },
+        {
+          "id": "measure-c",
+          "instruction": "Measure strip C with the ruler. Keep the number in mind, or write it down.",
+          "action": "measure",
+          "target": "strip-c",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 2.94,
+            "max": 3.06,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler. Then use it on strip C.",
+          "feedback": "Use the ruler on strip C."
+        },
+        {
+          "id": "measure-d",
+          "instruction": "Measure strip D with the ruler. Keep the number in mind, or write it down.",
+          "action": "measure",
+          "target": "strip-d",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 5.94,
+            "max": 6.06,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler. Then use it on strip D.",
+          "feedback": "Use the ruler on strip D."
+        },
+        {
+          "id": "measure-e",
+          "instruction": "Measure strip E with the ruler. Keep the number in mind, or write it down.",
+          "action": "measure",
+          "target": "strip-e",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 2.94,
+            "max": 3.06,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler. Then use it on strip E.",
+          "feedback": "Use the ruler on strip E."
+        }
+      ]
+    },
+    {
+      "id": "mark",
+      "title": "Make the line plot",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "mark-3",
+          "instruction": "Now make the plot. Lay marks on the pile for 3 inches: one for each strip of this length.",
+          "action": "place",
+          "target": "marks",
+          "to": "pile-3",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 3
+          },
+          "hint": "How many times do you see 3 in the list?",
+          "feedback": "Look at the list again. Lay one mark for each 3.",
+          "stays": true
+        },
+        {
+          "id": "mark-5",
+          "instruction": "Go on. Lay marks on the pile for 5 inches: one for each strip of this length.",
+          "action": "place",
+          "target": "marks",
+          "to": "pile-5",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many times do you see 5 in the list?",
+          "feedback": "Look at the list again. Lay one mark for each 5.",
+          "stays": true
+        },
+        {
+          "id": "mark-6",
+          "instruction": "One more. Lay marks on the pile for 6 inches: one for each strip of this length.",
+          "action": "place",
+          "target": "marks",
+          "to": "pile-6",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many times do you see 6 in the list?",
+          "feedback": "Look at the list again. Lay one mark for each 6.",
+          "stays": true
+        },
+        {
+          "id": "look-at-plot",
+          "instruction": "Now look at your plot. Which length comes most often? Look closely at that pile.",
+          "action": "inspect",
+          "target": "pile-3",
+          "check": {
+            "type": "range",
+            "property": "total",
+            "min": 3,
+            "max": 3
+          },
+          "hint": "Look for the pile with the most marks.",
+          "feedback": "Which pile has the most marks? Five strips give five marks in all.",
+          "given": [
+            {
+              "target": "pile-4",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "No strip is 4 inches long. Take the marks off that pile. Then look at the pile with the most marks again."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-2md"]
+}

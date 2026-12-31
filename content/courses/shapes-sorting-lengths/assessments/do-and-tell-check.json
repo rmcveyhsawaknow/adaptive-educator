@@ -1,0 +1,804 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "do-and-tell-check",
+  "minutes": 15,
+  "title": "Do it and tell about it",
+  "summary": "Eighteen questions. In two of them, you write or make a plot.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "where",
+      "title": "Where and why",
+      "domains": ["math.geometry.where-and-why"],
+      "floor": 0.15
+    },
+    {
+      "id": "make",
+      "title": "Names of shapes",
+      "domains": ["math.geometry.make-shapes"],
+      "floor": 0.15
+    },
+    {
+      "id": "sort",
+      "title": "Measure and sort",
+      "domains": ["math.measurement.compare-and-sort"],
+      "floor": 0.15
+    },
+    {
+      "id": "stories",
+      "title": "Length stories",
+      "domains": ["math.measurement.length-stories"],
+      "floor": 0.15
+    },
+    {
+      "id": "plots",
+      "title": "Line plots",
+      "domains": ["math.data.first-line-plots"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "b-sign-shape",
+      "type": "choice",
+      "skills": ["math.geometry.where-and-why"],
+      "prompt": "What shape does the yellow sign on the post have?",
+      "image": {
+        "src": "media/b-street.svg",
+        "alt": "A street with a bus. A sign with 3 sides is on a post. The round sun is in the sky. A green sheet hides a part of the bus. A block lies at its side."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a triangle"
+        },
+        {
+          "id": "b",
+          "text": "a circle",
+          "feedback": "The sun is round. Look at the sign."
+        },
+        {
+          "id": "c",
+          "text": "a cube",
+          "feedback": "A sign is flat."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Count the sides of the sign.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has 3 straight sides.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "b-front-bus",
+      "type": "choice",
+      "skills": ["math.geometry.where-and-why"],
+      "prompt": "Which shape is in front of the bus?",
+      "image": {
+        "src": "media/b-street.svg",
+        "alt": "A street with a bus. A sign with 3 sides is on a post. The round sun is in the sky. A green sheet hides a part of the bus. A block lies at its side."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a circle",
+          "feedback": "That is the sun. It is above the bus."
+        },
+        {
+          "id": "b",
+          "text": "a rectangle"
+        },
+        {
+          "id": "c",
+          "text": "a cube",
+          "feedback": "It is next to the bus."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What hides a part of the bus?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The green rectangle hides a part of the bus. So it is in front.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "b-block-where",
+      "type": "choice",
+      "skills": ["math.geometry.where-and-why"],
+      "prompt": "Find the cube. Where is it?",
+      "image": {
+        "src": "media/b-street.svg",
+        "alt": "A street with a bus. A sign with 3 sides is on a post. The round sun is in the sky. A green sheet hides a part of the bus. A block lies at its side."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "above the bus",
+          "feedback": "That is the sun."
+        },
+        {
+          "id": "b",
+          "text": "behind the bus",
+          "feedback": "You can see all of it."
+        },
+        {
+          "id": "c",
+          "text": "next to the bus"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look on the ground.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cube is at the side of the bus. It is next to the bus.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "b-can-cone-same",
+      "type": "choice",
+      "skills": ["math.geometry.where-and-why"],
+      "prompt": "What do these two have, both of them?",
+      "image": {
+        "src": "media/b-cans-cones.svg",
+        "alt": "A cylinder and a cone."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a round part"
+        },
+        {
+          "id": "b",
+          "text": "a tip",
+          "feedback": "Just one of them has a tip."
+        },
+        {
+          "id": "c",
+          "text": "six faces",
+          "feedback": "A cube has six faces."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Can they roll?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both have a round part, so both can roll.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-which-solid",
+      "type": "match",
+      "skills": ["math.geometry.where-and-why"],
+      "prompt": "How are they different? Find the right one.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "It has 8 corners.",
+          "right": "cube"
+        },
+        {
+          "id": "p2",
+          "left": "It has a tip.",
+          "right": "cone"
+        },
+        {
+          "id": "p3",
+          "left": "It has no corner and no flat face.",
+          "right": "sphere"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Think of a block, a party hat and a ball.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A cube has 8 corners, a cone has a tip, and a sphere is round on all sides.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-quad-which",
+      "type": "choice",
+      "skills": ["math.geometry.make-shapes"],
+      "prompt": "Which one is a quadrilateral?",
+      "image": {
+        "src": "media/b-five-shapes.svg",
+        "alt": "Shape 1 has 4 sides. Shape 2 has 6 sides. Shape 3 has 5 sides. Shape 4 has 3 sides."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "feedback": "It has 6 sides."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "feedback": "It has 5 sides."
+        },
+        {
+          "id": "d",
+          "text": "4",
+          "feedback": "It has 3 sides."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Count the sides.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has 4 straight sides and 4 corners.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-hexagon-which",
+      "type": "choice",
+      "skills": ["math.geometry.make-shapes"],
+      "prompt": "Now find the hexagon.",
+      "image": {
+        "src": "media/b-five-shapes.svg",
+        "alt": "Shape 1 has 4 sides. Shape 2 has 6 sides. Shape 3 has 5 sides. Shape 4 has 3 sides."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "feedback": "It has 4 sides."
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "feedback": "It has 5 sides."
+        },
+        {
+          "id": "d",
+          "text": "4",
+          "feedback": "It has 3 sides."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Count the corners.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has 6 sides and 6 corners.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-faces-cube",
+      "type": "choice",
+      "skills": ["math.geometry.make-shapes"],
+      "prompt": "You glue paper on each face of a cube. Which paper do you need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 squares",
+          "feedback": "Do not forget the top and the bottom."
+        },
+        {
+          "id": "b",
+          "text": "6 circles",
+          "feedback": "A cube has no round part."
+        },
+        {
+          "id": "c",
+          "text": "6 squares"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Think of a dice cube.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A cube has 6 faces, and each one is a square.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-what-measure",
+      "type": "choice",
+      "skills": ["math.measurement.compare-and-sort"],
+      "prompt": "What can you measure on a bottle?",
+      "options": [
+        {
+          "id": "a",
+          "text": "just how heavy it is",
+          "feedback": "A ruler tells you one more thing."
+        },
+        {
+          "id": "b",
+          "text": "how tall it is, how heavy it is, and how much fits in it"
+        },
+        {
+          "id": "c",
+          "text": "what is written on it",
+          "feedback": "That is not a size."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of a ruler, a scale and water.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One thing can have many sizes.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-sort-order",
+      "type": "order",
+      "skills": ["math.measurement.compare-and-sort"],
+      "prompt": "Sort these things: food, animals and things to wear. Count each group. Put the smallest group first.",
+      "image": {
+        "src": "media/b-toy-mix.svg",
+        "alt": "An apple, a cat, a hat, a carrot, a banana, a dog, bread, a sock, a bird and an apple."
+      },
+      "entries": [
+        {
+          "id": "wear",
+          "text": "things to wear"
+        },
+        {
+          "id": "animals",
+          "text": "animals"
+        },
+        {
+          "id": "food",
+          "text": "food"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which ones can you eat? Which ones are animals? Count them.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A hat and a sock: 2. A cat, a dog and a bird: 3. Two apples, a carrot, a banana and bread: 5.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-fruit-all",
+      "type": "choice",
+      "skills": ["math.measurement.compare-and-sort"],
+      "prompt": "The bars show what is in a bowl. How many are there in all?",
+      "image": {
+        "src": "media/b-fruit-bars.svg",
+        "alt": "Bars for fruit. Plums: 5. Figs: 2. Pears: 6."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "6",
+          "feedback": "That is just the pears."
+        },
+        {
+          "id": "b",
+          "text": "11",
+          "feedback": "Add the figs, too."
+        },
+        {
+          "id": "c",
+          "text": "13"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Add all three bars.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$5 + 2 + 6 = 13$.",
+      "difficulty": -3.3
+    },
+    {
+      "id": "b-fruit-more",
+      "type": "choice",
+      "skills": ["math.measurement.compare-and-sort"],
+      "prompt": "How many more plums than figs are there?",
+      "image": {
+        "src": "media/b-fruit-bars.svg",
+        "alt": "Bars for fruit. Plums: 5. Figs: 2. Pears: 6."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "7",
+          "feedback": "That is both together."
+        },
+        {
+          "id": "c",
+          "text": "5",
+          "feedback": "That is how many plums there are."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "5 plums and 2 figs. What is between them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$5 - 2 = 3$.",
+      "difficulty": -3.3
+    },
+    {
+      "id": "b-story-box",
+      "type": "choice",
+      "skills": ["math.measurement.length-stories"],
+      "prompt": "A snake is 24 inches long. It grows. Now it is 50 inches long. Which one tells this story?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$24 + 50 = \\square$",
+          "feedback": "50 is all of the snake."
+        },
+        {
+          "id": "b",
+          "text": "$50 + \\square = 24$",
+          "feedback": "The snake got longer."
+        },
+        {
+          "id": "c",
+          "text": "$24 + \\square = 50$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you not know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First 24, then how much it grew, then 50.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-write-box",
+      "type": "task",
+      "skills": ["math.measurement.length-stories"],
+      "prompt": "Now write a story with a box.",
+      "explanation": "$60 - 18 = 42$. The piece is 18 inches long.",
+      "difficulty": -2.1,
+      "points": 1,
+      "goal": "A board is 60 inches long. You cut off a piece. Now it is 42 inches long. Write it in the order of the story, with the card that shows a box for the number you do not know. Then set the number line to the number that goes in the box.",
+      "materials": [
+        {
+          "id": "row",
+          "name": "Row for writing",
+          "equipment": "row"
+        },
+        {
+          "id": "sixty",
+          "name": "Card “60”",
+          "equipment": "word-card",
+          "quantity": 1
+        },
+        {
+          "id": "fortytwo",
+          "name": "Card “42”",
+          "equipment": "word-card",
+          "quantity": 1
+        },
+        {
+          "id": "minus",
+          "name": "Card “−”",
+          "equipment": "word-card",
+          "quantity": 1
+        },
+        {
+          "id": "plus",
+          "name": "Card “+”",
+          "equipment": "word-card",
+          "quantity": 1
+        },
+        {
+          "id": "equals",
+          "name": "Card “=”",
+          "equipment": "word-card",
+          "quantity": 1
+        },
+        {
+          "id": "box",
+          "name": "Card “▢”",
+          "equipment": "word-card",
+          "quantity": 1
+        },
+        {
+          "id": "line",
+          "name": "Number line",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 60,
+            "step": 1,
+            "label-every": 10
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "w",
+          "title": "Write and solve",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-write",
+              "instruction": "A board is 60 inches long. You cut off a piece. Now it is 42 inches long. Lay the cards in the row in this order: what was first, what you did, what was left. The card with the box is for the number you do not know. Then look closely at the row for writing.",
+              "action": "inspect",
+              "target": "row",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "sixty-minus-box-equals-fortytwo"
+              },
+              "feedback": "First came 60. Something went away. 42 is left. The box is for the piece that went away."
+            },
+            {
+              "id": "t-solve",
+              "instruction": "How long is the piece? Set the number line to the number that goes in the box.",
+              "action": "set",
+              "target": "line",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 18
+              },
+              "feedback": "Go from 42 up to 60. How far is it?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-solve-box",
+      "type": "choice",
+      "skills": ["math.measurement.length-stories"],
+      "prompt": "$\\square - 15 = 40$. Which number goes in the box?",
+      "options": [
+        {
+          "id": "a",
+          "text": "25",
+          "feedback": "25 is less than 40. Can 40 be left?"
+        },
+        {
+          "id": "b",
+          "text": "55"
+        },
+        {
+          "id": "c",
+          "text": "45",
+          "feedback": "$45 - 15$ is 30."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "First came the whole. 15 went away, 40 is left.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$55 - 15 = 40$.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-make-plot",
+      "type": "task",
+      "skills": ["math.data.first-line-plots"],
+      "prompt": "Now make a line plot.",
+      "explanation": "Two worms are 2 inches, one is 3 inches, and two are 4 inches long. No worm is 5 inches long.",
+      "difficulty": -2.1,
+      "points": 1,
+      "goal": "Five worms are 2, 4, 2, 3 and 4 inches long. There is a pile for each length: 2, 3, 4 and 5 inches. Lay one mark for each worm on the pile for its length.",
+      "materials": [
+        {
+          "id": "marks",
+          "name": "Mark",
+          "equipment": "counter",
+          "quantity": 7,
+          "values": {
+            "value": 1
+          }
+        },
+        {
+          "id": "pile-2",
+          "name": "Pile for 2 inches",
+          "equipment": "tray"
+        },
+        {
+          "id": "pile-3",
+          "name": "Pile for 3 inches",
+          "equipment": "tray"
+        },
+        {
+          "id": "pile-4",
+          "name": "Pile for 4 inches",
+          "equipment": "tray"
+        },
+        {
+          "id": "pile-5",
+          "name": "Pile for 5 inches",
+          "equipment": "tray"
+        }
+      ],
+      "stages": [
+        {
+          "id": "p",
+          "title": "Make the plot",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-pile-2",
+              "instruction": "Lay marks on the pile for 2 inches: one for each worm of this length.",
+              "action": "place",
+              "target": "marks",
+              "to": "pile-2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 2
+              },
+              "feedback": "The worms are 2, 4, 2, 3 and 4 inches long. How many are 2 inches long?",
+              "stays": true
+            },
+            {
+              "id": "t-pile-3",
+              "instruction": "Lay marks on the pile for 3 inches: one for each worm of this length.",
+              "action": "place",
+              "target": "marks",
+              "to": "pile-3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The worms are 2, 4, 2, 3 and 4 inches long. How many are 3 inches long?",
+              "stays": true
+            },
+            {
+              "id": "t-pile-4",
+              "instruction": "Lay marks on the pile for 4 inches: one for each worm of this length.",
+              "action": "place",
+              "target": "marks",
+              "to": "pile-4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 2
+              },
+              "feedback": "The worms are 2, 4, 2, 3 and 4 inches long. How many are 4 inches long?",
+              "stays": true
+            },
+            {
+              "id": "t-look",
+              "instruction": "Count your marks. Are there as many as worms? Then look closely at the pile that has just one mark.",
+              "action": "inspect",
+              "target": "pile-3",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "One worm is 3 inches long.",
+              "given": [
+                {
+                  "target": "pile-5",
+                  "check": {
+                    "type": "range",
+                    "property": "total",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "No worm is 5 inches long. Take the marks off that pile. Then look again."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-plot-nearest",
+      "type": "choice",
+      "skills": ["math.data.first-line-plots"],
+      "prompt": "A worm ends just after 3 on the ruler. Where does its mark go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "above the 3"
+        },
+        {
+          "id": "b",
+          "text": "above the 4",
+          "feedback": "Which number is closer to the end?"
+        },
+        {
+          "id": "c",
+          "text": "between 3 and 4",
+          "feedback": "In this plot, each mark goes above a number."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which number is closer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is about 3 inches long. So the mark goes above the 3.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-plot-shells",
+      "type": "choice",
+      "skills": ["math.data.first-line-plots"],
+      "prompt": "Look at the line plot of shells. How many shells are longer than 3 inches?",
+      "image": {
+        "src": "media/b-shell-plot.svg",
+        "alt": "Line plot of shells in inches. Two marks above 2, one above 3, four above 4, none above 5, one above 6."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "4",
+          "feedback": "That is just one of the piles past 3."
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "8",
+          "feedback": "That is all of them."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the marks after the 3.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 shells are 4 inches long, and 1 is 6 inches long. That makes 5.",
+      "difficulty": -1.6
+    }
+  ]
+}

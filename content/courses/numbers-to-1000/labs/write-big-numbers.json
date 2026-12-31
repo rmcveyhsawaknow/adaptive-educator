@@ -1,0 +1,252 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "write-big-numbers",
+  "minutes": 8,
+  "title": "Write big numbers",
+  "summary": "Hear a number, then write it in digits, as a sum and in words.",
+  "skills": ["math.place-value.write-1000", "math.place-value.to-120"],
+  "goal": "Lay 100 beads and 8 more on the mat. Write the number in the row. Write three hundred sixty-two in digits. Then write it as a sum. At the end, write 540 in words.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "mat",
+      "name": "Mat",
+      "equipment": "mat",
+      "only": true
+    },
+    {
+      "id": "hundred-block",
+      "name": "Flat block",
+      "equipment": "base-ten",
+      "quantity": 1,
+      "values": {
+        "cubes": 100
+      }
+    },
+    {
+      "id": "ten-block",
+      "name": "Long block",
+      "equipment": "base-ten",
+      "quantity": 1,
+      "values": {
+        "cubes": 10
+      }
+    },
+    {
+      "id": "one-block",
+      "name": "Small block",
+      "equipment": "base-ten",
+      "quantity": 9,
+      "values": {
+        "cubes": 1
+      }
+    },
+    {
+      "id": "row",
+      "name": "Row for writing",
+      "equipment": "row"
+    },
+    {
+      "id": "zero",
+      "name": "Card “0”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "one",
+      "name": "Card “1”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "two",
+      "name": "Card “2”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "three",
+      "name": "Card “3”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "six",
+      "name": "Card “6”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "eight",
+      "name": "Card “8”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "threehundred",
+      "name": "Card “300”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "sixty",
+      "name": "Card “60”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "plus",
+      "name": "Card “+”",
+      "equipment": "word-card",
+      "quantity": 2
+    },
+    {
+      "id": "wfive",
+      "name": "Card “five”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "wfour",
+      "name": "Card “four”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "whundred",
+      "name": "Card “hundred”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "wforty",
+      "name": "Card “forty”",
+      "equipment": "word-card",
+      "quantity": 1
+    },
+    {
+      "id": "wfourteen",
+      "name": "Card “fourteen”",
+      "equipment": "word-card",
+      "quantity": 1
+    }
+  ],
+  "stages": [
+    {
+      "id": "digits",
+      "title": "In digits",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-hundred",
+          "instruction": "You have 10 bags with 10 beads each. That is as much as one flat block. Put that block on the mat.",
+          "action": "place",
+          "target": "hundred-block",
+          "to": "mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ten tens are one hundred.",
+          "feedback": "Ten bags with ten beads are 100. One flat block is 100.",
+          "stays": true
+        },
+        {
+          "id": "lay-ones",
+          "instruction": "You have 8 more beads. Each small block is one bead. Put 8 small blocks on the mat, too.",
+          "action": "place",
+          "target": "one-block",
+          "to": "mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 8
+          },
+          "hint": "Say one number for each small block.",
+          "feedback": "There should be 8 small blocks. Count them again.",
+          "stays": true
+        },
+        {
+          "id": "write-108",
+          "instruction": "How many beads are on the mat? Write the number in the row with number cards.",
+          "action": "set",
+          "target": "row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "one-zero-eight"
+          },
+          "hint": "Ten tens are one hundred. How many more?",
+          "feedback": "The flat block is one hundred. There are no more tens, and 8 ones. Each place needs a card."
+        },
+        {
+          "id": "write-362",
+          "instruction": "Now write “three hundred sixty-two”. Clear the row first.",
+          "action": "set",
+          "target": "row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "three-six-two"
+          },
+          "hint": "How many hundreds? How many tens? How many ones?",
+          "feedback": "Three hundreds, six tens and two ones. Each place needs one card."
+        }
+      ]
+    },
+    {
+      "id": "sum",
+      "title": "As a sum",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "sum-362",
+          "instruction": "Write the same number as a sum. Start with the hundreds. Put a plus between the parts.",
+          "action": "set",
+          "target": "row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "threehundred-plus-sixty-plus-two"
+          },
+          "hint": "300 and 60 and … ?",
+          "feedback": "Take it apart: the hundreds, then the tens, then the ones. A plus goes between them."
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "title": "In words",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "words-540",
+          "instruction": "Look at 540. Write it in words. Use the word cards.",
+          "action": "set",
+          "target": "row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "wfive-whundred-wforty"
+          },
+          "hint": "How do you say it? The hundreds come first.",
+          "feedback": "Say the hundreds first. Then say the four tens as one word."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-2nbt", "ccss-1nbt"]
+}

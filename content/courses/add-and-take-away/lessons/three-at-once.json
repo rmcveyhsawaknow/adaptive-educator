@@ -1,0 +1,228 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "three-at-once",
+  "title": "Three numbers at once",
+  "summary": "Turn them, group them, and add them.",
+  "skills": ["math.operations.add-sub-20"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-9-7",
+        "type": "choice",
+        "skills": ["math.operations.add-sub-20"],
+        "prompt": "What is $9 + 7$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "16"
+          },
+          {
+            "id": "b",
+            "text": "15",
+            "feedback": "You are close. 9 needs one. How many are left of the 7?"
+          },
+          {
+            "id": "c",
+            "text": "17",
+            "feedback": "You added all seven to ten. One of them went to the 9."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many does 9 need to make ten?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 needs one. Six are left. Ten and six is 16.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Three baskets",
+      "transcript": "One basket has 4 apples. One has 5 pears. One has 6 plums. Which two do you add first?"
+    },
+    {
+      "id": "turn",
+      "type": "text",
+      "title": "Turn it",
+      "body": "You can add in any order. $3 + 9$ is hard to count. Turn it around: $9 + 3 = 12$. So $3 + 9 = 12$, too.",
+      "sources": ["ccss-1oa"]
+    },
+    {
+      "id": "group",
+      "type": "text",
+      "title": "Look for a ten",
+      "body": "You have 4, 5 and 6. Look for a ten! 4 and 6 is ten. Then add 5. That is 15. You can add any two first.",
+      "sources": ["ccss-1oa"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is $8 + 3 + 2$?",
+      "work": ["8 and 2 is ten.", "Ten and 3 is 13."],
+      "answer": "$8 + 3 + 2 = 13$"
+    },
+    {
+      "id": "try-turn",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "turn-2-11",
+        "type": "choice",
+        "skills": ["math.operations.add-sub-20"],
+        "prompt": "You know that $11 + 2 = 13$. What do you know now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$11 - 2 = 13$",
+            "feedback": "Taking away makes it less than 11."
+          },
+          {
+            "id": "b",
+            "text": "$2 + 13 = 11$",
+            "feedback": "13 is all of it."
+          },
+          {
+            "id": "c",
+            "text": "$2 + 11 = 13$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Turn the two parts around.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can turn the two parts around. The sum stays the same.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "turn-1-6",
+          "type": "choice",
+          "skills": ["math.operations.add-sub-20"],
+          "prompt": "Which one is the same as $1 + 6$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$6 + 1$"
+            },
+            {
+              "id": "b",
+              "text": "$6 - 1$",
+              "feedback": "Minus takes away."
+            },
+            {
+              "id": "c",
+              "text": "$6 + 6$",
+              "feedback": "There is just one 6."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Turn it around.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can turn it around: $6 + 1$.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "group-why",
+          "type": "choice",
+          "skills": ["math.operations.add-sub-20"],
+          "prompt": "Mia works out $7 + 5 + 5$. She adds 5 and 5 first. Is that all right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No, start on the left",
+              "feedback": "You may start with any two."
+            },
+            {
+              "id": "b",
+              "text": "Yes, the sum is the same"
+            },
+            {
+              "id": "c",
+              "text": "No, 7 is the biggest",
+              "feedback": "The biggest does not have to be first."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does the order change how many there are?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can add any two first: $5 + 5 = 10$. Then $10 + 7 = 17$.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-three",
+      "type": "check",
+      "title": "A story with three",
+      "item": {
+        "id": "story-9-4-1",
+        "type": "choice",
+        "skills": ["math.operations.add-sub-20"],
+        "prompt": "You pick 9 red flowers, 4 blue ones and 1 white one. How many flowers do you have?",
+        "options": [
+          {
+            "id": "a",
+            "text": "13",
+            "feedback": "You left one out."
+          },
+          {
+            "id": "b",
+            "text": "14"
+          },
+          {
+            "id": "c",
+            "text": "15",
+            "feedback": "That is one too many."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which two make ten?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 and 1 is ten. Ten and 4 is 14.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Can you turn $9 - 4$ around, too? Try it with nine beans."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Find three small groups of things. How many are there in all? Look for a ten."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you go back past ten."
+    }
+  ]
+}
