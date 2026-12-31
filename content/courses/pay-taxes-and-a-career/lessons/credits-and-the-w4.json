@@ -5,7 +5,7 @@
   "summary": "Tell a credit from a deduction, and fill in the form that sets your tax for each check.",
   "skills": ["social-studies.economics.income-taxes"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 16,
   "steps": [
     {
       "id": "hook",
@@ -135,6 +135,43 @@
       "sources": ["eitc", "child", "student"]
     },
     {
+      "id": "try-refundable",
+      "type": "check",
+      "title": "What happens at zero?",
+      "item": {
+        "id": "refund-or-zero",
+        "type": "choice",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Two people each owe \\$300 of tax. Sue has a *refundable* credit of \\$800. Tim has a *non-refundable* credit of \\$800. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both get \\$500 back.",
+            "feedback": "Tim’s credit stops at zero."
+          },
+          {
+            "id": "b",
+            "text": "Both pay \\$300, because credits count only next year.",
+            "feedback": "They count for this year’s tax."
+          },
+          {
+            "id": "c",
+            "text": "Both pay no tax, but only Sue gets \\$500 back."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one pays out what is left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both credits bring the tax to zero. What is left, 800 − 300 = 500, is paid out only with the refundable one. That is why it helps people with low incomes most.",
+        "difficulty": 2.3,
+        "sources": ["credit"]
+      }
+    },
+    {
       "id": "try-who",
       "type": "check",
       "title": "Who gains most?",
@@ -175,7 +212,7 @@
       "id": "w4",
       "type": "text",
       "title": "The form on your first day",
-      "body": "On your first day, the employer gives you a **Form W-4**. It tells how much income tax to take from each check.\n\n1. *Step 1*: name, address, and if you are single, married or head of a household\n2. *Step 2*: only if you have a second job, or your spouse works\n3. *Step 3*: children and other dependents. This lowers the tax\n4. *Step 4*: other income, larger deductions, or extra tax that you want taken off. You may leave it empty\n5. *Step 5*: sign it. Without a name, it does not count\n\nIf too little comes off, you owe money in April. If too much comes off, you get it back later, without interest. After a wedding, a baby or a new job, fill in a new one. (Our link shows the form of 2022. Some sums on it have changed since.)",
+      "body": "On your first day, the employer gives you a **Form W-4**. It tells how much income tax to take from each check.\n\n1. *Step 1*: name, address, and if you are single, married or head of a household\n2. *Step 2*: only if you have a second job, or your spouse works\n3. *Step 3*: children and other dependents. This lowers the tax\n4. *Step 4*: other income, larger deductions, or extra tax that you want taken off. You may leave it empty\n5. *Step 5*: sign it. Without a name, it does not count\n\nIf too little comes off, you owe money in April. If too much comes off, you get it back later, without interest. After a wedding, a baby or a new job, fill in a new one.\n\nA student who owed no tax last year and will owe none this year may write “exempt” on the form. Then no income tax comes off. (Our link shows the form of 2022. Some sums on it have changed since.)",
       "sources": ["w4"]
     },
     {
@@ -228,7 +265,7 @@
         "id": "big-refund",
         "type": "choice",
         "skills": ["social-studies.economics.income-taxes"],
-        "prompt": "Dev gets a refund of \\$2,400 each spring and is proud of it. What does it also mean?",
+        "prompt": "Dev has no children and no credits. He gets a refund of \\$2,400 each spring and is proud of it. What does it also mean?",
         "options": [
           {
             "id": "a",
@@ -252,7 +289,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "2,400 ÷ 12 = 200. A new W-4 would put it in his checks. Some people like the refund as a way to save, but it earns no interest.",
+        "explanation": "Without a refundable credit, a refund is only his own money that came late. 2,400 ÷ 12 = 200. A new W-4 would put it in his checks. Some people like the refund as a way to save, but it earns no interest.",
         "difficulty": 2.3
       }
     },

@@ -5,7 +5,7 @@
   "summary": "Explain gaps in pay between jobs, within one job, and between groups of people.",
   "skills": ["social-studies.economics.earning-paths"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 17,
   "steps": [
     {
       "id": "hook",
@@ -124,6 +124,48 @@
       ]
     },
     {
+      "id": "try-same",
+      "type": "check",
+      "title": "Same job, more pay",
+      "item": {
+        "id": "same-job-why",
+        "type": "match",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "Two people in each pair do the same kind of job, but one earns more. Match each pair with the best reason.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "A roofer works at 100 feet, another one on garages.",
+            "right": "risk"
+          },
+          {
+            "id": "b",
+            "left": "A cook has 12 years behind her, another one has 6 months.",
+            "right": "experience"
+          },
+          {
+            "id": "c",
+            "left": "A welder can also weld aluminum, another one can’t.",
+            "right": "a rare skill"
+          },
+          {
+            "id": "d",
+            "left": "A clerk works in San Francisco, another one in a small town.",
+            "right": "a costly place"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the employer pay the extra money for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The title is the same, but the work is not worth the same to the employer, or life costs more there.",
+        "difficulty": 2.0,
+        "sources": ["bls-differ"]
+      }
+    },
+    {
       "id": "table",
       "type": "image",
       "title": "More schooling, more pay, on average",
@@ -175,6 +217,43 @@
       }
     },
     {
+      "id": "try-jobless",
+      "type": "check",
+      "title": "The other column",
+      "item": {
+        "id": "jobless-part",
+        "type": "choice",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "Look at the last column of the table. Of 1,000 people with a high school diploma who want to work, about 43 have no job. How many are it with a bachelor’s degree, and what does this show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "about 43 as well: schooling changes only the pay",
+            "feedback": "Read the last column again: 2.8%."
+          },
+          {
+            "id": "b",
+            "text": "about 28: more schooling often means fewer people without work"
+          },
+          {
+            "id": "c",
+            "text": "none: with a degree, everybody finds work",
+            "feedback": "2.8% of them look for a job."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "2.8% of 1,000.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "28 of 1,000. More schooling opens more kinds of jobs, so fewer people stay without one. It is no promise for one person.",
+        "difficulty": 2.0,
+        "sources": ["bls-pays"]
+      }
+    },
+    {
       "id": "gaps",
       "type": "text",
       "title": "Gaps between groups",
@@ -216,6 +295,46 @@
         "explanation": "Different jobs explain one part. Differences within jobs explain a large part, too. So no single reason is enough.",
         "difficulty": 2.45,
         "sources": ["gap-ok"]
+      }
+    },
+    {
+      "id": "try-race",
+      "type": "check",
+      "title": "One gap, several reasons",
+      "item": {
+        "id": "race-reasons",
+        "type": "multi",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "In Connecticut, Black workers earned 70 cents for each dollar of white workers. Which are reasons that researchers name? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Some employers treat people worse because of their race."
+          },
+          {
+            "id": "b",
+            "text": "Schools and families with less money open fewer doors."
+          },
+          {
+            "id": "c",
+            "text": "The law allows lower pay for some groups.",
+            "feedback": "It forbids this."
+          },
+          {
+            "id": "d",
+            "text": "Groups work in different jobs, and some of these pay less."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Think of the school, the kind of job, and the way people are treated.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The reasons work together. An unfair start leads to other jobs, and even within one job, a gap can stay. Paying less because of race is against the law.",
+        "difficulty": 2.45,
+        "sources": ["gap-ct", "title-seven"]
       }
     },
     {

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "plan-check",
-  "minutes": 32,
-  "title": "Show what you know: the plan",
-  "summary": "Fourteen questions and one task about goals, budgets, inflation, saving and sharing.",
+  "minutes": 24,
+  "title": "Show what you know: goals and a budget",
+  "summary": "Eleven questions and one task about goals, budgets and changes.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -27,7 +27,7 @@
       ],
       "hints": [
         {
-          "text": "What is missing? Divide by 10.",
+          "text": "How much is still missing? How many months are there?",
           "cost": 0.25
         }
       ],
@@ -68,7 +68,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "A full budget holds all four kinds.",
+      "explanation": "Rent is the same each month, and food is not. Saving is for you, later. Giving is for others. Who has very little may leave a line empty.",
       "difficulty": 1.55,
       "sources": ["matters"]
     },
@@ -102,7 +102,7 @@
       "id": "u-cut",
       "type": "order",
       "skills": ["social-studies.economics.savings-plan"],
-      "prompt": "Income falls. In which order would you look for savings, so that it hurts least?",
+      "prompt": "Lena has only \\$200 for emergencies, so she wants to keep saving as long as she can. Now her income falls. Put in order where she looks for the missing money.",
       "entries": [
         {
           "id": "a",
@@ -123,11 +123,11 @@
       ],
       "hints": [
         {
-          "text": "What can go without harm? What protects you next time?",
+          "text": "What can go without harm? What does she want to touch last?",
           "cost": 0.25
         }
       ],
-      "explanation": "Free money and wants come first. Savings come last, because they are the cushion for the next surprise.",
+      "explanation": "Free money and wants come first, then cheaper needs. Her cushion is thin, so the monthly saving comes last.",
       "difficulty": 2.0
     },
     {
@@ -223,222 +223,122 @@
       "difficulty": 2.0
     },
     {
-      "id": "u-real",
-      "type": "numeric",
+      "id": "u-near-far",
+      "type": "match",
       "skills": ["social-studies.economics.savings-plan"],
-      "prompt": "\\$3,000 lie in savings at 2%. Prices rise by 6%. How many dollars are missing after a year to buy the same as before?",
-      "answer": 120,
-      "mistakes": [
+      "prompt": "Match each sentence with its kind.",
+      "pairs": [
         {
-          "answer": 180,
-          "feedback": "Count the interest."
+          "id": "a",
+          "left": "“\\$600 for a phone by March”",
+          "right": "short-term goal"
         },
         {
-          "answer": 60,
-          "feedback": "This is the interest."
+          "id": "b",
+          "left": "“\\$30,000 for a shop of my own in ten years”",
+          "right": "long-term goal"
+        },
+        {
+          "id": "c",
+          "left": "“I should save more”",
+          "right": "no goal yet"
         }
       ],
       "hints": [
         {
-          "text": "Compare what it costs now with what is there.",
+          "text": "Is there a sum? Is there a date? How far is it?",
           "cost": 0.25
         }
       ],
-      "explanation": "3,180 − 3,060 = 120.",
+      "explanation": "A goal has a sum and a date. Up to about a year is short-term.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "u-near-or-far",
+      "type": "choice",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "Jan saves \\$150 a month for a trip next summer. If he skips it, the same money could go into a fund for his old age, 40 years away. Which sentence describes the trade-off?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The trip now costs him what \\$150 a month could become in 40 years."
+        },
+        {
+          "id": "b",
+          "text": "There is none, because the trip is in summer and old age is later.",
+          "feedback": "The same dollar can go to only one of them."
+        },
+        {
+          "id": "c",
+          "text": "The fund is always right, because it pays more.",
+          "feedback": "It depends on what he values, and he can do some of both."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does he give up in each case?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A near goal and a far goal compete for the same dollars. Knowing the price of each, he can choose, or split the sum.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "u-tax-change",
+      "type": "numeric",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "Raj gets a raise of \\$300 a month. \\$75 of it go to taxes. His bus pass goes up by \\$15, and he wants to give \\$20 a month to a food bank. How many dollars more can he save each month?",
+      "answer": 190,
+      "mistakes": [
+        {
+          "answer": 265,
+          "feedback": "The taxes come off first."
+        },
+        {
+          "answer": 225,
+          "feedback": "Take off the pass and the gift as well."
+        },
+        {
+          "answer": 300,
+          "feedback": "This is the raise before taxes."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What arrives of the raise? What does he spend of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "300 − 75 = 225, and 225 − 15 − 20 = 190. A plan counts with what arrives.",
       "difficulty": 2.0,
       "unit": "dollars"
     },
     {
-      "id": "u-nominal",
-      "type": "choice",
+      "id": "u-life",
+      "type": "numeric",
       "skills": ["social-studies.economics.savings-plan"],
-      "prompt": "“In 1980 my one-year CD paid 10%. Those were good times!” Say that prices rose by 13% in the same year. What do you answer?",
-      "options": [
+      "prompt": "Ola’s son moves out. Food falls by \\$180 a month, the phone bill by \\$35. But she loses a tax credit worth \\$45 a month, and sends her son \\$100. How many dollars more are free each month?",
+      "answer": 70,
+      "mistakes": [
         {
-          "id": "a",
-          "text": "Right, 10% is always better than 3%.",
-          "feedback": "It depends on the prices."
+          "answer": 215,
+          "feedback": "Look at the credit and at what she sends."
         },
         {
-          "id": "b",
-          "text": "Banks paid too much, and lost money each year.",
-          "feedback": "They asked even more for loans."
-        },
-        {
-          "id": "c",
-          "text": "The money still bought less at the end of the year."
+          "answer": 360,
+          "feedback": "The last two sums make it less, and not more."
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "Take inflation off the interest.",
+          "text": "What gets smaller? What does she lose or give?",
           "cost": 0.25
         }
       ],
-      "explanation": "10 − 13 = −3. High interest came with high inflation, and savers lost purchasing power.",
-      "difficulty": 2.45
-    },
-    {
-      "id": "u-ibond",
-      "type": "choice",
-      "skills": ["social-studies.economics.savings-plan"],
-      "prompt": "What makes a Series I bond special?",
-      "options": [
-        {
-          "id": "a",
-          "text": "It can be cashed on any day without a loss.",
-          "feedback": "Not in the first 12 months."
-        },
-        {
-          "id": "b",
-          "text": "A part of its rate follows inflation."
-        },
-        {
-          "id": "c",
-          "text": "It pays the same rate for as long as you hold it.",
-          "feedback": "One part changes every six months."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "What does the “I” stand for?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "When prices rise faster, the bond pays more.",
+      "explanation": "180 + 35 = 215, and 215 − 45 − 100 = 70. Each large change in life is a reason to open the plan again.",
       "difficulty": 2.0,
-      "sources": ["ibond"]
-    },
-    {
-      "id": "u-obstacle",
-      "type": "match",
-      "skills": ["social-studies.economics.savings-plan"],
-      "prompt": "Match each obstacle with a strategy that fits.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "I forget to save.",
-          "right": "automatic transfer on payday"
-        },
-        {
-          "id": "b",
-          "left": "The goal is so far away.",
-          "right": "small steps with a date for each"
-        },
-        {
-          "id": "c",
-          "left": "My friends always want to go out.",
-          "right": "suggest something free"
-        }
-      ],
-      "hints": [
-        {
-          "text": "What gets in the way: memory, distance or people?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A strategy works when it fits the obstacle.",
-      "difficulty": 2.0
-    },
-    {
-      "id": "u-first",
-      "type": "choice",
-      "skills": ["social-studies.economics.savings-plan"],
-      "prompt": "What does “pay yourself first” mean?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Buy yourself something nice on payday.",
-          "feedback": "This is spending."
-        },
-        {
-          "id": "b",
-          "text": "Pay your own bills before you help others.",
-          "feedback": "This is about bills."
-        },
-        {
-          "id": "c",
-          "text": "Move savings away before you spend."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What leaves the account first?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Savings go out on payday, and the rest is for spending.",
-      "difficulty": 1.55,
-      "sources": ["first"]
-    },
-    {
-      "id": "u-partner",
-      "type": "choice",
-      "skills": ["social-studies.economics.savings-plan"],
-      "prompt": "Kim and Lou want to open a joint account. Kim says: “I will not talk about my debts. That is private.” Which answer is both kind and wise?",
-      "options": [
-        {
-          "id": "a",
-          "text": "“Then I will look into your phone tonight.”",
-          "feedback": "This breaks trust."
-        },
-        {
-          "id": "b",
-          "text": "“You need not. But then let us keep separate accounts for now.”"
-        },
-        {
-          "id": "c",
-          "text": "“Fine, love is all that counts. Let us open it.”",
-          "feedback": "Lou would share a risk without knowing it."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "What does a joint account share?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Privacy is a right. But sharing money without sharing the facts is risky for the other person.",
-      "difficulty": 2.45,
-      "sources": ["newlyweds"]
-    },
-    {
-      "id": "u-influence",
-      "type": "multi",
-      "skills": ["social-studies.economics.savings-plan"],
-      "prompt": "Which outside influences can make saving harder? Choose all that fit.",
-      "options": [
-        {
-          "id": "a",
-          "text": "friends who shop as a hobby"
-        },
-        {
-          "id": "b",
-          "text": "ads that follow you from page to page"
-        },
-        {
-          "id": "c",
-          "text": "an automatic transfer on payday",
-          "feedback": "This makes it easier."
-        },
-        {
-          "id": "d",
-          "text": "a feed full of new things"
-        }
-      ],
-      "answers": ["a", "b", "d"],
-      "hints": [
-        {
-          "text": "What pushes you to spend?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "People, ads and feeds push toward spending. An automatic transfer pulls the other way.",
-      "difficulty": 1.55
+      "unit": "dollars"
     },
     {
       "id": "u-task",

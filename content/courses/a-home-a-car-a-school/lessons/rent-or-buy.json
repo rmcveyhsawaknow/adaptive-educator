@@ -5,7 +5,7 @@
   "summary": "Compare what renting and buying cost for short and long stays, and what fits a person.",
   "skills": ["social-studies.economics.rent-or-buy-a-home"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 17,
   "steps": [
     {
       "id": "hook",
@@ -26,9 +26,9 @@
       "title": "The answer depends on the years",
       "image": {
         "src": "media/rent-buy.svg",
-        "alt": "Table of the cost after all. Stay 2 years: rent 35,000 dollars, buy 49,000. Stay 5 years: rent 92,000, buy 87,000. Stay 10 years: rent 199,000, buy 141,000."
+        "alt": "Table of the cost after all. Stay 2 years: rent 35,000 dollars, buy 52,000. Stay 5 years: rent 92,000, buy 96,000. Stay 10 years: rent 199,000, buy 162,000."
       },
-      "body": "Here the home costs \\$240,000, and prices and rents rise by 3% a year. “After all” means: all that was paid, minus what the owner gets at the sale after the loan is paid back. If home prices did *not* rise, buying would cost \\$123,000 after five years, and renting would be better. (The numbers are made up.)"
+      "body": "Here the home costs \\$240,000, with 10% paid at once. Prices, rents, taxes and repairs rise by 3% a year. “After all” means: all that was paid, minus what the owner gets at the sale after the loan is paid back. If home prices did *not* rise, buying would cost about \\$132,000 after five years. Then renting would be far better. (The numbers are made up.)"
     },
     {
       "id": "worked",
@@ -37,11 +37,48 @@
       "problem": "Priya buys, and sells after two years.",
       "work": [
         "At the start: 24,000 down + 7,200 closing costs = \\$31,200.",
-        "24 months × 1,935 for loan, taxes, insurance and repairs = \\$46,440.",
+        "24 months × 1,403 for the loan and its insurance = \\$33,672.",
+        "Taxes, home insurance and repairs for two years: \\$15,590.",
         "At the sale, after fees and the loan, she gets back \\$28,800.",
-        "31,200 + 46,440 − 28,800 = \\$48,840."
+        "31,200 + 33,672 + 15,590 − 28,800 = \\$51,662."
       ],
-      "answer": "That is about \\$49,000. Rent for two years would be \\$35,000. The fees of buying and selling need years to pay off."
+      "answer": "That is about \\$52,000. Rent for two years would be \\$35,000. The fees of buying and selling need years to pay off."
+    },
+    {
+      "id": "try-town",
+      "type": "check",
+      "title": "Prices of your own town",
+      "item": {
+        "id": "own-town",
+        "type": "choice",
+        "skills": ["social-studies.economics.rent-or-buy-a-home"],
+        "prompt": "Use this rule of thumb: divide the price of a home by the rent of a similar home for a *year*. Below 15, buying often wins. Above 20, renting often wins. In a town, a home costs \\$330,000, or \\$1,250 a month to rent. What does the rule say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Buying often wins there.",
+            "feedback": "330,000 ÷ 15,000 is not below 15."
+          },
+          {
+            "id": "b",
+            "text": "Renting often wins there."
+          },
+          {
+            "id": "c",
+            "text": "It can’t be used, because rents rise.",
+            "feedback": "Prices rise, too. It is only a first look."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the rent for a year?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 × 1,250 = 15,000, and 330,000 ÷ 15,000 = 22. Now do it for your own town: look up a home and a similar one for rent. How long you stay counts as well.",
+        "difficulty": 2.6
+      }
     },
     {
       "id": "try-break",
@@ -138,7 +175,7 @@
       "id": "person",
       "type": "text",
       "title": "More than money",
-      "body": "Many younger adults rent, for good reasons:\n\n- They may move for a job or for love.\n- They have no money for a down payment and repairs yet.\n- Their record with credit is short.\n- They want no work with the roof and the yard.\n\nOthers want to stay for long, to paint walls and keep a dog, or to have a fixed payment. A home also shapes your day: the trip to work, friends nearby, quiet at night. A cheap flat with two hours of travel can cost you more than money.",
+      "body": "Many younger adults rent, for good reasons:\n\n- They may move for a job or for love.\n- They have no money for a down payment and repairs yet.\n- Their record with credit is short.\n- They want no work with the roof and the yard.\n\nOthers want to stay for long, to paint walls and keep a dog, or to have a fixed payment. A home also shapes your day: the trip to work, friends nearby, quiet at night. A cheap apartment with two hours of travel can cost you more than money.",
       "sources": ["own-home"]
     },
     {

@@ -5,7 +5,7 @@
   "summary": "Tell secured loans from unsecured ones, and see what happens when the payments stop.",
   "skills": ["social-studies.economics.credit-offers"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 16,
   "steps": [
     {
       "id": "hook",
@@ -35,6 +35,43 @@
         "Shared by 100 loans, that is \\$10 or \\$50 for each."
       ],
       "answer": "The unsecured group has to pay \\$40 more each, only to cover the losses. That is why its rate is higher."
+    },
+    {
+      "id": "try-pledge",
+      "type": "check",
+      "title": "Why it is cheaper",
+      "item": {
+        "id": "pledge-why",
+        "type": "choice",
+        "skills": ["social-studies.economics.credit-offers"],
+        "prompt": "Two people with the same income and the same record borrow \\$5,000. Kim pledges her car. Lou pledges nothing. Why does Kim get the lower rate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because people with cars are more honest.",
+            "feedback": "The lender asks about the loss, and not about honesty."
+          },
+          {
+            "id": "b",
+            "text": "Because the lender can sell the car if she stops paying."
+          },
+          {
+            "id": "c",
+            "text": "Because the lender owns her car while the loan runs.",
+            "feedback": "She owns it. The lender may take it only if she does not pay."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What can the lender still get back when the payments stop?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The car limits the loss. With Lou, the lender may get nothing back. So Lou pays more for the same sum.",
+        "difficulty": 1.7,
+        "sources": ["basics"]
+      }
     },
     {
       "id": "try-sort",
@@ -86,7 +123,7 @@
             {
               "id": "a",
               "text": "the first payment on a loan",
-              "feedback": "That is a down payment."
+              "feedback": "That is an installment, a small part of the debt."
             },
             {
               "id": "b",
@@ -146,8 +183,56 @@
       "id": "default",
       "type": "text",
       "title": "When the payments stop",
-      "body": "To stop paying is to **default**. Then the two kinds go different ways.\n\n- *Car loan*: the lender may take the car back, as long as nobody breaks the peace. This is a **repossession**. In many states no court and no warning are needed. The car is sold. If the sale brings less than you owe, you still owe the rest.\n- *Home loan*: the lender can take the home through a **foreclosure**, by the rules of the state.\n- *Card*: no thing is taken. Fees and interest grow, a collector may call, and the lender can go to court.\n\nBoth kinds hurt your credit record.",
+      "body": "To stop paying is to **default**. Then the two kinds go different ways.\n\n- *Car loan*: the lender may take the car back. This is a **repossession**. In many states no court and no warning are needed. The car is sold. If the sale brings less than you owe, you still owe the rest.\n- *Home loan*: the lender can take the home through a **foreclosure**, by the rules of the state.\n- *Card*: no thing is taken. Fees and interest grow, a collector may call, and the lender can go to court.\n\nBoth kinds hurt your credit record.",
       "sources": ["repo", "shortfall", "foreclose", "handbook", "garnish"]
+    },
+    {
+      "id": "repo-rights",
+      "type": "text",
+      "title": "Rights when a car is taken",
+      "body": "Both sides have rights.\n\n- The lender may take the car without a court, but it may not **break the peace**: no force, no threats, and no breaking into a locked garage. If you say no and stand in the way, it has to go to court.\n- The lender has to tell you before it sells the car.\n- Until the sale, you can get the car back if you pay the debt and the costs.\n- If the sale brings more than you owe, the extra money is yours.",
+      "sources": ["repo", "before-sale", "redeem", "shortfall"]
+    },
+    {
+      "id": "try-repo",
+      "type": "check",
+      "title": "May they do that?",
+      "item": {
+        "id": "repo-may",
+        "type": "multi",
+        "skills": ["social-studies.economics.credit-offers"],
+        "prompt": "Ravi is three months late with his car loan. What may the lender do in most states? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "take the car from the street without going to court"
+          },
+          {
+            "id": "b",
+            "text": "cut the lock of his garage at night",
+            "feedback": "That breaks the peace."
+          },
+          {
+            "id": "c",
+            "text": "sell the car, after telling him"
+          },
+          {
+            "id": "d",
+            "text": "keep the \\$800 that the sale brings above the debt",
+            "feedback": "The extra money belongs to him."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Which steps need no force and hide nothing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lender may take and sell the car. It may not use force, and it has to tell him about the sale and hand over any extra money.",
+        "difficulty": 2.2,
+        "sources": ["repo", "before-sale", "shortfall"]
+      }
     },
     {
       "id": "try-rest",

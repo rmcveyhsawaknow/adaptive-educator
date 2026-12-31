@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "later-check",
-  "minutes": 34,
-  "title": "Show what you know: later and safely",
-  "summary": "Fifteen questions and one task about taxes, plans, old age, advisers and fraud.",
+  "minutes": 40,
+  "title": "Show what you know: money for later",
+  "summary": "Twenty questions and one task about taxes, plans and old age.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -59,7 +59,7 @@
       ],
       "hints": [
         {
-          "text": "Roth: 10% off, then × 5. Traditional: × 5, then 20% off.",
+          "text": "When is the tax taken in each account: before the money grows, or after?",
           "cost": 0.25
         }
       ],
@@ -281,198 +281,353 @@
       "sources": ["sep"]
     },
     {
-      "id": "u-disclosure",
+      "id": "u-defer",
       "type": "choice",
-      "skills": ["social-studies.economics.investor-protection"],
-      "prompt": "Why must companies publish their numbers and risks?",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Ana and Bo both earn 6% a year and pay 22% tax on gains. Ana pays the tax each year. Bo’s account is tax-deferred. Who has more after 30 years, and why?",
       "options": [
         {
           "id": "a",
-          "text": "so that investors can judge for themselves"
+          "text": "Ana, because she has paid it all already.",
+          "feedback": "What she paid could not grow any more."
         },
         {
           "id": "b",
-          "text": "so that the state can choose the best company",
-          "feedback": "It does not choose."
+          "text": "Bo, because the unpaid tax kept growing for him."
         },
         {
           "id": "c",
-          "text": "so that rivals can copy their products",
-          "feedback": "This is not the aim."
+          "text": "Both have the same, since the rate is the same.",
+          "feedback": "The time of the tax matters, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to the money that is not yet paid as tax?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Bo pays later. Until then, the whole sum earns. The longer the time, the larger the gap.",
+      "difficulty": 2.6,
+      "sources": ["ira"]
+    },
+    {
+      "id": "u-limit",
+      "type": "choice",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Which sentence about the yearly limit for IRAs is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It counts a Roth and a traditional IRA together."
+        },
+        {
+          "id": "b",
+          "text": "It is the same number for ever.",
+          "feedback": "It rises with prices."
+        },
+        {
+          "id": "c",
+          "text": "It holds only for people over 50.",
+          "feedback": "They may even add more."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "Who has to decide with this information?",
+          "text": "How many limits are there for two kinds?",
           "cost": 0.25
         }
       ],
-      "explanation": "Without true numbers, buying stock would be like buying a car with the hood locked.",
-      "difficulty": 1.8,
-      "sources": ["act-1933", "act-1934"]
+      "explanation": "One limit covers both kinds. Look up this year’s number on the site of the tax office.",
+      "difficulty": 2.1,
+      "sources": ["ira-limit"]
     },
     {
-      "id": "u-duty",
-      "type": "match",
-      "skills": ["social-studies.economics.investor-protection"],
-      "prompt": "Match each word with its meaning.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "fiduciary duty",
-          "right": "act in the best interest of the client"
-        },
-        {
-          "id": "b",
-          "left": "due diligence",
-          "right": "look closely before you recommend"
-        },
-        {
-          "id": "c",
-          "left": "commission",
-          "right": "pay for each sale"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Which is a promise, which is work, and which is pay?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "An adviser with a fiduciary duty must put you first, and must tell you about conflicts.",
-      "difficulty": 2.3,
-      "sources": ["fiduciary", "diligence", "feel-good"]
-    },
-    {
-      "id": "u-hire",
-      "type": "order",
-      "skills": ["social-studies.economics.investor-protection"],
-      "prompt": "You look for an adviser. Put the steps in a sensible order.",
-      "entries": [
-        {
-          "id": "a",
-          "text": "Write down your goals and questions."
-        },
-        {
-          "id": "b",
-          "text": "Find some names, for example from people who have no profit from it."
-        },
-        {
-          "id": "c",
-          "text": "Check registration and record."
-        },
-        {
-          "id": "d",
-          "text": "Meet, ask about pay, and compare."
-        },
-        {
-          "id": "e",
-          "text": "Sign a contract that you have read."
-        }
-      ],
-      "hints": [
-        {
-          "text": "What do you need before you can compare?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "First know what you want. Check before you meet, and read before you sign.",
-      "difficulty": 2.3,
-      "sources": ["know"]
-    },
-    {
-      "id": "u-ponzi",
+      "id": "u-hsa-gain",
       "type": "choice",
-      "skills": ["social-studies.economics.investor-protection"],
-      "prompt": "Which fact shows best that a fund may be a Ponzi scheme?",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "What makes a health savings account special among all accounts?",
       "options": [
         {
           "id": "a",
-          "text": "It lost 12% in a year when all stocks lost 15%.",
-          "feedback": "This is normal."
+          "text": "The state pays half of each bill.",
+          "feedback": "Nobody pays half."
         },
         {
           "id": "b",
-          "text": "It costs 0.9% a year, and says so.",
-          "feedback": "This is a high but open cost."
+          "text": "It is open to all people with any health plan.",
+          "feedback": "The plan needs a high deductible."
         },
         {
           "id": "c",
-          "text": "It paid exactly 1% each month, even in a crash."
+          "text": "No tax going in, none while it grows, none for medical bills."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What do real prices do?",
+          "text": "At which three moments could tax be taken?",
           "cost": 0.25
         }
       ],
-      "explanation": "Real investments swing. A smooth line in wild times is often painted.",
-      "difficulty": 2.75,
-      "sources": ["ponzi", "flags"]
+      "explanation": "Three tax advantages at once, and what is not used stays yours.",
+      "difficulty": 2.6,
+      "sources": ["hsa"]
     },
     {
-      "id": "u-bet",
-      "type": "numeric",
-      "skills": ["social-studies.economics.investor-protection"],
-      "prompt": "You risk \\$110 to win \\$100. You win 55 of 100 bets, which very few people can do. How many dollars do you gain in 100 bets?",
-      "answer": 550,
-      "mistakes": [
-        {
-          "answer": 5500,
-          "feedback": "Take off the lost bets."
-        },
-        {
-          "answer": 1000,
-          "feedback": "A lost bet costs 110."
-        }
-      ],
-      "hints": [
-        {
-          "text": "55 × 100, minus 45 × 110.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "5,500 − 4,950 = 550. At 52 wins, you would already lose.",
-      "difficulty": 2.75,
-      "unit": "dollars"
-    },
-    {
-      "id": "u-gamble",
-      "type": "multi",
-      "skills": ["social-studies.economics.investor-protection"],
-      "prompt": "Which are costs of problem gambling for *others*? Choose all that fit.",
-      "options": [
+      "id": "u-school-two",
+      "type": "match",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Match each fact with the account for education.",
+      "pairs": [
         {
           "id": "a",
-          "text": "debts that the family has to pay"
+          "left": "grandparents can put in many thousands",
+          "right": "529 plan"
         },
         {
           "id": "b",
-          "text": "missed work"
-        },
-        {
-          "id": "c",
-          "text": "a lower chance to win the lottery",
-          "feedback": "The odds do not change."
-        },
-        {
-          "id": "d",
-          "text": "theft to pay for more bets"
+          "left": "at most \\$2,000 a year for each child",
+          "right": "Coverdell account"
         }
       ],
-      "answers": ["a", "b", "d"],
       "hints": [
         {
-          "text": "Who else is touched?",
+          "text": "Which one is small?",
           "cost": 0.25
         }
       ],
-      "explanation": "Families, employers and victims of theft pay a part of the price.",
-      "difficulty": 1.8,
-      "sources": ["impact", "teens"]
+      "explanation": "In both, the growth is free of tax if it pays for school. Some states add a tax advantage for the 529 plan.",
+      "difficulty": 2.6,
+      "sources": ["college", "coverdell"]
+    },
+    {
+      "id": "u-signup",
+      "type": "choice",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "In firm A, new workers must sign up for the retirement plan. In firm B, they are in from the first day, unless they say no. In which firm do more people save, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in A, because they chose it themselves",
+          "feedback": "Many mean to sign up, and never do."
+        },
+        {
+          "id": "b",
+          "text": "in both alike, because the plan is the same",
+          "feedback": "The start makes the difference."
+        },
+        {
+          "id": "c",
+          "text": "in B, because doing nothing means saving"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do people do who never get around to it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Most of us put things off. In firm B, this works for the worker. US law asks most new plans to do it this way.",
+      "difficulty": 2.1,
+      "sources": ["enroll"]
+    },
+    {
+      "id": "u-sources",
+      "type": "choice",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Why should somebody have *several* sources of income in old age?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If one falls away, the others still pay."
+        },
+        {
+          "id": "b",
+          "text": "The tax office asks for at least three.",
+          "feedback": "There is no such rule."
+        },
+        {
+          "id": "c",
+          "text": "Social Security pays only to people with a second income.",
+          "feedback": "It pays to all who have earned it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens if a firm fails, or prices fall?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Social Security, a plan, savings and some work can each fail or shrink. All at once is rare. The average payment, about \\$2,000 a month, is seldom enough alone.",
+      "difficulty": 2.1,
+      "sources": ["average"]
+    },
+    {
+      "id": "u-annuity",
+      "type": "multi",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "What is true for an annuity that pays for life? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "You give a company a sum, and it pays you each month."
+        },
+        {
+          "id": "b",
+          "text": "It is insured like a savings account.",
+          "feedback": "It is only as safe as the company."
+        },
+        {
+          "id": "c",
+          "text": "It goes on even if you live very long."
+        },
+        {
+          "id": "d",
+          "text": "Fees can be high, and it is hard to get out."
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "What do you give, what do you get, what does it cost?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It buys safety against a very long life. The price is fees, less freedom, and payments that mostly do not rise with prices.",
+      "difficulty": 2.6,
+      "sources": ["annuity"]
+    },
+    {
+      "id": "u-pension-pro",
+      "type": "choice",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "What is the great *advantage* of a pension for someone who stays with one employer for 30 years?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They can take all the money along at any time, to any new employer.",
+          "feedback": "This is true for a 401(k), once it is vested."
+        },
+        {
+          "id": "b",
+          "text": "A sum each month for life, and the employer carries the risk."
+        },
+        {
+          "id": "c",
+          "text": "They never pay tax on it.",
+          "feedback": "Pensions are mostly taxed."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who has to worry when prices fall?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The employer promises the sum and carries the risk. In a 401(k), the worker does.",
+      "difficulty": 2.1,
+      "sources": ["pension"]
+    },
+    {
+      "id": "u-vest",
+      "type": "numeric",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Ben put \\$6,000 of his own into the plan. His employer added \\$3,000, and Ben owns 20% more of it each year, starting with 20% after two years. He leaves after four years. How many dollars are his?",
+      "answer": 7800,
+      "mistakes": [
+        {
+          "answer": 9000,
+          "feedback": "Not all of the employer’s part is his yet."
+        },
+        {
+          "answer": 6000,
+          "feedback": "A part of the employer’s money is his as well."
+        },
+        {
+          "answer": 7200,
+          "feedback": "After four years, he has had three steps."
+        }
+      ],
+      "hints": [
+        {
+          "text": "After two years 20%, after three 40%. And after four?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60% of 3,000 = 1,800, and 6,000 + 1,800 = 7,800. His own money is always his.",
+      "difficulty": 2.6,
+      "unit": "dollars",
+      "sources": ["vesting"]
+    },
+    {
+      "id": "u-law-plan",
+      "type": "choice",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "What does federal law ask of a 401(k) plan in a private firm?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It must pay at least 5% a year.",
+          "feedback": "No law can promise a return."
+        },
+        {
+          "id": "b",
+          "text": "It must inform the workers and act in their interest."
+        },
+        {
+          "id": "c",
+          "text": "It must give the money back when someone is unhappy.",
+          "feedback": "There is no such rule."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can a law make people do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Openness and care can be asked for by law. Gains can’t.",
+      "difficulty": 2.6,
+      "sources": ["k401", "state-plans"]
+    },
+    {
+      "id": "u-self-why",
+      "type": "choice",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Why must a plumber who works for himself plan more for old age than one who works for a firm?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nobody signs him up, and nobody adds a match."
+        },
+        {
+          "id": "b",
+          "text": "He can’t get Social Security.",
+          "feedback": "He pays both halves, and gets it."
+        },
+        {
+          "id": "c",
+          "text": "He may not open an IRA.",
+          "feedback": "Everybody with pay may open one."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the firm do for the other plumber?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A worker at a firm may be in a plan from the first day, with a match. He has to start on his own, for example with a SEP IRA.",
+      "difficulty": 2.1,
+      "sources": ["sep"]
     },
     {
       "id": "u-task",
@@ -564,20 +719,6 @@
         }
       ],
       "hazards": []
-    }
-  ],
-  "parts": [
-    {
-      "id": "plans",
-      "title": "Plans and old age",
-      "domains": ["social-studies.economics.retirement-income"],
-      "floor": 0.5
-    },
-    {
-      "id": "protection",
-      "title": "Rules, advisers and fraud",
-      "domains": ["social-studies.economics.investor-protection"],
-      "floor": 0.5
     }
   ]
 }

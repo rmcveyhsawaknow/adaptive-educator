@@ -1,0 +1,335 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "rights-check",
+  "minutes": 18,
+  "title": "Show what you know: your rights",
+  "summary": "Ten questions about the laws that protect borrowers.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "u-disclose",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "Which law helps you see the full price of a loan before you sign?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the Fair Debt Collection Practices Act",
+          "feedback": "It is about how debts are collected."
+        },
+        {
+          "id": "b",
+          "text": "the Truth in Lending Act"
+        },
+        {
+          "id": "c",
+          "text": "the Equal Credit Opportunity Act",
+          "feedback": "It is about who gets credit, and not about its price."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is each law about: price, choice or collecting?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It makes lenders show the APR and the cost of credit.",
+      "difficulty": 1.8,
+      "sources": ["tila"]
+    },
+    {
+      "id": "u-protect",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "Some say: “If you borrow, you must accept every way of collecting.” What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Threats and lies do harm, whatever is owed."
+        },
+        {
+          "id": "b",
+          "text": "Right, because a debt is a debt and has to be paid.",
+          "feedback": "The debt is still owed. The law limits only *how* it is collected."
+        },
+        {
+          "id": "c",
+          "text": "Nobody has to pay a debt that was collected badly.",
+          "feedback": "Bad methods do not erase the debt."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the law limit: the debt or the methods?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Congress found that abuse costs people jobs and drives some into bankruptcy, and that honest methods work as well.",
+      "difficulty": 2.75,
+      "sources": ["why-law"]
+    },
+    {
+      "id": "u-collector",
+      "type": "multi",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "A real debt collector calls Mia. Which of these are *illegal* under federal law? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "“You will go to jail if you do not pay.”"
+        },
+        {
+          "id": "b",
+          "text": "calling at 10 a.m. and giving the company’s name",
+          "feedback": "The time is fine, and the caller is open about the company."
+        },
+        {
+          "id": "c",
+          "text": "telling her neighbor about the debt"
+        },
+        {
+          "id": "d",
+          "text": "calling twelve times in one day to annoy her"
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Is it a lie, harassment, or telling others?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lies, harassment and telling others are forbidden. A normal call with a name is legal.",
+      "difficulty": 2.3,
+      "sources": ["calls", "abuse", "lies"]
+    },
+    {
+      "id": "u-notice",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "Mia gets a notice about a debt of \\$640. She thinks that she paid it. What should she do within 30 days?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pay half, to be safe.",
+          "feedback": "Then she pays for something she may not owe."
+        },
+        {
+          "id": "b",
+          "text": "Do nothing at all, because the notice is wrong.",
+          "feedback": "Then the collector may treat the debt as valid."
+        },
+        {
+          "id": "c",
+          "text": "Dispute it in writing, and ask for proof."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What makes the collector stop until there is proof?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After a dispute in writing, the collector has to stop until it sends proof.",
+      "difficulty": 2.3,
+      "sources": ["proof"]
+    },
+    {
+      "id": "u-garnish",
+      "type": "numeric",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "Tara earns \\$1,000 a week. \\$220 come off for taxes and other required deductions, and she also chooses to put \\$50 in savings. A card company won in court. By federal law, how many dollars a week can it take at most?",
+      "answer": 195,
+      "mistakes": [
+        {
+          "answer": 250,
+          "feedback": "The limit counts from the pay after required deductions."
+        },
+        {
+          "answer": 182.5,
+          "feedback": "Her own savings are not a *required* deduction."
+        },
+        {
+          "answer": 780,
+          "feedback": "This is what is left. Take 25% of it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Take off only what is required. Then take 25%.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,000 − 220 = 780, and 25% of 780 is 195. The savings are her choice, so they do not count.",
+      "difficulty": 2.75,
+      "unit": "dollars",
+      "sources": ["wages"]
+    },
+    {
+      "id": "u-why-apr",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "Why does the law want you to see the cost of a loan *before* you sign?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Afterward, the lender no longer knows the cost.",
+          "feedback": "It knows the cost at all times."
+        },
+        {
+          "id": "b",
+          "text": "You can still compare, or say no."
+        },
+        {
+          "id": "c",
+          "text": "A signature makes the loan cheaper.",
+          "feedback": "It changes nothing in the price."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can you no longer do after you sign?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A price helps you only while you can still choose. It also makes honest lenders compete.",
+      "difficulty": 2.3,
+      "sources": ["tila"]
+    },
+    {
+      "id": "u-refused",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "A lender turns down Mr. Diallo. The letter says: “We do not lend to people from your country.” He lives here for good and earns enough. What is true, and why does it matter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is legal, because a lender may choose its customers freely.",
+          "feedback": "It may not choose by origin."
+        },
+        {
+          "id": "b",
+          "text": "It is illegal only if he can prove that he lost money.",
+          "feedback": "The reason itself is forbidden."
+        },
+        {
+          "id": "c",
+          "text": "It is illegal. It would keep whole groups from homes and shops."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What may a lender look at?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "National origin may not count. When groups are shut out of credit, they can’t buy homes or start firms, and all lose.",
+      "difficulty": 2.3,
+      "sources": ["equal"]
+    },
+    {
+      "id": "u-callers",
+      "type": "match",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "Three people call Omar about a debt. Match each call with its kind.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "“You owe Clinic K \\$210. You will get a letter with all details.”",
+          "right": "legal"
+        },
+        {
+          "id": "b",
+          "left": "“We are from your lender. Pay, or we tell your neighbors!”",
+          "right": "illegal threat"
+        },
+        {
+          "id": "c",
+          "left": "“I am from the court. Pay \\$400 by gift card in one hour.”",
+          "right": "fraud"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who calls, what do they say, and how do they want the money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A real collector may call and has to send a notice. Threats to tell others are illegal. No court takes gift cards.",
+      "difficulty": 2.3,
+      "sources": ["calls", "lies", "proof"]
+    },
+    {
+      "id": "u-news",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "Where do you find the *current* rules about your rights as a borrower?",
+      "options": [
+        {
+          "id": "a",
+          "text": "on the site of a public office, with its date"
+        },
+        {
+          "id": "b",
+          "text": "in the ad of a company for debt help",
+          "feedback": "It wants to sell you something."
+        },
+        {
+          "id": "c",
+          "text": "in a school book from 2008",
+          "feedback": "Rules have changed since then."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who sells nothing? What is new?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Public offices such as the CFPB, the FTC or your state’s attorney general explain the rules for free.",
+      "difficulty": 1.8,
+      "sources": ["handbook"]
+    },
+    {
+      "id": "u-fired",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "A court orders Ana’s employer to send a part of her pay to one creditor. What may the employer *not* do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "send the money each payday",
+          "feedback": "It has to do this."
+        },
+        {
+          "id": "b",
+          "text": "fire her because of it"
+        },
+        {
+          "id": "c",
+          "text": "leave her the part that the law protects",
+          "feedback": "It has to do this, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the law protect besides a part of the pay?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For garnishment because of one debt, federal law protects the job.",
+      "difficulty": 1.8,
+      "sources": ["fired"]
+    }
+  ]
+}
