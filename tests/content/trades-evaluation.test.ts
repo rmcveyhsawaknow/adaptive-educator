@@ -694,6 +694,19 @@ describe('the clamps of the mill', () => {
     expect(work!.passed).toEqual(steps.map(({ id }) => id))
   })
 
+  it('are unlike a bit that was changed for a wrong hole', async () => {
+    const { session, task: work, to, act } = await task()
+    to('t-a-look')
+    session.leave()
+    expect(work!.passed).toContain('t-bit')
+    act('press', 'set', 'bit', 'quarter-inch')
+    act('press', 'switch-on')
+    act('press', 'set', 'lever', 'down')
+    act('press', 'set', 'lever', 'up')
+    act('press', 'switch-off')
+    expect(work!.passed).not.toContain('t-bit')
+  })
+
   it('are unlike a bit that drilled nothing', async () => {
     const { task: work, to, act } = await task()
     to('t-back-x')

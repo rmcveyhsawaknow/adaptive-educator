@@ -301,6 +301,8 @@ export class TaskSession {
     }
     this.#warning = undefined
     this.#proofs.follow(this.#checks, this.#steps, deed, this.#from.get(deed.target), readings)
+    // No step asks for the lever of a drill press, but it works all the same while the drill press runs.
+    if (this.#runs(deed)) this.#serve(deed.target)
     const { unit, property } = this.#setting ?? {}
     if (deed.action !== 'set' || deed.target !== unit || deed.property !== property) {
       this.#settle(this.#passed)
@@ -308,8 +310,7 @@ export class TaskSession {
     }
     const left = this.#steps.filter(({ id }) => !this.#passed.has(id))
     const press = this.#presses.follow(this.#world, this.#checks, left, outcome)
-    // No step asks for the lever of a drill press, but it works all the same while the drill press runs.
-    if (press || this.#runs(deed)) this.#serve(deed.target, press)
+    if (press) this.#serve(deed.target, press)
     const settings = matching.filter(isSetting)
     const others = matching.filter((step) => !isSetting(step))
     if (settings.length) this.#setting = { steps: settings, unit: deed.target, property: deed.property }
@@ -422,13 +423,27 @@ export class TaskSession {
   }
 
   /** A machine did its work. The settings that were right for it have served, and the last work counts. */
-  #serve(unit: string, press: Step | undefined) {
+  #serve(unit: string, press?: Step) {
     const before = press ? this.#steps.slice(0, this.#steps.indexOf(press)) : this.#steps
     for (const step of before) {
       if (!isSetting(step) || step.target !== this.#checks.material(unit)) continue
       if (this.#checks.passes(step, [], unit)) this.#served.add(step.id)
-      else this.#served.delete(step.id)
+      // It was changed for this work, so what was right before is not the last try.
+      else if (this.#served.delete(step.id) && !this.#isUsed(step) && !this.#isSetAgain(step))
+        this.#passed.delete(step.id)
     }
+  }
+
+  /** Another step sets the same control, so it cannot be right for both at the end. */
+  #isSetAgain(step: Step): boolean {
+    const propertyOf = ({ check }: Step) => (check.type === 'done' ? undefined : check.property)
+    return this.#steps.some(
+      (other) =>
+        other !== step &&
+        isSetting(other) &&
+        other.target === step.target &&
+        propertyOf(other) === propertyOf(step),
+    )
   }
 
   /** It has served for what comes after it, such as a vise for the cut or a voltage for a measurement. */
