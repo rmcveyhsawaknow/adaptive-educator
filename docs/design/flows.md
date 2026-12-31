@@ -289,6 +289,8 @@ The choice of a state says where a child may live, so it stays inside the open p
 
 ![State standards on a wide screen](wireframes/15-state-standards-wide.png)
 
+![The bars, and what is left, on a phone](images/state-standards-what-is-left.webp)
+
 The counts in the pictures are samples. The Texas tests and credits come from the [Texas Education Agency](https://tea.texas.gov/student-readiness-and-high-school/high-school-graduation-requirements), read on 27 December 2026, and so does the [change in 2027-28](https://tea.texas.gov/data-reports/student-assessment-overview/house-bill-8-student-assessment).
 
 ### 15. Fields and industries

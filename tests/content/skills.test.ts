@@ -22,7 +22,7 @@ interface CodeList {
 }
 const lists = new Map(
   [...content]
-    .filter(([path]) => /^standards\/(?!sources|states|coverage)/.test(path))
+    .filter(([path]) => /^standards\/(?!sources|states|coverage|targets)/.test(path))
     .map(([, text]) => JSON.parse(text) as CodeList)
     .map((list) => [list.source, new Set(list.sets.flatMap(({ codes }) => codes))]),
 )
