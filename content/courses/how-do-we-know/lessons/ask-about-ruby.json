@@ -2,10 +2,10 @@
   "$schema": "../../../../src/schema/json/lesson.schema.json",
   "id": "ask-about-ruby",
   "title": "A girl who went first",
-  "summary": "Ask about a girl who changed something, and see what people thought then and now.",
+  "summary": "Ask about a girl and a group who changed things.",
   "skills": ["social-studies.history.why-it-happened"],
   "modalities": ["listen", "watch", "interact"],
-  "minutes": 5,
+  "minutes": 7,
   "steps": [
     {
       "id": "recall",
@@ -79,6 +79,113 @@
       "type": "text",
       "title": "What do you ask her?",
       "body": "Some questions help you learn about Ruby. “How did you feel?” “Who helped you?” “What changed after you came?” A question such as “What did you eat?” does not tell what she changed."
+    },
+    {
+      "id": "group",
+      "type": "text",
+      "title": "A group can change things",
+      "body": "Not just one person can change things. A group can do it, too. In 1955, many Black people in one city did not ride the bus for a year. They walked, or they shared cars. Then the rule had to go. What can you ask about this group? “What did they want?” “How did they help each other?” “What changed after that?”",
+      "sources": ["nps-bus"]
+    },
+    {
+      "id": "try-group",
+      "type": "check",
+      "title": "Ask about a group",
+      "item": {
+        "id": "ask-bus-group",
+        "type": "choice",
+        "skills": ["social-studies.history.why-it-happened"],
+        "prompt": "You want to know how the people who walked changed the rule. What do you ask?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“What color were the buses?”",
+            "feedback": "Does a color tell how the rule changed?"
+          },
+          {
+            "id": "b",
+            "text": "“Who has the best shoes?”",
+            "feedback": "That does not tell about the rule."
+          },
+          {
+            "id": "c",
+            "text": "“What did you all do together, and what came of it?”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which question brings what they did?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The answer tells what the group did and what changed.",
+        "difficulty": -2.6
+      },
+      "others": [
+        {
+          "id": "one-or-group",
+          "type": "choice",
+          "skills": ["social-studies.history.why-it-happened"],
+          "prompt": "Which question is about a group?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“How old was Ruby?”",
+              "feedback": "Ruby is one person."
+            },
+            {
+              "id": "b",
+              "text": "“How did all the bus riders help each other?”"
+            },
+            {
+              "id": "c",
+              "text": "“Who was the mayor?”",
+              "feedback": "The mayor is one person."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "A group is more than one person.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“All the bus riders” are a lot of people. That is a group.",
+          "difficulty": -3.1
+        },
+        {
+          "id": "group-best-ask",
+          "type": "choice",
+          "skills": ["social-studies.history.why-it-happened"],
+          "prompt": "Here is a story. Some farm workers have no clean water in the field. So they all stop work. Which question helps you see why they did it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“What was it like for you with no water?”"
+            },
+            {
+              "id": "b",
+              "text": "“How many hats did you have?”",
+              "feedback": "Hats do not tell why they stop."
+            },
+            {
+              "id": "c",
+              "text": "“What is the name of the farm dog?”",
+              "feedback": "That does not tell why."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What was not right in the field?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The answer tells what was not right. So you see why they stop work.",
+          "difficulty": -2.1
+        }
+      ]
     },
     {
       "id": "worked",

@@ -5,7 +5,7 @@
   "summary": "Join several sources in one text, and cite them in a standard way.",
   "skills": ["ela.writing.research-project"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 15,
+  "minutes": 19,
   "steps": [
     {
       "id": "recall",
@@ -179,6 +179,42 @@
       ]
     },
     {
+      "id": "try-cover",
+      "type": "check",
+      "title": "Cover the name",
+      "item": {
+        "id": "cover-test",
+        "type": "choice",
+        "skills": ["ela.writing.research-project"],
+        "prompt": "“Lopez says that gardens cool a city. Lopez counted 40 gardens. They are also good for birds, says Lopez. One other study agrees.” You cover the name Lopez. What do you see?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Almost nothing is left, so the text needs more sources."
+          },
+          {
+            "id": "b",
+            "text": "The text is fine, because Lopez knows a lot.",
+            "feedback": "What if Lopez is wrong?"
+          },
+          {
+            "id": "c",
+            "text": "The text has too many sources.",
+            "feedback": "How many are there?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many sentences still stand?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three of four sentences rest on one person. Look for others who have counted, and for one who disagrees.",
+        "difficulty": 2.3
+      }
+    },
+    {
       "id": "flow",
       "type": "text",
       "title": "Without a bump",
@@ -293,6 +329,115 @@
           "difficulty": 2.75
         }
       ]
+    },
+    {
+      "id": "try-plagiarism",
+      "type": "check",
+      "title": "Is it plagiarism?",
+      "item": {
+        "id": "patchwork",
+        "type": "choice",
+        "skills": ["ela.writing.research-project"],
+        "prompt": "A source says: “The river rose so fast that people left their shoes behind.” (Rosa Kim) Which sentence in a paper is *honest*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The river rose so quickly that people left their shoes behind.",
+            "feedback": "Two words are changed. Whose sentence is it?"
+          },
+          {
+            "id": "b",
+            "text": "People had so little time that some fled without shoes (Kim)."
+          },
+          {
+            "id": "c",
+            "text": "“The river rose so fast that people left their shoes behind.”",
+            "feedback": "The words are quoted. But whose are they?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "It needs own words or quotation marks, *and* a name.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says the thing in new words with a new build, and it names Kim. Changing one word here and there is still copying.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-works-cited",
+      "type": "check",
+      "title": "Build the list",
+      "item": {
+        "id": "works-cited-order",
+        "type": "order",
+        "skills": ["ela.writing.research-project"],
+        "prompt": "In MLA style, the list of works cited is in alphabetical order by last name. Put these made-up entries in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Adams, June. *Rivers of Ohio*. Hill Press, 2015."
+          },
+          {
+            "id": "b",
+            "text": "Kim, Rosa, et al. “After the Flood.” *Water Today*, vol. 3, no. 2, 2020, pp. 4–19."
+          },
+          {
+            "id": "c",
+            "text": "Okafor, Ben. “Why Towns Move.” *City News*, 4 May 2021."
+          },
+          {
+            "id": "d",
+            "text": "Zane, Lee. *Letters from the Bank*. North Books, 1998."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look only at the first word of each entry.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A, K, O, Z. The year does not matter for the order. A reader who sees “(Kim et al. 7)” in your text finds the entry under K.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-entry",
+      "type": "check",
+      "title": "What is missing?",
+      "item": {
+        "id": "entry-missing",
+        "type": "choice",
+        "skills": ["ela.writing.research-project"],
+        "prompt": "“Okafor, Ben. *City News*, 4 May 2021.” What is missing in this entry for an article?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the number of words",
+            "feedback": "Does anybody need this to find it?"
+          },
+          {
+            "id": "b",
+            "text": "the title of the article"
+          },
+          {
+            "id": "c",
+            "text": "your opinion of the article",
+            "feedback": "This belongs in your notes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare: writer, “title”, *where it was printed*, date.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without the title, a reader would have to look through the whole paper of that day.",
+        "difficulty": 2.3
+      }
     },
     {
       "id": "task",

@@ -5,7 +5,7 @@
   "summary": "Begin a story with a problem, choose who tells it, and write lines that sound like that person.",
   "skills": ["ela.writing.creative-voice"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 15,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -178,6 +178,42 @@
       ]
     },
     {
+      "id": "try-teller",
+      "type": "check",
+      "title": "Who should tell it?",
+      "item": {
+        "id": "teller-theft",
+        "type": "choice",
+        "skills": ["ela.writing.creative-voice"],
+        "prompt": "Your story: a girl has taken money from the class box. The reader should *suspect* it early, and she should never say it. Who tells the story best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a voice that knows all and says on page 1 that she did it",
+            "feedback": "Would the reader still suspect?"
+          },
+          {
+            "id": "b",
+            "text": "her best friend, who notices the new shoes"
+          },
+          {
+            "id": "c",
+            "text": "the money box",
+            "feedback": "What could a box notice about her?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who sees signs, but does not know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The friend can tell only what a friend sees. Reader and friend put the signs together at the same time.",
+        "difficulty": 2.3
+      }
+    },
+    {
       "id": "exact",
       "type": "text",
       "title": "One exact detail",
@@ -288,6 +324,42 @@
           "difficulty": 2.75
         }
       ]
+    },
+    {
+      "id": "try-exact",
+      "type": "check",
+      "title": "Make it exact",
+      "item": {
+        "id": "exact-kitchen",
+        "type": "choice",
+        "skills": ["ela.writing.creative-voice"],
+        "prompt": "“The kitchen was old and not very nice.” Which version lets the reader be there?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The kitchen was very old and really not nice at all.",
+            "feedback": "More words, and still no picture."
+          },
+          {
+            "id": "b",
+            "text": "The kitchen had many different things in it.",
+            "feedback": "Which ones?"
+          },
+          {
+            "id": "c",
+            "text": "The faucet ticked into a pan, and the calendar still said March."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can you hear or see?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A sound and one odd detail do the work. The reader concludes alone that nobody has cared for this kitchen.",
+        "difficulty": 2.3
+      }
     },
     {
       "id": "task",

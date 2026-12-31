@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "three-centuries",
+  "title": "Three centuries, one question",
+  "summary": "Read a poem of 1773 and one of 1918, and set them beside the works that you know.",
+  "skills": ["ela.literature.theme-across-works", "ela.literature.more-than-it-says"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-point",
+        "type": "choice",
+        "skills": ["ela.literature.theme-across-works"],
+        "prompt": "You compare two works. What do you need first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the number of pages of each",
+            "feedback": "Does this say what they mean?"
+          },
+          {
+            "id": "b",
+            "text": "one question that you ask of both"
+          },
+          {
+            "id": "c",
+            "text": "the work that you like more",
+            "feedback": "A comparison is not a prize."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did you ask of Hawthorne *and* of Dunbar?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One point, asked of each work, makes the differences stand out.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "wheatley",
+      "type": "text",
+      "title": "A girl on a ship",
+      "body": "Phillis Wheatley was born in West Africa around 1753. She was kidnapped when she was about eight, and sold in Boston. In 1773, a book of her poems was printed in London. She was still enslaved.",
+      "sources": ["poets-wheatley-life"]
+    },
+    {
+      "id": "poem-1773",
+      "type": "text",
+      "title": "A poem of eight lines",
+      "body": "“’Twas mercy brought me from my *Pagan* land,\\\nTaught my benighted soul to understand\\\nThat there’s a God, that there’s a *Saviour* too:\\\nOnce I redemption neither sought nor knew.\\\nSome view our sable race with scornful eye,\\\n‘Their colour is a diabolic die.’\\\nRemember, *Christians, Negros,* black as *Cain*,\\\nMay be refin’d, and join th’ angelic train.”\n\n(*Benighted*: in the dark. *Sable*: black. *Diabolic*: of the devil. *Die*, today *dye*: a color. *Cain*: in the Bible, the first murderer.)\n\nThe first four lines sound thankful. That is hard to read, since she was stolen. Now watch what line 5 does.",
+      "sources": ["poets-wheatley"]
+    },
+    {
+      "id": "turn-1773",
+      "type": "text",
+      "title": "The turn",
+      "body": "“Some view our *sable race* with scornful eye.” Now she says *our*. She quotes the scorn, puts it in quotation marks, and answers it. “Remember” is an order, from an enslaved young woman to her readers.\n\nThen comes a line that can be read in two ways: “*Christians, Negros,* black as *Cain*”. Does she tell Christians that Black people can be saved? Or does she say that *both* are black as Cain, and both must be “refin’d”? The commas leave it open. She could not write all that she thought. The poem gives us a place to look.",
+      "sources": ["poets-wheatley"]
+    },
+    {
+      "id": "johnson",
+      "type": "text",
+      "title": "A bird, 1918",
+      "body": "Georgia Douglas Johnson was born in Atlanta in 1880. Black writers met at her house in Washington, D.C. In 1918, her book *The Heart of a Woman* came out. Its title poem begins:\n\n“The heart of a woman goes forth with the dawn,\\\nAs a lone bird, soft winging, so restlessly on,”\n\nAnd it ends:\n\n“The heart of a woman falls back with the night,\\\nAnd enters some alien cage in its plight,\\\nAnd tries to forget it has dreamed of the stars\\\nWhile it breaks, breaks, breaks on the sheltering bars.”\n\n(*Alien*: strange, not one’s own. *Plight*: a bad situation.)",
+      "sources": ["poets-heart", "poets-johnson-life"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Two works, two centuries",
+      "problem": "Compare how Wheatley (1773) and Johnson (1918) speak about being held.",
+      "work": [
+        "Point: how openly does the speaker say that she is not free?",
+        "Wheatley: she thanks “mercy” first. The protest hides in a quotation, in “Remember”, and in a line with two readings.",
+        "Johnson: she never says “I”. But the bars are there for all to see, and “breaks” comes three times.",
+        "What this shows: one must hide the protest in a thankful poem. The other can show the cage, but calls its bars “sheltering”."
+      ],
+      "answer": "“In 1773, Wheatley hides her answer inside a poem of thanks. In 1918, Johnson shows the cage openly, yet she names no jailer. Both let the reader find out how much is not said.” The claim names both works and a difference that matters."
+    },
+    {
+      "id": "try-bars",
+      "type": "check",
+      "title": "One word against the other",
+      "item": {
+        "id": "sheltering-bars",
+        "type": "choice",
+        "skills": ["ela.literature.more-than-it-says"],
+        "prompt": "“While it breaks, breaks, breaks on the *sheltering bars*.” What does the word “sheltering” do next to “bars”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It shows that the cage is a good home for the heart.",
+            "feedback": "Then why does the heart break?"
+          },
+          {
+            "id": "b",
+            "text": "It says that what is meant to protect her also shuts her in."
+          },
+          {
+            "id": "c",
+            "text": "It tells how strong the bars are.",
+            "feedback": "Would “iron” not do that better?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does a shelter do? What do bars do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Home and marriage were said to protect women. The poem puts this promise and the prison into two words.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "lone-bird",
+          "type": "choice",
+          "skills": ["ela.literature.more-than-it-says"],
+          "prompt": "In the first lines, the heart goes out “as a lone bird, soft winging, so restlessly on”. What does this picture show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "longing, and no place to rest"
+            },
+            {
+              "id": "b",
+              "text": "anger at other birds",
+              "feedback": "Are there other birds?"
+            },
+            {
+              "id": "c",
+              "text": "fear of the morning",
+              "feedback": "It flies out *with* the dawn."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at “lone” and “restlessly”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bird is alone, and it can’t settle. It is looking for something.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "breaks-three",
+          "type": "choice",
+          "skills": ["ela.literature.more-than-it-says"],
+          "prompt": "Why might Johnson write “breaks, breaks, breaks”, and not “breaks”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to fill the line, since it was too short",
+              "feedback": "What does it *do* to you when you read it aloud?"
+            },
+            {
+              "id": "b",
+              "text": "We hear the wing hit the bars again and again."
+            },
+            {
+              "id": "c",
+              "text": "to say that three hearts are broken",
+              "feedback": "Whose heart is it?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Read it aloud. What do you hear?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The sound does what the words say. It does not happen once. It goes on.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-wheatley",
+      "type": "check",
+      "title": "Find the turn",
+      "item": {
+        "id": "wheatley-turn",
+        "type": "choice",
+        "skills": ["ela.literature.theme-across-works"],
+        "prompt": "In Wheatley’s poem, which words turn from thanks to an answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“’Twas mercy brought me”",
+            "feedback": "This is the thankful beginning."
+          },
+          {
+            "id": "b",
+            "text": "“there’s a *Saviour* too”",
+            "feedback": "This is still what she has learned."
+          },
+          {
+            "id": "c",
+            "text": "“Some view our sable race with scornful eye”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where does she first speak of other people, and of “our”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Up to line 4, it is “my soul”. From line 5 on, it is “our race” against the scorn of “some”. The poem has changed sides.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-same-time",
+      "type": "check",
+      "title": "Works from one time",
+      "item": {
+        "id": "same-time-1918",
+        "type": "choice",
+        "skills": ["ela.literature.theme-across-works"],
+        "prompt": "Chopin’s story (1894) and Johnson’s poem (1918) are only 24 years apart. Mrs. Mallard whispers “free” at a window, and dies when her husband comes in. Johnson’s bird dreams of the stars, and breaks on bars. What do the two together tell about that time?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Women then did not like birds or windows.",
+            "feedback": "These are pictures. For what?"
+          },
+          {
+            "id": "b",
+            "text": "Both show freedom as a dream that a woman’s home shuts out."
+          },
+          {
+            "id": "c",
+            "text": "Life for women got worse each year.",
+            "feedback": "Can two works show that?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do the window and the stars have in common? What ends the dream?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One uses an hour, and the other a day and a night. In both, the way back into the house is the end of the dream.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-three",
+      "type": "check",
+      "title": "Across three centuries",
+      "item": {
+        "id": "three-answers",
+        "type": "match",
+        "skills": ["ela.literature.theme-across-works"],
+        "prompt": "How does each work *hide or show* what hurts? Match them.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Wheatley, 1773",
+            "right": "hides an answer in a poem of thanks"
+          },
+          {
+            "id": "b",
+            "left": "Dunbar, 1895",
+            "right": "says openly that “we” hide it behind a grin"
+          },
+          {
+            "id": "c",
+            "left": "Johnson, 1918",
+            "right": "shows a cage, but names no jailer"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Think of the quotation marks, the mask and the bars.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The question stays the same for 145 years: what can I say aloud? Each time gives another answer.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you take two works apart, scene by scene."
+    }
+  ]
+}
