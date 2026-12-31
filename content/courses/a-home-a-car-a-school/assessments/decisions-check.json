@@ -1,0 +1,515 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "decisions-check",
+  "minutes": 32,
+  "title": "Show what you know: decide, check, sign",
+  "summary": "Sixteen questions about decisions, full costs, prices, sources, contracts and gifts.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-points",
+      "type": "numeric",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "Weights: price 3, comfort 1. Sofa A gets 4 and 2 points. Sofa B gets 3 and 5. How many points does A have?",
+      "answer": 14,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "Multiply by the weights first."
+        },
+        {
+          "answer": 10,
+          "feedback": "The price counts three times."
+        }
+      ],
+      "hints": [
+        {
+          "text": "3 × 4 + 1 × 2.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 + 2 = 14. B has 9 + 5 = 14, too. Then another criterion must decide.",
+      "difficulty": 1.8,
+      "unit": "points"
+    },
+    {
+      "id": "t-smart",
+      "type": "choice",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "What is missing in the goal “I will save for a car”?",
+      "options": [
+        {
+          "id": "a",
+          "text": " sum and a date"
+        },
+        {
+          "id": "b",
+          "text": " reason why he wants a car at all",
+          "feedback": "It would help, but it can’t be measured."
+        },
+        {
+          "id": "c",
+          "text": "he name of a bank",
+          "feedback": "He can choose it later."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "When would you know that he made it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“\\$4,000 by next May” can be measured.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-own",
+      "type": "numeric",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "A scooter costs \\$2,400 and can be sold for \\$900 after 4 years. Gas, care and insurance are \\$550 a year. What is its full cost for 4 years, in dollars?",
+      "answer": 3700,
+      "mistakes": [
+        {
+          "answer": 4600,
+          "feedback": "You get \\$900 back at the end."
+        },
+        {
+          "answer": 2050,
+          "feedback": "Count four years."
+        },
+        {
+          "answer": 2200,
+          "feedback": "Add the lost value."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Lost value + 4 years.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,500 + 2,200 = 3,700.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-durable",
+      "type": "match",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "Match each question about a stove with what it is about.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Will it still work in twelve years?",
+          "right": "durability"
+        },
+        {
+          "id": "b",
+          "left": "What does a new burner cost?",
+          "right": "upkeep"
+        },
+        {
+          "id": "c",
+          "left": "Do I need the wifi on it?",
+          "right": "features"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Time, care or extras?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For a thing that lasts, all three count, next to the price.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-anchor",
+      "type": "choice",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "A menu starts with a \\$90 steak. Few people order it. Why is it there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "he \\$35 fish looks cheap next to it."
+        },
+        {
+          "id": "b",
+          "text": "he law asks for one dear meal on each menu.",
+          "feedback": "There is no such law."
+        },
+        {
+          "id": "c",
+          "text": "ooks like to make it.",
+          "feedback": "Then it could stand at the end."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you compare the fish with?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first number is an anchor. It moves how you see all others.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-drip",
+      "type": "numeric",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "A room is “\\$80 a night”. For 3 nights, there are also a cleaning fee of \\$45 and a tax of 10% on the nights. How many dollars do you pay in all?",
+      "answer": 309,
+      "mistakes": [
+        {
+          "answer": 240,
+          "feedback": "Add the fee and the tax."
+        },
+        {
+          "answer": 285,
+          "feedback": "Add the tax."
+        },
+        {
+          "answer": 313.5,
+          "feedback": "The tax is on the nights only."
+        }
+      ],
+      "hints": [
+        {
+          "text": "3 nights, 10% of them, and the fee.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "240 + 24 + 45 = 309.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-sale-tax",
+      "type": "numeric",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "A \\$20,000 car: town A has 8% sales tax and no yearly tax. Town B has 5% sales tax and a yearly tax of \\$250. After how many years has a buyer in B paid as much tax as one in A?",
+      "answer": 2.4,
+      "mistakes": [
+        {
+          "answer": 12,
+          "feedback": "Take the difference: 8% − 5%."
+        },
+        {
+          "answer": 6.4,
+          "feedback": "B has a sales tax, too."
+        }
+      ],
+      "hints": [
+        {
+          "text": "First the gap at the purchase.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,600 − 1,000 = 600, and 600 ÷ 250 = 2.4.",
+      "difficulty": 2.75,
+      "unit": "years",
+      "sources": ["sales-tax"]
+    },
+    {
+      "id": "t-benefit",
+      "type": "numeric",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "Solar lamps for a shop cost \\$1,900 and save \\$520 a year. They last 5 years and then cost \\$100 to remove. What is the net benefit, in dollars?",
+      "answer": 600,
+      "mistakes": [
+        {
+          "answer": 700,
+          "feedback": "Take off the cost to remove them."
+        },
+        {
+          "answer": 2600,
+          "feedback": "Take off the costs."
+        }
+      ],
+      "hints": [
+        {
+          "text": "All savings minus all costs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,600 − 1,900 − 100 = 600.",
+      "difficulty": 2.75,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-source",
+      "type": "choice",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "Which source is the most objective about a phone’s battery?",
+      "options": [
+        {
+          "id": "a",
+          "text": "he maker’s own launch video",
+          "feedback": "It wants to sell."
+        },
+        {
+          "id": "b",
+          "text": " friend who just bought it",
+          "feedback": "They know one phone for one day."
+        },
+        {
+          "id": "c",
+          "text": " test lab that takes no ads"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who gains nothing from your choice?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It tests all phones in the same way, and does not live from the sale.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-review",
+      "type": "choice",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "Forty reviews with five stars, all from Tuesday, all with the same three words. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "uy it before the price goes up",
+          "feedback": "This is what the false reviews are for."
+        },
+        {
+          "id": "b",
+          "text": "rust them, because forty people can’t be wrong",
+          "feedback": "Are these forty people?"
+        },
+        {
+          "id": "c",
+          "text": "ook for tests elsewhere"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How likely is this by chance?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Shops may not buy false reviews, but some do. Look for other sources.",
+      "difficulty": 2.3,
+      "sources": ["fake-reviews"]
+    },
+    {
+      "id": "t-online",
+      "type": "multi",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "Which are real risks of an online auction? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ou pay more than it is worth, to win."
+        },
+        {
+          "id": "b",
+          "text": "ou can compare prices with a shop.",
+          "feedback": "This is an advantage."
+        },
+        {
+          "id": "c",
+          "text": "he thing is not what the picture shows."
+        },
+        {
+          "id": "d",
+          "text": "t is open at night.",
+          "feedback": "This is an advantage."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What can go wrong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Set a top price before you bid, and check how to return it.",
+      "difficulty": 2.3,
+      "sources": ["auctions"]
+    },
+    {
+      "id": "t-contract",
+      "type": "match",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "Match each part of a contract with an example.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "offer",
+          "right": "“I sell you this guitar for \\$150.”"
+        },
+        {
+          "id": "b",
+          "left": "acceptance",
+          "right": "“Deal!”"
+        },
+        {
+          "id": "c",
+          "left": "consideration",
+          "right": "the guitar for you, and \\$150 for me"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who speaks first? What does each side give?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With these three, two adults and a legal purpose, it is binding.",
+      "difficulty": 2.3,
+      "sources": ["contract"]
+    },
+    {
+      "id": "t-exit",
+      "type": "numeric",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "A \\$960 phone is paid off with \\$40 a month over 24 months. If you leave early, the rest is due, plus a \\$35 fee. You leave after 15 months. How many dollars are due?",
+      "answer": 395,
+      "mistakes": [
+        {
+          "answer": 360,
+          "feedback": "Add the fee."
+        },
+        {
+          "answer": 600,
+          "feedback": "This is what is paid already."
+        },
+        {
+          "answer": 635,
+          "feedback": "You have paid for 15 months already."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is left after 15 months?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "960 − 600 = 360, and 360 + 35 = 395.",
+      "difficulty": 2.75,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-breach",
+      "type": "choice",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "You rent out your drum set for \\$60 a month, for a year. After two months, the renter stops paying and brings it back. What must you do before you ask for the other ten months?",
+      "options": [
+        {
+          "id": "a",
+          "text": "othing, because a contract is a contract",
+          "feedback": "You may not let the loss grow."
+        },
+        {
+          "id": "b",
+          "text": "ry to rent it to somebody else"
+        },
+        {
+          "id": "c",
+          "text": "ell the drum set and send the money to the renter",
+          "feedback": "You still own it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which duty does the other side have after a breach?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The harmed side has to keep the loss small. Then it can ask for what is left.",
+      "difficulty": 2.75,
+      "sources": ["breach"]
+    },
+    {
+      "id": "t-charity",
+      "type": "choice",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "A caller for “Firefighters’ Help” wants a gift card today. What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ead him the number of a gift card with a small sum.",
+          "feedback": "Even a small sum is lost."
+        },
+        {
+          "id": "b",
+          "text": "ive him your card number.",
+          "feedback": "He could take more than you said."
+        },
+        {
+          "id": "c",
+          "text": "ang up, and ask the fire station."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How can you find out if it is real?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Look for the number yourself. A real group is still there tomorrow.",
+      "difficulty": 1.8,
+      "sources": ["charity"]
+    },
+    {
+      "id": "t-research-cost",
+      "type": "choice",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "A repair shop asks \\$700. To get another offer costs you \\$40 and an hour. The other offer is lower half of the time, by \\$200 on average. Is it worth it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "es: it brings \\$100 on average, for \\$40."
+        },
+        {
+          "id": "b",
+          "text": "o, because it is lower only half of the time.",
+          "feedback": "Half of \\$200 is still more than \\$40."
+        },
+        {
+          "id": "c",
+          "text": "es, because the second offer is always better.",
+          "feedback": "It is better only half of the time."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Half of 200, compared with 40.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.5 × 200 = 100, minus 40 leaves 60 for one hour. If your hour is worth less than \\$60, look.",
+      "difficulty": 2.75
+    }
+  ],
+  "parts": [
+    {
+      "id": "decide",
+      "title": "Decisions, costs and prices",
+      "domains": ["social-studies.economics.big-purchases"],
+      "floor": 0.5
+    },
+    {
+      "id": "sign",
+      "title": "Sources, contracts and gifts",
+      "domains": ["social-studies.economics.check-before-you-sign"],
+      "floor": 0.5
+    }
+  ]
+}
