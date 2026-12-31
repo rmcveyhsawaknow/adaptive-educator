@@ -1,0 +1,814 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "hear-and-find-check",
+  "minutes": 14,
+  "title": "Hear it and find it",
+  "summary": "Twenty-one questions. In one of them, you build words on a train.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "books",
+      "title": "Books and letters",
+      "domains": ["ela.foundations.print-concepts"],
+      "floor": 0.25
+    },
+    {
+      "id": "sounds",
+      "title": "Sounds in words",
+      "domains": ["ela.foundations.sounds"],
+      "floor": 0.25
+    },
+    {
+      "id": "letters",
+      "title": "Letters and sounds",
+      "domains": ["ela.foundations.letter-sounds"],
+      "floor": 0.15
+    },
+    {
+      "id": "words",
+      "title": "Words that go together",
+      "domains": ["ela.vocabulary.sort-words"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "b-next-page",
+      "type": "choice",
+      "skills": ["ela.foundations.print-concepts"],
+      "prompt": "You read both pages of a book that lies open. Where does the story go on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "on the front of the book",
+          "feedback": "The front has just the name."
+        },
+        {
+          "id": "b",
+          "text": "on the next page, when I turn one page"
+        },
+        {
+          "id": "c",
+          "text": "on the left page",
+          "feedback": "You read that one already."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you do with your hand?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Turn one page and read on.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-count-words",
+      "type": "choice",
+      "skills": ["ela.foundations.print-concepts"],
+      "prompt": "How many words are in this line?",
+      "image": {
+        "src": "media/b-count-line.svg",
+        "alt": "The words: The red hen has six eggs."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "5",
+          "feedback": "Point to each word. Is one left?"
+        },
+        {
+          "id": "c",
+          "text": "18",
+          "feedback": "Count the words, not the letters."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Point to each word.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The, red, hen, has, six, eggs. That is six words.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-same-word-tap",
+      "type": "choice",
+      "skills": ["ela.foundations.print-concepts"],
+      "prompt": "The word “tap” has the letters t, a, p. Where is this word in the picture?",
+      "image": {
+        "src": "media/b-same-word.svg",
+        "alt": "Three words. 1 is pat. 2 is tap. 3 is top."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "feedback": "The same letters, but look at the order."
+        },
+        {
+          "id": "b",
+          "text": "3",
+          "feedback": "Look at the letter in the middle."
+        },
+        {
+          "id": "c",
+          "text": "2"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one starts with t and has an a?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First t, then a, then p.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-letter-r",
+      "type": "choice",
+      "skills": ["ela.foundations.print-concepts"],
+      "prompt": "Listen to the name of the letter: R. Where is it?",
+      "image": {
+        "src": "media/b-find-r.svg",
+        "alt": "Three big letters. 1 is P. 2 is R. 3 is B."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "feedback": "That is P. It has no leg on the right."
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "feedback": "That is B. It has two round parts."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "A round part on top, and a leg.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "R has a round part on top, and a leg.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-letter-h",
+      "type": "choice",
+      "skills": ["ela.foundations.print-concepts"],
+      "prompt": "Listen to the name of the letter: h. Where is the small h?",
+      "image": {
+        "src": "media/b-find-h.svg",
+        "alt": "Three small letters. 1 is n. 2 is h. 3 is k."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "1",
+          "feedback": "That is n. Its line on the left is short."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "feedback": "That is k."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "It has a tall line.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "h has a tall line and a round leg.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-big-small",
+      "type": "match",
+      "skills": ["ela.foundations.print-concepts"],
+      "prompt": "Which small letter goes with the big letter?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "G",
+          "right": "g"
+        },
+        {
+          "id": "p2",
+          "left": "E",
+          "right": "e"
+        },
+        {
+          "id": "p3",
+          "left": "Q",
+          "right": "q"
+        },
+        {
+          "id": "p4",
+          "left": "N",
+          "right": "n"
+        },
+        {
+          "id": "p5",
+          "left": "A",
+          "right": "a"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say the name of the big letter.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "G g, E e, Q q, N n, A a.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-rhyme-make",
+      "type": "choice",
+      "skills": ["ela.foundations.sounds"],
+      "prompt": "Make a rhyme. “The duck drives a …” Which word do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "dog",
+          "feedback": "It starts like “duck”."
+        },
+        {
+          "id": "b",
+          "text": "car",
+          "feedback": "Say: duck, car. The end is not the same."
+        },
+        {
+          "id": "c",
+          "text": "truck"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Say “duck” and each word.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Duck, truck. The middle and the end are the same.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-glue-napkin",
+      "type": "choice",
+      "skills": ["ela.foundations.sounds"],
+      "prompt": "Put the parts together: “nap”, then “kin”. Which word is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "napkin"
+        },
+        {
+          "id": "b",
+          "text": "pumpkin",
+          "feedback": "Listen to the first part."
+        },
+        {
+          "id": "c",
+          "text": "kitten",
+          "feedback": "Listen to both parts."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Say it fast.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Nap, kin: napkin.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-no-start-clip",
+      "type": "choice",
+      "skills": ["ela.foundations.sounds"],
+      "prompt": "Say “beat”. Now say it without the first sound. What is left?",
+      "options": [
+        {
+          "id": "a",
+          "text": "bee",
+          "feedback": "You took away the last sound."
+        },
+        {
+          "id": "b",
+          "text": "eat"
+        },
+        {
+          "id": "c",
+          "text": "meat",
+          "feedback": "You put in a new sound."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Leave out the start.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Beat” without its first sound is “eat”.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-first-sound",
+      "type": "choice",
+      "skills": ["ela.foundations.sounds"],
+      "prompt": "Which word starts with the same sound as “pen”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "pot"
+        },
+        {
+          "id": "b",
+          "text": "ten",
+          "feedback": "It ends like “pen”."
+        },
+        {
+          "id": "c",
+          "text": "bed",
+          "feedback": "Close! Say: pen, bed."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do your lips do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Pen, pot. They start with the same sound.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-middle-sound",
+      "type": "choice",
+      "skills": ["ela.foundations.sounds"],
+      "prompt": "Which word has the same middle sound as “dish”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "dash",
+          "feedback": "Listen to the middle."
+        },
+        {
+          "id": "b",
+          "text": "fan",
+          "feedback": "Listen to the middle."
+        },
+        {
+          "id": "c",
+          "text": "lip"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Say the middle for a long time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Dish, lip. The middle is the same.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-last-sound",
+      "type": "choice",
+      "skills": ["ela.foundations.sounds"],
+      "prompt": "Which word ends with the same sound as “kick”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "king",
+          "feedback": "It starts like “kick”."
+        },
+        {
+          "id": "b",
+          "text": "book"
+        },
+        {
+          "id": "c",
+          "text": "kiss",
+          "feedback": "Listen to the end."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Say just the end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Kick, book. They end with the same sound.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-change-sound",
+      "type": "choice",
+      "skills": ["ela.foundations.sounds"],
+      "prompt": "Take the word “run”. Change the last sound to the one in “dog”. Which word do you get?",
+      "options": [
+        {
+          "id": "a",
+          "text": "rug"
+        },
+        {
+          "id": "b",
+          "text": "ran",
+          "feedback": "You changed the middle."
+        },
+        {
+          "id": "c",
+          "text": "fun",
+          "feedback": "You changed the first sound."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Keep the start and the middle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Run” with the last sound of “dog” is “rug”.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-letters-one",
+      "type": "match",
+      "skills": ["ela.foundations.letter-sounds"],
+      "prompt": "Look at the pictures: a rock, a yo-yo, a house, a zigzag line and a duck. Which letter does each word start with?",
+      "image": {
+        "src": "media/b-five-one.svg",
+        "alt": "Five pictures with numbers: a rock, a yo-yo, a house, a zigzag line and a duck."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Picture 1",
+          "right": "r"
+        },
+        {
+          "id": "p2",
+          "left": "Picture 2",
+          "right": "y"
+        },
+        {
+          "id": "p3",
+          "left": "Picture 3",
+          "right": "h"
+        },
+        {
+          "id": "p4",
+          "left": "Picture 4",
+          "right": "z"
+        },
+        {
+          "id": "p5",
+          "left": "Picture 5",
+          "right": "d"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say each word slowly. What is the first sound?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rock r, yo-yo y, house h, zigzag z, duck d.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-letters-two",
+      "type": "match",
+      "skills": ["ela.foundations.letter-sounds"],
+      "prompt": "Look at the pictures: a web, a kite, a van, a gift and a boat. Which letter does each word start with?",
+      "image": {
+        "src": "media/b-five-two.svg",
+        "alt": "Five pictures with numbers: a web, a kite, a van, a gift and a boat."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Picture 1",
+          "right": "w"
+        },
+        {
+          "id": "p2",
+          "left": "Picture 2",
+          "right": "k"
+        },
+        {
+          "id": "p3",
+          "left": "Picture 3",
+          "right": "v"
+        },
+        {
+          "id": "p4",
+          "left": "Picture 4",
+          "right": "g"
+        },
+        {
+          "id": "p5",
+          "left": "Picture 5",
+          "right": "b"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say each word slowly. What is the first sound?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Web w, kite k, van v, gift g, boat b.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-long-vowels",
+      "type": "match",
+      "skills": ["ela.foundations.letter-sounds"],
+      "prompt": "Listen to the vowel. It says its own name! Which vowel do you hear?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“game”",
+          "right": "a"
+        },
+        {
+          "id": "p2",
+          "left": "“she”",
+          "right": "e"
+        },
+        {
+          "id": "p3",
+          "left": "“five”",
+          "right": "i"
+        },
+        {
+          "id": "p4",
+          "left": "“bone”",
+          "right": "o"
+        },
+        {
+          "id": "p5",
+          "left": "“huge”",
+          "right": "u"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say the word slowly. Which letter name do you hear?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Game a, she e, five i, bone o, huge u. Each vowel says its name.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-short-o",
+      "type": "choice",
+      "skills": ["ela.foundations.letter-sounds"],
+      "prompt": "In which word is the o short?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hope",
+          "feedback": "Here the o says its name."
+        },
+        {
+          "id": "b",
+          "text": "go",
+          "feedback": "Here the o says its name."
+        },
+        {
+          "id": "c",
+          "text": "hop"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which o sounds like the one in “box”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Hop” has a short o, as in “box”.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-build-words",
+      "type": "task",
+      "skills": ["ela.foundations.letter-sounds"],
+      "prompt": "Now build two words.",
+      "explanation": "Run, fun. Just the first sound is new.",
+      "difficulty": -3.8,
+      "points": 1,
+      "goal": "Build “run” on the train. Then change one letter, so that the train says “fun”.",
+      "materials": [
+        {
+          "id": "rack",
+          "name": "Letter train",
+          "equipment": "row",
+          "values": {
+            "train": 1
+          }
+        },
+        {
+          "id": "letter-n",
+          "name": "Letter n",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 14
+          }
+        },
+        {
+          "id": "letter-u",
+          "name": "Letter u",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 21
+          }
+        },
+        {
+          "id": "letter-r",
+          "name": "Letter r",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 18
+          }
+        },
+        {
+          "id": "letter-f",
+          "name": "Letter f",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 6
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "w",
+          "title": "Build",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-run",
+              "instruction": "Say “run” slowly. Put a letter on the train for each sound. Then look closely at the letter train.",
+              "action": "inspect",
+              "target": "rack",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "run"
+              },
+              "feedback": "Listen: run. First r, then u, then n."
+            },
+            {
+              "id": "t-fun",
+              "instruction": "Now change the first letter. Make “fun”. Then look closely at the letter train.",
+              "action": "inspect",
+              "target": "rack",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "fun"
+              },
+              "feedback": "“Fun” starts like “fish”. The rest stays the same."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-opposites",
+      "type": "match",
+      "skills": ["ela.vocabulary.sort-words"],
+      "prompt": "Find the opposite.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "shut",
+          "right": "open"
+        },
+        {
+          "id": "p2",
+          "left": "stop",
+          "right": "go"
+        },
+        {
+          "id": "p3",
+          "left": "old",
+          "right": "new"
+        },
+        {
+          "id": "p4",
+          "left": "full",
+          "right": "empty"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say: “not old, but …”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Shut and open, stop and go, old and new, full and empty.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-how-to-go",
+      "type": "match",
+      "skills": ["ela.vocabulary.sort-words"],
+      "prompt": "How do they go? Find the best word.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "You play hide and seek. Do not make a sound!",
+          "right": "tiptoe"
+        },
+        {
+          "id": "p2",
+          "left": "You want the big drum steps of a giant.",
+          "right": "stomp"
+        },
+        {
+          "id": "p3",
+          "left": "You want to win a race.",
+          "right": "run"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Act it out!",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Tiptoe is soft, stomp is loud, run is fast.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-more-than-big",
+      "type": "choice",
+      "skills": ["ela.vocabulary.sort-words"],
+      "prompt": "An ant is not just small. It is …",
+      "options": [
+        {
+          "id": "a",
+          "text": "big",
+          "feedback": "That is the opposite."
+        },
+        {
+          "id": "b",
+          "text": "tiny"
+        },
+        {
+          "id": "c",
+          "text": "red",
+          "feedback": "That is a color."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which word tells about very small things?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Tiny” is more than “small”: very, very small.",
+      "difficulty": -3.8
+    }
+  ]
+}

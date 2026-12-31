@@ -1,0 +1,673 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "read-and-spell-check",
+  "minutes": 17,
+  "title": "Read it and spell it",
+  "summary": "Seventeen questions. In the last one, you spell words on a train.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "short",
+      "title": "Short words",
+      "domains": ["ela.foundations.decode-short"],
+      "floor": 0.25
+    },
+    {
+      "id": "long",
+      "title": "Long and odd words",
+      "domains": ["ela.foundations.decode-long"],
+      "floor": 0.25
+    },
+    {
+      "id": "spell",
+      "title": "Spelling",
+      "domains": ["ela.foundations.spelling"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "b-pairs",
+      "type": "match",
+      "skills": ["ela.foundations.decode-short"],
+      "prompt": "Which two letters are missing? Read the whole word.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "di__ (you eat from it)",
+          "right": "sh"
+        },
+        {
+          "id": "p2",
+          "left": "__eese (a mouse likes it)",
+          "right": "ch"
+        },
+        {
+          "id": "p3",
+          "left": "tee__ (you bite with them)",
+          "right": "th"
+        },
+        {
+          "id": "p4",
+          "left": "__ite (the color of snow)",
+          "right": "wh"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say the word. Listen to the start or to the end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Dish, cheese, teeth, white.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-while",
+      "type": "choice",
+      "skills": ["ela.foundations.decode-short"],
+      "prompt": "Read this: Beth sits on a bench and has lunch. What does she do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She sleeps.",
+          "feedback": "Read the last word again."
+        },
+        {
+          "id": "b",
+          "text": "She eats."
+        },
+        {
+          "id": "c",
+          "text": "She jumps.",
+          "feedback": "Read the last word again: lun…"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Read it one more time, slowly.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To have lunch is to eat.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-odd-one",
+      "type": "choice",
+      "skills": ["ela.foundations.decode-short"],
+      "prompt": "Read this: Two of them have one hat. How many hats are there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "feedback": "That is how many people there are."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "feedback": "Read it again: one hat."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which number is just before “hat”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They have one hat.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-odd-fill",
+      "type": "match",
+      "skills": ["ela.foundations.decode-short"],
+      "prompt": "Which word is missing?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "___ is at the door? Tom!",
+          "right": "Who"
+        },
+        {
+          "id": "p2",
+          "left": "Ann and Bo run. ___ are fast.",
+          "right": "They"
+        },
+        {
+          "id": "p3",
+          "left": "___ he like milk? Yes!",
+          "right": "Does"
+        },
+        {
+          "id": "p4",
+          "left": "___ is my cap? On the bed.",
+          "right": "Where"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Read each line with the word in it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Who is at the door? They are fast. Does he like milk? Where is my cap?",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-w-cloud",
+      "type": "choice",
+      "skills": ["ela.foundations.decode-short"],
+      "prompt": "Read the words. Which one fits the picture?",
+      "image": {
+        "src": "media/b-see-cloud.svg",
+        "alt": "Something white and gray in the sky."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "clown",
+          "feedback": "Look at the end of the word."
+        },
+        {
+          "id": "b",
+          "text": "clod",
+          "feedback": "A letter of the team is missing."
+        },
+        {
+          "id": "c",
+          "text": "cloud"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Read it one more time, slowly.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Ou as in “out”: “cloud”.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-team-words",
+      "type": "match",
+      "skills": ["ela.foundations.decode-short"],
+      "prompt": "Read each word. What is it?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "noon",
+          "right": "the middle of the day"
+        },
+        {
+          "id": "p2",
+          "left": "yawn",
+          "right": "what you do when you are tired"
+        },
+        {
+          "id": "p3",
+          "left": "soil",
+          "right": "plants grow in it"
+        },
+        {
+          "id": "p4",
+          "left": "frown",
+          "right": "a mad face"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Find the team in each word first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Noon has oo, yawn has aw, soil has oi, frown has ow.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-like-wood",
+      "type": "choice",
+      "skills": ["ela.foundations.decode-long"],
+      "prompt": "Read the words. In which one does oo sound as in “book”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "tooth",
+          "feedback": "Say it: tooth, moon."
+        },
+        {
+          "id": "b",
+          "text": "wood"
+        },
+        {
+          "id": "c",
+          "text": "spoon",
+          "feedback": "Say it: spoon, moon."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Say “book”. Then say each word.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Book, wood: the same short sound.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-two-sounds",
+      "type": "match",
+      "skills": ["ela.foundations.decode-long"],
+      "prompt": "Read each word. Which word has the same sound in it?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "throw",
+          "right": "snow"
+        },
+        {
+          "id": "p2",
+          "left": "crowd",
+          "right": "cow"
+        },
+        {
+          "id": "p3",
+          "left": "spread",
+          "right": "bread"
+        },
+        {
+          "id": "p4",
+          "left": "team",
+          "right": "leaf"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say just the vowel sound.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Throw, snow. Crowd, cow. Spread, bread. Team, leaf.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-y-fly",
+      "type": "choice",
+      "skills": ["ela.foundations.decode-long"],
+      "prompt": "Read “cry”. In which word does the y sound the same?",
+      "options": [
+        {
+          "id": "a",
+          "text": "my"
+        },
+        {
+          "id": "b",
+          "text": "lucky",
+          "feedback": "Here the y sounds like a long e."
+        },
+        {
+          "id": "c",
+          "text": "silly",
+          "feedback": "Here the y sounds like a long e."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Say the end of each word.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Cry, my: a long i.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-inside",
+      "type": "match",
+      "skills": ["ela.foundations.decode-long"],
+      "prompt": "What is the word inside?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "cooking",
+          "right": "cook"
+        },
+        {
+          "id": "p2",
+          "left": "unlucky",
+          "right": "lucky"
+        },
+        {
+          "id": "p3",
+          "left": "repay",
+          "right": "pay"
+        },
+        {
+          "id": "p4",
+          "left": "hopeful",
+          "right": "hope"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Cover the small part with your finger.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Take off ing, un, re and ful.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-spotless",
+      "type": "choice",
+      "skills": ["ela.foundations.decode-long"],
+      "prompt": "Read this: It was a sleepless night for Tim. What does that mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tim slept a lot.",
+          "feedback": "“Less” means with none."
+        },
+        {
+          "id": "b",
+          "text": "Tim slept less than Ann.",
+          "feedback": "Here “less” is a part at the end. It means with none."
+        },
+        {
+          "id": "c",
+          "text": "Tim did not sleep."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does “less” mean at the end of a word?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Sleepless” means with no sleep.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-thankful",
+      "type": "choice",
+      "skills": ["ela.foundations.decode-long"],
+      "prompt": "Read this: Grandma was thankful for the rain. How did she feel about it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She did not like it.",
+          "feedback": "What does “ful” mean?"
+        },
+        {
+          "id": "b",
+          "text": "She was very glad about it."
+        },
+        {
+          "id": "c",
+          "text": "She was wet.",
+          "feedback": "Find the word inside: thank."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you say when you are glad?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Thankful” means full of thanks.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-odd-meaning",
+      "type": "match",
+      "skills": ["ela.foundations.decode-long"],
+      "prompt": "Read each word. What is it?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "laugh",
+          "right": "ha ha!"
+        },
+        {
+          "id": "p2",
+          "left": "people",
+          "right": "you, me and all the others"
+        },
+        {
+          "id": "p3",
+          "left": "again",
+          "right": "one more time"
+        },
+        {
+          "id": "p4",
+          "left": "eye",
+          "right": "a part of your face"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Find the ones you know first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Laugh, people, again, eye: all four break the rules.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-could",
+      "type": "choice",
+      "skills": ["ela.foundations.decode-long"],
+      "prompt": "Read this: I had enough water, so I gave some to a friend. Why could I give some away?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I did not need all of it."
+        },
+        {
+          "id": "b",
+          "text": "I did not like water.",
+          "feedback": "Read the third word again: en…"
+        },
+        {
+          "id": "c",
+          "text": "My friend had a lot.",
+          "feedback": "Who had a lot of water?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does “enough” mean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Enough” means as much as you need.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-spell-shake",
+      "type": "choice",
+      "skills": ["ela.foundations.spelling"],
+      "prompt": "You can do it with your hand, your head or a drink. It rhymes with “cake”. Which one is spelled right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "shak",
+          "feedback": "The a says its name. What is missing at the end?"
+        },
+        {
+          "id": "b",
+          "text": "chake",
+          "feedback": "Say the start: is it as in “ship” or as in “chin”?"
+        },
+        {
+          "id": "c",
+          "text": "shake"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look at the end of “cake”.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sh, a, k, and a silent e.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-spell-said",
+      "type": "choice",
+      "skills": ["ela.foundations.spelling"],
+      "prompt": "“Come in!” ___ Grandpa. Which one is spelled right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "said"
+        },
+        {
+          "id": "b",
+          "text": "sed",
+          "feedback": "That is how it sounds. But it is an odd word."
+        },
+        {
+          "id": "c",
+          "text": "sayd",
+          "feedback": "It comes from “say”. But look: no y."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "It has the team of “rain” in it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "S, a, i, d: an odd word.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-spell-train",
+      "type": "task",
+      "skills": ["ela.foundations.spelling"],
+      "prompt": "Now spell two words on the train.",
+      "explanation": "Fish: f, i, s, h. Have: h, a, v, e.",
+      "difficulty": -2.1,
+      "points": 1,
+      "goal": "Spell “fish” on the train. Then clear the train and spell “have”, as in “I have a dog”.",
+      "materials": [
+        {
+          "id": "rack",
+          "name": "Letter train",
+          "equipment": "row",
+          "values": {
+            "train": 1
+          }
+        },
+        {
+          "id": "letter-f",
+          "name": "Letter f",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 6
+          }
+        },
+        {
+          "id": "letter-i",
+          "name": "Letter i",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 9
+          }
+        },
+        {
+          "id": "letter-s",
+          "name": "Letter s",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 19
+          }
+        },
+        {
+          "id": "letter-h",
+          "name": "Letter h",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 8
+          }
+        },
+        {
+          "id": "letter-a",
+          "name": "Letter a",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 1
+          }
+        },
+        {
+          "id": "letter-v",
+          "name": "Letter v",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 22
+          }
+        },
+        {
+          "id": "letter-e",
+          "name": "Letter e",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "w",
+          "title": "Spell",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-fish",
+              "instruction": "Spell “fish”. The last sound is a pair of letters. Then look closely at the letter train.",
+              "action": "inspect",
+              "target": "rack",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "fish"
+              },
+              "feedback": "F, then i, then the pair s and h."
+            },
+            {
+              "id": "t-have",
+              "instruction": "Clear the train. Spell “have”, as in “I have a dog”. Then look closely at the letter train.",
+              "action": "inspect",
+              "target": "rack",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "have"
+              },
+              "feedback": "H, a, v, and an e at the end that you do not hear."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

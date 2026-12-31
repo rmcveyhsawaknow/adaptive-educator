@@ -1,0 +1,591 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "read-and-think-check",
+  "minutes": 18,
+  "title": "Read it and think",
+  "summary": "Seventeen questions. You read some short pages on your own.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "sounds",
+      "title": "All the sounds",
+      "domains": ["ela.foundations.blend-and-split"],
+      "floor": 0.15
+    },
+    {
+      "id": "read",
+      "title": "Reading a page",
+      "domains": ["ela.foundations.first-fluency"],
+      "floor": 0.15
+    },
+    {
+      "id": "story",
+      "title": "Stories and tales",
+      "domains": ["ela.literature.story-problem"],
+      "floor": 0.25
+    },
+    {
+      "id": "facts",
+      "title": "Texts that tell facts",
+      "domains": ["ela.informational.parts-and-reasons"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "b-code-lip",
+      "type": "choice",
+      "skills": ["ela.foundations.blend-and-split"],
+      "prompt": "Take the start of “leaf”, the middle of “pig” and the end of “cup”. Which word is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "lip"
+        },
+        {
+          "id": "b",
+          "text": "lap",
+          "feedback": "Listen to the middle of “pig”."
+        },
+        {
+          "id": "c",
+          "text": "pig",
+          "feedback": "The start is the start of “leaf”."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Say the three sounds. Then say them fast.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Start, middle, end: “lip”.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "b-code-train",
+      "type": "choice",
+      "skills": ["ela.foundations.blend-and-split"],
+      "prompt": "Take the start of “ten”, the start of “red”, the middle of “cake” and the end of “sun”. Which word is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ten",
+          "feedback": "That is just the word at the start."
+        },
+        {
+          "id": "b",
+          "text": "train"
+        },
+        {
+          "id": "c",
+          "text": "tan",
+          "feedback": "A sound is missing. Two sounds come at the start."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Say the first two sounds together.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Four sounds: “train”.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-sounds-crab",
+      "type": "order",
+      "skills": ["ela.foundations.blend-and-split"],
+      "prompt": "Say “plug” slowly. Put its four sounds in order.",
+      "entries": [
+        {
+          "id": "p",
+          "text": "the start of “pig”"
+        },
+        {
+          "id": "l",
+          "text": "the start of “leaf”"
+        },
+        {
+          "id": "u",
+          "text": "the middle of “bus”"
+        },
+        {
+          "id": "g",
+          "text": "the end of “dog”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say it very slowly. What comes first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Plug”: “pig”, “leaf”, “bus”, “dog”.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-where-sounds",
+      "type": "match",
+      "skills": ["ela.foundations.blend-and-split"],
+      "prompt": "Say “cake” slowly. Which sound is where?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "first",
+          "right": "the start of “key”"
+        },
+        {
+          "id": "p2",
+          "left": "middle",
+          "right": "the middle of “rain”"
+        },
+        {
+          "id": "p3",
+          "left": "last",
+          "right": "the end of “duck”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say it slowly. Stop at each sound.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Cake”: first as in “key”, the middle as in “rain”, the last as in “duck”.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-tent-sound",
+      "type": "choice",
+      "skills": ["ela.foundations.first-fluency"],
+      "prompt": "Read the page. What made the sound?",
+      "image": {
+        "src": "media/b-tent.svg",
+        "alt": "A page to read. It is about Kim in a tent at night."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a bear",
+          "feedback": "Read the end of the page."
+        },
+        {
+          "id": "b",
+          "text": "Kim",
+          "feedback": "She asks what it is."
+        },
+        {
+          "id": "c",
+          "text": "a branch"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Read the last lines.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Kim says: “It is just a branch.”",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-tent-voice",
+      "type": "choice",
+      "skills": ["ela.foundations.first-fluency"],
+      "prompt": "Read the page again. How does Kim feel at the start, and at the end?",
+      "image": {
+        "src": "media/b-tent.svg",
+        "alt": "A page to read. It is about Kim in a tent at night."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "First she is afraid. Then she is not."
+        },
+        {
+          "id": "b",
+          "text": "First she is glad. Then she is mad.",
+          "feedback": "Think: a sound in the dark!"
+        },
+        {
+          "id": "c",
+          "text": "She is afraid all the time.",
+          "feedback": "What does she say when she sees the branch?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How would you say “Oh! It is just a branch”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A sound in the dark is scary. But it is just a branch.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-tent-slip",
+      "type": "choice",
+      "skills": ["ela.foundations.first-fluency"],
+      "prompt": "Jo reads: “Kim held up her lamb.” What should Jo do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go on. It is just one little word.",
+          "feedback": "A lamb is a small sheep. Is there one in the tent?"
+        },
+        {
+          "id": "b",
+          "text": "Stop, and look at the last word again."
+        },
+        {
+          "id": "c",
+          "text": "Skip the page and start a new one.",
+          "feedback": "Jo can fix it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Does it make sense?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A lamb in a tent? It does not fit. The word is “lamp”.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-crow-questions",
+      "type": "match",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "“A thirsty crow finds a tall jug. There is water in it, but just at the bottom. The crow can not reach it. It thinks. Then it drops stones into the jug, one by one. The water goes up and up. Now the crow can drink.” Find the answer to each question.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Who is thirsty?",
+          "right": "the crow"
+        },
+        {
+          "id": "p2",
+          "left": "Where is the water?",
+          "right": "at the bottom of a jug"
+        },
+        {
+          "id": "p3",
+          "left": "How does it get the water up?",
+          "right": "with stones"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Listen again to the part you need.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Who: the crow. Where: at the bottom of the jug. How: it drops in stones.",
+      "difficulty": -2.1,
+      "sources": ["loc-crow"]
+    },
+    {
+      "id": "b-crow-order",
+      "type": "order",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "Tell the tale of the crow again. Put it in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The crow finds a jug."
+        },
+        {
+          "id": "b",
+          "text": "It can not reach the water."
+        },
+        {
+          "id": "c",
+          "text": "It drops in stones."
+        },
+        {
+          "id": "d",
+          "text": "It drinks."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does the crow do last?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First the jug, then the problem, then the stones, then the drink.",
+      "difficulty": -2.1,
+      "sources": ["loc-crow"]
+    },
+    {
+      "id": "b-crow-lesson",
+      "type": "choice",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "“A thirsty crow finds a tall jug. There is water in it, but just at the bottom. The crow can not reach it. It thinks. Then it drops stones into the jug, one by one. The water goes up and up. Now the crow can drink.” What does the tale teach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Never drink water from a tall jug.",
+          "feedback": "The crow drinks, and it is fine."
+        },
+        {
+          "id": "b",
+          "text": "Stones taste good when you are thirsty.",
+          "feedback": "The crow does not eat them."
+        },
+        {
+          "id": "c",
+          "text": "Stop and think. You may find a way."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What helps the crow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The crow does not give up. It thinks, and it finds a way.",
+      "difficulty": -2.1,
+      "sources": ["loc-crow"]
+    },
+    {
+      "id": "b-start-does",
+      "type": "choice",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "“Mole had a new red boat. But he could not swim.” What does this start do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It tells who, and what the problem may be."
+        },
+        {
+          "id": "b",
+          "text": "It tells how it all comes out at the end.",
+          "feedback": "That is what the end does."
+        },
+        {
+          "id": "c",
+          "text": "It tells what Mole learned from his boat trip.",
+          "feedback": "That is what the end does."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you know now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You meet Mole, and you know what may go wrong.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-end-does",
+      "type": "choice",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "“Now Mole can swim like a fish. The red boat is not scary any more.” What does this end do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It tells where Mole lives and sleeps.",
+          "feedback": "It says nothing about his home."
+        },
+        {
+          "id": "b",
+          "text": "It shows that the problem is solved."
+        },
+        {
+          "id": "c",
+          "text": "It starts a new story about Mole.",
+          "feedback": "What was the problem at the start?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the problem.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At the start, he could not swim. Now he can.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-voices-dark",
+      "type": "match",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "The sun goes down. Who says what?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Owl, who hunts at night",
+          "right": "“Now I can fly out!”"
+        },
+        {
+          "id": "p2",
+          "left": "Hen, who sleeps at night",
+          "right": "“Good night to all!”"
+        },
+        {
+          "id": "p3",
+          "left": "Pup, who wants to play on",
+          "right": "“Oh no, not yet!”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each one want to do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each one thinks about the night in a new way.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-bus-who",
+      "type": "choice",
+      "skills": ["ela.informational.parts-and-reasons"],
+      "prompt": "Read both pages. Who had the idea for the bus, and why?",
+      "image": {
+        "src": "media/b-bus-1.svg",
+        "alt": "The first page of a text: The Book Bus. The heading is: No Library."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Rosa, because the next library is far away"
+        },
+        {
+          "id": "b",
+          "text": "some kids, because they like to paint buses",
+          "feedback": "They painted it. But who had the idea?"
+        },
+        {
+          "id": "c",
+          "text": "the town, because the bus was so very old",
+          "feedback": "Read the first page again."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look under “No Library”.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first page says it: no library in Elm, and the next one is far away.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-bus-when",
+      "type": "choice",
+      "skills": ["ela.informational.parts-and-reasons"],
+      "prompt": "When and where does the bus stop?",
+      "image": {
+        "src": "media/b-bus-2.svg",
+        "alt": "The second page of the text. The headings are: A New Look, and On the Road."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "each day, at the school",
+          "feedback": "Look under “On the Road”."
+        },
+        {
+          "id": "b",
+          "text": "in 2019, at a shop",
+          "feedback": "That is when Rosa had the idea."
+        },
+        {
+          "id": "c",
+          "text": "each Friday, at the park"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which heading helps you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says so under “On the Road”.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-bus-parts",
+      "type": "match",
+      "skills": ["ela.informational.parts-and-reasons"],
+      "prompt": "What is each part about?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "No Library",
+          "right": "why there is a bus"
+        },
+        {
+          "id": "p2",
+          "left": "A New Look",
+          "right": "how the bus was changed"
+        },
+        {
+          "id": "p3",
+          "left": "On the Road",
+          "right": "how people use it"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look at both pages in your head. What comes under each heading?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each part has its own small topic.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-bus-topic",
+      "type": "choice",
+      "skills": ["ela.informational.parts-and-reasons"],
+      "prompt": "What is the **whole** text about?",
+      "image": {
+        "src": "media/b-bus-1.svg",
+        "alt": "The first page of a text: The Book Bus. The heading is: No Library."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "how to paint a bus",
+          "feedback": "That is just in one part."
+        },
+        {
+          "id": "b",
+          "text": "a bus that brings books to a town"
+        },
+        {
+          "id": "c",
+          "text": "a park in Elm",
+          "feedback": "The park is just in the last part."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one fits all parts?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All parts tell about the bus with the books.",
+      "difficulty": -1.6
+    }
+  ]
+}
