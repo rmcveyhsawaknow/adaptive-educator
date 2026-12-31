@@ -5,7 +5,7 @@
   "summary": "Read the numbers for output, jobs and prices, and judge a year with them.",
   "skills": ["social-studies.economics.read-the-economy"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -64,7 +64,7 @@
       "id": "jobs",
       "type": "text",
       "title": "Jobs and prices",
-      "body": "The second one is the **unemployment rate**. It counts people who have no job, want one, and are looking for one. It is a part of all people who work or look for work. Children and retired people do not count. If 5 of 100 such people have no job, the rate is 5%. The unemployment rate is also called the *jobless rate*. The third number is **inflation**: how much the prices of all the things that people usually buy have gone up in a year.",
+      "body": "The second one is the **unemployment rate**. It counts people who have no job, want one, and are looking for one. It is a part of all people who work or look for work. Children and retired people do not count. If 5 of 100 such people have no job, the rate is 5%. **Employment** is the other side: the number of people who do have a job. The unemployment rate is also called the *jobless rate*. The third number is **inflation**: how much the prices of all the things that people usually buy have gone up in a year.",
       "sources": ["bls-how", "cleveland-inflation"]
     },
     {
@@ -385,6 +385,46 @@
           "sources": ["bls-how"]
         }
       ]
+    },
+    {
+      "id": "try-judge",
+      "type": "check",
+      "title": "Judge two years",
+      "item": {
+        "id": "two-years",
+        "type": "multi",
+        "skills": ["social-studies.economics.read-the-economy"],
+        "prompt": "(Made up.) In a country, 2,000 thousand people had a job last year, and 2,100 thousand have one now. The average income went up by 3%, and prices went up by 6%. What can you say? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "More people have a job than last year."
+          },
+          {
+            "id": "b",
+            "text": "Average incomes went down in dollars.",
+            "feedback": "They went up by 3%. What went up faster?"
+          },
+          {
+            "id": "c",
+            "text": "With an average income, you can buy less than last year."
+          },
+          {
+            "id": "d",
+            "text": "Nobody is unemployed now.",
+            "feedback": "Do the numbers say how many people are looking for a job?"
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Look at jobs first. Then compare the rise in income with the rise in prices.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Employment rose by 100 thousand people. But prices rose faster than incomes, so an average income buys less.",
+        "difficulty": 1.1
+      }
     },
     {
       "id": "why",

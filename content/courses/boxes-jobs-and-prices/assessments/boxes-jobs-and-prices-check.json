@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "boxes-jobs-and-prices-check",
-  "minutes": 32,
+  "minutes": 37,
   "title": "Show what you can do",
   "summary": "Questions about groups, markets, rivals, spillovers, the state of a country, and trade. Once, you load a ship.",
   "passScore": 0.7,
@@ -202,6 +202,73 @@
       "explanation": "The family borrows, and savers supply the money through a bank.",
       "difficulty": 0.45,
       "sources": ["imf-banks"]
+    },
+    {
+      "id": "check-loan-roles",
+      "type": "match",
+      "skills": ["social-studies.economics.markets-and-money"],
+      "prompt": "Lea puts \\$5,000 into her savings account. The bank lends the money to a carpenter who needs a van. Match each one with the role in the market for loans.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Lea",
+          "right": "supplies the money"
+        },
+        {
+          "id": "p2",
+          "left": "the carpenter",
+          "right": "demands the money"
+        },
+        {
+          "id": "p3",
+          "left": "the bank",
+          "right": "brings both sides together"
+        },
+        {
+          "id": "p4",
+          "left": "the interest",
+          "right": "is the price of borrowing"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who has money to spare? Who needs it now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Savers supply, and borrowers demand. The bank stands in the middle, and interest is the price.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-goods-roles",
+      "type": "choice",
+      "skills": ["social-studies.economics.markets-and-money"],
+      "prompt": "(Made up.) A store sells backpacks for \\$80. For weeks, people look at them and buy cheaper ones online. What will most likely happen, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The store lowers its price, because buyers can choose."
+        },
+        {
+          "id": "b",
+          "text": "The buyers pay \\$80, because the seller sets the price.",
+          "feedback": "What have the buyers done for weeks?"
+        },
+        {
+          "id": "c",
+          "text": "Nothing, because the buyers and the store never meet online.",
+          "feedback": "Do the buyers compare the two prices?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can sellers decide? What can buyers decide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The seller sets the price, but the buyers decide if they pay it. When they stay away, the seller has to change something.",
+      "difficulty": 0.9
     },
     {
       "id": "check-who-buys-work",
@@ -689,6 +756,37 @@
       "difficulty": 0.95
     },
     {
+      "id": "check-jobs-count",
+      "type": "choice",
+      "skills": ["social-studies.economics.read-the-economy"],
+      "prompt": "(Made up.) Last year, 8,000 people in a town had a job, and 500 were looking for one. This year, 8,200 have a job, and 700 are looking for one. What happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Employment fell, because more people are looking.",
+          "feedback": "Compare 8,000 and 8,200."
+        },
+        {
+          "id": "b",
+          "text": "Both employment and the unemployment rate rose."
+        },
+        {
+          "id": "c",
+          "text": "The unemployment rate fell, because more people have a job.",
+          "feedback": "Work out 500 of 8,500, and 700 of 8,900."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the people with a job first. Then work out the share of those who are looking.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "200 more people have a job. But the rate went from about 6% to about 8%, because even more people began to look for work.",
+      "difficulty": 1.5
+    },
+    {
       "id": "check-real-income",
       "type": "choice",
       "skills": ["social-studies.economics.read-the-economy"],
@@ -785,6 +883,37 @@
       "explanation": "When prices and incomes fall, a debt in dollars weighs more.",
       "difficulty": 1.45,
       "sources": ["fed-depression"]
+    },
+    {
+      "id": "check-inflation-who",
+      "type": "match",
+      "skills": ["social-studies.economics.read-the-economy"],
+      "prompt": "(Made up.) Prices rise by 12%, and nobody saw it coming. What does it do to each person?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Aunt Rosa lent \\$2,000 last year and gets \\$2,000 back now.",
+          "right": "loses: this money buys less than when it was lent"
+        },
+        {
+          "id": "p2",
+          "left": "Sam still owes \\$30,000 for his boat at a fixed rate.",
+          "right": "gains: the debt weighs less than before"
+        },
+        {
+          "id": "p3",
+          "left": "Kim’s pay and savings rise by 12%, too.",
+          "right": "stays about even"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Does the money of this person grow with the prices?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Inflation helps those who owe a fixed sum and hurts those who lent it. Whose money grows as fast as the prices stays about even.",
+      "difficulty": 1.1
     },
     {
       "id": "check-productivity",
