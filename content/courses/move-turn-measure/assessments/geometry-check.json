@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "geometry-check",
-  "minutes": 52,
+  "minutes": 62,
   "title": "Show what you can do",
-  "summary": "Forty-one questions about moves, angles, roots, right triangles and powers.",
+  "summary": "Forty-nine questions about moves, angles, roots, right triangles and powers.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -259,6 +259,36 @@
       ]
     },
     {
+      "id": "check-complementary",
+      "type": "numeric",
+      "skills": ["math.geometry.angle-relationships"],
+      "prompt": "Two angles are complementary. They measure $3x + 6$ and $x + 20$ degrees. How many degrees does the smaller one measure?",
+      "answer": 36,
+      "mistakes": [
+        {
+          "answer": 16,
+          "feedback": "That is x. Put it into both angles."
+        },
+        {
+          "answer": 54,
+          "feedback": "That is the larger one."
+        },
+        {
+          "answer": 58.5,
+          "feedback": "You used 180°. That is for supplementary angles."
+        }
+      ],
+      "unit": "degrees",
+      "hints": [
+        {
+          "text": "What do two complementary angles make together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$4x + 26 = 90$, so x = 16. The angles are 3 × 16 + 6 = 54 and 16 + 20 = 36 degrees.",
+      "difficulty": 1.4
+    },
+    {
       "id": "check-triangle",
       "type": "numeric",
       "skills": ["math.geometry.angle-relationships"],
@@ -311,6 +341,37 @@
       ]
     },
     {
+      "id": "check-exterior-reason",
+      "type": "choice",
+      "skills": ["math.geometry.angle-relationships"],
+      "prompt": "The angles of a triangle are p, q and r. The exterior angle beside r is e. Why is e = p + q in every triangle?",
+      "options": [
+        {
+          "id": "a",
+          "text": "p + q and e both make 180° with r."
+        },
+        {
+          "id": "b",
+          "text": "e lies outside, and it is always larger than each angle inside.",
+          "feedback": "An exterior angle can be smaller than r. And that says nothing about p + q."
+        },
+        {
+          "id": "c",
+          "text": "Someone has measured it in many triangles.",
+          "feedback": "Then you know it for those triangles. What about all the others?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do e and r make together? What do p, q and r make?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "p + q + r = 180°, and e + r = 180°. Take r away from both, and the same is left: p + q = e.",
+      "difficulty": 1.8
+    },
+    {
       "id": "check-parallel",
       "type": "choice",
       "skills": ["math.geometry.angle-relationships"],
@@ -340,6 +401,38 @@
       ],
       "explanation": "At each crossing, there are two of 115° and two of 65°. Both crossings are alike.",
       "difficulty": 1.4
+    },
+    {
+      "id": "check-parallel-reason",
+      "type": "order",
+      "skills": ["math.geometry.angle-relationships"],
+      "prompt": "Two parallel lines are cut by a slanted line. Why do the two crossings have the same angles? Put the reason in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Slide the top crossing along the slanted line, down to the bottom one."
+        },
+        {
+          "id": "b",
+          "text": "The lines are parallel, so the top line now lies exactly on the bottom line."
+        },
+        {
+          "id": "c",
+          "text": "So each angle of the top crossing lies on one angle of the bottom crossing."
+        },
+        {
+          "id": "d",
+          "text": "A slide does not change angles, so the two that lie on each other are equal."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Begin with the move.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The slide lays one crossing on the other. That works only because the lines are parallel. And a slide keeps the size of each angle.",
+      "difficulty": 1.75
     },
     {
       "id": "check-similar-angles",
@@ -520,6 +613,42 @@
       "difficulty": 1.1
     },
     {
+      "id": "check-all-solutions",
+      "type": "match",
+      "skills": ["math.numbers.square-roots"],
+      "prompt": "Which are *all* solutions? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$x^2 = 15$",
+          "right": "√15 and −√15"
+        },
+        {
+          "id": "p2",
+          "left": "$x^3 = 15$",
+          "right": "only ∛15"
+        },
+        {
+          "id": "p3",
+          "left": "$x^2 = 225$",
+          "right": "15 and −15"
+        },
+        {
+          "id": "p4",
+          "left": "$x^3 = 3375$",
+          "right": "only 15"
+        }
+      ],
+      "hints": [
+        {
+          "text": "A square is positive for a negative number, too. What about a cube?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An equation with $x^2$ has a positive and a negative solution. With $x^3$, there is only one, because a negative number gives a negative cube.",
+      "difficulty": 1.5
+    },
+    {
       "id": "check-cube",
       "type": "numeric",
       "skills": ["math.numbers.square-roots"],
@@ -631,6 +760,53 @@
       ]
     },
     {
+      "id": "check-place-root",
+      "type": "task",
+      "skills": ["math.numbers.square-roots"],
+      "prompt": "Show a root on the number line.",
+      "goal": "The number line goes from 4 to 5, with ten small steps. Set the marker to the step that is closest to √20.",
+      "materials": [
+        {
+          "id": "r-line",
+          "name": "Number line from 4 to 5",
+          "equipment": "number-line",
+          "values": {
+            "from": 4,
+            "to": 5,
+            "parts": 10,
+            "start": 4
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "r-stage",
+          "title": "Place the root",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "r-set",
+              "instruction": "Set the marker to the step that is closest to √20.",
+              "action": "set",
+              "target": "r-line",
+              "stays": true,
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 4.49,
+                "max": 4.51
+              },
+              "hint": "Try 4.4 × 4.4 and 4.5 × 4.5.",
+              "feedback": "4.4 × 4.4 = 19.36, and 4.5 × 4.5 = 20.25. The second one is closer to 20."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "4.5 × 4.5 = 20.25 is closer to 20 than 4.4 × 4.4 = 19.36. So √20 lies closest to the mark at 4.5.",
+      "difficulty": 1.5
+    },
+    {
       "id": "check-expression",
       "type": "choice",
       "skills": ["math.numbers.square-roots"],
@@ -727,6 +903,68 @@
       ],
       "explanation": "100x = 36.3636…, so 99x = 36. And $\\frac{36}{99}$ = $\\frac{4}{11}$.",
       "difficulty": 1.85
+    },
+    {
+      "id": "check-late-repeat",
+      "type": "choice",
+      "skills": ["math.numbers.square-roots"],
+      "prompt": "Which fraction is 0.2666…?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{26}{99}$",
+          "feedback": "That is 0.262626… Here, only the 6 repeats."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{13}{50}$",
+          "feedback": "That is 0.26. It ends."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{4}{15}$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Call it x. Subtract 10x from 100x.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$100x - 10x$ = 26.666… − 2.666…, so $90x = 24$. And $\\frac{24}{90}$ = $\\frac{4}{15}$.",
+      "difficulty": 1.9
+    },
+    {
+      "id": "check-why-repeat",
+      "type": "choice",
+      "skills": ["math.numbers.square-roots"],
+      "prompt": "Someone divides 5 by 13 by hand, and no remainder is 0. How do you know that the digits will repeat?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only 12 remainders can come up. So one comes back."
+        },
+        {
+          "id": "b",
+          "text": "Every decimal repeats if you make it long enough.",
+          "feedback": "0.4 ends. And the digits of √2 never repeat."
+        },
+        {
+          "id": "c",
+          "text": "You have to work out many digits first. Then you may see it.",
+          "feedback": "You can know it before. How large can a remainder be?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which remainders can you get when you divide by 13?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A remainder is less than 13, and here it is not 0. So there are 12, and one must come back. From there on, the digits repeat.",
+      "difficulty": 1.8
     },
     {
       "id": "check-hypotenuse",
@@ -1049,6 +1287,37 @@
       ],
       "explanation": "The decimal point moves 4 places to the right.",
       "difficulty": 1
+    },
+    {
+      "id": "check-about",
+      "type": "choice",
+      "skills": ["math.numbers.scientific-notation"],
+      "prompt": "A grain of pollen is 0.0000318 meters wide. Which one tells about how wide, with one digit in front?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$3 \\times 10^{-5}$"
+        },
+        {
+          "id": "b",
+          "text": "$3 \\times 10^{-4}$",
+          "feedback": "That is 0.0003 meters. Count the places again."
+        },
+        {
+          "id": "c",
+          "text": "$4 \\times 10^{-5}$",
+          "feedback": "3.18 is closer to 3 than to 4."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "First write it in scientific notation.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.0000318 is $3.18 \\times 10^{-5}$, and 3.18 is about 3.",
+      "difficulty": 1.3
     },
     {
       "id": "check-far",

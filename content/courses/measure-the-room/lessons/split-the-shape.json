@@ -5,7 +5,7 @@
   "summary": "Cut a shape into rectangles, and find a side that is missing.",
   "skills": ["math.measurement.area"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -48,10 +48,44 @@
       "type": "image",
       "title": "Cut it in two",
       "image": {
-        "src": "media/split-twelve.svg",
-        "alt": "A rectangle, 7 high. A line cuts it into two parts: one is 10 wide, and one is 2 wide."
+        "src": "media/split-twelve-tiles.svg",
+        "alt": "7 rows of 12 square tiles. A line cuts them into two parts: 7 rows of 10 and 7 rows of 2."
       },
-      "body": "First, a trick. How much is 7 × 12? Cut the 12 into 10 and 2. Now add the parts: 70 + 14 = 84. The area stays the same when you cut. So 7 × 12 is equal to 7 × 10 + 7 × 2."
+      "body": "First, a trick. How much is 7 × 12? The picture shows 7 rows of 12 tiles. Cut each row into 10 and 2. The first part has 7 × 10 = 70 tiles, and the second part has 7 × 2 = 14. Together that is 84. No tile is lost, and none is counted twice. So 7 × 12 is equal to 7 × 10 + 7 × 2."
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "five-by-fourteen",
+        "type": "numeric",
+        "skills": ["math.measurement.area"],
+        "prompt": "The picture shows 5 rows of 14 tiles. 5 × 14 = 5 × 10 + 5 × □. What number goes in the box?",
+        "image": {
+          "src": "media/split-fourteen.svg",
+          "alt": "5 rows of 14 square tiles in two colors. The first part is 10 tiles wide. The second part is blue, and a question mark is below it."
+        },
+        "answer": 4,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "That is the number of tiles in the small part. The box is how wide this part is."
+          },
+          {
+            "answer": 14,
+            "feedback": "14 is the whole row. The row is cut into 10 and another number."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many tiles of each row are in the blue part?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "14 is 10 + 4. So 5 × 14 = 5 × 10 + 5 × 4 = 50 + 20 = 70. Count the tiles: there are 70.",
+        "difficulty": -1.2
+      }
     },
     {
       "id": "ell",

@@ -1,7 +1,7 @@
 # Review of Factors, patterns and order
 
 - Verdict: passed
-- Fingerprint: bfa562739ba44518
+- Fingerprint: a726b0729c2d6f4a
 - Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,3 +39,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The test for multiples starts from the times table and explains what "left over" means. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
 - 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), rechecked by the Quality team, not the author. More of grade 4 math for Delaware and Texas. New: a lesson on tables with a place and a number, and new questions in three lessons and the test. One test question repeated a question of the lesson. It has another rule now. The changed lessons and the test were played in flat view with the keyboard on a desktop. The new lesson was played in 3D, too. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at. The summary of the test names the right number of questions now.
 - 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), second round, rechecked by the Quality team, not the author. New: two questions in “In and out”, and two in the test. The changed lessons and the test were played in flat view with the keyboard on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: a table for adding and the reason behind its patterns, expressions that are compared without working them out, and a story with a rule, in the lessons and the test. The review found a question that asked “How much more?” but answered “6 times as much”. It asks “How many times as much?” now. The new and changed lessons and the tests were played with the keyboard, in 3D and in flat view on a desktop. Can wait: the right option of “why-odd-beside” is the longest one. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
