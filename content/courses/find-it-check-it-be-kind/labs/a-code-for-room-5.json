@@ -6,7 +6,7 @@
   "summary": "Name what went wrong in a chat, lay the three steps, and choose the rules.",
   "skills": ["computing.design.stand-up-online"],
   "difficulty": -0.6,
-  "goal": "Each post is on the tray with the right form of cyberbullying. The rack shows the three steps: stop, save, tell. Three fair rules hang on the notice board.",
+  "goal": "Each post is on the tray with the right form of cyberbullying. The rack shows the three steps: stop, save, tell. The rules that would have helped lie on Sam’s empty chair and on the two trays for Omar and the next mean word.",
   "materials": [
     {
       "id": "out-tray",
@@ -78,9 +78,21 @@
       "equipment": "word-card"
     },
     {
-      "id": "rules-board",
-      "name": "Notice board “Our rules”",
-      "equipment": "place-notice",
+      "id": "for-sam",
+      "name": "Sam’s empty chair",
+      "equipment": "place-chair",
+      "only": true
+    },
+    {
+      "id": "for-omar",
+      "name": "Tray “For Omar and the photo”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "for-all",
+      "name": "Tray “For the next mean word”",
+      "equipment": "tray",
       "only": true
     },
     {
@@ -203,10 +215,10 @@
       "steps": [
         {
           "id": "put-rule-all",
-          "instruction": "Sam was not in the chat. Which rule would have helped? Hang it on the notice board.",
+          "instruction": "Sam was not in the chat. Which rule would have helped? Lay it on Sam’s empty chair.",
           "action": "place",
           "target": "rule-all",
-          "to": "rules-board",
+          "to": "for-sam",
           "check": {
             "type": "range",
             "property": "placed",
@@ -219,10 +231,10 @@
         },
         {
           "id": "put-rule-photo",
-          "instruction": "Someone posted a photo of Omar, and Omar did not know. Which rule would have helped? Hang it on the notice board.",
+          "instruction": "Someone posted a photo of Omar, and Omar did not know. Which rule would have helped? Lay it on the tray “For Omar and the photo”.",
           "action": "place",
           "target": "rule-photo",
-          "to": "rules-board",
+          "to": "for-omar",
           "check": {
             "type": "range",
             "property": "placed",
@@ -235,10 +247,10 @@
         },
         {
           "id": "put-rule-tell",
-          "instruction": "No one said a word when it got mean. Which rule would have helped? Hang it on the notice board.",
+          "instruction": "No one said a word when it got mean. Which rule would have helped? Lay it on the tray “For the next mean word”.",
           "action": "place",
           "target": "rule-tell",
-          "to": "rules-board",
+          "to": "for-all",
           "check": {
             "type": "range",
             "property": "placed",

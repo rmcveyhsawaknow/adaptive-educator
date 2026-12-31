@@ -203,6 +203,43 @@
       ]
     },
     {
+      "id": "also-fit",
+      "type": "check",
+      "title": "True, but does it fit?",
+      "item": {
+        "id": "true-not-fit",
+        "type": "choice",
+        "skills": ["computing.data.judge-sources"],
+        "prompt": "Your question is: “What can second graders plant for bees in Ohio?” You find a true page, by an expert, from this year: 60 pages for scientists, on bees in Japan. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use it. It is true and new.",
+            "feedback": "It is true, but does it answer your question?"
+          },
+          {
+            "id": "b",
+            "text": "Look for another one. This one does not fit."
+          },
+          {
+            "id": "c",
+            "text": "Use the first page of it only.",
+            "feedback": "That is still on Japan and still for scientists."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is it about your place? Can second graders read it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A page must be true, *and* it must fit your question and your reader.",
+        "difficulty": -0.6,
+        "sources": ["psu-criteria"]
+      }
+    },
+    {
       "id": "why",
       "type": "example",
       "title": "Nice, but true?",
