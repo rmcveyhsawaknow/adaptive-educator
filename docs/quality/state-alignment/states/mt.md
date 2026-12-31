@@ -6,15 +6,15 @@ Department of education: [Montana Office of Public Instruction](https://opi.mt.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 37 + 35 of 81, and 8 with a helper    | 37 + 35 of 81, and 8 with a helper    |
 | Math           | 3-5                | 80 + 38 of 118                        | 80 + 38 of 118                        |
 | Math           | 6-8                | 68 + 33 of 101                        | 68 + 33 of 101                        |
-| Math           | 9-12               | 13 + 62 of 145                        | 13 + 62 of 145                        |
-| English        | K-2                | 47 + 86 of 224, and 2 with a helper   | 47 + 86 of 224, and 2 with a helper   |
+| Math           | 9-12               | 41 + 79 of 145                        | 41 + 79 of 145                        |
+| English        | K-2                | 78 + 44 of 224, and 18 with a helper  | 78 + 44 of 224, and 18 with a helper  |
 | English        | 3-5                | 119 + 43 of 262, and 65 with a helper | 119 + 43 of 262, and 65 with a helper |
 | English        | 6-8                | 87 + 60 of 274, and 30 with a helper  | 87 + 60 of 274, and 30 with a helper  |
 | English        | 9-12               | 39 + 79 of 228                        | 39 + 79 of 228                        |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 9 + 12 of 35                          | 9 + 12 of 35                          |
 | Social studies | 3-5                | 8 + 26 of 59                          | 8 + 26 of 59                          |
 | Social studies | 6-8                | 5 + 17 of 33                          | 5 + 17 of 33                          |
-| Social studies | 9-12               | 11 + 23 of 47                         | 11 + 23 of 47                         |
+| Social studies | 9-12               | 11 + 27 of 47                         | 11 + 27 of 47                         |
 | Computing      | K-2                | 4 + 19 of 35                          | 4 + 19 of 35                          |
 | Computing      | 3-5                | 14 + 24 of 41                         | 14 + 24 of 41                         |
 | Computing      | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |

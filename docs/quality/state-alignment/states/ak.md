@@ -6,15 +6,15 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 42 + 36 of 94, and 7 with a helper    | 42 + 36 of 94, and 7 with a helper    |
 | Math           | 3-5    | 81 + 41 of 125                        | 81 + 41 of 125                        |
-| Math           | 6-8    | 92 + 37 of 134                        | 92 + 37 of 134                        |
-| Math           | 9-12   | 23 + 51 of 192                        | 23 + 51 of 192                        |
-| English        | K-2    | 48 + 85 of 224, and 2 with a helper   | 48 + 85 of 224, and 2 with a helper   |
+| Math           | 6-8    | 93 + 36 of 134                        | 93 + 36 of 134                        |
+| Math           | 9-12   | 92 + 64 of 192, and 3 with a helper   | 92 + 64 of 192, and 3 with a helper   |
+| English        | K-2    | 78 + 50 of 224, and 13 with a helper  | 78 + 50 of 224, and 13 with a helper  |
 | English        | 3-5    | 117 + 50 of 262, and 61 with a helper | 117 + 50 of 262, and 61 with a helper |
 | English        | 6-8    | 98 + 49 of 273, and 32 with a helper  | 98 + 49 of 273, and 32 with a helper  |
 | English        | 9-12   | 46 + 77 of 228                        | 46 + 77 of 228                        |
@@ -22,10 +22,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 24 + 20 of 44                         | 24 + 20 of 44                         |
 | Science        | 6-8    | 31 + 29 of 60                         | 31 + 29 of 60                         |
 | Science        | 9-12   | 31 + 37 of 71                         | 31 + 37 of 71                         |
-| Social studies | K-2    | 66 + 104 of 227                       | 66 + 104 of 227                       |
+| Social studies | K-2    | 66 + 106 of 227                       | 66 + 106 of 227                       |
 | Social studies | 3-5    | 56 + 174 of 258                       | 56 + 174 of 258                       |
 | Social studies | 6-8    | 11 + 112 of 205                       | 11 + 112 of 205                       |
-| Social studies | 9-12   | 12 + 147 of 301                       | 12 + 147 of 301                       |
+| Social studies | 9-12   | 12 + 150 of 301                       | 12 + 150 of 301                       |
 | Computing      | K-2    | 13 + 17 of 47                         | 13 + 17 of 47                         |
 | Computing      | 3-5    | 12 + 21 of 38                         | 12 + 21 of 38                         |
 | Computing      | 6-8    | 10 + 34 of 50                         | 10 + 34 of 50                         |

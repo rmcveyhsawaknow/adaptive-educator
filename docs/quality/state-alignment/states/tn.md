@@ -6,15 +6,15 @@ Department of education: [Tennessee Department of Education](https://www.tn.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 37 + 32 of 76, and 6 with a helper    | 37 + 32 of 76, and 6 with a helper    |
 | Math           | 3-5    | 78 + 38 of 117                        | 78 + 38 of 117                        |
-| Math           | 6-8    | 99 + 30 of 129                        | 99 + 30 of 129                        |
-| Math           | 9-12   | 19 + 122 of 344                       | 19 + 122 of 344                       |
-| English        | K-2    | 50 + 113 of 286, and 1 with a helper  | 50 + 113 of 286, and 1 with a helper  |
+| Math           | 6-8    | 100 + 29 of 129                       | 100 + 29 of 129                       |
+| Math           | 9-12   | 160 + 134 of 344, and 2 with a helper | 160 + 134 of 344, and 2 with a helper |
+| English        | K-2    | 83 + 57 of 286, and 28 with a helper  | 83 + 57 of 286, and 28 with a helper  |
 | English        | 3-5    | 120 + 34 of 260, and 68 with a helper | 120 + 34 of 260, and 68 with a helper |
 | English        | 6-8    | 89 + 53 of 233, and 31 with a helper  | 89 + 53 of 233, and 31 with a helper  |
 | English        | 9-12   | 20 + 66 of 135                        | 20 + 66 of 135                        |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 6 + 28 of 84                          | 6 + 28 of 84                          |
 | Social studies | 3-5    | 0 + 21 of 126                         | 0 + 21 of 126                         |
 | Social studies | 6-8    | 0 + 48 of 202                         | 0 + 48 of 202                         |
-| Social studies | 9-12   | 4 + 74 of 618                         | 4 + 74 of 618                         |
+| Social studies | 9-12   | 4 + 80 of 618                         | 4 + 80 of 618                         |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 42 of our courses with tests or program standards of Tennessee. What they found stands in the result of each course.
 

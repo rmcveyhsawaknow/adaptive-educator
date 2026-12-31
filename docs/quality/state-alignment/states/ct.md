@@ -6,16 +6,16 @@ Department of education: [Connecticut State Department of Education](https://por
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
 | Math             | 3-5                | 84 + 30 of 114                        | 84 + 30 of 114                        |
 | Math             | 6-8                | 99 + 27 of 126                        | 99 + 27 of 126                        |
-| Math             | 9-12               | 23 + 51 of 192                        | 23 + 51 of 192                        |
+| Math             | 9-12               | 96 + 60 of 192, and 3 with a helper   | 96 + 60 of 192, and 3 with a helper   |
 | Math             | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| English          | K-2                | 50 + 83 of 224, and 2 with a helper   | 50 + 83 of 224, and 2 with a helper   |
+| English          | K-2                | 83 + 38 of 224, and 19 with a helper  | 83 + 38 of 224, and 19 with a helper  |
 | English          | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
 | English          | 6-8                | 102 + 43 of 273, and 32 with a helper | 102 + 43 of 273, and 32 with a helper |
 | English          | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
@@ -24,15 +24,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science          | 3-5                | 25 + 20 of 45                         | 25 + 20 of 45                         |
 | Science          | 6-8                | 30 + 29 of 59                         | 30 + 29 of 59                         |
 | Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies   | K-2                | 31 + 43 of 93                         | 31 + 43 of 93                         |
+| Social studies   | K-2                | 31 + 44 of 93                         | 31 + 44 of 93                         |
 | Social studies   | 3-5                | 17 + 91 of 123                        | 17 + 91 of 123                        |
 | Social studies   | 6-8                | 37 + 73 of 126                        | 37 + 73 of 126                        |
-| Social studies   | 9-12               | 14 + 102 of 169                       | 14 + 102 of 169                       |
+| Social studies   | 9-12               | 14 + 103 of 169                       | 14 + 103 of 169                       |
 | Computing        | K-2                | 4 + 6 of 18                           | 4 + 6 of 18                           |
 | Computing        | 3-5                | 9 + 12 of 21                          | 9 + 12 of 21                          |
 | Computing        | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |
 | Computing        | 9-12               | 6 + 18 of 30                          | 6 + 18 of 30                          |
-| Personal finance | 9-12               | 0 + 13 of 34                          | 0 + 13 of 34                          |
+| Personal finance | 9-12               | 0 + 14 of 34                          | 0 + 14 of 34                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
 

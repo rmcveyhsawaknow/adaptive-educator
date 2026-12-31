@@ -6,15 +6,15 @@ Department of education: [Maryland State Department of Education](https://msde.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                    | With all courses                         |
 | ---------------- | ------ | ---------------------------------------- | ---------------------------------------- |
 | Math             | K-2    | 52 + 45 of 112, and 8 with a helper      | 52 + 45 of 112, and 8 with a helper      |
 | Math             | 3-5    | 111 + 76 of 198                          | 111 + 76 of 198                          |
-| Math             | 6-8    | 125 + 59 of 192                          | 125 + 59 of 192                          |
-| Math             | 9-12   | 10 + 56 of 159                           | 10 + 56 of 159                           |
-| English          | K-2    | 146 + 446 of 1035, and 5 with a helper   | 146 + 446 of 1035, and 5 with a helper   |
+| Math             | 6-8    | 127 + 59 of 192                          | 127 + 59 of 192                          |
+| Math             | 9-12   | 70 + 71 of 159                           | 70 + 71 of 159                           |
+| English          | K-2    | 230 + 321 of 1035, and 76 with a helper  | 230 + 321 of 1035, and 76 with a helper  |
 | English          | 3-5    | 449 + 429 of 1287, and 243 with a helper | 449 + 429 of 1287, and 243 with a helper |
 | English          | 6-8    | 341 + 277 of 993, and 92 with a helper   | 341 + 277 of 993, and 92 with a helper   |
 | English          | 9-12   | 115 + 291 of 597                         | 115 + 291 of 597                         |
@@ -25,16 +25,16 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2    | 19 + 82 of 161                           | 19 + 82 of 161                           |
 | Social studies   | 3-5    | 2 + 60 of 114                            | 2 + 60 of 114                            |
 | Social studies   | 6-8    | 1 + 76 of 183                            | 1 + 76 of 183                            |
-| Social studies   | 9-12   | 0 + 137 of 279                           | 0 + 137 of 279                           |
+| Social studies   | 9-12   | 0 + 141 of 279                           | 0 + 141 of 279                           |
 | Computing        | K-2    | 10 + 21 of 54                            | 10 + 21 of 54                            |
 | Computing        | 3-5    | 16 + 42 of 65                            | 16 + 42 of 65                            |
 | Computing        | 6-8    | 11 + 41 of 66                            | 11 + 41 of 66                            |
 | Computing        | 9-12   | 6 + 41 of 64                             | 6 + 41 of 64                             |
-| Personal finance | 3-5    | 0 + 10 of 14                             | 0 + 10 of 14                             |
-| Personal finance | 6-8    | 0 + 12 of 18                             | 0 + 12 of 18                             |
-| Personal finance | 9-12   | 0 + 10 of 19                             | 0 + 10 of 19                             |
+| Personal finance | 3-5    | 0 + 12 of 14                             | 0 + 12 of 14                             |
+| Personal finance | 6-8    | 0 + 14 of 18                             | 0 + 14 of 18                             |
+| Personal finance | 9-12   | 0 + 13 of 19                             | 0 + 13 of 19                             |
 
-Not compared: Arts and Career and technical education. The reviewers compared 14 of our courses with tests or program standards of Maryland. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of Maryland. What they found stands in the result of each course.
 
 ## Standards
 
