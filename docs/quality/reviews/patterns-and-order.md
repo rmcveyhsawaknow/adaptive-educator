@@ -1,7 +1,7 @@
 # Review of Factors, patterns and order
 
 - Verdict: passed
-- Fingerprint: 5fc423645e785587
+- Fingerprint: bfa562739ba44518
 - Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: Rechecked after [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161) by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not a person and not the author. The changed lab was finished in 3D, and in flat view with the keyboard. Tray A now starts with 4 rows, and a new step asks for 1 row. The steps and the goal fit each other. The new picture text of the three arms was compared with the picture: 1, 4, 7 and 10 tiles are right, and so is the answer 22 for shape 8. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/240#issuecomment-8187643370).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The test for multiples starts from the times table and explains what "left over" means. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
 - 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), rechecked by the Quality team, not the author. More of grade 4 math for Delaware and Texas. New: a lesson on tables with a place and a number, and new questions in three lessons and the test. One test question repeated a question of the lesson. It has another rule now. The changed lessons and the test were played in flat view with the keyboard on a desktop. The new lesson was played in 3D, too. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at. The summary of the test names the right number of questions now.
+- 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), second round, rechecked by the Quality team, not the author. New: two questions in “In and out”, and two in the test. The changed lessons and the test were played in flat view with the keyboard on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
