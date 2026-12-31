@@ -5,7 +5,7 @@
   "summary": "Find the area when a side is a fraction, and multiply mixed numbers.",
   "skills": ["math.fractions.multiply"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "steps": [
     {
       "id": "hook",
@@ -22,6 +22,84 @@
         "alt": "A square cut into 4 columns and 3 rows. Each column is one fourth wide and each row is one third high. A mat covers 3 columns and 2 rows."
       },
       "body": "The large square is 1 yard on each side. A mat covers $\\frac{3}{4}$ yard by $\\frac{2}{3}$ yard of it. 12 tiles fill the square yard, so each tile is $\\frac{1}{12}$ of it. The mat has 3 × 2 = 6 tiles. Its area is $\\frac{6}{12}$ of a square yard. Length times width gives the same: $\\frac{3}{4}$ × $\\frac{2}{3}$ = $\\frac{6}{12}$."
+    },
+    {
+      "id": "try-count-tiles",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "count-the-tiles",
+        "type": "numeric",
+        "skills": ["math.fractions.multiply"],
+        "prompt": "The heavy line shows 1 square yard. It is cut into equal tiles. A mat covers the orange tiles. What is the area of the mat, in square yards? **Count the tiles.** Type a fraction.",
+        "image": {
+          "src": "media/tiles-four-by-two.svg",
+          "alt": "A square, 1 yard on each side, cut into 5 columns and 3 rows of tiles. The tiles in 4 columns and 2 rows are orange."
+        },
+        "answer": "8/15",
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "8 is the number of orange tiles. How many tiles fill the whole square yard? What part of it is one tile?"
+          },
+          {
+            "answer": "8/7",
+            "feedback": "You compared the orange tiles with the white ones. Compare them with all the tiles in the square yard."
+          },
+          {
+            "answer": "6/15",
+            "feedback": "Count the orange tiles again: 2 rows of 4."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many tiles fill the square yard? How many of them are orange?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "15 tiles fill the square yard, so each one is $\\frac{1}{15}$ of it. The mat covers 8 tiles: $\\frac{8}{15}$ of a square yard.",
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "try-same-by-times",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tiles-and-times",
+        "type": "choice",
+        "skills": ["math.fractions.multiply"],
+        "prompt": "It is the same mat. Which multiplication gives the area that you counted?",
+        "image": {
+          "src": "media/tiles-four-by-two.svg",
+          "alt": "A square, 1 yard on each side, cut into 5 columns and 3 rows of tiles. The tiles in 4 columns and 2 rows are orange."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{4}{5}$ × $\\frac{2}{3}$"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{4}{15}$ × $\\frac{2}{15}$",
+            "feedback": "Each column is $\\frac{1}{5}$ of a yard wide, and each row is $\\frac{1}{3}$ of a yard high. How long are the sides?"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{5}{4}$ × $\\frac{3}{2}$",
+            "feedback": "Both of these are more than 1. Is the mat longer than a yard?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How wide is one column? How many columns does the mat cover?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mat is 4 fifths of a yard long and 2 thirds of a yard wide. $\\frac{4}{5}$ × $\\frac{2}{3}$ = $\\frac{8}{15}$. Counting tiles and multiplying the sides give the same.",
+        "difficulty": 0
+      }
     },
     {
       "id": "try-area",
