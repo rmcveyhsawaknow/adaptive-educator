@@ -72,4 +72,24 @@ describe('the labs after the second state evaluation', () => {
     attempt(last)
     expect(session.result).toBeFalsy()
   })
+
+  it.each([
+    ['ten on each side', { 'left-ones': 10, 'right-ones': 10 }],
+    ['eight on each side', { 'left-ones': 8, 'right-ones': 8 }],
+    ['a bag more on each side', { 'left-bags': 1, 'right-bags': 1 }],
+  ])('want nine on each side of the scale, not %s', async (_, wrong) => {
+    const { world, session, attempt, to } = await lab('add-and-take-away', 'ten-and-more')
+    to('look-level')
+    for (const [property, value] of Object.entries(wrong)) world.set('scale', property, value)
+    expect(world.value('scale', 'balanced')).toBe(true)
+    attempt('look-level')
+    expect(session.isDone('look-level')).toBe(false)
+    for (const side of ['left', 'right']) {
+      world.set('scale', `${side}-ones`, 9)
+      world.set('scale', `${side}-bags`, 0)
+    }
+    attempt('look-level')
+    expect(session.isDone('look-level')).toBe(true)
+    expect(session.result?.passed).toBe(true)
+  })
 })
