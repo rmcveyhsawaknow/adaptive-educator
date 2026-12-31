@@ -45,7 +45,9 @@ export function standIn(world: World, { id, name, model }: StudyRequest, first: 
       return { name, setting, shown }
     })
     // It is there to read at any time, in the description too, and not only right after a change.
-    world.setNote(id, now.map(({ name, shown }) => `${name} ${shown}`).join(', '))
+    const step = model.steps?.[Number(world.value(id, 'step')) - 1]
+    const seen = step && !step.name ? [step.body.replace(/\.$/, '')] : []
+    world.setNote(id, [...now.map(({ name, shown }) => `${name} ${shown}`), ...seen].join(', '))
     return now
       .filter(({ setting }) => setting === property)
       .map(({ name, shown }) => `${name[0].toUpperCase()}${name.slice(1)}: ${shown}.`)
@@ -81,6 +83,7 @@ export function standIn(world: World, { id, name, model }: StudyRequest, first: 
     if (action === 'inspect' || property === 'view') return { message: said(model, view()) }
     if (property === 'step') {
       world.setValue(id, 'running', false)
+      read()
       const step = model.steps?.[Number(world.value(id, 'step')) - 1]
       return step && { message: step.body }
     }

@@ -358,7 +358,12 @@ export class EnvironmentGuide {
       request.bay,
       preference.learner,
       setting.visit?.id,
-      request.study && [request.study.id, request.study.model.id],
+      request.study && [
+        request.study.id,
+        request.study.model.id,
+        // The next activity can want the same model without the names of its steps.
+        request.study.model.steps?.every(({ name }) => name),
+      ],
       ...(room.follows ?? []).map((part) => request[part]),
     ])
     const here = this.#visits.find(({ place }) => place && place === this.#view.shown)

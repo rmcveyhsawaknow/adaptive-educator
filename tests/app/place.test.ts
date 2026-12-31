@@ -68,7 +68,7 @@ it('brings the study model of a lab or a lesson, and does without one that does 
   const models = {
     model: async (id: string) => {
       if (id === 'broken') throw new Error('No connection')
-      return { id }
+      return { id, steps: [{ id: 'four', name: "Four o'clock" }] }
     },
     modelMedia: (id: string, file: string) => `models/media/${id}/${file}`,
   } as unknown as Content
@@ -79,6 +79,9 @@ it('brings the study model of a lab or a lesson, and does without one that does 
   const study = await studyOf(models, lab)
   expect(study).toMatchObject({ id: 'pump', name: 'Pump', model: { id: 'heart' } })
   expect(study!.media('low.glbz')).toBe('models/media/heart/low.glbz')
+  expect(study!.model.steps![0]!.name).toBe("Four o'clock")
+  const quiet = await studyOf(models, [{ ...lab[1]!, stepNames: false }])
+  expect(quiet!.model.steps![0]!.name).toBe('')
   const lesson = { steps: [{ type: 'text' }, { type: 'scene', model: 'heart' }] } as unknown as Lesson
   expect(modelOf(lesson)).toBe('heart')
   expect(await studyOf(models, modelOf(lesson))).toMatchObject({ id: 'heart', name: undefined })

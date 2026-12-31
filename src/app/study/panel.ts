@@ -3,7 +3,7 @@
 import type { Exploration } from '../../engine/events.ts'
 import type { World } from '../../env/interaction/world.ts'
 import { groupColor } from '../../env/study/labels.ts'
-import { viewsOf } from '../../env/study/model.ts'
+import { stepLabel, viewsOf } from '../../env/study/model.ts'
 import type { StudyRequest } from '../../env/study/world.ts'
 import { button, choices, el, type Child } from '../../ui'
 import { explored } from './explored.ts'
@@ -161,7 +161,9 @@ export function createStudyPanel({ study, world, onExplore, listen }: StudyPanel
     const now = [step?.id, part?.id].join('/')
     if (now === shown) return
     shown = now
-    stepName.textContent = step ? `Step ${at()} of ${steps.length}: ${step.name}` : 'How it works'
+    stepName.textContent = step
+      ? [`Step ${at()} of ${steps.length}`, step.name].filter(Boolean).join(': ')
+      : 'How it works'
     stepText.replaceChildren(
       ...nodes(
         el('p', {}, step ? step.body : `Go through it in ${steps.length} steps.`),
@@ -198,7 +200,7 @@ export function createStudyPanel({ study, world, onExplore, listen }: StudyPanel
     const part = partNow()
     return [
       `${capitalized(name)}. ${model.summary}`,
-      step && `Step ${at()}, ${step.name}. ${step.body}`,
+      step && `Step ${stepLabel(model, at())}. ${step.body}`,
       part && `${part.name}. ${part.about}`,
     ]
       .filter(Boolean)

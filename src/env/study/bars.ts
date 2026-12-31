@@ -1,6 +1,6 @@
 import type { StudyModel } from '../../schema/content'
 import type { World } from '../interaction/world'
-import { viewsOf } from './model'
+import { stepCaption, viewsOf } from './model'
 import { nextSkin, skin } from './skin'
 import type { StudyOrbit } from './orbit'
 
@@ -105,7 +105,7 @@ export function mountBars(world: World, id: string, model: StudyModel, orbit: St
     for (const { value, element } of views) element.classList.toggle('is-on', value === view)
     const running = world.value(id, 'running') === true
     const at = step()
-    name.textContent = running ? 'Moving' : at ? `${at}. ${steps[at - 1].name}` : `${steps.length} steps`
+    name.textContent = running ? 'Moving' : at ? stepCaption(model, at) : `${steps.length} steps`
     play.textContent = running ? 'Stop' : 'Run'
     play.classList.toggle('is-on', running)
   }
