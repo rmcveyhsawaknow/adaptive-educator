@@ -17,7 +17,8 @@ export type Response =
   | { type: 'match'; pairs: Record<string, string> }
   /**
    * Ids of the steps that passed their check, of those that were dangerous and stay without points, and of the critical
-   * hazards that stopped the learner. `missing` names steps that were right but for one of their `given`, by its place.
+   * hazards that stopped the learner. `missing` names steps that were right but for one of their `given`, by its place,
+   * `stoppedBy` the hazard that cost a step, and `undone` the steps that were right until something was changed.
    */
   | {
       type: 'task'
@@ -25,6 +26,8 @@ export type Response =
       unsafe?: string[]
       dangers?: string[]
       missing?: Record<string, number>
+      stoppedBy?: Record<string, string>
+      undone?: string[]
     }
 
 /** Reads "0.75", "-2", "1,250", "3/4" and "1 1/2". Undefined when it is not a number. */

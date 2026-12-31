@@ -13,11 +13,15 @@ export const guideOf = (
   tries: LabTries,
 ) => new LabGuide(graph, catalog, planner, state, Date.now(), tries)
 
-export const labRoute = (course: string, id: string): ActivityRoute => ({
+export const labRoute = (
+  course: string,
+  id: string,
+  from: NonNullable<ActivityRoute['from']> = 'labs',
+): ActivityRoute => ({
   name: 'lab',
   course,
   id,
-  from: 'labs',
+  from,
 })
 
 const KINDS = { lesson: 'Lesson', lab: 'Lab', assessment: 'Assessment', placement: 'Check' }

@@ -18,6 +18,10 @@ const routes: [string, Route][] = [
     '#course=fractions&lab=strips&from=labs',
     { name: 'lab', course: 'fractions', id: 'strips', from: 'labs' },
   ],
+  [
+    '#course=fractions&lab=strips&from=plan',
+    { name: 'lab', course: 'fractions', id: 'strips', from: 'plan' },
+  ],
   ['#labs', { name: 'labs' }],
   ['#strengths', { name: 'strengths' }],
   ['#pathway=welding', { name: 'pathway', id: 'welding' }],

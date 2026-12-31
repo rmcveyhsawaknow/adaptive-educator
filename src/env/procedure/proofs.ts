@@ -19,6 +19,8 @@ const CHANGES: ReadonlySet<LabAction> = new Set([
  */
 export class Proofs {
   readonly #lapsed = new Set<string>()
+  /** Steps that were shown at least once. */
+  readonly #shown = new Set<string>()
 
   /** Ids of these steps. The set stays the same one. */
   get lapsed(): ReadonlySet<string> {
@@ -34,14 +36,21 @@ export class Proofs {
     readings?: Outcome['readings'],
   ): void {
     const changed = changedBy(deed, from).map((id) => checks.material(id))
-    for (const step of steps) {
-      if (!step.until) continue
-      const shows = (one: Step) => checks.matches(one, deed) && checks.passes(one, readings, deed.target)
-      // An earlier proof that is shown anew ends this one, such as a zero before the last test of the meter.
-      const isShownAnew = (id: string) => steps.some((one) => one !== step && one.id === id && shows(one))
-      if (step.until.some((id) => changed.includes(id) || isShownAnew(id))) this.#lapsed.add(step.id)
-      // Showing it once more makes it count again.
-      if (shows(step)) this.#lapsed.delete(step.id)
+    const end = (ids: readonly string[]) => {
+      for (const { id, until } of steps)
+        if (until?.some((one) => one !== id && ids.includes(one))) this.#lapsed.add(id)
+    }
+    end(changed)
+    const shown = steps.filter(
+      (step) => checks.matches(step, deed) && checks.passes(step, readings, deed.target),
+    )
+    // An earlier proof that is shown anew ends a later one, such as a zero before the last test of the meter.
+    // Showing it once more while it still counts, only to be sure, is nothing new.
+    end(shown.filter(({ id }) => !this.#shown.has(id) || this.#lapsed.has(id)).map(({ id }) => id))
+    // Showing it once more makes it count again.
+    for (const { id } of shown) {
+      this.#shown.add(id)
+      this.#lapsed.delete(id)
     }
   }
 }

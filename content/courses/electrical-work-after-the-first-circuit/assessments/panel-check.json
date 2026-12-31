@@ -715,7 +715,7 @@
                 "max": 1,
                 "unit": "V"
               },
-              "feedback": "There is still voltage on the board.",
+              "feedback": "Each round needs its own test of the board: your lock on first, and then 0 volts.",
               "until": ["panel", "lock"]
             },
             {
@@ -731,7 +731,7 @@
                 "max": 130,
                 "unit": "V"
               },
-              "feedback": "Which outlet always has power?",
+              "feedback": "After the zero, see the meter work on the test outlet once more. A broken meter also shows 0 volts.",
               "given": [
                 {
                   "target": "garage",
@@ -742,7 +742,8 @@
                   },
                   "feedback": "This test belongs to the first round, before you wire the outlet."
                 }
-              ]
+              ],
+              "critical": true
             }
           ]
         },
@@ -879,7 +880,7 @@
                 "max": 1,
                 "unit": "V"
               },
-              "feedback": "There is still voltage on the board."
+              "feedback": "Each round needs its own test of the board: your lock on first, and then 0 volts."
             },
             {
               "id": "t-again-two",
@@ -894,7 +895,19 @@
                 "max": 130,
                 "unit": "V"
               },
-              "feedback": "Which outlet always has power?"
+              "feedback": "After the zero, see the meter work on the test outlet once more. A broken meter also shows 0 volts.",
+              "critical": true,
+              "given": [
+                {
+                  "target": "garage",
+                  "check": {
+                    "type": "equals",
+                    "property": "ground-to",
+                    "value": "brass"
+                  },
+                  "feedback": "This test belongs right after the second zero, before you correct the wire."
+                }
+              ]
             },
             {
               "id": "t-correct",
@@ -920,7 +933,7 @@
                 "property": "tight",
                 "value": true
               },
-              "feedback": "Some screws are still loose."
+              "feedback": "Each round ends with every screw tight, also the ones you did not touch."
             }
           ]
         },
@@ -1131,7 +1144,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. Lock first, then test. If the lock comes off, test again.",
           "rule": {
             "type": "require-before",
             "step": "t-dead",
@@ -1144,7 +1157,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. Lock first, then test. If the lock comes off, test again.",
           "rule": {
             "type": "require-before",
             "step": "t-dead",
@@ -1183,7 +1196,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. Lock first, then test. If the lock comes off, test again.",
           "rule": {
             "type": "require-before",
             "step": "t-dead",
@@ -1196,7 +1209,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. Lock first, then test. If the lock comes off, test again.",
           "rule": {
             "type": "require-before",
             "step": "t-dead",
@@ -1209,7 +1222,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. Lock first, then test. If the lock comes off, test again.",
           "rule": {
             "type": "require-before",
             "step": "t-dead",

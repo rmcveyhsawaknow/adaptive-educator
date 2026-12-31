@@ -187,6 +187,7 @@ it('counts opening a path as a free choice', () => {
     journeys: [],
     models: [],
     courses: [],
+    labPaths: [],
     pathways: PATHS.map((entry) => ({ ...entry, title: entry.id, summary: entry.id, skills: [] })),
   })
   const { records } = createLearn(graph, catalog)({ mastery: [], records: {} }, [

@@ -1,0 +1,67 @@
+{
+  "title": "Adaptive Educator lab-path",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": { "$ref": "#/definitions/__schema0" },
+    "id": { "$ref": "#/definitions/__schema2" },
+    "title": { "$ref": "#/definitions/__schema3" },
+    "summary": { "$ref": "#/definitions/__schema4" },
+    "routes": { "$ref": "#/definitions/__schema5" }
+  },
+  "required": ["id", "title", "summary", "routes"],
+  "additionalProperties": false,
+  "description": "One theme with a lab from a trade, one from technical work and one from advanced study",
+  "definitions": {
+    "__schema0": {
+      "description": "Path to the JSON Schema, for editor help",
+      "allOf": [{ "$ref": "#/definitions/__schema1" }]
+    },
+    "__schema1": { "type": "string" },
+    "__schema2": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "__schema3": {
+      "type": "string",
+      "maxLength": 160,
+      "pattern": "^[^\\r\\n]*$",
+      "description": "The theme, for example \"Light and power\""
+    },
+    "__schema4": { "type": "string", "maxLength": 200, "pattern": "^[^\\r\\n]*$" },
+    "__schema5": {
+      "type": "object",
+      "properties": {
+        "trade": { "$ref": "#/definitions/__schema6" },
+        "technical": { "$ref": "#/definitions/__schema6" },
+        "advanced": { "$ref": "#/definitions/__schema6" }
+      },
+      "required": ["trade", "technical", "advanced"],
+      "additionalProperties": false
+    },
+    "__schema6": {
+      "type": "object",
+      "properties": {
+        "pathway": {
+          "description": "Pathway of this family that goes on from here",
+          "allOf": [{ "$ref": "#/definitions/__schema2" }]
+        },
+        "labs": {
+          "minItems": 1,
+          "maxItems": 8,
+          "type": "array",
+          "items": { "$ref": "#/definitions/__schema7" },
+          "description": "Easiest first. The app picks the one that is nearest to the level of the learner"
+        }
+      },
+      "required": ["pathway", "labs"],
+      "additionalProperties": false
+    },
+    "__schema7": {
+      "type": "object",
+      "properties": {
+        "course": { "$ref": "#/definitions/__schema2" },
+        "lab": { "$ref": "#/definitions/__schema2" }
+      },
+      "required": ["course", "lab"],
+      "additionalProperties": false
+    }
+  }
+}

@@ -12,7 +12,7 @@ A made-up learner called Comet is using the app.
 
 ![The Strengths screen with progress in the basics and a first strength, Shapes and space](images/app-strengths.webp)
 
-**Paths** shows a trade, a technical field or advanced study, with a short taster and the skills to work on.
+**Paths** starts with lab paths: one theme with a lab from a trade, one from technical work and one from study. Then it shows a trade, a technical field or advanced study, with a short taster and the skills to work on. Before a choice of a path counts, the app says what it changes in the next ten activities, what comes later and what stays the same.
 
 ![The Welding path with a ten minute taster and the skills for this path](images/app-pathway.webp)
 
