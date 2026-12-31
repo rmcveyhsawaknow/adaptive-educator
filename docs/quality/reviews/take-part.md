@@ -1,7 +1,7 @@
 # Review of Take part
 
 - Verdict: passed
-- Fingerprint: 19c5a63f50ecbb64
+- Fingerprint: abcfe8c2984875a2
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -35,3 +35,4 @@ Nothing had to be fixed.
 
 - 2026-12-29, [#1349](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1349), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): The [state evaluation](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340) found points that the first review had missed. The lesson “Ways to decide compared” now says that Congress needs two-thirds of the votes in each house to pass a law after a veto. The page of the National Archives says the same. The question on juries is about a trial for a serious crime. The course was played again in 3D and flat.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `the-crossing-on-mill-road`, cards, small models and letters go to a parade, a crowd, a newspaper, coins, a clock, a road and a mailbox, and the steps of a decision are blocks on a train. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1705](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1705), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A new lab "Build your case", two new lessons with a helper, "Show it to people" and "Hold a meeting", and new steps in eight lessons. The check is split in two: "Make your case" took over eight questions unchanged, and both have new questions. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the check were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. The changed labs were played in 3D and in flat view, and in code with wrong cards, in another order and with settings undone. The new tasks of the check were handed in with right and wrong cards and values, and in reverse. The goal of a lab now names the order of its parts. The page of the National Conference of State Legislatures was opened. Corrected before the merge: in the new lab, two cards were sensible for the same place.

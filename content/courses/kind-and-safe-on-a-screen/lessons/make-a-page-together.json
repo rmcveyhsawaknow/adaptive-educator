@@ -1,0 +1,222 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "make-a-page-together",
+  "title": "Make a page together",
+  "summary": "Make one page with someone, and set your own rules.",
+  "skills": ["computing.design.kind-online", "computing.design.before-after"],
+  "modalities": ["read", "listen", "hands-on"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-before",
+        "type": "choice",
+        "skills": ["computing.design.before-after"],
+        "prompt": "You can call from the street now. Before, the phone was fixed to the wall. What is better now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Phones have a cable now.",
+            "feedback": "That is how it was before."
+          },
+          {
+            "id": "b",
+            "text": "You can call for help when you are out."
+          },
+          {
+            "id": "c",
+            "text": "You need a door for each phone.",
+            "feedback": "A phone does not need a door."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where can you call now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You have the phone with you.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "One page, two people",
+      "transcript": "One page. Two people. Who draws what? Who gets the last word?"
+    },
+    {
+      "id": "screen",
+      "type": "text",
+      "title": "On a screen or on paper",
+      "body": "You can use a tablet or a computer. No device there? One sheet of paper works, too. The rules are the same."
+    },
+    {
+      "id": "show",
+      "type": "example",
+      "problem": "Ava and her mom make a page: “Before and after phones”. How do they do it?",
+      "work": [
+        "They write two rules: “Take turns.” “Ask before you change it.”",
+        "Ava draws the old phone on the wall. Her mom draws the new one.",
+        "Ava asks: “May I make your phone blue?” Her mom says: “Yes!”",
+        "Her mom says: “I like your cable. Can you show me where it goes?”",
+        "Under it they write: “Better now: I can call from the park. Not so good: it rings at dinner.”"
+      ],
+      "answer": "Both worked on it, both asked, and the page shows before and after."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ava-asks",
+        "type": "choice",
+        "skills": ["computing.design.kind-online"],
+        "prompt": "Why did Ava ask before she made the phone blue?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Her mom drew the phone."
+          },
+          {
+            "id": "b",
+            "text": "Blue is a bad color for a phone.",
+            "feedback": "Ava can pick any color."
+          },
+          {
+            "id": "c",
+            "text": "She had no blue.",
+            "feedback": "She had blue."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who drew it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It was the work of her mom. So her mom could say yes or no.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "ava-turns",
+          "type": "choice",
+          "skills": ["computing.design.kind-online"],
+          "prompt": "Ava draws and draws. Her mom sits and waits. Which rule helps?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Clean hands.”",
+              "feedback": "That does not give her mom a turn."
+            },
+            {
+              "id": "b",
+              "text": "“Log off.”",
+              "feedback": "They are not done."
+            },
+            {
+              "id": "c",
+              "text": "“Take turns.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does her mom want?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then her mom can draw, too.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "ava-no",
+          "type": "choice",
+          "skills": ["computing.design.kind-online"],
+          "prompt": "Ava asks: “May I take out your car?” Her mom says no. What does Ava do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She takes it out at night.",
+              "feedback": "Her mom said no."
+            },
+            {
+              "id": "b",
+              "text": "She leaves it and talks about it."
+            },
+            {
+              "id": "c",
+              "text": "She does not draw with her mom again.",
+              "feedback": "They can talk about it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does “no” mean?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A “no” counts. They can look for a way that both like.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "page-for-two",
+      "title": "Make your page with your grown-up",
+      "type": "helper",
+      "skills": ["computing.design.kind-online", "computing.design.before-after"],
+      "difficulty": -2.1,
+      "body": "1. Pick a thing: a phone, a map, a photo, a letter or a TV.\n2. Write or draw two rules for your work. Tell why you need each rule.\n3. Make one page for two. On the left: “before”. On the right: “after”. Take turns.\n4. Ask before you change what the other one made.\n5. Say one thing you like about what the other one made. Then give one idea, in a kind way.\n6. Under the page: say or write one thing that is better now, and one that is not so good.",
+      "minutes": 15,
+      "things": ["a tablet, a computer or a sheet of paper", "a pencil or crayons", "a grown-up"],
+      "lookFor": [
+        {
+          "id": "two-rules",
+          "text": "Made two rules and told why",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "took-turns",
+          "text": "Took turns, so that both made a part of the page",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "asked",
+          "text": "Asked before changing what the other one made, or left it as it was",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "kind-idea",
+          "text": "Said one thing they like and one idea, in a kind way",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "before-after",
+          "text": "The page shows how it was before and how it is now",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "good-bad",
+          "text": "Told one thing that is better now and one that is not so good",
+          "must": true,
+          "back": "show"
+        }
+      ],
+      "enough": 6,
+      "grownUp": true
+    }
+  ]
+}
