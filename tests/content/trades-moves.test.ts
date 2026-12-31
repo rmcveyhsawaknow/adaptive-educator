@@ -1795,6 +1795,13 @@ describe('what was still untrue or unnoticed (#1294)', () => {
     expect(place.alarm?.rule).toMatchObject({ step: dead, before: work })
     place.goOn()
     redo(dead)
+    // In the conduit course, the meter has to be shown to work again after the new zero, too.
+    if (course === 'conduit-and-the-code') {
+      attempt(work)
+      expect(place.alarm?.rule).toMatchObject({ step: task ? 't-meter-again' : 'meter-again' })
+      place.goOn()
+      redo(task ? 't-meter-again' : 'meter-again')
+    }
     // The rest can be done without another stop.
     for (const step of steps.slice(steps.findIndex((step) => step.id === work))) {
       attempt(step.id)
@@ -1817,6 +1824,18 @@ describe('what was still untrue or unnoticed (#1294)', () => {
     redo('prove-dead')
     act(piece, 'disconnect')
     expect(session.alarm).toBeFalsy()
+  })
+
+  it.each([
+    ['drawing-to-dry-floor', 'look-sink'],
+    ['check-bath-task', 't-look-sink'],
+  ])('notices a stopper that is closed after the look: %s', async (id, look) => {
+    const { session, task, to, attempt, act, last } = await start('sinks-toilets-water-heaters', id)
+    to(last)
+    act('sink', 'set', 'stopper', 'closed')
+    attempt(last)
+    if (task) expect(task.passed).not.toContain(look)
+    else expect(session.result).toBeFalsy()
   })
 
   it('asks for a new pressure test after a change', async () => {
