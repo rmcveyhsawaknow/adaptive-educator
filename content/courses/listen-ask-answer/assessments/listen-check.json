@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "listen-check",
-  "minutes": 20,
+  "minutes": 31,
   "title": "Show what you can do",
-  "summary": "Fifteen questions about main ideas, reasons, discussions, and talks that fit.",
+  "summary": "Twenty-five questions about main ideas, reasons, discussions, and talks that fit.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -170,6 +170,72 @@
       "difficulty": -0.1
     },
     {
+      "id": "check-chart",
+      "type": "choice",
+      "skills": ["ela.speaking.heard-main-ideas"],
+      "prompt": "Speaker: “On Wednesday, it began to rain, and it did not stop until Friday.” Look at the chart, too. Which one sums up **both**?",
+      "image": {
+        "src": "media/rain-days.svg",
+        "alt": "Bar chart, Bikes in the school yard. Monday 48, Tuesday 46, Wednesday 12, Thursday 16."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It rained from Wednesday to Friday, and it did not stop at all.",
+          "feedback": "What does the chart show?"
+        },
+        {
+          "id": "b",
+          "text": "When the rain came, far fewer children rode their bikes to school."
+        },
+        {
+          "id": "c",
+          "text": "There were 48 bikes on Monday, and 46 on Tuesday.",
+          "feedback": "What came after that, and why?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to the bars on Wednesday?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The speaker tells about the rain. The chart shows how the number falls on just that day.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-full-sum",
+      "type": "choice",
+      "skills": ["ela.speaking.heard-main-ideas"],
+      "prompt": "Speaker: “Our school garden began with two beds. Parents brought soil, and each class chose one plant. Now there are ten beds. We even sell beans at the fair, and with the money we buy seeds.” Which one is the best **summary**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The parents brought soil for the beds, each class chose a plant, and beans are sold at the fair.",
+          "feedback": "These are two facts. How did the garden change?"
+        },
+        {
+          "id": "b",
+          "text": "I like gardens, and beans taste good.",
+          "feedback": "Is that what the speaker said?"
+        },
+        {
+          "id": "c",
+          "text": "With help from many people, the garden grew from two beds to ten, and now it pays for its own seeds."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was it like at first? How is it now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has the main points in new words: who helped, how it grew, and that it now pays for its seeds.",
+      "difficulty": -0.3
+    },
+    {
       "id": "check-claim",
       "type": "choice",
       "skills": ["ela.speaking.heard-reasons"],
@@ -308,6 +374,68 @@
       "difficulty": -0.1
     },
     {
+      "id": "check-points",
+      "type": "match",
+      "skills": ["ela.speaking.heard-reasons"],
+      "prompt": "Speaker: “Let us walk to school together. It is safer, since drivers see a group from far away. It is also more fun. And it saves time, because our parents do not have to park.” How does the speaker **back up** each point?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "It is safer.",
+          "right": "Drivers can see a group."
+        },
+        {
+          "id": "b",
+          "left": "It saves time.",
+          "right": "Parents do not have to park."
+        },
+        {
+          "id": "c",
+          "left": "It is more fun.",
+          "right": "The speaker gives no reason."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look for “since” and “because.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two of the points have a reason. “More fun” stands alone.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-sum-speaker",
+      "type": "choice",
+      "skills": ["ela.speaking.heard-reasons"],
+      "prompt": "Speaker: “We need a new stage. The floor has a hole. And we need better lights, because in the last row nobody could see the play.” Who sums up the points **and** the reasons?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“She wants a stage and lights: the floor has a hole, and the last row could not see.”"
+        },
+        {
+          "id": "b",
+          "text": "“She wants a new stage and better lights, and she has told us about the play.”",
+          "feedback": "What are her reasons?"
+        },
+        {
+          "id": "c",
+          "text": "“The floor has a hole, and in the last row nobody could see the play.”",
+          "feedback": "What does she want?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Two points, two reasons.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names both things she wants, and why.",
+      "difficulty": -0.1
+    },
+    {
       "id": "check-prepare",
       "type": "choice",
       "skills": ["ela.speaking.build-on-others"],
@@ -442,6 +570,130 @@
       "difficulty": -0.1
     },
     {
+      "id": "check-rules",
+      "type": "choice",
+      "skills": ["ela.speaking.build-on-others"],
+      "prompt": "Five children talk. Two of them speak all the time. The group has a **leader**. What should the leader do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Talk even more than those two",
+          "feedback": "Then there are three."
+        },
+        {
+          "id": "b",
+          "text": "Ask the others what they think"
+        },
+        {
+          "id": "c",
+          "text": "End the talk at once",
+          "feedback": "Did all of them get a turn?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the job of a leader?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The leader makes sure that each one gets a turn.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "check-role",
+      "type": "choice",
+      "skills": ["ela.speaking.build-on-others"],
+      "prompt": "Your group has ten minutes, and it must choose a game. Nobody knows how much time is left. Which **role** is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the note taker",
+          "feedback": "This one writes down what is decided."
+        },
+        {
+          "id": "b",
+          "text": "the leader",
+          "feedback": "This one says who speaks next."
+        },
+        {
+          "id": "c",
+          "text": "the timekeeper"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who watches the clock?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The timekeeper watches the clock and tells the group.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-answer-asked",
+      "type": "choice",
+      "skills": ["ela.speaking.build-on-others"],
+      "prompt": "You say: “We should have the party outside.” Someone asks: “What do we do if it **rains**?” Which is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Outside, we have more room for games.”",
+          "feedback": "That is a reason for your idea. But what about rain?"
+        },
+        {
+          "id": "b",
+          "text": "“Then we go into the gym. I asked, and it is free.”"
+        },
+        {
+          "id": "c",
+          "text": "“It was sunny last year, and the year before that.”",
+          "feedback": "Will it be sunny this year?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the other one want to know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It answers just what was asked, and with a fact.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-review",
+      "type": "choice",
+      "skills": ["ela.speaking.build-on-others"],
+      "prompt": "A group talked about a class pet. Lin: “A hamster is small.” Jo: “But it sleeps all day.” Pam: “Fish are awake, and they need no walk.” All: “Yes, fish!” Who tells the **key ideas**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Lin wanted a hamster, and she did not get one.”",
+          "feedback": "Why not? What did the group choose?"
+        },
+        {
+          "id": "b",
+          "text": "“Fish are the best pets in the world, and all of us have always known that.”",
+          "feedback": "Did anyone say that?"
+        },
+        {
+          "id": "c",
+          "text": "“A hamster is small but sleeps all day. Fish are awake, so we chose fish.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was said? What was decided?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It tells what was said for and against, and what they decided.",
+      "difficulty": -0.3
+    },
+    {
       "id": "check-visual",
       "type": "choice",
       "skills": ["ela.speaking.speak-to-fit"],
@@ -538,6 +790,68 @@
       ],
       "explanation": "You cannot turn back a page when you listen. So listeners need time for the main point.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-informal",
+      "type": "choice",
+      "skills": ["ela.speaking.speak-to-fit"],
+      "prompt": "In which of these would **quick talk**, such as “Hey, wanna come?”, be right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a letter to the mayor",
+          "feedback": "You do not know the mayor well, and it is a letter."
+        },
+        {
+          "id": "b",
+          "text": "a report to the whole school",
+          "feedback": "Use formal English in a report."
+        },
+        {
+          "id": "c",
+          "text": "a call to your best friend"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who knows you best?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With a friend, you can talk as you like. The other two need formal English.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-sound",
+      "type": "choice",
+      "skills": ["ela.speaking.speak-to-fit"],
+      "prompt": "Sami’s talk is about how whales call to each other. What should he add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a recording of two whales"
+        },
+        {
+          "id": "b",
+          "text": "a map of all the seas",
+          "feedback": "Does it tell how a whale sounds?"
+        },
+        {
+          "id": "c",
+          "text": "music that he likes",
+          "feedback": "Is that a whale?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What should the class hear?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The talk is about calls. A recording lets the class hear them.",
+      "difficulty": -0.4
     }
   ]
 }

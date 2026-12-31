@@ -5,7 +5,7 @@
   "summary": "Turn a big topic into one question, and plan how to answer it.",
   "skills": ["ela.writing.small-research"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "place": {
     "bay": "desk"
   },
@@ -185,6 +185,82 @@
           "difficulty": -0.6
         }
       ]
+    },
+    {
+      "id": "try-sides",
+      "type": "check",
+      "title": "Two sides",
+      "item": {
+        "id": "sides-of-sleep",
+        "type": "multi",
+        "skills": ["ela.writing.small-research"],
+        "prompt": "Your question: “Why do we need sleep?” You want to look at it from **more than one side**. Which smaller questions help? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "What does the brain do at night?"
+          },
+          {
+            "id": "b",
+            "text": "What color is my bed?",
+            "feedback": "Does that tell why we need sleep?"
+          },
+          {
+            "id": "c",
+            "text": "How do people feel after a night without sleep?"
+          },
+          {
+            "id": "d",
+            "text": "Who made the first pillow?",
+            "feedback": "That is about a thing, and not about why we sleep."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Which answers would help to say **why**?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One question looks at what goes on while we sleep. The other one looks at what happens without it.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "try-which-source",
+      "type": "check",
+      "title": "Use several sources",
+      "item": {
+        "id": "source-for-what",
+        "type": "match",
+        "skills": ["ela.writing.small-research"],
+        "prompt": "Your question: “How has our town changed in 50 years?” Where do you look for what?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "how the streets ran long ago",
+            "right": "an old map"
+          },
+          {
+            "id": "b",
+            "left": "what it was like to go to school there",
+            "right": "a talk with a neighbor of 70"
+          },
+          {
+            "id": "c",
+            "left": "how many people lived there each year",
+            "right": "a table with numbers"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which source can show streets? Who can remember?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each source knows something that the others leave out. So you need several.",
+        "difficulty": -0.4
+      }
     },
     {
       "id": "why",

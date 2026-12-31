@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "say-more-check",
-  "minutes": 22,
+  "minutes": 32,
   "title": "Show what you can do",
-  "summary": "Twenty questions about longer sentences, helping verbs, order, time, pairs, and style.",
+  "summary": "Thirty questions about longer sentences, helping verbs, order, time, pairs, and style.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -149,6 +149,42 @@
       ],
       "explanation": "A day is a time, so “when” fits.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-who-gaps",
+      "type": "match",
+      "skills": ["ela.language.tell-more"],
+      "prompt": "Match each part with the word that fits.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "“the reason ___ we are late”",
+          "right": "why"
+        },
+        {
+          "id": "b",
+          "left": "“the singer ___ everybody loves”",
+          "right": "whom"
+        },
+        {
+          "id": "c",
+          "left": "“the bike, ___ has no bell”",
+          "right": "which"
+        },
+        {
+          "id": "d",
+          "left": "“the street ___ I grew up”",
+          "right": "where"
+        }
+      ],
+      "hints": [
+        {
+          "text": "A person, a thing, a place or a reason?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A reason goes with “why.” Everybody loves *her*: “whom.” A bike is a thing: “which.” A street is a place: “where.”",
+      "difficulty": -0.4
     },
     {
       "id": "check-ongoing",
@@ -352,6 +388,38 @@
       "difficulty": -0.1
     },
     {
+      "id": "check-build-phrase",
+      "type": "order",
+      "skills": ["ela.language.order-and-place"],
+      "prompt": "Build a sentence that tells where and when. Put the pieces in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "My aunt parks"
+        },
+        {
+          "id": "b",
+          "text": "her truck"
+        },
+        {
+          "id": "c",
+          "text": "beside the barn"
+        },
+        {
+          "id": "d",
+          "text": "in winter."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who does it? What does she park?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Beside the barn” tells where, and “in winter” tells when.",
+      "difficulty": -0.4
+    },
+    {
       "id": "check-before",
       "type": "choice",
       "skills": ["ela.language.time-line-verbs"],
@@ -455,6 +523,161 @@
       "difficulty": 0.5
     },
     {
+      "id": "check-form",
+      "type": "choice",
+      "skills": ["ela.language.time-line-verbs"],
+      "prompt": "“I have never ___ a whale.” Which word fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "saw",
+          "feedback": "“Saw” stands alone: “I saw a whale.”"
+        },
+        {
+          "id": "b",
+          "text": "seen"
+        },
+        {
+          "id": "c",
+          "text": "see",
+          "feedback": "After “have,” you need the special form."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "See, saw, …",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*See, saw, seen*. After “have,” take the last one.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-by-then",
+      "type": "choice",
+      "skills": ["ela.language.time-line-verbs"],
+      "prompt": "It is noon. The painter has two walls left. She works until five. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At five, she has painted all the walls.",
+          "feedback": "Five o’clock is still to come."
+        },
+        {
+          "id": "b",
+          "text": "At noon, she had painted all the walls.",
+          "feedback": "Two walls are left at noon."
+        },
+        {
+          "id": "c",
+          "text": "By five, she will have painted all the walls."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is five o’clock past, now, or still to come?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is still to come, and it will be over by five.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-if",
+      "type": "choice",
+      "skills": ["ela.language.time-line-verbs"],
+      "prompt": "“If the bus ___ late, we ___ the show.” Which words fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "is, will miss"
+        },
+        {
+          "id": "b",
+          "text": "will be, miss",
+          "feedback": "“Will” does not go into the part with “if.”"
+        },
+        {
+          "id": "c",
+          "text": "was, will miss",
+          "feedback": "“Was” is past. The show is still to come."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where does “will” belong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With “if,” take the verb for now. “Will” stands in the other part.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-state",
+      "type": "choice",
+      "skills": ["ela.language.time-line-verbs"],
+      "prompt": "Noor and Lea met when they were four. They are still best friends. Which sentence fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They were best friends when they were four.",
+          "feedback": "That does not say how it is now."
+        },
+        {
+          "id": "b",
+          "text": "They have been best friends since they were four."
+        },
+        {
+          "id": "c",
+          "text": "They will have been best friends when they were four.",
+          "feedback": "That is not still to come."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is it still so?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It began in the past, and it is still so.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-mend-shift",
+      "type": "choice",
+      "skills": ["ela.language.time-line-verbs"],
+      "prompt": "“Dad washes the pot, dried it, and puts it away.” How do you **mend** the jump in time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change “washes” to “washed.”",
+          "feedback": "Then “puts” still does not fit."
+        },
+        {
+          "id": "b",
+          "text": "Change “puts” to “put.”",
+          "feedback": "Then “washes” still does not fit."
+        },
+        {
+          "id": "c",
+          "text": "Change “dried” to “dries.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which verb is alone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Washes” and “puts” are now. Only “dried” does not fit.",
+      "difficulty": 0
+    },
+    {
       "id": "check-neither",
       "type": "choice",
       "skills": ["ela.language.pairs-that-link"],
@@ -550,6 +773,37 @@
       ],
       "explanation": "“But” is a conjunction, and “wow” is an interjection. “Under” is a preposition, and “crab” is a noun.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-small-jobs",
+      "type": "match",
+      "skills": ["ela.language.pairs-that-link"],
+      "prompt": "“Hooray! The parcel came *before* lunch, *but* it was empty.” What does each word do **in this sentence**?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "hooray",
+          "right": "lets out a feeling"
+        },
+        {
+          "id": "b",
+          "left": "before",
+          "right": "shows when"
+        },
+        {
+          "id": "c",
+          "left": "but",
+          "right": "joins two ideas that do not go together"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one could stand alone as a shout?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Hooray” is an interjection, “before” a preposition here, and “but” a conjunction.",
+      "difficulty": 0.2
     },
     {
       "id": "check-trim",
@@ -714,6 +968,73 @@
         }
       ],
       "explanation": "Writers use kinds of English to show who a person is.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-expand",
+      "type": "choice",
+      "skills": ["ela.language.stretch-and-trim"],
+      "prompt": "“The baker sang.” Which sentence expands this and tells **where** and **why**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The happy old baker sang a long and very loud song.",
+          "feedback": "That tells what kind. Where was he, and why did he sing?"
+        },
+        {
+          "id": "b",
+          "text": "The baker sang in his kitchen because the bread was perfect."
+        },
+        {
+          "id": "c",
+          "text": "The baker sang early in the morning, every day.",
+          "feedback": "That tells when."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for a place and a reason.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“In his kitchen” tells where, and “because” gives the reason.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-compare-english",
+      "type": "multi",
+      "skills": ["ela.language.stretch-and-trim"],
+      "prompt": "In a story, Grandpa says: “It’s a dreich day, so tak yer coat.” The storyteller writes: “It was gloomy, so he told her to take her coat.” **How** do the two ways of speaking differ? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Grandpa uses a Scots word where the storyteller uses “gloomy.”"
+        },
+        {
+          "id": "b",
+          "text": "Grandpa’s words are spelled the way he says them."
+        },
+        {
+          "id": "c",
+          "text": "Grandpa’s way is wrong, and the storyteller’s is right.",
+          "feedback": "Both are ways of speaking. Neither is wrong."
+        },
+        {
+          "id": "d",
+          "text": "Only the storyteller gives a reason for the coat.",
+          "feedback": "Look for “so” in what Grandpa says."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Look at the words, and at how they are spelled.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He says “dreich” for “gloomy,” and “tak yer” for “take your.” Both say the same thing.",
+      "sources": ["scots-words"],
       "difficulty": 0.5
     }
   ]
