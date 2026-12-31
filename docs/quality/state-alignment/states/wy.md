@@ -6,29 +6,29 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 221 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 14 + 24 of 78                         | 14 + 24 of 78                         |
+| Math           | K-2                | 49 + 11 of 78, and 17 with a helper   | 49 + 11 of 78, and 17 with a helper   |
 | Math           | 3-5                | 84 + 4 of 88                          | 84 + 4 of 88                          |
 | Math           | 6-8                | 116 + 16 of 132                       | 116 + 16 of 132                       |
 | Math           | 9-12               | 54 + 1 of 60                          | 54 + 1 of 60                          |
-| English        | K-2                | 30 + 8 of 224, and 6 with a helper    | 30 + 8 of 224, and 6 with a helper    |
+| English        | K-2                | 98 + 7 of 224, and 36 with a helper   | 98 + 7 of 224, and 36 with a helper   |
 | English        | 3-5                | 139 + 10 of 262, and 78 with a helper | 139 + 10 of 262, and 78 with a helper |
 | English        | 6-8                | 125 + 16 of 273, and 38 with a helper | 125 + 16 of 273, and 38 with a helper |
 | English        | 9-12               | 65 + 32 of 228, and 36 with a helper  | 65 + 32 of 228, and 36 with a helper  |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| Science        | K-2                | 0 + 3 of 13                           | 0 + 3 of 13                           |
-| Science        | 3-5                | 10 + 3 of 17, and 2 with a helper     | 10 + 3 of 17, and 2 with a helper     |
+| Science        | K-2                | 6 + 2 of 13, and 4 with a helper      | 6 + 2 of 13, and 4 with a helper      |
+| Science        | 3-5                | 16 + 0 of 17, and 1 with a helper     | 16 + 0 of 17, and 1 with a helper     |
 | Science        | 6-8                | 24 + 4 of 28                          | 24 + 4 of 28                          |
 | Science        | 9-12               | 10 + 19 of 29                         | 10 + 19 of 29                         |
-| Social studies | K-2                | 0 + 4 of 20                           | 0 + 4 of 20                           |
-| Social studies | 3-5                | 2 + 17 of 29                          | 2 + 17 of 29                          |
+| Social studies | K-2                | 0 + 8 of 20                           | 0 + 8 of 20                           |
+| Social studies | 3-5                | 2 + 18 of 29                          | 2 + 18 of 29                          |
 | Social studies | 6-8                | 3 + 19 of 35                          | 3 + 19 of 35                          |
 | Social studies | 9-12               | 2 + 19 of 41                          | 2 + 19 of 41                          |
 | Computing      | K-2                | 2 + 3 of 6                            | 3 + 2 of 6                            |
-| Computing      | 3-5                | 0 + 4 of 6                            | 0 + 5 of 6                            |
+| Computing      | 3-5                | 0 + 4 of 6                            | 0 + 5 of 6, and 1 with a helper       |
 | Computing      | 6-8                | 3 + 5 of 10                           | 3 + 5 of 10                           |
 | Computing      | 9-12               | 3 + 7 of 11                           | 3 + 7 of 11                           |
 
