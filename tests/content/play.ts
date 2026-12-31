@@ -320,7 +320,7 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
     return
   }
   // In a test, a look at the row or the pond hands it in, so what it asks for is laid first.
-  if (action === 'inspect' && 'property' in check && check.property === 'order')
+  if (action === 'inspect' && 'property' in check && ['order', 'spells'].includes(check.property))
     layRow(world, target, check)
   if (action === 'inspect' && 'property' in check && check.property === 'pieces' && check.type === 'equals')
     layCounters(world, target, check)

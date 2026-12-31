@@ -1,0 +1,193 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "spell-on-the-train",
+  "minutes": 9,
+  "title": "Spell on the train",
+  "summary": "No one shows you the word. You hear it, and you spell it.",
+  "skills": ["ela.foundations.spelling"],
+  "goal": "You spell five words on the train, one after the other: “chat”, “that”, “boat”, “coat” and “they”.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "rack",
+      "name": "Letter train",
+      "equipment": "row",
+      "values": {
+        "train": 1
+      }
+    },
+    {
+      "id": "letter-c",
+      "name": "Letter c",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 3
+      }
+    },
+    {
+      "id": "letter-h",
+      "name": "Letter h",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 8
+      }
+    },
+    {
+      "id": "letter-a",
+      "name": "Letter a",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 1
+      }
+    },
+    {
+      "id": "letter-t",
+      "name": "Letter t",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 20
+      }
+    },
+    {
+      "id": "letter-b",
+      "name": "Letter b",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 2
+      }
+    },
+    {
+      "id": "letter-o",
+      "name": "Letter o",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 15
+      }
+    },
+    {
+      "id": "letter-e",
+      "name": "Letter e",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 5
+      }
+    },
+    {
+      "id": "letter-y",
+      "name": "Letter y",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 25
+      }
+    },
+    {
+      "id": "letter-t-2",
+      "name": "One more letter t",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 20
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "pairs",
+      "title": "Pairs of letters",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "s-chat",
+          "instruction": "To talk with a friend is to “chat”. Spell it. The first sound is a pair of letters.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "chat"
+          },
+          "hint": "The pair is c and h. Then comes a, then t.",
+          "feedback": "Say it slowly: chat. C and h make the first sound. Then a, then t."
+        },
+        {
+          "id": "s-that",
+          "instruction": "Now spell “that”, as in “that dog”. Change just one letter.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "that"
+          },
+          "hint": "The pair at the start is t and h. Take off c. Put a t in front.",
+          "feedback": "“That” starts with t and h. It ends with t, too."
+        }
+      ]
+    },
+    {
+      "id": "teams",
+      "title": "A vowel team",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "s-boat",
+          "instruction": "Clear the train. Spell “boat”. It floats on the lake. The middle is a vowel team.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "boat"
+          },
+          "hint": "The team is o and a. The start is b, the end is t.",
+          "feedback": "Say it slowly: boat. B, then the team o and a, then t."
+        },
+        {
+          "id": "s-coat",
+          "instruction": "You wear it when it is cold. It rhymes with “boat”. Change one letter, and spell “coat”.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "coat"
+          },
+          "hint": "Take off b. Put c in front.",
+          "feedback": "“Coat” ends like “boat”. Just the first letter is new."
+        }
+      ]
+    },
+    {
+      "id": "odd",
+      "title": "A word to know",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "s-they",
+          "instruction": "Clear the train. Spell “they”, as in “they run”. It is an odd word.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "they"
+          },
+          "hint": "It starts like “the”. One letter comes at the end.",
+          "feedback": "T, h, e, y. The end sounds like “day”, but we write e and y."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-l1"]
+}
