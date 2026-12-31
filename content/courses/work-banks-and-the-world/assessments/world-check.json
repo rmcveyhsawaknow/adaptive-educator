@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "world-check",
-  "minutes": 20,
+  "minutes": 22,
   "title": "Show what you can do",
-  "summary": "Sixteen questions about skills and tools, helpers with money, prices, side effects, and trade.",
+  "summary": "Eighteen questions about skills and tools, helpers with money, prices, side effects, and trade.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -143,6 +143,31 @@
       ],
       "explanation": "12 × 25 = 300.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-learn-earn",
+      "type": "choice",
+      "skills": ["social-studies.economics.skills-and-tools"],
+      "prompt": "Two sisters start as cooks with the same pay. Dora takes classes at night for a year, and Ella does not. Three years later, Dora leads a kitchen and earns more. What does this show **best**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Classes at night are free.",
+          "feedback": "She gave her time, and maybe money, too."
+        },
+        {
+          "id": "b",
+          "text": "Learning costs something now, and it can bring higher pay later."
+        },
+        {
+          "id": "c",
+          "text": "Older people always earn more.",
+          "feedback": "Both sisters are three years older now."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Dora gave up time first. Her new skills let her do harder work, and this work is paid better.",
+      "difficulty": -0.2
     },
     {
       "id": "check-union",
@@ -593,6 +618,35 @@
       "explanation": "With new skills they can find other work.",
       "difficulty": 0.5,
       "sources": ["stl-trade"]
+    },
+    {
+      "id": "check-need-each-other",
+      "type": "multi",
+      "skills": ["social-studies.economics.linked-countries"],
+      "prompt": "Country A grows wheat, but has no oil. Country B has oil, but its land is too dry for wheat. They trade. Which sentences are true? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each country gets something that it could not easily make itself."
+        },
+        {
+          "id": "b",
+          "text": "If B has a bad year, A does not notice it.",
+          "feedback": "Where does A get its oil from?"
+        },
+        {
+          "id": "c",
+          "text": "If their trade stops, both have a problem."
+        },
+        {
+          "id": "d",
+          "text": "Only A gains from the trade.",
+          "feedback": "What does B get?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "explanation": "They depend on each other. That is good for both as long as the trade goes on. If it stops, both feel it.",
+      "difficulty": 0.1
     }
   ]
 }

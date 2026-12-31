@@ -146,6 +146,13 @@ export const settings: ShowScreen = async (context, route) => {
       onOff('Captions: show the words of a voice, and name sounds', preferences.captions, (captions) => ({
         captions,
       })),
+      onOff(
+        'Background in labs: show the room around the things',
+        preferences.background,
+        (background) => ({
+          background,
+        }),
+      ),
       onOff('Less movement', preferences.reducedMotion, (reducedMotion) => ({ reducedMotion })),
       onOff('Flat view, without 3D', preferences.flatView, (flatView) => ({ flatView })),
       pick(

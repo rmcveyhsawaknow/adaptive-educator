@@ -17,7 +17,7 @@ What is left to fix is in [#1465](https://github.com/rmcveyhsawaknow/adaptive-ed
 
 ## Ratings
 
-3 strong, 2 sound, 1 weak, 0 fails, – cannot be judged. [The questions](../state-alignment.md#questions) explain S, T, C and X. "Fully covered" counts the named standards and their coded parts. Never add the ratings up.
+3 strong, 2 sound, 1 weak, 0 fails, – cannot be judged. [The questions](../state-alignment.md#questions) explain S, T, C and X. "Fully covered" counts the named standards and their coded parts. Never add the ratings up. A star marks a course that was corrected after this result.
 
 | Course                                                                                          | S1  | S2  | S3  | S4  | T1  | T2  | T3  | T4  | T5  | C1  | C2  | X1  | X2  | X3  | Fully covered |
 | ----------------------------------------------------------------------------------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ------------- |
@@ -31,7 +31,7 @@ What is left to fix is in [#1465](https://github.com/rmcveyhsawaknow/adaptive-ed
 | [find-the-fault](courses/find-the-fault.json)                                                   | 3   | 2   | 2   | 2   | 3   | 3   | 3   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 1 of 1        |
 | [first-weld](courses/first-weld.json)                                                           | 3   | 2   | 2   | 2   | 3   | 2   | 2   | 2   | 2   | 2   | 3   | 2   | 2   | 2   | 0 of 1        |
 | [weld-a-square-frame](courses/weld-a-square-frame.json)                                         | 2   | 3   | 2   | 3   | 2   | 2   | 2   | 2   | 2   | 2   | 3   | 2   | 2   | 2   | 0 of 1        |
-| [wire-a-light](courses/wire-a-light.json)                                                       | 1   | 3   | 3   | 3   | 3   | 2   | 2   | 2   | 2   | 3   | 3   | 2   | 2   | 2   | 1 of 1        |
+| [wire-a-light](courses/wire-a-light.json) \*                                                    | 1   | 3   | 3   | 3   | 3   | 2   | 2   | 2   | 2   | 3   | 3   | 2   | 2   | 2   | 1 of 1        |
 | [plan-and-wire-a-room](courses/plan-and-wire-a-room.json)                                       | 2   | 3   | 2   | 3   | 2   | 3   | 2   | 2   | 2   | 3   | 2   | 2   | 3   | 2   | 2 of 2        |
 | [frame-a-wall](courses/frame-a-wall.json)                                                       | 3   | 3   | 2   | 2   | 3   | 2   | 2   | 2   | 3   | 1   | 2   | 2   | 2   | 2   | 2 of 5        |
 | [pipes-that-hold](courses/pipes-that-hold.json)                                                 | 3   | 3   | 2   | 2   | 3   | 2   | 3   | 2   | 3   | 2   | 2   | 2   | 3   | 2   | 0 of 2        |
@@ -49,7 +49,7 @@ What is left to fix is in [#1465](https://github.com/rmcveyhsawaknow/adaptive-ed
 | [shape-metal](courses/shape-metal.json)                                                         | 2   | 3   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 3   | 3   | 1   | 2   | 0 of 1        |
 | [under-the-car](courses/under-the-car.json)                                                     | 3   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 2        |
 | [conduit-and-the-code](courses/conduit-and-the-code.json)                                       | 2   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 3   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
-| [cut-and-choose-metals](courses/cut-and-choose-metals.json)                                     | 1   | 3   | 2   | 2   | 2   | 2   | 2   | 1   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
+| [cut-and-choose-metals](courses/cut-and-choose-metals.json) \*                                  | 1   | 3   | 2   | 2   | 2   | 2   | 2   | 1   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
 | [heat-the-house](courses/heat-the-house.json)                                                   | 2   | 3   | 2   | 2   | 3   | 2   | 3   | 2   | 3   | 1   | 1   | 2   | 1   | 2   | 0 of 1        |
 | [sinks-toilets-water-heaters](courses/sinks-toilets-water-heaters.json)                         | 1   | 3   | 2   | 2   | 3   | 2   | 2   | 2   | 3   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
 

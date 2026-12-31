@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "codes-and-score",
+  "minutes": 7,
+  "title": "A code and a score",
+  "summary": "Write with numbers. Then let the robot keep a number and change it.",
+  "skills": ["computing.data.signs-for-things"],
+  "difficulty": -3.1,
+  "goal": "In the code, 1 is go, 2 is turn and 3 is jump. The row says go, go, jump. The robot board keeps a score: it starts at 2, and the program adds 3.",
+  "materials": [
+    {
+      "id": "code-row",
+      "name": "Code",
+      "equipment": "row"
+    },
+    {
+      "id": "one",
+      "name": "Number “1”",
+      "equipment": "word-card",
+      "quantity": 3
+    },
+    {
+      "id": "two",
+      "name": "Number “2”",
+      "equipment": "word-card",
+      "quantity": 2
+    },
+    {
+      "id": "three",
+      "name": "Number “3”",
+      "equipment": "word-card",
+      "quantity": 2
+    },
+    {
+      "id": "score-board",
+      "name": "Robot board",
+      "equipment": "program-board",
+      "values": {
+        "columns": 3,
+        "rows": 2
+      }
+    },
+    {
+      "id": "set-score",
+      "name": "Set number block",
+      "equipment": "block-set-number"
+    },
+    {
+      "id": "add-score",
+      "name": "Add to number block",
+      "equipment": "block-add-number"
+    }
+  ],
+  "stages": [
+    {
+      "id": "code",
+      "title": "Write the code",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "go-go-jump",
+          "instruction": "1 is go. 2 is turn. 3 is jump. Lay the code for: go, go, jump.",
+          "action": "set",
+          "target": "code-row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "one-one-three"
+          },
+          "hint": "What is the number for go? You need it two times.",
+          "feedback": "Read your code: 1 is go, 2 is turn, 3 is jump. Does it say go, go, jump?"
+        },
+        {
+          "id": "turn-jump-go",
+          "instruction": "Clear the row. Now lay the code for: turn, jump, go.",
+          "action": "set",
+          "target": "code-row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "two-three-one"
+          },
+          "hint": "What is the number for turn? Start with it.",
+          "feedback": "Read your code: 1 is go, 2 is turn, 3 is jump. Does it say turn, jump, go?"
+        }
+      ]
+    },
+    {
+      "id": "score",
+      "title": "Keep a score",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "make-five",
+          "instruction": "The robot can keep a number. Lay the block “set number” and set it to 2. Then lay the block “add to number” and set it to 3. Switch the robot on. What number does it keep now?",
+          "action": "switch-on",
+          "target": "score-board",
+          "check": {
+            "type": "equals",
+            "property": "number",
+            "value": 5
+          },
+          "hint": "2 and 3 more: the robot must keep 5 at the end.",
+          "feedback": "The robot does not keep 5. Is the first block set to 2, and the next one to 3?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 7,
+    "passScore": 0.6
+  },
+  "sources": ["csta"]
+}

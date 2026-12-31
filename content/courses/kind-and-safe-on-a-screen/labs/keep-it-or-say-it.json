@@ -1,0 +1,265 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "keep-it-or-say-it",
+  "minutes": 9,
+  "title": "Keep it, say it or tell a grown-up",
+  "summary": "Pick what goes on the class page. Then pick what to show a grown-up.",
+  "skills": ["computing.data.first-private", "computing.design.kind-online"],
+  "difficulty": -3.1,
+  "goal": "On the notice board hangs what all may know. In the safe is what is private. The messages that are not right are with the grown-up. The fine ones are on the tray “I can answer”.",
+  "materials": [
+    {
+      "id": "page-board",
+      "name": "Notice board of the class page",
+      "equipment": "place-notice",
+      "only": true
+    },
+    {
+      "id": "safe",
+      "name": "Safe “Private”",
+      "equipment": "place-safe",
+      "only": true
+    },
+    {
+      "id": "help-desk",
+      "name": "Grown-up at the desk",
+      "equipment": "scene-helper",
+      "only": true
+    },
+    {
+      "id": "answer-tray",
+      "name": "Tray “I can answer”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "dogs",
+      "name": "Note “I like dogs”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "street",
+      "name": "Note “I live at 9 Elm Street”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "snow",
+      "name": "Note “It snows today”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "my-photo",
+      "name": "Photo of you",
+      "equipment": "thing-portrait"
+    },
+    {
+      "id": "number",
+      "name": "Note “My phone number”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "win",
+      "name": "Message “You win! Tap here!”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "nana",
+      "name": "Message from Nana: “I like your drawing!”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "stranger",
+      "name": "Message from a stranger: “Where do you live?”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "mean",
+      "name": "Message “Go away!”, sent ten times",
+      "equipment": "word-card"
+    },
+    {
+      "id": "play",
+      "name": "Message from your friend Tia: “Do you like my cat?”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "page",
+      "title": "What goes on the page?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-dogs",
+          "instruction": "“I like dogs.” Hang it on the notice board, or keep it in the safe?",
+          "action": "place",
+          "target": "dogs",
+          "to": "page-board",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it tell a stranger who you are or where you live?",
+          "feedback": "That is fine to say. It does not tell where to find you.",
+          "stays": true
+        },
+        {
+          "id": "put-street",
+          "instruction": "“I live at 9 Elm Street.” Hang it on the notice board, or keep it in the safe?",
+          "action": "place",
+          "target": "street",
+          "to": "safe",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it tell a stranger who you are or where you live?",
+          "feedback": "That tells where to find you. It is private.",
+          "stays": true
+        },
+        {
+          "id": "put-snow",
+          "instruction": "“It snows today.” Hang it on the notice board, or keep it in the safe?",
+          "action": "place",
+          "target": "snow",
+          "to": "page-board",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it tell a stranger who you are or where you live?",
+          "feedback": "That is fine to say. It is about the snow.",
+          "stays": true
+        },
+        {
+          "id": "put-my-photo",
+          "instruction": "A photo of you. Hang it on the notice board, or keep it in the safe?",
+          "action": "place",
+          "target": "my-photo",
+          "to": "safe",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it tell a stranger who you are or where you live?",
+          "feedback": "A photo shows who you are. Keep it, and ask your grown-up first.",
+          "stays": true
+        },
+        {
+          "id": "put-number",
+          "instruction": "“My phone number.” Hang it on the notice board, or keep it in the safe?",
+          "action": "place",
+          "target": "number",
+          "to": "safe",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it tell a stranger who you are or where you live?",
+          "feedback": "With it, any stranger can call you. It is private.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "messages",
+      "title": "What do you do with it?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-win",
+          "instruction": "“You win! Tap here!” You do not know who sent it. Put it on the tray “I can answer”, or show it to the grown-up?",
+          "action": "place",
+          "target": "win",
+          "to": "help-desk",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do you know who it is? Is it private? Is it kind?",
+          "feedback": "It may be a trick. Do not tap. Show it.",
+          "stays": true
+        },
+        {
+          "id": "put-nana",
+          "instruction": "Nana writes: “I like your drawing!” Put it on the tray “I can answer”, or show it to the grown-up?",
+          "action": "place",
+          "target": "nana",
+          "to": "answer-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do you know who it is? Is it private? Is it kind?",
+          "feedback": "You know Nana, and she is kind. You can answer.",
+          "stays": true
+        },
+        {
+          "id": "put-stranger",
+          "instruction": "A stranger asks: “Where do you live?” Put it on the tray “I can answer”, or show it to the grown-up?",
+          "action": "place",
+          "target": "stranger",
+          "to": "help-desk",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do you know who it is? Is it private? Is it kind?",
+          "feedback": "You do not know who it is, and it is private. Do not answer. Show it.",
+          "stays": true
+        },
+        {
+          "id": "put-mean",
+          "instruction": "“Go away!” It came ten times. Put it on the tray “I can answer”, or show it to the grown-up?",
+          "action": "place",
+          "target": "mean",
+          "to": "help-desk",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do you know who it is? Is it private? Is it kind?",
+          "feedback": "That is mean, again and again. Do not answer. Show it.",
+          "stays": true
+        },
+        {
+          "id": "put-play",
+          "instruction": "Your friend Tia asks: “Do you like my cat?” Put it on the tray “I can answer”, or show it to the grown-up?",
+          "action": "place",
+          "target": "play",
+          "to": "answer-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do you know who it is? Is it private? Is it kind?",
+          "feedback": "You know Tia, and it is not private. You can answer.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 9,
+    "passScore": 0.6
+  },
+  "sources": ["csta", "osde", "omes", "tea"]
+}

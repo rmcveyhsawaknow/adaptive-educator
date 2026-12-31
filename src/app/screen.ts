@@ -1,6 +1,7 @@
 // What a screen is. docs/app-shell.md shows how to add one.
 import type { QuestionCard } from '../env/question-card.ts'
 import type { Cue } from './lesson/cues.ts'
+import type { Feedback } from '../env/procedure/session.ts'
 import type { Setting } from '../env/registry.ts'
 import type { Child } from '../ui'
 import type { Content } from './content.ts'
@@ -34,12 +35,25 @@ export interface AppContext {
   reloadLearner(): Promise<void>
 }
 
+/** What the learner reads without looking away from the 3D view. */
+export interface SceneStep {
+  /** Such as "Step 2 of 7". */
+  title: string
+  /** The work has stopped for safety. Nothing else counts then. */
+  isStop?: boolean
+  words: Child[]
+  /** What the lab says about the last try. */
+  said?: { kind: Feedback['kind']; words: Child[] }
+}
+
 /** The place beside the screen, for one that changes it while it is open. */
 export interface ScreenScene {
   /** Takes the learner somewhere else. */
   show(setting: Setting | Promise<Setting>): Promise<void>
   /** Puts a question or a step of a lesson on the board of the room, or takes it down. The page has the same words. */
   present(card: QuestionCard | null): void
+  /** Shows the step of a lab over the picture, or takes it away. The page has the same words, so screen readers skip it. */
+  tell(step: SceneStep | null): void
 }
 
 export type TabId = 'today' | 'courses' | 'labs' | 'strengths' | 'paths'

@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "look-inside-a-source",
+  "title": "Look inside a source",
+  "summary": "Use how a source is built to find what you need, and decide how far to trust it.",
+  "place": {
+    "variant": "the-flag-case",
+    "bay": "flag-room"
+  },
+  "skills": ["social-studies.inquiry.choose-sources"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "built",
+      "type": "text",
+      "title": "How is it built?",
+      "body": "Each kind of source is built in its own way. This helps you to find things fast.\n\n- A **list** has columns. Go down one column, and then across the row.\n- A **diary** goes day by day. Look for the date.\n- A **newspaper report** has a headline, and often the place and the day in the first line.\n- A **book** has a table of contents and page numbers."
+    },
+    {
+      "id": "list",
+      "type": "image",
+      "title": "Read a list",
+      "image": {
+        "src": "media/pay-list.svg",
+        "alt": "List of pay. May 3: Ann Hill, sews sails, $2. May 9: Tom Ray, carries wood, $1. May 21: Ann Hill, sews flags, $3. May 30: Eve Low, sews sails, $2."
+      },
+      "body": "Here is a list of pay from a harbor. We made it up. Say that you want to know who sewed flags. Go down the column “Work” until you find “sew flags”. Then go across: Ann Hill, on May 21, for \\$3."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Your question is: “Did anyone in this harbor get more than \\$2 for sewing?” How do you use the list?",
+      "work": [
+        "Column “Work”: three rows say “sew”.",
+        "Go across to “Pay”: \\$2, \\$3 and \\$2.",
+        "One row has more than \\$2: May 21, for flags."
+      ],
+      "answer": "Yes. Ann Hill got \\$3 for sewing flags on May 21."
+    },
+    {
+      "id": "try-take-out",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "two-jobs",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.choose-sources"],
+        "prompt": "Look at the list. Your question is: “Did one person do **more than one** kind of work in May?” What do you take out of it?",
+        "image": {
+          "src": "media/pay-list.svg",
+          "alt": "List of pay. May 3: Ann Hill, sews sails, $2. May 9: Tom Ray, carries wood, $1. May 21: Ann Hill, sews flags, $3. May 30: Eve Low, sews sails, $2."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "No, because each name stands there once.",
+            "feedback": "Go down the column “Name” again."
+          },
+          {
+            "id": "b",
+            "text": "Yes. Ann Hill sewed sails and flags."
+          },
+          {
+            "id": "c",
+            "text": "Yes. Eve Low and Ann Hill both sewed sails.",
+            "feedback": "That is one kind of work, and two people."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which name comes up more than once?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The column “Name” has Ann Hill two times. The column “Work” tells that she did two kinds of work.",
+        "difficulty": -0.4
+      }
+    },
+    {
+      "id": "try-where-look",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "where-look",
+        "type": "match",
+        "skills": ["social-studies.inquiry.choose-sources"],
+        "prompt": "You have a question, and a source. Where in the source do you look first?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "What did Rosa do on March 4?",
+            "right": "in her diary, under the date"
+          },
+          {
+            "id": "b",
+            "left": "In which city did the fire burn?",
+            "right": "in the first line of the newspaper report"
+          },
+          {
+            "id": "c",
+            "left": "Which pages of the book are about ships?",
+            "right": "in the table of contents"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How is each source built?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A diary goes by dates. A report often begins with the place and the day. The table of contents tells the pages.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "trust",
+      "type": "text",
+      "title": "Facts, opinions and trust",
+      "body": "Now decide how far to trust it. Count the **facts** that you can check. Look for **opinions**, such as “the best” or “terrible”. An opinion is not a lie. It tells what someone thinks. But for the question “What happened?”, you trust the source with facts that others can check."
+    },
+    {
+      "id": "try-fact",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "sort-facts",
+        "type": "match",
+        "skills": ["social-studies.inquiry.choose-sources"],
+        "prompt": "What is each sentence?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“The market opened on June 2, 1888.”",
+            "right": "a fact that you can check"
+          },
+          {
+            "id": "b",
+            "left": "“It was the finest market in the land.”",
+            "right": "an opinion"
+          },
+          {
+            "id": "c",
+            "left": "“I hope that they build a second one.”",
+            "right": "a wish"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one could a second source show to be right or wrong?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can check the day in other papers. “The finest” tells what someone thinks. A wish tells what someone wants.",
+        "difficulty": -0.4
+      },
+      "others": [
+        {
+          "id": "spot-opinion",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.choose-sources"],
+          "prompt": "Which sentence is an **opinion**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The ship had three masts.",
+              "feedback": "You could check this in a picture or a list."
+            },
+            {
+              "id": "b",
+              "text": "It was the ugliest ship in the harbor."
+            },
+            {
+              "id": "c",
+              "text": "The ship came on a Monday.",
+              "feedback": "You could check this in the harbor book."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one tells what someone thinks?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "People can think in different ways about what is ugly.",
+          "difficulty": -0.9
+        },
+        {
+          "id": "fact-can-be-wrong",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.choose-sources"],
+          "prompt": "A letter says: “The bridge has 12 arches.” You count 10 on an old photo. Is the sentence in the letter a fact or an opinion?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An opinion, because it is wrong.",
+              "feedback": "An opinion tells what someone thinks or likes. This sentence is about a number."
+            },
+            {
+              "id": "b",
+              "text": "It says something that you can check, but it seems to be wrong."
+            },
+            {
+              "id": "c",
+              "text": "Neither, because letters have no facts in them.",
+              "feedback": "Letters often tell facts. You have to check them."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Can you check the number?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can count arches. So it is a sentence about facts, and you found out that it is probably not right.",
+          "difficulty": 0.1
+        }
+      ]
+    },
+    {
+      "id": "try-trust-more",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-report",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.choose-sources"],
+        "prompt": "You want to know **what happened** at a parade in 1920. Report A: “A wonderful day! Everyone was happy, and no town has a better band.” Report B: “It began at 10 a.m. on Main Street. Forty children marched. Rain ended it at noon.” Which one do you trust more for your question, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Report A, because it sounds happier.",
+            "feedback": "How it sounds does not tell you what happened."
+          },
+          {
+            "id": "b",
+            "text": "Both the same, because both are from 1920.",
+            "feedback": "Both are from the time. But compare what each one tells you."
+          },
+          {
+            "id": "c",
+            "text": "Report B, because it has facts that I can check."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Count the facts in each report.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Report B gives a time, a place, a number and the weather. You can look for them in other sources. Report A mostly tells how someone felt.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "One good source is a start. Next, you listen to more than one voice."
+    }
+  ]
+}

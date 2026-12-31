@@ -1,0 +1,493 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "career-check",
+  "minutes": 30,
+  "title": "Show what you know: jobs and careers",
+  "summary": "Fifteen questions about pay packages, training, changes and applying.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-package",
+      "type": "numeric",
+      "skills": ["social-studies.economics.pay-package"],
+      "prompt": "A job pays \\$38,000. The employer pays \\$250 a month for the health plan and adds 3% of the pay for retirement. How many dollars is the package worth in a year?",
+      "answer": 42140,
+      "mistakes": [
+        {
+          "answer": 38000,
+          "feedback": "This is only the pay."
+        },
+        {
+          "answer": 41000,
+          "feedback": "Add the retirement money."
+        },
+        {
+          "answer": 39140,
+          "feedback": "Add the health plan."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Three parts: pay, 12 months of the health plan, and 3%.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "38,000 + 3,000 + 1,140 = 42,140.",
+      "difficulty": 2.0,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-commission",
+      "type": "choice",
+      "skills": ["social-studies.economics.pay-package"],
+      "prompt": "Whose pay will change the most from month to month?",
+      "options": [
+        {
+          "id": "a",
+          "text": " clerk with a yearly salary",
+          "feedback": "A salary stays the same."
+        },
+        {
+          "id": "b",
+          "text": " seller who lives from commissions"
+        },
+        {
+          "id": "c",
+          "text": " guard with fixed hours and a wage",
+          "feedback": "The hours are fixed."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Whose pay depends on sales?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a slow month, there are few commissions.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "t-kind",
+      "type": "match",
+      "skills": ["social-studies.economics.pay-package"],
+      "prompt": "Match each benefit with its kind.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "The firm pays for a life insurance of \\$10,000.",
+          "right": "non-contributory"
+        },
+        {
+          "id": "b",
+          "left": "You and the firm each pay half of the dental plan.",
+          "right": "contributory"
+        },
+        {
+          "id": "c",
+          "left": "You may work from home on Fridays.",
+          "right": "intangible"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who pays, and can you count it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first one is free for you. For the second one, you pay a share. The third one has no price tag.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-match",
+      "type": "choice",
+      "skills": ["social-studies.economics.pay-package"],
+      "prompt": "“I will not join the retirement plan. I am only 22.” The firm matches the first 4%. What is the strongest reason to join anyway?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t is a rule that everyone has to join.",
+          "feedback": "It is a choice."
+        },
+        {
+          "id": "b",
+          "text": "he will retire soon.",
+          "feedback": "She has more than 40 years."
+        },
+        {
+          "id": "c",
+          "text": "he turns down extra pay."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the firm do when she pays in nothing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The match is a part of the pay package. Without her share, she does not get it.",
+      "difficulty": 2.45,
+      "sources": ["k401"]
+    },
+    {
+      "id": "t-tradeoff",
+      "type": "choice",
+      "skills": ["social-studies.economics.pay-package"],
+      "prompt": "Elif takes a job with \\$1,500 less a year, because it is a ten-minute walk away. The other job needs a bus pass for \\$60 a month and two hours of travel a day. What is a fair judgment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t is a good trade if she values the time."
+        },
+        {
+          "id": "b",
+          "text": "t is a mistake, because pay always comes first.",
+          "feedback": "The bus pass and the hours count as well."
+        },
+        {
+          "id": "c",
+          "text": "t makes no difference at all.",
+          "feedback": "There are money and time on both sides."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the other job cost her in money and in hours?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pass costs \\$720 a year, so the real gap is \\$780. For that, she wins about 500 hours.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "t-payback",
+      "type": "numeric",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "Training costs \\$7,000. During it, Ana earns \\$13,000 less than she would. Afterward she earns \\$8,000 a year more. After how many years of work has it paid for itself?",
+      "answer": 2.5,
+      "mistakes": [
+        {
+          "answer": 0.875,
+          "feedback": "Add the pay that she gives up."
+        },
+        {
+          "answer": 1.625,
+          "feedback": "Add the price of the training."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Add both costs. Divide by the yearly gain.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7,000 + 13,000 = 20,000, and 20,000 ÷ 8,000 = 2.5.",
+      "difficulty": 2.0,
+      "unit": "years"
+    },
+    {
+      "id": "t-data",
+      "type": "choice",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "What does the US table on schooling show for 2025?",
+      "options": [
+        {
+          "id": "a",
+          "text": "veryone with a degree earns more than everyone without.",
+          "feedback": "These are middle values. Single people differ."
+        },
+        {
+          "id": "b",
+          "text": "n average, more schooling goes with more pay."
+        },
+        {
+          "id": "c",
+          "text": "chooling has no link with having a job.",
+          "feedback": "The part without a job falls with each step."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is it about each person, or about the middle of a group?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The table compares groups. It can’t tell what one person will earn.",
+      "difficulty": 1.55,
+      "sources": ["bls-pays"]
+    },
+    {
+      "id": "t-life",
+      "type": "multi",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "Two people get the same offer of a free one-year course. Which things can make it harder for one of them to say yes? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "wo small children at home"
+        },
+        {
+          "id": "b",
+          "text": "ebts that have to be paid each month"
+        },
+        {
+          "id": "c",
+          "text": "he color of the school building",
+          "feedback": "This does not keep anyone away."
+        },
+        {
+          "id": "d",
+          "text": "o bus to the school"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What do people need besides a free place?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Even a free course costs time and pay. Child care, debts and travel can close the door.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-same-job",
+      "type": "choice",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "Two welders work side by side. One earns \\$6 an hour more. Which reason is *allowed* and common?",
+      "options": [
+        {
+          "id": "a",
+          "text": "he is a woman, and he is a man.",
+          "feedback": "This would be against the law."
+        },
+        {
+          "id": "b",
+          "text": "he boss likes his church.",
+          "feedback": "Religion may not count."
+        },
+        {
+          "id": "c",
+          "text": "e has a rare license."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which reason has to do with the work?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A rare skill adds value. Sex and religion may not set pay.",
+      "difficulty": 2.0,
+      "sources": ["title-seven", "equal-pay"]
+    },
+    {
+      "id": "t-gap",
+      "type": "choice",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "Which question helps most to find out if a pay gap in a firm comes from unfair treatment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "s pay equal for equal jobs?"
+        },
+        {
+          "id": "b",
+          "text": "o all people in the firm earn the same?",
+          "feedback": "Different jobs may pay differently."
+        },
+        {
+          "id": "c",
+          "text": "oes the firm earn a profit?",
+          "feedback": "This does not tell who gets what."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you have to hold equal?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If job and experience are alike and pay still differs by group, the usual reasons do not explain it.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "t-change",
+      "type": "match",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "Match each event with its likely effect.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "A recession begins.",
+          "right": "hotels cut hours and jobs"
+        },
+        {
+          "id": "b",
+          "left": "A robot starts to paint the cars.",
+          "right": "fewer painters, more robot technicians"
+        },
+        {
+          "id": "c",
+          "left": "Thousands learn the same new skill.",
+          "right": "pay for this skill stops rising"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it about demand, technology, or the number of workers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A recession cuts demand. Technology moves tasks. Many new workers hold down pay.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-gig",
+      "type": "numeric",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "In a week, a courier works 25 hours and gets \\$550. Costs are \\$110, and \\$65 go aside for tax. How many dollars are left for each hour?",
+      "answer": 15,
+      "mistakes": [
+        {
+          "answer": 22,
+          "feedback": "This is before the costs and the tax."
+        },
+        {
+          "answer": 17.6,
+          "feedback": "Take off the tax as well."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is left of the 550? Divide it by 25.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "550 − 110 − 65 = 375, and 375 ÷ 25 = 15.",
+      "difficulty": 2.0,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-own",
+      "type": "choice",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "Which person is best prepared to live from a small business alone?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ne with an idea, no savings and a new car loan",
+          "feedback": "One bad month would be enough to fail."
+        },
+        {
+          "id": "b",
+          "text": "ne who wants fixed hours and sick pay",
+          "feedback": "A business owner has neither."
+        },
+        {
+          "id": "c",
+          "text": "ne with regular customers and savings for six months"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who can live through three slow months?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Customers show that the idea works, and savings carry the owner through slow months.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "t-letter",
+      "type": "choice",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "What should a cover letter do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "epeat the whole résumé",
+          "feedback": "The manager has it already."
+        },
+        {
+          "id": "b",
+          "text": "how why you fit this one job"
+        },
+        {
+          "id": "c",
+          "text": "sk for the highest pay",
+          "feedback": "It is too early for this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who reads it, and what does that person want to know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It links your skills with what the ad asks for.",
+      "difficulty": 1.55,
+      "sources": ["cover"]
+    },
+    {
+      "id": "t-plan",
+      "type": "order",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "Mei wants to become a licensed nurse. Put the steps of her plan in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Find out what the state asks for."
+        },
+        {
+          "id": "b",
+          "text": "Finish the science classes at school."
+        },
+        {
+          "id": "c",
+          "text": "Take the nursing program."
+        },
+        {
+          "id": "d",
+          "text": "Pass the license exam."
+        },
+        {
+          "id": "e",
+          "text": "Start work, and check the plan each year."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each step need first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She needs to know the rules first. The classes open the program, the program opens the exam, and the exam opens the job.",
+      "difficulty": 2.0
+    }
+  ],
+  "parts": [
+    {
+      "id": "package",
+      "title": "Pay and benefits",
+      "domains": ["social-studies.economics.pay-package"],
+      "floor": 0.45
+    },
+    {
+      "id": "ways",
+      "title": "Ways to a career",
+      "domains": ["social-studies.economics.earning-paths"],
+      "floor": 0.5
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fast-money-high-price",
+  "title": "Fast money, high price",
+  "summary": "Weigh payday loans, pawnshops, check cashing and other quick services against a bank or credit union.",
+  "skills": ["social-studies.economics.credit-offers"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Friday is far away",
+      "body": "It is Tuesday. Tomás has \\$20, and a \\$300 repair can’t wait. A sign says: “Cash today! No credit check!” What will the sign not tell him?"
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Outside the bank",
+      "body": "Some businesses sell money services without being a bank. They are called **alternative financial services**.\n\n- A **payday loan**: a small loan until the next paycheck, for a fee\n- A **pawnshop**: a loan for a thing you leave there. If you do not pay, the shop keeps it\n- A **car title loan**: a short loan with your car as the pledge. Some states, such as Michigan, do not allow it\n- **Check cashing**: cash for a check at once, for a part of it\n- **Rent-to-own**: you rent a thing until you have paid enough to own it\n- A **refund loan**: a loan on the tax refund that you wait for",
+      "sources": ["payday", "title-loan", "basics"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "From fee to APR",
+      "problem": "Michigan lets a payday lender charge \\$15 for \\$100 for two weeks (rules of December 2025). What is the yearly rate?",
+      "work": [
+        "\\$15 for 14 days is about \\$1.07 a day.",
+        "\\$1.07 × 365 is about \\$391 for a year.",
+        "\\$391 for \\$100 is 391%."
+      ],
+      "answer": "The APR is about 391%. A card with 24% looks cheap beside it.",
+      "sources": ["payday"]
+    },
+    {
+      "id": "cycle",
+      "type": "image",
+      "title": "The loop",
+      "image": {
+        "src": "media/payday-cycle.svg",
+        "alt": "Table of a payday loan of 300 dollars that is renewed. After 2 weeks 42 paid, after 4 weeks 84, after 6 weeks 126, after 8 weeks 168. Still owed each time: 300."
+      },
+      "body": "The hard part comes after two weeks. The *whole* \\$300 is due, with the fee of \\$42. Someone who could not find \\$300 on Tuesday can seldom find \\$342 on payday. So they take a new loan to pay the old one, and pay a new fee. The debt does not shrink. This is the **cycle of debt**.",
+      "sources": ["payday"]
+    },
+    {
+      "id": "try-cycle",
+      "type": "check",
+      "title": "Round and round",
+      "item": {
+        "id": "cycle-cost",
+        "type": "numeric",
+        "skills": ["social-studies.economics.credit-offers"],
+        "prompt": "Tomás borrows \\$300 for a fee of \\$42 every two weeks. Each time he takes a new loan to pay the old one. After 10 weeks he pays it off for good. How many dollars in fees has he paid?",
+        "answer": 210,
+        "mistakes": [
+          {
+            "answer": 42,
+            "feedback": "This is one fee. How many times does he pay it in 10 weeks?"
+          },
+          {
+            "answer": 420,
+            "feedback": "He pays every *two* weeks."
+          },
+          {
+            "answer": 510,
+            "feedback": "The \\$300 is what he borrowed. Count the fees only."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many times do two weeks fit into 10 weeks?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 weeks hold 5 loans, and 5 × 42 = 210. That is more than two thirds of what he borrowed.",
+        "difficulty": 1.7,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "which-alt",
+          "type": "choice",
+          "skills": ["social-studies.economics.credit-offers"],
+          "prompt": "Which of these is an *alternative* financial service?",
+          "options": [
+            {
+              "id": "a",
+              "text": " savings account at a credit union",
+              "feedback": "A credit union is the usual kind, like a bank."
+            },
+            {
+              "id": "b",
+              "text": " car loan from a bank",
+              "feedback": "A bank is the usual kind."
+            },
+            {
+              "id": "c",
+              "text": " loan until payday from a shop"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one does not come from a bank or a credit union?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Payday lenders are no banks. They are quick and easy to find, and their price is high.",
+          "difficulty": 1.2,
+          "sources": ["payday"]
+        },
+        {
+          "id": "cash-check",
+          "type": "numeric",
+          "skills": ["social-studies.economics.credit-offers"],
+          "prompt": "A shop takes 2% to cash a paycheck. Mai cashes \\$650 every week, 50 weeks a year. A bank account without a fee would cost her nothing. How many dollars does she pay the shop in a year?",
+          "answer": 650,
+          "mistakes": [
+            {
+              "answer": 13,
+              "feedback": "This is one week."
+            },
+            {
+              "answer": 1300,
+              "feedback": "This is 4% of the pay."
+            },
+            {
+              "answer": 65,
+              "feedback": "Check the number of weeks."
+            }
+          ],
+          "hints": [
+            {
+              "text": "2% of one check. Then 50 weeks.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2% of 650 is 13, and 13 × 50 = 650. She works one week a year for the shop.",
+          "difficulty": 2.2,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "why-use",
+      "type": "text",
+      "title": "Why people go there",
+      "body": "These shops are open late, take minutes, and ask few questions. For someone without an account, or whom a bank turned down, that counts. So judge the *price*, and not the person.\n\nOften there is a cheaper way: ask for more time to pay, ask the employer for an advance, look for a small loan at a credit union, or ask a local aid group."
+    },
+    {
+      "id": "try-weigh",
+      "type": "check",
+      "title": "Weigh it",
+      "item": {
+        "id": "alt-weigh",
+        "type": "match",
+        "skills": ["social-studies.economics.credit-offers"],
+        "prompt": "Match each service with its main *risk*.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "payday loan",
+            "right": "the full sum is due in weeks, so you borrow again"
+          },
+          {
+            "id": "b",
+            "left": "car title loan",
+            "right": "you can lose your way to work"
+          },
+          {
+            "id": "c",
+            "left": "rent-to-own",
+            "right": "you pay far more than the price of the thing"
+          },
+          {
+            "id": "d",
+            "left": "check cashing",
+            "right": "a part of your own pay is gone each time"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each one ask from you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each service is easy at the start. The cost comes later, or in small parts.",
+        "difficulty": 1.7,
+        "sources": ["payday", "title-loan", "basics"]
+      }
+    },
+    {
+      "id": "try-choice",
+      "type": "check",
+      "title": "The better way",
+      "item": {
+        "id": "alt-choice",
+        "type": "choice",
+        "skills": ["social-studies.economics.credit-offers"],
+        "prompt": "Zoe needs \\$300 for a month. She can choose. Which one costs least? (The numbers are made up.)",
+        "options": [
+          {
+            "id": "a",
+            "text": " payday loan: \\$42 every two weeks",
+            "feedback": "That makes \\$84 in a month."
+          },
+          {
+            "id": "b",
+            "text": " credit union: 18% a year, \\$10 fee"
+          },
+          {
+            "id": "c",
+            "text": " card: 3% cash advance fee and 2.5% a month",
+            "feedback": "\\$9 and \\$7.50 make \\$16.50."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Work out each cost for *one* month.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "18% a year is 1.5% a month. That is \\$4.50, and with the fee \\$14.50. The card costs \\$16.50, and the payday loan \\$84.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Asking for credit”. What does a lender want to know, and what must it never ask?"
+    }
+  ]
+}

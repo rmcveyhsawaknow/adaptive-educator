@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "collect-your-own",
+  "title": "Collect your own data",
+  "summary": "Ask, sort, draw two graphs and guess.",
+  "skills": [
+    "computing.data.collect-sort",
+    "computing.data.show-two-ways",
+    "computing.data.guess-from-graph"
+  ],
+  "modalities": ["read", "listen", "hands-on"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ai",
+        "type": "choice",
+        "skills": ["computing.data.machines-guess"],
+        "prompt": "A map app says: “It takes five minutes.” It takes ten. What do you learn?",
+        "options": [
+          {
+            "id": "a",
+            "text": "AI can guess wrong."
+          },
+          {
+            "id": "b",
+            "text": "AI is always right.",
+            "feedback": "It was not right this time."
+          },
+          {
+            "id": "c",
+            "text": "Maps are for fun.",
+            "feedback": "People use maps to find a way."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Was the guess right?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The app made a guess from its data. You must check it.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "What do you want to know?",
+      "transcript": "Now you are the one who collects the data! What do you want to know?"
+    },
+    {
+      "id": "pick",
+      "type": "text",
+      "title": "Pick your question",
+      "body": "Pick a thing you can count today: hats, cups, birds, or what people like to eat. You need two or three groups."
+    },
+    {
+      "id": "show",
+      "type": "example",
+      "problem": "Tom wants to know which fruit people at home like best. What does he do?",
+      "work": [
+        "He asks six people: “Apple, banana or plum?” He makes one mark for each answer.",
+        "He sorts the marks: apple 3, banana 2, plum 1.",
+        "He draws a picture graph: 3 apples, 2 bananas, 1 plum. He writes the title “Fruit we like”.",
+        "He draws bars that go up to 3, 2 and 1.",
+        "He says: “Most like apples. If Grandpa comes, too, I guess he will say apple.”"
+      ],
+      "answer": "Tom has data, two graphs that tell the same, and a guess with a reason."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tom-bars",
+        "type": "choice",
+        "skills": ["computing.data.show-two-ways"],
+        "prompt": "One more person says “plum”. What must Tom change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "just the bars",
+            "feedback": "The pictures must tell the same."
+          },
+          {
+            "id": "b",
+            "text": "just the title",
+            "feedback": "The title is still right."
+          },
+          {
+            "id": "c",
+            "text": "one more plum, and a taller bar"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Do both graphs still tell the same?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both graphs must show 2 plums now.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "tom-pictures",
+          "type": "choice",
+          "skills": ["computing.data.show-two-ways"],
+          "prompt": "Tom draws one apple for each person who likes apples. 3 people like them. How many apples does he draw?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1",
+              "feedback": "He draws one for each person."
+            },
+            {
+              "id": "b",
+              "text": "3"
+            },
+            {
+              "id": "c",
+              "text": "6",
+              "feedback": "That is all the people he asked."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "One apple stands for one person.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 people, 3 apples.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "tom-check",
+          "type": "choice",
+          "skills": ["computing.data.show-two-ways"],
+          "prompt": "Tom’s pictures show 2 bananas. The bar for banana goes up to 3. How can he find out which is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Count the marks again."
+            },
+            {
+              "id": "b",
+              "text": "Ask which one looks nice.",
+              "feedback": "That does not tell the number."
+            },
+            {
+              "id": "c",
+              "text": "Draw one more graph.",
+              "feedback": "First he must know the number."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where did the numbers come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The marks are his data. Both graphs must fit them.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "own-data",
+      "title": "Collect and show with your grown-up",
+      "type": "helper",
+      "skills": [
+        "computing.data.collect-sort",
+        "computing.data.show-two-ways",
+        "computing.data.guess-from-graph"
+      ],
+      "difficulty": -2.1,
+      "body": "1. Pick your question, such as “Which snack do you like best?” Pick two or three groups.\n2. Collect your data: ask or count, and make one mark for each.\n3. Draw a picture graph: one small picture for each mark. Write a title.\n4. Draw a bar graph of the same data. Write the name under each bar.\n5. Show both to your grown-up. Do they tell the same? Fix them if not.\n6. Say what you see. Then guess: what will the next one be? Tell why. Try it and check.",
+      "minutes": 15,
+      "things": ["paper", "a pencil", "crayons", "a grown-up"],
+      "lookFor": [
+        {
+          "id": "marks",
+          "text": "Collected the data and made one mark for each",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "groups",
+          "text": "Sorted it into two or three groups with names",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "pictures-ok",
+          "text": "Drew a picture graph with a title",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "bars-ok",
+          "text": "Drew a bar graph with a name for each bar, and both graphs show the same numbers",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "said-pattern",
+          "text": "Told what the graphs show, such as which group has the most",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "guessed",
+          "text": "Made a guess with a reason from the data, and checked it",
+          "must": true,
+          "back": "show"
+        }
+      ],
+      "enough": 6,
+      "grownUp": true
+    }
+  ]
+}

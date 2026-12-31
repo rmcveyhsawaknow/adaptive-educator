@@ -6,17 +6,17 @@ Department of education: [New Jersey Department of Education](https://www.nj.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                | With all courses                     |
 | ---------------- | ------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2    | 44 + 28 of 82, and 7 with a helper   | 44 + 28 of 82, and 7 with a helper   |
 | Math             | 3-5    | 99 + 16 of 124                       | 99 + 16 of 124                       |
-| Math             | 6-8    | 99 + 30 of 129                       | 99 + 30 of 129                       |
+| Math             | 6-8    | 120 + 9 of 129                       | 120 + 9 of 129                       |
 | Math             | 9-12   | 96 + 61 of 193, and 3 with a helper  | 96 + 61 of 193, and 3 with a helper  |
 | English          | K-2    | 68 + 96 of 287, and 35 with a helper | 68 + 96 of 287, and 35 with a helper |
 | English          | 3-5    | 43 + 57 of 253, and 24 with a helper | 43 + 57 of 253, and 24 with a helper |
-| English          | 6-8    | 65 + 68 of 211, and 22 with a helper | 65 + 68 of 211, and 22 with a helper |
+| English          | 6-8    | 65 + 69 of 211, and 23 with a helper | 65 + 69 of 211, and 23 with a helper |
 | English          | 9-12   | 28 + 70 of 135                       | 28 + 70 of 135                       |
 | Science          | K-2    | 8 + 24 of 33                         | 8 + 24 of 33                         |
 | Science          | 3-5    | 25 + 20 of 45                        | 25 + 20 of 45                        |

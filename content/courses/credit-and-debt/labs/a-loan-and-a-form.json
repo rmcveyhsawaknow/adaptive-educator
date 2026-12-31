@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-loan-and-a-form",
+  "minutes": 20,
+  "title": "A loan and a form",
+  "summary": "Work out what three loans cost, choose one, and fill in an application for it.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.credit-offers", "social-studies.economics.credit-record"],
+  "difficulty": 1.85,
+  "goal": "Rosa borrows \\$1,000 to buy tools for her bike repair stand. All numbers are made up. Do the parts in order.\n\n1. *Cost.* Offer 1: 12 payments of \\$90. Offer 2: 24 payments of \\$48. Offer 3: 12 payments of \\$87, and a fee of \\$60 that Rosa pays on the first day. On the chart “Cost”, set bars 1 to 3 to what each loan costs *above* the \\$1,000, in dollars.\n2. *Choice.* Bring the price tag of the offer that costs least to the target “Rosa’s choice”.\n3. *Numbers for the form.* Rosa earns \\$450 a week before taxes, 52 weeks a year. Set the line “Income a month”. She pays \\$170 for a van, \\$25 for a card and \\$30 for her phone. Set the line “Debts a month” to the sum.\n4. *Papers.* Six things lie on the table. Bring what a lender needs to the form, and what does not belong there to the closed door, “Leave out”.",
+  "materials": [
+    {
+      "id": "cost",
+      "name": "Chart “Cost”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 200,
+        "step": 2
+      }
+    },
+    {
+      "id": "tag1",
+      "name": "Price tag “Offer 1”",
+      "equipment": "thing-price-tag"
+    },
+    {
+      "id": "tag2",
+      "name": "Price tag “Offer 2”",
+      "equipment": "thing-price-tag"
+    },
+    {
+      "id": "tag3",
+      "name": "Price tag “Offer 3”",
+      "equipment": "thing-price-tag"
+    },
+    {
+      "id": "choice",
+      "name": "Target “Rosa’s choice”",
+      "equipment": "scene-target",
+      "only": true
+    },
+    {
+      "id": "income",
+      "name": "Line “Income a month”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 3000,
+        "step": 50,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "debts",
+      "name": "Line “Debts a month”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 500,
+        "step": 25,
+        "start": 0,
+        "label-every": 4
+      }
+    },
+    {
+      "id": "form",
+      "name": "Form “Loan application”",
+      "equipment": "place-form",
+      "only": true
+    },
+    {
+      "id": "out",
+      "name": "Closed door “Leave out”",
+      "equipment": "scene-closed-door",
+      "only": true
+    },
+    {
+      "id": "p-id",
+      "name": "Card “Rosa’s photo ID”",
+      "equipment": "thing-id-card"
+    },
+    {
+      "id": "p-stub",
+      "name": "Sheet “Rosa’s last two pay stubs”",
+      "equipment": "thing-invoice"
+    },
+    {
+      "id": "p-home",
+      "name": "Building “Her address and her rent”",
+      "equipment": "thing-building"
+    },
+    {
+      "id": "p-list",
+      "name": "Clipboard “List of what she owes”",
+      "equipment": "thing-clipboard"
+    },
+    {
+      "id": "p-pass",
+      "name": "Key “Password of her bank account”",
+      "equipment": "thing-key"
+    },
+    {
+      "id": "p-faith",
+      "name": "Book “Her religion”",
+      "equipment": "thing-law-book"
+    }
+  ],
+  "stages": [
+    {
+      "id": "cost-stage",
+      "title": "Cost",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cost-1",
+          "instruction": "Offer 1 is 12 payments of \\$90. On the chart “Cost”, set bar 1 to what it costs above the \\$1,000.",
+          "action": "set",
+          "target": "cost",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 80
+          },
+          "hint": "Multiply first. Then take the loan away.",
+          "feedback": "12 × 90, and then minus 1,000."
+        },
+        {
+          "id": "cost-2",
+          "instruction": "Offer 2 is 24 payments of \\$48. Set bar 2 to what it costs above the \\$1,000.",
+          "action": "set",
+          "target": "cost",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 152
+          },
+          "hint": "Count all 24 payments.",
+          "feedback": "24 × 48, and then minus 1,000."
+        },
+        {
+          "id": "cost-3",
+          "instruction": "Offer 3 is 12 payments of \\$87, and a fee of \\$60 on the first day. Set bar 3 to what it costs above the \\$1,000.",
+          "action": "set",
+          "target": "cost",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 104
+          },
+          "hint": "The fee is a cost, too.",
+          "feedback": "12 × 87, plus 60, and then minus 1,000."
+        }
+      ]
+    },
+    {
+      "id": "choice-stage",
+      "title": "Choice",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "choose",
+          "instruction": "Bring the price tag of the offer that costs least to the target “Rosa’s choice”.",
+          "action": "place",
+          "target": "tag1",
+          "to": "choice",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Compare the three bars. The lowest *cost* counts, and not the lowest payment.",
+          "hint": "Which bar is the shortest?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "number-stage",
+      "title": "Numbers for the form",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-income",
+          "instruction": "Rosa earns \\$450 a week before taxes, 52 weeks a year. Set the line “Income a month”.",
+          "action": "set",
+          "target": "income",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 1950
+          },
+          "hint": "A month is a little longer than four weeks. Go through the whole year.",
+          "feedback": "450 × 52 is the year. Share it over 12 months.",
+          "stays": true
+        },
+        {
+          "id": "set-debts",
+          "instruction": "She pays \\$170 for a van, \\$25 for a card and \\$30 for her phone. Set the line “Debts a month” to the sum.",
+          "action": "set",
+          "target": "debts",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 225
+          },
+          "hint": "Add all three.",
+          "feedback": "170 + 25 + 30.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "paper-stage",
+      "title": "Papers",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-id",
+          "instruction": "“Rosa’s photo ID”. Bring it to the form if a lender needs it, or to the closed door, “Leave out”, if it does not belong there.",
+          "action": "place",
+          "target": "p-id",
+          "to": "form",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does the lender have to find out?",
+          "feedback": "The lender has to know who is asking."
+        },
+        {
+          "id": "put-stub",
+          "instruction": "“Rosa’s last two pay stubs”. Bring it to the form if a lender needs it, or to the closed door, “Leave out”, if it does not belong there.",
+          "action": "place",
+          "target": "p-stub",
+          "to": "form",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does the lender have to find out?",
+          "feedback": "They show that money comes in."
+        },
+        {
+          "id": "put-home",
+          "instruction": "“Her address and her rent”. Bring it to the form if a lender needs it, or to the closed door, “Leave out”, if it does not belong there.",
+          "action": "place",
+          "target": "p-home",
+          "to": "form",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does the lender have to find out?",
+          "feedback": "The lender asks where she lives and what she has to pay each month."
+        },
+        {
+          "id": "put-list",
+          "instruction": "“List of what she owes”. Bring it to the form if a lender needs it, or to the closed door, “Leave out”, if it does not belong there.",
+          "action": "place",
+          "target": "p-list",
+          "to": "form",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does the lender have to find out?",
+          "feedback": "The lender compares income with debts. Leaving one out would be a false statement."
+        },
+        {
+          "id": "put-pass",
+          "instruction": "“Password of her bank account”. Bring it to the form if a lender needs it, or to the closed door, “Leave out”, if it does not belong there.",
+          "action": "place",
+          "target": "p-pass",
+          "to": "out",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does the lender have to find out?",
+          "feedback": "No honest lender needs a password. With it, someone could empty her account."
+        },
+        {
+          "id": "put-faith",
+          "instruction": "“Her religion”. Bring it to the form if a lender needs it, or to the closed door, “Leave out”, if it does not belong there.",
+          "action": "place",
+          "target": "p-faith",
+          "to": "out",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does the lender have to find out?",
+          "feedback": "Religion may not count in a decision about credit."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  },
+  "sources": ["basics", "equal"]
+}

@@ -1,0 +1,238 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "three-legs-of-a-chair",
+  "title": "Three legs of a chair",
+  "summary": "Name the sources of income in old age, close a gap, and plan as a self-employed person.",
+  "skills": ["social-studies.economics.retirement-income"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A chair with one leg",
+      "body": "Ruth is 67. “Social Security will take care of me,” she used to say. The first payment comes: \\$2,000. Her costs are \\$3,050. What now? (The numbers are made up.)"
+    },
+    {
+      "id": "legs",
+      "type": "image",
+      "title": "Where the money comes from",
+      "image": {
+        "src": "media/legs.svg",
+        "alt": "Table for Ruth’s month at 67. Social Security 2,000 dollars, plan from work and IRA 700, part-time job 450, costs 3,050, left 100."
+      },
+      "body": "Income in old age can come from **Social Security**, from a *plan at work*, from *own savings*, and from *work*. If one leg breaks, the others still hold you up.",
+      "sources": ["average", "social"]
+    },
+    {
+      "id": "social",
+      "type": "text",
+      "title": "How Social Security is set",
+      "body": "Workers and employers pay a tax on wages. Later, the program pays a monthly sum for life. It depends on three things:\n\n- *Your best years*: for most people today, the 35 years with the highest pay, corrected for wage growth. Missing years count as zero.\n- *Your age at the start*: at 62 at the earliest, but then it is less for life. The full sum comes at 67 for people born in 1960 or later. It grows for each month that you wait, up to 70.\n- *Prices*: the payments are raised each year when prices rise.\n\nIn September 2025, the average for a retired worker was about \\$2,016 a month. That is not much more than many people’s rent.",
+      "sources": ["best-years", "full-age", "wait", "average"]
+    },
+    {
+      "id": "try-social",
+      "type": "check",
+      "title": "What changes the payment?",
+      "item": {
+        "id": "social-factors",
+        "type": "multi",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "What makes the monthly payment larger? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "tarting at 70 and not at 67"
+          },
+          {
+            "id": "b",
+            "text": "5 years of work and not 25"
+          },
+          {
+            "id": "c",
+            "text": "aving a lot of money in the bank",
+            "feedback": "Savings do not count."
+          },
+          {
+            "id": "d",
+            "text": "igher pay over many years"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Which three things decide?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Pay, years and age at the start decide. What you have saved does not change it.",
+        "difficulty": 2.6,
+        "sources": ["best-years", "wait"]
+      },
+      "others": [
+        {
+          "id": "social-start",
+          "type": "choice",
+          "skills": ["social-studies.economics.retirement-income"],
+          "prompt": "Ruth could have started at 62. Why did she wait?",
+          "options": [
+            {
+              "id": "a",
+              "text": "efore 67, nobody may get any payment.",
+              "feedback": "From 62 on, it is possible."
+            },
+            {
+              "id": "b",
+              "text": "he monthly payment is larger, for life."
+            },
+            {
+              "id": "c",
+              "text": "he payments stop after ten years, so it is better to start late.",
+              "feedback": "They go on for life."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens to the sum if you start early?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each month before the full age makes the payment smaller, and for as long as you live.",
+          "difficulty": 2.1,
+          "sources": ["full-age"]
+        },
+        {
+          "id": "social-break",
+          "type": "numeric",
+          "skills": ["social-studies.economics.retirement-income"],
+          "prompt": "Early start at 62: \\$1,400 a month. Start at 67: \\$2,000 a month. How many months after 67 has the late starter caught up with all that the early starter got? Leave out interest.",
+          "answer": 140,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "This is how long the early starter was alone."
+            },
+            {
+              "answer": 42,
+              "feedback": "Divide by the difference between the payments, and not by the larger one."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What did the early starter get in 5 years? How much more does the late one get each month?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 × 1,400 = 84,000. 2,000 − 1,400 = 600. 84,000 ÷ 600 = 140 months, or almost 12 years. After about 78, waiting was better.",
+          "difficulty": 3.1,
+          "unit": "months"
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Close the gap",
+      "problem": "Milan will need \\$3,400 a month. He expects \\$1,900 from Social Security. He plans to take 4% of his savings each year.",
+      "work": [
+        "Gap: 3,400 − 1,900 = \\$1,500 a month, or \\$18,000 a year.",
+        "18,000 ÷ 0.04 = \\$450,000."
+      ],
+      "answer": "He needs about \\$450,000. If he has less, he can save more, work longer, start Social Security later, or live on less. The 4% is only a rule of thumb."
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "gap-savings",
+        "type": "numeric",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "You will need \\$2,900 a month, and expect \\$2,100 from Social Security. You take 4% of your savings each year. How many dollars of savings do you need?",
+        "answer": 240000,
+        "mistakes": [
+          {
+            "answer": 20000,
+            "feedback": "The 4% are for a whole year."
+          },
+          {
+            "answer": 9600,
+            "feedback": "This is the gap of one year."
+          },
+          {
+            "answer": 870000,
+            "feedback": "Social Security pays a part."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is missing in a year? This is 4% of the savings.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "800 × 12 = 9,600, and 9,600 ÷ 0.04 = 240,000.",
+        "difficulty": 3.1,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "annuity",
+      "type": "text",
+      "title": "Turn savings into pay",
+      "body": "With an **annuity**, you give an insurance company a sum, and it pays you each month, often for as long as you live. You can’t outlive it. But fees can be high, it is hard to get out, prices rise while a fixed payment does not, and it is only as safe as the company.",
+      "sources": ["annuity", "smart"]
+    },
+    {
+      "id": "self",
+      "type": "text",
+      "title": "If you are your own boss",
+      "body": "Self-employed people have no plan at work and no match. They pay *both* halves of the Social Security tax, and get the same protection. All else is up to them:\n\n- an *IRA*, traditional or Roth, as for everybody\n- a **SEP IRA**: easy to open, with a much higher limit\n- a *solo 401(k)* or another plan for self-employed people\n\nA good rule: a fixed percent of each payment that comes in goes into the account on the same day.",
+      "sources": ["sep", "keogh", "ira"]
+    },
+    {
+      "id": "try-self",
+      "type": "check",
+      "title": "Two workers",
+      "item": {
+        "id": "self-employed",
+        "type": "choice",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Nils drives his own truck. Tom drives for a firm with a plan and a match. Both earn the same. What must Nils do that Tom need not?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ay into Social Security, which Tom does not do",
+            "feedback": "Both pay."
+          },
+          {
+            "id": "b",
+            "text": "top working earlier than Tom",
+            "feedback": "There is no such rule."
+          },
+          {
+            "id": "c",
+            "text": "pen his own plan and save without a match"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who sets up Tom’s plan?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nobody will do it for Nils. He should also ask for a price that leaves room for it.",
+        "difficulty": 2.6,
+        "sources": ["sep"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Whom can you ask?” Everybody can call themselves a “consultant”."
+    }
+  ]
+}

@@ -6,17 +6,17 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2                | 44 + 34 of 108, and 9 with a helper  | 44 + 34 of 108, and 9 with a helper  |
 | Math             | 3-5                | 118 + 22 of 155                      | 118 + 22 of 155                      |
-| Math             | 6-8                | 101 + 31 of 157                      | 101 + 31 of 157                      |
+| Math             | 6-8                | 121 + 11 of 157                      | 121 + 11 of 157                      |
 | Math             | 9-12               | 96 + 87 of 259, and 3 with a helper  | 96 + 87 of 259, and 3 with a helper  |
 | English          | K-2                | 25 + 60 of 139, and 12 with a helper | 25 + 60 of 139, and 12 with a helper |
-| English          | 3-5                | 17 + 38 of 137, and 11 with a helper | 17 + 38 of 137, and 11 with a helper |
-| English          | 6-8                | 18 + 34 of 88, and 14 with a helper  | 18 + 34 of 88, and 14 with a helper  |
+| English          | 3-5                | 17 + 39 of 137, and 11 with a helper | 17 + 39 of 137, and 11 with a helper |
+| English          | 6-8                | 19 + 33 of 88, and 15 with a helper  | 19 + 33 of 88, and 15 with a helper  |
 | English          | 9-12               | 6 + 56 of 92                         | 6 + 56 of 92                         |
 | Science          | K-2                | 6 + 26 of 32                         | 6 + 26 of 32                         |
 | Science          | 3-5                | 16 + 24 of 40                        | 16 + 24 of 40                        |

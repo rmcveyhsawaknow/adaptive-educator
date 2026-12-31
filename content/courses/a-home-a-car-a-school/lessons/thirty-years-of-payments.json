@@ -1,0 +1,222 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "thirty-years-of-payments",
+  "title": "Thirty years of payments",
+  "summary": "Compare mortgages by amount, time and rate, and tell fixed from adjustable rates.",
+  "skills": ["social-studies.economics.rent-or-buy-a-home"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same home, \\$128,000 apart",
+      "body": "Two families borrow \\$200,000 at 6%. One pays it back in 15 years, the other in 30. In the end, one has paid about \\$128,000 more. For what? (The numbers are made up.)"
+    },
+    {
+      "id": "what",
+      "type": "text",
+      "title": "A loan with a house behind it",
+      "body": "A **mortgage** is a loan for a home. The home is the *collateral*: if you don’t pay, the lender can take it and sell it. This is called **foreclosure**.\n\nThe payment depends on three things: how much you borrow, for how long, and the interest rate. Most payments also hold a part for property tax and insurance.",
+      "sources": ["mortgage", "foreclosure", "shop-mortgage"]
+    },
+    {
+      "id": "factors",
+      "type": "image",
+      "title": "Per \\$1,000 of loan",
+      "image": {
+        "src": "media/per-thousand.svg",
+        "alt": "Table of the monthly payment for each 1,000 dollars of loan. At 6 percent: 8.44 for 15 years, 6.00 for 30 years. At 8 percent: 9.56 and 7.34."
+      },
+      "body": "This table gives the monthly payment for each \\$1,000 that you borrow, without tax and insurance. Multiply it by the number of thousands."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Where do \\$128,000 come from?",
+      "problem": "A loan of \\$200,000 at 6%.",
+      "work": [
+        "30 years: 200 × 6.00 = \\$1,200 a month. 360 months: \\$432,000.",
+        "15 years: 200 × 8.44 = \\$1,688 a month. 180 months: \\$303,840.",
+        "432,000 − 303,840 = \\$128,160."
+      ],
+      "answer": "The longer loan has a lower payment, but far more interest. It is a trade: more room each month, or less to pay in all."
+    },
+    {
+      "id": "try-payment",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "payment",
+        "type": "numeric",
+        "skills": ["social-studies.economics.rent-or-buy-a-home"],
+        "prompt": "Use the table. A family borrows \\$180,000 at 7% for 30 years. What is the monthly payment, in dollars, without tax and insurance?",
+        "answer": 1197,
+        "mistakes": [
+          {
+            "answer": 1618.2,
+            "feedback": "This is for 15 years."
+          },
+          {
+            "answer": 1080,
+            "feedback": "This is for 6%."
+          }
+        ],
+        "hints": [
+          {
+            "text": "180 × the number for 7% and 30 years.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "180 × 6.65 = 1,197.",
+        "difficulty": 2.6,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "longer-loan",
+          "type": "choice",
+          "skills": ["social-studies.economics.rent-or-buy-a-home"],
+          "prompt": "What happens if you choose 30 years and not 15?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ower payment, less interest",
+              "feedback": "You pay interest for twice as long."
+            },
+            {
+              "id": "b",
+              "text": "ower payment, more interest"
+            },
+            {
+              "id": "c",
+              "text": "igher payment, more interest",
+              "feedback": "The sum is spread over more months."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "More months, and more years of interest.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each month costs less, but there are many more of them.",
+          "difficulty": 2.1
+        },
+        {
+          "id": "rate-change",
+          "type": "numeric",
+          "skills": ["social-studies.economics.rent-or-buy-a-home"],
+          "prompt": "Use the table. A 30-year loan of \\$250,000 has a rate of 5% or of 7%. How many dollars more does the higher rate cost over all 360 months?",
+          "answer": 115200,
+          "mistakes": [
+            {
+              "answer": 320,
+              "feedback": "This is for one month."
+            },
+            {
+              "answer": 3840,
+              "feedback": "This is for one year."
+            }
+          ],
+          "hints": [
+            {
+              "text": "The difference for each \\$1,000, times 250, times 360.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6.65 − 5.37 = 1.28. 1.28 × 250 = 320 a month, and 320 × 360 = 115,200.",
+          "difficulty": 3.1,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "arm",
+      "type": "text",
+      "title": "Fixed or adjustable?",
+      "body": "With a **fixed-rate mortgage**, the rate stays the same to the end. So does the payment for the loan. Only tax and insurance can change.\n\nWith an **adjustable-rate mortgage** (ARM), the rate is often lower at first. After some years, it moves with the market, up or down. The payment moves, too.\n\nBefore you take an ARM, ask: How high can the rate go? Could I pay *that*?",
+      "sources": ["shop-mortgage", "own-home"]
+    },
+    {
+      "id": "try-arm",
+      "type": "check",
+      "title": "Which one fits?",
+      "item": {
+        "id": "arm-or-fixed",
+        "type": "match",
+        "skills": ["social-studies.economics.rent-or-buy-a-home"],
+        "prompt": "Match each borrower with the loan that fits best.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "wants the same payment for 30 years",
+            "right": "a fixed rate"
+          },
+          {
+            "id": "b",
+            "left": "will surely move in 3 years, the first rate holds for 7",
+            "right": "an ARM may be cheaper"
+          },
+          {
+            "id": "c",
+            "left": "can just pay the first low rate of an ARM",
+            "right": "neither: a smaller loan"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What happens when the rate rises?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An ARM gives the risk of rising rates to you. If you could not pay more, don’t take it.",
+        "difficulty": 2.6,
+        "sources": ["own-home"]
+      }
+    },
+    {
+      "id": "try-shock",
+      "type": "check",
+      "title": "After five years",
+      "item": {
+        "id": "arm-shock",
+        "type": "numeric",
+        "skills": ["social-studies.economics.rent-or-buy-a-home"],
+        "prompt": "Use the table. An ARM of \\$200,000 starts at 5% for 30 years. Suppose the rate goes to 8%, and the loan is still about \\$200,000 for 30 years. By how many percent does the payment rise? Round to a whole percent.",
+        "answer": 37,
+        "mistakes": [
+          {
+            "answer": 394,
+            "feedback": "This is in dollars. Compare it with the old payment."
+          },
+          {
+            "answer": 27,
+            "feedback": "Divide by the old payment, and not by the new one."
+          },
+          {
+            "answer": 3,
+            "feedback": "This is the rise of the rate in points."
+          }
+        ],
+        "hints": [
+          {
+            "text": "7.34 compared with 5.37.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7.34 ÷ 5.37 ≈ 1.367, so about 37% more. That is from 1,074 to 1,468 dollars.",
+        "difficulty": 3.1,
+        "unit": "percent",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The first slice”. How much should you pay from your own savings?"
+    }
+  ]
+}

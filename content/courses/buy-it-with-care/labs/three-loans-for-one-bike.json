@@ -1,0 +1,248 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "three-loans-for-one-bike",
+  "minutes": 15,
+  "title": "Three loans for one bike",
+  "summary": "Work out what three loans cost, find an APR, and sort the signs of healthy and unhealthy debt.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.cost-of-credit"],
+  "difficulty": 1.4,
+  "goal": "All numbers are made up. Do parts 1 and 2 in order.\n\n1. *Three loans.* A bike costs \\$600. Loan 1: \\$55 a month for 12 months. Loan 2: \\$30 a month for 24 months. Loan 3: \\$25 a month for 36 months. On the chart “Interest in all”, set bars 1 to 3 to the interest of each loan, in dollars. Interest = all payments − 600.\n2. *APR.* A shop lends \\$600 for one year and takes \\$90. Set the line “APR” to the yearly rate, in percent.\n3. *Six signs.* Bring what keeps debt small to “Good sign”. Bring what shows too much debt to “Warning sign”.",
+  "materials": [
+    {
+      "id": "int",
+      "name": "Chart “Interest in all”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 400,
+        "step": 20
+      }
+    },
+    {
+      "id": "apr-line",
+      "name": "Line “APR”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 30,
+        "step": 1,
+        "start": 0
+      }
+    },
+    {
+      "id": "good",
+      "name": "Open gate “Good sign”",
+      "equipment": "place-open-gate",
+      "only": true
+    },
+    {
+      "id": "warn",
+      "name": "Barrier “Warning sign”",
+      "equipment": "place-stop",
+      "only": true
+    },
+    {
+      "id": "d-full",
+      "name": "Invoice “Pays the whole card bill”",
+      "equipment": "thing-invoice"
+    },
+    {
+      "id": "d-count",
+      "name": "Clipboard “Knows how much she owes”",
+      "equipment": "thing-clipboard"
+    },
+    {
+      "id": "d-early",
+      "name": "Phone “Calls the bank before a bill is late”",
+      "equipment": "thing-phone"
+    },
+    {
+      "id": "d-food",
+      "name": "Bread “Borrows to buy food”",
+      "equipment": "thing-bread"
+    },
+    {
+      "id": "d-hide",
+      "name": "Cabinet “Hides the bills”",
+      "equipment": "thing-cabinet"
+    },
+    {
+      "id": "d-card",
+      "name": "ID card “Pays one card with another”",
+      "equipment": "thing-id-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "loan-stage",
+      "title": "Three loans",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-one",
+          "instruction": "Loan 1: \\$55 a month for 12 months. Set bar 1 to its interest.",
+          "action": "set",
+          "target": "int",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 60
+          },
+          "hint": "All payments, minus 600.",
+          "feedback": "660 − 600."
+        },
+        {
+          "id": "set-two",
+          "instruction": "Loan 2: \\$30 a month for 24 months. Set bar 2 to its interest.",
+          "action": "set",
+          "target": "int",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 120
+          },
+          "hint": "All payments, minus 600.",
+          "feedback": "720 − 600."
+        },
+        {
+          "id": "set-three",
+          "instruction": "Loan 3: \\$25 a month for 36 months. Set bar 3 to its interest.",
+          "action": "set",
+          "target": "int",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 300
+          },
+          "hint": "All payments, minus 600.",
+          "feedback": "900 − 600. The smallest payment costs the most."
+        }
+      ]
+    },
+    {
+      "id": "apr-stage",
+      "title": "APR",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-apr",
+          "instruction": "The shop lends \\$600 for one year and takes \\$90. Set the line “APR”, in percent.",
+          "action": "set",
+          "target": "apr-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 15
+          },
+          "hint": "Divide the cost by the loan.",
+          "feedback": "90 ÷ 600.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "sign-stage",
+      "title": "Six signs",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-full",
+          "instruction": "“Pays the whole card bill”. Bring it to “Good sign” or “Warning sign”.",
+          "action": "place",
+          "target": "d-full",
+          "to": "good",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the debt grow or shrink?",
+          "feedback": "Then there is no interest at all."
+        },
+        {
+          "id": "put-count",
+          "instruction": "“Knows how much she owes”. Bring it to “Good sign” or “Warning sign”.",
+          "action": "place",
+          "target": "d-count",
+          "to": "good",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the debt grow or shrink?",
+          "feedback": "You can only plan what you know."
+        },
+        {
+          "id": "put-early",
+          "instruction": "“Calls the bank before a bill is late”. Bring it to “Good sign” or “Warning sign”.",
+          "action": "place",
+          "target": "d-early",
+          "to": "good",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the debt grow or shrink?",
+          "feedback": "Early on, there are more ways to help."
+        },
+        {
+          "id": "put-food",
+          "instruction": "“Borrows to buy food”. Bring it to “Good sign” or “Warning sign”.",
+          "action": "place",
+          "target": "d-food",
+          "to": "warn",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is the pay enough for daily life?",
+          "feedback": "The pay does not cover daily life."
+        },
+        {
+          "id": "put-hide",
+          "instruction": "“Hides the bills”. Bring it to “Good sign” or “Warning sign”.",
+          "action": "place",
+          "target": "d-hide",
+          "to": "warn",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the debt grow or shrink?",
+          "feedback": "Hidden bills get late fees."
+        },
+        {
+          "id": "put-card",
+          "instruction": "“Pays one card with another”. Bring it to “Good sign” or “Warning sign”.",
+          "action": "place",
+          "target": "d-card",
+          "to": "warn",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the debt grow or shrink?",
+          "feedback": "The debt only moves, and interest comes on top."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "sources": ["debt"]
+}

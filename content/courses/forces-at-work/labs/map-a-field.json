@@ -1,0 +1,294 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "map-a-field",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 13,
+    "passScore": 0.7
+  },
+  "minutes": 13,
+  "title": "Investigate a field",
+  "summary": "Plan a test of a magnet’s field, carry it out, and see how the force changes with distance.",
+  "skills": ["science.forces.fields"],
+  "difficulty": 1.2,
+  "place": {
+    "bay": "physics-table"
+  },
+  "goal": "Two magnets lie on a track. A meter shows the force between them. Nothing touches. Find out how the force changes with the distance. Work from 1 to 4.\n\n1. **The plan.** Lay the card with the one thing that you change on the chart “Change”. Lay the card with what you read on “Measure”. Lay the card with what must stay as it is on “Keep the same”.\n2. **The test.** The magnets pull each other. Set the gap to 1 cm, and look closely at the magnets. Then set it to 3 cm, and look again. Last, set it to 7 cm, and look again.\n3. **The numbers.** Round each force to tenths of a newton. Show the forces on the bar chart “Force in newtons”: bar 1 for 1 cm, bar 2 for 3 cm, bar 3 for 7 cm.\n4. **What it shows.** Lay the card that your numbers support on the chart “The test shows”.",
+  "materials": [
+    {
+      "id": "magnets",
+      "name": "Two magnets",
+      "equipment": "magnet-pair"
+    },
+    {
+      "id": "change-chart",
+      "name": "Change",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "measure-chart",
+      "name": "Measure",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "keep-chart",
+      "name": "Keep the same",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "the-gap",
+      "name": "the gap between the magnets",
+      "equipment": "card"
+    },
+    {
+      "id": "the-force",
+      "name": "the force on the meter",
+      "equipment": "card"
+    },
+    {
+      "id": "the-kind",
+      "name": "the magnets, and which ends face each other",
+      "equipment": "card"
+    },
+    {
+      "id": "forces",
+      "name": "Force in newtons",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 3,
+        "step": 0.1
+      }
+    },
+    {
+      "id": "shows-chart",
+      "name": "The test shows",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "weaker",
+      "name": "the field gets weaker with distance, and it acts without touching",
+      "equipment": "card"
+    },
+    {
+      "id": "steady",
+      "name": "the field is equally strong at each distance",
+      "equipment": "card"
+    },
+    {
+      "id": "needs-touch",
+      "name": "the magnets must touch to pull each other",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "plan",
+      "title": "Make the plan",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-change",
+          "instruction": "What do you change from test to test? Lay the card on “Change”.",
+          "action": "place",
+          "target": "the-gap",
+          "to": "change-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is the question about?",
+          "feedback": "You want to know what the distance does. So you change the gap, and only the gap."
+        },
+        {
+          "id": "lay-measure",
+          "instruction": "What do you read each time? Lay the card on “Measure”.",
+          "action": "place",
+          "target": "the-force",
+          "to": "measure-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does the meter show?",
+          "feedback": "The meter shows the force. That is the number you compare."
+        },
+        {
+          "id": "lay-keep",
+          "instruction": "What must stay as it is? Lay the card on “Keep the same”.",
+          "action": "place",
+          "target": "the-kind",
+          "to": "keep-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What else could change the force?",
+          "feedback": "Other magnets or other ends would change the force, too. Then you could not tell what the gap did."
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Carry it out",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "gap-one",
+          "instruction": "Set the gap to 1 cm.",
+          "action": "set",
+          "target": "magnets",
+          "check": {
+            "type": "equals",
+            "property": "gap",
+            "value": 1
+          },
+          "hint": "The gap is a setting of the magnets.",
+          "feedback": "For the first test, the gap is 1 cm."
+        },
+        {
+          "id": "look-one",
+          "instruction": "Look closely at the magnets, and note the force.",
+          "action": "inspect",
+          "target": "magnets",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Inspect the magnets."
+        },
+        {
+          "id": "gap-three",
+          "instruction": "Change only the gap, to 3 cm.",
+          "action": "set",
+          "target": "magnets",
+          "check": {
+            "type": "equals",
+            "property": "gap",
+            "value": 3
+          },
+          "hint": "Leave the ends as they are.",
+          "feedback": "For the second test, the gap is 3 cm."
+        },
+        {
+          "id": "look-three",
+          "instruction": "Look closely again, and note the force.",
+          "action": "inspect",
+          "target": "magnets",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Inspect the magnets."
+        },
+        {
+          "id": "gap-seven",
+          "instruction": "Change only the gap, to 7 cm.",
+          "action": "set",
+          "target": "magnets",
+          "check": {
+            "type": "equals",
+            "property": "gap",
+            "value": 7
+          },
+          "hint": "Leave the ends as they are.",
+          "feedback": "For the third test, the gap is 7 cm."
+        },
+        {
+          "id": "look-seven",
+          "instruction": "Look closely once more, and note the force.",
+          "action": "inspect",
+          "target": "magnets",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Inspect the magnets."
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Show and conclude",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-one",
+          "instruction": "Set bar 1 to the force at 1 cm.",
+          "action": "set",
+          "target": "forces",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 2
+          },
+          "hint": "What did the meter show at 1 cm?",
+          "feedback": "At 1 cm, the meter shows 2 newtons.",
+          "stays": true
+        },
+        {
+          "id": "bar-three",
+          "instruction": "Set bar 2 to the force at 3 cm.",
+          "action": "set",
+          "target": "forces",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 0.5
+          },
+          "hint": "What did the meter show at 3 cm?",
+          "feedback": "At 3 cm, the meter shows 0.5 newtons.",
+          "stays": true
+        },
+        {
+          "id": "bar-seven",
+          "instruction": "Set bar 3 to the force at 7 cm, in tenths of a newton.",
+          "action": "set",
+          "target": "forces",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 0.1
+          },
+          "hint": "Round what the meter shows to one digit after the point.",
+          "feedback": "At 7 cm, the meter shows about 0.13 newtons. That rounds to 0.1.",
+          "stays": true
+        },
+        {
+          "id": "lay-shows",
+          "instruction": "What do your numbers support? Lay the card on “The test shows”.",
+          "action": "place",
+          "target": "weaker",
+          "to": "shows-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the bars. Did the magnets ever touch?",
+          "feedback": "The bars go down as the gap grows. And there was a force each time, although nothing touched."
+        }
+      ]
+    }
+  ]
+}
