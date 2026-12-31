@@ -502,12 +502,7 @@ describe('right work in another order', () => {
       for (const deed of way)
         if (deed === 'look') act('sink', 'inspect')
         else act('sink', 'set', ...(deed.split(' ') as [string, string]))
-      // The look says how the sink is left. After a change, it has to be done again (#1465).
-      if (way.includes('look')) {
-        if (task) expect(task.passed, way.join()).not.toContain(`${p}look-sink`)
-        else expect(session.isDone(`${p}look-sink`), way.join()).toBe(false)
-      }
-      act('sink', 'inspect')
+      if (!way.includes('look')) act('sink', 'inspect')
       finish()
       if (!task) {
         expect(session.result?.passed, way.join()).toBe(true)

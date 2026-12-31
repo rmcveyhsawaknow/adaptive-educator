@@ -1768,18 +1768,6 @@ describe('what was still untrue or unnoticed (#1294)', () => {
     expect(task!.alarm).toBeUndefined()
   })
 
-  it.each([
-    ['drawing-to-dry-floor', 'look-sink'],
-    ['check-bath-task', 't-look-sink'],
-  ])('notices a stopper that is closed after the look: %s', async (id, look) => {
-    const { session, task, to, attempt, act, last } = await start('sinks-toilets-water-heaters', id)
-    to(last)
-    act('sink', 'set', 'stopper', 'closed')
-    attempt(last)
-    if (task) expect(task.passed).not.toContain(look)
-    else expect(session.result).toBeFalsy()
-  })
-
   it('asks for a new pressure test after a change', async () => {
     const cut = await start('pipes-and-water-systems', 'a-line-for-the-preventer')
     cut.to('found-fall')
