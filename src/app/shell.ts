@@ -89,6 +89,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
   /** The choice of someone without a profile, which lasts until the page closes. */
   let guestFlatView = false
   let guestSound: Preferences['sound'] = 'off'
+  let guestBackground = true
   /** Everything that is still being saved. */
   let saving: Promise<unknown> = Promise.resolve()
   /** Apart from the events, which can wait for the engine to download. */
@@ -119,6 +120,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       flatView: context.learner?.preferences.flatView ?? guestFlatView,
       sound: context.learner?.preferences.sound ?? guestSound,
       captions: context.learner?.preferences.captions ?? true,
+      background: context.learner?.preferences.background ?? guestBackground,
       learner: context.learner?.profile.id,
       room: context.learner?.preferences.room,
     }),
@@ -131,6 +133,11 @@ export async function startApp(root: HTMLElement): Promise<void> {
       const { learner } = context
       if (!learner) guestSound = sound
       else saveChoice(learner.profile.id, () => ({ sound }))
+    },
+    onBackground(background) {
+      const { learner } = context
+      if (!learner) guestBackground = background
+      else saveChoice(learner.profile.id, () => ({ background }))
     },
     onRoom: (change, learner) =>
       learner && saveChoice(learner, ({ room }) => ({ room: { ...room, ...change } })),
