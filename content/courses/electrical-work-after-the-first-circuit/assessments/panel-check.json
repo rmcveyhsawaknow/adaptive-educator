@@ -731,7 +731,7 @@
                 "max": 130,
                 "unit": "V"
               },
-              "feedback": "Which outlet always has power?",
+              "feedback": "After the zero, see the meter work on the test outlet once more. A broken meter also shows 0 volts.",
               "given": [
                 {
                   "target": "garage",
@@ -895,8 +895,19 @@
                 "max": 130,
                 "unit": "V"
               },
-              "feedback": "Which outlet always has power?",
-              "critical": true
+              "feedback": "After the zero, see the meter work on the test outlet once more. A broken meter also shows 0 volts.",
+              "critical": true,
+              "given": [
+                {
+                  "target": "garage",
+                  "check": {
+                    "type": "equals",
+                    "property": "ground-to",
+                    "value": "brass"
+                  },
+                  "feedback": "This test belongs right after the second zero, before you correct the wire."
+                }
+              ]
             },
             {
               "id": "t-correct",
