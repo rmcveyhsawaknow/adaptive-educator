@@ -8,6 +8,7 @@ import {
   dropsBetween,
   ledgerOf,
   listOf,
+  missingOf,
   nextHistory,
   rowOf,
   STATE_CODES,
@@ -224,4 +225,18 @@ test('a standard whose course was changed waits for its evaluation', () => {
     waiting: ['y'],
   })
   expect(rows.find(({ code }) => code === '1.a')!.status).toBe('full')
+})
+
+test('the list says what each course lacks, in the words of its evaluation', () => {
+  const missing = missingOf([
+    {
+      course: 'one',
+      coverage: [
+        { framework: 'ccss-math', code: '1.OA.A.1', coverage: 'part', missing: 'No test item' },
+        { framework: 'ccss-math', code: '1.OA.A.2', coverage: 'full', missing: '' },
+      ],
+      alsoTeaches: [{ framework: 'ccss-math', code: '1.OA.A.1', coverage: 'part', note: 'Only shown' }],
+    },
+  ])
+  expect([...missing]).toEqual([['ccss-math 1.OA.A.1', ['one: No test item', 'one: Only shown']]])
 })

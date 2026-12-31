@@ -228,7 +228,7 @@ The goal is that every state reaches 100 percent. The number means something onl
 | `out`         | Left the count                                                            | The reason stands beside it            |
 
 - Of several links, the one with the least work left decides.
-- `npm run standards:gaps -- tx math 4` prints the open standards of Texas for grade 4 math, with the courses behind them. Leave out the grade or the subject for more.
+- `npm run standards:gaps -- tx math 4` prints the open standards of Texas for grade 4 math, with the courses behind them. Leave out the grade or the subject for more. Add `--missing` to see what each course lacks. [Closing a standards gap](closing-gaps.md) says how a line gets closed.
 - `docs/quality/state-alignment/gaps/work.json` turns the list around: for each shared standard, how many state standards it would cover at once and in how many states. Take the top of that list first.
 
 ### A count may not drop unnoticed

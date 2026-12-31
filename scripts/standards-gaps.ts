@@ -3,8 +3,9 @@
 //   npm run standards:gaps -- --why "…" the same, with the reason for a count that dropped
 //   npm run standards:gaps -- de        prints the open standards of Delaware
 //   npm run standards:gaps -- de math 4 prints one subject, or one subject and grade
+//   npm run standards:gaps -- de math 4 --missing also prints what each course lacks, from its evaluation
 // The meaning of each status is in docs/quality/state-alignment.md.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { format } from 'prettier'
 import { AREA_NAMES } from '../src/app/screens/states/words.ts'
@@ -13,6 +14,7 @@ import type { Crosswalk } from './build-crosswalk.ts'
 import { evaluatedCourses, readLinks, stateReadings } from './build-coverage.ts'
 import {
   groupsOf,
+  keyOf,
   markOfWay,
   RANK,
   reachedBy,
@@ -345,7 +347,33 @@ ${table(
 }
 
 /** The open rows of one state, for a person or a team that wants to close them. */
-export function listOf(ledger: Ledger, reached: ReachedBy, subject?: string, grade?: number): string[] {
+/** What each course lacks of a standard, in the words of its evaluation. */
+export type Missing = ReadonlyMap<string, readonly string[]>
+export function missingOf(
+  results: readonly {
+    course: string
+    coverage: { framework: string; code: string; coverage: string; missing?: string }[]
+    alsoTeaches: { framework: string; code: string; coverage: string; note?: string }[]
+  }[],
+): Missing {
+  const found = new Map<string, string[]>()
+  for (const { course, coverage, alsoTeaches } of results)
+    for (const one of [...coverage, ...alsoTeaches]) {
+      if (one.coverage === 'full') continue
+      const says = ('missing' in one && one.missing) || ('note' in one && one.note)
+      const key = keyOf(one.framework, one.code)
+      if (says) found.set(key, [...(found.get(key) ?? []), `${course}: ${says}`])
+    }
+  return found
+}
+
+export function listOf(
+  ledger: Ledger,
+  reached: ReachedBy,
+  subject?: string,
+  grade?: number,
+  missing: Missing = new Map(),
+): string[] {
   const name = (grades: readonly number[]) => grades.map((one) => (one === 0 ? 'K' : one)).join(', ')
   return (Object.entries(ledger) as [Subject, LedgerGroup[]][])
     .filter(([id]) => !subject || id === subject)
@@ -361,12 +389,17 @@ export function listOf(ledger: Ledger, reached: ReachedBy, subject?: string, gra
           if (open.length === 0) return []
           return [
             `  Grade ${name(grades)}: ${open.length} of ${rows.length} open`,
-            ...open.map((row) => {
+            ...open.flatMap((row) => {
               const courses = [
                 ...new Set(row.shared.flatMap((key) => [...(reached.get(key)?.courses ?? [])])),
               ]
               const why = [wordsOf(row), courses.join(', ')].filter(Boolean).join(' | ')
-              return `    ${row.status.padEnd(11)} ${row.code}${why && `  ${why}`}`
+              return [
+                `    ${row.status.padEnd(11)} ${row.code}${why && `  ${why}`}`,
+                ...row.shared
+                  .filter((key) => !done(reached.get(key)?.mark))
+                  .flatMap((key) => (missing.get(key) ?? []).map((text) => `        ${key} in ${text}`)),
+              ]
             }),
           ]
         }),
@@ -453,11 +486,18 @@ export async function writeLedger(why?: string): Promise<number> {
 }
 
 if (import.meta.main) {
-  const [state, subject, grade] = process.argv.slice(2)
+  const [state, subject, grade] = process.argv.slice(2).filter((one) => one !== '--missing')
   if (state && state !== '--why') {
     if (!STATE_CODES.includes(state as StateCode)) throw new Error(`"${state}" is not a state, such as tx`)
     const { reached, ledgers } = allLedgers()
     const asked = grade === undefined ? undefined : grade === 'K' ? 0 : Number(grade)
-    console.log(listOf(ledgers.get(state as StateCode)!, reached, subject, asked).join('\n'))
+    const missing = process.argv.includes('--missing')
+      ? missingOf(
+          readdirSync(join(FOLDER, 'courses'))
+            .map((file) => json(join(FOLDER, 'courses', file)))
+            .filter(({ guide }) => guide !== 'trial'),
+        )
+      : undefined
+    console.log(listOf(ledgers.get(state as StateCode)!, reached, subject, asked, missing).join('\n'))
   } else console.log(`Wrote the ledger of ${await writeLedger(state && subject)} states.`)
 }
