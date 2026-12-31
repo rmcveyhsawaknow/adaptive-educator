@@ -233,9 +233,13 @@ Route: `strengths`. Ranks strengths and shows how sure the app is. The evidence 
 
 Route: `pathway`. Recommendations toward a trade, a technical field or advanced study. They start in grade 6. Younger learners get try-outs with no matching.
 
+- **Lab paths come first (#1515).** Up to six themes, each with a picture, how many labs are done and what the learner answered. Guests see them too, for grade 8.
+- A lab path has a page of its own: a trade lab, a technical lab and a study lab about one thing. Each has the lesson and the course to go deeper, and safety work stands ahead of the lab that needs it. A lab leads back here.
+- Once a lab is done, the page asks which kind the learner wants more of: like the trade lab, the technical lab, the study lab, or all the same. The answer can be changed or taken back. Up to grade 5 there are labs and no question.
+- **Every choice of a path says what it means before it counts:** an answer here, Follow, Not for me, and Learn toward this. The dialog has four parts: now, the next ten activities, further on, and what stays. It is worked out from the learner's own plan. How it is worked out, and how choices add up, is in the [model](../adaptive/model.md#17-lab-paths-and-what-a-choice-means-1514).
 - The first suggestions always include all three kinds, so a trade sits next to advanced study.
 - Each path shows why it fits, what is still to build, a ten minute taster and real next steps.
-- Not for me takes effect at once and can be undone.
+- Not for me asks first, with room for a reason, and can be taken back on the page of the path.
 - A path can have a project: a bigger job in several labs, one for each sitting. Each part shows its best result, the next one is suggested and all are open.
 - Before there is enough evidence, the page leads to the interest questions and three tasters, one of each kind. The questions come one at a time and can be skipped or stopped.
 
@@ -550,6 +554,14 @@ The owner asked for a specific view of the labs (#1400).
 3. A page for each grade. It is simple, but industries and interests cross the grades.
 
 The owner later asked for less at once on the Labs page (#1511). It starts with a tile for each interest and has a filter for one interest. Courses keep choice 1.
+
+### 24. How a choice of a path is confirmed
+
+The owner asked that each choice says in plain words what it means later (#1515).
+
+1. **One dialog for every choice, in four parts, with the learner's own next ten activities.** It is the same each time, so it is learned once. Nothing is saved before the learner agrees.
+2. A line of text beside each button. It needs no extra press, but it is easy to miss and has no room for what comes later.
+3. Save at once and offer Undo, as Follow and Not for me did before. It is quicker, but the learner finds out afterwards what the choice did.
 
 ## Notes for other teams
 

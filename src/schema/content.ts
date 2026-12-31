@@ -254,7 +254,7 @@ const procedureStepSchema = z.strictObject({
     .refine(uniqueValues, 'The same thing is listed twice')
     .optional()
     .describe(
-      'What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. An earlier step that has until itself can stand here, too: when it is shown anew, this one has to be shown again. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step',
+      'What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. An earlier step that has until itself can stand here, too: when it is shown for the first time, or again after it had ended, this one has to be shown again. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step',
     ),
   critical: z
     .boolean()

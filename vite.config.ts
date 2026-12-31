@@ -85,7 +85,8 @@ export default defineConfig(({ mode }) => ({
   // Without this the development server finds the packages of test pages only when one opens, and then reloads
   // every open page. That breaks whichever browser test is running.
   optimizeDeps: { entries: ['*.html', 'browser/fixtures/*.html', 'docs/design/reference/*.html'] },
-  test: { include: ['tests/**/*.test.ts'] },
+  // Tests over all courses take 3 to 4 seconds on GitHub, and machines there can be twice as slow.
+  test: { include: ['tests/**/*.test.ts'], testTimeout: 20_000 },
   build:
     mode === 'portable'
       ? portableBuild

@@ -5,7 +5,7 @@ import type { PathwayDoubt, PathwayNote } from '../../../engine/records.ts'
 import { STRENGTH_LABELS } from '../../../engine/strengths.ts'
 import type { CourseCard, PathwayCard } from '../../../schema/content-index.ts'
 import type { Pathway } from '../../../schema/content.ts'
-import { button, choices, el, icon, note, openDialog, progress, toast, type Child } from '../../../ui'
+import { button, choices, el, icon, note, progress, toast, type Child } from '../../../ui'
 import { Narrator } from '../../narrator.ts'
 import { hrefTo } from '../../router.ts'
 import type { AppContext, Screen } from '../../screen.ts'
@@ -15,6 +15,7 @@ import { speakable } from '../../text/speakable.ts'
 import { bandOf, ICONS, type Dashboard } from '../dashboard/load.ts'
 import { activitiesOf, percent, projectParts, resultsOf, type Results } from '../dashboard/work.ts'
 import { familyTag, pageOf, type Notes } from './load.ts'
+import { confirmChoice, dismissalWords } from './meaning.ts'
 
 const DOUBTS: Record<PathwayDoubt, string> = {
   tried: 'I tried it',
@@ -99,41 +100,52 @@ export async function detail(
   })
   open.setAttribute('aria-expanded', 'false')
 
-  const notForMe = async () => {
-    const before: PathwayNote = { ...saved }
-    const { why: _why, ...rest } = before
-    if (!(await notes!.set(id, { ...rest, choice: 'dismissed' }))) return
-    // The learner may have gone back while it was saved.
-    if (!location.hash.endsWith(hrefTo(pageOf(id)))) return
-    openDialog({
-      title: 'OK, we will stop suggesting this',
-      content: [
-        el('p', {}, 'Want to say why? You do not have to. You can still open this path at any time.'),
+  const jobs = path.careers.slice(0, 2).map(({ title }) => title)
+  const withNote = (note: PathwayNote) => ({ pathways: { ...data!.state.records.pathways, [id]: note } })
+  const { why: _why, ...rest } = saved ?? {}
+  const notForMe = () => {
+    let why: PathwayDoubt | undefined
+    const change = withNote({ ...rest, choice: 'dismissed' })
+    confirmChoice(data!, {
+      title: `Stop suggesting ${title}?`,
+      change,
+      further: dismissalWords(data!, cards, title, change.pathways, isFollowed(saved)),
+      undo: 'You can still open this path, and bring it back here at any time.',
+      extra: [
         choices(
-          'Why?',
+          'Want to say why? You do not have to.',
           Object.entries(DOUBTS).map(([value, label]) => ({ value: value as PathwayDoubt, label })),
-          {
-            hideLegend: true,
-            onChange: ([why]) => void notes!.set(id, { ...rest, choice: 'dismissed', ...(why && { why }) }),
-          },
+          { onChange: ([chosen]) => (why = chosen) },
         ),
       ],
-      actions: [
-        { label: 'Done', kind: 'main', onPress: () => go(pageOf()) },
-        { label: 'Undo', kind: 'quiet', onPress: () => void save(before) },
-      ],
-      onDismiss: () => go(pageOf()),
+      yes: 'Yes, stop suggesting it',
+      onYes: () =>
+        void notes!.set(id, { ...rest, choice: 'dismissed', ...(why && { why }) }).then((ok) => {
+          // The learner may have gone on while it was saved.
+          if (ok && location.hash.endsWith(hrefTo(pageOf(id)))) go(pageOf())
+        }),
     })
   }
-  const follow = async () => {
-    const { why: _why, ...rest } = saved ?? {}
-    if (!(await notes!.set(id, { ...rest, choice: 'followed' }))) return
-    refresh()
-    toast('When your plan has harder work, it looks at this path first. You can follow more than one.')
-  }
+  const follow = () =>
+    confirmChoice(data!, {
+      title: `Follow ${title}?`,
+      change: withNote({ ...rest, choice: 'followed' }),
+      further: [
+        'When your plan has harder work, it looks at this path first, for as long as you follow it.',
+        `It leads toward jobs such as ${jobs.join(' and ')}. This page shows the real steps after school.`,
+      ],
+      undo: 'You can follow more than one path, and stop at any time.',
+      yes: 'Yes, follow it',
+      onYes: () =>
+        void notes!.set(id, { ...rest, choice: 'followed' }).then((ok) => {
+          if (!ok) return
+          if (location.hash.endsWith(hrefTo(pageOf(id)))) refresh()
+          toast(`You follow ${title}.`)
+        }),
+    })
   const decide = notes && [
-    isFollowed(saved) ? takeBack() : button('Follow', { onPress: () => void follow() }),
-    isDismissed(saved) ? takeBack() : button('Not for me', { onPress: () => void notForMe() }),
+    isFollowed(saved) ? takeBack() : button('Follow', { onPress: follow }),
+    isDismissed(saved) ? takeBack() : button('Not for me', { onPress: notForMe }),
   ]
 
   return {

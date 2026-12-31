@@ -1070,6 +1070,30 @@ describe('the step that shows the skill decides (#1226)', () => {
     expect(task!.passed).toContain('t-measure')
   })
 
+  it.each(['t-again', 't-again-two'])('needs the last try of the meter: %s', async (left) => {
+    const { session, task, steps, attempt } = await start(...PANEL)
+    session.leave()
+    for (const { id } of steps) if (id !== left) attempt(id)
+    expect(task!.dangers).toEqual([])
+    expect(steps.filter(({ id }) => !task!.passed.includes(id)).map(({ id }) => id)).toEqual([left])
+    expect(steps.find(({ id }) => id === left)!.critical).toBe(true)
+  })
+
+  it.each([
+    ['t-again', 't-hot'],
+    ['t-again-two', 't-correct'],
+    ['t-again-two', 't-live'],
+  ])('does not count the last try of the meter too late: %s after %s', async (left, after) => {
+    const { session, task, steps, attempt } = await start(...PANEL)
+    session.leave()
+    for (const { id } of steps) {
+      if (id !== left) attempt(id)
+      if (id === after) attempt(left)
+    }
+    expect(task!.dangers).toEqual([])
+    expect(task!.passed).not.toContain(left)
+  })
+
   it('stops the white wire without a lock', async () => {
     const { session, task, to, act, attempt } = await start(...PANEL)
     to('t-neutral')
@@ -2177,20 +2201,27 @@ describe('the last points of the trades courses (#1416)', () => {
   it.each([
     [...PLAN, 'dead-again', 'meter-last'],
     [...LIGHT, 'leave-dead', 'meter-last'],
-  ])('asks in the test of %s, %s for the meter after a second %s', async (course, id, zero, meter) => {
-    const { task, steps, to, attempt, redo } = await start(course, id)
+  ])('asks in the test of %s, %s for the meter after a new %s', async (course, id, zero, meter) => {
+    const { task, steps, to, act, attempt, redo } = await start(course, id)
     to(meter)
     attempt(meter)
     expect(task!.passed).toHaveLength(steps.length)
+    // Once more, only to be sure, changes nothing (#1621).
+    redo(zero)
+    expect(task!.passed).toHaveLength(steps.length)
+    act('panel', 'switch-on')
+    act('panel', 'switch-off')
     redo(zero)
     expect(task!.passed).not.toContain(meter)
     redo(meter)
     expect(task!.passed).toHaveLength(steps.length)
   })
 
-  it('says after a second zero that a test was done again, and not that something was changed', async () => {
-    const { session, to, attempt, redo } = await start('wire-a-light', 'prove-it-dead')
+  it('says after a new zero that a test was done again, and not that something was changed', async () => {
+    const { session, to, act, attempt, redo } = await start('wire-a-light', 'prove-it-dead')
     to('last-look')
+    act('lock', 'pick-up')
+    redo('lock-off')
     redo('see-dead')
     attempt('last-look')
     expect(session.result).toBeFalsy()
@@ -2199,6 +2230,64 @@ describe('the last points of the trades courses (#1416)', () => {
     attempt('last-look')
     expect(session.result?.passed).toBe(true)
   })
+
+  it('lets a learner end after a second zero, only to be sure', async () => {
+    const { session, to, attempt, redo } = await start('wire-a-light', 'prove-it-dead')
+    to('last-look')
+    redo('see-dead')
+    attempt('last-look')
+    expect(session.result?.passed).toBe(true)
+  })
+
+  // The table of #1621: what a learner does after the zero and both tests of the meter, before the wires.
+  const CONDUIT = [
+    ['bend-prove-and-pull', 'lock-on', 'dead', 'meter-again', 'wires'],
+    ['check-conduit-task', 't-lock-on', 't-dead', 't-meter-again', 't-wires'],
+  ] as const
+  it.each(
+    CONDUIT.flatMap((ids) =>
+      (
+        [
+          ['zero', 'goes on'],
+          ['zero zero zero', 'goes on'],
+          ['lock zero', 'stops'],
+          ['lock zero zero', 'stops'],
+          ['lock meter zero', 'stops'],
+          ['lock meter zero zero', 'stops'],
+          ['lock meter', 'stops'],
+          ['lock meter zero meter', 'goes on'],
+          ['lock meter zero meter zero', 'goes on'],
+        ] as const
+      ).map(([deeds, end]) => [ids[0], deeds, end, ids] as const),
+    ),
+  )('in conduit-and-the-code, %s, after %s the learner %s', async (id, deeds, end, ids) => {
+    const [, lock, zero, meter, work] = ids
+    const { session, task, to, act, attempt, redo } = await start('conduit-and-the-code', id)
+    to(work)
+    if (task) session.leave()
+    for (const deed of deeds.split(' ')) {
+      if (deed === 'lock') act('lock', 'pick-up')
+      redo({ lock, zero, meter }[deed]!)
+    }
+    attempt(work)
+    if (end === 'stops') expect((task ?? session).alarm).toBeTruthy()
+    else expect((task ?? session).alarm).toBeFalsy()
+    if (task) expect(task.dangers).toHaveLength(end === 'stops' ? 1 : 0)
+  })
+
+  it.each(CONDUIT)(
+    'asks in conduit-and-the-code, %s for the meter after the first zero',
+    async (id, _lock, zero, meter, work) => {
+      const { session, task, to, attempt } = await start('conduit-and-the-code', id)
+      // Tried before the zero, the meter shows nothing about the time after it.
+      to(meter)
+      expect((task ?? session).alarm).toBeFalsy()
+      expect(session.isDone(zero)).toBe(true)
+      if (task) session.leave()
+      attempt(work)
+      expect((task ?? session).alarm?.rule).toMatchObject({ step: meter, before: work })
+    },
+  )
 
   it('stops a hand at the filter while the fan runs in the test, too', async () => {
     const { session, task, to, act } = await start('heating-and-cooling-systems', 'check-hidden-task')

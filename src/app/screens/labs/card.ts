@@ -1,6 +1,6 @@
 // One lab with a picture of its room and what happens in it, as the Labs page shows it (docs/design/flows.md, 16).
 import type { LabCards } from '../../../schema/content-index.ts'
-import { el, icon, type IconName } from '../../../ui'
+import { el, icon, type Child, type IconName } from '../../../ui'
 import type { Content } from '../../content.ts'
 import { hrefTo, type Route } from '../../router.ts'
 import { inlineMarkdown } from '../../text/markdown.ts'
@@ -19,6 +19,10 @@ export interface CardOptions {
   reason?: string
   /** Such as "Done". */
   mark?: string | undefined
+  /** Stands above the title, such as what to do before the lab. Its links work apart from the card. */
+  above?: Child[]
+  /** Links and words below, which can be used apart from the card. */
+  below?: Child[]
   onOpen?: () => void
 }
 
@@ -43,7 +47,8 @@ export function labPicture(picture: string | undefined, name: IconName = 'tool')
 
 let made = 0
 
-export function labCard({ route, title, detail, about, picture, reason, mark, onOpen }: CardOptions) {
+export function labCard(options: CardOptions) {
+  const { route, title, detail, about, picture, reason, mark, above, below, onOpen } = options
   // The whole card can be pressed. Its name for a screen reader is the title, and the rest follows as a description.
   const id = `lab-card-${++made}`
   const link = el('a', { href: hrefTo(route), 'aria-describedby': id }, title)
@@ -55,6 +60,7 @@ export function labCard({ route, title, detail, about, picture, reason, mark, on
     el(
       'div',
       { class: 'lab-words' },
+      above && el('div', { class: 'lab-above' }, ...above),
       el('b', {}, link),
       el(
         'div',
@@ -64,6 +70,7 @@ export function labCard({ route, title, detail, about, picture, reason, mark, on
         reason && el('p', { class: 'lab-reason' }, reason),
         about && el('p', {}, ...inlineMarkdown(about)),
       ),
+      below && el('div', { class: 'lab-below' }, ...below),
     ),
   )
 }
