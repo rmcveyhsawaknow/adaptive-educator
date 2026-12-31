@@ -1,0 +1,644 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "kind-and-safe-check",
+  "minutes": 16,
+  "title": "Show what you know",
+  "summary": "Sixteen questions and tasks about passwords, private things, kind words and new ways.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "passwords",
+      "title": "Passwords",
+      "domains": ["computing.systems.first-passwords"],
+      "floor": 0.25
+    },
+    {
+      "id": "private",
+      "title": "Private and safe",
+      "domains": ["computing.data.first-private"],
+      "floor": 0.25
+    },
+    {
+      "id": "messages",
+      "title": "Messages",
+      "domains": ["computing.systems.first-messages"],
+      "floor": 0.25
+    },
+    {
+      "id": "kind",
+      "title": "Kind and fair",
+      "domains": ["computing.design.kind-online"],
+      "floor": 0.25
+    },
+    {
+      "id": "before-after",
+      "title": "Before and after",
+      "domains": ["computing.design.before-after"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-what-pass",
+      "type": "choice",
+      "skills": ["computing.systems.first-passwords"],
+      "prompt": "What is a password?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a secret word to log in"
+        },
+        {
+          "id": "b",
+          "text": "a word that all the kids know",
+          "feedback": "Then it does not keep others out."
+        },
+        {
+          "id": "c",
+          "text": "the name of the computer",
+          "feedback": "That does not keep others out."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is it for all, or just for you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only you can open your files with it.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "t-best-pass",
+      "type": "choice",
+      "skills": ["computing.systems.first-passwords"],
+      "prompt": "Look at A, B and C. Mia needs a password. Which one is strong?",
+      "image": {
+        "src": "media/t-login.svg",
+        "alt": "A: 1 1 1 1. B: bike 9 rain hat ? jam. C: Mia."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "1 1 1 1 is easy to guess."
+        },
+        {
+          "id": "b",
+          "text": "B"
+        },
+        {
+          "id": "c",
+          "text": "C",
+          "feedback": "That is her name. Friends will try it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one is hard to guess?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "B is long. It has words, a number and a sign.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-log",
+      "type": "task",
+      "skills": ["computing.systems.first-passwords"],
+      "prompt": "Use the library computer in a safe way.",
+      "goal": "First bring the card “Password” to the library computer. Next bring your story to it. Then log off: bring the sign “Logged off” to it. At the end, put the card “Password” in your bag.",
+      "difficulty": -2.6,
+      "explanation": "You log in, do your work and log off. You take your password with you, so that no one finds it.",
+      "points": 2,
+      "materials": [
+        {
+          "id": "lib-computer",
+          "name": "Library computer",
+          "equipment": "place-login"
+        },
+        {
+          "id": "t-pass",
+          "name": "Card “Password”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "story",
+          "name": "Your story",
+          "equipment": "thing-sheet"
+        },
+        {
+          "id": "t-off",
+          "name": "Sign “Logged off”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "bag",
+          "name": "Your bag",
+          "equipment": "place-basket"
+        }
+      ],
+      "stages": [
+        {
+          "id": "do",
+          "title": "Use the library computer in a safe way",
+          "ordered": true,
+          "steps": [
+            {
+              "stays": false,
+              "id": "put-t-pass",
+              "instruction": "Log in: bring the card “Password” to the library computer.",
+              "action": "place",
+              "target": "t-pass",
+              "to": "lib-computer",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "How do you get in?",
+              "feedback": "You need the password to get in."
+            },
+            {
+              "id": "put-story",
+              "instruction": "Bring your story to the library computer.",
+              "action": "place",
+              "target": "story",
+              "to": "lib-computer",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What do you want to save?",
+              "feedback": "Your story goes in the computer.",
+              "stays": true
+            },
+            {
+              "id": "put-t-off",
+              "instruction": "Log off: bring the sign “Logged off” to the library computer.",
+              "action": "place",
+              "target": "t-off",
+              "to": "lib-computer",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What do you do before you go?",
+              "feedback": "Log off before you go.",
+              "stays": true
+            },
+            {
+              "id": "put-away-t",
+              "instruction": "Put the card “Password” in your bag.",
+              "action": "place",
+              "target": "t-pass",
+              "to": "bag",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Who may see it?",
+              "feedback": "If it stays there, the next person can use it.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-find-private",
+      "type": "hotspot",
+      "skills": ["computing.data.first-private"],
+      "prompt": "Four notes for the class page. Which one is private? Tap it.",
+      "image": {
+        "src": "media/t-share.svg",
+        "alt": "Four notes: I like cats, my street, I had a snack, it is hot."
+      },
+      "regions": [
+        {
+          "id": "cats",
+          "label": "I like cats",
+          "x": 0.019,
+          "y": 0.045,
+          "width": 0.231,
+          "height": 0.864
+        },
+        {
+          "id": "street",
+          "label": "My street",
+          "x": 0.263,
+          "y": 0.045,
+          "width": 0.231,
+          "height": 0.864
+        },
+        {
+          "id": "snack",
+          "label": "My snack",
+          "x": 0.506,
+          "y": 0.045,
+          "width": 0.231,
+          "height": 0.864
+        },
+        {
+          "id": "hot",
+          "label": "It is hot",
+          "x": 0.75,
+          "y": 0.045,
+          "width": 0.231,
+          "height": 0.864
+        }
+      ],
+      "answers": ["street"],
+      "hints": [
+        {
+          "text": "Which one tells a stranger where you live?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Your street tells where to find you. So you keep it.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "t-not-right",
+      "type": "choice",
+      "skills": ["computing.data.first-private"],
+      "prompt": "You get a note: “Do not tell your mom about this.” You do not know who wrote it. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the secret, so that no one is mad.",
+          "feedback": "Then no one can help you."
+        },
+        {
+          "id": "b",
+          "text": "Write back.",
+          "feedback": "You do not know who it is."
+        },
+        {
+          "id": "c",
+          "text": "Show it to your mom."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who can help you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A note like that is not right. Tell a grown-up you trust.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-mean-again",
+      "type": "choice",
+      "skills": ["computing.data.first-private"],
+      "prompt": "A kid sends you mean words each day. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do not write back. Tell a grown-up."
+        },
+        {
+          "id": "b",
+          "text": "Send mean words back to that kid each day, too.",
+          "feedback": "That makes it worse."
+        },
+        {
+          "id": "c",
+          "text": "Do as if it is fun.",
+          "feedback": "It is not okay, and you can get help."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who can make it stop?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is cyberbullying. A grown-up can make it stop.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-online-stays",
+      "type": "choice",
+      "skills": ["computing.data.first-private"],
+      "prompt": "Zed puts a silly photo of his sister online. Then he takes it down. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Now no one can have it.",
+          "feedback": "Some may have saved it."
+        },
+        {
+          "id": "b",
+          "text": "Some people may still have it."
+        },
+        {
+          "id": "c",
+          "text": "The photo turns white on all of the phones.",
+          "feedback": "A photo does not do that."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What could others do with it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Others may have saved it or sent it on. He should ask her first.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "t-network",
+      "type": "choice",
+      "skills": ["computing.systems.first-messages"],
+      "prompt": "A phone, a tablet and a laptop are joined. What do we call that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a password",
+          "feedback": "That is a secret word."
+        },
+        {
+          "id": "b",
+          "text": "a folder",
+          "feedback": "You keep files in it."
+        },
+        {
+          "id": "c",
+          "text": "a network"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "They can share things with each other.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Joined devices are a network. They can share things.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "t-pick-way",
+      "type": "match",
+      "skills": ["computing.systems.first-messages"],
+      "prompt": "What fits best?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "video call",
+          "right": "Show Uncle Jo your new tooth now."
+        },
+        {
+          "id": "p2",
+          "left": "message",
+          "right": "Aunt Bea sleeps. She can read it later."
+        },
+        {
+          "id": "p3",
+          "left": "letter",
+          "right": "Send a real shell to Finn."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Can it wait? Is it a real thing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a video call he sees you now. A message can wait. A real shell cannot go by phone.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-share-how",
+      "type": "choice",
+      "skills": ["computing.systems.first-messages"],
+      "prompt": "You take a photo with a tablet. The printer in the next room prints it. There is no cable. How can that be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They use radio waves."
+        },
+        {
+          "id": "b",
+          "text": "The printer saw you.",
+          "feedback": "The printer has no eyes."
+        },
+        {
+          "id": "c",
+          "text": "The photo flew over on paper.",
+          "feedback": "It was not on paper yet."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How can devices be joined?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Devices can be in one network with no cable.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "t-kind-help",
+      "type": "choice",
+      "skills": ["computing.design.kind-online"],
+      "prompt": "Lou’s story has no end. Which note is kind and helps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“This is not a story. A story has an end.”",
+          "feedback": "That hurts and does not help."
+        },
+        {
+          "id": "b",
+          "text": "“I like the bear! How does it end?”"
+        },
+        {
+          "id": "c",
+          "text": "“Good.”",
+          "feedback": "It is kind. But does it help Lou?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one says what is good and helps, too?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says what is good and gives an idea.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-one-page",
+      "type": "choice",
+      "skills": ["computing.design.kind-online"],
+      "prompt": "You and Ty work on one page. You do not like his blue house. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Make it red.",
+          "feedback": "It is his work."
+        },
+        {
+          "id": "b",
+          "text": "Take it out when he is not there.",
+          "feedback": "It is his work."
+        },
+        {
+          "id": "c",
+          "text": "Talk to Ty about it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Whose house is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is his work. So ask him.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "t-rule-why",
+      "type": "choice",
+      "skills": ["computing.design.kind-online"],
+      "prompt": "The rule says: “Do not add a game to the school tablet by yourself.” Why is that a good rule?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A new game may not be safe."
+        },
+        {
+          "id": "b",
+          "text": "Games are always bad.",
+          "feedback": "Some games are good to learn with."
+        },
+        {
+          "id": "c",
+          "text": "Tablets are only for grown-ups.",
+          "feedback": "Kids use them at school, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can come with a game that no one checked?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A grown-up checks first if it is safe and fits.",
+      "difficulty": -2.6,
+      "sources": ["osde"]
+    },
+    {
+      "id": "t-then-now",
+      "type": "match",
+      "skills": ["computing.design.before-after"],
+      "prompt": "Which old way goes with which new way?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "a phone on the wall",
+          "right": "a phone in your bag"
+        },
+        {
+          "id": "p2",
+          "left": "a walk to the store",
+          "right": "an order on a tablet"
+        },
+        {
+          "id": "p3",
+          "left": "a thick book of words",
+          "right": "a word you look up on a screen"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which two do the same job?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each pair does the same job.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "t-after-phone",
+      "type": "choice",
+      "skills": ["computing.design.before-after"],
+      "prompt": "Before, you had to wait at home for a call. Now many people have a phone with them. What changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Now no one can call.",
+          "feedback": "They can call more than before."
+        },
+        {
+          "id": "b",
+          "text": "They can call from the bus."
+        },
+        {
+          "id": "c",
+          "text": "Now you must stay at home to call.",
+          "feedback": "That was before."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where is the phone now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The phone goes with them.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "t-both-sides",
+      "type": "choice",
+      "skills": ["computing.design.before-after"],
+      "prompt": "Which line tells a good thing **and** a bad thing about video calls?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“I see Pop, and I hear him.”",
+          "feedback": "Are these not both good things?"
+        },
+        {
+          "id": "b",
+          "text": "“It stops a lot, and it is slow.”",
+          "feedback": "Are these not both bad things?"
+        },
+        {
+          "id": "c",
+          "text": "“I see Pop, but I cannot hug him.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "One part must be good, and one part bad.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To see him is good. That you cannot hug him is not so good.",
+      "difficulty": -1.6
+    }
+  ]
+}

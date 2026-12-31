@@ -1,0 +1,207 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "machines-that-guess",
+  "title": "Machines guess, too",
+  "summary": "Find out how machines learn from examples.",
+  "skills": ["computing.data.machines-guess"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-model",
+        "type": "choice",
+        "skills": ["computing.data.pattern-model"],
+        "prompt": "Which one is a model of the way to school?",
+        "options": [
+          {
+            "id": "a",
+            "text": "your school bag",
+            "feedback": "It does not show the way."
+          },
+          {
+            "id": "b",
+            "text": "a song about school",
+            "feedback": "Does it show where to go?"
+          },
+          {
+            "id": "c",
+            "text": "a small map with the streets you take"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one shows the way?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is simple, and it shows the parts that matter.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "How did it know?",
+      "transcript": "You say to a phone: “Will it rain?” The phone tells you. How did it know what you said?"
+    },
+    {
+      "id": "learn",
+      "type": "image",
+      "title": "It learns from examples",
+      "image": {
+        "src": "media/learn.svg",
+        "alt": "Many cats go into a computer. It finds what is the same. Then it sees a new cat and says: A cat!"
+      },
+      "body": "People show a computer many, many pictures of cats. It finds patterns in them. Now it sees a new picture. It guesses: “A cat!” Such a computer uses **AI**. The A stands for “artificial”. That means people made it.",
+      "sources": ["machine-learning"]
+    },
+    {
+      "id": "daily",
+      "type": "image",
+      "title": "AI in your day",
+      "image": {
+        "src": "media/daily-ai.svg",
+        "alt": "Three helpers: a phone hears a question, a map picks a way, and a computer finds all photos of one dog."
+      },
+      "body": "You may have met AI. It hears what you say. It picks a way on the map. It finds the photos of your dog. People use it to save time."
+    },
+    {
+      "id": "wrong",
+      "type": "text",
+      "title": "It can be wrong",
+      "body": "AI guesses. It can be wrong! It may see a small dog and say “cat”. So you must think, too. Ask a grown-up: “Is that right?”"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An app looks at a picture of a round orange. It says: “A ball!” Why?",
+      "work": ["It saw many balls that were round.", "The orange is round, too.", "So it guessed “ball”."],
+      "answer": "It looked at the shape, and the guess was wrong. You know better."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "how-learn",
+        "type": "choice",
+        "skills": ["computing.data.machines-guess"],
+        "prompt": "How can a computer learn to find dogs in photos?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It plays with a dog.",
+            "feedback": "A computer cannot play with a dog."
+          },
+          {
+            "id": "b",
+            "text": "People show it many photos of dogs."
+          },
+          {
+            "id": "c",
+            "text": "It is born with it.",
+            "feedback": "A computer is made by people."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the computer with the cats need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It finds patterns in many examples.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "which-ai",
+          "type": "choice",
+          "skills": ["computing.data.machines-guess"],
+          "prompt": "Which one uses AI to guess?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a phone that hears what you say"
+            },
+            {
+              "id": "b",
+              "text": "a wood spoon",
+              "feedback": "A spoon does not guess."
+            },
+            {
+              "id": "c",
+              "text": "a paper book",
+              "feedback": "A book shows the same page each time."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one can hear?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It guesses the words from the sound of your voice.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "ai-wrong",
+          "type": "choice",
+          "skills": ["computing.data.machines-guess"],
+          "prompt": "An app says: “This plant is mint. You can eat it.” What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Eat it.",
+              "feedback": "The app may be wrong."
+            },
+            {
+              "id": "b",
+              "text": "Ask the app one more time.",
+              "feedback": "It may guess wrong two times."
+            },
+            {
+              "id": "c",
+              "text": "Ask a grown-up first."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Can an app be wrong?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "AI can be wrong. Eat no plant that a grown-up did not check.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A computer saw only white cats. Now it sees a black cat and says “dog”. Why? Say your own answer first. Then read on.",
+      "work": ["It learned from its examples.", "No black cat was in them."],
+      "answer": "It needs examples of all kinds of cats."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "What will AI do when you are grown up? Draw your idea and tell why it may help."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next come the labs. Then you collect your own data."
+    }
+  ]
+}

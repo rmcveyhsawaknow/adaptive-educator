@@ -1,0 +1,217 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "signs-for-things",
+  "title": "A sign for a thing",
+  "summary": "Let arrows and numbers stand for things.",
+  "skills": ["computing.data.signs-for-things"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-clear",
+        "type": "choice",
+        "skills": ["computing.algorithms.day-steps"],
+        "prompt": "You tell a robot to bring apples to six kids. Which step is clear?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bring six apples."
+          },
+          {
+            "id": "b",
+            "text": "Bring the good ones.",
+            "feedback": "Which ones are good? The robot does not know."
+          },
+          {
+            "id": "c",
+            "text": "Be nice to them.",
+            "feedback": "That is not a step."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What must the robot know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what to bring and how many.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "No cat in there",
+      "transcript": "A computer does not know what a cat is. But it can work with cat pictures! How?"
+    },
+    {
+      "id": "signs",
+      "type": "image",
+      "title": "Signs",
+      "image": {
+        "src": "media/signs.svg",
+        "alt": "Two arrows mean go, go. A check and a cross mean yes or no. The number 3 means 3 stars."
+      },
+      "body": "A **sign** can stand for a thing. An arrow stands for “go”. A check stands for “yes”. A number tells how many.",
+      "sources": ["csta"]
+    },
+    {
+      "id": "code",
+      "type": "image",
+      "title": "Numbers for pictures",
+      "image": {
+        "src": "media/code.svg",
+        "alt": "1 stands for cat, 2 for sun, 3 for fish."
+      },
+      "body": "Here a number stands for a picture. 1 is the cat. 2 is the sun. 3 is the fish. A computer keeps numbers like that for all it knows.",
+      "sources": ["csta"]
+    },
+    {
+      "id": "score",
+      "type": "image",
+      "title": "Keep it and change it",
+      "image": {
+        "src": "media/score.svg",
+        "alt": "The score is 0. A star comes. 0 + 1. Now the score is 1."
+      },
+      "body": "A program can keep a number and change it. You start a game. The score is 0. You get a star. The program adds 1. Now it keeps a 1.",
+      "sources": ["csta"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What does the code 3, 1 say?",
+      "work": ["3 stands for fish.", "1 stands for cat."],
+      "answer": "It says: fish, cat."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "read-code",
+        "type": "choice",
+        "skills": ["computing.data.signs-for-things"],
+        "prompt": "Look at the code. What does 2, 2, 3 say?",
+        "image": {
+          "src": "media/code.svg",
+          "alt": "1 stands for cat, 2 for sun, 3 for fish."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "sun, fish, fish",
+            "feedback": "2 comes two times. What is 2?"
+          },
+          {
+            "id": "b",
+            "text": "sun, sun, fish"
+          },
+          {
+            "id": "c",
+            "text": "cat, cat, fish",
+            "feedback": "The cat is 1."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Say what each number stands for.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 is the sun, and it comes two times. 3 is the fish.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "sign-yes",
+          "type": "choice",
+          "skills": ["computing.data.signs-for-things"],
+          "prompt": "A program asks: “Do you like soup?” Which sign can stand for “yes”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a cross",
+              "feedback": "That one often means “no”."
+            },
+            {
+              "id": "b",
+              "text": "an arrow",
+              "feedback": "That one means “go”."
+            },
+            {
+              "id": "c",
+              "text": "a check"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one do you see when it is right?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A check can stand for “yes”.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "score-two",
+          "type": "choice",
+          "skills": ["computing.data.signs-for-things"],
+          "prompt": "The score is 4. You get 2 more stars. The program adds 1 for each star. What does it keep now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "6"
+            },
+            {
+              "id": "b",
+              "text": "4",
+              "feedback": "It adds 1 for each new star."
+            },
+            {
+              "id": "c",
+              "text": "2",
+              "feedback": "That is only the new stars."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Start at 4. Add 1 for each star.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 and 1 and 1 more is 6.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You and a friend both use the same code. Why do you need the same list of signs? Say your own answer first. Then read on.",
+      "work": ["For you, 1 is a cat.", "For your friend, 1 is a dog."],
+      "answer": "Then your friend reads the wrong thing. You both need the same list."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Make a code: 1 is clap, 2 is jump. Write 1, 1, 2. Can a friend do it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you plan a program."
+    }
+  ]
+}

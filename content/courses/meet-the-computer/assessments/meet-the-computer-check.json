@@ -1,0 +1,760 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "meet-the-computer-check",
+  "minutes": 15,
+  "title": "Show what you know",
+  "summary": "Eighteen questions and tasks about parts, programs, keys, problems and files.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "parts",
+      "title": "Parts",
+      "domains": ["computing.systems.first-parts"],
+      "floor": 0.25
+    },
+    {
+      "id": "programs",
+      "title": "Programs",
+      "domains": ["computing.systems.first-programs"],
+      "floor": 0.25
+    },
+    {
+      "id": "keys",
+      "title": "Keys",
+      "domains": ["computing.systems.first-keys"],
+      "floor": 0.25
+    },
+    {
+      "id": "problems",
+      "title": "Problems",
+      "domains": ["computing.systems.first-problems"],
+      "floor": 0.25
+    },
+    {
+      "id": "files",
+      "title": "Files",
+      "domains": ["computing.data.first-files"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-in-voice",
+      "type": "choice",
+      "skills": ["computing.systems.first-parts"],
+      "prompt": "You want to show your aunt your new hat on the laptop. Which part brings the picture in?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the camera"
+        },
+        {
+          "id": "b",
+          "text": "the speaker",
+          "feedback": "You hear your aunt with it."
+        },
+        {
+          "id": "c",
+          "text": "the printer",
+          "feedback": "It prints on paper."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which part can see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The camera brings in pictures.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "t-part-job",
+      "type": "match",
+      "skills": ["computing.systems.first-parts"],
+      "prompt": "What does each part do?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "camera",
+          "right": "brings in pictures"
+        },
+        {
+          "id": "p2",
+          "left": "speaker",
+          "right": "plays sound"
+        },
+        {
+          "id": "p3",
+          "left": "mouse",
+          "right": "moves the arrow"
+        },
+        {
+          "id": "p4",
+          "left": "battery",
+          "right": "gives power"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start with the one you know best.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each part has its own job.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-touch",
+      "type": "choice",
+      "skills": ["computing.systems.first-parts"],
+      "prompt": "You touch the screen of a tablet to pick a game. What is the screen doing now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It brings paper out.",
+          "feedback": "A printer does that."
+        },
+        {
+          "id": "b",
+          "text": "It takes your input."
+        },
+        {
+          "id": "c",
+          "text": "It keeps the power.",
+          "feedback": "The battery does that."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Does your touch go in or come out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You touch it, and the tablet gets your pick. That is input.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "t-laptop",
+      "type": "task",
+      "skills": ["computing.systems.first-parts"],
+      "prompt": "Work with the laptop.",
+      "goal": "Stop the laptop at the step in which you first see the letter on the part at the top. Then take a close look at the part that shows it to you.",
+      "difficulty": -3.1,
+      "explanation": "In step 3 the screen shows the A. The screen lets it out to you. That is output.",
+      "points": 2,
+      "materials": [
+        {
+          "id": "test-laptop",
+          "name": "Laptop",
+          "equipment": "study-model",
+          "model": "laptop",
+          "stepNames": false
+        }
+      ],
+      "stages": [
+        {
+          "id": "see",
+          "title": "See the letter",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "stop",
+              "instruction": "Stop the laptop when you first see the letter at the top.",
+              "action": "set",
+              "target": "test-laptop",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "You first see the A in step 3. In steps 1 and 2 it is still on its way.",
+              "stays": true
+            },
+            {
+              "id": "look",
+              "instruction": "Take a close look at the part that shows it.",
+              "action": "inspect",
+              "target": "test-laptop-screen",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The screen shows you the letter."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-program-card",
+      "type": "choice",
+      "skills": ["computing.systems.first-programs"],
+      "prompt": "Lee wants to hear a song while he cleans up. Which program fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the program for writing",
+          "feedback": "It works with words."
+        },
+        {
+          "id": "b",
+          "text": "the program for the camera",
+          "feedback": "It takes pictures."
+        },
+        {
+          "id": "c",
+          "text": "the music program"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does Lee want to hear?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The music program plays songs.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "t-program-job",
+      "type": "match",
+      "skills": ["computing.systems.first-programs"],
+      "prompt": "Which program fits each job?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "calculator",
+          "right": "add up some numbers"
+        },
+        {
+          "id": "p2",
+          "left": "drawing program",
+          "right": "paint a big whale"
+        },
+        {
+          "id": "p3",
+          "left": "browser",
+          "right": "open a web page"
+        },
+        {
+          "id": "p4",
+          "left": "music program",
+          "right": "play a song"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is the job? Start with the song.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You look at the job first. Then you pick the program.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-needs",
+      "type": "choice",
+      "skills": ["computing.systems.first-programs"],
+      "prompt": "Mr. Diaz cannot hear well. He wants to see a talk on the screen. What will help him most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "words that show what is said"
+        },
+        {
+          "id": "b",
+          "text": "a mouse that is new and red",
+          "feedback": "He does not need it to follow the talk."
+        },
+        {
+          "id": "c",
+          "text": "a talk with no picture and no words",
+          "feedback": "Then he gets nothing at all."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How can he get the words?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He can read what is said.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-prefer",
+      "type": "choice",
+      "skills": ["computing.systems.first-programs"],
+      "prompt": "Eve writes on a laptop. Jon talks, and his tablet writes. Both stories are good. Why do they not do it the same way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Jon does it wrong and must use the keys.",
+          "feedback": "His story is good. So it works."
+        },
+        {
+          "id": "b",
+          "text": "People like and need different things."
+        },
+        {
+          "id": "c",
+          "text": "A laptop cannot write.",
+          "feedback": "Eve writes on a laptop."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Did both get a story?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each one picks what works for them.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "t-key-period",
+      "type": "hotspot",
+      "skills": ["computing.systems.first-keys"],
+      "prompt": "You typed a whole line. Find the key that makes the period at the end.",
+      "image": {
+        "src": "media/keys-blank-space.svg",
+        "alt": "A keyboard with numbers at the top, three rows of letters, and special keys at the sides."
+      },
+      "regions": [
+        {
+          "id": "comma",
+          "label": "Comma key",
+          "x": 0.715,
+          "y": 0.601,
+          "width": 0.073,
+          "height": 0.169
+        },
+        {
+          "id": "period",
+          "label": "Period key",
+          "x": 0.794,
+          "y": 0.601,
+          "width": 0.073,
+          "height": 0.169
+        },
+        {
+          "id": "question",
+          "label": "Question mark key",
+          "x": 0.873,
+          "y": 0.601,
+          "width": 0.073,
+          "height": 0.169
+        },
+        {
+          "id": "key-m",
+          "label": "Key M",
+          "x": 0.636,
+          "y": 0.601,
+          "width": 0.073,
+          "height": 0.169
+        }
+      ],
+      "answers": ["period"],
+      "hints": [
+        {
+          "text": "Look for one small dot.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The period key is in the last row of letters.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "t-key-jobs",
+      "type": "match",
+      "skills": ["computing.systems.first-keys"],
+      "prompt": "What do you use each key for?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "shift",
+          "right": "to make a capital"
+        },
+        {
+          "id": "p2",
+          "left": "enter",
+          "right": "to start a new line"
+        },
+        {
+          "id": "p3",
+          "left": "space bar",
+          "right": "to put a gap between words"
+        },
+        {
+          "id": "p4",
+          "left": "backspace",
+          "right": "to take a letter away"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start with the long key at the bottom.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each of the four keys has its own job.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-key-fix",
+      "type": "choice",
+      "skills": ["computing.systems.first-keys"],
+      "prompt": "Look at the picture. You typed “I like dogz”. You want “dogs”. What do you do?",
+      "image": {
+        "src": "media/type-wrong.svg",
+        "alt": "A line on a screen. It says: I like dogz."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Tap backspace. Then tap S."
+        },
+        {
+          "id": "b",
+          "text": "Tap enter. Then tap S.",
+          "feedback": "Then the S is on a new line."
+        },
+        {
+          "id": "c",
+          "text": "Hold shift down. Then tap Z.",
+          "feedback": "Then you get one more Z."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "First the wrong letter must go.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Backspace takes the wrong letter away. Then you tap the right one.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "t-say-dark",
+      "type": "choice",
+      "skills": ["computing.systems.first-problems"],
+      "prompt": "The screen of the tablet is dark. It was on all day. What is the best thing to say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“My tablet is mean.”",
+          "feedback": "That does not say what is wrong."
+        },
+        {
+          "id": "b",
+          "text": "“I think the battery is empty.”"
+        },
+        {
+          "id": "c",
+          "text": "“I think the printer has no paper.”",
+          "feedback": "Is this about paper?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a tablet need to work?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It was on all day. So the battery may be empty.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "t-say-keys",
+      "type": "choice",
+      "skills": ["computing.systems.first-problems"],
+      "prompt": "You tap the K key. No K shows up. All other keys work. What do you tell your teacher?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“There is no sound.”",
+          "feedback": "You did not listen for a sound."
+        },
+        {
+          "id": "b",
+          "text": "“It does not work.”",
+          "feedback": "What does not work? Say the part."
+        },
+        {
+          "id": "c",
+          "text": "“The K key does not work.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which part has the problem?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You say which part, and what is wrong with it.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "t-hard-soft",
+      "type": "match",
+      "skills": ["computing.systems.first-problems"],
+      "prompt": "Is it a hardware problem or a software problem? Match each one with what you can say.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "The mouse has a cut cable.",
+          "right": "Hardware: a part is broken."
+        },
+        {
+          "id": "p2",
+          "left": "The drawing program hangs.",
+          "right": "Software: a program is stuck."
+        },
+        {
+          "id": "p3",
+          "left": "The laptop has no power.",
+          "right": "Hardware: the battery is empty."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Can you touch it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can touch hardware. A program is software.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "t-why-save",
+      "type": "choice",
+      "skills": ["computing.data.first-files"],
+      "prompt": "Why do you save a picture?",
+      "options": [
+        {
+          "id": "a",
+          "text": "so that it gets big",
+          "feedback": "Saving does not make it big."
+        },
+        {
+          "id": "b",
+          "text": "so that you can open it again later"
+        },
+        {
+          "id": "c",
+          "text": "so that the screen gets dark and can rest",
+          "feedback": "Saving does not turn off the screen."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What if you do not save it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then the computer keeps it as a file.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "t-find-song",
+      "type": "choice",
+      "skills": ["computing.data.first-files"],
+      "prompt": "Look at the list. You want the file with the boat. You have a search box. What do you type?",
+      "image": {
+        "src": "media/file-list.svg",
+        "alt": "A list of four files: red bus, my cat, my dog, big boat."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "boat"
+        },
+        {
+          "id": "b",
+          "text": "song",
+          "feedback": "No name has that word in it."
+        },
+        {
+          "id": "c",
+          "text": "file",
+          "feedback": "No name has that word in it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which word is in the name?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The search looks for that word in the names.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "t-change-keep",
+      "type": "choice",
+      "skills": ["computing.data.first-files"],
+      "prompt": "You open your saved story. You add a dragon. Then you close it and do **not** save. What will you see next time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "two stories that have a dragon",
+          "feedback": "You did not make a copy."
+        },
+        {
+          "id": "b",
+          "text": "no story at all",
+          "feedback": "The old story was saved."
+        },
+        {
+          "id": "c",
+          "text": "the old story with no dragon"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was saved last?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The file keeps only what you saved.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "t-files",
+      "type": "task",
+      "skills": ["computing.data.first-files"],
+      "prompt": "Put four files in order.",
+      "goal": "The cat is in the folder Pets. The bus is in the folder Cars. The copy of the bus is in the folder For Dad. The black photo is in the trash. Nothing else is in there.",
+      "difficulty": -1.6,
+      "explanation": "You save a file in the folder where you will look for it. A copy can go to a second place. What you do not need, you delete.",
+      "points": 4,
+      "materials": [
+        {
+          "id": "t-pets",
+          "name": "Folder “Pets”",
+          "equipment": "place-folder",
+          "only": true
+        },
+        {
+          "id": "t-cars",
+          "name": "Folder “Cars”",
+          "equipment": "place-folder",
+          "only": true
+        },
+        {
+          "id": "t-dad",
+          "name": "Folder “For Dad”",
+          "equipment": "place-folder",
+          "only": true
+        },
+        {
+          "id": "t-bin",
+          "name": "Trash",
+          "equipment": "place-trash",
+          "only": true
+        },
+        {
+          "id": "t-cat",
+          "name": "File “cat”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "t-bus",
+          "name": "File “bus”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "t-bus-copy",
+          "name": "File “bus copy”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "t-photo",
+          "name": "File “black photo”",
+          "equipment": "word-card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "files",
+          "title": "Files",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "put-t-cat",
+              "instruction": "Put the cat in the right folder.",
+              "action": "place",
+              "target": "t-cat",
+              "to": "t-pets",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "A cat is a pet. It goes in the folder Pets.",
+              "stays": true
+            },
+            {
+              "id": "put-t-bus",
+              "instruction": "Put the bus in the right folder.",
+              "action": "place",
+              "target": "t-bus",
+              "to": "t-cars",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The file “bus” goes in the folder Cars.",
+              "stays": true
+            },
+            {
+              "id": "put-t-bus-copy",
+              "instruction": "Put the copy of the bus in the right folder.",
+              "action": "place",
+              "target": "t-bus-copy",
+              "to": "t-dad",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The file “bus copy” goes in the folder For Dad.",
+              "stays": true
+            },
+            {
+              "id": "put-t-photo",
+              "instruction": "Delete the black photo.",
+              "action": "place",
+              "target": "t-photo",
+              "to": "t-bin",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The black photo goes in the trash.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

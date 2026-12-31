@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "tell-a-grown-up",
+  "title": "Tell a grown-up",
+  "summary": "Know what to do when something on a screen is not right.",
+  "skills": ["computing.data.first-private"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-private",
+        "type": "choice",
+        "skills": ["computing.data.first-private"],
+        "prompt": "Which one do you keep private?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“I can swim.”",
+            "feedback": "That is fine to say."
+          },
+          {
+            "id": "b",
+            "text": "“I like the sun.”",
+            "feedback": "That is fine to say."
+          },
+          {
+            "id": "c",
+            "text": "“I live at 12 Oak Street.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one tells where you live?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It tells where to find you.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "You win?",
+      "transcript": "“You win! Tap here!” Wow! Do you tap?"
+    },
+    {
+      "id": "strange",
+      "type": "image",
+      "title": "It may be a trick",
+      "image": {
+        "src": "media/strange.svg",
+        "alt": "A tablet says: You win! Tap here. A grown-up says: Stop."
+      },
+      "body": "Do not tap. You do not know who sent it. It may be a trick. Stop and show it to a grown-up you trust.",
+      "sources": ["omes"]
+    },
+    {
+      "id": "stranger",
+      "type": "text",
+      "title": "Who is it?",
+      "body": "A person you do not know writes: “Hi! How old are you?” Do not answer. On a screen, you cannot see who it is. Tell your grown-up.",
+      "sources": ["osde"]
+    },
+    {
+      "id": "mean",
+      "type": "image",
+      "title": "Mean words",
+      "image": {
+        "src": "media/mean.svg",
+        "alt": "The same mean words come three times. A sad child goes to a grown-up."
+      },
+      "body": "Someone is mean to you on a screen, again and again. That is **cyberbullying**. It is not okay, and it is not your fault. Do not be mean back. Show it to a grown-up as soon as you can.",
+      "sources": ["tea"]
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Stop, leave it, tell",
+      "body": "So keep three steps in mind. Stop. Leave it on the screen. Tell a grown-up you trust: at home or at school."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Kim sees that kids write mean things about Omar. What can Kim do?",
+      "work": ["Not join in.", "Tell a teacher.", "Say a kind thing to Omar."],
+      "answer": "Kim helps Omar, and a grown-up can stop it."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "stranger-writes",
+        "type": "choice",
+        "skills": ["computing.data.first-private"],
+        "prompt": "You play a game. A person you do not know writes: “Send me a photo of you.” What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Send a photo.",
+            "feedback": "A photo of you is private."
+          },
+          {
+            "id": "b",
+            "text": "Do not answer. Tell a grown-up."
+          },
+          {
+            "id": "c",
+            "text": "Ask for a photo of that person, too.",
+            "feedback": "You do not know who it is."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Do you know who it is?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You do not know who it is. A grown-up can help.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "scary",
+          "type": "choice",
+          "skills": ["computing.data.first-private"],
+          "prompt": "You see a thing on the screen that scares you. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tell a grown-up I trust."
+            },
+            {
+              "id": "b",
+              "text": "Keep it a secret.",
+              "feedback": "Then no one can help you."
+            },
+            {
+              "id": "c",
+              "text": "Look at it again and again.",
+              "feedback": "Stop, and get help."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who can help you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You did nothing wrong. A grown-up can help you.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "is-it-bully",
+          "type": "choice",
+          "skills": ["computing.data.first-private"],
+          "prompt": "Which one is cyberbullying?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Jo writes: “I like the red hat more.”",
+              "feedback": "Jo says what Jo likes. That is not mean."
+            },
+            {
+              "id": "b",
+              "text": "Jo’s tablet is broken.",
+              "feedback": "No one is mean here."
+            },
+            {
+              "id": "c",
+              "text": "Jo writes mean words to Al each day."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one is mean again and again?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is mean, and it goes on and on.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why tell a grown-up, and not just turn it off? Say your own answer first. Then read on.",
+      "work": ["The mean words may come again.", "Others may get them, too."],
+      "answer": "A grown-up can make it stop."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Name two grown-ups you can tell. One at home and one at school."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you see how a message travels."
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "train-of-steps",
+  "minutes": 9,
+  "title": "A train of steps",
+  "summary": "Put the steps on a train. Leave out what you do not need. Then pack a basket, step by step.",
+  "skills": ["computing.algorithms.day-steps"],
+  "difficulty": -4.3,
+  "goal": "The first train shows how to wash your hands: wet, soap, rub, rinse, dry. The second train shows how to plant a bean: dig, seed, cover, water. One card is not needed, so it is on no train. Then the basket is packed in the order of the list: bread, banana, cup.",
+  "materials": [
+    {
+      "id": "wash-train",
+      "name": "Train “Wash your hands”",
+      "equipment": "row",
+      "values": {
+        "train": 1
+      }
+    },
+    {
+      "id": "bean-train",
+      "name": "Train “Plant a bean”",
+      "equipment": "row",
+      "values": {
+        "train": 1
+      }
+    },
+    {
+      "id": "soap",
+      "name": "Step “soap”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "dry",
+      "name": "Step “dry”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "wet",
+      "name": "Step “wet”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "rinse",
+      "name": "Step “rinse”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "rub",
+      "name": "Step “rub”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "water",
+      "name": "Step “water”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "seed",
+      "name": "Step “seed”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "dig",
+      "name": "Step “dig”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "cover",
+      "name": "Step “cover”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "blue",
+      "name": "Word “blue pot”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "basket",
+      "name": "Basket",
+      "equipment": "place-basket"
+    },
+    {
+      "id": "bread",
+      "name": "Bread",
+      "equipment": "thing-bread"
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "equipment": "thing-bananas"
+    },
+    {
+      "id": "cup",
+      "name": "Cup",
+      "equipment": "thing-cup"
+    }
+  ],
+  "stages": [
+    {
+      "id": "wash",
+      "title": "Wash your hands",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "wash-order",
+          "instruction": "Put five steps on the train “Wash your hands”. What comes first? What comes last?",
+          "action": "set",
+          "target": "wash-train",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "wet-soap-rub-rinse-dry"
+          },
+          "hint": "Think of the sink. What do you do first? The towel comes last.",
+          "feedback": "Say the steps out loud from left to right. Does each one work after the one before it?"
+        }
+      ]
+    },
+    {
+      "id": "bean",
+      "title": "Plant a bean",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bean-order",
+          "instruction": "Now the train “Plant a bean”. It needs four steps: dig, seed, cover, water. One card is not a step. Leave it out.",
+          "action": "set",
+          "target": "bean-train",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "dig-seed-cover-water"
+          },
+          "hint": "First you need a hole. At the end the bean gets a drink.",
+          "feedback": "Look at each card. Is it a step? Is it in the right place? You need the hole before the seed."
+        }
+      ]
+    },
+    {
+      "id": "pack",
+      "title": "Follow the list",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-bread",
+          "instruction": "Now you are the robot. Follow the list. Step 1: put the bread in the basket.",
+          "action": "place",
+          "target": "bread",
+          "to": "basket",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for the bread.",
+          "feedback": "The list says: first the bread.",
+          "stays": true
+        },
+        {
+          "id": "put-banana",
+          "instruction": "Step 2: put the banana in the basket.",
+          "action": "place",
+          "target": "banana",
+          "to": "basket",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for the banana.",
+          "feedback": "The list says: now the banana.",
+          "stays": true
+        },
+        {
+          "id": "put-cup",
+          "instruction": "Step 3: put the cup in the basket.",
+          "action": "place",
+          "target": "cup",
+          "to": "basket",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for the cup.",
+          "feedback": "The list says: now the cup.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 9,
+    "passScore": 0.6
+  },
+  "sources": ["csta"]
+}

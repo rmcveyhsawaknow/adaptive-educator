@@ -41,6 +41,9 @@ function gradesOf(code: string, framework: string): [number, number] {
   if (code.startsWith('MS')) return [6, 8]
   const computing = /^E(\d)-/.exec(code)?.[1]
   if (computing) return [Number(computing), Number(computing)]
+  // The computing standards of 2017 name bands: 1A is K to 2, 1B is 3 to 5, 2 is 6 to 8, 3A and 3B are high school.
+  const band = /^(1A|1B|2|3A|3B)-[A-Z]{2}-\d/.exec(code)?.[1]
+  if (band) return band === '1A' ? [0, 2] : band === '1B' ? [3, 5] : band === '2' ? [6, 8] : [9, 12]
   const arts = /^[A-Z]{2}:[A-Z][a-z]\d+\.\d\.(\d|I)/.exec(code)?.[1]
   if (arts) return arts === 'I' ? [9, 12] : [Number(arts), Number(arts)]
   const match = /(?:^|\.)(K|\d+)(?:-(\d+))?(?=[.-]|$)/.exec(

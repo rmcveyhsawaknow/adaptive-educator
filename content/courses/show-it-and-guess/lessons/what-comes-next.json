@@ -1,0 +1,225 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-comes-next",
+  "title": "What comes next?",
+  "summary": "Find a pattern in a graph and guess what comes next.",
+  "skills": ["computing.data.guess-from-graph"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-title",
+        "type": "choice",
+        "skills": ["computing.data.show-two-ways"],
+        "prompt": "The title says “Rain in May”. What does the graph tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how much it rained in May"
+          },
+          {
+            "id": "b",
+            "text": "how many kids like May",
+            "feedback": "The title does not say that."
+          },
+          {
+            "id": "c",
+            "text": "what comes in June",
+            "feedback": "It is about May."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Read the title again.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The title says what the graph is about.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "How many tomorrow?",
+      "transcript": "Your plant had one leaf, then two, then three. How many will it have tomorrow?"
+    },
+    {
+      "id": "up",
+      "type": "image",
+      "title": "It goes up",
+      "image": {
+        "src": "media/grow.svg",
+        "alt": "Bars: Monday 1 leaf, Tuesday 2, Wednesday 3. Thursday has a question mark."
+      },
+      "body": "Look at the bars. Each day has one leaf more. That is a **pattern**. So for Thursday you can guess: 4.",
+      "sources": ["csta"]
+    },
+    {
+      "id": "down",
+      "type": "image",
+      "title": "It goes down",
+      "image": {
+        "src": "media/ice.svg",
+        "alt": "Cups of snow left. Hour 1: 8 cups. Hour 2: 6. Hour 3: 4. Hour 4 has a question mark."
+      },
+      "body": "A pattern can go down, too. The snow melts. 8 cups, 6 cups, 4 cups. Two cups less each hour. What is your guess? 2 cups."
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "Check your guess",
+      "body": "A guess from a pattern is a good guess. But it can be wrong! Maybe it gets cold, and the snow stays. So look again the next hour, and check."
+    },
+    {
+      "id": "with",
+      "type": "image",
+      "title": "Sun and rain",
+      "image": {
+        "src": "media/sun-lemon.svg",
+        "alt": "Cups of lemonade sold on six days. On the days with sun 8 cups, on the days with rain 2 cups."
+      },
+      "body": "See the days with sun. The bars are tall. See the days with rain. The bars are short. It will rain tomorrow. How many cups will they sell? About 2."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A snail is at 3, then at 6, then at 9. Where will it be next?",
+      "work": ["From 3 to 6 is 3 more.", "From 6 to 9 is 3 more.", "9 and 3 more is 12."],
+      "answer": "I guess 12, because it goes up by 3 each time."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "guess-sun",
+        "type": "choice",
+        "skills": ["computing.data.guess-from-graph"],
+        "prompt": "Look at the graph. Tomorrow the sun will shine. How many cups do you think they will sell?",
+        "image": {
+          "src": "media/sun-lemon.svg",
+          "alt": "Cups of lemonade sold: 8 on each day with sun, 2 on each day with rain."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "2 cups",
+            "feedback": "That is how it is on days with rain."
+          },
+          {
+            "id": "b",
+            "text": "0 cups",
+            "feedback": "They sold some each day."
+          },
+          {
+            "id": "c",
+            "text": "8 cups"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look at the bars for sun.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "On each day with sun, they sold 8 cups.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "see-pattern",
+          "type": "choice",
+          "skills": ["computing.data.guess-from-graph"],
+          "prompt": "Look at the graph. What is the pattern?",
+          "image": {
+            "src": "media/grow.svg",
+            "alt": "Bars: Monday 1 leaf, Tuesday 2, Wednesday 3, Thursday a question mark."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It goes down by 1 each day.",
+              "feedback": "Look at the first bar and at the last one."
+            },
+            {
+              "id": "b",
+              "text": "It goes up by 1 each day."
+            },
+            {
+              "id": "c",
+              "text": "It stays the same.",
+              "feedback": "The bars are not the same."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does each bar go up or down?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1, 2, 3: one more each day.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "say-because",
+          "type": "choice",
+          "skills": ["computing.data.guess-from-graph"],
+          "prompt": "Which guess has a good reason from the data?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“It will be 10, because it went 4, 6, 8.”"
+            },
+            {
+              "id": "b",
+              "text": "“It will be 10, because I like that number.”",
+              "feedback": "Is that a reason from the data?"
+            },
+            {
+              "id": "c",
+              "text": "“It will be 10, because my friend said so.”",
+              "feedback": "Does your friend have the data?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which reason uses the numbers?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4, 6, 8 goes up by 2. So 10 fits the pattern.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Your guess was 4 leaves. On Thursday there are 3. Was it bad to guess? Say your own answer first. Then read on.",
+      "work": ["Your guess had a reason.", "A plant does not grow the same each day."],
+      "answer": "No. You checked, and now you know more."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "How long is a cup of ice there before it melts? Guess first. Then look and check."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you build a small model."
+    }
+  ]
+}

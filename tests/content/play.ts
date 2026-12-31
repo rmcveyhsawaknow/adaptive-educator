@@ -43,6 +43,16 @@ export const PROGRAMS: Record<string, string> = {
   'get-box': 'repeat:2 forward end if-gem pick-up end right repeat:3 forward end',
   't-run': 'repeat:4 forward end left repeat:3 forward end',
   't-fix': 'repeat:4 forward end right repeat:3 forward end',
+  // Steps in the right order, for kindergarten to grade 2
+  'make-five': 'set-number:2 add-number:3',
+  'run-steps': 'forward forward forward',
+  'run-repeat': 'repeat:3 forward end',
+  'run-dance': 'repeat:4 forward left end',
+  'run-short': 'repeat:2 forward end',
+  'fix-short': 'repeat:4 forward end',
+  'run-turn': 'forward right forward',
+  'fix-turn': 'forward left forward',
+  'run-test-way': 'repeat:4 forward end',
 }
 
 /** Clears a program board and lays a program such as "repeat:4 forward end". */
