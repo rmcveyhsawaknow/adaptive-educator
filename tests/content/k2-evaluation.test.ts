@@ -40,4 +40,14 @@ describe('the K-2 labs after the state evaluation', () => {
     for (const id of ['put-milk-card', 'put-ship-tv'])
       expect(steps.find((step) => step.id === id)?.instruction).not.toMatch(/next door|across the sea/)
   })
+
+  it('does not ask for still air at a step of the drum that shows the first ring', () => {
+    const { items } = read('push-pull-and-sound/assessments/push-pull-and-sound-check') as {
+      items: { id: string; goal?: string; stages?: { steps: { feedback: string }[] }[] }[]
+    }
+    const task = items.find(({ id }) => id === 'a-drum-task')!
+    expect(task.goal).not.toMatch(/air does not shake/)
+    // The same words have to fit a learner who stopped too early and one who went too far.
+    expect(task.stages![0]!.steps[0]!.feedback).not.toMatch(/back|next/)
+  })
 })
