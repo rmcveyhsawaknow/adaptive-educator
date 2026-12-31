@@ -68,6 +68,49 @@
       "sources": ["osde"]
     },
     {
+      "id": "who",
+      "type": "text",
+      "title": "Who may know it",
+      "body": "Who may know a private thing? The grown-ups at home. Your teacher or your doctor may need to know where you live. A person you only know from a screen may not. Not sure? Ask at home first.",
+      "sources": ["osde"]
+    },
+    {
+      "id": "who-may",
+      "type": "check",
+      "title": "Who may know?",
+      "item": {
+        "id": "who-may-know",
+        "type": "choice",
+        "skills": ["computing.data.first-private"],
+        "prompt": "Who may know where you live?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a player in a game",
+            "feedback": "You only know this person from a screen."
+          },
+          {
+            "id": "b",
+            "text": "my teacher"
+          },
+          {
+            "id": "c",
+            "text": "all who read the class page",
+            "feedback": "You do not know who reads it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Whom do you know for real?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Your teacher is a grown-up you know, and may need it.",
+        "difficulty": -3.1
+      }
+    },
+    {
       "id": "stays",
       "type": "image",
       "title": "It can stay there",
@@ -79,10 +122,46 @@
       "sources": ["osde"]
     },
     {
+      "id": "can-stay",
+      "type": "check",
+      "title": "Is it gone?",
+      "item": {
+        "id": "joke-stays",
+        "type": "choice",
+        "skills": ["computing.data.first-private"],
+        "prompt": "You put a joke on the class page. Next week you take it down. Can you be sure that it is gone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, I took it down.",
+            "feedback": "Someone may have saved it."
+          },
+          {
+            "id": "b",
+            "text": "Yes, no one did read it.",
+            "feedback": "It was there for a week."
+          },
+          {
+            "id": "c",
+            "text": "No, someone may have saved it."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What could a reader do with it in a week?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What you put online can stay there. So think first.",
+        "difficulty": -3.1
+      }
+    },
+    {
       "id": "you",
       "type": "text",
       "title": "A picture of you",
-      "body": "All you do online makes a picture of you: what you say, what you like, what you send. Make it a picture that you like."
+      "body": "All you do online makes a picture of you: what you say, what you like, what you send. This picture is your **digital identity**. Make it one that you like."
     },
     {
       "id": "worked",

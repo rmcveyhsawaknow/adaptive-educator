@@ -1,7 +1,7 @@
 # Review of Meet the computer
 
 - Verdict: passed
-- Fingerprint: b758c496f7ed5441
+- Fingerprint: 58e716c17c8727e2
 - Reviewed: 2026-12-31
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. Ryan approved the [safety sentences of the four computing courses](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1684#issuecomment-8264782922) on 2026-12-31 on a decision card in the project thread, noted in the comments of that issue. The review compared them word for word with the course, and none was changed
@@ -30,8 +30,11 @@
 
 ## Not checked
 
-- Can wait: no question asks for a number key. The lesson shows them, and the helper task has a 3.
 - The helper task was read on a phone screen. No helper has tried it with a child yet.
 - The read-aloud voice was not listened to.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2026-12-31: changed in [#1746](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1746) after the evaluation of the four courses. All learners now find a letter key and a number key and make a capital, and the test asks for a letter and a number. The word data has a check and a test question. The lab `follow-the-letter` no longer says that the laptop is at a later step when no step was picked, the hints of `a-place-for-files` name what is there, and `what-is-wrong` says that an arrow that stands still can be a program that hangs. Every change was read, every answer was worked out again, and every new picture was looked at. The changed lessons, labs and tests, apart from the lesson for a helper, were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.

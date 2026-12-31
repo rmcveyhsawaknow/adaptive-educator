@@ -46,8 +46,8 @@
     {
       "id": "hook",
       "type": "narrated",
-      "title": "No phone at all",
-      "transcript": "No phones. No tablets. No internet. Your great-grandma was a kid then. How did she ask a friend to play?"
+      "title": "No phone in your pocket",
+      "transcript": "No cell phones. No tablets. No internet. Your great-grandma was a kid then. How did she ask a friend to play?"
     },
     {
       "id": "mail",
@@ -69,6 +69,53 @@
         "alt": "Before: a paper map. After: a phone with a map that talks."
       },
       "body": "Before, you had to find the way on a paper map. Now a phone tells you where to turn. But if the phone is off, a paper map still works!"
+    },
+    {
+      "id": "work",
+      "type": "image",
+      "title": "A clerk at work",
+      "image": {
+        "src": "media/work-then.svg",
+        "alt": "Before: a clerk types the price of the milk. After: a light reads the lines on the milk."
+      },
+      "body": "Work changes, too. Before, a clerk in a food store typed in the price of each thing. In 1974, the first store got a scanner. Now a light reads the lines on the milk. Beep! No more typing. But if the scanner is off, all have to wait.",
+      "sources": ["scan"]
+    },
+    {
+      "id": "clerk",
+      "type": "check",
+      "title": "What changed at work?",
+      "item": {
+        "id": "clerk-work",
+        "type": "choice",
+        "skills": ["computing.design.before-after"],
+        "prompt": "How did the scanner change the work of the clerk?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The clerk now makes the milk.",
+            "feedback": "The clerk still helps you to pay."
+          },
+          {
+            "id": "b",
+            "text": "The clerk does not type each price."
+          },
+          {
+            "id": "c",
+            "text": "The clerk has to type more now.",
+            "feedback": "Who reads the price now?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the clerk do before?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before, the clerk typed each price. After, the scanner reads it.",
+        "difficulty": -2.1
+      }
     },
     {
       "id": "both",
