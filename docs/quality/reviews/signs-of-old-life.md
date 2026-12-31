@@ -1,7 +1,7 @@
 # Review of Signs of old life
 
 - Verdict: passed
-- Fingerprint: 82db3014b079959b
+- Fingerprint: 0d096b47c4957998
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -40,3 +40,4 @@ Nothing had to be fixed. Three points can wait:
 - 2026-12-29, rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1283](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1283). The first review missed that the right codon in the test task `check-chain-model` was never counted. What changed: the codon is a card now, and it goes on a chart. In code, the right card counted before and after the work on the model, and also after a wrong card was taken off. A wrong card, or a second card beside the right one, did not count. The work on the model alone gives 2 of 3 steps, which is below the floor of its part. The task was played in 3D and flat.
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lesson says that some arch vessels of a chicken lead blood to the lungs and others become large vessels close to the heart. The cited page of Berkeley says that they are rebuilt for breathing with lungs. A paper on arch arteries (PMC10602722) says that the right fourth one becomes the arch of the aorta in birds. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
+- 2026-12-31, [#1705](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1705), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. New steps on the laws of nature in the past, on chromosomes and on joining two sources, and two new questions in the check. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the check were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. The pages of the National Park Service and of MedlinePlus Genetics were opened, and they say what the lessons say. No fault is left.
