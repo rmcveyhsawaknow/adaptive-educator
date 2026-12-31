@@ -6,30 +6,30 @@ Department of education: [New Jersey Department of Education](https://www.nj.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                              | With all courses                   |
-| -------------- | ------ | ---------------------------------- | ---------------------------------- |
-| Math           | K-2    | 44 + 28 of 82, and 7 with a helper | 44 + 28 of 82, and 7 with a helper |
-| Math           | 3-5    | 84 + 31 of 124                     | 84 + 31 of 124                     |
-| Math           | 6-8    | 77 + 52 of 129                     | 77 + 52 of 129                     |
-| Math           | 9-12   | 52 + 108 of 193                    | 52 + 108 of 193                    |
-| English        | K-2    | 34 + 153 of 287                    | 34 + 153 of 287                    |
-| English        | 3-5    | 4 + 24 of 253                      | 4 + 24 of 253                      |
-| English        | 6-8    | 52 + 100 of 211                    | 52 + 100 of 211                    |
-| English        | 9-12   | 28 + 70 of 135                     | 28 + 70 of 135                     |
-| Science        | K-2    | 8 + 24 of 33                       | 8 + 24 of 33                       |
-| Science        | 3-5    | 25 + 20 of 45                      | 25 + 20 of 45                      |
-| Science        | 6-8    | 30 + 29 of 59                      | 30 + 29 of 59                      |
-| Science        | 9-12   | 33 + 35 of 71                      | 33 + 35 of 71                      |
-| Social studies | K-2    | 12 + 29 of 54                      | 12 + 29 of 54                      |
-| Social studies | 3-5    | 10 + 52 of 100                     | 10 + 52 of 100                     |
-| Social studies | 6-8    | 0 + 60 of 109                      | 0 + 60 of 109                      |
-| Social studies | 9-12   | 2 + 190 of 266                     | 2 + 190 of 266                     |
-| Computing      | K-2    | 3 + 15 of 34                       | 3 + 15 of 34                       |
-| Computing      | 3-5    | 7 + 18 of 38                       | 7 + 18 of 38                       |
-| Computing      | 6-8    | 8 + 23 of 47                       | 8 + 23 of 47                       |
-| Computing      | 9-12   | 3 + 27 of 44                       | 3 + 27 of 44                       |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 44 + 28 of 82, and 7 with a helper    | 44 + 28 of 82, and 7 with a helper    |
+| Math           | 3-5    | 84 + 31 of 124                        | 84 + 31 of 124                        |
+| Math           | 6-8    | 99 + 30 of 129                        | 99 + 30 of 129                        |
+| Math           | 9-12   | 53 + 107 of 193                       | 53 + 107 of 193                       |
+| English        | K-2    | 46 + 161 of 287, and 5 with a helper  | 46 + 161 of 287, and 5 with a helper  |
+| English        | 3-5    | 102 + 72 of 253, and 63 with a helper | 102 + 72 of 253, and 63 with a helper |
+| English        | 6-8    | 66 + 71 of 211, and 22 with a helper  | 66 + 71 of 211, and 22 with a helper  |
+| English        | 9-12   | 28 + 70 of 135                        | 28 + 70 of 135                        |
+| Science        | K-2    | 8 + 24 of 33                          | 8 + 24 of 33                          |
+| Science        | 3-5    | 25 + 20 of 45                         | 25 + 20 of 45                         |
+| Science        | 6-8    | 30 + 29 of 59                         | 30 + 29 of 59                         |
+| Science        | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
+| Social studies | K-2    | 12 + 29 of 54                         | 12 + 29 of 54                         |
+| Social studies | 3-5    | 10 + 52 of 100                        | 10 + 52 of 100                        |
+| Social studies | 6-8    | 0 + 60 of 109                         | 0 + 60 of 109                         |
+| Social studies | 9-12   | 2 + 190 of 266                        | 2 + 190 of 266                        |
+| Computing      | K-2    | 3 + 15 of 34                          | 3 + 15 of 34                          |
+| Computing      | 3-5    | 7 + 18 of 38                          | 7 + 18 of 38                          |
+| Computing      | 6-8    | 8 + 23 of 47                          | 8 + 23 of 47                          |
+| Computing      | 9-12   | 3 + 27 of 44                          | 3 + 27 of 44                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 26 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
 

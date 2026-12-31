@@ -6,29 +6,29 @@ Department of education: [Indiana Department of Education](https://www.in.gov/do
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                              | With all courses                   |
-| -------------- | ------ | ---------------------------------- | ---------------------------------- |
-| Math           | K-2    | 16 + 24 of 50, and 3 with a helper | 16 + 24 of 50, and 3 with a helper |
-| Math           | 3-5    | 31 + 41 of 72                      | 31 + 41 of 72                      |
-| Math           | 6-8    | 29 + 36 of 69                      | 29 + 36 of 69                      |
-| Math           | 9-12   | 33 + 181 of 331                    | 33 + 181 of 331                    |
-| English        | K-2    | 6 + 55 of 89                       | 6 + 55 of 89                       |
-| English        | 3-5    | 0 + 10 of 94                       | 0 + 10 of 94                       |
-| English        | 6-8    | 16 + 36 of 82                      | 16 + 36 of 82                      |
-| English        | 9-12   | 12 + 26 of 55                      | 12 + 26 of 55                      |
-| Science        | K-2    | 8 + 24 of 33                       | 8 + 24 of 33                       |
-| Science        | 3-5    | 25 + 20 of 45                      | 25 + 20 of 45                      |
-| Science        | 6-8    | 30 + 29 of 59                      | 30 + 29 of 59                      |
-| Science        | 9-12   | 41 + 73 of 200                     | 41 + 73 of 200                     |
-| Social studies | K-2    | 12 + 29 of 73                      | 12 + 29 of 73                      |
-| Social studies | 3-5    | 7 + 60 of 141                      | 7 + 60 of 141                      |
-| Social studies | 6-8    | 10 + 65 of 175                     | 10 + 65 of 175                     |
-| Social studies | 9-12   | 21 + 128 of 676                    | 21 + 128 of 676                    |
-| Computing      | K-2    | 4 + 6 of 17                        | 4 + 6 of 17                        |
-| Computing      | 3-5    | 8 + 11 of 19                       | 8 + 11 of 19                       |
-| Computing      | 6-8    | 7 + 8 of 20                        | 7 + 8 of 20                        |
+| Subject        | Grades | Today                               | With all courses                    |
+| -------------- | ------ | ----------------------------------- | ----------------------------------- |
+| Math           | K-2    | 16 + 24 of 50, and 3 with a helper  | 16 + 24 of 50, and 3 with a helper  |
+| Math           | 3-5    | 31 + 41 of 72                       | 31 + 41 of 72                       |
+| Math           | 6-8    | 32 + 34 of 69                       | 32 + 34 of 69                       |
+| Math           | 9-12   | 32 + 182 of 331                     | 32 + 182 of 331                     |
+| English        | K-2    | 8 + 55 of 89, and 1 with a helper   | 8 + 55 of 89, and 1 with a helper   |
+| English        | 3-5    | 28 + 39 of 94, and 21 with a helper | 28 + 39 of 94, and 21 with a helper |
+| English        | 6-8    | 23 + 22 of 82, and 11 with a helper | 23 + 22 of 82, and 11 with a helper |
+| English        | 9-12   | 12 + 26 of 55                       | 12 + 26 of 55                       |
+| Science        | K-2    | 8 + 24 of 33                        | 8 + 24 of 33                        |
+| Science        | 3-5    | 25 + 20 of 45                       | 25 + 20 of 45                       |
+| Science        | 6-8    | 30 + 29 of 59                       | 30 + 29 of 59                       |
+| Science        | 9-12   | 41 + 73 of 200                      | 41 + 73 of 200                      |
+| Social studies | K-2    | 12 + 29 of 73                       | 12 + 29 of 73                       |
+| Social studies | 3-5    | 7 + 60 of 141                       | 7 + 60 of 141                       |
+| Social studies | 6-8    | 12 + 63 of 175                      | 12 + 63 of 175                      |
+| Social studies | 9-12   | 21 + 128 of 676                     | 21 + 128 of 676                     |
+| Computing      | K-2    | 4 + 6 of 17                         | 4 + 6 of 17                         |
+| Computing      | 3-5    | 8 + 11 of 19                        | 8 + 11 of 19                        |
+| Computing      | 6-8    | 7 + 8 of 20                         | 7 + 8 of 20                         |
 
 Not compared: Arts and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of Indiana. What they found stands in the result of each course.
 

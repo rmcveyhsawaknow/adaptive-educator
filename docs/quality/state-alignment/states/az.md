@@ -6,22 +6,22 @@ Department of education: [Arizona Department of Education](https://www.azed.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                              | With all courses                   |
-| -------------- | ------ | ---------------------------------- | ---------------------------------- |
-| Math           | K-2    | 43 + 30 of 79, and 6 with a helper | 43 + 30 of 79, and 6 with a helper |
-| Math           | 3-5    | 88 + 34 of 122                     | 88 + 34 of 122                     |
-| Math           | 6-8    | 78 + 50 of 129                     | 78 + 50 of 129                     |
-| Math           | 9-12   | 62 + 148 of 282                    | 62 + 148 of 282                    |
-| English        | K-2    | 44 + 132 of 292                    | 44 + 132 of 292                    |
-| English        | 3-5    | 2 + 19 of 286                      | 2 + 19 of 286                      |
-| English        | 6-8    | 71 + 81 of 232                     | 71 + 81 of 232                     |
-| English        | 9-12   | 34 + 56 of 149                     | 34 + 56 of 149                     |
-| Social studies | K-2    | 27 + 40 of 87                      | 27 + 40 of 87                      |
-| Social studies | 3-5    | 23 + 52 of 87                      | 23 + 52 of 87                      |
-| Social studies | 6-8    | 46 + 77 of 159                     | 46 + 77 of 159                     |
-| Social studies | 9-12   | 16 + 47 of 94                      | 16 + 47 of 94                      |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 43 + 30 of 79, and 6 with a helper    | 43 + 30 of 79, and 6 with a helper    |
+| Math           | 3-5    | 88 + 34 of 122                        | 88 + 34 of 122                        |
+| Math           | 6-8    | 98 + 30 of 129                        | 98 + 30 of 129                        |
+| Math           | 9-12   | 63 + 147 of 282                       | 63 + 147 of 282                       |
+| English        | K-2    | 60 + 132 of 292, and 2 with a helper  | 60 + 132 of 292, and 2 with a helper  |
+| English        | 3-5    | 138 + 31 of 286, and 72 with a helper | 138 + 31 of 286, and 72 with a helper |
+| English        | 6-8    | 86 + 43 of 232, and 32 with a helper  | 86 + 43 of 232, and 32 with a helper  |
+| English        | 9-12   | 34 + 56 of 149                        | 34 + 56 of 149                        |
+| Social studies | K-2    | 27 + 40 of 87                         | 27 + 40 of 87                         |
+| Social studies | 3-5    | 23 + 52 of 87                         | 23 + 52 of 87                         |
+| Social studies | 6-8    | 47 + 76 of 159                        | 47 + 76 of 159                        |
+| Social studies | 9-12   | 16 + 47 of 94                         | 16 + 47 of 94                         |
 
 Not compared: Science, Arts, Computing and Career and technical education. No course was compared with a test of Arizona itself.
 
