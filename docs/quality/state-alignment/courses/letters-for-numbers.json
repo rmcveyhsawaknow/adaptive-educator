@@ -1,34 +1,42 @@
 {
   "course": "letters-for-numbers",
-  "fingerprint": "28a5298cf4c19082",
+  "fingerprint": "2f35f3bd8edd6729",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     }
   ],
   "ratings": [
     {
       "question": "S1",
-      "rating": 3,
+      "rating": 1,
       "evidence": [
+        {
+          "place": "labs/garden-shop#count",
+          "note": "The lab is wrong at the level independent. The goal never asks how many tiles the patio for x = 5 needs, but the lab waits for 28. The right answer 9, checked as the goal says, is refused."
+        },
+        {
+          "place": "labs/garden-shop#greatest",
+          "note": "After that refusal, 11 columns do not help either. The lab goes on only when 28 is set, and then 9 again. The words on the screen are about the first patio, and the learner is thinking of the second."
+        },
         {
           "place": "labs/garden-shop#build-it",
           "note": "Played at independent: 11 rows of 11 tiles no longer end the lab. It names the number of rows, and ends with 4 rows of 11."
@@ -50,7 +58,7 @@
           "note": "The new answers are right, such as 0.9 × 1.1p = 0.99p."
         }
       ],
-      "improve": "Nothing has to be corrected."
+      "improve": "Ask for the number of tiles in the goal: “First, build it for x = 5. How many tiles are that in all? Show it on the number line, and press Check.” Or take the step out."
     },
     {
       "question": "S2",
@@ -184,7 +192,7 @@
     },
     {
       "question": "T4",
-      "rating": 2,
+      "rating": 1,
       "evidence": [
         {
           "place": "labs/garden-shop#right-ones",
@@ -204,10 +212,14 @@
         },
         {
           "place": "labs/garden-shop#build-it",
-          "note": "Played with only the goal: after the answer 9 the learner has done all that the goal names, but the lab still waits for 11 columns on the patio. Check then gives a hint about the row and counts a try."
+          "note": "The goal now names the last job, her patio with the new number of columns. Played with only the goal: it counts, and the lab ends."
+        },
+        {
+          "place": "labs/garden-shop#count",
+          "note": "Played with only the goal: between the first patio and the greatest x, the lab waits for the 28 tiles of the first patio, which the goal never asks for. The right answer 9 is refused with a reply about another question, and with 9 and her finished patio the lab still does not end. This decides the rating."
         }
       ],
-      "improve": "Name the last building job of the patio in the goal. Let the learner choose the first move on the second balance and say why it is allowed."
+      "improve": "Ask in the goal for the number of tiles of the first patio, too. Let the learner choose the first move on the second balance and say why it is allowed."
     },
     {
       "question": "T5",
@@ -770,11 +782,18 @@
   ],
   "mistakes": [
     {
+      "role": "subject",
+      "place": "labs/garden-shop#count",
+      "what": "At the level independent, the lab refuses the right answer for the customer’s patio, because it waits for a number that the goal does not ask for.",
+      "evidence": "Played in code by the goal alone: 4 rows and 7 columns, then 9 on the number line and Check, as part 3 says. The answer is “Multiply the 4 by all tiles of a row, also by the 2 with a pattern”, and the lab stays at 13 of 16 steps. Setting 11 columns changes nothing. Only 28 (4 × 7) opens the way, and this question stands only in the step. The learner can bring the steps back.",
+      "serious": "fix first"
+    },
+    {
       "role": "teacher",
-      "place": "labs/garden-shop#build-it",
-      "what": "The goal does not name the last job of the lab.",
-      "evidence": "Played at the level independent: the goal asks for the greatest x and for the answer on the number line. After 9 is right, the lab does not end. It waits for a patio with 11 columns, which only the hidden step asks for. A press on Check counts a wrong try.",
-      "serious": "can wait"
+      "place": "labs/garden-shop#count",
+      "what": "The goal does not ask for the number of tiles of the first patio, but the lab waits for it.",
+      "evidence": "Played at the level independent, from the goal: 4 rows and 7 columns, then 9 on the number line and Check. The lab says “Multiply the 4 by all tiles of a row” and counts a wrong try, although 9 is the right answer to the question in the goal. With 9 on the line and 11 columns on the patio, all that the goal asks for is there, and the lab still does not end. It goes on only after 28 was set, or the learner has to open the steps to find out.",
+      "serious": "fix first"
     }
   ],
   "disagreements": [
@@ -784,5 +803,5 @@
       "ended": "The teacher played other orders, saw the same, and changed T4 from 2 to 1."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465"]
 }

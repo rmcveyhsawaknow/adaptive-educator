@@ -1,6 +1,6 @@
 {
   "course": "plan-and-wire-a-room",
-  "fingerprint": "544f69e42675ccc8",
+  "fingerprint": "13cdc859f48efa5e",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,11 +27,15 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 2,
+      "rating": 1,
       "evidence": [
         {
+          "place": "assessments/room-check#prove-dead",
+          "note": "What makes it a 1, found now and not new: the task gives full points when the board is tested before the lock is on, and not after it. The lab refuses this order."
+        },
+        {
           "place": "assessments/room-check#meter-again",
-          "note": "What keeps it from a 3: who leaves out the test of the meter after the first zero reads at the end that the last test is missing, although it was done."
+          "note": "Corrected and played: when the test after the first zero is left out, only this step is lost, with true words."
         },
         {
           "place": "assessments/room-check#meter-last",
@@ -82,7 +86,7 @@
           "note": "The new step is right: 8,000 hours at 40 hours a week are 200 weeks, about 4 years. The Texas page could not be opened here; the hours, the master electrician and the test fit what I know."
         }
       ],
-      "improve": "Let meter-again count only while the left outlet is not wired yet, so that the test that was left out is the one that is named."
+      "improve": "Add a caution as in the course “Electrical work after the first circuit”: the zero counts only while the lock is on."
     },
     {
       "question": "S2",
@@ -202,6 +206,14 @@
         {
           "place": "labs/power-for-a-room#window-ground",
           "note": "Played with the ground off and on silver. The lab now stops, names the two likely faults and says to switch off, lock and test before the repair."
+        },
+        {
+          "place": "assessments/room-check#meter-again",
+          "note": "Played: who leaves out the second meter test and does it only after the wiring loses just this step. The feedback now says when the test belongs, and no longer only what the meter should show."
+        },
+        {
+          "place": "assessments/room-check#prove-dead",
+          "note": "Played: a board that is tested before the lock is on gets no answer at all in the task, although this is a likely and dangerous mix-up."
         }
       ],
       "improve": "Say in the feedback what each wrong screw would do, as the labs of “Wire a light” do."
@@ -233,6 +245,10 @@
         {
           "place": "labs/power-for-a-room#last-meter",
           "note": "Played: after a new zero the meter has to be tried once more, and the lab says so."
+        },
+        {
+          "place": "labs/power-for-a-room#prove-dead",
+          "note": "Played: tests made before the lock do not count here. The wiring is refused until all three are done again, but the refusal says only that something else comes first. The task in the check lets the same order pass."
         }
       ],
       "improve": "After any rewiring, ask for the test with power again. Let the learner decide more from the plan."
@@ -382,9 +398,13 @@
         {
           "place": "assessments/room-check#no-lock-1",
           "note": "New: taking an outlet off the board without the lock is stopped and decides. Played in code, nobody passes after that, and with the lock on it costs nothing."
+        },
+        {
+          "place": "assessments/room-check#meter-again",
+          "note": "New: the test of the meter after the first zero counts only before the hot wire of the left outlet is set. Played in code, a later one costs one of 23 steps. If the right outlet is wired first, a late test still counts."
         }
       ],
-      "improve": "Give devices a floor that the task alone does not reach, and raise the floor for cables above the 3 points of the breaker model."
+      "improve": "Raise the floor for cables to 0.45, above what the breaker model gives alone, and give devices a floor that the task alone does not reach."
     }
   ],
   "coverage": [
@@ -517,9 +537,23 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "assessments/room-check#meter-again",
-      "what": "When the test of the meter after the first zero is left out, the check says that the last one is missing.",
-      "evidence": "Played: all steps right, only meter-again left out: 22 of 23. The test at the very end counts for meter-again, and meter-last is shown as “Not yet” with “Test the meter last, with the breaker off”, which the learner did. Tried in code: with “the left outlet has no wire yet” as a “given” of meter-again, right play gives 23 of 23, and the right step is named. The step is not critical, and the advice itself is true.",
+      "place": "assessments/room-check#prove-dead",
+      "what": "The task gives full points for testing the board before the lock is on.",
+      "evidence": "Played: meter, board and meter again tested first, then the lock laid on, and no test after it: full points and no word. The lessons, the labs and 29 CFR 1910.333 (b)(2) lock first and test then. A zero before the lock does not hold, because somebody could switch on in between. Result: 23 of 23. Level: the safety test after locking is missing, the task does not stop the work on the wires, and somebody who copies this relies on a zero from before the lock.",
+      "serious": "stops release"
+    },
+    {
+      "role": "teacher",
+      "place": "assessments/room-check#prove-dead",
+      "what": "The task gives full points when the board is tested dead before the lock is on, with no test after it.",
+      "evidence": "Played: glasses, meter, board, meter, then the lock, then all the wiring. 23 of 23, no stop and no word. US workplace rules (OSHA 1910.333) and the lesson put the lock before the test: until the lock is on, somebody can switch the breaker on again. The learner never hears of it, so the check confirms work without a valid test. That is a missing safety step. The labs of this course do hold the learner back until the tests are done again under the lock.",
+      "serious": "stops release"
+    },
+    {
+      "role": "tests",
+      "place": "assessments/room-check#check-model-task",
+      "what": "The check can be passed with every question on cables and breakers wrong.",
+      "evidence": "The model of the breaker gives 3 of the 7 points of this part, a share of 0.43, and the floor is 0.3. With all four questions wrong and the rest right, 28 of 32 points remain (88 percent) and every floor is reached. The size of the breaker for a wire can then be unknown.",
       "serious": "can wait"
     }
   ],
@@ -542,6 +576,6 @@
   ],
   "issues": [
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1422"
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465"
   ]
 }
