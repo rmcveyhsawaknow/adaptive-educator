@@ -1,7 +1,7 @@
 # Review of My place and how it changes
 
 - Verdict: passed
-- Fingerprint: 6dff331e49f1ea4f
+- Fingerprint: 1f68d565e459b1c2
 - Reviewed: 2026-12-31
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -18,7 +18,7 @@
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner. Wrong moves were tried in every lab
 - [x] The whole course was finished in 3D. The study model `city-street` has its own [review](models/city-street.md)
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
-- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. The two photos are from The Metropolitan Museum of Art, in the public domain. All other pictures are our own
 
 ## Found and fixed
 
@@ -41,3 +41,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `place-and-move`, things go to small lands and places. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and at the size of a phone, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lesson on the key says that a symbol is a sign, and one question tells the key aloud. Another question asks what you draw from above. One step of the lab `place-and-move` was reworded, and each of its things was put on every wrong place in code. The task on the street counts 1 point. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31: deepened in [#1670](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1670) for [#1548](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1548), so that each state standard is taught, practiced and tested. New are lessons on photos and graphs, a home in the cold, two places, how ideas travel, and ways to go, the lab `graph-map-and-kite`, a second test in which the child makes a map, and a lesson for a helper. Every new and changed part was read, every answer was worked out again, and every new picture was looked at at phone size. The new and changed activities were played in 3D and in flat view with the keyboard on a desktop. Two points were mended first: three test questions that repeated a lesson, and cards in a wrong place that were not noticed at the end of the lab. The helper task was read on a phone screen. No helper has tried it with a child yet. No safety sentence is new or changed.
+- 2026-12-31: changed in [#1731](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1731) after the evaluation of the deepened courses. New are the lesson `a-real-photo` with a map and a real photo, `find-out-about-your-place` for a helper, a graph that the child makes in the test, and four more test questions. The two old photos are from The Metropolitan Museum of Art. Its pages say that they are in the public domain, and they are listed in `THIRD-PARTY-NOTICES.md`. Every change was read, every answer was worked out again, and every new picture was looked at. The changed activities, apart from the lesson for a helper, were played in 3D and in flat view with the keyboard on a desktop. Mended first: a sentence on the colors of a globe that its source does not say, and ten minutes at the window in a task of 14. The helper task was read on a phone screen. No helper has tried it with a child yet. No safety sentence is new or changed.
