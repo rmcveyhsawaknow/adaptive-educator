@@ -5,7 +5,7 @@
   "summary": "You factor with complex numbers, and count the zeros of a polynomial.",
   "skills": ["math.numbers.complex-numbers"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -173,6 +173,40 @@
       "type": "text",
       "title": "How many zeros are there?",
       "body": "The **fundamental theorem of algebra** says: over the complex numbers, every polynomial of degree 1 or more has at least one zero. Take out its factor, and the rest has a zero again. So a polynomial of degree n has exactly n zeros, when you count one that comes twice as two."
+    },
+    {
+      "id": "try-any-degree",
+      "type": "check",
+      "title": "For any degree",
+      "item": {
+        "id": "degree-seven",
+        "type": "numeric",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "How many zeros does $2x^7 - 5x^3 + x - 9$ have among the complex numbers? Count a zero as often as its factor appears.",
+        "answer": 7,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "This is the number of terms."
+          },
+          {
+            "answer": 2,
+            "feedback": "This is the number in front. Look at the highest power."
+          },
+          {
+            "answer": 3,
+            "feedback": "Look for the *highest* power."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is the degree?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The degree is 7. So there are 7 zeros, though nobody can read them from the rule.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "quadratic",

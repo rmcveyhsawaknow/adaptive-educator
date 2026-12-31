@@ -5,7 +5,7 @@
   "summary": "Decide if two events are independent.",
   "skills": ["math.data.events"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -64,6 +64,42 @@
       "problem": "60% of the visitors of a museum are adults. 30% of all visitors buy a drink. 18% are adults **and** buy a drink. Is it independent?",
       "work": ["Product: 0.60 × 0.30 = 0.18.", "The count says 18%, too."],
       "answer": "Yes. Adults buy drinks as often as children do: 18 of 60 is 30%, the same as for all visitors."
+    },
+    {
+      "id": "try-product",
+      "type": "check",
+      "title": "Decide with the product",
+      "item": {
+        "id": "product-decides",
+        "type": "choice",
+        "skills": ["math.data.events"],
+        "prompt": "Of all students, 40% play an instrument and 30% do a sport. 18% do both. Are “plays an instrument” and “does a sport” independent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, because 18% is less than 30% and less than 40%.",
+            "feedback": "“And” is never larger than its parts. Compare with the product."
+          },
+          {
+            "id": "b",
+            "text": "Yes, because some students do both.",
+            "feedback": "Independent does not mean that both can happen."
+          },
+          {
+            "id": "c",
+            "text": "No, because 0.4 × 0.3 is 0.12, and not 0.18."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What would the share of “both” be if they were independent?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Independent events would give 12%. In fact, 18% do both. So those who play an instrument do a sport more often than others.",
+        "difficulty": 2.2
+      }
     },
     {
       "id": "depends",
