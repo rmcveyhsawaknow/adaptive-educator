@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "weigh-check",
-  "minutes": 22,
+  "minutes": 25,
   "title": "Show what you can do",
-  "summary": "Fifteen questions on evidence, on texts that disagree, on sources and on discussions. They show if you know good moves. Only a real talk shows how you use them.",
+  "summary": "Seventeen questions on evidence, on texts that disagree, on sources and on discussions. They show if you know good moves. Only a real talk shows how you use them.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -396,6 +396,42 @@
       "difficulty": 0.45
     },
     {
+      "id": "check-join",
+      "type": "choice",
+      "skills": ["ela.speaking.discuss-evidence"],
+      "prompt": "A class plans a fair. Ida says: “Last year, the line for food was much too long.” Paul says: “The older students have nothing to do at noon.” Which sentence **builds on both** ideas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Could the older students open a second food stand at noon?”"
+        },
+        {
+          "id": "b",
+          "text": "“The line was long because everyone wanted the soup.”",
+          "feedback": "That explains Ida’s point. What about Paul’s?"
+        },
+        {
+          "id": "c",
+          "text": "“Both of these are good points, and we should write them down.”",
+          "feedback": "That keeps them. What new idea do they make together?"
+        },
+        {
+          "id": "d",
+          "text": "“The older students should do their homework at noon, then.”",
+          "feedback": "That answers Paul. Does it help with the line?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "One names a problem. The other names people with time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It uses the time of the older students to make the line shorter.",
+      "difficulty": 1
+    },
+    {
       "id": "check-steer",
       "type": "choice",
       "skills": ["ela.speaking.discuss-evidence"],
@@ -429,6 +465,37 @@
         }
       ],
       "explanation": "It takes the others seriously and brings the group back to its question.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-rules",
+      "type": "choice",
+      "skills": ["ela.speaking.discuss-evidence"],
+      "prompt": "Your group has agreed: “Nobody speaks twice before all have spoken once.” You have just spoken, and you have another good idea. Sam and Ana have said nothing yet. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Say it at once, since a good idea is more important than a rule.",
+          "feedback": "You all agreed on the rule. What would happen if each one did that?"
+        },
+        {
+          "id": "b",
+          "text": "Write it down, and ask Sam and Ana what they think."
+        },
+        {
+          "id": "c",
+          "text": "Give up on the idea, since your turn is over for today.",
+          "feedback": "Your turn comes again. How can you keep the idea until then?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How can you keep both the rule and the idea?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You keep the rule, the others get their turn, and your idea is not lost.",
       "difficulty": 0.95
     },
     {
