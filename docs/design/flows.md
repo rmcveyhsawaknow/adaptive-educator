@@ -150,6 +150,7 @@ Route: `plan`. The home of a returning learner. It shows a small number of items
 - Adults say how long they have. From grade 6 up, any item can be swapped, and the rest of the week is one tap away.
 - Before there is a plan, Today leads to the placement check, or makes a plan from the grade.
 - When the plan changes by itself, it says so and offers to put it back. A baseline item that is put back returns later.
+- Below the plan stand up to six labs to try, three for K-2, each with its picture and reason (#1512). They are never labs of the plan that is on the page. They arrive a moment later, a lab opened from there leads back to Today, and "See all labs" opens the Labs page. They are there too before the first plan and after the last activity.
 
 ![Plan wireframes by age band](wireframes/06-plan.png)
 
@@ -352,12 +353,13 @@ The figures for civil engineers come from the [US Bureau of Labor Statistics](ht
 
 Route: `labs`, a tab of its own in every band (#1400). It lets a learner go straight to hands-on work and find out what they like and do well.
 
-- **The order** is the way back to a lab that was hard, then "Labs for you", then all labs, sorted and searched like the courses.
-- **Each lab is a card** with a picture of its room, its title, minutes, grades and what it is about (#1429). The groups are open. Each shows six labs, from every grade in turn, and a button shows the rest. The whole card can be pressed, and a screen reader hears the title as the link. `npm run labs:pictures` takes the pictures from the running app, so what is seen is what opens.
+- **The order** is the way back to a lab that was hard, then "Labs for you", then all labs.
+- **Interests come first** (#1511). The list starts sorted by interest, with one tile for each, its picture and its number of labs. A tile, or the filter "Filter by interest", shows the labs of that interest only. The filter works together with the grades, the sorting and the search, and "All interests" leads back. A lab can belong to several interests.
+- **Each lab is a card** with a picture of its room, its title, minutes, grades and what it is about (#1429). Sorted by subject or industry, the groups are open. Each shows six labs, from every grade in turn, and a button shows the rest. The whole card can be pressed, and a screen reader hears the title as the link. `npm run labs:pictures` takes the pictures from the running app, so what is seen is what opens.
 - **Labs for you** has three labs, each with its reason. A guest sees all labs and a link to set up.
 - **The way back** has up to three steps with reasons. It gets shorter as they are done, and then says that the learner is ready to try again. "Try the lab again" is there from the start, because nothing is locked.
 - **At the end of a lab** the result page shows labs to try next, or the way back. They stand below the buttons, because they arrive a moment later and must not move them. A status line tells screen readers. A lab opened from here leads back here.
-- **Kindergarten to grade 2** see their three labs and the groups of their own grades. "Show more" brings the switches and the search. The listen button reads the suggestions aloud.
+- **Kindergarten to grade 2** see their three labs and the tiles of their own grades. "Show more" brings the switches and the search. The listen button reads the suggestions aloud.
 - **Words to keep:** "not there yet" and "a way to get there". Never "failed" or "weak".
 
 ### 17. Standards and alignment
@@ -546,6 +548,8 @@ The owner asked for a specific view of the labs (#1400).
 1. **Grade first, then subject, industry or interest, in closed groups, with a search.** Each choice is one tap, and the page stays short however many courses there are.
 2. One list with many filters at once. It is exact, but it is hard to use on a phone and easy to filter down to nothing.
 3. A page for each grade. It is simple, but industries and interests cross the grades.
+
+The owner later asked for less at once on the Labs page (#1511). It starts with a tile for each interest and has a filter for one interest. Courses keep choice 1.
 
 ## Notes for other teams
 

@@ -364,6 +364,8 @@ const responseSchema = z.discriminatedUnion('type', [
     unsafe: z.optional(idList),
     dangers: z.optional(idList),
     missing: z.optional(z.record(id, count)),
+    stoppedBy: z.optional(z.record(id, id)),
+    undone: z.optional(idList),
   }),
 ]) satisfies z.ZodMiniType<Response>
 const response = z.optional(responseSchema)
