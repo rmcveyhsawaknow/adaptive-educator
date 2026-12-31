@@ -1,37 +1,45 @@
 {
   "course": "cut-and-choose-metals",
-  "fingerprint": "6c26526307622191",
+  "fingerprint": "3615fb469cc369fc",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     }
   ],
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "assessments/cut-and-choose-check#t-cut",
-          "note": "Not changed. The task refuses a right order. Played again: who lets go of the lever and then looks at the clean cut loses t-cut, and reads that the jet did not cut or that nobody looked. Both are untrue. The same happens with the trigger at t-pull (#1483)."
+          "note": "Fixed. Played: who lets go of the lever or the trigger and then looks at the clean cut now gets all 42 steps. Without a cut, t-cut and t-look are lost, and the new feedback is true."
+        },
+        {
+          "place": "assessments/cut-and-choose-check#t-look",
+          "note": "Fixed. Played: a look that comes only after the bottles are closed loses this step, and the review now says that the acetylene is closed already. A ragged cut or no look gets a true text, too."
+        },
+        {
+          "place": "labs/one-cut-with-gas-one-with-air#oxygen-loose-end",
+          "note": "Misleading in 3D: the needles drop to 0 as soon as a bottle is closed, while the settings and the lesson say that the pressure is still there."
         },
         {
           "place": "labs/one-cut-with-gas-one-with-air#loose",
@@ -58,7 +66,7 @@
           "note": "The order is right: close the bottles, empty the hoses, tighten, loosen both screws, open, set, test again."
         }
       ],
-      "improve": "Let t-cut and t-pull count once the cut was made, also when lever or trigger are released before the look."
+      "improve": "Let the needles of the gauges stay at the pressure until the screw is loosened."
     },
     {
       "question": "S2",
@@ -193,18 +201,18 @@
         },
         {
           "place": "assessments/cut-and-choose-check#t-cut",
-          "note": "Played again: who lets go of the lever and then looks at the cut reads that nobody looked at it after the cut. That is not true, and letting go first is what a careful person does (#1483)."
+          "note": "Fixed. Played: who lets go of the lever or the trigger and then looks at a clean cut gets all 42 steps. “The jet of oxygen did not cut” now comes only when nobody pressed the lever."
         },
         {
           "place": "assessments/cut-and-choose-check#t-look",
-          "note": "Who looks at the cut only after shutting the gas down now reads just that. Before, the flame was blamed."
+          "note": "Played: a ragged cut, or no look at all, now gets “The cut is not clean, or nobody looked at it”. A look after the gas is shut down gets its own sentence."
         }
       ],
-      "improve": "Let the cut count when the lever is let go before the look. Answer the wrong order of the leak repair by name."
+      "improve": "Answer the wrong order of the leak repair by name."
     },
     {
       "question": "T4",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/one-cut-with-gas-one-with-air#closed",
@@ -240,10 +248,14 @@
         },
         {
           "place": "labs/one-cut-with-gas-one-with-air#cut",
-          "note": "Played with only the goal and without pressing the check button after the lever: a clean cut, lever let go, then a close look. The step stays open, and Check my work says \"No oxygen shoots out yet.\" The plasma cut does the same. The lab refuses a right order, so by the rule of the guide this is a 1 (#1483). The rest of the lab is real practice."
+          "note": "Fixed. Played guided and with only the goal, with and without the check button: a clean cut, lever let go, then a close look goes on with full points. The same with the plasma cutter. After a ragged cut the look says so, and a second, clean cut counts. An arc that still burns at the end keeps the lab open."
+        },
+        {
+          "place": "labs/one-cut-with-gas-one-with-air#out",
+          "note": "Played again: a flame that is put out by closing both bottles still counts as put out at the torch. Together with the one loose screw at the second opening, this is why it is no 3."
         }
       ],
-      "improve": "Count the cut when the lever was let go before the look. After the second opening, ask for both loose screws again. Ask for the flame to go out at the torch, and not at the bottles."
+      "improve": "After the second opening, ask for both loose screws again. Ask for the flame to go out at the torch, and not at the bottles."
     },
     {
       "question": "T5",
@@ -373,7 +385,7 @@
         },
         {
           "place": "assessments/cut-and-choose-check#check-cut-task",
-          "note": "Played in code: the right way gives all 42 steps, with the screws loosened before or after the bottles are closed, and also after a bad first cut that is put right. An open bottle at the plasma cutter or its arc still fails the check."
+          "note": "Played in code: the right way gives all 42 steps, with the screws loosened before or after the bottles are closed, and also when the lever and the trigger are let go before the look at the cut. An open bottle at the plasma cutter or its arc still fails the check."
         },
         {
           "place": "assessments/cut-and-choose-check#check-cut-task",
@@ -514,31 +526,10 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "assessments/cut-and-choose-check#t-cut",
-      "what": "The practical task takes a step away from a learner who releases the lever or the trigger before looking at the cut, and gives an untrue reason.",
-      "evidence": "Known gap in the app (#1483), still there. Played again, all else right: lever pressed, lever released, look at the clean cut: 41 of 42, t-cut lost with “The jet of oxygen did not cut, or nobody looked at the cut after it”. Trigger pressed, released, look: t-pull lost with “The arc did not start”. The goal asks for no order here, letting go first is the safer habit, and the lab accepts it. In addition, a clean cut that is looked at only after the bottles are closed gets “The cut is not clean” at t-look, because the review shows only the feedback of the step and not that of its “given”.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
       "place": "labs/one-cut-with-gas-one-with-air#oxygen-loose-end",
       "what": "The gauges in the 3D room fall to zero as soon as a bottle is closed, while the setting still shows the pressure.",
       "evidence": "In the code of the room the needle shows the pressure only while the valve is open. After closing, the settings still say 30 and 3 psi. The goal says that a screw is loose at 0, so the needle tells the learner that it is loose already. The lesson “Burn a cut”, question go-home, says that these gauges still show 30 and 3 with closed bottles.",
       "serious": "can wait"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/cut-and-choose-check#t-cut",
-      "what": "The task refuses a right and careful order: let go first, then look at the cut.",
-      "evidence": "Played again (#1483): cut, let go of the lever, look closely at a clean cut. t-look counts, but t-cut is lost, and its feedback says \"The jet of oxygen did not cut, or nobody looked at the cut after it.\" Both are untrue. The same with the plasma cutter: trigger released, then a look, loses t-pull with \"The arc did not start.\" Both together give 40 of 42. The goal says only to cut and then look closely. The feedback of the task is shown at the end.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/one-cut-with-gas-one-with-air#cut",
-      "what": "On your own, the lab does not count a clean cut when the lever is let go before the look.",
-      "evidence": "Played again with only the goal (#1483): lever pressed, lever released, close look, then Check my work. The room says that the last cut is narrow and clean, but the lab answers \"No oxygen shoots out yet.\" and stays at this step. It goes on only when the learner cuts again and looks, or presses Check, with the lever still down. The plasma cut does the same with \"The arc did not start.\"",
-      "serious": "fix first"
     },
     {
       "role": "teacher",

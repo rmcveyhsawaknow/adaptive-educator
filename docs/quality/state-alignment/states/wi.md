@@ -1,6 +1,6 @@
 # Wisconsin
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Wisconsin. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Wisconsin. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Wisconsin Department of Public Instruction](https://dpi.wi.gov/), checked 2026-12-28.
 

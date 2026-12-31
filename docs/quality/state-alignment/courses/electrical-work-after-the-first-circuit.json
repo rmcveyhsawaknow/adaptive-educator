@@ -1,27 +1,27 @@
 {
   "course": "electrical-work-after-the-first-circuit",
-  "fingerprint": "24696dd1b482ab0c",
+  "fingerprint": "357403f1eaf86b4d",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     }
   ],
   "ratings": [
@@ -30,8 +30,16 @@
       "rating": 1,
       "evidence": [
         {
+          "place": "labs/the-breaker-that-will-not-stay-on#first-dead",
+          "note": "What makes it a 1, found now and not new: when the lock is taken off after the zero and put on again, the old zero still counts in every round, and the lab passes with full marks."
+        },
+        {
+          "place": "assessments/panel-check#t-dead",
+          "note": "The same in the practical task: the work goes on with a zero from before the lock was put on again, and earns 21 of 21."
+        },
+        {
           "place": "labs/the-breaker-that-will-not-stay-on#second-dead",
-          "note": "What makes it a 1, found now and not new: in the second and third round, a wire can be moved after a test from before the lock. The first round and the practical task stop this."
+          "note": "Corrected and played in all three rounds, guided and independent: tests from before the lock no longer count, and moving a wire or tightening is stopped until the board is tested under the lock. No right order was stopped as a danger."
         },
         {
           "place": "assessments/panel-check#t-dead-two",
@@ -62,7 +70,7 @@
           "note": "Lock, meter, all three pairs, meter again fits 29 CFR 1910.333(b)(2)(iv). All sums and wrong options in lessons and check were worked out, with no wrong key."
         }
       ],
-      "improve": "Add a stop for a test without the lock to rounds two and three of the lab, as in the practical task. Let t-dead-two and t-tight-two count only for the second round, or let their feedback also name the first round."
+      "improve": "Add “lock” beside “panel” in `until` of the zero test. Tried in code: the relock is then stopped, and the right order still gives full marks. Let t-dead-two and t-tight-two count only for the second round, or let their feedback also name the first round."
     },
     {
       "question": "S2",
@@ -176,7 +184,7 @@
         },
         {
           "place": "labs/the-breaker-that-will-not-stay-on#second-dead",
-          "note": "Played: a repair with no test at all since the breaker was on is stopped. But tests made before the lock count for it in rounds two and three, so the lab accepts an unsafe order. By the rule of the guide this is a 1. The rest is real practice."
+          "note": "Played: a repair on tests that were made before the lock is now stopped in all three rounds, and so is one with no test or with the power on in between. But a lock that was off and on again after the tests is not noticed, so the lab still accepts an unsafe way. By the rule of the guide this is a 1. The rest is real practice."
         },
         {
           "place": "labs/the-breaker-that-will-not-stay-on#power-three",
@@ -187,7 +195,7 @@
           "note": "Played: an outlet that was off and on again without its wires, glasses taken off or a lock taken off too early are noticed, and the words name the wire that is off. The three rounds of making dead, repairing and proving cannot be learned from a text."
         }
       ],
-      "improve": "Stop a test of the board without the lock in all three rounds, as the task does."
+      "improve": "Let the first zero end when the lock comes off, with \"lock\" beside \"panel\" in `until`. Say in the stop that the test counts only when the lock was on first."
     },
     {
       "question": "T5",
@@ -219,6 +227,10 @@
         {
           "place": "assessments/panel-check#check-fault-task",
           "note": "Finding a fault with the power off and proving the repair is done by hand in the lab and again in the check. The check warns a learner who tests the board a second time without a lock on the breaker, or without a new test of the meter."
+        },
+        {
+          "place": "labs/the-breaker-that-will-not-stay-on#second-dead",
+          "note": "In all three rounds a test of the board counts only with the lock on the breaker. Played in code: testing first and locking afterwards is stopped in each round."
         },
         {
           "place": "assessments/panel-check",
@@ -322,9 +334,17 @@
         {
           "place": "assessments/panel-check",
           "note": "The floors are a safety net and no proof. Worked out in code: someone who only guesses on protection, and has the rest right, still passes in about 85 percent of tries, because one or two lucky choices are enough."
+        },
+        {
+          "place": "labs/the-breaker-that-will-not-stay-on#second-dead",
+          "note": "New: in all three rounds of the lab, a zero without the lock no longer counts. Played in code, work after such a test is stopped, and a new test under the lock lets the learner go on with nothing lost. This is what the final asks for as well."
+        },
+        {
+          "place": "assessments/panel-check#t-dead",
+          "note": "In both rounds of the final, taking the lock off and putting it on again after the test, without a new test, still gives all 21 steps and a pass."
         }
       ],
-      "improve": "Ask for two right answers on protection beside the task, and make the last test of the meter in the second round count more than one step."
+      "improve": "Ask for two right answers on protection beside the task, and make the last test of the meter in the second round count more than one step. Let the dead test end when the lock comes off."
     }
   ],
   "coverage": [
@@ -468,9 +488,16 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/the-breaker-that-will-not-stay-on#second-dead",
-      "what": "In rounds two and three, the lab lets the learner move a wire when the board was tested only before the lock went on.",
-      "evidence": "Played, guided and alone, with lock-two and lock-three: meter, board and meter tested first, then the lock, then the wire moved and the screws tightened. Nothing stops this. The lab asks for the tests only afterwards, and then passes with full marks, also for safety. Without any test the same work is stopped. 29 CFR 1910.333 (b)(2) puts the test after the lock. Level: the lab does not stop work before the test that has to follow the lock.",
+      "place": "labs/the-breaker-that-will-not-stay-on#first-dead",
+      "what": "In every round, the lab lets the learner work with a zero from before the lock was put on again.",
+      "evidence": "Played, guided and independent, in rounds one, two and three: lock, three tests, lock off, lock on, and then the wire moved and the screws tightened without a new test. Nothing stops it, and the lab ends with full marks, also for safety. The lab itself says that a zero counts only while the breaker is locked. 29 CFR 1910.333 (b)(1) treats parts without a lock as live, and (b)(2) asks for the lock first and the test after it (read at law.cornell.edu, because osha.gov could not be opened). 1910.147 (f)(1)(v) asks for the whole sequence again when a lock was taken off for a while. Level: the test that has to follow the lock is missing, as in the mistake that was corrected here.",
+      "serious": "stops release"
+    },
+    {
+      "role": "subject",
+      "place": "assessments/panel-check#t-dead",
+      "what": "The task gives full points when the lock was off and on again after the test, and nobody tested anew.",
+      "evidence": "Played: the lock off and on again after the tests of round two, and in another try just before the first tightening. Both give 21 of 21 and no word. 29 CFR 1910.333 (b)(1) treats parts without a lock as live, and (b)(2) asks for the lock first and the test after it (read at law.cornell.edu, because osha.gov could not be opened). 1910.147 (f)(1)(v) asks for the whole sequence again when a lock was taken off for a while.",
       "serious": "stops release"
     },
     {
@@ -482,10 +509,31 @@
     },
     {
       "role": "teacher",
-      "place": "labs/the-breaker-that-will-not-stay-on#second-dead",
-      "what": "In the second and third round, the lab lets the learner repair on a test that was made before the lock.",
-      "evidence": "Played with only the goal: after the trip, the three tests, then the lock, then the white wire moved and the screws tightened. Nothing is refused. The lab asks for the tests only afterwards, and ends with full points for work and safety. The third round takes the repair of the bare wire in the same way. US workplace rules (OSHA 1910.333) and the lesson put the lock before the test: until the lock is on, somebody can switch the breaker on again. The learner never hears that the repair came too early. That is a missing safety step. The first round and the task of the check do stop it.",
+      "place": "labs/the-breaker-that-will-not-stay-on#first-dead",
+      "what": "In all three rounds the lab lets the learner work after the lock was off and on again, with no new test.",
+      "evidence": "Played, guided and independent, in each round: lock, three tests, lock off, lock on, then the wires. The lab ends with full points for work and safety, although its own feedback says that a zero counts only while the breaker is locked. Taking your lock off ends the proof, because someone can switch the breaker on while it is off. OSHA 1910.147(f)(1), on locks that are taken off for a while, asks for the full sequence with its test again (from general knowledge, the OSHA site refused the page today). Few learners will do this, but nothing tells them. A trial with \"lock\" added to `until` of the first zero, beside \"panel\", noticed it and still passed the right order. The trial covered the tasks of “Wire a light” and “Electrical work after the first circuit” and the lab wire-an-outlet.",
       "serious": "stops release"
+    },
+    {
+      "role": "teacher",
+      "place": "assessments/panel-check#t-dead",
+      "what": "The task gives full points when the lock comes off after the tests and goes on again, with no new test.",
+      "evidence": "Played in round 1 and in round 2: 21 of 21, no stop and no word. It is the same gap as in the lab.",
+      "serious": "stops release"
+    },
+    {
+      "role": "teacher",
+      "place": "labs/the-breaker-that-will-not-stay-on#fix-neutral",
+      "what": "A learner who tested before the lock is told that nobody tested the board, and not what was wrong.",
+      "evidence": "Played with only the goal: three tests, lock, then the white wire. The stop is right, but it says “Measure before you put your hands in”, and the learner did measure. The sentence that the lock comes first was added to this stop in the other two courses, but not here. The new words of the test itself show only when the lock was on before. Measuring again does help.",
+      "serious": "can wait"
+    },
+    {
+      "role": "teacher",
+      "place": "labs/the-breaker-that-will-not-stay-on#second-meter",
+      "what": "Someone who works from the goal and tries the meter just before the lock, and not after it, falls behind without a word.",
+      "evidence": "Played, independent, in rounds two and three: meter, lock, board, meter, repair. This is safe, and nothing is refused. But the lab still waits for the board test. After round two it later asks the learner to undo the right bare wire, to see a wrong reading. After round three it does not end and says nothing. With the steps shown it does not happen.",
+      "serious": "can wait"
     },
     {
       "role": "teacher",
@@ -493,8 +541,42 @@
       "what": "Testing the board before the lock in round 1 costs the right test of round 2.",
       "evidence": "Played again: glasses, meter, board without the lock, stop, then the lock and all else right. The result is 20 of 21, and the missing step is “t-dead-two”, although it was done rightly. Its feedback, that there is still voltage on the board, does not fit. The number of points is fair, the place is wrong. The forgotten last meter test is now counted in the right round.",
       "serious": "can wait"
+    },
+    {
+      "role": "standards",
+      "place": "labs/the-breaker-that-will-not-stay-on#first-dead",
+      "what": "After the board was proved dead, the learner can take the lock off, put it back on and work without a new test.",
+      "evidence": "Played in code: glasses, lock, three tests, lock off, lock on, then all work. The lab ends as passed with full marks, in the first and in the second round. The proof ends only at the breaker (`until` names only `panel`), not at the lock. The course says itself that a zero counts only while the breaker is locked, and OSHA 1910.333(b)(2) lists the test after the lock (read at law.cornell.edu, because osha.gov refused). Naming the lock in `until` as well closed the same gap in the tasks of the two other electrical courses. It was not tried here.",
+      "serious": "stops release"
+    },
+    {
+      "role": "standards",
+      "place": "assessments/panel-check#check-fault-task",
+      "what": "After the board was proved dead, the learner can take the lock off, put it back on and work without a new test.",
+      "evidence": "Played in code: glasses, lock, three tests, lock off, lock on, then all work. Tried in the second round, the task gives 21 of 21 steps and no danger. The proof ends only at the breaker (`until` names only `panel`), not at the lock. The course says itself that a zero counts only while the breaker is locked, and OSHA 1910.333(b)(2) lists the test after the lock (read at law.cornell.edu, because osha.gov refused). Naming the lock in `until` as well closed the same gap in the tasks of the two other electrical courses. It was not tried here.",
+      "serious": "fix first"
+    },
+    {
+      "role": "tests",
+      "place": "assessments/panel-check#t-dead",
+      "what": "A dead test still counts after the lock was taken off and put on again.",
+      "evidence": "Played in code: in each of the two rounds, lock, three tests, lock off, lock on, then the work gives 21 of 21 steps, no danger and a pass. While the lock is off, someone can switch the breaker on, as the feedback itself says. The zero has to be taken again. Tried in code: with “lock” added to `until` of that test, this is stopped, and every safe order in the final still gives full points.",
+      "serious": "stops release"
+    },
+    {
+      "role": "tests",
+      "place": "labs/the-breaker-that-will-not-stay-on#first-dead",
+      "what": "A dead test still counts after the lock was taken off and put on again.",
+      "evidence": "Played in code: in each of the three rounds, the lock comes off and goes on again after the test, and the work goes on without a new test. The lab ends as passed with full accuracy and safety. While the lock is off, someone can switch the breaker on, as the feedback itself says. The zero has to be taken again.",
+      "serious": "stops release"
     }
   ],
-  "disagreements": [],
+  "disagreements": [
+    {
+      "about": "labs/the-breaker-that-will-not-stay-on#first-dead, second evaluation after the corrections of #1465: how serious is a dead test that still counts after the lock was off and on again?",
+      "views": ["subject and teacher: it stops a release", "standards and tests: it has to be fixed first"],
+      "ended": "The lead played it again. The stricter level stands, because the lab accepts unsafe work."
+    }
+  ],
   "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465"]
 }
