@@ -6,14 +6,14 @@ Department of education: [North Carolina Department of Public Instruction](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                | With all courses                     |
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2    | 61 + 71 of 169, and 14 with a helper | 61 + 71 of 169, and 14 with a helper |
 | Math           | 3-5    | 92 + 60 of 174                       | 92 + 60 of 174                       |
-| Math           | 6-8    | 141 + 67 of 234                      | 141 + 67 of 234                      |
-| Math           | 9-12   | 52 + 201 of 379                      | 52 + 201 of 379                      |
+| Math           | 6-8    | 140 + 65 of 234                      | 140 + 65 of 234                      |
+| Math           | 9-12   | 19 + 85 of 379                       | 19 + 85 of 379                       |
 | English        | K-2    | 41 + 70 of 186, and 4 with a helper  | 41 + 70 of 186, and 4 with a helper  |
 | English        | 3-5    | 83 + 34 of 215, and 72 with a helper | 83 + 34 of 215, and 72 with a helper |
 | English        | 6-8    | 90 + 26 of 196, and 32 with a helper | 90 + 26 of 196, and 32 with a helper |
@@ -27,7 +27,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8    | 0 + 34 of 80                         | 0 + 34 of 80                         |
 | Social studies | 9-12   | 2 + 64 of 170                        | 2 + 64 of 170                        |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 48 of our courses with tests or program standards of North Carolina. What they found stands in the result of each course.
+Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 48 of our courses with tests or program standards of North Carolina. What they found stands in the result of each course.
 
 ## Standards
 
@@ -41,6 +41,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [Social Studies Standards](https://www.dpi.nc.gov/districts-schools/classroom-resources/academic-standards/standard-course-study/social-studies/resources). Kindergarten to grade 12. Adopted in 2021. Schools have used it since fall 2021. A code looks like this: 2.B.1.1                                                   | 2026-12-28 |
 | Arts                           | [Arts Education Standard Course of Study](https://www.dpi.nc.gov/districts-schools/classroom-resources/academic-standards/standard-course-study/arts-education/resources). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2025. A code looks like this: 2.CN.1.1                                   | 2026-12-28 |
 | Computing                      | [NC K-12 Computer Science Standards](https://www.dpi.nc.gov/districts-schools/classroom-resources/computer-science-it-and-technology-education/nc-computer-science-standards). Kindergarten to grade 12. Based on: csta. The state made changes. Adopted in 2020. A code looks like this: K2-CS-01                             | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                                                 | 2026-12-31 |
 | Career and technical education | [North Carolina Career and Technical Education Course Inventory](https://www.dpi.nc.gov/districts-schools/classroom-resources/career-and-technical-education/curriculum).                                                                                                                                                      | 2026-12-28 |
 
 ## Tests

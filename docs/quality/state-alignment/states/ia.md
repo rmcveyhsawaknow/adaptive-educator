@@ -6,14 +6,14 @@ Department of education: [Iowa Department of Education](https://educate.iowa.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 46 + 33 of 91, and 7 with a helper    | 46 + 33 of 91, and 7 with a helper    |
 | Math           | 3-5    | 83 + 31 of 114                        | 83 + 31 of 114                        |
 | Math           | 6-8    | 94 + 29 of 123                        | 94 + 29 of 123                        |
-| Math           | 9-12   | 73 + 134 of 284                       | 73 + 134 of 284                       |
+| Math           | 9-12   | 30 + 65 of 284                        | 30 + 65 of 284                        |
 | English        | K-2    | 41 + 93 of 242, and 1 with a helper   | 41 + 93 of 242, and 1 with a helper   |
 | English        | 3-5    | 126 + 29 of 267, and 66 with a helper | 126 + 29 of 267, and 66 with a helper |
 | English        | 6-8    | 105 + 52 of 289, and 32 with a helper | 105 + 52 of 289, and 32 with a helper |
@@ -31,7 +31,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing      | 6-8    | 10 + 9 of 23                          | 10 + 9 of 23                          |
 | Computing      | 9-12   | 9 + 33 of 58                          | 9 + 33 of 58                          |
 
-Not compared: Arts and Career and technical education. No course was compared with a test of Iowa itself.
+Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Iowa itself.
 
 ## Standards
 
@@ -43,6 +43,7 @@ Not compared: Arts and Career and technical education. No course was compared wi
 | Social studies                 | [Iowa Academic Standards for Social Studies](https://educate.iowa.gov/pk-12/standards/academics/social-studies). Kindergarten to grade 12. Adopted in 2026. Schools have used it since fall 2026. A code looks like this: SS.K.1                                                                          | 2026-12-28 |
 | Arts                           | [Iowa Fine Arts Standards](https://educate.iowa.gov/pk-12/standards/instruction/fine-arts). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2017. A code looks like this: MU:Cr1.1.1                                                                                         | 2026-12-28 |
 | Computing                      | [Iowa Computer Science Standards](https://educate.iowa.gov/pk-12/standards/instruction/computer-science). Kindergarten to grade 12. The same as: csta. Adopted in 2018. A code looks like this: 1A-CS-01                                                                                                  | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                            | 2026-12-31 |
 | Career and technical education | [Iowa Career and Technical Education Standards](https://educate.iowa.gov/higher-ed/cte/iowa-quality/programs-study/cte-standards). A code looks like this: IT 1.1.1                                                                                                                                       | 2026-12-28 |
 
 ## Tests

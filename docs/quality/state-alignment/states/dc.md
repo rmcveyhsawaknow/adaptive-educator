@@ -6,41 +6,43 @@ Department of education: [Office of the State Superintendent of Education](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today                                 | With all courses                      |
-| -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 44 + 29 of 101, and 7 with a helper   | 44 + 29 of 101, and 7 with a helper   |
-| Math           | 3-5                | 90 + 33 of 138                        | 90 + 33 of 138                        |
-| Math           | 6-8                | 99 + 27 of 150                        | 99 + 27 of 150                        |
-| Math           | 9-12               | 53 + 106 of 200                       | 53 + 106 of 200                       |
-| English        | K-2                | 50 + 83 of 224, and 2 with a helper   | 50 + 83 of 224, and 2 with a helper   |
-| English        | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
-| English        | 6-8                | 102 + 43 of 273, and 32 with a helper | 102 + 43 of 273, and 32 with a helper |
-| English        | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
-| English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| Science        | K-2                | 8 + 24 of 33                          | 8 + 24 of 33                          |
-| Science        | 3-5                | 25 + 20 of 45                         | 25 + 20 of 45                         |
-| Science        | 6-8                | 30 + 29 of 59                         | 30 + 29 of 59                         |
-| Science        | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies | K-2                | 12 + 49 of 94                         | 12 + 49 of 94                         |
-| Social studies | 3-5                | 1 + 59 of 151                         | 1 + 59 of 151                         |
-| Social studies | 6-8                | 4 + 83 of 215                         | 4 + 83 of 215                         |
-| Social studies | 9-12               | 0 + 77 of 338                         | 0 + 77 of 338                         |
+| Subject          | Grades             | Today                                 | With all courses                      |
+| ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
+| Math             | K-2                | 44 + 29 of 101, and 7 with a helper   | 44 + 29 of 101, and 7 with a helper   |
+| Math             | 3-5                | 90 + 33 of 138                        | 90 + 33 of 138                        |
+| Math             | 6-8                | 99 + 27 of 150                        | 99 + 27 of 150                        |
+| Math             | 9-12               | 23 + 51 of 200                        | 23 + 51 of 200                        |
+| English          | K-2                | 50 + 83 of 224, and 2 with a helper   | 50 + 83 of 224, and 2 with a helper   |
+| English          | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
+| English          | 6-8                | 102 + 43 of 273, and 32 with a helper | 102 + 43 of 273, and 32 with a helper |
+| English          | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
+| English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
+| Science          | K-2                | 8 + 24 of 33                          | 8 + 24 of 33                          |
+| Science          | 3-5                | 25 + 20 of 45                         | 25 + 20 of 45                         |
+| Science          | 6-8                | 30 + 29 of 59                         | 30 + 29 of 59                         |
+| Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
+| Social studies   | K-2                | 12 + 49 of 94                         | 12 + 49 of 94                         |
+| Social studies   | 3-5                | 1 + 59 of 151                         | 1 + 59 of 151                         |
+| Social studies   | 6-8                | 4 + 83 of 215                         | 4 + 83 of 215                         |
+| Social studies   | 9-12               | 0 + 77 of 338                         | 0 + 77 of 338                         |
+| Personal finance | 9-12               | 0 + 16 of 57                          | 0 + 16 of 57                          |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 19 of our courses with tests or program standards of District of Columbia. What they found stands in the result of each course.
 
 ## Standards
 
-| Subject                        | Document                                                                                                                                                                                                                                          | Checked    |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Math                           | [Common Core State Standards - Mathematics](https://www.thecorestandards.org/Math/). Kindergarten to grade 12. The same as: ccss-math. Adopted in 2010. Schools have used it since fall 2014. A code looks like this: 3.OA.1                      | 2026-12-28 |
-| English                        | [Common Core State Standards - English Language Arts](https://www.thecorestandards.org/ELA-Literacy/). Kindergarten to grade 12. The same as: ccss-ela. Adopted in 2010. Schools have used it since fall 2014. A code looks like this: CC.3.R.L.9 | 2026-12-28 |
-| Science                        | [Next Generation Science Standards](https://osse.dc.gov/service/next-generation-science-standards-ngss-page). Kindergarten to grade 12. The same as: ngss. Adopted in 2013. A code looks like this: 3-PS2-1                                       | 2026-12-28 |
-| Social studies                 | [Washington, DC K-12 Social Studies Standards](https://osse.dc.gov/service/dc-standards-learning). Kindergarten to grade 12. Written by the state itself. Adopted in 2023. Schools have used it since fall 2024. A code looks like this: K.1      | 2026-12-28 |
-| Arts                           | [Arts Education Learning Standards](https://osse.dc.gov/publication/artsarts-standards). Kindergarten to grade 12. Written by the state itself. Adopted in 2008. Schools have used it since fall 2008. A code looks like this: PK.1.1             | 2026-12-28 |
-| Computing                      | We looked and found no answer.                                                                                                                                                                                                                    | 2026-12-28 |
-| Career and technical education | [Career and Technical Education (CTE) Standards](https://careertechdc.org/programs/standards).                                                                                                                                                    | 2026-12-28 |
+| Subject                        | Document                                                                                                                                                                                                                                                                                        | Checked    |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Common Core State Standards - Mathematics](https://www.thecorestandards.org/Math/). Kindergarten to grade 12. The same as: ccss-math. Adopted in 2010. Schools have used it since fall 2014. A code looks like this: 3.OA.1                                                                    | 2026-12-28 |
+| English                        | [Common Core State Standards - English Language Arts](https://www.thecorestandards.org/ELA-Literacy/). Kindergarten to grade 12. The same as: ccss-ela. Adopted in 2010. Schools have used it since fall 2014. A code looks like this: CC.3.R.L.9                                               | 2026-12-28 |
+| Science                        | [Next Generation Science Standards](https://osse.dc.gov/service/next-generation-science-standards-ngss-page). Kindergarten to grade 12. The same as: ngss. Adopted in 2013. A code looks like this: 3-PS2-1                                                                                     | 2026-12-28 |
+| Social studies                 | [Washington, DC K-12 Social Studies Standards](https://osse.dc.gov/service/dc-standards-learning). Kindergarten to grade 12. Written by the state itself. Adopted in 2023. Schools have used it since fall 2024. A code looks like this: K.1                                                    | 2026-12-28 |
+| Arts                           | [Arts Education Learning Standards](https://osse.dc.gov/publication/artsarts-standards). Kindergarten to grade 12. Written by the state itself. Adopted in 2008. Schools have used it since fall 2008. A code looks like this: PK.1.1                                                           | 2026-12-28 |
+| Computing                      | We looked and found no answer.                                                                                                                                                                                                                                                                  | 2026-12-28 |
+| Personal finance               | [Financial Literacy Standards (Grades 9-12)](https://osse.dc.gov/sites/default/files/dc/sites/osse/page_content/attachments/TAL_FinLitStandards_Booklet.pdf). Grades 9 to 12. Based on: npfe-2021. The state made changes. Schools have used it since fall 2024. A code looks like this: EI.K.1 | 2026-12-31 |
+| Career and technical education | [Career and Technical Education (CTE) Standards](https://careertechdc.org/programs/standards).                                                                                                                                                                                                  | 2026-12-28 |
 
 ## Tests
 

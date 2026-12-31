@@ -6,14 +6,14 @@ Department of education: [Montana Office of Public Instruction](https://opi.mt.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 37 + 35 of 81, and 8 with a helper    | 37 + 35 of 81, and 8 with a helper    |
 | Math           | 3-5                | 80 + 38 of 118                        | 80 + 38 of 118                        |
 | Math           | 6-8                | 68 + 33 of 101                        | 68 + 33 of 101                        |
-| Math           | 9-12               | 26 + 94 of 145                        | 26 + 94 of 145                        |
+| Math           | 9-12               | 13 + 62 of 145                        | 13 + 62 of 145                        |
 | English        | K-2                | 47 + 86 of 224, and 2 with a helper   | 47 + 86 of 224, and 2 with a helper   |
 | English        | 3-5                | 119 + 43 of 262, and 65 with a helper | 119 + 43 of 262, and 65 with a helper |
 | English        | 6-8                | 87 + 60 of 274, and 30 with a helper  | 87 + 60 of 274, and 30 with a helper  |
@@ -32,7 +32,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing      | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |
 | Computing      | 9-12               | 9 + 33 of 57                          | 9 + 33 of 57                          |
 
-Not compared: Arts and Career and technical education. No course was compared with a test of Montana itself.
+Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Montana itself.
 
 ## Standards
 
@@ -46,6 +46,7 @@ Not compared: Arts and Career and technical education. No course was compared wi
 | Arts                           | [Montana Content Standards for Arts](https://opi.mt.gov/Academic-Outcomes/Content-Standards/Arts-Standards). Kindergarten to grade 12. Adopted in 2016. Schools have used it since fall 2017.                                                                                          | 2026-12-28 |
 | Computing                      | [Montana Content Standards for Computer Science](https://opi.mt.gov/Academic-Outcomes/Content-Standards/Computer-Science). Kindergarten to grade 12. Schools have used it since fall 2021. A code looks like this: CS.DA.K.1                                                           | 2026-12-28 |
 | Computing                      | [Montana Content Standards for Technology Integration](https://opi.mt.gov/Academic-Outcomes/Content-Standards/Technology-Integration-Standards). Kindergarten to grade 12. Schools have used it since fall 2021. A code looks like this: TI.DC.K.1                                     | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                         | 2026-12-31 |
 | Career and technical education | [Montana Content Standards for Career and Technical Education](https://opi.mt.gov/Academic-Outcomes/Content-Standards/Career-Technical-Education-Standards). Kindergarten to grade 12. Schools have used it since fall 2021. A code looks like this: CTE.1.1.1                         | 2026-12-28 |
 
 ## Tests

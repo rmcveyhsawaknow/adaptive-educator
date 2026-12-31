@@ -6,14 +6,14 @@ Department of education: [Kentucky Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 54 + 40 of 109, and 11 with a helper  | 54 + 40 of 109, and 11 with a helper  |
 | Math           | 3-5    | 103 + 51 of 160, and 1 with a helper  | 103 + 51 of 160, and 1 with a helper  |
 | Math           | 6-8    | 108 + 36 of 147                       | 108 + 36 of 147                       |
-| Math           | 9-12   | 66 + 148 of 306                       | 66 + 148 of 306                       |
+| Math           | 9-12   | 26 + 70 of 306                        | 26 + 70 of 306                        |
 | English        | K-2    | 42 + 131 of 262, and 6 with a helper  | 42 + 131 of 262, and 6 with a helper  |
 | English        | 3-5    | 110 + 46 of 247, and 47 with a helper | 110 + 46 of 247, and 47 with a helper |
 | English        | 6-8    | 84 + 44 of 205, and 25 with a helper  | 84 + 44 of 205, and 25 with a helper  |
@@ -27,7 +27,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8    | 5 + 74 of 127                         | 5 + 74 of 127                         |
 | Social studies | 9-12   | 7 + 90 of 130                         | 7 + 90 of 130                         |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Kentucky itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Kentucky itself.
 
 ## Standards
 
@@ -42,6 +42,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Arts                           | [Kentucky Academic Standards for Visual and Performing Arts](https://education.ky.gov/curriculum/standards/kyacadstand/Documents/Kentucky_Academic_Standards_for_Visual_and_Performing_Arts.pdf). Kindergarten to grade 12. Written by the state itself. Adopted in 2024. Schools have used it since fall 2025. A code looks like this: DA:Cr1.1.K.a | 2026-12-28 |
 | Computing                      | [Kentucky Academic Standards for Computer Science](https://education.ky.gov/curriculum/standards/kyacadstand/Documents/Kentucky_Academic_Standards_Computer_Science.pdf). Kindergarten to grade 12. Adopted in 2019. A code looks like this: E-NI-01                                                                                                 | 2026-12-28 |
 | Computing                      | [Kentucky Academic Standards for Technology](https://education.ky.gov/curriculum/standards/kyacadstand/Documents/KAS_Technology.pdf). Based on: ISTE Student Standards. The state made changes. Adopted in 2020.                                                                                                                                     | 2026-12-28 |
+| Personal finance               | [Kentucky Academic Standards for Career Studies and Financial Literacy](https://www.education.ky.gov/curriculum/standards/kyacadstand/Documents/MIR_704_KAR_8.080_Kentucky_Academic_Standards_for_Career_Studies.pdf). Kindergarten to grade 12. Written by the state itself. Adopted in 2025. A code looks like this: ES.P.1                        | 2026-12-28 |
 | Career and technical education | [Pathway Standards Documents for career and technical education](https://www.education.ky.gov/CTE/endofprog/Pages/CTEEOPStandardsDocs.aspx).                                                                                                                                                                                                         | 2026-12-28 |
 | Career and technical education | [Kentucky Academic Standards for Career Studies and Financial Literacy](https://www.education.ky.gov/curriculum/standards/kyacadstand/Documents/MIR_704_KAR_8.080_Kentucky_Academic_Standards_for_Career_Studies.pdf). Kindergarten to grade 12. Written by the state itself. Adopted in 2025. A code looks like this: ES.P.1                        | 2026-12-28 |
 

@@ -6,47 +6,52 @@ Department of education: [Wisconsin Department of Public Instruction](https://dp
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today                                | With all courses                     |
-| -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2                | 39 + 25 of 72, and 7 with a helper   | 39 + 25 of 72, and 7 with a helper   |
-| Math           | 3-5                | 51 + 28 of 79                        | 51 + 28 of 79                        |
-| Math           | 6-8                | 60 + 21 of 81                        | 60 + 21 of 81                        |
-| Math           | 9-12               | 44 + 86 of 152                       | 44 + 86 of 152                       |
-| English        | K-2                | 31 + 100 of 208, and 2 with a helper | 31 + 100 of 208, and 2 with a helper |
-| English        | 3-5                | 87 + 38 of 196, and 37 with a helper | 87 + 38 of 196, and 37 with a helper |
-| English        | 6-8                | 38 + 44 of 154, and 15 with a helper | 38 + 44 of 154, and 15 with a helper |
-| English        | 9-12               | 16 + 56 of 110                       | 16 + 56 of 110                       |
-| Science        | K-2                | 5 + 44 of 104                        | 5 + 44 of 104                        |
-| Science        | 3-5                | 8 + 43 of 110                        | 8 + 43 of 110                        |
-| Science        | 6-8                | 7 + 33 of 61                         | 7 + 33 of 61                         |
-| Science        | 9-12               | 6 + 35 of 62                         | 6 + 35 of 62                         |
-| Social studies | K-2                | 5 + 36 of 63                         | 5 + 36 of 63                         |
-| Social studies | 3-5                | 8 + 38 of 63                         | 8 + 38 of 63                         |
-| Social studies | 6-8                | 6 + 46 of 64                         | 6 + 46 of 64                         |
-| Social studies | 9-12               | 11 + 37 of 64                        | 11 + 37 of 64                        |
-| Computing      | 6-8                | 12 + 46 of 80                        | 12 + 46 of 80                        |
-| Computing      | 9-12               | 3 + 54 of 84                         | 3 + 54 of 84                         |
-| Computing      | More than one band | 4 + 33 of 80                         | 4 + 33 of 80                         |
+| Subject          | Grades             | Today                                | With all courses                     |
+| ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
+| Math             | K-2                | 39 + 25 of 72, and 7 with a helper   | 39 + 25 of 72, and 7 with a helper   |
+| Math             | 3-5                | 51 + 28 of 79                        | 51 + 28 of 79                        |
+| Math             | 6-8                | 60 + 21 of 81                        | 60 + 21 of 81                        |
+| Math             | 9-12               | 21 + 44 of 152                       | 21 + 44 of 152                       |
+| English          | K-2                | 31 + 100 of 208, and 2 with a helper | 31 + 100 of 208, and 2 with a helper |
+| English          | 3-5                | 87 + 38 of 196, and 37 with a helper | 87 + 38 of 196, and 37 with a helper |
+| English          | 6-8                | 38 + 44 of 154, and 15 with a helper | 38 + 44 of 154, and 15 with a helper |
+| English          | 9-12               | 16 + 56 of 110                       | 16 + 56 of 110                       |
+| Science          | K-2                | 5 + 44 of 104                        | 5 + 44 of 104                        |
+| Science          | 3-5                | 8 + 43 of 110                        | 8 + 43 of 110                        |
+| Science          | 6-8                | 7 + 33 of 61                         | 7 + 33 of 61                         |
+| Science          | 9-12               | 6 + 35 of 62                         | 6 + 35 of 62                         |
+| Social studies   | K-2                | 5 + 36 of 63                         | 5 + 36 of 63                         |
+| Social studies   | 3-5                | 8 + 38 of 63                         | 8 + 38 of 63                         |
+| Social studies   | 6-8                | 6 + 46 of 64                         | 6 + 46 of 64                         |
+| Social studies   | 9-12               | 11 + 37 of 64                        | 11 + 37 of 64                        |
+| Computing        | 6-8                | 12 + 46 of 80                        | 12 + 46 of 80                        |
+| Computing        | 9-12               | 3 + 54 of 84                         | 3 + 54 of 84                         |
+| Computing        | More than one band | 4 + 33 of 80                         | 4 + 33 of 80                         |
+| Personal finance | K-2                | 1 + 20 of 41                         | 1 + 20 of 41                         |
+| Personal finance | 3-5                | 0 + 26 of 44                         | 0 + 26 of 44                         |
+| Personal finance | 6-8                | 0 + 25 of 43                         | 0 + 25 of 43                         |
+| Personal finance | 9-12               | 0 + 14 of 43                         | 0 + 14 of 43                         |
 
 Not compared: Arts and Career and technical education. The reviewers compared 25 of our courses with tests or program standards of Wisconsin. What they found stands in the result of each course.
 
 ## Standards
 
-| Subject                        | Document                                                                                                                                                                                                 | Checked    |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Math                           | [Wisconsin Standards for Mathematics](https://dpi.wi.gov/math). Kindergarten to grade 12. Based on: ccss-math. The state made changes. Adopted in 2021. A code looks like this: M.K.CC.A.1               | 2026-12-28 |
-| English                        | [Wisconsin Standards for English Language Arts](https://dpi.wi.gov/ela/standards). Kindergarten to grade 12. Based on: ccss-ela. The state made changes. Adopted in 2020. A code looks like this: RF.4.3 | 2026-12-28 |
-| Science                        | [Wisconsin Standards for Science](https://dpi.wi.gov/science/standards). Kindergarten to grade 12. Based on: ngss. The state made changes. Adopted in 2017. A code looks like this: SCI.LS1.A.1          | 2026-12-28 |
-| Social studies                 | [Wisconsin Standards for Social Studies](https://dpi.wi.gov/social-studies/standards). Kindergarten to grade 12. Adopted in 2018. A code looks like this: SS.Inq1.a.e                                    | 2026-12-28 |
-| Arts                           | [Wisconsin Standards for Art and Design](https://dpi.wi.gov/standards). Kindergarten to grade 12. Adopted in 2019. A code looks like this: A.A.Cr.1.e                                                    | 2026-12-28 |
-| Arts                           | [Wisconsin Standards for Music](https://dpi.wi.gov/standards). Kindergarten to grade 12. A code looks like this: MG1.Cr.1.e                                                                              | 2026-12-28 |
-| Arts                           | [Wisconsin Standards for Dance](https://dpi.wi.gov/standards). Kindergarten to grade 12. Adopted in 2019. A code looks like this: D.D.Cr.1.e                                                             | 2026-12-28 |
-| Arts                           | [Wisconsin Standards for Theatre](https://dpi.wi.gov/standards). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2018. A code looks like this: TP.Cr.1.e                    | 2026-12-28 |
-| Computing                      | [Wisconsin Standards for Computer Science](https://dpi.wi.gov/computer-science). Kindergarten to grade 12. Adopted in 2025. A code looks like this: ALG.1.a.m.1                                          | 2026-12-28 |
-| Computing                      | [Wisconsin Standards for Information and Technology Literacy](https://dpi.wi.gov/imt/it-literacy-standards). Kindergarten to grade 12. Adopted in 2025. A code looks like this: IA1.a.e                  | 2026-12-28 |
-| Career and technical education | [Career and Technical Education Standards](https://dpi.wi.gov/cte/standards). Adopted in 2024. A code looks like this: TE.ENG.2.A.i.1                                                                    | 2026-12-28 |
+| Subject                        | Document                                                                                                                                                                                                                                                                    | Checked    |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Wisconsin Standards for Mathematics](https://dpi.wi.gov/math). Kindergarten to grade 12. Based on: ccss-math. The state made changes. Adopted in 2021. A code looks like this: M.K.CC.A.1                                                                                  | 2026-12-28 |
+| English                        | [Wisconsin Standards for English Language Arts](https://dpi.wi.gov/ela/standards). Kindergarten to grade 12. Based on: ccss-ela. The state made changes. Adopted in 2020. A code looks like this: RF.4.3                                                                    | 2026-12-28 |
+| Science                        | [Wisconsin Standards for Science](https://dpi.wi.gov/science/standards). Kindergarten to grade 12. Based on: ngss. The state made changes. Adopted in 2017. A code looks like this: SCI.LS1.A.1                                                                             | 2026-12-28 |
+| Social studies                 | [Wisconsin Standards for Social Studies](https://dpi.wi.gov/social-studies/standards). Kindergarten to grade 12. Adopted in 2018. A code looks like this: SS.Inq1.a.e                                                                                                       | 2026-12-28 |
+| Arts                           | [Wisconsin Standards for Art and Design](https://dpi.wi.gov/standards). Kindergarten to grade 12. Adopted in 2019. A code looks like this: A.A.Cr.1.e                                                                                                                       | 2026-12-28 |
+| Arts                           | [Wisconsin Standards for Music](https://dpi.wi.gov/standards). Kindergarten to grade 12. A code looks like this: MG1.Cr.1.e                                                                                                                                                 | 2026-12-28 |
+| Arts                           | [Wisconsin Standards for Dance](https://dpi.wi.gov/standards). Kindergarten to grade 12. Adopted in 2019. A code looks like this: D.D.Cr.1.e                                                                                                                                | 2026-12-28 |
+| Arts                           | [Wisconsin Standards for Theatre](https://dpi.wi.gov/standards). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2018. A code looks like this: TP.Cr.1.e                                                                                       | 2026-12-28 |
+| Computing                      | [Wisconsin Standards for Computer Science](https://dpi.wi.gov/computer-science). Kindergarten to grade 12. Adopted in 2025. A code looks like this: ALG.1.a.m.1                                                                                                             | 2026-12-28 |
+| Computing                      | [Wisconsin Standards for Information and Technology Literacy](https://dpi.wi.gov/imt/it-literacy-standards). Kindergarten to grade 12. Adopted in 2025. A code looks like this: IA1.a.e                                                                                     | 2026-12-28 |
+| Personal finance               | [Wisconsin Standards for Personal Financial Literacy](https://dpi.wi.gov/sites/default/files/imce/standards/New%20pdfs/PersonalFinancialLiteracyStandards2020.pdf). Kindergarten to grade 12. Written by the state itself. Adopted in 2020. A code looks like this: FM1.b.e | 2026-12-31 |
+| Career and technical education | [Career and Technical Education Standards](https://dpi.wi.gov/cte/standards). Adopted in 2024. A code looks like this: TE.ENG.2.A.i.1                                                                                                                                       | 2026-12-28 |
 
 ## Tests
 

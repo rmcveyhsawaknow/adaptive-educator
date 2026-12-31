@@ -6,14 +6,14 @@ Department of education: [West Virginia Department of Education](https://wvde.us
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 35 + 31 of 75, and 7 with a helper    | 35 + 31 of 75, and 7 with a helper    |
 | Math           | 3-5    | 57 + 24 of 81                         | 57 + 24 of 81                         |
-| Math           | 6-8    | 63 + 23 of 86                         | 63 + 23 of 86                         |
-| Math           | 9-12   | 101 + 254 of 482                      | 101 + 254 of 482                      |
+| Math           | 6-8    | 61 + 23 of 86                         | 61 + 23 of 86                         |
+| Math           | 9-12   | 55 + 159 of 482                       | 55 + 159 of 482                       |
 | English        | K-2    | 50 + 84 of 236, and 3 with a helper   | 50 + 84 of 236, and 3 with a helper   |
 | English        | 3-5    | 129 + 26 of 262, and 70 with a helper | 129 + 26 of 262, and 70 with a helper |
 | English        | 6-8    | 89 + 41 of 246, and 33 with a helper  | 89 + 41 of 246, and 33 with a helper  |
@@ -27,7 +27,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8    | 0 + 28 of 70                          | 0 + 28 of 70                          |
 | Social studies | 9-12   | 1 + 94 of 275                         | 1 + 94 of 275                         |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of West Virginia itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of West Virginia itself.
 
 ## Standards
 
@@ -39,6 +39,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [West Virginia College- and Career-Readiness Standards for Social Studies (Policy 2520.4)](https://wvde.us/academics/content-standards-policies). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2025. A code looks like this: SS.3.1                    | 2026-12-28 |
 | Arts                           | [West Virginia College- and Career-Readiness Standards for the Arts (Policy 2520.9)](https://wvde.us/academics/content-standards-policies). Kindergarten to grade 12. Adopted in 2025. Schools have used it since fall 2026. A code looks like this: MU.K-2.1                        | 2026-12-28 |
 | Computing                      | [West Virginia College- and Career-Readiness Standards for Technology and Computer Science (Policy 2520.14)](https://wvde.us/academics/content-standards-policies). Kindergarten to grade 12. Adopted in 2019. Schools have used it since fall 2019. A code looks like this: T.3-5.9 | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                       | 2026-12-31 |
 | Career and technical education | [West Virginia College- and Career-Readiness Programs of Study/Standards for Career Technical Education (Policy 2520.13)](https://wvde.us/academics/content-standards-policies). Adopted in 2023. Schools have used it since fall 2024.                                              | 2026-12-28 |
 
 ## Tests

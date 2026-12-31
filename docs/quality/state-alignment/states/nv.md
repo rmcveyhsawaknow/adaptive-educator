@@ -6,14 +6,14 @@ Department of education: [Nevada Department of Education](https://doe.nv.gov/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
 | Math           | 3-5                | 84 + 30 of 114                        | 84 + 30 of 114                        |
 | Math           | 6-8                | 99 + 27 of 126                        | 99 + 27 of 126                        |
-| Math           | 9-12               | 53 + 106 of 192                       | 53 + 106 of 192                       |
+| Math           | 9-12               | 23 + 51 of 192                        | 23 + 51 of 192                        |
 | English        | K-2                | 50 + 83 of 224, and 2 with a helper   | 50 + 83 of 224, and 2 with a helper   |
 | English        | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
 | English        | 6-8                | 102 + 43 of 273, and 32 with a helper | 102 + 43 of 273, and 32 with a helper |
@@ -28,7 +28,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8                | 9 + 58 of 121                         | 9 + 58 of 121                         |
 | Social studies | 9-12               | 15 + 83 of 138                        | 15 + 83 of 138                        |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Nevada itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Nevada itself.
 
 ## Standards
 
@@ -40,6 +40,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [Nevada Academic Content Standards for Social Studies](https://doe.nv.gov/offices/office-of-teaching-and-learning/social-studies). Kindergarten to grade 12. Adopted in 2018.                                                                          | 2026-12-28 |
 | Arts                           | [Nevada Academic Content Standards for Fine Arts](https://doe.nv.gov/offices/office-of-teaching-and-learning/fine-arts/). Kindergarten to grade 12. Adopted in 2018.                                                                                   | 2026-12-28 |
 | Computing                      | [Nevada Academic Content Standards for Computer Science and Integrated Technology](https://doe.nv.gov/offices/office-of-teaching-and-learning/computer-science/). Kindergarten to grade 12. Adopted in 2019.                                           | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                         | 2026-12-31 |
 | Career and technical education | [Career and technical education program standards](https://doe.nv.gov/offices/craleo/cte).                                                                                                                                                             | 2026-12-28 |
 
 ## Tests

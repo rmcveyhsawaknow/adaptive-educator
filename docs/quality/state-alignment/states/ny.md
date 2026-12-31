@@ -6,14 +6,14 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2                | 46 + 35 of 90, and 6 with a helper   | 46 + 35 of 90, and 6 with a helper   |
 | Math           | 3-5                | 90 + 38 of 128                       | 90 + 38 of 128                       |
 | Math           | 6-8                | 95 + 31 of 127                       | 95 + 31 of 127                       |
-| Math           | 9-12               | 50 + 126 of 211                      | 50 + 126 of 211                      |
+| Math           | 9-12               | 15 + 53 of 211                       | 15 + 53 of 211                       |
 | English        | K-2                | 30 + 67 of 156, and 1 with a helper  | 30 + 67 of 156, and 1 with a helper  |
 | English        | 3-5                | 68 + 35 of 184, and 57 with a helper | 68 + 35 of 184, and 57 with a helper |
 | English        | 6-8                | 58 + 66 of 225, and 31 with a helper | 58 + 66 of 225, and 31 with a helper |
@@ -28,7 +28,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 9-12               | 13 + 81 of 241                       | 13 + 81 of 241                       |
 | Social studies | More than one band | 0 + 8 of 15                          | 0 + 8 of 15                          |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of New York itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of New York itself.
 
 ## Standards
 
@@ -40,6 +40,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [New York State K-12 Social Studies Framework](https://www.nysed.gov/standards-instruction/social-studies). Kindergarten to grade 12. Adopted in 2014. A code looks like this: 10.2a                                                                                                      | 2026-12-28 |
 | Arts                           | [New York State Learning Standards for the Arts](https://www.nysed.gov/standards-instruction/arts). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2017. Schools have used it since fall 2018. A code looks like this: VA:Cr1.1.K                           | 2026-12-28 |
 | Computing                      | [New York State K-12 Computer Science and Digital Fluency Learning Standards](https://www.nysed.gov/standards-instruction/computer-science-and-digital-fluency). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2024. A code looks like this: 4-6.CT.1        | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                            | 2026-12-31 |
 | Career and technical education | [Learning Standards for Career Development and Occupational Studies (CDOS)](https://www.nysed.gov/career-technical-education/new-york-state-learning-standards).                                                                                                                          | 2026-12-28 |
 
 ## Tests

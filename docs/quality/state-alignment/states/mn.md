@@ -6,14 +6,14 @@ Department of education: [Minnesota Department of Education](https://education.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 20 + 44 of 79, and 1 with a helper    | 20 + 44 of 79, and 1 with a helper    |
 | Math           | 3-5    | 25 + 60 of 109                        | 25 + 60 of 109                        |
-| Math           | 6-8    | 43 + 51 of 107                        | 43 + 51 of 107                        |
-| Math           | 9-12   | 14 + 53 of 78                         | 14 + 53 of 78                         |
+| Math           | 6-8    | 42 + 48 of 107                        | 42 + 48 of 107                        |
+| Math           | 9-12   | 6 + 37 of 78                          | 6 + 37 of 78                          |
 | English        | K-2    | 7 + 79 of 224                         | 7 + 79 of 224                         |
 | English        | 3-5    | 27 + 112 of 208, and 18 with a helper | 27 + 112 of 208, and 18 with a helper |
 | English        | 6-8    | 26 + 88 of 189, and 11 with a helper  | 26 + 88 of 189, and 11 with a helper  |
@@ -27,7 +27,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8    | 3 + 55 of 104                         | 3 + 55 of 104                         |
 | Social studies | 9-12   | 0 + 58 of 167                         | 0 + 58 of 167                         |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Minnesota itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Minnesota itself.
 
 ## Standards
 
@@ -40,6 +40,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [2021 Minnesota K–12 Academic Standards in Social Studies](https://education.mn.gov/mde/dse/stds/). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: 3.1.4.1               | 2026-12-28 |
 | Arts                           | [2018 Minnesota K-12 Academic Standards in Arts Education](https://education.mn.gov/MDE/dse/stds/Arts/). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2023.                                          | 2026-12-28 |
 | Computing                      | The state says it has none.                                                                                                                                                                                                        | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                     | 2026-12-31 |
 | Career and technical education | The state says it has none.                                                                                                                                                                                                        | 2026-12-28 |
 
 ## Tests

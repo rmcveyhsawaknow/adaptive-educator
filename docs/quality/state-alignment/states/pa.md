@@ -6,30 +6,34 @@ Department of education: [Pennsylvania Department of Education](https://www.pa.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                                | With all courses                     |
-| -------------- | ------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2    | 11 + 16 of 32, and 5 with a helper   | 11 + 16 of 32, and 5 with a helper   |
-| Math           | 3-5    | 18 + 22 of 41                        | 18 + 22 of 41                        |
-| Math           | 6-8    | 18 + 13 of 31                        | 18 + 13 of 31                        |
-| Math           | 9-12   | 9 + 36 of 47                         | 9 + 36 of 47                         |
-| English        | K-2    | 21 + 70 of 164, and 2 with a helper  | 21 + 70 of 164, and 2 with a helper  |
-| English        | 3-5    | 57 + 30 of 168, and 47 with a helper | 57 + 30 of 168, and 47 with a helper |
-| English        | 6-8    | 46 + 41 of 162, and 22 with a helper | 46 + 41 of 162, and 22 with a helper |
-| English        | 9-12   | 15 + 60 of 108                       | 15 + 60 of 108                       |
-| Science        | K-2    | 8 + 28 of 65                         | 8 + 28 of 65                         |
-| Science        | 3-5    | 22 + 34 of 84                        | 22 + 34 of 84                        |
-| Science        | 6-8    | 37 + 39 of 121                       | 37 + 39 of 121                       |
-| Science        | 9-12   | 42 + 48 of 157                       | 42 + 48 of 157                       |
-| Social studies | K-2    | 21 + 40 of 222                       | 21 + 40 of 222                       |
-| Social studies | 3-5    | 15 + 72 of 222                       | 15 + 72 of 222                       |
-| Social studies | 6-8    | 19 + 96 of 252                       | 19 + 96 of 252                       |
-| Social studies | 9-12   | 17 + 155 of 429                      | 17 + 155 of 429                      |
-| Computing      | K-2    | 4 + 6 of 18                          | 4 + 6 of 18                          |
-| Computing      | 3-5    | 9 + 12 of 21                         | 9 + 12 of 21                         |
-| Computing      | 6-8    | 10 + 9 of 23                         | 10 + 9 of 23                         |
-| Computing      | 9-12   | 9 + 33 of 58                         | 9 + 33 of 58                         |
+| Subject          | Grades | Today                                | With all courses                     |
+| ---------------- | ------ | ------------------------------------ | ------------------------------------ |
+| Math             | K-2    | 11 + 16 of 32, and 5 with a helper   | 11 + 16 of 32, and 5 with a helper   |
+| Math             | 3-5    | 18 + 22 of 41                        | 18 + 22 of 41                        |
+| Math             | 6-8    | 18 + 13 of 31                        | 18 + 13 of 31                        |
+| Math             | 9-12   | 2 + 20 of 47                         | 2 + 20 of 47                         |
+| English          | K-2    | 21 + 70 of 164, and 2 with a helper  | 21 + 70 of 164, and 2 with a helper  |
+| English          | 3-5    | 57 + 30 of 168, and 47 with a helper | 57 + 30 of 168, and 47 with a helper |
+| English          | 6-8    | 46 + 41 of 162, and 22 with a helper | 46 + 41 of 162, and 22 with a helper |
+| English          | 9-12   | 15 + 60 of 108                       | 15 + 60 of 108                       |
+| Science          | K-2    | 8 + 28 of 65                         | 8 + 28 of 65                         |
+| Science          | 3-5    | 22 + 34 of 84                        | 22 + 34 of 84                        |
+| Science          | 6-8    | 37 + 39 of 121                       | 37 + 39 of 121                       |
+| Science          | 9-12   | 42 + 48 of 157                       | 42 + 48 of 157                       |
+| Social studies   | K-2    | 21 + 40 of 222                       | 21 + 40 of 222                       |
+| Social studies   | 3-5    | 15 + 72 of 222                       | 15 + 72 of 222                       |
+| Social studies   | 6-8    | 19 + 96 of 252                       | 19 + 96 of 252                       |
+| Social studies   | 9-12   | 17 + 155 of 429                      | 17 + 155 of 429                      |
+| Computing        | K-2    | 4 + 6 of 18                          | 4 + 6 of 18                          |
+| Computing        | 3-5    | 9 + 12 of 21                         | 9 + 12 of 21                         |
+| Computing        | 6-8    | 10 + 9 of 23                         | 10 + 9 of 23                         |
+| Computing        | 9-12   | 9 + 33 of 58                         | 9 + 33 of 58                         |
+| Personal finance | K-2    | 1 + 11 of 19                         | 1 + 11 of 19                         |
+| Personal finance | 3-5    | 0 + 17 of 26                         | 0 + 17 of 26                         |
+| Personal finance | 6-8    | 1 + 20 of 41                         | 1 + 20 of 41                         |
+| Personal finance | 9-12   | 0 + 22 of 61                         | 0 + 22 of 61                         |
 
 Not compared: Arts and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of Pennsylvania. What they found stands in the result of each course.
 
@@ -47,6 +51,7 @@ Not compared: Arts and Career and technical education. The reviewers compared 16
 | Arts                           | [Academic Standards for the Arts and Humanities](https://www.pa.gov/agencies/stateboard/resources/regulations--policy/state-academic-standards). Grades 3, 5, 8 and 12. Adopted in 2003. Schools have used it since fall 2003. A code looks like this: 9.1.3                                                                                                                                                                                                                                                                                                                                                                                          | 2026-12-28 |
 | Computing                      | [K-12 Computer Science Standards](https://www.pdesas.org/Page/Viewer/ViewPage/11). Kindergarten to grade 12. The same as: csta. Adopted in 2018. A code looks like this: 1A-CS-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 2026-12-28 |
 | Computing                      | [Academic Standards for Business, Computer and Information Technology](https://www.pdesas.org/Page/Viewer/ViewPage/11). Kindergarten to grade 12. A code looks like this: 15.4.2.A                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 2026-12-28 |
+| Personal finance               | [Academic Standards for Personal Finance](https://www.pa.gov/content/dam/copapwp-pagov/en/stateboard/documents/regulations-and-statements/state-academic-standards/personal%20finance%20standards.pdf). Kindergarten to grade 12. Written by the state itself. Schools have used it since fall 2026. A code looks like this: 17.1.3-5.A                                                                                                                                                                                                                                                                                                               | 2026-12-31 |
 | Career and technical education | [Career and technical education programs of study, with task lists](https://www.pa.gov/agencies/education/programs-and-services/instruction/career-and-technical-education/programs-of-study-soar/framework).                                                                                                                                                                                                                                                                                                                                                                                                                                         | 2026-12-28 |
 | Career and technical education | [Academic Standards for Career Education and Work](https://www.pa.gov/agencies/stateboard/resources/regulations--policy/state-academic-standards). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: 13.1.6-8.A                                                                                                                                                                                                                                                                                                                                                                                | 2026-12-28 |
 | Career and technical education | [Academic Standards for Personal Finance](https://www.pa.gov/agencies/stateboard/resources/regulations--policy/state-academic-standards). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: 17.1.6-8.A                                                                                                                                                                                                                                                                                                                                                                                         | 2026-12-28 |

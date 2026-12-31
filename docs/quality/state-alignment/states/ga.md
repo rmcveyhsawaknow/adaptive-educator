@@ -6,14 +6,14 @@ Department of education: [Georgia Department of Education](https://gadoe.org/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 22 + 50 of 114, and 7 with a helper   | 22 + 50 of 114, and 7 with a helper   |
 | Math           | 3-5    | 58 + 57 of 135                        | 58 + 57 of 135                        |
-| Math           | 6-8    | 87 + 46 of 164                        | 87 + 46 of 164                        |
-| Math           | 9-12   | 42 + 253 of 954                       | 42 + 253 of 954                       |
+| Math           | 6-8    | 86 + 40 of 164                        | 86 + 40 of 164                        |
+| Math           | 9-12   | 18 + 147 of 954                       | 18 + 147 of 954                       |
 | English        | K-2    | 37 + 207 of 584, and 1 with a helper  | 37 + 207 of 584, and 1 with a helper  |
 | English        | 3-5    | 83 + 208 of 501, and 41 with a helper | 83 + 208 of 501, and 41 with a helper |
 | English        | 6-8    | 25 + 215 of 431, and 23 with a helper | 25 + 215 of 431, and 23 with a helper |
@@ -27,7 +27,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8    | 15 + 73 of 299                        | 15 + 73 of 299                        |
 | Social studies | 9-12   | 12 + 148 of 719                       | 12 + 148 of 719                       |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
+Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
 
 ## Standards
 
@@ -39,6 +39,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [Georgia K-12 Social Studies Standards](https://gadoe.org/learning/social-studies/). Kindergarten to grade 12. Adopted in 2016. A code looks like this: SS5CG3.a                                                                                           | 2026-12-28 |
 | Arts                           | [Fine Arts Standards](https://gadoe.org/learning/fine-arts/). Kindergarten to grade 12. A code looks like this: VA4.CR.4.b                                                                                                                                 | 2026-12-28 |
 | Computing                      | [Georgia Standards of Excellence for Computer Science](https://gadoe.org/learning/computer-science/). Kindergarten to grade 12. A code looks like this: CSS.CT.6-8.31                                                                                      | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                             | 2026-12-31 |
 | Career and technical education | [Career Clusters and Pathways](https://gadoe.org/ctae/career-clusters-pathways/). Kindergarten to grade 12. A code looks like this: AC-WI-4                                                                                                                | 2026-12-28 |
 
 ## Tests

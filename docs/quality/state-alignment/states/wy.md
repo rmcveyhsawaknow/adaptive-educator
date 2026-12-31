@@ -6,14 +6,14 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 42 + 25 of 78, and 10 with a helper   | 42 + 25 of 78, and 10 with a helper   |
 | Math           | 3-5                | 68 + 20 of 88                         | 68 + 20 of 88                         |
-| Math           | 6-8                | 91 + 41 of 132                        | 91 + 41 of 132                        |
-| Math           | 9-12               | 18 + 37 of 60                         | 18 + 37 of 60                         |
+| Math           | 6-8                | 89 + 42 of 132                        | 89 + 42 of 132                        |
+| Math           | 9-12               | 4 + 20 of 60                          | 4 + 20 of 60                          |
 | English        | K-2                | 50 + 83 of 224, and 2 with a helper   | 50 + 83 of 224, and 2 with a helper   |
 | English        | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
 | English        | 6-8                | 102 + 43 of 273, and 32 with a helper | 102 + 43 of 273, and 32 with a helper |
@@ -32,7 +32,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing      | 6-8                | 3 + 5 of 10                           | 3 + 5 of 10                           |
 | Computing      | 9-12               | 3 + 7 of 11                           | 3 + 7 of 11                           |
 
-Not compared: Arts and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Wyoming. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Wyoming. What they found stands in the result of each course.
 
 ## Standards
 
@@ -44,6 +44,7 @@ Not compared: Arts and Career and technical education. The reviewers compared 5 
 | Social studies                 | [2018 Social Studies Standards (2014 with 2018 additions)](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Adopted in 2018. Schools have used it since fall 2021. A code looks like this: SS5.1.1                                               | 2026-12-28 |
 | Arts                           | [2023 Fine and Performing Arts, Wyoming Content and Performance Standards](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: 8.FPA.C3                              | 2026-12-28 |
 | Computing                      | [2023 Computer Science, Wyoming Content and Performance Standards](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: 2.CS.HS.01                                    | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                                | 2026-12-31 |
 | Career and technical education | [2014 Career and Vocational Education Standards](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Written by the state itself. Adopted in 2014. Schools have used it since fall 2017. A code looks like this: CV12.3.4                           | 2026-12-28 |
 
 ## Tests

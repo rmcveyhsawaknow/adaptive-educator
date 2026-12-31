@@ -6,14 +6,14 @@ Department of education: [Mississippi Department of Education](https://mdek12.or
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 43 + 33 of 86, and 7 with a helper    | 43 + 33 of 86, and 7 with a helper    |
 | Math           | 3-5    | 81 + 32 of 113                        | 81 + 32 of 113                        |
-| Math           | 6-8    | 121 + 66 of 193                       | 121 + 66 of 193                       |
-| Math           | 9-12   | 53 + 140 of 290                       | 53 + 140 of 290                       |
+| Math           | 6-8    | 104 + 50 of 193                       | 104 + 50 of 193                       |
+| Math           | 9-12   | 26 + 56 of 290                        | 26 + 56 of 290                        |
 | English        | K-2    | 50 + 82 of 237, and 2 with a helper   | 50 + 82 of 237, and 2 with a helper   |
 | English        | 3-5    | 131 + 26 of 272, and 70 with a helper | 131 + 26 of 272, and 70 with a helper |
 | English        | 6-8    | 104 + 42 of 276, and 32 with a helper | 104 + 42 of 276, and 32 with a helper |
@@ -27,7 +27,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8    | 4 + 79 of 245                         | 4 + 79 of 245                         |
 | Social studies | 9-12   | 7 + 146 of 669                        | 7 + 146 of 669                        |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Mississippi itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Mississippi itself.
 
 ## Standards
 
@@ -39,6 +39,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [Mississippi College- and Career-Readiness Standards for Social Studies](https://www.sos.ms.gov/adminsearch/ACCode/00000685c.pdf). Kindergarten to grade 12. Schools have used it since fall 2023. A code looks like this: K.CI.1                                                                           | 2026-12-28 |
 | Arts                           | [Mississippi College- and Career-Readiness Arts Learning Standards (2017)](https://mdek12.org/secondaryeducation/arts/). Kindergarten to grade 12. A code looks like this: DA:Cr1.1.PK                                                                                                                      | 2026-12-28 |
 | Computing                      | [2018 Mississippi College- and Career-Readiness Standards for Computer Science](https://www.mdek12.org/sites/default/files/Offices/MDE/OAE/SEC/2018_MCCRS_CS.pdf). Kindergarten to grade 12. Based on: csta. The state made changes. Schools have used it since fall 2018. A code looks like this: CS.1A.1  | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                              | 2026-12-31 |
 | Career and technical education | [Mississippi CTE Curriculum Frameworks](https://www.rcu.msstate.edu/curriculum).                                                                                                                                                                                                                            | 2026-12-28 |
 
 ## Tests

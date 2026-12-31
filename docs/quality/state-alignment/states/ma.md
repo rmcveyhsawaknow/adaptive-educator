@@ -6,14 +6,14 @@ Department of education: [Massachusetts Department of Elementary and Secondary E
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 44 + 27 of 79, and 7 with a helper    | 44 + 27 of 79, and 7 with a helper    |
 | Math           | 3-5    | 84 + 31 of 115                        | 84 + 31 of 115                        |
-| Math           | 6-8    | 100 + 33 of 135                       | 100 + 33 of 135                       |
-| Math           | 9-12   | 174 + 380 of 672                      | 174 + 380 of 672                      |
+| Math           | 6-8    | 100 + 32 of 135                       | 100 + 32 of 135                       |
+| Math           | 9-12   | 74 + 169 of 672                       | 74 + 169 of 672                       |
 | English        | K-2    | 45 + 84 of 235, and 2 with a helper   | 45 + 84 of 235, and 2 with a helper   |
 | English        | 3-5    | 117 + 41 of 275, and 66 with a helper | 117 + 41 of 275, and 66 with a helper |
 | English        | 6-8    | 85 + 61 of 282, and 32 with a helper  | 85 + 61 of 282, and 32 with a helper  |
@@ -31,7 +31,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing      | 6-8    | 4 + 32 of 71                          | 4 + 32 of 71                          |
 | Computing      | 9-12   | 3 + 33 of 65                          | 3 + 33 of 65                          |
 
-Not compared: Arts and Career and technical education. The reviewers compared 116 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 116 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
 
 ## Standards
 
@@ -43,6 +43,7 @@ Not compared: Arts and Career and technical education. The reviewers compared 11
 | Social studies                 | [2018 History and Social Science Framework](https://www.doe.mass.edu/frameworks/current.html). Kindergarten to grade 12. Adopted in 2018. A code looks like this: 5.T1                                                                                             | 2026-12-28 |
 | Arts                           | [2019 Arts Framework](https://www.doe.mass.edu/frameworks/current.html). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2019. A code looks like this: 1-2.D.Cr.01                                                                    | 2026-12-28 |
 | Computing                      | [2016 Digital Literacy and Computer Science Framework](https://www.doe.mass.edu/frameworks/current.html). Kindergarten to grade 12. Adopted in 2016. A code looks like this: 3-5.CAS.a                                                                             | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                     | 2026-12-31 |
 | Career and technical education | [Career and Technical Education Frameworks](https://www.doe.mass.edu/ccte/frameworks/frameworks.html). Adopted in 2025.                                                                                                                                            | 2026-12-28 |
 
 ## Tests

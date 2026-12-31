@@ -64,6 +64,7 @@ export const STATE_SUBJECTS = [
   'social-studies',
   'arts',
   'computing',
+  'personal-finance',
   'practical',
 ] as const
 export type StateSubject = (typeof STATE_SUBJECTS)[number]
@@ -73,7 +74,6 @@ export const DIPLOMA_AREAS = [
   ...STATE_SUBJECTS,
   'health-pe',
   'languages',
-  'personal-finance',
   'electives',
   'other',
 ] as const
