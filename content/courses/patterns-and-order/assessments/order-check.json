@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "order-check",
-  "minutes": 21,
+  "minutes": 23,
   "title": "Show what you can do",
-  "summary": "Nineteen questions about factors, prime numbers, patterns, tables and brackets.",
+  "summary": "Twenty-one questions about factors, prime numbers, patterns, tables and brackets.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -19,7 +19,7 @@
       "id": "patterns",
       "title": "Patterns",
       "domains": ["math.operations.patterns"],
-      "floor": 0.12
+      "floor": 0.09
     },
     {
       "id": "order-of-operations",
@@ -427,6 +427,57 @@
       ],
       "explanation": "The number is always 12 more than the place: p + 12.",
       "difficulty": -0.3
+    },
+    {
+      "id": "check-make-table",
+      "type": "match",
+      "skills": ["math.operations.patterns"],
+      "prompt": "One pack has 8 pens. The number of packs goes in, and the number of pens comes out. Match each number that goes in with the number that comes out.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "2 packs",
+          "right": "16"
+        },
+        {
+          "id": "p2",
+          "left": "5 packs",
+          "right": "40"
+        },
+        {
+          "id": "p3",
+          "left": "7 packs",
+          "right": "56"
+        },
+        {
+          "id": "p4",
+          "left": "11 packs",
+          "right": "88"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Do the same with each number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each pack has 8 pens, so the rule is p × 8: 16, 40, 56 and 88.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-rule-place",
+      "type": "numeric",
+      "skills": ["math.operations.patterns"],
+      "prompt": "The number is always the place plus 15. Which number is at place 9?",
+      "answer": 24,
+      "hints": [
+        {
+          "text": "Put 9 in the place of p in p + 15.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 + 15 = 24.",
+      "difficulty": -0.6
     },
     {
       "id": "check-simple-order",

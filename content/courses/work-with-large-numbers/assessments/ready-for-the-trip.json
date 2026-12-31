@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "ready-for-the-trip",
-  "minutes": 34,
+  "minutes": 38,
   "title": "Show what you can do",
-  "summary": "Twenty-seven questions and a task about numbers up to a billion, powers of ten, decimals, units and number lines.",
+  "summary": "Twenty-nine questions and two tasks about numbers up to a billion, powers of ten, decimals, units and number lines.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -49,7 +49,7 @@
       "id": "large-numbers",
       "title": "Read and compare",
       "domains": ["math.place-value.large-numbers"],
-      "floor": 0.15
+      "floor": 0.12
     }
   ],
   "items": [
@@ -760,6 +760,21 @@
       ]
     },
     {
+      "id": "check-melons",
+      "type": "numeric",
+      "skills": ["math.measurement.convert-stories"],
+      "prompt": "A crate with 6 melons weighs 4.5 kg. Each melon weighs 700 g. How many **grams** does the empty crate weigh?",
+      "answer": 300,
+      "hints": [
+        {
+          "text": "Change 4.5 kg to grams first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4.5 kg are 4,500 g. 6 × 700 = 4,200 g. 4,500 − 4,200 = 300 g.",
+      "difficulty": 0.1
+    },
+    {
       "id": "check-write-million",
       "type": "numeric",
       "skills": ["math.place-value.large-numbers"],
@@ -904,6 +919,91 @@
           "feedback": "The line starts at 600 million."
         }
       ]
+    },
+    {
+      "id": "check-set-large",
+      "type": "task",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "Set two numbers on a line.",
+      "explanation": "358,000,000 is 358 million: 8 steps after 350 million. 8,370 is 7 steps of 10 after 8,300.",
+      "difficulty": -0.2,
+      "points": 1,
+      "goal": "There are two number lines, and each has a red marker. The visitor line counts in millions. A website had 358,000,000 visitors. Set its marker there. On the seat line, each small step is 10. A stadium has 8,370 seats. Set its marker there.",
+      "materials": [
+        {
+          "id": "visitor-line",
+          "name": "Visitor line, in millions",
+          "equipment": "number-line",
+          "values": {
+            "from": 300,
+            "to": 400,
+            "step": 1,
+            "label-every": 10
+          }
+        },
+        {
+          "id": "seat-line",
+          "name": "Seat line",
+          "equipment": "number-line",
+          "values": {
+            "from": 8000,
+            "to": 9000,
+            "step": 10,
+            "label-every": 200
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-set-large-stage",
+          "title": "Set the markers",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "set-visitors",
+              "instruction": "Set the marker of the visitor line to 358,000,000.",
+              "action": "set",
+              "target": "visitor-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 358,
+                "max": 358
+              },
+              "feedback": "358,000,000 is 358 million. It lies between 350 and 360 on this line."
+            },
+            {
+              "id": "set-seats",
+              "instruction": "Set the marker of the seat line to 8,370.",
+              "action": "set",
+              "target": "seat-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 8370,
+                "max": 8370
+              },
+              "feedback": "8,370 lies between 8,200 and 8,400. Each small step is 10."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-place-name",
+      "type": "numeric",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "Which digit stands in the **hundred thousands** place of 912,476,308?",
+      "answer": 4,
+      "hints": [
+        {
+          "text": "Find the thousands group first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The thousands group is 476. Its first digit, 4, counts the hundred thousands.",
+      "difficulty": -0.5
     }
   ]
 }

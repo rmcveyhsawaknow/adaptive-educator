@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "room-check",
-  "minutes": 25,
+  "minutes": 27,
   "title": "Show what you can do",
-  "summary": "Twenty questions and a task about area, perimeter, formulas and volume.",
+  "summary": "Twenty-two questions and a task about area, perimeter, formulas and volume.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -13,13 +13,13 @@
       "id": "area",
       "title": "Area",
       "domains": ["math.measurement.area"],
-      "floor": 0.12
+      "floor": 0.09
     },
     {
       "id": "perimeter",
       "title": "Perimeter",
       "domains": ["math.measurement.perimeter"],
-      "floor": 0.12
+      "floor": 0.09
     },
     {
       "id": "volume",
@@ -202,6 +202,37 @@
       ],
       "explanation": "2 rows have 2 × 6 tiles, 3 rows have 3 × 6. So r rows have r × 6 tiles.",
       "difficulty": -0.9
+    },
+    {
+      "id": "check-square-area-rule",
+      "type": "choice",
+      "skills": ["math.measurement.area"],
+      "prompt": "A square has sides of s feet. Which rule gives its **area**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 × s",
+          "feedback": "That is the perimeter."
+        },
+        {
+          "id": "b",
+          "text": "2 × s",
+          "feedback": "That is only two sides together."
+        },
+        {
+          "id": "c",
+          "text": "s × s"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Think of rows of square tiles.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are s rows with s squares in each: s × s.",
+      "difficulty": -1
     },
     {
       "id": "check-four-sides",
@@ -406,6 +437,41 @@
       ],
       "explanation": "A square has 4 equal sides, so it is 4 × s once around.",
       "difficulty": -1.2
+    },
+    {
+      "id": "check-rect-perimeter-rule",
+      "type": "choice",
+      "skills": ["math.measurement.perimeter"],
+      "prompt": "Which rule gives the **perimeter** of this rectangle?",
+      "image": {
+        "src": "media/rect-a-b.svg",
+        "alt": "A rectangle. The upper and the lower side are marked a. The left and the right side are marked b."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a × b",
+          "feedback": "That is the area."
+        },
+        {
+          "id": "b",
+          "text": "2 × a + 2 × b"
+        },
+        {
+          "id": "c",
+          "text": "2 × a + b",
+          "feedback": "One side is still missing."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Go once around it. Which sides do you pass?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are two sides of length a and two of length b.",
+      "difficulty": -1
     },
     {
       "id": "check-units",

@@ -5,7 +5,7 @@
   "summary": "Add up all the sides, and find one that is missing.",
   "skills": ["math.measurement.perimeter"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -54,6 +54,46 @@
       "type": "text",
       "title": "A rule for the way around",
       "body": "A rectangle has two lengths and two widths. So for every rectangle: **perimeter = 2 × length + 2 × width**, or P = 2 × l + 2 × w. Here it is 2 × 8 + 2 × 3 = 16 + 6 = 22. A square has 4 equal sides, so P = 4 × side."
+    },
+    {
+      "id": "try-rule-picture",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "sides-in-order",
+        "type": "choice",
+        "skills": ["math.measurement.perimeter"],
+        "prompt": "Start at a corner and go once around this rectangle. Which line adds up **what you walk**?",
+        "image": {
+          "src": "media/rect-l-w.svg",
+          "alt": "A rectangle. The upper and the lower side are marked l. The left and the right side are marked w."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "l + w",
+            "feedback": "That is only halfway around."
+          },
+          {
+            "id": "b",
+            "text": "l × w",
+            "feedback": "That counts the squares inside. You walk along the edge."
+          },
+          {
+            "id": "c",
+            "text": "l + w + l + w"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many sides do you pass?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You pass l, w, l and w. That is two lengths and two widths, so it is the same as 2 × l + 2 × w.",
+        "difficulty": -1.2
+      }
     },
     {
       "id": "any-shape",

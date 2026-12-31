@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "store-check",
-  "minutes": 32,
+  "minutes": 35,
   "title": "Show what you can do",
-  "summary": "Thirty-one questions about rounding, adding, taking away, large numbers, multiplying, sharing, and stories with more than one step.",
+  "summary": "Thirty-four questions about rounding, adding, taking away, large numbers, multiplying, sharing, and stories with more than one step.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -43,7 +43,7 @@
       "id": "multi-step-stories",
       "title": "Stories with steps",
       "domains": ["math.operations.multi-step-stories"],
-      "floor": 0.12
+      "floor": 0.09
     }
   ],
   "items": [
@@ -918,6 +918,99 @@
       ],
       "explanation": "If each one pays “about” the right amount, the sum does not fit the bill. For the other jobs, an estimate is enough.",
       "difficulty": -0.7
+    },
+    {
+      "id": "check-second-way",
+      "type": "choice",
+      "skills": ["math.operations.multi-step-stories"],
+      "prompt": "12 teams each get 7 red balls and 3 blue balls. Kai works out 12 × 7 = 84 and 12 × 3 = 36, and then 84 + 36 = 120. Which second way shows that this is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 + 7 + 3 = 22",
+          "feedback": "Each team gets the balls. You cannot add teams and balls."
+        },
+        {
+          "id": "b",
+          "text": "7 + 3 = 10, and 12 × 10 = 120"
+        },
+        {
+          "id": "c",
+          "text": "12 × 7 × 3 = 252",
+          "feedback": "Red and blue balls are added, not multiplied."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many balls does one team get?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One team gets 10 balls. 12 teams get 12 × 10 = 120. Both ways agree.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-prove-right",
+      "type": "choice",
+      "skills": ["math.operations.multi-step-stories"],
+      "prompt": "A baker fills 8 trays with 25 rolls each. 30 rolls are sold. The baker says that 170 are left. Which one shows that this is **right**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "170 is less than 200.",
+          "feedback": "Many wrong answers are less than 200, too."
+        },
+        {
+          "id": "b",
+          "text": "8 + 25 + 30 = 63",
+          "feedback": "This does not follow the story."
+        },
+        {
+          "id": "c",
+          "text": "170 + 30 = 200, and 200 ÷ 8 = 25"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Start with 170, and go back through the story.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Put the 30 rolls back: 200. Share them onto 8 trays: 25 on each. That is how the story starts.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "check-tool",
+      "type": "choice",
+      "skills": ["math.operations.multi-step-stories"],
+      "prompt": "Bus 1 leaves every 6 minutes, and bus 2 every 9 minutes. Both leave now. You want to know when they leave together again. Which tool fits **best**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An estimate, because “about” is enough",
+          "feedback": "You need the exact minute."
+        },
+        {
+          "id": "b",
+          "text": "A table with the times of both buses"
+        },
+        {
+          "id": "c",
+          "text": "Adding 6 and 9 on paper",
+          "feedback": "15 minutes is not a time at which bus 2 leaves."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Two things go on side by side.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a table, you write 6, 12, 18 and 9, 18. 18 is in both rows.",
+      "difficulty": -0.3
     }
   ]
 }
