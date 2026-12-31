@@ -6,26 +6,26 @@ Department of education: [Maine Department of Education](https://www.maine.gov/d
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                                | With all courses                     |
-| -------------- | ------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2    | 58 + 11 of 78, and 9 with a helper   | 58 + 11 of 78, and 9 with a helper   |
-| Math           | 3-5    | 95 + 11 of 114                       | 95 + 11 of 114                       |
-| Math           | 6-8    | 114 + 10 of 126                      | 114 + 10 of 126                      |
-| Math           | 9-12   | 141 + 24 of 197, and 3 with a helper | 141 + 24 of 197, and 3 with a helper |
-| English        | K-2    | 85 + 10 of 186, and 21 with a helper | 85 + 10 of 186, and 21 with a helper |
-| English        | 3-5    | 54 + 29 of 191, and 13 with a helper | 54 + 29 of 191, and 13 with a helper |
-| English        | 6-8    | 21 + 23 of 68, and 6 with a helper   | 21 + 23 of 68, and 6 with a helper   |
-| English        | 9-12   | 16 + 21 of 55                        | 16 + 21 of 55                        |
-| Science        | K-2    | 22 + 5 of 33, and 5 with a helper    | 22 + 5 of 33, and 5 with a helper    |
-| Science        | 3-5    | 41 + 3 of 45, and 1 with a helper    | 41 + 3 of 45, and 1 with a helper    |
-| Science        | 6-8    | 49 + 10 of 59                        | 49 + 10 of 59                        |
-| Science        | 9-12   | 33 + 35 of 71                        | 33 + 35 of 71                        |
-| Social studies | K-2    | 3 + 11 of 36                         | 3 + 11 of 36                         |
-| Social studies | 3-5    | 1 + 11 of 39                         | 1 + 11 of 39                         |
-| Social studies | 6-8    | 0 + 15 of 43                         | 0 + 15 of 43                         |
-| Social studies | 9-12   | 1 + 5 of 46                          | 1 + 5 of 46                          |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 58 + 11 of 78, and 9 with a helper    | 58 + 11 of 78, and 9 with a helper    |
+| Math           | 3-5    | 106 + 8 of 114                        | 106 + 8 of 114                        |
+| Math           | 6-8    | 114 + 10 of 126                       | 114 + 10 of 126                       |
+| Math           | 9-12   | 141 + 24 of 197, and 3 with a helper  | 141 + 24 of 197, and 3 with a helper  |
+| English        | K-2    | 89 + 11 of 186, and 23 with a helper  | 89 + 11 of 186, and 23 with a helper  |
+| English        | 3-5    | 114 + 27 of 191, and 41 with a helper | 114 + 27 of 191, and 41 with a helper |
+| English        | 6-8    | 23 + 24 of 68, and 7 with a helper    | 23 + 24 of 68, and 7 with a helper    |
+| English        | 9-12   | 16 + 21 of 55                         | 16 + 21 of 55                         |
+| Science        | K-2    | 22 + 5 of 33, and 5 with a helper     | 22 + 5 of 33, and 5 with a helper     |
+| Science        | 3-5    | 41 + 3 of 45, and 1 with a helper     | 41 + 3 of 45, and 1 with a helper     |
+| Science        | 6-8    | 49 + 10 of 59                         | 49 + 10 of 59                         |
+| Science        | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
+| Social studies | K-2    | 3 + 11 of 36                          | 3 + 11 of 36                          |
+| Social studies | 3-5    | 1 + 10 of 39                          | 1 + 10 of 39                          |
+| Social studies | 6-8    | 0 + 15 of 43                          | 0 + 15 of 43                          |
+| Social studies | 9-12   | 1 + 5 of 46                           | 1 + 5 of 46                           |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Maine itself.
 
