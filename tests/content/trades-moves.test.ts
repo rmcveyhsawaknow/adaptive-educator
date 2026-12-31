@@ -1070,6 +1070,15 @@ describe('the step that shows the skill decides (#1226)', () => {
     expect(task!.passed).toContain('t-measure')
   })
 
+  it.each(['t-again', 't-again-two'])('needs the last try of the meter: %s', async (left) => {
+    const { session, task, steps, attempt } = await start(...PANEL)
+    session.leave()
+    for (const { id } of steps) if (id !== left) attempt(id)
+    expect(task!.dangers).toEqual([])
+    expect(steps.filter(({ id }) => !task!.passed.includes(id)).map(({ id }) => id)).toEqual([left])
+    expect(steps.find(({ id }) => id === left)!.critical).toBe(true)
+  })
+
   it('stops the white wire without a lock', async () => {
     const { session, task, to, act, attempt } = await start(...PANEL)
     to('t-neutral')
