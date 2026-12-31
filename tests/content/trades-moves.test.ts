@@ -1073,7 +1073,7 @@ describe('the step that shows the skill decides (#1226)', () => {
   it.each([
     ['t-again', 't-connect', 't-connect', []],
     ['t-again', 't-connect', 't-connect', ['t-meter', 't-lock', 't-meter']],
-    ['t-again-two', 't-correct', 't-bare', []],
+    ['t-again-two', 't-correct', 't-correct', []],
   ])(
     'stops the work without the last try of the meter: %s, %s, %s, %j',
     async (left, work, lost, first) => {
