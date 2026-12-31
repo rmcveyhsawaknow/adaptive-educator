@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "reasons-and-lengths",
-  "minutes": 24,
+  "minutes": 31,
   "title": "Reasons and lengths",
-  "summary": "Fifteen questions about reasons in circles, curves and lines, and about shapes on a grid.",
+  "summary": "Nineteen tasks: give reasons for angles, arcs and equations, and find lengths and areas.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -394,16 +394,20 @@
       "id": "t-perimeter",
       "type": "numeric",
       "skills": ["math.geometry.coordinate-proof"],
-      "prompt": "A triangle has the corners (−2, 0), (4, 8) and (4, 0). How long is the way around it?",
-      "answer": 24,
+      "prompt": "A triangle has the corners (−5, 0), (4, 12) and (4, 0). How long is the way around it?",
+      "answer": 36,
       "mistakes": [
         {
-          "answer": 14,
+          "answer": 21,
           "feedback": "You left out the slanted side."
         },
         {
-          "answer": 48,
-          "feedback": "That is the double area."
+          "answer": 54,
+          "feedback": "That is the area. Add the three sides."
+        },
+        {
+          "answer": 42,
+          "feedback": "You added across and up for the slanted side. Use Pythagoras."
         }
       ],
       "hints": [
@@ -412,7 +416,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "6 + 8 + $\\sqrt{36 + 64}$ = 6 + 8 + 10 = 24.",
+      "explanation": "9 + 12 + $\\sqrt{81 + 144}$ = 9 + 12 + 15 = 36.",
       "difficulty": 2.0
     },
     {
@@ -443,6 +447,124 @@
       ],
       "explanation": "The box is 6 × 5 = 30. The pieces outside have the areas 6, 6 and 5. 30 − 17 = 13.",
       "difficulty": 2.5
+    },
+    {
+      "id": "t-equation-why",
+      "type": "choice",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "Where does the equation $(x - h)^2 + (y - k)^2 = r^2$ of a circle come from?",
+      "options": [
+        {
+          "id": "a",
+          "text": "from the area of the circle, with the radius r",
+          "feedback": "The area is πr². There is no π here."
+        },
+        {
+          "id": "b",
+          "text": "from Pythagoras, with the legs x − h and y − k"
+        },
+        {
+          "id": "c",
+          "text": "from the way around the circle, cut into r equal parts",
+          "feedback": "The equation says how far a point is from the center."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the way from the center to a point of the circle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From (h, k) to (x, y), it is x − h across and y − k up. These are the legs of a right triangle, and r is its longest side.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-center",
+      "type": "choice",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "What is the center of the circle $x^2 + y^2 + 4x - 12y + 15 = 0$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(−2, 6)"
+        },
+        {
+          "id": "b",
+          "text": "(2, −6)",
+          "feedback": "$x^2 + 4x$ belongs to $(x + 2)^2$. Which x makes this 0?"
+        },
+        {
+          "id": "c",
+          "text": "(−4, 12)",
+          "feedback": "Take half of each number."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Complete both squares.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$(x + 2)^2 + (y - 6)^2 = -15 + 4 + 36 = 25$. So the center is (−2, 6).",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-down",
+      "type": "choice",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "The focus is (−3, 2), and the line is $y = 8$. Which parabola is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$y - 5 = \\frac{(x + 3)^2}{12}$",
+          "feedback": "The focus lies below the line. Which way does it open?"
+        },
+        {
+          "id": "b",
+          "text": "$y - 8 = -\\frac{(x + 3)^2}{24}$",
+          "feedback": "The turning point does not lie on the line. It is halfway."
+        },
+        {
+          "id": "c",
+          "text": "$y - 5 = -\\frac{(x + 3)^2}{12}$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Find the turning point first. Then find p with its sign.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The turning point is (−3, 5). From there it is 3 down to the focus, so p = −3 and 4p = −12.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-rectangle",
+      "type": "numeric",
+      "skills": ["math.geometry.coordinate-proof"],
+      "prompt": "A rectangle has the corners (1, 0), (4, 4), (−8, 13) and (−11, 9), in this order. What is its area?",
+      "answer": 75,
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "That is the way around."
+        },
+        {
+          "answer": 20,
+          "feedback": "You added the two sides. Multiply them."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How long are two sides that meet at one corner?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\sqrt{9 + 16} = 5$ and $\\sqrt{144 + 81} = 15$. The area is 5 × 15 = 75.",
+      "difficulty": 2.0
     }
   ]
 }

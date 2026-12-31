@@ -5,7 +5,7 @@
   "summary": "Read shares from a two-way table.",
   "skills": ["math.data.two-way-tables"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 16,
   "place": {
     "bay": "desk"
   },
@@ -55,10 +55,120 @@
       "sources": ["im-a1-3-2"]
     },
     {
+      "id": "build",
+      "type": "example",
+      "title": "Build your own table",
+      "problem": "Ten friends say if they have a bike (B) or not (–), and if they live in town (T) or outside (O): BT, –T, BO, BT, –T, BO, BO, –O, BT, BO. Make a two-way table.",
+      "work": [
+        "Take one question for the rows: town and outside. Take the other one for the columns: bike and no bike.",
+        "Count each pair. Town: 3 with a bike, 2 without. Outside: 4 with a bike, 1 without.",
+        "Add the totals: 5 and 5 for the rows, 7 and 3 for the columns.",
+        "Check: 5 + 5 = 10, and 7 + 3 = 10."
+      ],
+      "answer": "Each friend is in exactly one of the four cells. The totals stand at the edge.",
+      "sources": ["im-a1-3-2"]
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Fill the cell",
+      "item": {
+        "id": "count-cell",
+        "type": "numeric",
+        "skills": ["math.data.two-way-tables"],
+        "prompt": "Nine guests order soup (S) or salad (L), and tea (T) or water (W): ST, LW, SW, LT, SW, ST, LW, SW, LT. You make a two-way table. Which number goes into the cell “soup and water”?",
+        "answer": 3,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "That is the total for soup."
+          },
+          {
+            "answer": 2,
+            "feedback": "That is “soup and tea”."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Count only the pairs SW.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "SW is there 3 times. The total for soup is 5, and for water it is also 5.",
+        "difficulty": 1.8
+      }
+    },
+    {
       "id": "three",
       "type": "text",
       "title": "Three kinds of shares",
       "body": "You can compare a count with three different totals:\n\n- **Joint:** with all people. 30 of 150, or 20%, are in grade 9 and walk.\n\n- **Marginal:** a total at the edge. 50 of 150, or about 33%, walk.\n\n- **Conditional:** with one row or one column only. Of the 100 in grade 9, 30 walk: 30%."
+    },
+    {
+      "id": "try-edge",
+      "type": "check",
+      "title": "At the edge",
+      "item": {
+        "id": "marginal-share",
+        "type": "numeric",
+        "skills": ["math.data.two-way-tables"],
+        "prompt": "Of 80 people at a lake, 24 swim and are under 20. 8 swim and are 20 or older. 16 are under 20 and do not swim. The rest are 20 or older and do not swim. What percent of all people **swim**?",
+        "answer": 40,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "That is only the joint share of the swimmers under 20."
+          },
+          {
+            "answer": 60,
+            "feedback": "That is the share of swimmers among those under 20."
+          },
+          {
+            "answer": 32,
+            "feedback": "That is a count. What percent of 80 is it?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "First find the total for “swims”: under 20 and older ones together.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "24 + 8 = 32 people swim. 32 of 80 is 40%. This is a marginal share: a total at the edge.",
+        "difficulty": 1.8,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "try-joint",
+      "type": "check",
+      "title": "In one cell",
+      "item": {
+        "id": "joint-share",
+        "type": "numeric",
+        "skills": ["math.data.two-way-tables"],
+        "prompt": "It is the same lake: 80 people, and 16 of them are under 20 **and** do not swim. What joint share is that, in percent?",
+        "answer": 20,
+        "mistakes": [
+          {
+            "answer": 40,
+            "feedback": "That is the share among those under 20. A joint share compares with all people."
+          },
+          {
+            "answer": 16,
+            "feedback": "That is the count."
+          }
+        ],
+        "hints": [
+          {
+            "text": "A joint share compares one cell with all people.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "16 of 80 is 20%.",
+        "difficulty": 1.8,
+        "unit": "%"
+      }
     },
     {
       "id": "both",

@@ -5,7 +5,7 @@
   "summary": "Prove theorems about the middles of the sides, with similar triangles.",
   "skills": ["math.geometry.proofs", "math.geometry.similarity"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -90,6 +90,69 @@
         "From A, there are two of them: 14."
       ],
       "answer": "14 centimeters from A, and 7 from the middle of BC."
+    },
+    {
+      "id": "try-three",
+      "type": "check",
+      "title": "All three meet",
+      "item": {
+        "id": "medians-meet",
+        "type": "order",
+        "skills": ["math.geometry.proofs"],
+        "prompt": "AD is a median of the triangle ABC. Put the steps in order. They show that all three medians meet at one point.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "The medians from B and from C both cut AD in the ratio 2 to 1, counted from A."
+          },
+          {
+            "id": "b",
+            "text": "Only one point of AD does this. Call it G. So both medians go through G."
+          },
+          {
+            "id": "c",
+            "text": "G lies on AD, too. So all three medians go through G."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Start with what the two other medians do to AD.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two different points can’t both cut AD in the ratio 2 to 1, counted from A. That is why there is only one meeting point.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-ratio",
+      "type": "check",
+      "title": "How far?",
+      "item": {
+        "id": "centroid-near",
+        "type": "numeric",
+        "skills": ["math.geometry.proofs"],
+        "prompt": "The median from B to the middle of AC is 24 inches long. How far is the centroid from the **middle of AC**, in inches?",
+        "answer": 8,
+        "mistakes": [
+          {
+            "answer": 16,
+            "feedback": "That is how far it is from B."
+          },
+          {
+            "answer": 12,
+            "feedback": "The centroid is not halfway."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many equal parts does the ratio 2 to 1 make?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 to 1 makes 3 equal parts of 8 inches. Two of them lie at the corner B, and one at the side.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "try-mid",

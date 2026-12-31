@@ -5,7 +5,7 @@
   "summary": "Multiply a vector by a number, and add forces that are given by size and angle.",
   "skills": ["math.numbers.vectors"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -70,6 +70,46 @@
         "Check: $\\sqrt{225 + 400} = 25$."
       ],
       "answer": "−2.5v = ⟨15, −20⟩. Its length is 25, and it points the other way."
+    },
+    {
+      "id": "try-picture",
+      "type": "check",
+      "title": "Find it in the picture",
+      "item": {
+        "id": "which-scaled",
+        "type": "choice",
+        "skills": ["math.numbers.vectors"],
+        "prompt": "Which arrow in the picture is −2v, and in which direction does it point?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A, along v",
+            "feedback": "A is 2v. The minus turns the arrow around."
+          },
+          {
+            "id": "b",
+            "text": "B, opposite to v"
+          },
+          {
+            "id": "c",
+            "text": "C, opposite to v",
+            "feedback": "C has the right direction, but it is only as long as v."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How long is −2v? Which way does it point?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−2v is twice as long as v, and the minus makes it point the opposite way.",
+        "difficulty": 2.6,
+        "image": {
+          "src": "media/scaled-arrows.svg",
+          "alt": "Four parallel arrows. v goes 2 right and 1 up. A goes 4 right and 2 up. B goes 4 left and 2 down. C goes 2 left and 1 down."
+        }
+      }
     },
     {
       "id": "try-scale",
@@ -170,6 +210,42 @@
       "type": "text",
       "title": "From an angle to components",
       "body": "Sometimes you know the magnitude and the angle, not the components. Right triangles help. A vector with magnitude r and direction θ (say “theta”) is\n\n$\\langle r \\times \\cos θ, \\; r \\times \\sin θ \\rangle$\n\nFor r = 10 and 30°, that is about ⟨8.66, 5⟩. It also works for angles over 90°. Then the calculator gives a negative cosine: the arrow points to the left."
+    },
+    {
+      "id": "try-two-angles",
+      "type": "check",
+      "title": "Add two arrows from their angles",
+      "item": {
+        "id": "sum-from-angles",
+        "type": "choice",
+        "skills": ["math.numbers.vectors"],
+        "prompt": "One force has 6 newtons at 0°, the other one 8 newtons at 90°. What are the magnitude and the direction of the sum?",
+        "options": [
+          {
+            "id": "a",
+            "text": "14 newtons at 45°",
+            "feedback": "The two do not point the same way, and they are not equally strong."
+          },
+          {
+            "id": "b",
+            "text": "10 newtons at about 53.1°"
+          },
+          {
+            "id": "c",
+            "text": "10 newtons at about 36.9°",
+            "feedback": "The stronger force points up. So the sum is closer to 90°."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Write both forces with components.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "⟨6, 0⟩ + ⟨0, 8⟩ = ⟨6, 8⟩. The length is 10, and $\\tan^{-1}(8 \\div 6)$ ≈ 53.1°.",
+        "difficulty": 2.6
+      }
     },
     {
       "id": "worked-angle",
