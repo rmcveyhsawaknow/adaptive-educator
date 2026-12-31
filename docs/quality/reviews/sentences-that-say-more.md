@@ -1,7 +1,7 @@
 # Review of Sentences that say more
 
 - Verdict: passed
-- Fingerprint: 59f2ada5c04762be
+- Fingerprint: e4da74b80bfe09cf
 - Reviewed: 2026-12-31
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -40,3 +40,4 @@
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The blocks of the lab are called word blocks. New required questions on marks, on a formal line and on ways of speaking, and two new extra ones. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: three lessons, on had, has and will have, on states and ifs, and on longer and shorter sentences. Taught, practiced by every learner and tested: L.4.1.a, L.4.1.e, L.5.1.a, L.5.1.b, L.5.1.c, L.5.1.d, L.5.3.a, L.5.3.b. The review asked for wrong options that are as long as the right one. Every new and changed step was read and answered, and new sources and pictures were opened. The changed lessons and the test were played in flat view with the keyboard on a desktop, the new lessons in 3D, too. Can wait: the test has 30 questions, so a second, shorter one would help.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: _that_ and _which_, verbs with helpers, loose sentences, and a first test, so that the last test is shorter. The review had no points. The lessons and the tests were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. Corrected: the question on small helping verbs had two right answers. Each gap now tells what the speaker means, so only one verb fits. New: a question on “were” with “-ing”. The test was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.

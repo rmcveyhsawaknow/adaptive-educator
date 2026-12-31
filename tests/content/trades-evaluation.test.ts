@@ -309,11 +309,27 @@ describe('gas and an arc', () => {
     for (const step of steps.slice(1)) attempt(step.id)
     expect(steps.map(({ id }) => id).filter((id) => !task.passed.includes(id))).toEqual(['t-tighten'])
   })
+  it('count a look at the loose screws before the chain is on, and before the repair', async () => {
+    const { to, attempt, finish, alarm, session } = await start(
+      'cut-and-choose-metals',
+      'one-cut-with-gas-one-with-air',
+    )
+    for (const id of ['oxygen-loose', 'fuel-loose', 'loose', 'chain', 'oxygen']) attempt(id)
+    expect(alarm()).toBeUndefined()
+    to('oxygen-loose-again')
+    for (const id of ['oxygen-loose-again', 'fuel-loose-again', 'loose-again']) attempt(id)
+    expect(session.isDone('loose-again')).toBe(true)
+    attempt('tighten')
+    finish()
+    expect(alarm()).toBeUndefined()
+    expect(session.result?.missed).toEqual([])
+    expect(session.result?.passed).toBe(true)
+  })
   it.each(PLACES)('start with loose regulators after a repair, too, in %s', async (id, p) => {
     for (const gas of ['oxygen', 'fuel']) {
       const { world, attempt, to, act, alarm } = await start('cut-and-choose-metals', id)
-      to(`${p}tighten`)
-      attempt(`${p}tighten`)
+      to(`${p}oxygen-loose-again`)
+      if (world.value('torch', 'joints') !== 'tightened') attempt(`${p}tighten`)
       act('torch', 'set', `${gas}-valve`, 'open')
       expect(alarm(), gas).toBe('A bottle opened with a tight regulator')
       expect(world.value('torch', `${gas}-valve`), gas).toBe('closed')
@@ -554,7 +570,9 @@ describe('the test of a sink', () => {
     session.check()
     expect(session.isDone(`${p}test-sink`)).toBe(false)
     const { feedback } = steps.find((step) => step.id === `${p}test-sink`)!
-    expect(session.feedback?.text).toBe(feedback)
+    expect(session.feedback?.text).toBe(
+      p ? 'There is nothing new to check yet. Work on the sink next.' : feedback,
+    )
   })
   it.each(PLACES)('has to be done again after the trap was off in %s', async (id, p) => {
     const { world, session, task, to, act, finish } = await start('sinks-toilets-water-heaters', id)

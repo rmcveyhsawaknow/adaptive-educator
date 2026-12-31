@@ -68,6 +68,42 @@
       "sources": ["csta"]
     },
     {
+      "id": "choice-why",
+      "type": "check",
+      "title": "What and why",
+      "item": {
+        "id": "pick-and-why",
+        "type": "choice",
+        "skills": ["computing.programming.first-bugs"],
+        "prompt": "Kai’s robot goes 4 squares. Kai used “repeat 4”. Which line tells what he picked **and** why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“I made a robot and it is a lot of fun.”",
+            "feedback": "It does not say what he picked for the program."
+          },
+          {
+            "id": "b",
+            "text": "“I used repeat 4.”",
+            "feedback": "That tells what he picked. It does not tell why."
+          },
+          {
+            "id": "c",
+            "text": "“I used repeat 4, because the step comes 4 times.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for the word “because”.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what he picked, and the word “because” gives the reason.",
+        "difficulty": -2.1
+      }
+    },
+    {
       "id": "worked",
       "type": "example",
       "problem": "Sol made a robot that goes to the door. What can Sol say?",
@@ -154,31 +190,31 @@
           "id": "say-why",
           "type": "choice",
           "skills": ["computing.programming.first-bugs"],
-          "prompt": "Kai used “repeat 4”. Which line tells **why**?",
+          "prompt": "May took a turn out of her program. How can she tell **why**?",
           "options": [
             {
               "id": "a",
-              "text": "“I like the number 4.”",
-              "feedback": "Does that tell what the program needs?"
+              "text": "“I took out block 3.”",
+              "feedback": "That tells what she did. It does not tell why."
             },
             {
               "id": "b",
-              "text": "“I used repeat 4.”",
-              "feedback": "That tells what he did. It does not tell why."
+              "text": "“With the turn, it hit the wall.”"
             },
             {
               "id": "c",
-              "text": "“The robot goes 4 squares, so the step comes 4 times.”"
+              "text": "“I like it when it is short.”",
+              "feedback": "Does that tell what went wrong?"
             }
           ],
-          "answer": "c",
+          "answer": "b",
           "hints": [
             {
-              "text": "Which line gives a reason?",
+              "text": "What did she see in the test?",
               "cost": 0.25
             }
           ],
-          "explanation": "It gives the reason for the 4.",
+          "explanation": "It gives the reason: the test showed that the turn was wrong.",
           "difficulty": -1.6
         }
       ]

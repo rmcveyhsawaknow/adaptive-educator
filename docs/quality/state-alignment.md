@@ -94,7 +94,7 @@ Only these kinds may use a helper task:
 | -------------------------------------------------------------------------------------- | -------------------------------------------- |
 | Speaking and listening to other people                                                 | `SL.*.1`, `SL.*.4`, `SL.*.6`                 |
 | A text of the learner's own that is longer than an answer, with planning and revising  | `W.*.1` to `W.*.6`, `W.*.10`                 |
-| A short research project of the learner's own, with notes from two or more sources       | `W.*.7`, `W.*.8`, from grade 3               |
+| A short research project of the learner's own, with notes from two or more sources     | `W.*.7`, `W.*.8`, from grade 3               |
 | Reading aloud                                                                          | `RF.*.4`                                     |
 | Making or trying something with real materials, where the doing itself is the standard | `NGSS` engineering design with a built model |
 | Working or deciding together, or acting in a community                                 | `D4.6` to `D4.8`                             |
@@ -162,12 +162,12 @@ The count uses the document that a state teaches from this school year. In four 
 
 These start later. Whoever writes for one of these states works from the new document, because the old one will be gone when the course is done. [#1637](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1637) changes the count over.
 
-| Starts in | Already in the open data (1.18.0) | Not there yet |
-| --- | --- | --- |
-| 2027-28 | Louisiana math and English, Montana English, North Carolina English, Ohio English and social studies to grade 8, South Dakota math, Washington math and English | Indiana math, Tennessee social studies |
-| 2028-29 | Oregon English | North Carolina math, Washington science |
-| 2029-30 | | Florida science, Tennessee English |
-| Not set | | Utah math |
+| Starts in | Already in the open data (1.18.0)                                                                                                                               | Not there yet                           |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| 2027-28   | Louisiana math and English, Montana English, North Carolina English, Ohio English and social studies to grade 8, South Dakota math, Washington math and English | Indiana math, Tennessee social studies  |
+| 2028-29   | Oregon English                                                                                                                                                  | North Carolina math, Washington science |
+| 2029-30   |                                                                                                                                                                 | Florida science, Tennessee English      |
+| Not set   |                                                                                                                                                                 | Utah math                               |
 
 Maryland and Minnesota math and Kentucky English already link to the document that starts later, because the open data has made the change.
 
@@ -360,7 +360,7 @@ State standards shows a notice for each state with facts older than a year. It g
 | Kindergarten to grade 2 | [What was found](state-alignment/k-2.md)    | 26, December 2026 |
 | Grades 3 to 5           | [What was found](state-alignment/3-5.md)    | 44, December 2026 |
 | Grades 6 to 8           | [What was found](state-alignment/6-8.md)    | 52, December 2026 |
-| Grades 9 to 12          | [What was found](state-alignment/9-12.md)   | 55, December 2026 |
+| Grades 9 to 12          | [What was found](state-alignment/9-12.md)   | 56, December 2026 |
 | Trades                  | [What was found](state-alignment/trades.md) | 31, December 2026 |
 
 ## What the trial changed
