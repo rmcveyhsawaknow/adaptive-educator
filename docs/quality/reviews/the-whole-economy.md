@@ -1,8 +1,8 @@
 # Review of The whole economy
 
 - Verdict: passed
-- Fingerprint: a3680baab3b11bc9
-- Reviewed: 2026-12-30
+- Fingerprint: a7a6c6cff9ccfede
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -33,3 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `date-the-great-recession`, cards go to factories, gears, the Capitol and a bank. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The goal of the lab “Date the Great Recession” now names all five parts, and says “check” after each setting of parts 1 and 2. The answers and the checks stayed the same. The settings of parts 1 to 3 were done from the goal alone in code, and the lab was finished with the keyboard, in 3D and in flat view on a desktop. No other words changed.
