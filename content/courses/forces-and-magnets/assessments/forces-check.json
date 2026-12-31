@@ -1,26 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "forces-check",
-  "minutes": 24,
-  "title": "Show what you can do",
-  "summary": "Eighteen questions and a task about pushes, magnets, gravity and energy.",
+  "minutes": 10,
+  "title": "Show what you know about gravity and energy",
+  "summary": "Eight questions about gravity and the energy of motion.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "parts": [
-    {
-      "id": "balanced-forces",
-      "title": "Pushes and pulls",
-      "domains": ["science.forces.balanced-forces"],
-      "floor": 0.15
-    },
-    {
-      "id": "magnets",
-      "title": "Magnets and charge",
-      "domains": ["science.forces.magnets"],
-      "floor": 0.15
-    },
     {
       "id": "gravity-down",
       "title": "Which way is down",
@@ -35,402 +23,6 @@
     }
   ],
   "items": [
-    {
-      "id": "check-pull",
-      "type": "choice",
-      "skills": ["science.forces.balanced-forces"],
-      "prompt": "Two dogs pull on a toy, one to the left and one to the right. First the toy lies still. Then it starts to move to the left. What happened?",
-      "options": [
-        {
-          "id": "a",
-          "text": "The dog on the right pulls harder now.",
-          "feedback": "Then the toy would start to move to the right."
-        },
-        {
-          "id": "b",
-          "text": "The dog on the left pulls harder now."
-        },
-        {
-          "id": "c",
-          "text": "Both dogs pull equally hard.",
-          "feedback": "Then the toy would still lie still."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Which way does the toy start to move?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The toy starts to move the way of the stronger pull.",
-      "difficulty": -1.8
-    },
-    {
-      "id": "check-balance",
-      "type": "choice",
-      "skills": ["science.forces.balanced-forces"],
-      "prompt": "Sam wants to find out what *balanced* pulls do to a cart. Which test fits?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Pull on both sides with 3 newtons."
-        },
-        {
-          "id": "b",
-          "text": "Pull on one side with 3 newtons.",
-          "feedback": "Then there is only one pull. Is that balanced?"
-        },
-        {
-          "id": "c",
-          "text": "Pull with 3 newtons on one side and 6 on the other.",
-          "feedback": "Are these two pulls balanced?"
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "What must be true for two pulls that balance?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Balanced pulls are equally strong and point in opposite directions. Sam will see that the cart stays still.",
-      "difficulty": -1.3
-    },
-    {
-      "id": "check-change",
-      "type": "choice",
-      "skills": ["science.forces.balanced-forces"],
-      "prompt": "A shopping cart rolls straight on. You want it to turn to the right. What do you have to do?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Wait until it turns by itself.",
-          "feedback": "A rolling thing goes straight on. A turn needs a force."
-        },
-        {
-          "id": "b",
-          "text": "Push it from behind.",
-          "feedback": "That makes it faster, not turn."
-        },
-        {
-          "id": "c",
-          "text": "Push on it from the left side."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Which push makes a rolling thing turn?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A force from the side changes the direction.",
-      "difficulty": -1.1
-    },
-    {
-      "id": "check-steady",
-      "type": "choice",
-      "skills": ["science.forces.balanced-forces"],
-      "prompt": "A skydiver with an open parachute falls at a steady speed. Gravity pulls down with 700 newtons. How hard does the air push up?",
-      "options": [
-        {
-          "id": "a",
-          "text": "0 newtons",
-          "feedback": "Then the skydiver would fall faster and faster."
-        },
-        {
-          "id": "b",
-          "text": "700 newtons"
-        },
-        {
-          "id": "c",
-          "text": "1,400 newtons",
-          "feedback": "Then the skydiver would slow down."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Does the skydiver get faster or slower? What does that mean for the forces?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The speed does not change. So the forces are balanced.",
-      "difficulty": -0.8
-    },
-    {
-      "id": "check-where-balanced",
-      "type": "multi",
-      "skills": ["science.forces.balanced-forces"],
-      "prompt": "On which of these are the forces *balanced*? Pick every right answer.",
-      "options": [
-        {
-          "id": "a",
-          "text": "a book that lies on a table"
-        },
-        {
-          "id": "b",
-          "text": "a sled that gets faster on a hill",
-          "feedback": "Its speed changes. So one force is stronger."
-        },
-        {
-          "id": "c",
-          "text": "a train that goes straight on at a steady speed"
-        },
-        {
-          "id": "d",
-          "text": "a ball that rolls slower and slower on grass",
-          "feedback": "Its speed changes. The grass slows it down."
-        }
-      ],
-      "answers": ["a", "c"],
-      "hints": [
-        {
-          "text": "Does the speed or the direction change?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The book stays still. The train keeps its speed and its direction. Nothing changes, so the forces cancel out.",
-      "difficulty": -0.4
-    },
-    {
-      "id": "check-next-roll",
-      "type": "choice",
-      "skills": ["science.forces.balanced-forces"],
-      "prompt": "Mina rolls a ball down a ramp, three times from each height. From 10 cm, it rolls about 50 cm along the floor. From 20 cm, it rolls about 100 cm. From 30 cm, it rolls about 150 cm. She will try 40 cm next. What does the pattern tell her?",
-      "options": [
-        {
-          "id": "a",
-          "text": "It will roll about 200 cm."
-        },
-        {
-          "id": "b",
-          "text": "It will roll about 150 cm again.",
-          "feedback": "Each higher start made it roll farther."
-        },
-        {
-          "id": "c",
-          "text": "It will roll about 400 cm.",
-          "feedback": "How much farther did it roll for each 10 cm?"
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "How much farther does it roll each time?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "For each 10 cm more in height, it rolls about 50 cm farther. 150 + 50 = 200.",
-      "difficulty": -0.8
-    },
-    {
-      "id": "check-metals",
-      "type": "choice",
-      "skills": ["science.forces.magnets"],
-      "prompt": "Which one will a magnet pull?",
-      "options": [
-        {
-          "id": "a",
-          "text": "a copper wire",
-          "feedback": "Copper is a metal, but magnets do not pull it."
-        },
-        {
-          "id": "b",
-          "text": "a glass marble",
-          "feedback": "Magnets do not pull glass."
-        },
-        {
-          "id": "c",
-          "text": "an iron key"
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Which metals does a magnet pull?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Magnets pull iron, nickel and cobalt.",
-      "difficulty": -1.8
-    },
-    {
-      "id": "check-poles",
-      "type": "choice",
-      "skills": ["science.forces.magnets"],
-      "prompt": "Two ring magnets sit on a stick. The top one does not touch the lower one. It floats above it. What do you know about the two sides that face each other?",
-      "options": [
-        {
-          "id": "a",
-          "text": "They are the same pole."
-        },
-        {
-          "id": "b",
-          "text": "They are different poles.",
-          "feedback": "Different poles pull each other. Then the rings would touch."
-        },
-        {
-          "id": "c",
-          "text": "They have no poles.",
-          "feedback": "Every magnet has two poles."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Do the rings pull or push each other?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The rings push each other away. Only same poles do that.",
-      "difficulty": -1.3
-    },
-    {
-      "id": "check-compass",
-      "type": "task",
-      "skills": ["science.forces.magnets"],
-      "prompt": "Show what you know about the compass and the magnet, with no hints.",
-      "explanation": "S pulls N. So when the S end of the magnet comes near, it pulls the red N end of the needle. The needle turns halfway around, and that end does not point north any more.",
-      "difficulty": -0.3,
-      "points": 2,
-      "sources": ["maglab-compass", "cmosc-magnets"],
-      "goal": "Cut the compass open. Set the step in which the red N end of the needle does not point to the sign for north. Then look closely at the end of the magnet that pulls it there.",
-      "materials": [
-        {
-          "id": "test-compass",
-          "name": "Compass and magnet",
-          "equipment": "study-model",
-          "model": "compass"
-        }
-      ],
-      "stages": [
-        {
-          "id": "show-stage",
-          "title": "Show it",
-          "ordered": false,
-          "steps": [
-            {
-              "id": "t-pole",
-              "instruction": "Look closely at the end of the magnet that pulls the red N end of the needle.",
-              "action": "inspect",
-              "target": "test-compass-magnet-south",
-              "check": {
-                "type": "done"
-              },
-              "feedback": "Think of the poles. Which pole pulls an N end?"
-            },
-            {
-              "id": "t-swing",
-              "instruction": "Set the step in which the red N end of the needle does not point to the sign for north.",
-              "action": "set",
-              "target": "test-compass",
-              "check": {
-                "type": "equals",
-                "property": "step",
-                "value": 3
-              },
-              "feedback": "Where does the red end point? Look for the sign with an N and an arrow."
-            }
-          ]
-        }
-      ],
-      "hazards": []
-    },
-    {
-      "id": "check-static",
-      "type": "choice",
-      "skills": ["science.forces.magnets"],
-      "prompt": "You pull a dry wool sweater over your head. Your hair sticks to the sweater. What holds it there?",
-      "options": [
-        {
-          "id": "a",
-          "text": "a magnetic force",
-          "feedback": "Hair and wool are not magnetic."
-        },
-        {
-          "id": "b",
-          "text": "electric charge from rubbing"
-        },
-        {
-          "id": "c",
-          "text": "water in the sweater",
-          "feedback": "The sweater is dry. What did it do on your hair?"
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "What happened between the sweater and your hair?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The sweater rubbed on your hair, and charge moved. Different kinds of charge pull each other.",
-      "difficulty": -1.2
-    },
-    {
-      "id": "check-design",
-      "type": "choice",
-      "skills": ["science.forces.magnets"],
-      "prompt": "A boat’s metal toolbox slides around in the waves. A good fix must do two things: hold the box still, and let you take it away fast. Which plan does both?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Screw the box to the floor.",
-          "feedback": "It holds. But can you take it away fast?"
-        },
-        {
-          "id": "b",
-          "text": "Put a cloth under the box.",
-          "feedback": "You can take it away fast. But will it hold in big waves?"
-        },
-        {
-          "id": "c",
-          "text": "Fix strong magnets to the floor, and use a steel box."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Check each plan twice, once for each of the two things.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The magnets hold the steel box. A strong pull by hand is enough to take it away.",
-      "difficulty": -0.8
-    },
-    {
-      "id": "check-question",
-      "type": "choice",
-      "skills": ["science.forces.magnets"],
-      "prompt": "A magnet on the desk pulls a paper clip that is 1 cm away. Nia moves the clip 6 cm away. Now it does not move. Why?",
-      "options": [
-        {
-          "id": "a",
-          "text": "The pull is weaker from farther away."
-        },
-        {
-          "id": "b",
-          "text": "The clip is not made of steel any more.",
-          "feedback": "It is the same clip. What did Nia change?"
-        },
-        {
-          "id": "c",
-          "text": "The magnet has used up its pull.",
-          "feedback": "Move the clip back, and it is pulled again."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "What did Nia change?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The nearer a magnet is, the stronger its pull. At 6 cm it is too weak to move the clip.",
-      "difficulty": -1
-    },
     {
       "id": "check-down",
       "type": "choice",
@@ -655,6 +247,31 @@
       ],
       "explanation": "From higher up, the ball is faster when it hits. Then she measures how far the second ball rolls.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-ask-crash",
+      "type": "choice",
+      "skills": ["science.energy.moving-energy"],
+      "prompt": "Ming lets a marble roll down a ramp into a paper cup. The cup slides a little. Which question can Ming answer with these things, to find out more about the **energy**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Does the cup slide farther when the marble starts higher?"
+        },
+        {
+          "id": "b",
+          "text": "Why do many people like to play with marbles in the summer?",
+          "feedback": "Rolling a marble does not tell what people like."
+        },
+        {
+          "id": "c",
+          "text": "Is glass older than paper?",
+          "feedback": "That is about history. What could Ming change on the ramp?"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Ming changes the start, and measures how far the cup slides. From higher up, the marble is faster and has more energy to pass on.",
+      "difficulty": -0.3
     }
   ]
 }
