@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-what-matters",
-  "minutes": 31,
+  "minutes": 33,
   "title": "Show what you can do",
-  "summary": "Fourteen questions and four tasks on particles, weight and finding out what something is.",
+  "summary": "Fourteen questions and five tasks on particles, weight and finding out what something is.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -291,6 +291,110 @@
       ],
       "explanation": "The water particles go into the air. The color particles stay on the wall.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-build-model",
+      "type": "task",
+      "skills": ["science.matter.particles"],
+      "prompt": "Build a model of water that dries up, with no hints.",
+      "explanation": "Before, the bowl holds 3 of salt and 4 of water. After, the 3 salt particles are left in the bowl, and the 4 water particles are in the air. None are lost.",
+      "difficulty": 0.2,
+      "points": 1,
+      "goal": "Salt water stands in a bowl in the sun. Two days later, the bowl is dry. The water is in the air now. Build a model with 3 salt particles and 4 water particles. A **bead** stands for salt, and a **round counter** stands for water. Fill all three trays: “The bowl before,” “The bowl after” and “The air after.” Some beads and counters are left over.",
+      "materials": [
+        {
+          "id": "t-before",
+          "name": "The bowl before",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-bowl",
+          "name": "The bowl after",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-air",
+          "name": "The air after",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-solid",
+          "name": "Salt particle",
+          "equipment": "thing-bead",
+          "quantity": 8
+        },
+        {
+          "id": "t-water",
+          "name": "Water particle",
+          "equipment": "counter",
+          "quantity": 10
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-model",
+          "title": "Build the model",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-salt-before",
+              "instruction": "Lay the salt of the bowl before.",
+              "action": "place",
+              "target": "t-solid",
+              "to": "t-before",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 3
+              },
+              "feedback": "The bowl holds 3 salt particles before."
+            },
+            {
+              "id": "t-water-before",
+              "instruction": "Lay the water of the bowl before.",
+              "action": "place",
+              "target": "t-water",
+              "to": "t-before",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 4
+              },
+              "feedback": "The bowl holds 4 water particles before."
+            },
+            {
+              "id": "t-salt-after",
+              "instruction": "Lay the salt that is there after two days.",
+              "action": "place",
+              "target": "t-solid",
+              "to": "t-bowl",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 3
+              },
+              "feedback": "The salt does not go into the air. All of it stays in the bowl."
+            },
+            {
+              "id": "t-water-after",
+              "instruction": "Lay the water that is there after two days.",
+              "action": "place",
+              "target": "t-water",
+              "to": "t-air",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 4
+              },
+              "feedback": "The water has not vanished. All of it is in the air."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "bread-dough",

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "weather-check",
-  "minutes": 14,
+  "minutes": 15,
   "title": "Show what you know about weather",
-  "summary": "Nine questions and a task about weather, climate and storms.",
+  "summary": "Ten questions and a task about weather, climate and storms.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -123,6 +123,45 @@
       ],
       "explanation": "It is mild in both months. But rain falls in July, and not in January.",
       "difficulty": -1.3
+    },
+    {
+      "id": "check-two-climate",
+      "type": "multi",
+      "skills": ["science.earth.climates"],
+      "prompt": "Sand Bay is a made-up town. **Source 1** is the table. **Source 2** is a letter from a farmer there: “In all the years that I have lived here, the rain comes from June to August. In January the ground is dry, and we water the fields.”\n\nWhat do you find out when you put **both** sources together? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "July is cool and wet."
+        },
+        {
+          "id": "b",
+          "text": "July is warm and dry.",
+          "feedback": "What does the table say about July? And the letter?"
+        },
+        {
+          "id": "c",
+          "text": "January is warm and dry."
+        },
+        {
+          "id": "d",
+          "text": "January is cool and wet.",
+          "feedback": "Look at January in both sources."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Take one month. What does each source say about it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The table gives the temperature: 25 °C in January and 12 °C in July. The letter tells about the rain: it falls from June to August. Together: a warm, dry January and a cool, wet July.",
+      "difficulty": 0,
+      "image": {
+        "src": "media/sand-bay.svg",
+        "alt": "Source 1. A table for Sand Bay. Temperature: 25 degrees in January, 12 degrees in July."
+      }
     },
     {
       "id": "check-fill-table",
