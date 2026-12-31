@@ -1,8 +1,8 @@
 # Review of Functions and sequences
 
 - Verdict: passed
-- Fingerprint: bdc1631ab376bd03
-- Reviewed: 2026-12-30
+- Fingerprint: 440f207fabeb0e97
+- Reviewed: 2026-12-31
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -37,3 +37,4 @@
 
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `stories-rules-graphs`, cards go to streets, a shop and halls. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Two replies of the lab name the place where the card belongs. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Two replies of the lab `stories-rules-graphs` now say where the right card goes, and no longer where “this card” belongs. They are true for every card on every place. The changed lab was played in 3D and in flat view with the keyboard on a desktop. No other file has changed.
