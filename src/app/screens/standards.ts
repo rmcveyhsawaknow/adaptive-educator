@@ -110,7 +110,11 @@ export const standards: ShowScreen = async ({ content, learner }) => {
       table(
         'Share of state standards covered, in the state in the middle',
         ['Subject', 'In full', 'In part'],
-        middle.map(({ subject, full, part }) => [AREA_NAMES[subject], `${full}%`, `${part}%`]),
+        middle.map(({ subject, full, helper, part }) => [
+          AREA_NAMES[subject],
+          `${full}%${helper > 0 ? `, and ${helper}% with a helper` : ''}`,
+          `${part}%`,
+        ]),
       ),
 
       el('h2', {}, 'Which standards we use'),
@@ -134,7 +138,7 @@ export const standards: ShowScreen = async ({ content, learner }) => {
         'We read each state’s own pages for its standards, tests and graduation rules. Each fact has its source and date.',
         'A standard counts as covered in full only when a course teaches it, lets learners practice it and tests it.',
         'We count every standard for math, English, science and social studies, from kindergarten to grade 12, in the document each state uses. A standard may leave the count only for a reason that we show, such as “the state withdrew it”.',
-        'Some standards need another person, such as giving a talk. They count only when a course teaches them and ends in a task that a helper checks against a list. We count these separately. No course has such a task yet.',
+        'Some standards need another person, such as giving a talk. They count only when a course teaches them and ends in a task that a helper checks against a list. We count these separately.',
         'When a course changes, it no longer counts until it is compared again.',
       ),
       words(onGitHub('state-alignment.md', 'Read the full method (on GitHub)')),

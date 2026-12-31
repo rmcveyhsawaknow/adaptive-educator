@@ -6,28 +6,33 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today           | With all courses |
-| -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 22 + 64 of 108  | 22 + 64 of 108   |
-| Math           | 3-5                | 101 + 39 of 155 | 101 + 39 of 155  |
-| Math           | 6-8                | 79 + 53 of 157  | 79 + 53 of 157   |
-| Math           | 9-12               | 59 + 127 of 259 | 59 + 127 of 259  |
-| English        | K-2                | 12 + 83 of 139  | 12 + 83 of 139   |
-| English        | 3-5                | 19 + 92 of 137  | 19 + 92 of 137   |
-| English        | 6-8                | 13 + 55 of 88   | 13 + 55 of 88    |
-| English        | 9-12               | 5 + 57 of 92    | 5 + 57 of 92     |
-| Science        | K-2                | 6 + 26 of 32    | 6 + 26 of 32     |
-| Science        | 3-5                | 16 + 24 of 40   | 16 + 24 of 40    |
-| Science        | 6-8                | 30 + 37 of 89   | 30 + 37 of 89    |
-| Science        | 9-12               | 32 + 117 of 217 | 32 + 117 of 217  |
-| Social studies | K-2                | 7 + 24 of 53    | 7 + 24 of 53     |
-| Social studies | 3-5                | 2 + 55 of 77    | 2 + 55 of 77     |
-| Social studies | 6-8                | 0 + 8 of 21     | 0 + 8 of 21      |
-| Social studies | More than one band | 2 + 119 of 165  | 2 + 119 of 165   |
+| Subject          | Grades             | Today                                | With all courses                     |
+| ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
+| Math             | K-2                | 44 + 34 of 108, and 9 with a helper  | 44 + 34 of 108, and 9 with a helper  |
+| Math             | 3-5                | 101 + 39 of 155                      | 101 + 39 of 155                      |
+| Math             | 6-8                | 101 + 31 of 157                      | 101 + 31 of 157                      |
+| Math             | 9-12               | 96 + 87 of 259, and 3 with a helper  | 96 + 87 of 259, and 3 with a helper  |
+| English          | K-2                | 26 + 60 of 139, and 12 with a helper | 26 + 60 of 139, and 12 with a helper |
+| English          | 3-5                | 38 + 43 of 137, and 30 with a helper | 38 + 43 of 137, and 30 with a helper |
+| English          | 6-8                | 19 + 37 of 88, and 14 with a helper  | 19 + 37 of 88, and 14 with a helper  |
+| English          | 9-12               | 6 + 56 of 92                         | 6 + 56 of 92                         |
+| Science          | K-2                | 6 + 26 of 32                         | 6 + 26 of 32                         |
+| Science          | 3-5                | 16 + 24 of 40                        | 16 + 24 of 40                        |
+| Science          | 6-8                | 32 + 35 of 89                        | 32 + 35 of 89                        |
+| Science          | 9-12               | 32 + 117 of 217                      | 32 + 117 of 217                      |
+| Social studies   | K-2                | 7 + 24 of 53                         | 7 + 24 of 53                         |
+| Social studies   | 3-5                | 2 + 55 of 77                         | 2 + 55 of 77                         |
+| Social studies   | 6-8                | 0 + 8 of 21                          | 0 + 8 of 21                          |
+| Social studies   | More than one band | 2 + 119 of 165                       | 2 + 119 of 165                       |
+| Computing        | K-2                | 6 + 10 of 28                         | 6 + 10 of 28                         |
+| Computing        | 3-5                | 13 + 24 of 40                        | 13 + 24 of 40                        |
+| Computing        | 6-8                | 6 + 12 of 21                         | 6 + 12 of 21                         |
+| Computing        | 9-12               | 2 + 23 of 30                         | 2 + 23 of 30                         |
+| Personal finance | 9-12               | 0 + 8 of 15                          | 0 + 8 of 15                          |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 12 of our courses with tests or program standards of Utah. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 12 of our courses with tests or program standards of Utah. What they found stands in the result of each course.
 
 ## Standards
 
@@ -43,6 +48,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Arts                           | [Utah Core State Standards for Fine Arts](https://schools.utah.gov/curr/finearts). Kindergarten to grade 12. Adopted in 2016. Schools have used it since fall 2017. A code looks like this: 3.V.CR.1                          | 2026-12-28 |
 | Computing                      | [Utah K-5 Computer Science Standards](https://schools.utah.gov/cte/computerscienceutah). Kindergarten to grade 5. Written by the state itself. Adopted in 2019. A code looks like this: 3.CS.1                                | 2026-12-28 |
 | Computing                      | [Utah 6-12 Computer Science Standards](https://schools.utah.gov/cte/computerscienceutah). Grades 6 to 12. Written by the state itself. A code looks like this: 6.NI.1                                                         | 2026-12-28 |
+| Personal finance               | [Strands and Standards: General Financial Literacy](https://schools.utah.gov/cte/_cte/gfl/GeneralFinancialLiteracyStrands.pdf). Grades 11 and 12. Written by the state itself.                                                | 2026-12-31 |
 | Career and technical education | [Career and technical education strands and standards](https://schools.utah.gov/cte/pathways/utah).                                                                                                                           | 2026-12-28 |
 
 ## Tests

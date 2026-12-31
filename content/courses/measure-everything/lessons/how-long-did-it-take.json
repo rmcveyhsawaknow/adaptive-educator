@@ -5,13 +5,121 @@
   "summary": "Work out how much time has passed.",
   "skills": ["math.measurement.elapsed-time"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "steps": [
     {
       "id": "hook",
       "type": "text",
       "title": "From 8:45 to 10:20",
       "body": "A bus leaves at 8:45 in the morning. It gets to the sea at 10:20. Ines wants to sleep on the way. How long can she sleep?"
+    },
+    {
+      "id": "read-clock",
+      "type": "image",
+      "title": "Read a clock to the minute",
+      "image": {
+        "src": "media/clock-823.svg",
+        "alt": "A clock face with 60 small marks. The short hand is between 8 and 9. The long hand is 3 small marks past the 4."
+      },
+      "body": "First look at the **short** hand. It is past the 8 and not yet at the 9. So it is after 8 o’clock. Then look at the **long** hand. From one number to the next are 5 minutes. At the 4 it is 20 minutes. 3 small marks more make 23. It is 8:23."
+    },
+    {
+      "id": "try-clock",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "clock-one-37",
+        "type": "choice",
+        "skills": ["math.measurement.elapsed-time"],
+        "prompt": "What time does the clock show?",
+        "image": {
+          "src": "media/clock-137.svg",
+          "alt": "A clock face with 60 small marks. The short hand is between 1 and 2. The long hand is 2 small marks past the 7."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "7:07",
+            "feedback": "The short hand tells the hour. It is between 1 and 2."
+          },
+          {
+            "id": "b",
+            "text": "2:37",
+            "feedback": "The short hand has not reached the 2 yet."
+          },
+          {
+            "id": "c",
+            "text": "1:37"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many minutes is the long hand at the 7?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The short hand is between 1 and 2, so it is after 1 o’clock. The long hand is 2 small marks past the 7: 35 + 2 = 37.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "clock-half-past",
+          "type": "choice",
+          "skills": ["math.measurement.elapsed-time"],
+          "prompt": "The long hand points to the 6. The short hand is halfway between 9 and 10. What time is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "9:30"
+            },
+            {
+              "id": "b",
+              "text": "6:45",
+              "feedback": "The short hand tells the hour, not the long one."
+            },
+            {
+              "id": "c",
+              "text": "10:30",
+              "feedback": "The short hand has not reached the 10 yet."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many minutes is the long hand at the 6?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At the 6, the long hand shows 30 minutes. The hour is still 9.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "minutes-past-ten",
+          "type": "numeric",
+          "skills": ["math.measurement.elapsed-time"],
+          "prompt": "It is a little after 11 o’clock. The long hand is 4 small marks past the 9. How many minutes after 11 is it?",
+          "answer": 49,
+          "mistakes": [
+            {
+              "answer": 13,
+              "feedback": "Each number on the clock stands for 5 minutes. So the 9 is 45 minutes."
+            },
+            {
+              "answer": 94,
+              "feedback": "Count 5 minutes for each number, and then add the small marks."
+            }
+          ],
+          "hints": [
+            {
+              "text": "How many minutes is the long hand at the 9?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 × 5 = 45, and 4 more minutes make 49. It is 11:49.",
+          "difficulty": -0.8
+        }
+      ]
     },
     {
       "id": "clock-minute",

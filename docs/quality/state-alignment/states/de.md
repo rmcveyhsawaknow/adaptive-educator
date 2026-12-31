@@ -6,27 +6,31 @@ Department of education: [Delaware Department of Education](https://education.de
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today           | With all courses |
-| -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 22 + 54 of 77   | 22 + 54 of 77    |
-| Math           | 3-5                | 84 + 30 of 114  | 84 + 30 of 114   |
-| Math           | 6-8                | 77 + 49 of 126  | 77 + 49 of 126   |
-| Math           | 9-12               | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2                | 46 + 88 of 224  | 46 + 88 of 224   |
-| English        | 3-5                | 70 + 156 of 262 | 70 + 156 of 262  |
-| English        | 6-8                | 81 + 94 of 273  | 81 + 94 of 273   |
-| English        | 9-12               | 53 + 65 of 228  | 53 + 65 of 228   |
-| English        | More than one band | 0 + 0 of 1      | 0 + 0 of 1       |
-| Science        | K-2                | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5                | 25 + 20 of 45   | 25 + 20 of 45    |
-| Science        | 6-8                | 30 + 29 of 59   | 30 + 29 of 59    |
-| Science        | 9-12               | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | 3-5                | 2 + 16 of 22    | 2 + 16 of 22     |
-| Social studies | 6-8                | 1 + 14 of 23    | 1 + 14 of 23     |
-| Social studies | 9-12               | 2 + 11 of 21    | 2 + 11 of 21     |
-| Social studies | More than one band | 3 + 15 of 19    | 3 + 15 of 19     |
+| Subject          | Grades             | Today                                 | With all courses                      |
+| ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
+| Math             | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
+| Math             | 3-5                | 84 + 30 of 114                        | 84 + 30 of 114                        |
+| Math             | 6-8                | 99 + 27 of 126                        | 99 + 27 of 126                        |
+| Math             | 9-12               | 96 + 60 of 192, and 3 with a helper   | 96 + 60 of 192, and 3 with a helper   |
+| English          | K-2                | 83 + 38 of 224, and 19 with a helper  | 83 + 38 of 224, and 19 with a helper  |
+| English          | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
+| English          | 6-8                | 102 + 43 of 273, and 32 with a helper | 102 + 43 of 273, and 32 with a helper |
+| English          | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
+| English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
+| Science          | K-2                | 8 + 24 of 33                          | 8 + 24 of 33                          |
+| Science          | 3-5                | 25 + 20 of 45                         | 25 + 20 of 45                         |
+| Science          | 6-8                | 30 + 29 of 59                         | 30 + 29 of 59                         |
+| Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
+| Social studies   | 3-5                | 2 + 16 of 22                          | 2 + 16 of 22                          |
+| Social studies   | 6-8                | 1 + 14 of 23                          | 1 + 14 of 23                          |
+| Social studies   | 9-12               | 2 + 11 of 21                          | 2 + 11 of 21                          |
+| Social studies   | More than one band | 3 + 15 of 19                          | 3 + 15 of 19                          |
+| Personal finance | 3-5                | 0 + 3 of 4                            | 0 + 3 of 4                            |
+| Personal finance | 6-8                | 0 + 3 of 4                            | 0 + 3 of 4                            |
+| Personal finance | 9-12               | 0 + 3 of 7                            | 0 + 3 of 7                            |
+| Personal finance | More than one band | 0 + 4 of 5                            | 0 + 4 of 5                            |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Delaware. What they found stands in the result of each course.
 
@@ -40,6 +44,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [Delaware Social Studies Standards](https://education.delaware.gov/educators/academic-support/standards-and-assessments/social-studies/standards/). Kindergarten to grade 12. A code looks like this: K-3a                                 | 2026-12-28 |
 | Arts                           | [Arts Standards](https://education.delaware.gov/educators/academic-support/standards-and-assessments/visual-and-performing-arts/arts-standards/). Kindergarten to grade 12. The same as: ncas. Adopted in 2016.                            | 2026-12-28 |
 | Computing                      | [Computer Science content standards](https://regulations.delaware.gov/AdminCode/title14/501). Adopted in 2018.                                                                                                                             | 2026-12-28 |
+| Personal finance               | [Delaware Financial Literacy Standards](https://education.delaware.gov/legacy/wp-content/uploads/sites/4/2024/06/de_final_k-12_fin_lit_standards_jan_2018.pdf). Kindergarten to grade 12. Written by the state itself. Adopted in 2018.    | 2026-12-31 |
 | Career and technical education | [State-approved CTE Programs of Study](https://education.delaware.gov/educators/academic-support/career_and_technical_education/cte-programs-of-study_26/).                                                                                | 2026-12-28 |
 
 ## Tests

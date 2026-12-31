@@ -6,28 +6,28 @@ Department of education: [Tennessee Department of Education](https://www.tn.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 17 + 57 of 76   | 17 + 57 of 76    |
-| Math           | 3-5    | 78 + 38 of 117  | 78 + 38 of 117   |
-| Math           | 6-8    | 74 + 55 of 129  | 74 + 55 of 129   |
-| Math           | 9-12   | 89 + 205 of 344 | 89 + 205 of 344  |
-| English        | K-2    | 45 + 118 of 286 | 45 + 118 of 286  |
-| English        | 3-5    | 60 + 161 of 260 | 60 + 161 of 260  |
-| English        | 6-8    | 67 + 104 of 233 | 67 + 104 of 233  |
-| English        | 9-12   | 20 + 66 of 135  | 20 + 66 of 135   |
-| Science        | K-2    | 4 + 37 of 55    | 4 + 37 of 55     |
-| Science        | 3-5    | 9 + 43 of 59    | 9 + 43 of 59     |
-| Science        | 6-8    | 14 + 44 of 62   | 14 + 44 of 62    |
-| Science        | 9-12   | 34 + 177 of 437 | 34 + 177 of 437  |
-| Social studies | K-2    | 6 + 28 of 84    | 6 + 28 of 84     |
-| Social studies | 3-5    | 0 + 21 of 126   | 0 + 21 of 126    |
-| Social studies | 6-8    | 0 + 48 of 202   | 0 + 48 of 202    |
-| Social studies | 9-12   | 4 + 74 of 618   | 4 + 74 of 618    |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 37 + 32 of 76, and 6 with a helper    | 37 + 32 of 76, and 6 with a helper    |
+| Math           | 3-5    | 78 + 38 of 117                        | 78 + 38 of 117                        |
+| Math           | 6-8    | 100 + 29 of 129                       | 100 + 29 of 129                       |
+| Math           | 9-12   | 160 + 134 of 344, and 2 with a helper | 160 + 134 of 344, and 2 with a helper |
+| English        | K-2    | 83 + 57 of 286, and 28 with a helper  | 83 + 57 of 286, and 28 with a helper  |
+| English        | 3-5    | 120 + 34 of 260, and 68 with a helper | 120 + 34 of 260, and 68 with a helper |
+| English        | 6-8    | 89 + 53 of 233, and 31 with a helper  | 89 + 53 of 233, and 31 with a helper  |
+| English        | 9-12   | 20 + 66 of 135                        | 20 + 66 of 135                        |
+| Science        | K-2    | 4 + 37 of 55                          | 4 + 37 of 55                          |
+| Science        | 3-5    | 9 + 43 of 59                          | 9 + 43 of 59                          |
+| Science        | 6-8    | 14 + 44 of 62                         | 14 + 44 of 62                         |
+| Science        | 9-12   | 34 + 177 of 437                       | 34 + 177 of 437                       |
+| Social studies | K-2    | 6 + 28 of 84                          | 6 + 28 of 84                          |
+| Social studies | 3-5    | 0 + 21 of 126                         | 0 + 21 of 126                         |
+| Social studies | 6-8    | 0 + 48 of 202                         | 0 + 48 of 202                         |
+| Social studies | 9-12   | 4 + 80 of 618                         | 4 + 80 of 618                         |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 42 of our courses with tests or program standards of Tennessee. What they found stands in the result of each course.
+Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 42 of our courses with tests or program standards of Tennessee. What they found stands in the result of each course.
 
 ## Standards
 
@@ -42,6 +42,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Arts                           | [Tennessee Academic Standards for Fine Arts Education](https://www.tn.gov/content/dam/tn/stateboardofeducation/documents/2022-sbe-meetings/july-22,-2022-sbe-meeting/7-22-22%20III%20W%20Fine%20Arts%20Standards%20Attachment.pdf). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2022. Schools have used it since fall 2023. Its use ends in spring 2028. A code looks like this: K.VA.P.1.A | 2026-12-28 |
 | Arts                           | [Tennessee Academic Standards for Fine Arts, 2025 revision](https://www.tn.gov/content/dam/tn/stateboardofeducation/documents/2025-sbe-meetings/february-21,-2025-sbe-meeting/2-21-25%20VII%20C%20Fine%20Arts%20Academic%20Standards%20Clean.pdf). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2025. Schools start to use it in fall 2028. A code looks like this: K.VA.P.1.A               | 2026-12-28 |
 | Computing                      | [Tennessee K-12 Computer Science State Standards](https://www.tn.gov/content/dam/tn/education/standards/comp-sci/CS_Implementation_Guidebook.pdf). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2024. A code looks like this: 3.FC.1                                                                                                                                                           | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                                                                                                                                               | 2026-12-31 |
 | Career and technical education | [Career and technical education course standards](https://www.tn.gov/education/districts/academic-standards/career-clusters---standards-redirect.html).                                                                                                                                                                                                                                                                      | 2026-12-28 |
 
 ## Tests

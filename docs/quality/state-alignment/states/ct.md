@@ -6,43 +6,49 @@ Department of education: [Connecticut State Department of Education](https://por
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today           | With all courses |
-| -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 22 + 54 of 77   | 22 + 54 of 77    |
-| Math           | 3-5                | 84 + 30 of 114  | 84 + 30 of 114   |
-| Math           | 6-8                | 77 + 49 of 126  | 77 + 49 of 126   |
-| Math           | 9-12               | 52 + 107 of 192 | 52 + 107 of 192  |
-| Math           | More than one band | 0 + 0 of 1      | 0 + 0 of 1       |
-| English        | K-2                | 46 + 88 of 224  | 46 + 88 of 224   |
-| English        | 3-5                | 70 + 156 of 262 | 70 + 156 of 262  |
-| English        | 6-8                | 81 + 94 of 273  | 81 + 94 of 273   |
-| English        | 9-12               | 53 + 65 of 228  | 53 + 65 of 228   |
-| English        | More than one band | 0 + 0 of 1      | 0 + 0 of 1       |
-| Science        | K-2                | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5                | 25 + 20 of 45   | 25 + 20 of 45    |
-| Science        | 6-8                | 30 + 29 of 59   | 30 + 29 of 59    |
-| Science        | 9-12               | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2                | 31 + 43 of 93   | 31 + 43 of 93    |
-| Social studies | 3-5                | 17 + 91 of 123  | 17 + 91 of 123   |
-| Social studies | 6-8                | 32 + 78 of 126  | 32 + 78 of 126   |
-| Social studies | 9-12               | 14 + 102 of 169 | 14 + 102 of 169  |
+| Subject          | Grades             | Today                                 | With all courses                      |
+| ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
+| Math             | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
+| Math             | 3-5                | 84 + 30 of 114                        | 84 + 30 of 114                        |
+| Math             | 6-8                | 99 + 27 of 126                        | 99 + 27 of 126                        |
+| Math             | 9-12               | 96 + 60 of 192, and 3 with a helper   | 96 + 60 of 192, and 3 with a helper   |
+| Math             | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
+| English          | K-2                | 83 + 38 of 224, and 19 with a helper  | 83 + 38 of 224, and 19 with a helper  |
+| English          | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
+| English          | 6-8                | 102 + 43 of 273, and 32 with a helper | 102 + 43 of 273, and 32 with a helper |
+| English          | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
+| English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
+| Science          | K-2                | 8 + 24 of 33                          | 8 + 24 of 33                          |
+| Science          | 3-5                | 25 + 20 of 45                         | 25 + 20 of 45                         |
+| Science          | 6-8                | 30 + 29 of 59                         | 30 + 29 of 59                         |
+| Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
+| Social studies   | K-2                | 31 + 44 of 93                         | 31 + 44 of 93                         |
+| Social studies   | 3-5                | 17 + 91 of 123                        | 17 + 91 of 123                        |
+| Social studies   | 6-8                | 37 + 73 of 126                        | 37 + 73 of 126                        |
+| Social studies   | 9-12               | 14 + 103 of 169                       | 14 + 103 of 169                       |
+| Computing        | K-2                | 4 + 6 of 18                           | 4 + 6 of 18                           |
+| Computing        | 3-5                | 9 + 12 of 21                          | 9 + 12 of 21                          |
+| Computing        | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |
+| Computing        | 9-12               | 6 + 18 of 30                          | 6 + 18 of 30                          |
+| Personal finance | 9-12               | 0 + 14 of 34                          | 0 + 14 of 34                          |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
 
 ## Standards
 
-| Subject                        | Document                                                                                                                                                                                                                                                                                      | Checked    |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Math                           | [Connecticut Core Standards for Mathematics](https://portal.ct.gov/sde/ct-core-standards). Kindergarten to grade 12. The same as: ccss-math. Adopted in 2010. A code looks like this: 6.G.A.1                                                                                                 | 2026-12-28 |
-| English                        | [Connecticut Core Standards for English Language Arts](https://portal.ct.gov/sde/language-arts/literacy-english-language-arts/standards-frameworks-and-related-resources/ct-core-standards). Kindergarten to grade 12. The same as: ccss-ela. Adopted in 2010. A code looks like this: 5.RL.1 | 2026-12-28 |
-| Science                        | [Next Generation Science Standards](https://portal.ct.gov/sde/science/science-standards-and-resources). Kindergarten to grade 12. The same as: ngss. Adopted in 2015. A code looks like this: 3-PS2-3                                                                                         | 2026-12-28 |
-| Social studies                 | [Connecticut Elementary and Secondary Social Studies Standards](https://portal.ct.gov/sde/social-studies/social-studies-frameworks-and-resources). Kindergarten to grade 12. Based on: c3. The state made changes. Adopted in 2023. A code looks like this: 1.Geo.11.a                        | 2026-12-28 |
-| Arts                           | [Connecticut Arts Standards](https://portal.ct.gov/sde/arts/connecticut-arts-and-standards/documents). Kindergarten to grade 12. The same as: ncas. Adopted in 2016.                                                                                                                          | 2026-12-28 |
-| Computing                      | [CSTA K-12 Computer Science Standards](https://portal.ct.gov/sde/computer-science/computer-science). Kindergarten to grade 12. The same as: csta. Adopted in 2018. A code looks like this: 1A-CS-01                                                                                           | 2026-12-28 |
-| Computing                      | [ISTE Standards for Students](https://portal.ct.gov/sde/computer-science/computer-science). The same as: ISTE Standards for Students. Adopted in 2018.                                                                                                                                        | 2026-12-28 |
-| Career and technical education | [Connecticut Career Pathways and CTE Framework](https://portal.ct.gov/sde/career-and-technical-education/career-and-technical-education/connecticut-cte-framework). Based on: career-clusters. The state made changes.                                                                        | 2026-12-28 |
+| Subject                        | Document                                                                                                                                                                                                                                                                                                      | Checked    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Connecticut Core Standards for Mathematics](https://portal.ct.gov/sde/ct-core-standards). Kindergarten to grade 12. The same as: ccss-math. Adopted in 2010. A code looks like this: 6.G.A.1                                                                                                                 | 2026-12-28 |
+| English                        | [Connecticut Core Standards for English Language Arts](https://portal.ct.gov/sde/language-arts/literacy-english-language-arts/standards-frameworks-and-related-resources/ct-core-standards). Kindergarten to grade 12. The same as: ccss-ela. Adopted in 2010. A code looks like this: 5.RL.1                 | 2026-12-28 |
+| Science                        | [Next Generation Science Standards](https://portal.ct.gov/sde/science/science-standards-and-resources). Kindergarten to grade 12. The same as: ngss. Adopted in 2015. A code looks like this: 3-PS2-3                                                                                                         | 2026-12-28 |
+| Social studies                 | [Connecticut Elementary and Secondary Social Studies Standards](https://portal.ct.gov/sde/social-studies/social-studies-frameworks-and-resources). Kindergarten to grade 12. Based on: c3. The state made changes. Adopted in 2023. A code looks like this: 1.Geo.11.a                                        | 2026-12-28 |
+| Arts                           | [Connecticut Arts Standards](https://portal.ct.gov/sde/arts/connecticut-arts-and-standards/documents). Kindergarten to grade 12. The same as: ncas. Adopted in 2016.                                                                                                                                          | 2026-12-28 |
+| Computing                      | [CSTA K-12 Computer Science Standards](https://portal.ct.gov/sde/computer-science/computer-science). Kindergarten to grade 12. The same as: csta. Adopted in 2018. A code looks like this: 1A-CS-01                                                                                                           | 2026-12-28 |
+| Computing                      | [ISTE Standards for Students](https://portal.ct.gov/sde/computer-science/computer-science). The same as: ISTE Standards for Students. Adopted in 2018.                                                                                                                                                        | 2026-12-28 |
+| Personal finance               | [Connecticut Standards for Personal Financial Management and Financial Literacy](https://portal.ct.gov/-/media/sde/cte/ct-standards-for-personal-financial-management--financial-literacy-performance-elements-and-indicato.pdf). Grades 9 to 12. Written by the state itself. A code looks like this: FI:066 | 2026-12-31 |
+| Career and technical education | [Connecticut Career Pathways and CTE Framework](https://portal.ct.gov/sde/career-and-technical-education/career-and-technical-education/connecticut-cte-framework). Based on: career-clusters. The state made changes.                                                                                        | 2026-12-28 |
 
 ## Tests
 

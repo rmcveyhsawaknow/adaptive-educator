@@ -6,29 +6,33 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today           | With all courses |
-| -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 13 + 64 of 78   | 13 + 64 of 78    |
-| Math           | 3-5                | 68 + 20 of 88   | 68 + 20 of 88    |
-| Math           | 6-8                | 74 + 58 of 132  | 74 + 58 of 132   |
-| Math           | 9-12               | 17 + 38 of 60   | 17 + 38 of 60    |
-| English        | K-2                | 46 + 88 of 224  | 46 + 88 of 224   |
-| English        | 3-5                | 70 + 156 of 262 | 70 + 156 of 262  |
-| English        | 6-8                | 81 + 94 of 273  | 81 + 94 of 273   |
-| English        | 9-12               | 53 + 65 of 228  | 53 + 65 of 228   |
-| English        | More than one band | 0 + 0 of 1      | 0 + 0 of 1       |
-| Science        | K-2                | 1 + 11 of 13    | 1 + 11 of 13     |
-| Science        | 3-5                | 8 + 9 of 17     | 8 + 9 of 17      |
-| Science        | 6-8                | 11 + 17 of 28   | 11 + 17 of 28    |
-| Science        | 9-12               | 10 + 19 of 29   | 10 + 19 of 29    |
-| Social studies | K-2                | 0 + 8 of 20     | 0 + 8 of 20      |
-| Social studies | 3-5                | 0 + 20 of 29    | 0 + 20 of 29     |
-| Social studies | 6-8                | 3 + 19 of 35    | 3 + 19 of 35     |
-| Social studies | 9-12               | 2 + 18 of 41    | 2 + 18 of 41     |
+| Subject        | Grades             | Today                                 | With all courses                      |
+| -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2                | 42 + 25 of 78, and 10 with a helper   | 42 + 25 of 78, and 10 with a helper   |
+| Math           | 3-5                | 68 + 20 of 88                         | 68 + 20 of 88                         |
+| Math           | 6-8                | 92 + 40 of 132                        | 92 + 40 of 132                        |
+| Math           | 9-12               | 41 + 14 of 60                         | 41 + 14 of 60                         |
+| English        | K-2                | 83 + 38 of 224, and 19 with a helper  | 83 + 38 of 224, and 19 with a helper  |
+| English        | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
+| English        | 6-8                | 102 + 43 of 273, and 32 with a helper | 102 + 43 of 273, and 32 with a helper |
+| English        | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
+| English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
+| Science        | K-2                | 1 + 11 of 13                          | 1 + 11 of 13                          |
+| Science        | 3-5                | 8 + 9 of 17                           | 8 + 9 of 17                           |
+| Science        | 6-8                | 11 + 17 of 28                         | 11 + 17 of 28                         |
+| Science        | 9-12               | 10 + 19 of 29                         | 10 + 19 of 29                         |
+| Social studies | K-2                | 0 + 8 of 20                           | 0 + 8 of 20                           |
+| Social studies | 3-5                | 1 + 19 of 29                          | 1 + 19 of 29                          |
+| Social studies | 6-8                | 3 + 19 of 35                          | 3 + 19 of 35                          |
+| Social studies | 9-12               | 2 + 19 of 41                          | 2 + 19 of 41                          |
+| Computing      | K-2                | 2 + 3 of 6                            | 2 + 3 of 6                            |
+| Computing      | 3-5                | 0 + 4 of 6                            | 0 + 4 of 6                            |
+| Computing      | 6-8                | 3 + 5 of 10                           | 3 + 5 of 10                           |
+| Computing      | 9-12               | 3 + 7 of 11                           | 3 + 7 of 11                           |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Wyoming. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Wyoming. What they found stands in the result of each course.
 
 ## Standards
 
@@ -40,6 +44,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [2018 Social Studies Standards (2014 with 2018 additions)](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Adopted in 2018. Schools have used it since fall 2021. A code looks like this: SS5.1.1                                               | 2026-12-28 |
 | Arts                           | [2023 Fine and Performing Arts, Wyoming Content and Performance Standards](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: 8.FPA.C3                              | 2026-12-28 |
 | Computing                      | [2023 Computer Science, Wyoming Content and Performance Standards](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: 2.CS.HS.01                                    | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                                | 2026-12-31 |
 | Career and technical education | [2014 Career and Vocational Education Standards](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Written by the state itself. Adopted in 2014. Schools have used it since fall 2017. A code looks like this: CV12.3.4                           | 2026-12-28 |
 
 ## Tests

@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "turn-the-page",
+  "title": "Turn the page",
+  "summary": "Hold a book, turn its pages, and find the same word again.",
+  "skills": ["ela.foundations.print-concepts"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-space-use",
+        "type": "choice",
+        "skills": ["ela.foundations.print-concepts"],
+        "prompt": "Where one word ends and the next word starts, what do you see?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a line",
+            "feedback": "Look at a book. Is there a line between the words?"
+          },
+          {
+            "id": "b",
+            "text": "an empty spot"
+          },
+          {
+            "id": "c",
+            "text": "a big letter",
+            "feedback": "Not each word has a big letter."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at any line in a book.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There is a space between two words.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "A new book",
+      "transcript": "Here is a new book! Hold it so that the front looks at you. On the front is the name of the book. Now open it."
+    },
+    {
+      "id": "turn",
+      "type": "image",
+      "title": "Left, right, turn",
+      "image": {
+        "src": "media/open-book.svg",
+        "alt": "An open book. Page 1 is on the left, page 2 is on the right. An arrow at the corner of page 2 goes to the left."
+      },
+      "body": "First read the page on the left. Then read the page on the right. Then turn one page. Do not skip one!",
+      "sources": ["ccss-rfk"]
+    },
+    {
+      "id": "try-turn",
+      "type": "check",
+      "title": "Turn",
+      "item": {
+        "id": "after-right-page",
+        "type": "choice",
+        "skills": ["ela.foundations.print-concepts"],
+        "prompt": "You read the left page. Then you read the right page. What do you do now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "I turn one page."
+          },
+          {
+            "id": "b",
+            "text": "I go back to the left page.",
+            "feedback": "You read it already. The story goes on."
+          },
+          {
+            "id": "c",
+            "text": "I turn five pages.",
+            "feedback": "Then you miss a part of the story!"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where does the story go on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Turn one page. The story goes on there.",
+        "difficulty": -4.3
+      },
+      "others": [
+        {
+          "id": "front-of-a-book",
+          "type": "choice",
+          "skills": ["ela.foundations.print-concepts"],
+          "prompt": "You want to read a book. Where do you start?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at the back",
+              "feedback": "That is where the book ends."
+            },
+            {
+              "id": "b",
+              "text": "in the middle",
+              "feedback": "Then you miss the start."
+            },
+            {
+              "id": "c",
+              "text": "at the front"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where is the name of the book?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The front has the name of the book. Start there.",
+          "difficulty": -4.8
+        },
+        {
+          "id": "page-after-four",
+          "type": "choice",
+          "skills": ["ela.foundations.print-concepts"],
+          "prompt": "You read page 4. Which page do you read next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "page 3",
+              "feedback": "That one came before."
+            },
+            {
+              "id": "b",
+              "text": "page 5"
+            },
+            {
+              "id": "c",
+              "text": "page 10",
+              "feedback": "You jump over a lot of pages!"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Count on from 4.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The pages are in order: 4, then 5.",
+          "difficulty": -3.8
+        }
+      ]
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "Count the words",
+      "item": {
+        "id": "count-words-five",
+        "type": "choice",
+        "skills": ["ela.foundations.print-concepts"],
+        "prompt": "Look at the line. How many words do you see?",
+        "image": {
+          "src": "media/five-words.svg",
+          "alt": "The words: We see two big dogs."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "4",
+            "feedback": "Point to each word. Is one left?"
+          },
+          {
+            "id": "b",
+            "text": "15",
+            "feedback": "Do not count the letters. Count the words."
+          },
+          {
+            "id": "c",
+            "text": "5"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Point to each word and count.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "We, see, two, big, dogs. That is five words. There is a space after each one.",
+        "difficulty": -3.8
+      }
+    },
+    {
+      "id": "same",
+      "type": "image",
+      "title": "The same word again",
+      "image": {
+        "src": "media/same-word.svg",
+        "alt": "Three lines: The dog runs. I like my dog. A dog can dig. The word dog has a red frame each time."
+      },
+      "body": "Look at the word “dog”. You see it three times. It always has the same letters, and they are always in the same order.",
+      "sources": ["ccss-rfk"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Is this the word “dog”? You see g, then d, then o.",
+      "work": ["The letters are the same: d, o and g.", "But the order is not the same."],
+      "answer": "No. It is not a word at all. The order matters!"
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "title": "Find the same word",
+      "item": {
+        "id": "find-dog-again",
+        "type": "choice",
+        "skills": ["ela.foundations.print-concepts"],
+        "prompt": "The word “dog” has the letters d, o, g. Where is this word in the picture?",
+        "image": {
+          "src": "media/find-dog.svg",
+          "alt": "Three words. 1 is gdo. 2 is dog. 3 is dig."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "1",
+            "feedback": "It has the same letters. But look at the order."
+          },
+          {
+            "id": "b",
+            "text": "2"
+          },
+          {
+            "id": "c",
+            "text": "3",
+            "feedback": "Look at the letter in the middle."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one starts with d and ends with g?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First d, then o, then g. That is always “dog”.",
+        "difficulty": -3.8
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You say “cat”. Your friend says “cat”. You both write it. Do you write the same letters? Say your own answer first. Then read on.",
+      "work": ["A spoken word has its own letters.", "They are the same in each book, and for each child."],
+      "answer": "Yes! “Cat” is always c, a, t."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Take a book. Show someone the front. Turn the pages one by one. Point to the words as someone reads."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next come big and small letters."
+    }
+  ]
+}

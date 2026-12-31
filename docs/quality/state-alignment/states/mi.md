@@ -6,29 +6,33 @@ Department of education: [Michigan Department of Education](https://www.michigan
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today           | With all courses |
-| -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 22 + 54 of 77   | 22 + 54 of 77    |
-| Math           | 3-5                | 84 + 30 of 114  | 84 + 30 of 114   |
-| Math           | 6-8                | 77 + 49 of 126  | 77 + 49 of 126   |
-| Math           | 9-12               | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2                | 46 + 88 of 224  | 46 + 88 of 224   |
-| English        | 3-5                | 70 + 156 of 262 | 70 + 156 of 262  |
-| English        | 6-8                | 81 + 94 of 273  | 81 + 94 of 273   |
-| English        | 9-12               | 53 + 65 of 228  | 53 + 65 of 228   |
-| English        | More than one band | 0 + 0 of 1      | 0 + 0 of 1       |
-| Science        | K-2                | 8 + 26 of 35    | 8 + 26 of 35     |
-| Science        | 3-5                | 25 + 24 of 49   | 25 + 24 of 49    |
-| Science        | 6-8                | 30 + 30 of 60   | 30 + 30 of 60    |
-| Science        | 9-12               | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2                | 18 + 64 of 106  | 18 + 64 of 106   |
-| Social studies | 3-5                | 3 + 78 of 139   | 3 + 78 of 139    |
-| Social studies | 6-8                | 1 + 87 of 154   | 1 + 87 of 154    |
-| Social studies | 9-12               | 3 + 63 of 143   | 3 + 63 of 143    |
+| Subject        | Grades             | Today                                 | With all courses                      |
+| -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
+| Math           | 3-5                | 84 + 30 of 114                        | 84 + 30 of 114                        |
+| Math           | 6-8                | 99 + 27 of 126                        | 99 + 27 of 126                        |
+| Math           | 9-12               | 96 + 60 of 192, and 3 with a helper   | 96 + 60 of 192, and 3 with a helper   |
+| English        | K-2                | 83 + 38 of 224, and 19 with a helper  | 83 + 38 of 224, and 19 with a helper  |
+| English        | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
+| English        | 6-8                | 102 + 43 of 273, and 32 with a helper | 102 + 43 of 273, and 32 with a helper |
+| English        | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
+| English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
+| Science        | K-2                | 8 + 26 of 35                          | 8 + 26 of 35                          |
+| Science        | 3-5                | 25 + 24 of 49                         | 25 + 24 of 49                         |
+| Science        | 6-8                | 30 + 30 of 60                         | 30 + 30 of 60                         |
+| Science        | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
+| Social studies | K-2                | 18 + 64 of 106                        | 18 + 64 of 106                        |
+| Social studies | 3-5                | 3 + 78 of 139                         | 3 + 78 of 139                         |
+| Social studies | 6-8                | 1 + 87 of 154                         | 1 + 87 of 154                         |
+| Social studies | 9-12               | 3 + 66 of 143                         | 3 + 66 of 143                         |
+| Computing      | K-2                | 4 + 6 of 18                           | 4 + 6 of 18                           |
+| Computing      | 3-5                | 9 + 12 of 21                          | 9 + 12 of 21                          |
+| Computing      | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |
+| Computing      | 9-12               | 9 + 33 of 58                          | 9 + 33 of 58                          |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Michigan itself.
+Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Michigan itself.
 
 ## Standards
 
@@ -41,6 +45,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Arts                           | [Standards, Benchmarks, and Grade Level Content Expectations for Visual Arts, Music, Dance, and Theatre](https://www.michigan.gov/mde/services/academic-standards). Kindergarten to grade 12. Adopted in 2011. A code looks like this: ART.M.I.K.1 | 2026-12-28 |
 | Computing                      | [Michigan K-12 Standards: Computer Science](https://www.michigan.gov/mde/services/academic-standards/michigan-k-12-computer-science-standards). Kindergarten to grade 12. The same as: csta. Adopted in 2019. A code looks like this: 1A-CS-01     | 2026-12-28 |
 | Computing                      | [Michigan Integrated Technology Competencies for Students (MITECS)](https://www.michigan.gov/mde/services/academic-standards). Based on: ISTE Standards for Students (2016). The state made changes.                                               | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                     | 2026-12-31 |
 | Career and technical education | [Michigan's High School Career and Technical Education Standards and Expectations](https://www.michigan.gov/mde/services/academic-standards).                                                                                                      | 2026-12-28 |
 
 ## Tests

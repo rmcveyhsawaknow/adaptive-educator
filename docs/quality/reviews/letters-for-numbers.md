@@ -1,7 +1,7 @@
 # Review of Letters for numbers
 
 - Verdict: passed
-- Fingerprint: ac06b49eb339061d
+- Fingerprint: f41878c684594a12
 - Reviewed: 2026-12-31
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -44,3 +44,4 @@ The state evaluation found these after the first review.
 - 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: only words in the lab: when to press Check, and feedback that praises a level balance on the way. The lab was played in code at all levels of help and in 3D and flat.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The goal of the lab names the last job. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The goal of the lab `garden-shop` asks for the 28 tiles, which the lab waits for. The lab was played in 3D and in flat view with the keyboard on a desktop.
+- 2026-12-31, [#1656](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1656), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. New lesson "Does it make sense?", new labs "Draw the answers" and "From rule to graph", new steps in other lessons and new questions in the check. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The lessons, the check and the labs were played with the keyboard in 3D and in flat view, and the new and changed lessons also on a screen 390 pixels wide. The new labs were played in code with wrong cards, in another order and with settings undone. Corrected before the merge: the names of two charts. The lesson now says what the level and the upright axis are for. No fault is left.

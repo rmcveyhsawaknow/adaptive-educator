@@ -1,0 +1,466 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "page-builder-check",
+  "minutes": 16,
+  "title": "Build a page",
+  "summary": "Twelve questions. In one of them, you build a page in the press.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "why",
+      "title": "What you think",
+      "domains": ["ela.writing.say-why"],
+      "floor": 0.15
+    },
+    {
+      "id": "facts",
+      "title": "What you know",
+      "domains": ["ela.writing.tell-facts"],
+      "floor": 0.15
+    },
+    {
+      "id": "story",
+      "title": "What happened",
+      "domains": ["ela.writing.tell-in-order"],
+      "floor": 0.15
+    },
+    {
+      "id": "better",
+      "title": "Look again",
+      "domains": ["ela.writing.look-again"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "b-glue",
+      "type": "match",
+      "skills": ["ela.writing.say-why"],
+      "prompt": "Which word goes in the gap?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "I like rain ___ I can jump in it.",
+          "right": "because"
+        },
+        {
+          "id": "p2",
+          "left": "I can jump in it. ___, the plants need it.",
+          "right": "Also"
+        },
+        {
+          "id": "p3",
+          "left": "It is great. ___ put on your boots!",
+          "right": "So"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Read each line with the word in it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Because” brings a reason, “also” one more, “so” the end.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-book-line",
+      "type": "choice",
+      "skills": ["ela.writing.say-why"],
+      "prompt": "You write what you think about a book. Which first line is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is good, and I like it very, very much.",
+          "feedback": "What is good? The reader does not know."
+        },
+        {
+          "id": "b",
+          "text": "My name is Sol, and I am in grade 2 now.",
+          "feedback": "The reader wants to know about the book."
+        },
+        {
+          "id": "c",
+          "text": "“Bear’s Boat” is the best book about the sea."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one names the book?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names the book, and it tells what you think.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-build-opinion",
+      "type": "task",
+      "skills": ["ela.writing.say-why"],
+      "prompt": "Now build a page.",
+      "explanation": "What you think, a reason, one more reason, and the end.",
+      "difficulty": -2.1,
+      "points": 1,
+      "goal": "Build a page about naps in the press with four blocks, in this order: what you think, a reason with “because”, one more reason with “Also”, and an end. One block tells no reason. Leave it out. At the end, look closely at the press.",
+      "materials": [
+        {
+          "id": "rack",
+          "name": "Press",
+          "equipment": "row",
+          "values": {
+            "press": 1
+          }
+        },
+        {
+          "id": "end",
+          "name": "Block “So take a nap today!”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "more",
+          "name": "Block “Also, you wake up glad.”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "odd",
+          "name": "Block “My bed is blue.”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "nap",
+          "name": "Block “Naps are great”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "rest",
+          "name": "Block “because you need rest.”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "w",
+          "title": "Build the page",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-page",
+              "instruction": "Put four blocks in order: what you think, the reason with “because”, one more with “also”, and the end with “so”. Then look closely at the press.",
+              "action": "inspect",
+              "target": "rack",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "nap-rest-more-end"
+              },
+              "feedback": "“Naps are great because you need rest. Also, you wake up glad. So take a nap today!”",
+              "until": ["end", "more", "odd", "nap", "rest"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-define-lid",
+      "type": "choice",
+      "skills": ["ela.writing.tell-facts"],
+      "prompt": "Which one tells best what a “lid” is?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A lid is the top that shuts a pot or a jar."
+        },
+        {
+          "id": "b",
+          "text": "A lid is very round, and it can be red or blue.",
+          "feedback": "Lots of things are round. What is it for?"
+        },
+        {
+          "id": "c",
+          "text": "I lost the lid of my jar.",
+          "feedback": "That tells what you did."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What kind of thing is it? What is it for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It tells what kind of thing it is, and what it is for.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-fact-order",
+      "type": "order",
+      "skills": ["ela.writing.tell-facts"],
+      "prompt": "Put the page in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "A nest is a home that a bird makes."
+        },
+        {
+          "id": "b",
+          "text": "Some nests are made of twigs."
+        },
+        {
+          "id": "c",
+          "text": "A nest can be made of mud, too."
+        },
+        {
+          "id": "d",
+          "text": "Now you know what nests are made of."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which line tells what a nest is?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First what it is, then the facts, then the end. The word “too” tells you which fact comes later.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-where-from",
+      "type": "match",
+      "skills": ["ela.writing.tell-facts"],
+      "prompt": "You want to know how bread is made. Where does each answer come from?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "I watch the baker for an hour.",
+          "right": "I see it."
+        },
+        {
+          "id": "p2",
+          "left": "“How hot is it?” I say to her.",
+          "right": "I ask someone."
+        },
+        {
+          "id": "p3",
+          "left": "A book shows ten kinds of bread.",
+          "right": "I read it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does the child do in each line?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can look, ask or read.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-story-think",
+      "type": "choice",
+      "skills": ["ela.writing.tell-in-order"],
+      "prompt": "“I heard a scratch at the door.” Which line tells what the child **thought**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I opened the door.",
+          "feedback": "That tells what the child did."
+        },
+        {
+          "id": "b",
+          "text": "“Is it a bear?” I asked myself."
+        },
+        {
+          "id": "c",
+          "text": "My heart beat fast.",
+          "feedback": "That tells what the child felt."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What goes on in the child’s head?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To ask yourself is to think.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-story-order",
+      "type": "order",
+      "skills": ["ela.writing.tell-in-order"],
+      "prompt": "Put the story in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "First, Nana gave me a seed."
+        },
+        {
+          "id": "b",
+          "text": "“It is so small,” I thought."
+        },
+        {
+          "id": "c",
+          "text": "Then I gave it water each day."
+        },
+        {
+          "id": "d",
+          "text": "At last, a flower came up, and I felt proud."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look at the words first, then, at last.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First the seed, then the thought, then the water, and at last the flower.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-story-end",
+      "type": "choice",
+      "skills": ["ela.writing.tell-in-order"],
+      "prompt": "“I could not tie my shoes. I tried and tried. ‘I will never get it,’ I thought.” Which end is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "My shoes are red, and they have long white laces.",
+          "feedback": "That is a detail. How did it end?"
+        },
+        {
+          "id": "b",
+          "text": "I could not tie them.",
+          "feedback": "You said that already."
+        },
+        {
+          "id": "c",
+          "text": "Then one day, I did it, and I yelled for joy."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one tells how it all came out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It tells how it came out, and how the child felt.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-look-join",
+      "type": "choice",
+      "skills": ["ela.writing.look-again"],
+      "prompt": "You wrote: “I like the beach. I like the beach. It has sand.” What makes it better?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write the first line one more time at the end.",
+          "feedback": "It is there two times already!"
+        },
+        {
+          "id": "b",
+          "text": "I like the beach because it has soft sand."
+        },
+        {
+          "id": "c",
+          "text": "I like the beach I like sand.",
+          "feedback": "Where is the glue?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What comes two times?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You take out the line that comes twice, and “because” brings the reason.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-look-word",
+      "type": "choice",
+      "skills": ["ela.writing.look-again"],
+      "prompt": "You wrote: “Our igloo was cold.” Your friend asks: “What is an igloo?” What do you add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An igloo is a house made of snow."
+        },
+        {
+          "id": "b",
+          "text": "It was very, very cold in our igloo.",
+          "feedback": "That does not tell what it is."
+        },
+        {
+          "id": "c",
+          "text": "Igloo is a funny word to say.",
+          "feedback": "That does not tell what it is."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does your friend need to know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You tell what the hard word means.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-look-end",
+      "type": "choice",
+      "skills": ["ela.writing.look-again"],
+      "prompt": "Your story stops like this: “Then we got lost in the woods.” What does the reader ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Are the woods green or brown?",
+          "feedback": "That is not the big question."
+        },
+        {
+          "id": "b",
+          "text": "What is a wood?",
+          "feedback": "The reader knows that."
+        },
+        {
+          "id": "c",
+          "text": "And then? How did you get home?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you want to know now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The story has no end yet. Tell how it came out.",
+      "difficulty": -2.1
+    }
+  ]
+}

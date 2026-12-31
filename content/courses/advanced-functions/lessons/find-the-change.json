@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-change",
+  "title": "Find the change",
+  "summary": "Read from two graphs what was done, and tell the kind of symmetry.",
+  "skills": ["math.functions.transform-functions"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-half-wide",
+        "type": "choice",
+        "skills": ["math.functions.transform-functions"],
+        "prompt": "What does f(4x) do to the graph of f?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes it a quarter as wide."
+          },
+          {
+            "id": "b",
+            "text": "It makes it 4 times as wide.",
+            "feedback": "Inside is backward."
+          },
+          {
+            "id": "c",
+            "text": "It makes it 4 times as high.",
+            "feedback": "This is 4f(x)."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where does a hill at 8 go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A hill at 8 goes to 2, because 4 × 2 = 8. So each point is a quarter as far from the vertical axis.",
+        "difficulty": 1.85
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Before and after",
+      "body": "A sound engineer sees two curves on the screen: before and after. Nobody wrote down which button was pressed. Can you tell from the curves alone, and by which number?"
+    },
+    {
+      "id": "outside",
+      "type": "image",
+      "title": "Compare one place",
+      "image": {
+        "src": "media/k-outside.svg",
+        "alt": "Two graphs shaped like a V. f has its corner at (0, 2). g has the same shape and its corner at (0, −3)."
+      },
+      "body": "Take a place that is easy to find on both graphs, such as a corner, a top or a zero.\n\n- Did it move only **up or down**? Then a number was added outside: f(x) + k. Here k = −3 − 2 = −5.\n- Did it move only **across**? Then a number was added inside: f(x + k). Backward!\n- Did the zeros stay, and the heights change? Then f was multiplied: k × f(x). Divide the heights.\n- Did the heights stay, and the width change? Then x was multiplied: f(kx). Divide the widths, old by new.",
+      "sources": ["unl-transform"]
+    },
+    {
+      "id": "two-hills",
+      "type": "example",
+      "title": "From two hills to a rule",
+      "problem": "f has the zeros 0 and 10 and its top at (5, 4). g has the same shape, but the zeros 0 and 2 and its top at (1, 4). How do you get g from f?",
+      "work": [
+        "The heights did not change: both tops are at 4. So nothing was added or multiplied outside.",
+        "The widths did change: f is 10 wide between its zeros, and g is 2 wide. So x was multiplied: g(x) = f(kx).",
+        "Divide the old width by the new one: 10 ÷ 2 = 5. So k = 5.",
+        "Test the top: g(1) = f(5 × 1) = f(5) = 4. That fits."
+      ],
+      "answer": "g(x) = f(5x). One test point shows whether you went the wrong way around.",
+      "sources": ["unl-transform"]
+    },
+    {
+      "id": "try-times",
+      "type": "check",
+      "title": "Up at the same place",
+      "item": {
+        "id": "times-k",
+        "type": "numeric",
+        "skills": ["math.functions.transform-functions"],
+        "prompt": "The solid graph is f, and the dashed one is g. g(x) = k × f(x). What is k? Type a decimal.",
+        "answer": 2.5,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "You subtracted: 5 − 2. By what is 2 multiplied to get 5?"
+          },
+          {
+            "answer": 0.4,
+            "feedback": "You divided the wrong way around."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Read both heights at x = 4.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "f(4) = 2 and g(4) = 5. 5 ÷ 2 = 2.5.",
+        "difficulty": 2.3,
+        "image": {
+          "src": "media/k-times.svg",
+          "alt": "Two rising curves from (0, 0). At x = 4, the solid one, f, has the height 2, and the dashed one, g, has the height 5."
+        }
+      },
+      "others": [
+        {
+          "id": "outside-k",
+          "type": "numeric",
+          "skills": ["math.functions.transform-functions"],
+          "prompt": "f has its lowest point at (6, 3). g(x) = f(x) + k has it at (6, 10). What is k?",
+          "answer": 7,
+          "mistakes": [
+            {
+              "answer": -7,
+              "feedback": "g lies higher than f."
+            },
+            {
+              "answer": 13,
+              "feedback": "You added the heights."
+            }
+          ],
+          "hints": [
+            {
+              "text": "How far up did it go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 + 7 = 10.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "two-changes",
+          "type": "numeric",
+          "skills": ["math.functions.transform-functions"],
+          "prompt": "f has its highest point at (4, 6). g(x) = k × f(x) has the *lowest* point (4, −9) there. What is k? Type a decimal.",
+          "answer": -1.5,
+          "mistakes": [
+            {
+              "answer": 1.5,
+              "feedback": "A top has become a bottom. What does this say about the sign?"
+            },
+            {
+              "answer": -15,
+              "feedback": "You subtracted. By what is 6 multiplied?"
+            }
+          ],
+          "hints": [
+            {
+              "text": "By what is 6 multiplied to get −9?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "−9 ÷ 6 = −1.5. The minus turns the graph upside down.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-inside-k",
+      "type": "check",
+      "title": "Across",
+      "item": {
+        "id": "inside-k",
+        "type": "numeric",
+        "skills": ["math.functions.transform-functions"],
+        "prompt": "The solid graph is f, and the dashed one is g. g(x) = f(x + k). What is k?",
+        "answer": 5,
+        "mistakes": [
+          {
+            "answer": -5,
+            "feedback": "Inside is backward. Put −3 in: which k gives the corner of f, at 2?"
+          },
+          {
+            "answer": -1,
+            "feedback": "You added the places. How far is it from 2 to −3?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "The corner of f is at 2. For x = −3, x + k must be 2.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The corner moves from 2 to −3. So −3 + k = 2, and k = 5.",
+        "difficulty": 2.35,
+        "image": {
+          "src": "media/k-inside.svg",
+          "alt": "Two graphs shaped like a V. The solid one, f, has its corner at (2, −1). The dashed one, g, has its corner at (−3, −1)."
+        }
+      }
+    },
+    {
+      "id": "try-squeeze-k",
+      "type": "check",
+      "title": "Across, and narrower",
+      "item": {
+        "id": "squeeze-k",
+        "type": "numeric",
+        "skills": ["math.functions.transform-functions"],
+        "prompt": "The solid wave is f, and the dashed one is g. g(x) = f(kx). What is k?",
+        "answer": 3,
+        "mistakes": [
+          {
+            "answer": 0.33,
+            "feedback": "Inside is backward: a narrower graph has a k above 1."
+          },
+          {
+            "answer": 8,
+            "feedback": "You subtracted the widths. Divide them."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How wide is one full wave of f? And of g?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One wave of f is 12 wide, and one of g is 4 wide. 12 ÷ 4 = 3.",
+        "difficulty": 2.35,
+        "image": {
+          "src": "media/k-squeeze.svg",
+          "alt": "Two waves between −3 and 3. The solid one, f, makes one full wave from 0 to 12. The dashed one, g, makes three."
+        }
+      }
+    },
+    {
+      "id": "try-turn",
+      "type": "check",
+      "title": "Which symmetry?",
+      "item": {
+        "id": "odd-graph",
+        "type": "choice",
+        "skills": ["math.functions.transform-functions"],
+        "prompt": "What kind of function is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "even",
+            "feedback": "Then (−3, 1.5) would be on the graph."
+          },
+          {
+            "id": "b",
+            "text": "neither",
+            "feedback": "Turn the page half a turn. What do you see?"
+          },
+          {
+            "id": "c",
+            "text": "odd"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "The point (3, 1.5) is on the graph. What is at −3?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At 3 it is 1.5, and at −3 it is −1.5. Half a turn around (0, 0) puts the graph on itself.",
+        "difficulty": 2.3,
+        "image": {
+          "src": "media/half-turn-graph.svg",
+          "alt": "A curve through (−3, −1.5), (0, 0) and (3, 1.5), with a hill on the left of 0 and a valley on the right."
+        }
+      }
+    },
+    {
+      "id": "try-partner",
+      "type": "check",
+      "title": "Find the partner",
+      "item": {
+        "id": "partner-points",
+        "type": "match",
+        "skills": ["math.functions.transform-functions"],
+        "prompt": "The point (4, −7) is on the graph of f. Match each kind of function with a point that must be on its graph, too.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "f is even",
+            "right": "(−4, −7)"
+          },
+          {
+            "id": "b",
+            "left": "f is odd",
+            "right": "(−4, 7)"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Even: same height on the other side. Odd: opposite height on the other side.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Even means f(−4) = f(4) = −7. Odd means f(−4) = −f(4) = 7.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Around and around”. One function repeats forever, and you know its name already."
+    }
+  ]
+}

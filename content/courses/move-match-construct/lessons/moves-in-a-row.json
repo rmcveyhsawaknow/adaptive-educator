@@ -5,7 +5,7 @@
   "summary": "Do moves one after the other, and find the symmetries of a shape.",
   "skills": ["math.geometry.rigid-motions"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -60,7 +60,7 @@
         "src": "media/order.svg",
         "alt": "A grid with the start (1, 0). Slide, then turn lands on (0, 3). Turn, then slide lands on (2, 1)."
       },
-      "body": "Take (1, 0). Slide it 2 to the right, and then turn it a quarter against the clock: (3, 0), then (0, 3). Now turn first: (0, 1), then (2, 1). The order **does** matter."
+      "body": "Take (1, 0). Slide it 2 to the right, and then turn it a quarter counterclockwise: (3, 0), then (0, 3). Now turn first: (0, 1), then (2, 1). The order **does** matter."
     },
     {
       "id": "symmetry",
@@ -100,6 +100,47 @@
         "Turn it by 180° around the crossing point of its diagonals. Each corner lands on the opposite one."
       ],
       "answer": "Only the half turn puts it on itself."
+    },
+    {
+      "id": "try-shapes",
+      "type": "check",
+      "title": "Which symmetries?",
+      "item": {
+        "id": "shape-symmetries",
+        "type": "match",
+        "skills": ["math.geometry.rigid-motions"],
+        "prompt": "Match each shape with all its symmetries. A full turn does not count.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a long rectangle",
+            "right": "2 mirror lines and a half turn"
+          },
+          {
+            "id": "b",
+            "left": "a leaning parallelogram with unequal sides",
+            "right": "no mirror line, only a half turn"
+          },
+          {
+            "id": "c",
+            "left": "a trapezoid with two equal slanted sides",
+            "right": "1 mirror line and no turn"
+          },
+          {
+            "id": "d",
+            "left": "a regular hexagon",
+            "right": "6 mirror lines and 5 turns"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Fold each one in your mind. Then turn it upside down.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rectangle folds two ways. The parallelogram does not fold, but fits after half a turn. The trapezoid folds only left to right.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "try-sym",

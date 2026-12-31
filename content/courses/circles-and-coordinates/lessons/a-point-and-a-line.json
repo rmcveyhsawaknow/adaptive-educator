@@ -5,7 +5,7 @@
   "summary": "See a parabola as a set of points, and find its equation.",
   "skills": ["math.geometry.circle-equation"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 17,
   "place": {
     "bay": "desk"
   },
@@ -71,6 +71,43 @@
       "answer": "$y = \\frac{1}{4}x^2$. It is the parabola that you know."
     },
     {
+      "id": "try-derive",
+      "type": "check",
+      "title": "Your turn to derive",
+      "item": {
+        "id": "parabola-steps",
+        "type": "order",
+        "skills": ["math.geometry.circle-equation"],
+        "prompt": "The focus is (0, 2), and the line is $y = -2$. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "The distance down to the line is $y + 2$. The distance to the focus is $\\sqrt{x^2 + (y - 2)^2}$."
+          },
+          {
+            "id": "b",
+            "text": "Set both equal, and square: $x^2 + (y - 2)^2 = (y + 2)^2$."
+          },
+          {
+            "id": "c",
+            "text": "Multiply out: $x^2 + y^2 - 4y + 4 = y^2 + 4y + 4$."
+          },
+          {
+            "id": "d",
+            "text": "Take away what is on both sides: $x^2 = 8y$."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must be true for each point of the parabola?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "So $y = \\frac{x^2}{8}$. Test (4, 2): it is 4 from the line and 4 from the focus.",
+        "difficulty": 2.0
+      }
+    },
+    {
       "id": "general",
       "type": "text",
       "title": "For each focus",
@@ -83,6 +120,53 @@
       "problem": "A dish has the shape $y = \\frac{x^2}{20}$, in inches. Where does the receiver go?",
       "work": ["4p = 20, so p = 5."],
       "answer": "5 inches above the lowest point, on the middle line."
+    },
+    {
+      "id": "moved",
+      "type": "image",
+      "title": "Not at (0, 0)",
+      "image": {
+        "src": "media/focus-off-center.svg",
+        "alt": "A parabola that opens up, with its turning point at (3, 3). The focus is at (3, 4), and a dashed level line is at y = 2. The point (7, 7) is on the curve."
+      },
+      "body": "The focus is (3, 4), and the line is $y = 2$. The turning point lies halfway: (3, 3). So it is the parabola of p = 1, moved 3 to the right and 3 up:\n\n$y - 3 = \\frac{(x - 3)^2}{4}$.\n\nTest (7, 7): it is 5 above the line, and to the focus it is $\\sqrt{4^2 + 3^2} = 5$. In general, for the turning point (h, k): $y - k = \\frac{(x - h)^2}{4p}$.",
+      "sources": ["im-g-6-8"]
+    },
+    {
+      "id": "try-moved",
+      "type": "check",
+      "title": "Find the equation",
+      "item": {
+        "id": "moved-parabola",
+        "type": "choice",
+        "skills": ["math.geometry.circle-equation"],
+        "prompt": "The focus is (−1, 5), and the line is $y = 1$. Which parabola is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$y - 5 = \\frac{(x + 1)^2}{8}$",
+            "feedback": "5 is the height of the focus. The turning point is halfway."
+          },
+          {
+            "id": "b",
+            "text": "$y - 3 = \\frac{(x - 1)^2}{8}$",
+            "feedback": "The turning point is at x = −1. What is x minus −1?"
+          },
+          {
+            "id": "c",
+            "text": "$y - 3 = \\frac{(x + 1)^2}{8}$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Find the turning point first. How far is it from the focus?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The turning point is (−1, 3), and p = 2. So 4p = 8.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "try-focus",

@@ -20,7 +20,7 @@ import { STATE_SUBJECTS, STATES, type StateCode, type StateSubject } from '../sr
 import type { StateFacts } from '../src/schema/states.ts'
 import { countWith, MAIN_SUBJECTS, middle, sum, within } from './alignment.ts'
 import { coverageFor, evaluatedCourses, readLinks, stateReadings } from './build-coverage.ts'
-import { covered, readHistory, writeLedger, type HistoryLine } from './standards-gaps.ts'
+import { ADDED_SUBJECTS, covered, readHistory, writeLedger, type HistoryLine } from './standards-gaps.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const FOLDER = join(ROOT, 'docs/quality/state-alignment')
@@ -328,8 +328,8 @@ export function summary(
   const total = (key: 'courses' | 'published' | 'wrong' | 'stops' | 'gap' | 'full' | 'codes') =>
     report.groups.reduce((all, group) => all + group[key], 0)
   const shares = (subject: StateSubject) => {
-    const { full, part } = middle(report, subject)
-    return `${full} percent of the codes for ${AREA_NAMES[subject]} in full and ${part} percent in part`
+    const { full, helper, part } = middle(report, subject)
+    return `${full} percent of the codes for ${AREA_NAMES[subject]} in full${helper > 0 ? `, ${helper} percent with a helper` : ''} and ${part} percent in part`
   }
   const rows = (kind: 'today' | 'all') =>
     facts.map(({ id, name }) => [
@@ -346,9 +346,9 @@ Written on ${report.written} for the 50 states and Washington, D.C. (${issue(356
 
 - **Evaluated:** ${total('courses')} courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. ${total('published')} of them are published.
 - **Mistakes:** ${total('stops') === 0 ? 'No course has a mistake that stops a release.' : `${total('stops') === 1 ? 'One course has' : `${total('stops')} courses have`} a mistake that has to be fixed before the next release.`} In ${total('wrong')} at least one statement, answer or lab is still wrong. Most of these are in a lab.
-- **Checks:** In ${total('courses') - total('gap')} courses nobody can pass the final check with every question on one skill wrong. In ${total('gap')} it is still possible.
+- **Checks:** In ${total('courses') - total('gap')} courses the final check shows who has learned each skill. In ${total('gap')} it does not: somebody could pass without one skill, or fail although they have it.
 - **Standards:** Of ${total('codes')} standards and parts that the courses name, ${total('full')} are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
-- **States:** In the middle state the published courses cover ${main.map((subject) => shares(subject)).join(', ')}. A code that is covered in part still needs other teaching.
+- **States:** In the middle state the published courses cover ${main.map((subject) => shares(subject)).join('; ')}. A code that is covered in part still needs other teaching.
 - **What is left:** [One page](gaps.md) lists every standard of every state that is not covered in full yet, and why.
 - **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
 
@@ -397,6 +397,23 @@ ${table(['State', ...main.map((subject) => AREA_NAMES[subject])], rows('all'))}
 
 ${table(['State', ...main.map((subject) => AREA_NAMES[subject])], rows('today'))}
 
+### Subjects that joined later
+
+Computing (${issue(1639)}) and personal finance (${issue(1640)}) joined on December 31, 2026. Their standards are not in the four subjects above.
+
+${ADDED_SUBJECTS.map((subject) => {
+  const have = facts.filter(({ id }) => report.states[id].all[subject])
+  const others = facts.filter(({ id }) => !report.states[id].all[subject])
+  const count = (id: StateCode, kind: 'today' | 'all') =>
+    words(within(sum(report.states[id][kind][subject]), sum(report.states[id].all[subject])))
+  return `${table(
+    ['State', `${AREA_NAMES[subject]}, all evaluated courses`, 'Today, with the published courses'],
+    have.map(({ id, name }) => [`[${name}](states/${id}.md)`, count(id, 'all'), count(id, 'today')]),
+  )}
+
+No list for ${AREA_NAMES[subject].toLowerCase()}: ${listed(others.map(({ name }) => name))}. The state has none, or our tools could not open its document. The page of the state says what we found.`
+}).join('\n\n')}
+
 ## The way so far
 
 Standards covered in full, of all standards in math, English, science and social studies. A line stands here for each day on which a count changed. When a state covers less than before, the line says why.
@@ -433,7 +450,8 @@ ${table(
 - The reviewers are AI agents. A teacher from the grade, a person from the trade and somebody who knows the state's tests should read the results (${issue(359)}).
 - Nobody opened the labs in a browser for this. The content review did.
 - Some states show their standards or tests only on pages that refused to open. The page of the state says what was not found.
-- The standards of computing (CSTA 2026) could not be read in full, so computing is not compared. Arts and career programs are not compared for every state.
+- Personal finance has a list only for the states whose own document we could read. Other states put money skills into social studies, where they count already.
+- Computing is compared by the national standards of 2017, which most states use or build on. The newer ones (CSTA 2026), whose codes our courses name, could not be read in full. Arts and career programs are not compared for every state.
 - Standards and tests change. The facts should be checked again every school year (${issue(360)}).
 `
 }

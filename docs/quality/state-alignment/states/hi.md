@@ -6,28 +6,32 @@ Department of education: [Hawaiʻi State Department of Education](https://hawaii
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today            | With all courses |
-| -------------- | ------ | ---------------- | ---------------- |
-| Math           | K-2    | 22 + 54 of 77    | 22 + 54 of 77    |
-| Math           | 3-5    | 84 + 30 of 114   | 84 + 30 of 114   |
-| Math           | 6-8    | 77 + 49 of 126   | 77 + 49 of 126   |
-| Math           | 9-12   | 52 + 107 of 192  | 52 + 107 of 192  |
-| English        | K-2    | 57 + 136 of 330  | 57 + 136 of 330  |
-| English        | 3-5    | 100 + 191 of 343 | 100 + 191 of 343 |
-| English        | 6-8    | 80 + 110 of 310  | 80 + 110 of 310  |
-| English        | 9-12   | 57 + 67 of 195   | 57 + 67 of 195   |
-| Science        | K-2    | 8 + 24 of 33     | 8 + 24 of 33     |
-| Science        | 3-5    | 25 + 20 of 45    | 25 + 20 of 45    |
-| Science        | 6-8    | 30 + 29 of 59    | 30 + 29 of 59    |
-| Science        | 9-12   | 33 + 35 of 71    | 33 + 35 of 71    |
-| Social studies | K-2    | 15 + 27 of 50    | 15 + 27 of 50    |
-| Social studies | 3-5    | 7 + 34 of 67     | 7 + 34 of 67     |
-| Social studies | 6-8    | 1 + 39 of 77     | 1 + 39 of 77     |
-| Social studies | 9-12   | 2 + 64 of 95     | 2 + 64 of 95     |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
+| Math           | 3-5    | 84 + 30 of 114                        | 84 + 30 of 114                        |
+| Math           | 6-8    | 99 + 27 of 126                        | 99 + 27 of 126                        |
+| Math           | 9-12   | 97 + 59 of 192, and 3 with a helper   | 97 + 59 of 192, and 3 with a helper   |
+| English        | K-2    | 110 + 71 of 330, and 18 with a helper | 110 + 71 of 330, and 18 with a helper |
+| English        | 3-5    | 178 + 41 of 343, and 72 with a helper | 178 + 41 of 343, and 72 with a helper |
+| English        | 6-8    | 104 + 54 of 310, and 38 with a helper | 104 + 54 of 310, and 38 with a helper |
+| English        | 9-12   | 57 + 67 of 195                        | 57 + 67 of 195                        |
+| Science        | K-2    | 8 + 24 of 33                          | 8 + 24 of 33                          |
+| Science        | 3-5    | 25 + 20 of 45                         | 25 + 20 of 45                         |
+| Science        | 6-8    | 30 + 29 of 59                         | 30 + 29 of 59                         |
+| Science        | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
+| Social studies | K-2    | 15 + 27 of 50                         | 15 + 27 of 50                         |
+| Social studies | 3-5    | 7 + 34 of 67                          | 7 + 34 of 67                          |
+| Social studies | 6-8    | 4 + 36 of 77                          | 4 + 36 of 77                          |
+| Social studies | 9-12   | 2 + 65 of 95                          | 2 + 65 of 95                          |
+| Computing      | K-2    | 4 + 6 of 18                           | 4 + 6 of 18                           |
+| Computing      | 3-5    | 9 + 12 of 21                          | 9 + 12 of 21                          |
+| Computing      | 6-8    | 10 + 9 of 23                          | 10 + 9 of 23                          |
+| Computing      | 9-12   | 9 + 33 of 58                          | 9 + 33 of 58                          |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Hawaii itself.
+Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Hawaii itself.
 
 ## Standards
 
@@ -39,6 +43,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [Hawaiʻi Core Standards for Social Studies](https://hawaiipublicschools.org/academics/subject-matter-standards/). Kindergarten to grade 12. Written by the state itself. Adopted in 2018. Schools have used it since fall 2019. A code looks like this: SS.3-5.1.1      | 2026-12-28 |
 | Arts                           | [National Core Arts Standards](https://hawaiipublicschools.org/academics/subject-matter-standards/). The same as: ncas.                                                                                                                                                 | 2026-12-28 |
 | Computing                      | [CSTA K–12 Computer Science Standards](https://hawaiipublicschools.org/academics/subject-matter-standards/). Kindergarten to grade 12. The same as: csta. Adopted in 2018.                                                                                              | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                          | 2026-12-31 |
 | Career and technical education | [CTE Pathways and Programs Standards](https://hawaiipublicschools.org/academics/secondary-middle-high-school/career-technical-education/cte-pathways-and-program-standards/).                                                                                           | 2026-12-28 |
 
 ## Tests

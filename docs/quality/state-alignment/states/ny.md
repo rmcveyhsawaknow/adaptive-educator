@@ -6,29 +6,29 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today           | With all courses |
-| -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 23 + 63 of 90   | 23 + 63 of 90    |
-| Math           | 3-5                | 90 + 38 of 128  | 90 + 38 of 128   |
-| Math           | 6-8                | 75 + 51 of 127  | 75 + 51 of 127   |
-| Math           | 9-12               | 49 + 127 of 211 | 49 + 127 of 211  |
-| English        | K-2                | 26 + 72 of 156  | 26 + 72 of 156   |
-| English        | 3-5                | 38 + 122 of 184 | 38 + 122 of 184  |
-| English        | 6-8                | 45 + 108 of 225 | 45 + 108 of 225  |
-| English        | 9-12               | 15 + 54 of 112  | 15 + 54 of 112   |
-| Science        | K-2                | 8 + 25 of 34    | 8 + 25 of 34     |
-| Science        | 3-5                | 25 + 20 of 46   | 25 + 20 of 46    |
-| Science        | 6-8                | 30 + 30 of 62   | 30 + 30 of 62    |
-| Science        | 9-12               | 34 + 35 of 79   | 34 + 35 of 79    |
-| Social studies | K-2                | 12 + 52 of 105  | 12 + 52 of 105   |
-| Social studies | 3-5                | 1 + 34 of 95    | 1 + 34 of 95     |
-| Social studies | 6-8                | 0 + 62 of 130   | 0 + 62 of 130    |
-| Social studies | 9-12               | 13 + 81 of 241  | 13 + 81 of 241   |
-| Social studies | More than one band | 0 + 8 of 15     | 0 + 8 of 15      |
+| Subject        | Grades             | Today                                | With all courses                     |
+| -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
+| Math           | K-2                | 46 + 35 of 90, and 6 with a helper   | 46 + 35 of 90, and 6 with a helper   |
+| Math           | 3-5                | 90 + 38 of 128                       | 90 + 38 of 128                       |
+| Math           | 6-8                | 95 + 31 of 127                       | 95 + 31 of 127                       |
+| Math           | 9-12               | 94 + 82 of 211                       | 94 + 82 of 211                       |
+| English        | K-2                | 46 + 43 of 156, and 13 with a helper | 46 + 43 of 156, and 13 with a helper |
+| English        | 3-5                | 69 + 34 of 184, and 57 with a helper | 69 + 34 of 184, and 57 with a helper |
+| English        | 6-8                | 58 + 66 of 225, and 31 with a helper | 58 + 66 of 225, and 31 with a helper |
+| English        | 9-12               | 15 + 54 of 112                       | 15 + 54 of 112                       |
+| Science        | K-2                | 8 + 25 of 34                         | 8 + 25 of 34                         |
+| Science        | 3-5                | 25 + 20 of 46                        | 25 + 20 of 46                        |
+| Science        | 6-8                | 30 + 30 of 62                        | 30 + 30 of 62                        |
+| Science        | 9-12               | 34 + 35 of 79                        | 34 + 35 of 79                        |
+| Social studies | K-2                | 12 + 52 of 105                       | 12 + 52 of 105                       |
+| Social studies | 3-5                | 1 + 34 of 95                         | 1 + 34 of 95                         |
+| Social studies | 6-8                | 0 + 62 of 130                        | 0 + 62 of 130                        |
+| Social studies | 9-12               | 13 + 84 of 241                       | 13 + 84 of 241                       |
+| Social studies | More than one band | 0 + 8 of 15                          | 0 + 8 of 15                          |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of New York itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of New York itself.
 
 ## Standards
 
@@ -40,6 +40,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [New York State K-12 Social Studies Framework](https://www.nysed.gov/standards-instruction/social-studies). Kindergarten to grade 12. Adopted in 2014. A code looks like this: 10.2a                                                                                                      | 2026-12-28 |
 | Arts                           | [New York State Learning Standards for the Arts](https://www.nysed.gov/standards-instruction/arts). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2017. Schools have used it since fall 2018. A code looks like this: VA:Cr1.1.K                           | 2026-12-28 |
 | Computing                      | [New York State K-12 Computer Science and Digital Fluency Learning Standards](https://www.nysed.gov/standards-instruction/computer-science-and-digital-fluency). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2024. A code looks like this: 4-6.CT.1        | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                            | 2026-12-31 |
 | Career and technical education | [Learning Standards for Career Development and Occupational Studies (CDOS)](https://www.nysed.gov/career-technical-education/new-york-state-learning-standards).                                                                                                                          | 2026-12-28 |
 
 ## Tests

@@ -2,7 +2,7 @@
 // Learning Commons (CC BY 4.0). Run it by hand after a new version of the graph:
 //   node scripts/build-crosswalk.ts <folder with nodes.jsonl and relationships.jsonl>
 // docs/quality/state-alignment.md explains the levels. The text of standards is only compared here, never stored.
-import { createReadStream, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { format } from 'prettier'
@@ -18,7 +18,12 @@ export const SUBJECTS = {
   science: { graph: 'Science', shared: 'ngss' },
   'social-studies': { graph: 'Social Studies', shared: 'c3' },
 } as const
-type Subject = keyof typeof SUBJECTS
+/**
+ * Subjects that the graph has no lists for. Their standards were read from each state's own document
+ * (docs/quality/state-alignment.md), so this script keeps them as they are.
+ */
+export const READ_SUBJECTS = ['computing', 'personal-finance'] as const
+type Subject = keyof typeof SUBJECTS | (typeof READ_SUBJECTS)[number]
 
 export interface Standard {
   code: string
@@ -312,8 +317,8 @@ async function build(folder: string) {
     const place = state === 'dc' ? 'Washington, D.C.' : name
     const subjects: Crosswalk['subjects'] = {}
     for (const [subject, { graph, shared }] of Object.entries(SUBJECTS) as [
-      Subject,
-      (typeof SUBJECTS)[Subject],
+      keyof typeof SUBJECTS,
+      (typeof SUBJECTS)[keyof typeof SUBJECTS],
     ][]) {
       const known = JSON.parse(readFileSync(join(ROOT, `content/standards/${shared}.json`), 'utf8')) as {
         sets: { codes: string[] }[]
@@ -402,8 +407,11 @@ async function build(folder: string) {
         ),
       }
     }
+    const path = join(OUT, `${state}.json`)
+    const before = existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as Crosswalk).subjects : {}
+    for (const subject of READ_SUBJECTS) if (before[subject]) subjects[subject] = before[subject]
     const text = JSON.stringify({ id: state, subjects } satisfies Crosswalk)
-    writeFileSync(join(OUT, `${state}.json`), await format(text, { parser: 'json', printWidth: 108 }))
+    writeFileSync(path, await format(text, { parser: 'json', printWidth: 108 }))
   }
 }
 

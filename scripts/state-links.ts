@@ -35,10 +35,12 @@ export const stateFramework = (state: StateCode, subject: Subject) => `state.${s
 /** The framework id of our own learning targets (content/standards/targets/). */
 export const TARGET = 'target'
 
-/** The set that a code in a reading belongs to. The four shared sets write their codes in different ways. */
+/** The set that a code in a reading belongs to. The shared sets write their codes in different ways. */
 export function frameworkOf(code: string): string {
   if (code.includes('/')) return TARGET
   if (/^D\d(\.|$)/.test(code)) return 'c3'
+  if (/^(1A|1B|2|3A|3B)-(CS|NI|DA|AP|IC)-\d\d$/.test(code)) return 'csta-2017'
+  if (/^(EI|SP|SV|IV|CR|RM)\.(4|8|12)-\d+$/.test(code)) return 'npfe-2021'
   if (/^(K|\d|K-2|3-5|MS|HS)-(PS|LS|ESS|ETS)\d/.test(code)) return 'ngss'
   return /^(RL|RI|RF|W|SL|L|RH|RST|WHST|CCRA)\./.test(code) ? 'ccss-ela' : 'ccss-math'
 }

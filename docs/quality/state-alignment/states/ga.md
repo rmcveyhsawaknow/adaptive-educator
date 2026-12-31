@@ -6,28 +6,28 @@ Department of education: [Georgia Department of Education](https://gadoe.org/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 12 + 67 of 114  | 12 + 67 of 114   |
-| Math           | 3-5    | 58 + 57 of 135  | 58 + 57 of 135   |
-| Math           | 6-8    | 62 + 71 of 164  | 62 + 71 of 164   |
-| Math           | 9-12   | 39 + 256 of 954 | 39 + 256 of 954  |
-| English        | K-2    | 25 + 220 of 584 | 25 + 220 of 584  |
-| English        | 3-5    | 35 + 293 of 501 | 35 + 293 of 501  |
-| English        | 6-8    | 22 + 241 of 431 | 22 + 241 of 431  |
-| English        | 9-12   | 39 + 389 of 604 | 39 + 389 of 604  |
-| Science        | K-2    | 3 + 30 of 47    | 3 + 30 of 47     |
-| Science        | 3-5    | 3 + 29 of 58    | 3 + 29 of 58     |
-| Science        | 6-8    | 12 + 40 of 66   | 12 + 40 of 66    |
-| Science        | 9-12   | 23 + 206 of 427 | 23 + 206 of 427  |
-| Social studies | K-2    | 4 + 16 of 80    | 4 + 16 of 80     |
-| Social studies | 3-5    | 3 + 49 of 113   | 3 + 49 of 113    |
-| Social studies | 6-8    | 13 + 75 of 299  | 13 + 75 of 299   |
-| Social studies | 9-12   | 12 + 148 of 719 | 12 + 148 of 719  |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 22 + 50 of 114, and 7 with a helper   | 22 + 50 of 114, and 7 with a helper   |
+| Math           | 3-5    | 58 + 57 of 135                        | 58 + 57 of 135                        |
+| Math           | 6-8    | 92 + 41 of 164                        | 92 + 41 of 164                        |
+| Math           | 9-12   | 95 + 203 of 954, and 1 with a helper  | 95 + 203 of 954, and 1 with a helper  |
+| English        | K-2    | 66 + 167 of 584, and 24 with a helper | 66 + 167 of 584, and 24 with a helper |
+| English        | 3-5    | 86 + 205 of 501, and 41 with a helper | 86 + 205 of 501, and 41 with a helper |
+| English        | 6-8    | 25 + 215 of 431, and 23 with a helper | 25 + 215 of 431, and 23 with a helper |
+| English        | 9-12   | 41 + 387 of 604                       | 41 + 387 of 604                       |
+| Science        | K-2    | 3 + 30 of 47                          | 3 + 30 of 47                          |
+| Science        | 3-5    | 3 + 29 of 58                          | 3 + 29 of 58                          |
+| Science        | 6-8    | 12 + 40 of 66                         | 12 + 40 of 66                         |
+| Science        | 9-12   | 23 + 206 of 427                       | 23 + 206 of 427                       |
+| Social studies | K-2    | 4 + 16 of 80                          | 4 + 16 of 80                          |
+| Social studies | 3-5    | 3 + 49 of 113                         | 3 + 49 of 113                         |
+| Social studies | 6-8    | 15 + 73 of 299                        | 15 + 73 of 299                        |
+| Social studies | 9-12   | 12 + 154 of 719                       | 12 + 154 of 719                       |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
+Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
 
 ## Standards
 
@@ -39,6 +39,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [Georgia K-12 Social Studies Standards](https://gadoe.org/learning/social-studies/). Kindergarten to grade 12. Adopted in 2016. A code looks like this: SS5CG3.a                                                                                           | 2026-12-28 |
 | Arts                           | [Fine Arts Standards](https://gadoe.org/learning/fine-arts/). Kindergarten to grade 12. A code looks like this: VA4.CR.4.b                                                                                                                                 | 2026-12-28 |
 | Computing                      | [Georgia Standards of Excellence for Computer Science](https://gadoe.org/learning/computer-science/). Kindergarten to grade 12. A code looks like this: CSS.CT.6-8.31                                                                                      | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                             | 2026-12-31 |
 | Career and technical education | [Career Clusters and Pathways](https://gadoe.org/ctae/career-clusters-pathways/). Kindergarten to grade 12. A code looks like this: AC-WI-4                                                                                                                | 2026-12-28 |
 
 ## Tests

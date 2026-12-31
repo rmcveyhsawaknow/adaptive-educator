@@ -1,0 +1,354 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-turtle-who-talked",
+  "title": "The turtle who talked",
+  "summary": "Ask questions about an old tale, tell it again, and find what it teaches.",
+  "skills": ["ela.literature.story-problem"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-message-seeds",
+        "type": "choice",
+        "skills": ["ela.literature.story-problem"],
+        "prompt": "“Tia and Bo both want the swing. They fight. No one gets to swing. Then they take turns, and both have fun.” What is the message?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take turns, and all can have fun."
+          },
+          {
+            "id": "b",
+            "text": "Swings are not much fun for two.",
+            "feedback": "They both have fun at the end."
+          },
+          {
+            "id": "c",
+            "text": "Fight for the thing that you want.",
+            "feedback": "When they fight, no one gets to swing."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What changed from the start to the end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "When they take turns, both have fun.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "An old, old tale",
+      "transcript": "People in India have told this tale for a very long time. It is about a turtle who can not stop talking."
+    },
+    {
+      "id": "look",
+      "type": "image",
+      "title": "Ask first",
+      "image": {
+        "src": "media/turtle-geese.svg",
+        "alt": "Two white birds in the air hold a stick. A turtle bites on the stick. Down below are children and houses."
+      },
+      "body": "Look at the picture first. What do you want to know? Ask a question before you listen."
+    },
+    {
+      "id": "tale",
+      "type": "narrated",
+      "title": "Listen to the tale",
+      "transcript": "A turtle lived in a pond in India. He talked all day long! Two geese were his friends. “Come and see our home,” they said. “We will carry you on a stick. Bite on it. But do not talk!” Off they flew. Children down below saw them. “Look, a turtle on a stick!” they laughed. The turtle wanted to tell them off. He opened his mouth. Down he fell!",
+      "sources": ["babbitt-jataka"]
+    },
+    {
+      "id": "ask",
+      "type": "image",
+      "title": "Ask with these words",
+      "image": {
+        "src": "media/five-questions.svg",
+        "alt": "Five boxes with question words: who, where, when, why, how."
+      },
+      "body": "Good readers ask. Who is in the tale? Where does it happen? When does the turtle fall? Why? How do the geese carry him?",
+      "sources": ["ccss-rl2"]
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "Ask and answer",
+      "item": {
+        "id": "turtle-questions",
+        "type": "match",
+        "skills": ["ela.literature.story-problem"],
+        "prompt": "Find the answer to each question.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Who carries the turtle?",
+            "right": "two geese"
+          },
+          {
+            "id": "p2",
+            "left": "Where does he live?",
+            "right": "in a pond"
+          },
+          {
+            "id": "p3",
+            "left": "Why does he open his mouth?",
+            "right": "He wants to answer the children."
+          },
+          {
+            "id": "p4",
+            "left": "When does he fall?",
+            "right": "when he talks"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who asks for a person or an animal. Where asks for a place.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Who: the geese. Where: a pond. Why: he wants to answer. When: as soon as he talks.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "turtle-how",
+          "type": "choice",
+          "skills": ["ela.literature.story-problem"],
+          "prompt": "How do the geese carry the turtle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on their backs",
+              "feedback": "Listen again. What does he bite on?"
+            },
+            {
+              "id": "b",
+              "text": "on a stick"
+            },
+            {
+              "id": "c",
+              "text": "in a box",
+              "feedback": "Listen again. What does he bite on?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "“How” asks for the way they do it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "He bites on a stick, and the geese fly with it.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "turtle-good-question",
+          "type": "choice",
+          "skills": ["ela.literature.story-problem"],
+          "prompt": "You read just the start: “A turtle lived in a pond. He talked all day long!” Which question helps you to find out more?",
+          "options": [
+            {
+              "id": "a",
+              "text": "What is one and one?",
+              "feedback": "That has nothing to do with the tale."
+            },
+            {
+              "id": "b",
+              "text": "Where did he live?",
+              "feedback": "You know that already."
+            },
+            {
+              "id": "c",
+              "text": "Will his talking bring him trouble?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which answer do you not know yet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It asks about what may come. Read on, and you find the answer.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Tell the tale again, in a short way.",
+      "work": [
+        "Start: A turtle who talks a lot has two friends, the geese.",
+        "Middle: They carry him on a stick. He must not talk.",
+        "End: He talks, and he falls."
+      ],
+      "answer": "Say just what is important, and say it in order."
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Tell it again",
+      "item": {
+        "id": "turtle-order",
+        "type": "order",
+        "skills": ["ela.literature.story-problem"],
+        "prompt": "Tell the tale again. Put it in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "The geese want to show him their home."
+          },
+          {
+            "id": "b",
+            "text": "He bites on a stick, and they fly."
+          },
+          {
+            "id": "c",
+            "text": "Children laugh at him."
+          },
+          {
+            "id": "d",
+            "text": "He talks, and he falls."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What has to come before they fly?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the plan, then the flight, then the children, then the fall.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "try-lesson",
+      "type": "check",
+      "title": "What it teaches",
+      "item": {
+        "id": "turtle-lesson",
+        "type": "choice",
+        "skills": ["ela.literature.story-problem"],
+        "prompt": "What does the tale teach?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Never fly on a stick with geese.",
+            "feedback": "That fits only this turtle. What can all of us learn?"
+          },
+          {
+            "id": "b",
+            "text": "Children are always right.",
+            "feedback": "They just laughed."
+          },
+          {
+            "id": "c",
+            "text": "Sometimes it is wise to be quiet."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What should the turtle have done?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The turtle could not be quiet, and that hurt him.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "turtle-mistake",
+          "type": "choice",
+          "skills": ["ela.literature.story-problem"],
+          "prompt": "What did the turtle do wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "He talked when he should be quiet."
+            },
+            {
+              "id": "b",
+              "text": "He bit on the stick.",
+              "feedback": "That was the plan."
+            },
+            {
+              "id": "c",
+              "text": "He was friends with geese.",
+              "feedback": "They wanted to help him."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What did the geese tell him?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The geese told him: “Do not talk!”",
+          "difficulty": -2.6
+        },
+        {
+          "id": "turtle-in-life",
+          "type": "choice",
+          "skills": ["ela.literature.story-problem"],
+          "prompt": "Who shows that they know what the tale teaches?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Lee, who talks and talks to win each fight",
+              "feedback": "That is what the turtle did."
+            },
+            {
+              "id": "b",
+              "text": "Sam, who gets mad, but waits before he speaks"
+            },
+            {
+              "id": "c",
+              "text": "Ana, who never says one word to her friends",
+              "feedback": "The tale does not say: never talk."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who does better than the turtle?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Sam does what the turtle could not do: he waits.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "How do you know what a tale teaches, when it does not say it? Say your own answer first. Then read on.",
+      "work": ["Look at what went wrong.", "Ask: what should he do next time?"],
+      "answer": "The end shows it. What happens to the turtle tells you what to do, or not to do."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Ask someone in your family for an old tale. Ask who, where, when, why and how."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you see what the start and the end of a story do."
+    }
+  ]
+}
