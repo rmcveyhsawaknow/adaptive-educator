@@ -1,8 +1,8 @@
 # Review of Work with large numbers
 
 - Verdict: passed
-- Fingerprint: 68f69f045c507472
-- Reviewed: 2026-12-30
+- Fingerprint: 42ea2d909fcc16d6
+- Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -33,3 +33,4 @@ In the lab “Plan the trip”, the seat line and the water mat could be changed
 ## Later changes
 
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Two open questions have an answer now. The goal of the lab says that the flats come first. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), rechecked by the Quality team, not the author. More of grade 4 math for Delaware and Texas. New: the lesson on numbers up to a billion, a test task with two number lines, and new questions in three lessons and the test. The changed lessons and the test were played in flat view with the keyboard on a desktop. The new lesson and the task were played in 3D, too. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at. The summary of the test names the right number of questions now.
