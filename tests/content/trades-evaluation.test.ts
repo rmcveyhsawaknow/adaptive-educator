@@ -777,7 +777,7 @@ describe('the review of a task tells the true reason', () => {
   })
 
   it.each([
-    ['measured with the breaker on', true, /^There is still voltage from hot to ground/],
+    ['measured with the breaker on', true, /^There was still voltage from hot to ground/],
     ['only tested with the breaker off', false, /^The breaker is off, so 0 volts says nothing/],
   ])('for a switch in the white wire that was %s', async (_, isMeasured, expected) => {
     const reason = await why(
