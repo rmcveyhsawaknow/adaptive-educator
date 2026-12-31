@@ -8,26 +8,26 @@ Department of education: [Connecticut State Department of Education](https://por
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today           | With all courses |
-| -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 22 + 54 of 77   | 22 + 54 of 77    |
-| Math           | 3-5                | 84 + 30 of 114  | 84 + 30 of 114   |
-| Math           | 6-8                | 77 + 49 of 126  | 77 + 49 of 126   |
-| Math           | 9-12               | 52 + 107 of 192 | 52 + 107 of 192  |
-| Math           | More than one band | 0 + 0 of 1      | 0 + 0 of 1       |
-| English        | K-2                | 46 + 88 of 224  | 46 + 88 of 224   |
-| English        | 3-5                | 70 + 156 of 262 | 70 + 156 of 262  |
-| English        | 6-8                | 81 + 94 of 273  | 81 + 94 of 273   |
-| English        | 9-12               | 53 + 65 of 228  | 53 + 65 of 228   |
-| English        | More than one band | 0 + 0 of 1      | 0 + 0 of 1       |
-| Science        | K-2                | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5                | 25 + 20 of 45   | 25 + 20 of 45    |
-| Science        | 6-8                | 30 + 29 of 59   | 30 + 29 of 59    |
-| Science        | 9-12               | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2                | 31 + 43 of 93   | 31 + 43 of 93    |
-| Social studies | 3-5                | 17 + 91 of 123  | 17 + 91 of 123   |
-| Social studies | 6-8                | 32 + 78 of 126  | 32 + 78 of 126   |
-| Social studies | 9-12               | 14 + 102 of 169 | 14 + 102 of 169  |
+| Subject        | Grades             | Today                              | With all courses                   |
+| -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
+| Math           | K-2                | 44 + 26 of 77, and 7 with a helper | 44 + 26 of 77, and 7 with a helper |
+| Math           | 3-5                | 84 + 30 of 114                     | 84 + 30 of 114                     |
+| Math           | 6-8                | 77 + 49 of 126                     | 77 + 49 of 126                     |
+| Math           | 9-12               | 52 + 107 of 192                    | 52 + 107 of 192                    |
+| Math           | More than one band | 0 + 0 of 1                         | 0 + 0 of 1                         |
+| English        | K-2                | 46 + 88 of 224                     | 46 + 88 of 224                     |
+| English        | 3-5                | 70 + 156 of 262                    | 70 + 156 of 262                    |
+| English        | 6-8                | 81 + 94 of 273                     | 81 + 94 of 273                     |
+| English        | 9-12               | 53 + 65 of 228                     | 53 + 65 of 228                     |
+| English        | More than one band | 0 + 0 of 1                         | 0 + 0 of 1                         |
+| Science        | K-2                | 8 + 24 of 33                       | 8 + 24 of 33                       |
+| Science        | 3-5                | 25 + 20 of 45                      | 25 + 20 of 45                      |
+| Science        | 6-8                | 30 + 29 of 59                      | 30 + 29 of 59                      |
+| Science        | 9-12               | 33 + 35 of 71                      | 33 + 35 of 71                      |
+| Social studies | K-2                | 31 + 43 of 93                      | 31 + 43 of 93                      |
+| Social studies | 3-5                | 17 + 91 of 123                     | 17 + 91 of 123                     |
+| Social studies | 6-8                | 32 + 78 of 126                     | 32 + 78 of 126                     |
+| Social studies | 9-12               | 14 + 102 of 169                    | 14 + 102 of 169                    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
 

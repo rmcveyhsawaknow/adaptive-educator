@@ -8,24 +8,24 @@ Department of education: [Illinois State Board of Education](https://www.isbe.ne
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 22 + 54 of 77   | 22 + 54 of 77    |
-| Math           | 3-5    | 84 + 30 of 114  | 84 + 30 of 114   |
-| Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
-| Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2    | 46 + 88 of 224  | 46 + 88 of 224   |
-| English        | 3-5    | 70 + 156 of 262 | 70 + 156 of 262  |
-| English        | 6-8    | 81 + 94 of 273  | 81 + 94 of 273   |
-| English        | 9-12   | 53 + 65 of 228  | 53 + 65 of 228   |
-| Science        | K-2    | 15 + 75 of 118  | 15 + 75 of 118   |
-| Science        | 3-5    | 47 + 80 of 161  | 47 + 80 of 161   |
-| Science        | 6-8    | 68 + 109 of 226 | 68 + 109 of 226  |
-| Science        | 9-12   | 66 + 127 of 249 | 66 + 127 of 249  |
-| Social studies | K-2    | 12 + 22 of 37   | 12 + 22 of 37    |
-| Social studies | 3-5    | 13 + 34 of 51   | 13 + 34 of 51    |
-| Social studies | 6-8    | 20 + 41 of 71   | 20 + 41 of 71    |
-| Social studies | 9-12   | 12 + 45 of 106  | 12 + 45 of 106   |
+| Subject        | Grades | Today                              | With all courses                   |
+| -------------- | ------ | ---------------------------------- | ---------------------------------- |
+| Math           | K-2    | 44 + 26 of 77, and 7 with a helper | 44 + 26 of 77, and 7 with a helper |
+| Math           | 3-5    | 84 + 30 of 114                     | 84 + 30 of 114                     |
+| Math           | 6-8    | 77 + 49 of 126                     | 77 + 49 of 126                     |
+| Math           | 9-12   | 52 + 107 of 192                    | 52 + 107 of 192                    |
+| English        | K-2    | 46 + 88 of 224                     | 46 + 88 of 224                     |
+| English        | 3-5    | 70 + 156 of 262                    | 70 + 156 of 262                    |
+| English        | 6-8    | 81 + 94 of 273                     | 81 + 94 of 273                     |
+| English        | 9-12   | 53 + 65 of 228                     | 53 + 65 of 228                     |
+| Science        | K-2    | 15 + 75 of 118                     | 15 + 75 of 118                     |
+| Science        | 3-5    | 47 + 80 of 161                     | 47 + 80 of 161                     |
+| Science        | 6-8    | 68 + 109 of 226                    | 68 + 109 of 226                    |
+| Science        | 9-12   | 66 + 127 of 249                    | 66 + 127 of 249                    |
+| Social studies | K-2    | 12 + 22 of 37                      | 12 + 22 of 37                      |
+| Social studies | 3-5    | 13 + 34 of 51                      | 13 + 34 of 51                      |
+| Social studies | 6-8    | 20 + 41 of 71                      | 20 + 41 of 71                      |
+| Social studies | 9-12   | 12 + 45 of 106                     | 12 + 45 of 106                     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Illinois. What they found stands in the result of each course.
 
