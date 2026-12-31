@@ -853,7 +853,7 @@ It is for `measure`, `inspect` and `use` steps, and it needs at least one of the
 
 What ends a proof is a deed on one of the things: it is set, switched, used on, marked, put on something or taken off it. Connecting something to it counts, and so does taking that off. Looking at it, measuring it, or laying a lock on it does not. Switching off, on and off again ends it, although all looks the same.
 
-`until` can also name an earlier step that has `until` itself. When the learner shows that one anew, this one ends. So the last test of a meter counts only for the zero before it. After a new zero, the learner has to test the meter again:
+`until` can also name an earlier step that has `until` itself. This one ends when the learner shows that one for the first time, or again after it had ended itself. So the last test of a meter counts only for the zero before it. After the breaker was on, the learner needs a new zero, and then has to test the meter again:
 
 ```json
 {
@@ -868,7 +868,7 @@ What ends a proof is a deed on one of the things: it is set, switched, used on, 
 }
 ```
 
-A second zero ends it even when nothing was changed in between. Switching the breaker on does not end it. So let the hazard before the work name the zero, and not only the test of the meter.
+Measuring the board once more, only to be sure, ends nothing while the first zero still counts. Switching the breaker on ends the zero, and not yet the test of the meter. So let the hazard before the work name the zero, and not only the test of the meter.
 
 A step of the lab may end the proof, such as switching on to test the lamp. Nothing opens then, as long as the proof has no `stays`. When work that needs the proof comes after such a step, let the learner show it again before that work, with a step that has the same check. `npm run content:check` tells you.
 
