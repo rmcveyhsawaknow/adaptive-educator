@@ -126,6 +126,10 @@ export class ProcedureSession {
   readonly #ranInto: Hazard[] = []
   /** The setting that was changed last, or the thing on which something was put or taken away. A check is about it. */
   #changedLast: { target: string; property?: string } | undefined
+  /** What each setting step reads now, and the steps whose reading changed last and since the last check. */
+  #readings = new Map<string, string>()
+  #touchedLast = new Set<string>()
+  #touched = new Set<string>()
   /** Steps that have to stay as they are, and were right before the deed that is going on. */
   #stayed: Step[] = []
   /** What each thing was on before its last deed. Taking one thing puts another back first, which is a deed too. */
@@ -243,6 +247,7 @@ export class ProcedureSession {
       if (action === 'place' && to)
         for (const one of [target, ...also]) homes.set(one, (homes.get(one) ?? new Set()).add(to))
     world.expect(homes)
+    this.#compareReadings()
     const removeGuard = world.addGuard(this.#guard)
     const unsubscribe = world.subscribe((outcome) => outcome && this.#follow(outcome))
     this.#detach = () => {
@@ -444,14 +449,46 @@ export class ProcedureSession {
     } else if (isAgain && !this.#changedLast) {
       // The step has just opened again, so this is no new try.
       this.#feedback = { kind: 'miss', text: this.#whatIsWrong(step) }
-    } else {
+    } else if (isAgain || !this.#isAboutLater(open)) {
       const { target, property } = this.#changedLast ?? {}
       const about = open.filter((one) => one.target === target && !this.#isSet(one))
       this.#miss(
         about.find(({ check }) => 'property' in check && check.property === property) ?? about[0] ?? step,
       )
     }
+    this.#touched.clear()
     this.#changed()
+  }
+
+  /**
+   * The learner worked on a later part and on none of the `open` ones, so the check is about that part. Goals often
+   * name several parts and no order. A right one is no miss, and words about another thing would not help.
+   */
+  #isAboutLater(open: readonly Step[]): boolean {
+    if (open.some(({ id }) => this.#touched.has(id) || this.#touchedLast.has(id))) return false
+    const isSame = (one: Step, other: Step) =>
+      one.target === other.target &&
+      'property' in one.check &&
+      'property' in other.check &&
+      one.check.property === other.check.property
+    // Of two steps with the same setting, only the first counts. The other one asks for it later on.
+    const later = this.#steps
+      .filter((step) => isSetting(step) && !this.#counted.has(step.id) && this.#touchedLast.has(step.id))
+      .filter((step, i, all) => all.findIndex((one) => isSame(one, step)) === i)
+    const first = this.step
+    if (!later.length || !first) return false
+    if (this.#guidance !== 'independent')
+      // The step on the page names the part. It says the same for a right and a wrong one, so nobody can try them out.
+      this.#feedback = { kind: 'order', text: `That comes later. First: ${first.instruction}` }
+    else if (later.some((step) => this.#isSet(step)))
+      this.#feedback = {
+        kind: 'order',
+        text: later.some(({ target }) => target === first.target)
+          ? `That fits. Another setting of the ${this.#nameOf(first.target)} comes first.`
+          : `That fits. Another part comes first: the ${this.#nameOf(first.target)}.`,
+      }
+    else this.#miss(later[0]!)
+    return true
   }
 
   /** Steps that are left and have nothing before them but settings that are right. */
@@ -560,6 +597,40 @@ export class ProcedureSession {
     return speakable(this.#feedback.text)
   }
 
+  /** Steps whose reading is another one than before. What was only looked at has not changed. */
+  #compareReadings(): string[] {
+    const changed: string[] = []
+    for (const step of this.#steps) {
+      if (!isSetting(step)) continue
+      const now = this.#checks!.reading(step)
+      if (this.#readings.get(step.id) !== now) changed.push(step.id)
+      this.#readings.set(step.id, now)
+    }
+    return changed
+  }
+
+  #noteTouched({ action, target, to, property }: Deed, open: readonly Step[]) {
+    const changed = this.#compareReadings()
+    // Work on the thing of an open step counts as work on that step, also when its reading stays the same. A step that
+    // reads one control of it is left out where another control was moved.
+    if (action === 'set' || action === 'place') {
+      const thing = this.#checks!.material(target)
+      const isOther = ({ check }: Step) =>
+        'property' in check &&
+        check.property !== property &&
+        this.#world!.thing(target).controls?.some((control) => control.property === check.property)
+      for (const step of open)
+        if (
+          isSetting(step) &&
+          ((step.target === thing && !isOther(step)) || (to && step.target === this.#checks!.material(to)))
+        )
+          changed.push(step.id)
+    }
+    if (!changed.length) return
+    this.#touchedLast = new Set(changed)
+    for (const id of changed) this.#touched.add(id)
+  }
+
   #follow(outcome: Outcome) {
     const { deed, done, message, unsafe, readings } = outcome
     if (!this.open || this.#alarm) return
@@ -579,6 +650,7 @@ export class ProcedureSession {
     for (const id of this.#proofs.lapsed) this.#early.delete(id)
     this.#checkLimits()
     const steps = this.#openSteps()
+    this.#noteTouched(deed, steps)
     for (const id of [deed.to, deed.target, from]) {
       const target = id === undefined ? undefined : this.#checks!.material(id)
       if (!target || !steps.some((step) => isSetting(step) && step.target === target)) continue

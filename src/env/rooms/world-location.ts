@@ -16,6 +16,7 @@ import {
   Vector3,
   type Object3D,
 } from 'three'
+import { keepWithoutRoom } from '../interaction/backdrop'
 import { COLOR, contactShadows, Kit, lightRoom, SIZE } from '../look'
 import { buildSiteForm, clearOf, TALLEST, usualHeight } from '../places/forms'
 import { footprint, GRID, levelGround, RIVER, SEA, SURFACE } from '../places/ground'
@@ -188,27 +189,29 @@ function buildGlobeRoom(texture: CanvasTexture) {
     .box([0.12, h, 5.4], COLOR.sky, { at: [3.2, h / 2, 0] })
     .box([6.4, 0.14, 0.03], COLOR.paper, { at: [0, 0.07, WALL + 0.015] })
   for (let i = 0; i < 9; i++) kit.box([6.3, 0.005, 0.012], COLOR.walnut, { at: [0, 0.001, -2.4 + i * 0.6] })
+  const furniture = new Kit()
   const { x, y, width } = FLAT_MAP
-  kit.box([width + 0.14, width / 2 + 0.14, 0.04], COLOR.walnut, { at: [x, y, WALL + 0.02] })
+  furniture.box([width + 0.14, width / 2 + 0.14, 0.04], COLOR.walnut, { at: [x, y, WALL + 0.02] })
   // A low cabinet for maps under the one on the wall
-  kit.box([1.9, 0.6, 0.45], COLOR.walnut, { at: [x, 0.34, WALL + 0.25] })
+  furniture.box([1.9, 0.6, 0.45], COLOR.walnut, { at: [x, 0.34, WALL + 0.25] })
   for (let i = 0; i < 3; i++)
-    kit
+    furniture
       .box([1.8, 0.16, 0.02], COLOR.oak, { at: [x, 0.16 + i * 0.18, WALL + 0.48] })
       .box([0.14, 0.02, 0.03], COLOR.brass, { at: [x, 0.16 + i * 0.18, WALL + 0.495] })
   const [gx, gy, gz] = GLOBE_AT
-  kit
+  furniture
     .cylinder([0.07, 0.09], gy - RADIUS - 0.05, COLOR.walnut, { at: [gx, (gy - RADIUS - 0.05) / 2, gz] })
     .cylinder([0.2, 0.36], 0.08, COLOR.walnut, { at: [gx, 0.04, gz] }, 18)
     .cylinder(0.2, 0.05, COLOR.brass, { at: [gx, gy - RADIUS - 0.06, gz], finish: 'metal' }, 18)
 
-  const group = new Group().add(
-    kit.build(),
+  const kept = new Group().add(
+    furniture.build(),
     contactShadows([
       { at: [gx, 0, gz], size: [0.9, 0.9] },
       { at: [x, 0, WALL + 0.25], size: [2.1, 0.7] },
     ]),
   )
+  const group = new Group().add(kit.build(), keepWithoutRoom(kept, GLOBE_ROOM))
   const globe = new Group()
   const ball = new Mesh(new SphereGeometry(RADIUS, 48, 32), new MeshLambertMaterial({ map: texture }))
   const spin = new Group().add(ball)
@@ -308,7 +311,7 @@ export const create: SceneModule['create'] = async (
     const dots = flatMarks.build()
     dots.traverse((node) => (node.raycast = () => {})) // a tap there is meant for the map
     dots.position.copy(map.position)
-    room.add(dots)
+    room.add(keepWithoutRoom(dots, GLOBE_ROOM))
   }
 
   const sites = new Map<string, { group: Group; site: Site }>()
@@ -316,7 +319,8 @@ export const create: SceneModule['create'] = async (
     if (!site) continue
     const { group, points } = buildSite(site, i + 1)
     group.visible = false
-    scene.add(group)
+    // At a site, the land is what the learner came for.
+    scene.add(keepWithoutRoom(group, siteId(id)))
     sites.set(siteId(id), { group, site })
     for (const [point, object] of points) objects[point] = object
     views[siteId(id)] = { eye: new Vector3(0, 1.8, 8), target: new Vector3(0, 3, -14) }
