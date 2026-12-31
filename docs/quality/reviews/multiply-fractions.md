@@ -1,8 +1,8 @@
 # Review of Multiply and share fractions
 
 - Verdict: passed
-- Fingerprint: 51af589b2dbb3876
-- Reviewed: 2026-12-30
+- Fingerprint: 7ed4334adae3568f
+- Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -38,3 +38,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: Rechecked after [#1037](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1037) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. New: the lesson “Larger or smaller?”, two steps on sharing out a line plot evenly, a new “Think about it”, two pictures, and two more questions in the test. Every new number, answer, wrong option and picture was checked. The new parts teach and test 5.NF.B.5, 5.MD.B.2. Measured reading grade: 0.4 to 1.2, and the limit is 3. All lessons and the test were played to the end in 3D, and in flat view with the keyboard. No lab changed, so the labs were not played again. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/242#issuecomment-8178774140).
 - 2026-12-29: Rechecked after [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. Only the feedback to a wrong strip in the lab “Change the recipe” changed. It now names the milk strip, and it fits the step. Each changed lab was played to the end in 3D, and in flat view with the keyboard. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/242#issuecomment-8180504186).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A question asks where an X goes on a line with eighths. A test question has other numbers than the lesson. A reply in the lab names both strips. The numbers were worked out again. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The question on the mark for 1/2 inch asks for the number of the mark. The answer is 4, and it does not stand in the question. The three replies to wrong numbers are true. The lesson was played in 3D and in flat view with the keyboard on a desktop.

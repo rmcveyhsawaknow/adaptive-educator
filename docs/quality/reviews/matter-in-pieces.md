@@ -1,8 +1,8 @@
 # Review of Matter in tiny pieces
 
 - Verdict: passed
-- Fingerprint: fa4c655cf49f32d8
-- Reviewed: 2026-12-30
+- Fingerprint: 8143c4ec12329b2d
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -38,3 +38,4 @@
 - 2026-12-29: Rechecked by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. New for [#948](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/948): the lesson “New, or only mixed?” and a test question on what is left when two powders foam and dry. So 5-PS1-4 is now named, practiced and tested. A first version had a home experiment with vinegar, without goggles and with too little vinegar for a clear result. It now uses only salt and water. The new sources were opened through a tool that sums up pages, and they support their sentences. Every lesson, the test and the task were played to the end in 3D, and in flat view with the keyboard, and the changed lesson and the test once more after the fix. The labs did not change. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/948#issuecomment-8177836526).
 - 2026-12-29: Rechecked after the fixes for [#1148](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: only one step in the lab “Weigh and mix” changed: beaker 1 must weigh 204.2 g when it is taken off the scale. The lab was finished in 3D and in the flat view with the keyboard. In the flat view, too much water was poured in. The step was refused, and its feedback says how to start again. That way was followed to the end, with the sink, one pour of water, one spoon and the missing water, and it works. No safety step changed. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/215#issuecomment-8185825605).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The picture of the salt has 32 blue and 12 orange dots before and after. A new question is about the juice of red cabbage, and one is about the gas that gets out. The task `pump-task` no longer gives a point for cutting the model open. The goal still asks for it. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The task with the model alone no longer reaches the goal of the part “Tiny pieces”: it counts 1 of 4 points, and the floor is 0.27 instead of 0.15. The points were worked out again. The test was played in 3D and in flat view with the keyboard on a desktop.

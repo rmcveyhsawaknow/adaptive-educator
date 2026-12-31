@@ -1,8 +1,8 @@
 # Review of Cut and choose metals
 
 - Verdict: passed
-- Fingerprint: 6c26526307622191
-- Reviewed: 2026-12-30
+- Fingerprint: 3615fb469cc369fc
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266
 
@@ -42,3 +42,4 @@ The state evaluation ([#1416](https://github.com/rmcveyhsawaknow/adaptive-educat
 
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final test changed. In `check-cut-task`, a look that is left out is now named by its own step. The feedback and the explanation were completed. The part "Cut with gas" now needs a right answer besides its task. In code, each of the steps of `check-cut-task` was left out once, before and after the change. Only the two looks count differently now, and they are named rightly. All warnings came as before. The change was compared with every safety list on [#1113](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113). No signed sentence changed. The new sentences of the explanation repeat step 3 of the goal, which the owner signed, so the sign-off stays. The whole test was opened in 3D and in flat view with the keyboard on a desktop, both tasks were finished with every step right. The last picture of each view was looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The goal of the lab says to look closely after the screws are loose. The owner approved the changed safety sentences on 2026-12-30 at 22:45 UTC (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266). The rest of the list stands as signed before (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1113#issuecomment-8223868862). Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. Three replies of the test say what went wrong: the jet did not cut, or the cut is not clean or nobody looked at it. The test was played on the branch with #1483, in 3D and in flat view with the keyboard on a desktop: all steps count. Without the two looks, only the looks are lost, and the replies are true. No safety sentence, hazard or setting has changed, so the sign-off of the owner still holds.
