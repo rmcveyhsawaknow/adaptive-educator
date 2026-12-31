@@ -6,12 +6,12 @@ Department of education: [North Carolina Department of Public Instruction](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 207 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 197 published courses. "With all courses" counts the 206 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 102 + 26 of 169, and 18 with a helper | 102 + 26 of 169, and 18 with a helper |
-| Math           | 3-5    | 120 + 32 of 174                       | 120 + 32 of 174                       |
+| Math           | 3-5    | 104 + 31 of 174                       | 104 + 31 of 174                       |
 | Math           | 6-8    | 169 + 37 of 234                       | 169 + 37 of 234                       |
 | Math           | 9-12   | 177 + 81 of 379                       | 177 + 81 of 379                       |
 | English        | K-2    | 65 + 11 of 186, and 44 with a helper  | 65 + 11 of 186, and 44 with a helper  |

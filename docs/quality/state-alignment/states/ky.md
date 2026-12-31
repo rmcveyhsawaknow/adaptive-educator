@@ -6,12 +6,12 @@ Department of education: [Kentucky Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 207 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 197 published courses. "With all courses" counts the 206 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 75 + 17 of 109, and 14 with a helper  | 75 + 17 of 109, and 14 with a helper  |
-| Math           | 3-5    | 135 + 19 of 160, and 1 with a helper  | 135 + 19 of 160, and 1 with a helper  |
+| Math           | 3-5    | 119 + 17 of 160, and 1 with a helper  | 119 + 17 of 160, and 1 with a helper  |
 | Math           | 6-8    | 123 + 20 of 147                       | 123 + 20 of 147                       |
 | Math           | 9-12   | 178 + 42 of 306, and 5 with a helper  | 178 + 42 of 306, and 5 with a helper  |
 | English        | K-2    | 68 + 55 of 262, and 60 with a helper  | 68 + 55 of 262, and 60 with a helper  |
