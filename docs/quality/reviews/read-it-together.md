@@ -1,8 +1,8 @@
 # Review of Read it together
 
 - Verdict: passed
-- Fingerprint: c3a1328e27e3f834
-- Reviewed: 2026-12-30
+- Fingerprint: a50536a6fa6c90fc
+- Reviewed: 2026-12-31
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -10,8 +10,8 @@
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. The facts are about beavers and bats. One source says "amphibians" where the course says "frogs"
 - [x] Every answer, wrong option, number and lab range was worked out again
-- [x] Every standard named is taught and tested, and quoted only where its license allows. RF.K.4, RF.1.2, RF.1.4, RF.2.4, RL.2.1 to RL.2.3, RL.2.5, RI.2.1 to RI.2.3 and RI.2.8. RF.K.4 was checked against the list in this repository only
-- [x] Reading level, text length and new words fit the age band. Grade -0.6 by Flesch-Kincaid, at most two new words in a lesson
+- [x] Every standard named is taught and tested, and quoted only where its license allows. RF.K.4, RF.1.2, RF.1.4, RF.2.4, RL.2.1 to RL.2.3, RL.2.5, RL.2.6, RI.2.1 to RI.2.3 and RI.2.8. RF.K.4 was checked against the list in this repository only
+- [x] Reading level, text length and new words fit the age band. Grade -0.5 by Flesch-Kincaid, at most two new words in a lesson
 - [x] People, places, jobs and examples are fair and varied, taken together. Names from several cultures, a grandfather and a girl with a drum
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
 - [x] Assessment items cover every skill at three difficulties, and none gives away another. The check has a floor for each skill
@@ -37,3 +37,4 @@ Nothing had to be fixed before release. The point that can wait is in the [comme
 - 2026-12-30: changed in [#1376](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1376) after the second state evaluation ([#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371)): one explanation says that the voice often goes up when the answer is yes or no. Every change was read, and the changed lesson was played again, by keyboard in flat view and in 3D.
 - 2026-12-30: changed in [#1395](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1395) ([#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392)): the explanation of one question in the test says that the voice often goes up when the answer is yes or no. The change was read, and the test was played again, by keyboard in flat view and in 3D.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `sounds-and-story`, toys go to two ribbons, and blocks go on a story train. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31: deepened in [#1661](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1661) for [#1540](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1540), so that each state standard is taught, practiced and tested. New are lessons on all the sounds in a word, on reading pages, on an old tale and on a text with parts, a second test, and a lesson for a helper, who listens to the child read and tell. Every new and changed part was read, every answer was worked out again, and every new picture was looked at at phone size. The new and changed activities were played in 3D and in flat view with the keyboard on a desktop. The tale of the turtle and the fable of the crow were compared with their sources. One point was mended first: a test question had the same right answer as one in a lesson. The helper task was read on a phone screen. No helper has tried it with a child yet. No safety sentence is new or changed.

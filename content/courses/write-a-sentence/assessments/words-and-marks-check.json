@@ -1,0 +1,675 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "words-and-marks-check",
+  "minutes": 18,
+  "title": "Words, marks and sentences",
+  "summary": "Seventeen questions. In one of them, you build two sentences in the press.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "sentences",
+      "title": "Sentences",
+      "domains": ["ela.writing.sentences"],
+      "floor": 0.15
+    },
+    {
+      "id": "right",
+      "title": "The right words and marks",
+      "domains": ["ela.language.grammar-basics"],
+      "floor": 0.25
+    },
+    {
+      "id": "meaning",
+      "title": "What words mean",
+      "domains": ["ela.vocabulary.context-clues"],
+      "floor": 0.15
+    },
+    {
+      "id": "page",
+      "title": "On the page",
+      "domains": ["ela.informational.text-features"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "b-move-front",
+      "type": "choice",
+      "skills": ["ela.writing.sentences"],
+      "prompt": "“Ducks swim here in spring.” Start with the time. Which one is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In spring, ducks swim here."
+        },
+        {
+          "id": "b",
+          "text": "In spring. Ducks swim here.",
+          "feedback": "“In spring” can not stand alone."
+        },
+        {
+          "id": "c",
+          "text": "Spring ducks in swim here.",
+          "feedback": "Move “in spring” as one part."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which part tells when?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“In spring” goes to the front as one part, with a comma after it.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-make-one",
+      "type": "choice",
+      "skills": ["ela.writing.sentences"],
+      "prompt": "“Nora has a cat. It is black. It sleeps on her bed.” Make one good sentence.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nora has a cat and it is black and it sleeps.",
+          "feedback": "It works. But a part is missing, and it is not a good one."
+        },
+        {
+          "id": "b",
+          "text": "Nora black has a cat bed.",
+          "feedback": "Now it makes no sense."
+        },
+        {
+          "id": "c",
+          "text": "Nora has a black cat that sleeps on her bed."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Put the word for the color in front of the cat.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Black” goes in front of “cat”. The rest comes after it.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-turn-question",
+      "type": "task",
+      "skills": ["ela.writing.sentences"],
+      "prompt": "Now build two sentences.",
+      "explanation": "The key is here. Is the key here?",
+      "difficulty": -2.1,
+      "points": 1,
+      "goal": "In the press, tell where the key is: “The key is here.” Look closely at the press. Then clear the press and ask for it: “Is the key here?” Look closely at the press again.",
+      "materials": [
+        {
+          "id": "rack",
+          "name": "Press",
+          "equipment": "row",
+          "values": {
+            "press": 1
+          }
+        },
+        {
+          "id": "the",
+          "name": "Block “The”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "smallthe",
+          "name": "Block “the”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "key",
+          "name": "Block “key”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "is",
+          "name": "Block “is”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "bigis",
+          "name": "Block “Is”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "here",
+          "name": "Block “here”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "period",
+          "name": "Block “.”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "question",
+          "name": "Block “?”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "w",
+          "title": "Tell and ask",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-tell",
+              "instruction": "Tell where the key is. Start with “The”. End with the right mark. Then look closely at the press.",
+              "action": "inspect",
+              "target": "rack",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "the-key-is-here-period"
+              },
+              "feedback": "“The key is here.” It tells, so a period ends it."
+            },
+            {
+              "id": "t-ask",
+              "instruction": "Clear the press. Now ask. Start with “Is”. End with the right mark. Then look closely at the press.",
+              "action": "inspect",
+              "target": "rack",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "bigis-smallthe-key-here-question"
+              },
+              "feedback": "“Is the key here?” “Is” goes to the front, and a question mark ends it.",
+              "until": ["the", "smallthe", "key", "is", "bigis", "here", "period", "question"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-verb-time",
+      "type": "match",
+      "skills": ["ela.language.grammar-basics"],
+      "prompt": "Which verb fits the time?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Last year, Ivy ___ a tree.",
+          "right": "planted"
+        },
+        {
+          "id": "p2",
+          "left": "Right now, she ___ it.",
+          "right": "is watering"
+        },
+        {
+          "id": "p3",
+          "left": "Next year, it ___ taller.",
+          "right": "will be"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look at the words that tell the time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Last year: planted. Now: is watering. Next year: will be.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-groups",
+      "type": "match",
+      "skills": ["ela.language.grammar-basics"],
+      "prompt": "Which word goes with it?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "a ___ of ducks",
+          "right": "flock"
+        },
+        {
+          "id": "p2",
+          "left": "a ___ of cows",
+          "right": "herd"
+        },
+        {
+          "id": "p3",
+          "left": "a ___ of people in the street",
+          "right": "crowd"
+        },
+        {
+          "id": "p4",
+          "left": "a ___ of keys",
+          "right": "bunch"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start with the ones you know.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A flock of ducks, a herd of cows, a crowd of people, a bunch of keys.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-selves",
+      "type": "match",
+      "skills": ["ela.language.grammar-basics"],
+      "prompt": "Which word fits?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "He made lunch by ___.",
+          "right": "himself"
+        },
+        {
+          "id": "p2",
+          "left": "The girls dressed ___.",
+          "right": "themselves"
+        },
+        {
+          "id": "p3",
+          "left": "I can do it ___.",
+          "right": "myself"
+        },
+        {
+          "id": "p4",
+          "left": "You can be proud of ___.",
+          "right": "yourself"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who does it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He, himself. The girls, themselves. I, myself. You, yourself.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-mark-names",
+      "type": "match",
+      "skills": ["ela.language.grammar-basics"],
+      "prompt": "What is the name of the mark at the end?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Is it late?",
+          "right": "question mark"
+        },
+        {
+          "id": "p2",
+          "left": "It is late.",
+          "right": "period"
+        },
+        {
+          "id": "p3",
+          "left": "Hurry!",
+          "right": "exclamation point"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look at the end of each line.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A question mark, a period, and an exclamation point.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-mark-pick",
+      "type": "choice",
+      "skills": ["ela.language.grammar-basics"],
+      "prompt": "“Hooray, it is snowing” Which mark goes at the end, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a question mark, because it asks if it is snowing",
+          "feedback": "Does it ask something?"
+        },
+        {
+          "id": "b",
+          "text": "an exclamation point, because the feeling is strong"
+        },
+        {
+          "id": "c",
+          "text": "a comma, because it stops",
+          "feedback": "A comma does not end a sentence."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How would you say it out loud?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Hooray” shows joy. That is a strong feeling.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-names-right",
+      "type": "choice",
+      "skills": ["ela.language.grammar-basics"],
+      "prompt": "“Star Puffs” is the name on a box. Which sentence is written the right way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On New Year’s Day, we ate Star Puffs in Texas."
+        },
+        {
+          "id": "b",
+          "text": "On New Year’s day, we ate star puffs in Texas.",
+          "feedback": "A holiday and a name on a box get big letters."
+        },
+        {
+          "id": "c",
+          "text": "On new year’s Day, we ate Star puffs in texas.",
+          "feedback": "All parts of a name get a big letter."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Find the three names first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A holiday, a name on a box, and a state: all three are names.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-names-river",
+      "type": "choice",
+      "skills": ["ela.language.grammar-basics"],
+      "prompt": "“We saw a river. It was the green river in utah.” Which words need a big letter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "just Utah",
+          "feedback": "“Green River” is the name of one river."
+        },
+        {
+          "id": "b",
+          "text": "We, River and Green",
+          "feedback": "Look at the first “river”. Is it a name?"
+        },
+        {
+          "id": "c",
+          "text": "Green, the second River, and Utah"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which words name one place?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“A river” is any river. “Green River” is one river, and Utah is one state.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-roots",
+      "type": "match",
+      "skills": ["ela.vocabulary.context-clues"],
+      "prompt": "Use the root. What does each word mean?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "thankful",
+          "right": "glad for something"
+        },
+        {
+          "id": "p2",
+          "left": "endless",
+          "right": "with no end"
+        },
+        {
+          "id": "p3",
+          "left": "dancer",
+          "right": "someone who dances"
+        },
+        {
+          "id": "p4",
+          "left": "kindness",
+          "right": "what a kind person shows"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Find the word that you know in each one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Thank, end, dance, kind: the root tells you.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-root-enjoyable",
+      "type": "choice",
+      "skills": ["ela.vocabulary.context-clues"],
+      "prompt": "“The trip was enjoyable.” What does “enjoyable” mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "full of danger",
+          "feedback": "What is the root?"
+        },
+        {
+          "id": "b",
+          "text": "fun"
+        },
+        {
+          "id": "c",
+          "text": "very long",
+          "feedback": "What is the root?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which word do you know in it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The root is “enjoy”. You can enjoy it, so it is fun.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-abc",
+      "type": "order",
+      "skills": ["ela.vocabulary.context-clues"],
+      "prompt": "Put the words in ABC order, as in a dictionary.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "acorn"
+        },
+        {
+          "id": "h",
+          "text": "harbor"
+        },
+        {
+          "id": "l",
+          "text": "lantern"
+        },
+        {
+          "id": "v",
+          "text": "valley"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look at the first letter of each word.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A, h, l, v.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-look-up",
+      "type": "choice",
+      "skills": ["ela.vocabulary.context-clues"],
+      "prompt": "“The fox went back to its den.” Look it up. What is a den?",
+      "image": {
+        "src": "media/dictionary-page.svg",
+        "alt": "A page of a dictionary. Den: the home of a wild animal. Dig: to make a hole in the ground. Dock: two meanings. Dune: a hill made of sand."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "its home"
+        },
+        {
+          "id": "b",
+          "text": "a hole it is making",
+          "feedback": "That goes with “dig”."
+        },
+        {
+          "id": "c",
+          "text": "a hill of sand",
+          "feedback": "That goes with “dune”."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Find “den” on the page.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The dictionary says: the home of a wild animal.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-feature-word",
+      "type": "choice",
+      "skills": ["ela.informational.text-features"],
+      "prompt": "You read a book about ships. The word “anchor” is new. Where in this book can you find what it means?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in the contents",
+          "feedback": "They tell you the page of each part."
+        },
+        {
+          "id": "b",
+          "text": "in the glossary"
+        },
+        {
+          "id": "c",
+          "text": "on the cover",
+          "feedback": "The cover has the title."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which part is about words?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The glossary tells what the words of this book mean.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-feature-heading",
+      "type": "choice",
+      "skills": ["ela.informational.text-features"],
+      "prompt": "A book about ships has these headings: “Sails”, “Engines”, “Ports”. You want to know where ships stop. Where do you look?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sails",
+          "feedback": "Sails catch the wind."
+        },
+        {
+          "id": "b",
+          "text": "Engines",
+          "feedback": "Engines make a ship go."
+        },
+        {
+          "id": "c",
+          "text": "Ports"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which heading tells about a place?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A port is a place where ships stop.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-feature-screen",
+      "type": "choice",
+      "skills": ["ela.informational.text-features"],
+      "prompt": "You look at a page about ships on a screen. What helps you to jump right to the part on sails?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a menu with the word “Sails”"
+        },
+        {
+          "id": "b",
+          "text": "the color of the page",
+          "feedback": "Color does not take you there."
+        },
+        {
+          "id": "c",
+          "text": "the last line of the page",
+          "feedback": "You would have to go all the way down."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can you tap?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You tap a word in the menu, and you are there.",
+      "difficulty": -1.6
+    }
+  ]
+}
