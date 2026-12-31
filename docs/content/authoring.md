@@ -143,6 +143,7 @@ Every course with a physical focus point shows it as a [study model](../environm
 
 - What the task asks for is taught in a lesson or lab, but it is not the same part, step or number.
 - Only one part may fit the question. When "stem" and "tubes in the stem" are both parts, say which kind of thing you mean, also in the goal. At the level `independent`, the goal is all that a learner reads.
+- With steps, the goal is closed under "Your goal". Put a number that a step needs into the step too, so that nobody has to look for it.
 - The task tests the skill it is counted for. Finding a part and moving a slider is not enough by itself.
 - Do not ask for a value that is set at the start.
 
