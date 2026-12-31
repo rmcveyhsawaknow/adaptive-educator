@@ -66,6 +66,8 @@ The gaps found in December 2026 were nearly all of these kinds:
 
 - **Would an evaluator call it full?** In the first round half of the lines stayed open, for three reasons: the learner chose a finished drawing and never made one, practice stood only in `others`, or nobody asked for the reason. Check each line for all three.
 - **Minutes.** Small additions pile up in one lesson. Add up the minutes of each lesson in the plan, and split a lesson that grows past the length in [the authoring guide](../content/authoring.md).
+- **Minutes of a test.** Every line adds a question, and four tests of the pilot grew to 35 to 39 minutes. Half of our tests for K-2 take at most 11 minutes, for grades 3 to 5 at most 23, for grades 6 to 8 at most 30 and for grades 9 to 12 at most 40. Where a test would grow far past that, let one question do the work of two, or make two tests with the lessons before each. One question can ask for a result and another line's reason at the same time.
+- **New labs and tasks.** They needed the most mending in the pilot. Play each one three ways: right, with a wrong result, and with everything in one place. The wrong ways must not pass.
 - **Number of questions.** The summary of a test names it. Change it with the test.
 - **The same question twice.** \* A test item must not repeat a lesson item with the same answer.
 - **Pictures.** \* Look at each changed picture at phone size: text that runs out of it, labels that do not fit the shape.

@@ -1,8 +1,8 @@
 # Review of Weld a square frame
 
 - Verdict: passed
-- Fingerprint: 1b2db34c6934cb20
-- Reviewed: 2026-12-28
+- Fingerprint: c1d3cab0345270b5
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/319#issuecomment-8193456954
 
@@ -42,3 +42,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: The step on how people get into this work now says “many programs” in place of “most”, as its source allows. No safety sentence has changed, so the sign-off of the owner still holds. Rechecked by the same [review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only this edit was read.
 - 2026-12-30: small points of [#1407](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1407) were fixed. The explanation of `check-weld-task` now says that corner 1 or corner 3 can come first, as the goal does. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, not in a browser. No safety sentence, goal or stop has changed, so the sign-off of the owner still holds.
 - 2026-12-30: points of [#1416](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1416) were fixed. The step on how people get into this work now says that most programs in Oregon ask for the age of 18, and not all. The page of the Oregon Bureau of Labor and Industries was opened again and says so. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The step was not looked at in a browser. No safety sentence, goal or stop has changed, so the sign-off of the owner still holds.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. Only one reply in the practical task changed. Before, it was not true when an earlier step was left out, such as “still open” for something that nobody had opened. The task was handed in empty, and once without each of its steps, and the new words are true each time. It was also played the right way in 3D and in flat view with the keyboard on a desktop. No safety sentence that the owner signed changed, so the sign-off stands.
