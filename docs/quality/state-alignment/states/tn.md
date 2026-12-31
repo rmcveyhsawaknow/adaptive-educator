@@ -6,22 +6,22 @@ Department of education: [Tennessee Department of Education](https://www.tn.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 213 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 51 + 16 of 76, and 8 with a helper    | 51 + 16 of 76, and 8 with a helper    |
-| Math           | 3-5    | 88 + 13 of 117                        | 88 + 13 of 117                        |
-| Math           | 6-8    | 18 + 25 of 129                        | 18 + 25 of 129                        |
-| Math           | 9-12   | 208 + 94 of 344, and 2 with a helper  | 208 + 94 of 344, and 2 with a helper  |
+| Math           | 3-5    | 104 + 12 of 117                       | 104 + 12 of 117                       |
+| Math           | 6-8    | 127 + 2 of 129                        | 127 + 2 of 129                        |
+| Math           | 9-12   | 210 + 92 of 344, and 2 with a helper  | 210 + 92 of 344, and 2 with a helper  |
 | English        | K-2    | 94 + 26 of 286, and 49 with a helper  | 94 + 26 of 286, and 49 with a helper  |
-| English        | 3-5    | 123 + 24 of 260, and 73 with a helper | 123 + 24 of 260, and 73 with a helper |
-| English        | 6-8    | 7 + 30 of 233, and 14 with a helper   | 7 + 30 of 233, and 14 with a helper   |
+| English        | 3-5    | 129 + 17 of 260, and 76 with a helper | 129 + 17 of 260, and 76 with a helper |
+| English        | 6-8    | 112 + 27 of 233, and 36 with a helper | 112 + 27 of 233, and 36 with a helper |
 | English        | 9-12   | 20 + 66 of 135                        | 20 + 66 of 135                        |
 | Science        | K-2    | 15 + 24 of 55, and 2 with a helper    | 15 + 24 of 55, and 2 with a helper    |
 | Science        | 3-5    | 20 + 32 of 59                         | 20 + 32 of 59                         |
-| Science        | 6-8    | 23 + 34 of 62                         | 23 + 34 of 62                         |
-| Science        | 9-12   | 34 + 173 of 437                       | 34 + 173 of 437                       |
+| Science        | 6-8    | 27 + 31 of 62                         | 27 + 31 of 62                         |
+| Science        | 9-12   | 35 + 176 of 437                       | 35 + 176 of 437                       |
 | Social studies | K-2    | 10 + 26 of 84                         | 10 + 26 of 84                         |
 | Social studies | 3-5    | 0 + 21 of 126                         | 0 + 21 of 126                         |
 | Social studies | 6-8    | 2 + 46 of 202                         | 2 + 46 of 202                         |
