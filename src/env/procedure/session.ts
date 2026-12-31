@@ -74,6 +74,13 @@ const COST = { danger: 0.5, caution: 0.25 }
 /** Doing these before their turn does no harm, and preparing well is good work. */
 const FREE: ReadonlySet<LabAction> = new Set(['inspect', 'pick-up', 'wear', 'measure', 'set', 'switch-off'])
 
+/** Both steps ask for a value of the same setting. */
+const isSame = (one: Step, other: Step) =>
+  one.target === other.target &&
+  'property' in one.check &&
+  'property' in other.check &&
+  one.check.property === other.check.property
+
 const round = (seconds: number) => Math.round(seconds * 10) / 10
 
 /** Properties that describe the result of one attempt, and not of work that grows. */
@@ -130,6 +137,8 @@ export class ProcedureSession {
   #readings = new Map<string, string>()
   #touchedLast = new Set<string>()
   #touched = new Set<string>()
+  /** The same since a step was done. */
+  #worked = new Set<string>()
   /** Steps that have to stay as they are, and were right before the deed that is going on. */
   #stayed: Step[] = []
   /** What each thing was on before its last deed. Taking one thing puts another back first, which is a deed too. */
@@ -452,9 +461,9 @@ export class ProcedureSession {
     } else if (isAgain || !this.#isAboutLater(open)) {
       const { target, property } = this.#changedLast ?? {}
       const about = open.filter((one) => one.target === target && !this.#isSet(one))
-      this.#miss(
-        about.find(({ check }) => 'property' in check && check.property === property) ?? about[0] ?? step,
-      )
+      const wrong =
+        about.find(({ check }) => 'property' in check && check.property === property) ?? about[0] ?? step
+      if (isAgain || !this.#isForLater(wrong)) this.#miss(wrong)
     }
     this.#touched.clear()
     this.#changed()
@@ -466,11 +475,6 @@ export class ProcedureSession {
    */
   #isAboutLater(open: readonly Step[]): boolean {
     if (open.some(({ id }) => this.#touched.has(id) || this.#touchedLast.has(id))) return false
-    const isSame = (one: Step, other: Step) =>
-      one.target === other.target &&
-      'property' in one.check &&
-      'property' in other.check &&
-      one.check.property === other.check.property
     // Of two steps with the same setting, only the first counts. The other one asks for it later on.
     const later = this.#steps
       .filter((step) => isSetting(step) && !this.#counted.has(step.id) && this.#touchedLast.has(step.id))
@@ -488,6 +492,27 @@ export class ProcedureSession {
           : `That fits. Another part comes first: the ${this.#nameOf(first.target)}.`,
       }
     else this.#miss(later[0]!)
+    return true
+  }
+
+  /** The value is right for a later step of this stage, which asks for another value of the same setting. */
+  #isForLater(open: Step): boolean {
+    const later = this.stage?.steps.find(
+      (step) =>
+        step !== open &&
+        isSetting(step) &&
+        !this.#counted.has(step.id) &&
+        isSame(open, step) &&
+        this.#checks!.passes(step),
+    )
+    if (!later) return false
+    this.#feedback = {
+      kind: 'order',
+      text:
+        this.#guidance === 'independent'
+          ? `That fits later on. Another value of the ${this.#nameOf(open.target)} comes first.`
+          : `That comes later. First: ${open.instruction}`,
+    }
     return true
   }
 
@@ -573,6 +598,8 @@ export class ProcedureSession {
         if (free) return null
         // Something much later says nothing about the setting, so its feedback would only give it away.
         if (!goesOn) break
+        // One that nobody has worked on is no wrong answer, only left out.
+        if (!this.#worked.has(step.id)) break
         this.#miss(step)
         this.#changed()
         return speakable(this.#feedback!.text)
@@ -628,7 +655,10 @@ export class ProcedureSession {
     }
     if (!changed.length) return
     this.#touchedLast = new Set(changed)
-    for (const id of changed) this.#touched.add(id)
+    for (const id of changed) {
+      this.#touched.add(id)
+      this.#worked.add(id)
+    }
   }
 
   #follow(outcome: Outcome) {
@@ -909,6 +939,7 @@ export class ProcedureSession {
   }
 
   #complete(step: Step, byLearner = true) {
+    this.#worked.clear()
     this.#tick()
     this.#done.add(step.id)
     if (step.action === 'set') this.#world?.markRight(step.target)

@@ -1955,6 +1955,77 @@ describe('a later part of an ordered lab', () => {
     expect(session.feedback!.text).toBe('That fits. Another setting of the wave graph comes first.')
   })
 
+  it.each(['guided', 'hinted', 'independent'] as const)(
+    'costs nothing when a value of a later step comes first, at the level %s',
+    (guidance) => {
+      const { materials } = lab
+      const steps = [ask('power', 'start', 4), { ...ask('power', 'start', 7), id: 'power-later' }]
+      const procedure = { ...lab, materials, stages: [{ id: 'one', title: 'One', ordered: true, steps }] }
+      const world = nook({ materials })
+      const { session } = start(procedure, world, { guidance })
+      world.set('power', 'start', 7)
+      session.check()
+      expect(session.feedback).toEqual({
+        kind: 'order',
+        text:
+          guidance === 'independent'
+            ? 'That fits later on. Another value of the power graph comes first.'
+            : 'That comes later. First: Set the start of power.',
+      })
+      expect(session.progress.done).toBe(0)
+      // A value that no step asks for is a miss.
+      world.set('power', 'start', 5)
+      session.check()
+      expect(session.feedback!.kind).toBe('miss')
+      for (const value of [4, 7]) {
+        world.set('power', 'start', value)
+        session.check()
+      }
+      expect(session.result!.passed).toBe(true)
+      expect(session.result!.missed.map(({ step }) => step.id)).toEqual(['power-start'])
+    },
+  )
+
+  it.each(['guided', 'hinted', 'independent'] as const)(
+    'costs nothing when a right card comes before a setting, at the level %s',
+    (guidance) => {
+      const materials = [
+        ...lab.materials,
+        { id: 'boat', name: 'Boat', equipment: 'card' },
+        { id: 'lake', name: 'Lake', equipment: 'chart' },
+      ]
+      const put: Step = {
+        id: 'put-boat',
+        instruction: 'Put the boat on the lake.',
+        action: 'place',
+        target: 'boat',
+        to: 'lake',
+        check: { type: 'equals', property: 'placed', value: 1 },
+      }
+      const steps = [ask('power', 'start', 4), ask('wave', 'start', 3), put]
+      const procedure = { ...lab, materials, stages: [{ id: 'one', title: 'One', ordered: true, steps }] }
+      const world = nook({ materials })
+      const { session } = start(procedure, world, { guidance })
+      const putBoat = () => {
+        if (world.held !== 'boat') world.perform('pick-up:boat')
+        return world.perform('receive:lake')
+      }
+      expect(putBoat().done).toBe(false)
+      expect(session.feedback!.kind).toBe('order')
+      // The first setting is right, and nobody has worked on the second one.
+      world.set('power', 'start', 4)
+      expect(putBoat().done).toBe(false)
+      expect(session.feedback!.kind).toBe('order')
+      // Going on with a wrong setting is a miss of that setting.
+      world.set('wave', 'start', 5)
+      expect(putBoat().done).toBe(false)
+      expect(session.feedback).toEqual({ kind: 'miss', text: 'Look at wave, start.' })
+      world.set('wave', 'start', 3)
+      expect(putBoat().done).toBe(true)
+      expect(session.result!.missed.map(({ step }) => step.id)).toEqual(['wave-start'])
+    },
+  )
+
   it('looks at what a step reads, not at the control that was moved', () => {
     const triangle = { points: 3, join: 2, 'start-x1': 0, 'start-y1': 0, 'start-x2': 6, 'start-y2': 0 }
     const board = (id: string) => ({
