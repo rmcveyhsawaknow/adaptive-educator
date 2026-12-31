@@ -1,0 +1,181 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "sing-to-a-box",
+  "title": "Sing to a box",
+  "summary": "Turn a sound on and off, and feel what it does to a box.",
+  "skills": ["science.waves.sound-vibration"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Sing to a box!",
+      "transcript": "You read how a sound can move paper. Now you do a test on your own. You need an empty box and your voice!"
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Sound off, sound on",
+      "body": "A test needs two parts. In one part, there is no sound. In the other part, there is a sound. All the rest stays the same: the same box, and the same hands. Then you can say what the sound did."
+    },
+    {
+      "id": "feel",
+      "type": "text",
+      "title": "Use your hands",
+      "body": "A box can shake so little that you do not see it. But your hands can feel it. It is like a tiny buzz."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Ravi holds a box. He is quiet, and it is still. He sings “ooo” into it, and it buzzes. He stops, and it is still. What did he find out?",
+      "work": [
+        "The box and his hands stayed the same.",
+        "Just the sound was new. And the box shook just then."
+      ],
+      "answer": "His sound made the box shake."
+    },
+    {
+      "id": "ready",
+      "type": "check",
+      "title": "Are you ready?",
+      "item": {
+        "id": "ready-sing-quiet",
+        "type": "choice",
+        "skills": ["science.waves.sound-vibration"],
+        "prompt": "You sing into the box, and it buzzes. How do you find out that your singing did it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "I get a new box.",
+            "feedback": "Then two things are new."
+          },
+          {
+            "id": "b",
+            "text": "I stop singing, and feel if it is still."
+          },
+          {
+            "id": "c",
+            "text": "I sing one more song.",
+            "feedback": "Then there is a sound again. What is it like with no sound?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is it like with no sound?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With no sound, the box is still. So the sound made it shake.",
+        "difficulty": -2.6
+      },
+      "others": [
+        {
+          "id": "ready-feel-box",
+          "type": "choice",
+          "skills": ["science.waves.sound-vibration"],
+          "prompt": "What can you use to feel a tiny buzz?",
+          "options": [
+            {
+              "id": "a",
+              "text": "your hands"
+            },
+            {
+              "id": "b",
+              "text": "your shoes",
+              "feedback": "Can you feel a tiny thing with your shoes?"
+            },
+            {
+              "id": "c",
+              "text": "your hair",
+              "feedback": "Which part of you do you use to touch things?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you touch things with?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Your hands can feel it when a thing shakes a little.",
+          "difficulty": -3.1
+        },
+        {
+          "id": "ready-shook-box",
+          "type": "choice",
+          "skills": ["science.waves.sound-vibration"],
+          "prompt": "Ada shakes the box with her arms and sings. She says: “My sound did it!” What is wrong with her test?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She sang too well.",
+              "feedback": "What did her arms do?"
+            },
+            {
+              "id": "b",
+              "text": "The box was empty.",
+              "feedback": "That is fine. What did her arms do?"
+            },
+            {
+              "id": "c",
+              "text": "Her arms shook the box, too."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What else made the box move?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two things were new: the sound and her arms. So she can not tell what did it.",
+          "difficulty": -2.1
+        }
+      ]
+    },
+    {
+      "id": "sing-box",
+      "type": "helper",
+      "title": "Your test with a box",
+      "skills": ["science.waves.sound-vibration"],
+      "difficulty": -2.1,
+      "body": "1. Hold a big empty box in front of you, with the open side to your face. Rest your hands flat on its sides.\n2. Be quiet. What do your hands feel?\n3. Sing a long, low, loud “ooo” into the box. What do your hands feel now?\n4. Stop. What do they feel? Do it all one more time.\n5. Tell your grown-up what you did, what was the same, and what the sound did to the box.",
+      "minutes": 8,
+      "things": ["a big empty box of thin cardboard, such as a cereal box with one end open"],
+      "lookFor": [
+        {
+          "id": "off",
+          "text": "They felt the box with no sound first.",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "on",
+          "text": "They sang into the box, and they felt it buzz.",
+          "back": "feel",
+          "must": true
+        },
+        {
+          "id": "again",
+          "text": "They did the test two times.",
+          "back": "plan"
+        },
+        {
+          "id": "same",
+          "text": "They say what stayed the same.",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "tell",
+          "text": "They say that the sound made the box shake, and how they know.",
+          "back": "worked",
+          "must": true
+        }
+      ],
+      "grownUp": true
+    }
+  ]
+}
