@@ -44,6 +44,8 @@ export class TaskSession {
   readonly #checks: StepChecks
   readonly #proofs = new Proofs()
   readonly #presses = new Presses()
+  /** Settings of a machine that were right while it did its work, such as the clamps of a mill during the cut. */
+  readonly #served = new Set<string>()
   /** Steps that were right but for something else, and which of their `given` that was. */
   readonly #missing = new Map<string, number>()
   /** What each thing was on before its last deed. Taking one thing puts another back first, which is a deed too. */
@@ -305,7 +307,11 @@ export class TaskSession {
       this.#setting = undefined
     }
     const left = this.#steps.filter(({ id }) => !this.#passed.has(id))
-    this.#presses.follow(this.#world, this.#checks, left, outcome)
+    const press = this.#presses.follow(this.#world, this.#checks, left, outcome)
+    if (press)
+      for (const step of this.#steps.slice(0, this.#steps.indexOf(press)))
+        if (isSetting(step) && step.target === press.target && this.#checks.passes(step, [], deed.target))
+          this.#served.add(step.id)
     const settings = matching.filter(isSetting)
     const others = matching.filter((step) => !isSetting(step))
     if (settings.length) this.#setting = { steps: settings, unit: deed.target, property: deed.property }
@@ -410,9 +416,12 @@ export class TaskSession {
 
   /** It has served for what comes after it, such as a vise for the cut or a voltage for a measurement. */
   #isUsed(step: Step): boolean {
-    return this.#steps
-      .slice(this.#steps.indexOf(step) + 1)
-      .some(({ id, action }) => WORK.has(action) && this.#passed.has(id))
+    return (
+      this.#served.has(step.id) ||
+      this.#steps
+        .slice(this.#steps.indexOf(step) + 1)
+        .some(({ id, action }) => WORK.has(action) && this.#passed.has(id))
+    )
   }
 
   /** Something put in place or switched on can be undone, and taking one too many away puts a step right. */

@@ -8,17 +8,22 @@ import { isSetting, type Step, type StepChecks } from './checks'
 export class Presses {
   readonly #done = new Set<string>()
 
-  /** @param open Steps that are left, in their order. One press counts for the first that asks for it. */
-  follow(world: World, checks: StepChecks, open: readonly Step[], { deed }: Outcome): void {
-    if (deed.action !== 'set') return
+  /**
+   * Returns the step that was done with this press.
+   *
+   * @param open Steps that are left, in their order. One press counts for the first that asks for it.
+   */
+  follow(world: World, checks: StepChecks, open: readonly Step[], { deed }: Outcome): Step | undefined {
+    if (deed.action !== 'set') return undefined
     const control = world
       .thing(deed.target)
       .controls?.find(({ type, property }) => type === 'choice' && property === deed.property)
-    if (control?.type !== 'choice' || !control.momentary || deed.value === control.value) return
+    if (control?.type !== 'choice' || !control.momentary || deed.value === control.value) return undefined
     const step = open.find(
       (one) => isSetting(one) && checks.matches(one, deed) && checks.passes(one, [], deed.target),
     )
     if (step) this.#done.add(step.id)
+    return step
   }
 
   has(step: Step): boolean {

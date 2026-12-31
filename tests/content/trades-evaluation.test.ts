@@ -669,6 +669,34 @@ describe('the end of the work', () => {
   })
 })
 
+describe('the clamps of the mill', () => {
+  // #1624
+  const task = () => start('shape-metal', 'check-plate-task')
+
+  it('have served once the cut is done', async () => {
+    const { session, task: work, steps, to, act, attempt } = await task()
+    to('t-pass')
+    session.leave()
+    attempt('t-pass')
+    act('mill', 'set', 'table', 'at-the-start')
+    act('mill', 'switch-off')
+    act('mill', 'set', 'clamped', 'no')
+    for (const { id } of steps.slice(steps.findIndex(({ id }) => id === 't-thin'))) attempt(id)
+    expect(work!.passed).toEqual(steps.map(({ id }) => id))
+  })
+
+  it('do not count when they are loosened before the cut', async () => {
+    const { task: work, to, act, attempt } = await task()
+    to('t-mill-on')
+    act('mill', 'set', 'clamped', 'no')
+    act('mill', 'set', 'speed')
+    expect(work!.passed).not.toContain('t-clamp')
+    act('mill', 'set', 'clamped', 'yes')
+    attempt('t-mill-speed')
+    expect(work!.passed).toContain('t-clamp')
+  })
+})
+
 // #1619
 describe('the review of a task tells the true reason', () => {
   const why = async (
