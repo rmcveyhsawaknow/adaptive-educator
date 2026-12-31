@@ -30,7 +30,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 6-8                | 9 + 45 of 82                       | 9 + 45 of 82                       |
 | Computing        | 9-12               | 2 + 21 of 50                       | 2 + 21 of 50                       |
 | Personal finance | K-2                | 4 + 25 of 48                       | 4 + 25 of 48                       |
-| Personal finance | 3-5                | 3 + 27 of 57                       | 3 + 27 of 57                       |
+| Personal finance | 3-5                | 1 + 29 of 57                       | 1 + 29 of 57                       |
 | Personal finance | 6-8                | 3 + 46 of 69                       | 3 + 46 of 69                       |
 | Personal finance | 9-12               | 0 + 17 of 44                       | 0 + 17 of 44                       |
 

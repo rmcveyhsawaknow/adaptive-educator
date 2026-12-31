@@ -197,7 +197,7 @@ No list for computing: Arizona, Arkansas, Colorado, Delaware, District of Columb
 | [Maryland](states/md.md)             | 0 + 34 of 51                            | 0 + 34 of 51                      |
 | [Missouri](states/mo.md)             | 0 + 30 of 73                            | 0 + 30 of 73                      |
 | [New Jersey](states/nj.md)           | 0 + 55 of 125                           | 0 + 55 of 125                     |
-| [North Dakota](states/nd.md)         | 10 + 115 of 218                         | 10 + 115 of 218                   |
+| [North Dakota](states/nd.md)         | 8 + 117 of 218                          | 8 + 117 of 218                    |
 | [Ohio](states/oh.md)                 | 0 + 40 of 67                            | 0 + 40 of 67                      |
 | [Oklahoma](states/ok.md)             | 0 + 19 of 39                            | 0 + 19 of 39                      |
 | [Oregon](states/or.md)               | 0 + 8 of 16                             | 0 + 8 of 16                       |
