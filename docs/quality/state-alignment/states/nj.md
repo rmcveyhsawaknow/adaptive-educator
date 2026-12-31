@@ -6,12 +6,12 @@ Department of education: [New Jersey Department of Education](https://www.nj.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 21 + 47 of 82   | 21 + 47 of 82    |
-| Math           | 3-5    | 79 + 36 of 124  | 79 + 36 of 124   |
+| Math           | K-2    | 22 + 56 of 82   | 22 + 56 of 82    |
+| Math           | 3-5    | 84 + 31 of 124  | 84 + 31 of 124   |
 | Math           | 6-8    | 77 + 52 of 129  | 77 + 52 of 129   |
 | Math           | 9-12   | 52 + 108 of 193 | 52 + 108 of 193  |
 | English        | K-2    | 36 + 175 of 287 | 36 + 175 of 287  |

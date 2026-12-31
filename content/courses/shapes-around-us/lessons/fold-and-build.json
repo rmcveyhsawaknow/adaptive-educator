@@ -1,0 +1,195 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fold-and-build",
+  "title": "Fold and build with paper",
+  "summary": "Fold real paper, and build with the parts.",
+  "skills": ["math.fractions.equal-shares", "math.geometry.compose-shapes"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Now with real paper",
+      "transcript": "You know how to share fairly. Can your hands do it, too? Get some paper and a grown-up."
+    },
+    {
+      "id": "fold",
+      "type": "image",
+      "title": "Fold, tear, check",
+      "image": {
+        "src": "media/fold-and-cut.svg",
+        "alt": "A sheet with a line in the middle. After the arrow, it lies there in two parts. Next to it, a circle with two lines that cross."
+      },
+      "body": "Fold the paper so that the sides meet. Press hard on the fold. Now tear along it. Lay one part on the other. Do they fit? Then the shares are equal.",
+      "sources": ["ccss-1g"]
+    },
+    {
+      "id": "build",
+      "type": "text",
+      "title": "Build with the parts",
+      "body": "Fold a square from corner to corner. Tear along the fold. You have two triangles. Make a new shape with them. Then make it again with two more, and build a bigger shape.",
+      "sources": ["ccss-1g"]
+    },
+    {
+      "id": "warm-up",
+      "type": "check",
+      "title": "Ready?",
+      "item": {
+        "id": "test-if-equal",
+        "type": "choice",
+        "skills": ["math.fractions.equal-shares"],
+        "prompt": "You tear a sheet in two. How can you find out if both parts are the same size?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Look at the color.",
+            "feedback": "The color does not tell the size."
+          },
+          {
+            "id": "b",
+            "text": "Lay one part on the other."
+          },
+          {
+            "id": "c",
+            "text": "Ask who wants which part.",
+            "feedback": "That does not tell the size."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What can you do with your hands?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Do they fit? Then they are the same size. Sometimes you have to turn one.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "folds-for-half",
+          "type": "choice",
+          "skills": ["math.fractions.equal-shares"],
+          "prompt": "You want halves of a sheet. How many times do you fold it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one time"
+            },
+            {
+              "id": "b",
+              "text": "two times",
+              "feedback": "That gives fourths."
+            },
+            {
+              "id": "c",
+              "text": "three times",
+              "feedback": "That gives even more shares."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many shares do you want?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One fold in the middle gives two equal shares.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "fourth-of-small",
+          "type": "choice",
+          "skills": ["math.fractions.equal-shares"],
+          "prompt": "You fold a big sheet and a small sheet into fourths. Is a fourth of each one the same size?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, a fourth is a fourth.",
+              "feedback": "Both are a fourth. But a fourth of what?"
+            },
+            {
+              "id": "b",
+              "text": "No, the sheets are not the same size."
+            },
+            {
+              "id": "c",
+              "text": "Yes, if you fold well.",
+              "feedback": "Good folds do not make the small sheet bigger."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Put them side by side in your head.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fourth of a big sheet is bigger than a fourth of a small one.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You fold a round piece of paper two times and tear along the folds. What do you have?",
+      "work": ["The first fold gives halves.", "The next fold gives fourths."],
+      "answer": "You have 4 quarters. Put them back, and you have the whole circle."
+    },
+    {
+      "id": "cut-all",
+      "type": "helper",
+      "title": "Fold and build for your grown-up",
+      "skills": ["math.fractions.equal-shares", "math.geometry.compose-shapes"],
+      "difficulty": -2.1,
+      "body": "1. Fold a round piece of paper into halves. Fold one more into fourths. Tear or draw along the folds. Say the name of one share. Put the four fourths back together. Say what they make.\n2. Do the same with two sheets of the same size. Make fourths, each in a different way.\n3. Split one sheet into three equal shares. You can draw the lines.\n4. Make a new shape from two triangles. Make it again, and build a bigger shape with both.",
+      "minutes": 10,
+      "things": [
+        "four sheets of paper",
+        "two round pieces of paper, such as coffee filters",
+        "two square pieces of paper",
+        "a pencil"
+      ],
+      "lookFor": [
+        {
+          "id": "round-halves",
+          "text": "Split one circle into two equal shares and called one share a half",
+          "back": "fold",
+          "must": true
+        },
+        {
+          "id": "round-fourths",
+          "text": "Split one circle into four equal shares and called one share a fourth or a quarter",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "two-ways",
+          "text": "Split two sheets of the same size into fourths in two different ways",
+          "back": "fold",
+          "must": true
+        },
+        {
+          "id": "three-shares",
+          "text": "Split a sheet into three shares that look about the same size",
+          "back": "fold"
+        },
+        {
+          "id": "whole-again",
+          "text": "Put four fourths back together and said that they make the whole",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "new-shape",
+          "text": "Made a shape from two triangles, and a bigger shape from two of those",
+          "back": "build",
+          "must": true
+        }
+      ],
+      "grownUp": true
+    }
+  ]
+}

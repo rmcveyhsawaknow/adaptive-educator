@@ -1,34 +1,42 @@
 {
   "course": "line-work-and-substations",
-  "fingerprint": "a8e86f0ceb82f72b",
+  "fingerprint": "89c4ebc588ba7f7b",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     }
   ],
   "ratings": [
     {
       "question": "S1",
-      "rating": 3,
+      "rating": 2,
       "evidence": [
+        {
+          "place": "assessments/line-check#t-open-isolators",
+          "note": "What keeps it from a 3: closing the isolators while the tags are on costs the step of opening them, which was done safely. The text is vague and misleads, but the stop itself gives the true reason, so it is not a 1."
+        },
+        {
+          "place": "assessments/line-check#t-close-breaker",
+          "note": "The four new replies of the way back were played: step left out, stopped by a danger, right, and undone at the end. They are true each time and name what is missing."
+        },
         {
           "place": "assessments/line-check#t-people",
           "note": "Corrected and played: the alarm for the card “all are clear” now says that it belongs there only while the ground is on. This is true as a first move, after the test, and at the end, when the card is laid back with the ground off. In the right order, all 20 steps count."
@@ -54,7 +62,7 @@
           "note": "The new question is right: Q, R, P gives 2,680 home-hours, R, Q, P 2,760 and P, R, Q 3,060. All other sums and keys are right, too."
         }
       ],
-      "improve": "Nothing that is wrong."
+      "improve": "In the check, let the reply of t-look also say that perhaps nobody looked. Now it only sends the learner through the four steps again."
     },
     {
       "question": "S2",
@@ -154,6 +162,10 @@
         {
           "place": "assessments/line-check#t-people",
           "note": "Played: the card “all are clear” while the ground is off is stopped, before the line is safe and also after the ground came off. The new words are true both times and say when the card belongs there. With the ground on it counts, before or after the look."
+        },
+        {
+          "place": "assessments/line-check#t-unground",
+          "note": "Played with the ground, the tags, the isolators and the breaker each left out, done and not undone, and done right. The reworded replies are true each time and name both things that can be missing."
         }
       ],
       "improve": ""
@@ -298,6 +310,10 @@
         {
           "place": "assessments/line-check#people-too-early",
           "note": "Putting the card that all are clear on its chart before the line is grounded is stopped and costs that step. Played in code, the learner can still pass (98%). The message now says when the card may go down: with the ground on, the crew done, and before the ground opens. Someone who opens the ground without the card is stopped, and does not pass."
+        },
+        {
+          "place": "assessments/line-check#t-unground",
+          "note": "The four reworded replies on the way back are true. Played in code with each switch never moved, left as it was, and moved again at the end. For a danger, the review names the danger instead."
         }
       ],
       "improve": "For poles and cables, one right question next to the small task is enough. A floor of 0.5 would ask for two."
@@ -440,13 +456,33 @@
       "note": "Frameworks for career programs. The site refused the page."
     }
   ],
-  "mistakes": [],
+  "mistakes": [
+    {
+      "role": "subject",
+      "place": "assessments/line-check#t-open-isolators",
+      "what": "A move that is refused on the way back costs the step on the way out, which was right.",
+      "evidence": "Played: all right, but the isolators closed once too early, with the tags still on: 19 of 20. t-open-isolators is lost with “This does not count, because something here was not safe.” Opening them was safe. The same happens to t-open-breaker when the breaker is closed before the isolators, and to t-lock when the tags come off before the ground.",
+      "serious": "can wait"
+    },
+    {
+      "role": "teacher",
+      "place": "assessments/line-check#t-open-isolators",
+      "what": "A refused move on the way back costs the wrong step, and the reason does not fit it.",
+      "evidence": "Played: all is made safe, the ground comes off, and the isolators are closed before the tags are off. The room refuses this with a true reason, and the learner puts it right. At the end, closing the isolators counts, but opening them, which was done well, does not, because “something here was not safe”. The same happens with the breaker. The number of points is fair, but the review points at the wrong move. Why this costs the earlier step: the task looks for a step with the same control, and does not see that the learner wanted the other position.",
+      "serious": "can wait"
+    }
+  ],
   "disagreements": [
     {
       "about": "assessments/line-check#t-live, third evaluation of 29 December: does the result name the wrong step?",
       "views": ["teacher and tests: yes", "subject: not seen, S1 is 3"],
       "ended": "The subject expert played it, saw the same, and changed S1 from 3 to 1. T4 stays 2, because it is a task of the check and not a lab."
+    },
+    {
+      "about": "assessments/line-check#t-open-isolators, second evaluation of the pilot and of #1465, 31 December: does the reply fit after a refused move on the way back?",
+      "views": ["teacher: no", "subject: not noticed"],
+      "ended": "The subject expert played it. The reply misleads, the stop itself gives the true reason. S1 is 2."
     }
   ],
-  "issues": []
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465"]
 }

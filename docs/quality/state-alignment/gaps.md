@@ -4,17 +4,16 @@ Every standard of every state in math, English, science and social studies has o
 
 ## All states together
 
-| Status       | What it means                                                         | Math   | English | Science | Social studies | All     | Share    |
-| ------------ | --------------------------------------------------------------------- | ------ | ------- | ------- | -------------- | ------- | -------- |
-| `full`       | Covered in the app alone                                              | 10,457 | 10,313  | 4,515   | 1,704          | 26,989  | 21%      |
-| `waiting`    | Was covered. The course was changed and waits for a new evaluation    | 189    | 0       | 0       | 0              | 189     | under 1% |
-| `written`    | A new or changed course names it, and its evaluation is still to come | 291    | 0       | 0       | 0              | 291     | under 1% |
-| `deepen`     | A course covers a part of it. Deepen the course                       | 13,697 | 21,862  | 7,199   | 5,171          | 47,929  | 37%      |
-| `state-adds` | The course is complete, but this state asks for more                  | 575    | 955     | 596     | 3,470          | 5,596   | 4%       |
-| `both`       | The course covers a part, and this state asks for more                | 987    | 2,085   | 969     | 3,046          | 7,087   | 5%       |
-| `no-course`  | Linked, but no published course teaches it                            | 3,623  | 15,193  | 2,433   | 5,646          | 26,895  | 21%      |
-| `state-only` | Read, and only this state asks for it                                 | 1,377  | 1,676   | 1,670   | 10,492         | 15,215  | 12%      |
-| All          |                                                                       | 31,196 | 52,084  | 17,382  | 29,529         | 130,191 | 100%     |
+| Status        | What it means                                          | Math   | English | Science | Social studies | All     | Share    |
+| ------------- | ------------------------------------------------------ | ------ | ------- | ------- | -------------- | ------- | -------- |
+| `full`        | Covered in the app alone                               | 10,826 | 10,313  | 4,515   | 1,704          | 27,358  | 21%      |
+| `full-helper` | Covered with a task that a helper checks               | 6      | 0       | 0       | 0              | 6       | under 1% |
+| `deepen`      | A course covers a part of it. Deepen the course        | 13,944 | 21,862  | 7,199   | 5,171          | 48,176  | 37%      |
+| `state-adds`  | The course is complete, but this state asks for more   | 606    | 955     | 596     | 3,470          | 5,627   | 4%       |
+| `both`        | The course covers a part, and this state asks for more | 976    | 2,085   | 969     | 3,046          | 7,076   | 5%       |
+| `no-course`   | Linked, but no published course teaches it             | 3,462  | 15,193  | 2,433   | 5,646          | 26,734  | 21%      |
+| `state-only`  | Read, and only this state asks for it                  | 1,376  | 1,676   | 1,670   | 10,492         | 15,214  | 12%      |
+| All           |                                                        | 31,196 | 52,084  | 17,382  | 29,529         | 130,191 | 100%     |
 
 ## The widest work
 
@@ -26,6 +25,7 @@ Covering one of these shared standards in full closes the most state standards a
 | ccss-ela W.9-10.4      | In part   | write-for-a-reader                                                                                                                                                   | 110    | 36     |
 | ccss-math HSF.BF.B.3   | In part   | advanced-functions, functions-and-sequences, polynomials-and-quadratics                                                                                              | 109    | 50     |
 | ccss-math HSA.CED.A.1  | In part   | advanced-functions, functions-that-model, polynomials-and-quadratics, roots-fractions-powers, systems-and-regions                                                    | 100    | 45     |
+| ccss-math 2.MD.C.8     | In part   | how-long-what-time                                                                                                                                                   | 98     | 49     |
 | ccss-ela W.7.8         | In part   | argue-and-research, read-like-an-investigator, weigh-the-claims                                                                                                      | 96     | 47     |
 | ccss-ela W.9-10.8      | In part   | research-and-present                                                                                                                                                 | 95     | 43     |
 | ccss-ela L.9-10.6      | In part   | read-at-work                                                                                                                                                         | 94     | 42     |
@@ -36,7 +36,6 @@ Covering one of these shared standards in full closes the most state standards a
 | ccss-ela W.1.3         | In part   | my-first-pages                                                                                                                                                       | 80     | 47     |
 | ccss-ela W.2.3         | In part   | my-first-pages                                                                                                                                                       | 80     | 45     |
 | ngss K-PS2-1           | In part   | light-warmth-and-a-push, push-pull-and-sound                                                                                                                         | 80     | 50     |
-| ccss-math 4.NBT.A.2    | In part   | big-numbers                                                                                                                                                          | 79     | 49     |
 | ccss-math HSA.APR.A.1  | In part   | polynomials-and-quadratics                                                                                                                                           | 79     | 48     |
 | ccss-math HSA.REI.D.12 | In part   | systems-and-regions                                                                                                                                                  | 79     | 47     |
 | ccss-math 1.NBT.C.4    | In part   | add-and-take-away, numbers-to-1000, tens-and-ones                                                                                                                    | 78     | 47     |
@@ -69,54 +68,54 @@ Do not rank states by these numbers. States cut their standards into pieces of d
 
 | State                                | Standards | Covered     | Course in part | State asks for more | Both | No course | Not read yet | Other |
 | ------------------------------------ | --------- | ----------- | -------------- | ------------------- | ---- | --------- | ------------ | ----- |
-| [Alabama](gaps/al.json)              | 3,279     | 451 (14%)   | 1,164          | 194                 | 260  | 619       | 0            | 591   |
-| [Alaska](gaps/ak.json)               | 2,731     | 690 (25%)   | 1,014          | 167                 | 155  | 497       | 0            | 208   |
-| [Arizona](gaps/az.json)              | 2,171     | 610 (28%)   | 911            | 73                  | 95   | 401       | 0            | 81    |
-| [Arkansas](gaps/ar.json)             | 2,753     | 585 (21%)   | 1,143          | 124                 | 178  | 471       | 0            | 252   |
-| [California](gaps/ca.json)           | 2,292     | 577 (25%)   | 824            | 55                  | 66   | 560       | 0            | 210   |
-| [Colorado](gaps/co.json)             | 2,170     | 625 (29%)   | 1,013          | 39                  | 64   | 393       | 0            | 36    |
-| [Connecticut](gaps/ct.json)          | 2,217     | 669 (30%)   | 944            | 58                  | 59   | 422       | 0            | 65    |
-| [Delaware](gaps/de.json)             | 1,790     | 583 (33%)   | 765            | 23                  | 15   | 382       | 0            | 22    |
-| [District of Columbia](gaps/dc.json) | 2,583     | 594 (23%)   | 818            | 102                 | 99   | 558       | 0            | 412   |
-| [Florida](gaps/fl.json)              | 2,894     | 198 (7%)    | 721            | 208                 | 167  | 616       | 0            | 984   |
-| [Georgia](gaps/ga.json)              | 5,296     | 355 (7%)    | 1,342          | 342                 | 497  | 1,301     | 0            | 1,459 |
-| [Hawaii](gaps/hi.json)               | 2,184     | 644 (29%)   | 942            | 38                  | 32   | 451       | 0            | 77    |
-| [Idaho](gaps/id.json)                | 1,934     | 517 (27%)   | 699            | 64                  | 51   | 367       | 0            | 236   |
-| [Illinois](gaps/il.json)             | 2,515     | 732 (29%)   | 1,100          | 32                  | 40   | 552       | 0            | 59    |
-| [Indiana](gaps/in.json)              | 2,244     | 300 (13%)   | 631            | 115                 | 169  | 491       | 0            | 538   |
-| [Iowa](gaps/ia.json)                 | 2,359     | 603 (26%)   | 916            | 91                  | 74   | 510       | 0            | 165   |
-| [Kansas](gaps/ks.json)               | 2,122     | 625 (29%)   | 804            | 69                  | 71   | 371       | 0            | 182   |
-| [Kentucky](gaps/ky.json)             | 2,231     | 594 (27%)   | 979            | 88                  | 103  | 347       | 0            | 120   |
-| [Louisiana](gaps/la.json)            | 1,965     | 597 (30%)   | 799            | 69                  | 59   | 373       | 0            | 68    |
-| [Maine](gaps/me.json)                | 1,387     | 460 (33%)   | 604            | 18                  | 18   | 260       | 0            | 27    |
-| [Maryland](gaps/md.json)             | 6,065     | 1,216 (20%) | 2,434          | 314                 | 422  | 1,308     | 0            | 371   |
-| [Massachusetts](gaps/ma.json)        | 3,245     | 678 (21%)   | 1,293          | 78                  | 168  | 781       | 0            | 247   |
-| [Michigan](gaps/mi.json)             | 2,254     | 600 (27%)   | 877            | 75                  | 94   | 474       | 0            | 134   |
-| [Minnesota](gaps/mn.json)            | 1,796     | 211 (12%)   | 534            | 164                 | 270  | 337       | 0            | 280   |
-| [Mississippi](gaps/ms.json)          | 4,080     | 642 (16%)   | 1,176          | 179                 | 183  | 1,029     | 0            | 871   |
-| [Missouri](gaps/mo.json)             | 2,459     | 494 (20%)   | 965            | 129                 | 160  | 397       | 0            | 314   |
-| [Montana](gaps/mt.json)              | 1,793     | 505 (28%)   | 672            | 71                  | 102  | 376       | 0            | 67    |
-| [Nebraska](gaps/ne.json)             | 2,295     | 425 (19%)   | 948            | 145                 | 218  | 379       | 0            | 180   |
-| [Nevada](gaps/nv.json)               | 2,130     | 611 (29%)   | 864            | 64                  | 52   | 438       | 0            | 101   |
-| [New Hampshire](gaps/nh.json)        | 2,033     | 588 (29%)   | 803            | 42                  | 41   | 431       | 0            | 128   |
-| [New Jersey](gaps/nj.json)           | 2,151     | 513 (24%)   | 915            | 161                 | 141  | 291       | 0            | 130   |
-| [New Mexico](gaps/nm.json)           | 2,575     | 639 (25%)   | 971            | 124                 | 77   | 504       | 0            | 260   |
-| [New York](gaps/ny.json)             | 2,040     | 474 (23%)   | 784            | 85                  | 109  | 331       | 0            | 257   |
-| [North Carolina](gaps/nc.json)       | 2,471     | 516 (21%)   | 989            | 133                 | 135  | 484       | 0            | 214   |
-| [North Dakota](gaps/nd.json)         | 1,485     | 307 (21%)   | 711            | 53                  | 73   | 215       | 0            | 126   |
-| [Ohio](gaps/oh.json)                 | 1,860     | 507 (27%)   | 782            | 51                  | 59   | 377       | 0            | 84    |
-| [Oklahoma](gaps/ok.json)             | 2,371     | 303 (13%)   | 892            | 155                 | 264  | 523       | 0            | 234   |
-| [Oregon](gaps/or.json)               | 1,858     | 477 (26%)   | 761            | 47                  | 60   | 376       | 0            | 137   |
-| [Pennsylvania](gaps/pa.json)         | 2,305     | 312 (14%)   | 675            | 129                 | 128  | 405       | 0            | 656   |
-| [Rhode Island](gaps/ri.json)         | 2,123     | 546 (26%)   | 873            | 57                  | 46   | 468       | 0            | 133   |
-| [South Carolina](gaps/sc.json)       | 3,202     | 431 (13%)   | 1,292          | 156                 | 260  | 715       | 0            | 348   |
-| [South Dakota](gaps/sd.json)         | 3,416     | 593 (17%)   | 1,004          | 84                  | 157  | 709       | 0            | 869   |
-| [Tennessee](gaps/tn.json)            | 3,223     | 515 (16%)   | 975            | 138                 | 156  | 749       | 0            | 690   |
-| [Texas](gaps/tx.json)                | 5,394     | 408 (8%)    | 1,386          | 314                 | 535  | 1,323     | 0            | 1,428 |
-| [Utah](gaps/ut.json)                 | 1,829     | 394 (22%)   | 683            | 116                 | 175  | 320       | 0            | 141   |
-| [Vermont](gaps/vt.json)              | 2,005     | 702 (35%)   | 881            | 0                   | 0    | 396       | 0            | 26    |
-| [Virginia](gaps/va.json)             | 4,319     | 349 (8%)    | 1,376          | 291                 | 397  | 1,009     | 0            | 897   |
-| [Washington](gaps/wa.json)           | 2,244     | 678 (30%)   | 908            | 74                  | 54   | 433       | 0            | 97    |
-| [West Virginia](gaps/wv.json)        | 2,852     | 573 (20%)   | 1,035          | 111                 | 140  | 653       | 0            | 340   |
-| [Wisconsin](gaps/wi.json)            | 1,643     | 320 (19%)   | 687            | 63                  | 110  | 369       | 0            | 94    |
-| [Wyoming](gaps/wy.json)              | 1,558     | 453 (29%)   | 650            | 24                  | 29   | 353       | 0            | 49    |
+| [Alabama](gaps/al.json)              | 3,279     | 465 (14%)   | 1,166          | 194                 | 260  | 617       | 0            | 577   |
+| [Alaska](gaps/ak.json)               | 2,731     | 698 (26%)   | 1,019          | 167                 | 156  | 492       | 0            | 199   |
+| [Arizona](gaps/az.json)              | 2,171     | 616 (28%)   | 917            | 73                  | 95   | 398       | 0            | 72    |
+| [Arkansas](gaps/ar.json)             | 2,753     | 596 (22%)   | 1,143          | 125                 | 177  | 469       | 0            | 243   |
+| [California](gaps/ca.json)           | 2,292     | 583 (25%)   | 828            | 55                  | 66   | 558       | 0            | 202   |
+| [Colorado](gaps/co.json)             | 2,170     | 631 (29%)   | 1,017          | 39                  | 64   | 392       | 0            | 27    |
+| [Connecticut](gaps/ct.json)          | 2,217     | 675 (30%)   | 948            | 58                  | 59   | 421       | 0            | 56    |
+| [Delaware](gaps/de.json)             | 1,790     | 589 (33%)   | 769            | 23                  | 15   | 381       | 0            | 13    |
+| [District of Columbia](gaps/dc.json) | 2,583     | 603 (23%)   | 825            | 102                 | 99   | 551       | 0            | 403   |
+| [Florida](gaps/fl.json)              | 2,894     | 204 (7%)    | 725            | 210                 | 165  | 614       | 0            | 976   |
+| [Georgia](gaps/ga.json)              | 5,296     | 365 (7%)    | 1,348          | 344                 | 495  | 1,290     | 0            | 1,454 |
+| [Hawaii](gaps/hi.json)               | 2,184     | 650 (30%)   | 946            | 38                  | 32   | 450       | 0            | 68    |
+| [Idaho](gaps/id.json)                | 1,934     | 528 (27%)   | 705            | 64                  | 51   | 359       | 0            | 227   |
+| [Illinois](gaps/il.json)             | 2,515     | 738 (29%)   | 1,104          | 32                  | 40   | 551       | 0            | 50    |
+| [Indiana](gaps/in.json)              | 2,244     | 305 (14%)   | 631            | 116                 | 169  | 488       | 0            | 535   |
+| [Iowa](gaps/ia.json)                 | 2,359     | 609 (26%)   | 922            | 91                  | 74   | 509       | 0            | 154   |
+| [Kansas](gaps/ks.json)               | 2,122     | 631 (30%)   | 809            | 69                  | 71   | 370       | 0            | 172   |
+| [Kentucky](gaps/ky.json)             | 2,231     | 605 (27%)   | 981            | 89                  | 102  | 345       | 0            | 109   |
+| [Louisiana](gaps/la.json)            | 1,965     | 603 (31%)   | 806            | 69                  | 59   | 371       | 0            | 57    |
+| [Maine](gaps/me.json)                | 1,387     | 466 (34%)   | 609            | 18                  | 18   | 259       | 0            | 17    |
+| [Maryland](gaps/md.json)             | 6,065     | 1,225 (20%) | 2,432          | 314                 | 424  | 1,305     | 0            | 365   |
+| [Massachusetts](gaps/ma.json)        | 3,245     | 684 (21%)   | 1,298          | 78                  | 168  | 779       | 0            | 238   |
+| [Michigan](gaps/mi.json)             | 2,254     | 606 (27%)   | 881            | 75                  | 94   | 473       | 0            | 125   |
+| [Minnesota](gaps/mn.json)            | 1,796     | 213 (12%)   | 539            | 165                 | 269  | 335       | 0            | 275   |
+| [Mississippi](gaps/ms.json)          | 4,080     | 648 (16%)   | 1,183          | 179                 | 184  | 1,025     | 0            | 861   |
+| [Missouri](gaps/mo.json)             | 2,459     | 502 (20%)   | 971            | 132                 | 158  | 393       | 0            | 303   |
+| [Montana](gaps/mt.json)              | 1,793     | 511 (28%)   | 678            | 71                  | 103  | 373       | 0            | 57    |
+| [Nebraska](gaps/ne.json)             | 2,295     | 433 (19%)   | 959            | 146                 | 218  | 373       | 0            | 166   |
+| [Nevada](gaps/nv.json)               | 2,130     | 617 (29%)   | 868            | 64                  | 52   | 437       | 0            | 92    |
+| [New Hampshire](gaps/nh.json)        | 2,033     | 594 (29%)   | 807            | 42                  | 41   | 430       | 0            | 119   |
+| [New Jersey](gaps/nj.json)           | 2,151     | 519 (24%)   | 920            | 161                 | 142  | 288       | 0            | 121   |
+| [New Mexico](gaps/nm.json)           | 2,575     | 645 (25%)   | 975            | 124                 | 77   | 503       | 0            | 251   |
+| [New York](gaps/ny.json)             | 2,040     | 484 (24%)   | 788            | 85                  | 109  | 328       | 0            | 246   |
+| [North Carolina](gaps/nc.json)       | 2,471     | 529 (21%)   | 998            | 133                 | 135  | 476       | 0            | 200   |
+| [North Dakota](gaps/nd.json)         | 1,485     | 313 (21%)   | 716            | 55                  | 70   | 212       | 0            | 119   |
+| [Ohio](gaps/oh.json)                 | 1,860     | 513 (28%)   | 791            | 52                  | 59   | 375       | 0            | 70    |
+| [Oklahoma](gaps/ok.json)             | 2,371     | 311 (13%)   | 908            | 156                 | 264  | 517       | 0            | 215   |
+| [Oregon](gaps/or.json)               | 1,858     | 480 (26%)   | 768            | 50                  | 57   | 375       | 0            | 128   |
+| [Pennsylvania](gaps/pa.json)         | 2,305     | 315 (14%)   | 677            | 130                 | 128  | 403       | 0            | 652   |
+| [Rhode Island](gaps/ri.json)         | 2,123     | 552 (26%)   | 878            | 57                  | 46   | 466       | 0            | 124   |
+| [South Carolina](gaps/sc.json)       | 3,202     | 439 (14%)   | 1,297          | 158                 | 258  | 710       | 0            | 340   |
+| [South Dakota](gaps/sd.json)         | 3,416     | 603 (18%)   | 1,008          | 84                  | 157  | 706       | 0            | 858   |
+| [Tennessee](gaps/tn.json)            | 3,223     | 521 (16%)   | 981            | 138                 | 157  | 746       | 0            | 680   |
+| [Texas](gaps/tx.json)                | 5,394     | 426 (8%)    | 1,384          | 317                 | 533  | 1,315     | 0            | 1,419 |
+| [Utah](gaps/ut.json)                 | 1,829     | 405 (22%)   | 689            | 116                 | 175  | 312       | 0            | 132   |
+| [Vermont](gaps/vt.json)              | 2,005     | 708 (35%)   | 885            | 0                   | 0    | 395       | 0            | 17    |
+| [Virginia](gaps/va.json)             | 4,319     | 363 (8%)    | 1,383          | 297                 | 398  | 996       | 0            | 882   |
+| [Washington](gaps/wa.json)           | 2,244     | 684 (30%)   | 912            | 74                  | 54   | 432       | 0            | 88    |
+| [West Virginia](gaps/wv.json)        | 2,852     | 579 (20%)   | 1,041          | 111                 | 140  | 650       | 0            | 331   |
+| [Wisconsin](gaps/wi.json)            | 1,643     | 325 (20%)   | 692            | 63                  | 110  | 368       | 0            | 85    |
+| [Wyoming](gaps/wy.json)              | 1,558     | 457 (29%)   | 651            | 24                  | 29   | 353       | 0            | 44    |
