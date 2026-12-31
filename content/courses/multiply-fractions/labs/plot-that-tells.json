@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "plot-that-tells",
+  "minutes": 12,
+  "title": "A plot that tells something",
+  "summary": "Make a line plot in eighths, give it a title, and say what it shows.",
+  "skills": ["math.data.line-plots"],
+  "difficulty": -0.4,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "You measured 7 beans, in inches: $\\frac{3}{8}$, $\\frac{5}{8}$, $\\frac{1}{4}$, $\\frac{3}{8}$, $\\frac{3}{4}$, $\\frac{5}{8}$, $\\frac{3}{8}$. Make a line plot of them in eighths, for someone who was not there.\n\nThere is a pile for each eighth from 1/4 to 3/4 inch. Lay one mark for each bean on the pile for its length. One pile stays empty. Put the card with the best title on the chart “Title”. On the chart “Message of the plot”, put the card with a sentence that tells something true about the beans.\n\nA friend has a stem-and-leaf plot of plants, with 2.5, 3.4 and 3.8 inches. Put the right key for it on the chart “Key”.\n\nAt the end, look closely at the pile for 3/8 inch.",
+  "materials": [
+    {
+      "id": "marks",
+      "name": "Mark",
+      "equipment": "counter",
+      "quantity": 9,
+      "values": {
+        "value": 1
+      }
+    },
+    {
+      "id": "bean-2",
+      "name": "Pile for 1/4 inch",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "bean-3",
+      "name": "Pile for 3/8 inch",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "bean-4",
+      "name": "Pile for 1/2 inch",
+      "equipment": "tray"
+    },
+    {
+      "id": "bean-5",
+      "name": "Pile for 5/8 inch",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "bean-6",
+      "name": "Pile for 3/4 inch",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "title-chart",
+      "name": "Title",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "title-good",
+      "name": "How long the beans are, in inches",
+      "equipment": "card"
+    },
+    {
+      "id": "title-short",
+      "name": "Beans",
+      "equipment": "card"
+    },
+    {
+      "id": "title-wrong",
+      "name": "How many beans each child has",
+      "equipment": "card"
+    },
+    {
+      "id": "says-chart",
+      "name": "Message of the plot",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "says-good",
+      "name": "More beans are 3/8 inch long than any other length",
+      "equipment": "card"
+    },
+    {
+      "id": "says-same",
+      "name": "All the beans have the same length",
+      "equipment": "card"
+    },
+    {
+      "id": "says-long",
+      "name": "The longest bean is 5/8 inch long",
+      "equipment": "card"
+    },
+    {
+      "id": "key-chart",
+      "name": "Key",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "key-good",
+      "name": "3 | 4 means 3.4 inches",
+      "equipment": "card"
+    },
+    {
+      "id": "key-34",
+      "name": "3 | 4 means 34 inches",
+      "equipment": "card"
+    },
+    {
+      "id": "key-sum",
+      "name": "3 | 4 means 3 + 4 inches",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "stack-stage",
+      "title": "Make the plot",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "stack-2",
+          "instruction": "Lay marks on the pile for 1/4 inch: one for each bean of this length.",
+          "action": "place",
+          "target": "marks",
+          "to": "bean-2",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Count again how many of them are 1/4 inch long.",
+          "hint": "Go through the list, and cross out each one that you have used."
+        },
+        {
+          "id": "stack-3",
+          "instruction": "Lay marks on the pile for 3/8 inch: one for each bean of this length.",
+          "action": "place",
+          "target": "marks",
+          "to": "bean-3",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 3
+          },
+          "feedback": "Count again how many of them are 3/8 inch long.",
+          "hint": "Go through the list, and cross out each one that you have used."
+        },
+        {
+          "id": "stack-5",
+          "instruction": "Lay marks on the pile for 5/8 inch: one for each bean of this length.",
+          "action": "place",
+          "target": "marks",
+          "to": "bean-5",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 2
+          },
+          "feedback": "Count again how many of them are 5/8 inch long.",
+          "hint": "Go through the list, and cross out each one that you have used."
+        },
+        {
+          "id": "stack-6",
+          "instruction": "Lay marks on the pile for 3/4 inch: one for each bean of this length.",
+          "action": "place",
+          "target": "marks",
+          "to": "bean-6",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Count again how many of them are 3/4 inch long.",
+          "hint": "Go through the list, and cross out each one that you have used."
+        }
+      ]
+    },
+    {
+      "id": "tell-stage",
+      "title": "Tell others what it shows",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-title",
+          "instruction": "Which title tells a stranger what was measured, and in which unit? Put its card on the chart “Title”.",
+          "action": "place",
+          "target": "title-good",
+          "to": "title-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "A title says what the plot shows. With a length, it also names the unit.",
+          "hint": "What do the numbers on the line stand for?",
+          "find": true
+        },
+        {
+          "id": "put-says",
+          "instruction": "Which sentence is true for your plot? Put its card on the chart “Message of the plot”.",
+          "action": "place",
+          "target": "says-good",
+          "to": "says-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Look at your piles. Which one is the tallest? Which one is the last?",
+          "hint": "Compare each sentence with the piles.",
+          "find": true
+        },
+        {
+          "id": "put-key",
+          "instruction": "The other plot shows 2.5, 3.4 and 3.8 inches. The stem is the whole number. Put the right key on the chart “Key”.",
+          "action": "place",
+          "target": "key-good",
+          "to": "key-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "The stem 3 is the whole number, and the leaf 4 is the tenth.",
+          "hint": "Find 3.4 inches in the plot of your friend. What are its stem and its leaf?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "look-stage",
+      "title": "Check it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-plot",
+          "instruction": "Are all 7 beans in your plot, and no more? Count the marks. Then look closely at the pile for 3/8 inch.",
+          "action": "inspect",
+          "target": "bean-3",
+          "check": {
+            "type": "range",
+            "property": "total",
+            "min": 3,
+            "max": 3
+          },
+          "hint": "There must be as many marks as there are beans in the list.",
+          "feedback": "Three beans in the list are 3/8 inch long.",
+          "given": [
+            {
+              "target": "bean-2",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "The pile for 1/4 inch does not fit the list now. Put that right. Then look closely at the pile for 3/8 inch again."
+            },
+            {
+              "target": "bean-4",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "No bean is 1/2 inch long. Take the marks off its pile. Then look closely at the pile for 3/8 inch again."
+            },
+            {
+              "target": "bean-5",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "The pile for 5/8 inch does not fit the list now. Put that right. Then look closely at the pile for 3/8 inch again."
+            },
+            {
+              "target": "bean-6",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "The pile for 3/4 inch does not fit the list now. Put that right. Then look closely at the pile for 3/8 inch again."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  }
+}

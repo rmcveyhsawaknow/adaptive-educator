@@ -1,7 +1,7 @@
 # Review of Area, perimeter and volume
 
 - Verdict: passed
-- Fingerprint: 419bdf1f62c2a4ea
+- Fingerprint: 9adef69d5176132a
 - Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lab asks for the step with room for 20 more cubes. The task no longer asks to cut the box open as a step, and counts 1 point. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The goal of the task with the box no longer says that five cubes make one row. The test was played in 3D and in flat view with the keyboard on a desktop.
 - 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), rechecked by the Quality team, not the author. More of grade 4 math for Delaware and Texas. New steps and questions in two lessons and the test. The changed lessons and the test were played in flat view with the keyboard on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at. The summary of the test names the right number of questions now.
+- 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), second round, rechecked by the Quality team, not the author. New: one question on a rule in each of two lessons, and two in the test. The changed lessons and the test were played in flat view with the keyboard on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.

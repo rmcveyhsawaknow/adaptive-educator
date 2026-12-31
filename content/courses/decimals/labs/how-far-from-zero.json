@@ -1,0 +1,240 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "how-far-from-zero",
+  "minutes": 10,
+  "title": "How far from 0?",
+  "summary": "Set fractions and decimals on a number line, just as far from 0 as they tell you.",
+  "skills": ["math.fractions.decimal-fractions", "math.place-value.decimals-read"],
+  "difficulty": -0.5,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "There are four number lines, and each has 100 small steps. On each one, set the red marker.\n\n- **Line A**, from 0 to 1: as far from 0 as $\\frac{8}{10}$.\n- **Line B**, from 0 to 1: as far from 0 as $\\frac{56}{100}$.\n- **Line C**, from 0 to 1: an ant starts at 0. It walks 2 tenths, and then 5 hundredths more. Set the place where it stops.\n- **Line D**, from 2 to 3: the decimal 2.47.\n\nThen look closely at each line.",
+  "materials": [
+    {
+      "id": "line-a",
+      "name": "Line A",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 1,
+        "step": 0.01,
+        "label-every": 0.1
+      }
+    },
+    {
+      "id": "line-b",
+      "name": "Line B",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 1,
+        "step": 0.01,
+        "label-every": 0.1
+      }
+    },
+    {
+      "id": "line-c",
+      "name": "Line C",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 1,
+        "step": 0.01,
+        "label-every": 0.1
+      }
+    },
+    {
+      "id": "line-d",
+      "name": "Line D",
+      "equipment": "number-line",
+      "values": {
+        "from": 2,
+        "to": 3,
+        "step": 0.01,
+        "label-every": 0.1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "fractions-stage",
+      "title": "Fractions on a line",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "set-a",
+          "instruction": "Set the marker of line A as far from 0 as $\\frac{8}{10}$.",
+          "action": "set",
+          "target": "line-a",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 0.7999,
+            "max": 0.8001
+          },
+          "feedback": "Tenths are the large steps, with a number at each one. Go 8 of them from 0.",
+          "hint": "How do you write $\\frac{8}{10}$ as a decimal?"
+        },
+        {
+          "id": "set-b",
+          "instruction": "Set the marker of line B as far from 0 as $\\frac{56}{100}$.",
+          "action": "set",
+          "target": "line-b",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 0.5599,
+            "max": 0.5601
+          },
+          "feedback": "Each small step is $\\frac{1}{100}$. 56 hundredths are 5 tenths and 6 hundredths.",
+          "hint": "Go 5 tenths from 0. Then go 6 small steps more."
+        },
+        {
+          "id": "look-a",
+          "instruction": "Look closely at line A. How many hundredths is it from 0?",
+          "action": "inspect",
+          "target": "line-a",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Each tenth has 10 small steps.",
+          "feedback": "The marker is not at $\\frac{8}{10}$ now. Set it again. Then look closely.",
+          "given": [
+            {
+              "target": "line-a",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 0.7999,
+                "max": 0.8001
+              },
+              "feedback": "The marker is not at $\\frac{8}{10}$ now. Set it again. Then look closely."
+            }
+          ],
+          "until": ["line-a"],
+          "stays": true
+        },
+        {
+          "id": "look-b",
+          "instruction": "Look closely at line B. Which marker is farther from 0, this one or the one on line A?",
+          "action": "inspect",
+          "target": "line-b",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Compare the tenths first.",
+          "feedback": "The marker is not at $\\frac{56}{100}$ now. Set it again. Then look closely.",
+          "given": [
+            {
+              "target": "line-b",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 0.5599,
+                "max": 0.5601
+              },
+              "feedback": "The marker is not at $\\frac{56}{100}$ now. Set it again. Then look closely."
+            }
+          ],
+          "until": ["line-b"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "decimals-stage",
+      "title": "Decimals on a line",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "set-c",
+          "instruction": "An ant starts at 0. It walks 2 tenths, and then 5 hundredths more. Set the marker of line C to the place where it stops.",
+          "action": "set",
+          "target": "line-c",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 0.2499,
+            "max": 0.2501
+          },
+          "feedback": "2 tenths are 0.2. Then go 5 small steps more.",
+          "hint": "Is the place before or after 0.3?"
+        },
+        {
+          "id": "set-d",
+          "instruction": "Set the marker of line D to 2.47.",
+          "action": "set",
+          "target": "line-d",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 2.4699,
+            "max": 2.4701
+          },
+          "feedback": "2.47 lies between 2.4 and 2.5. Each small step is 0.01.",
+          "hint": "Go to 2.4. How many small steps more?"
+        },
+        {
+          "id": "look-c",
+          "instruction": "Look closely at line C. How far did the ant walk?",
+          "action": "inspect",
+          "target": "line-c",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read the tenths, and then the hundredths.",
+          "feedback": "The marker is not at the place where the ant stops. Set it again. Then look closely.",
+          "given": [
+            {
+              "target": "line-c",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 0.2499,
+                "max": 0.2501
+              },
+              "feedback": "The marker is not at the place where the ant stops. Set it again. Then look closely."
+            }
+          ],
+          "until": ["line-c"],
+          "stays": true
+        },
+        {
+          "id": "look-d",
+          "instruction": "Look closely at line D. Is the marker nearer to 2.4 or to 2.5?",
+          "action": "inspect",
+          "target": "line-d",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The middle between them is 2.45.",
+          "feedback": "The marker is not at 2.47 now. Set it again. Then look closely.",
+          "given": [
+            {
+              "target": "line-d",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 2.4699,
+                "max": 2.4701
+              },
+              "feedback": "The marker is not at 2.47 now. Set it again. Then look closely."
+            }
+          ],
+          "until": ["line-d"],
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 10,
+    "passScore": 0.7
+  }
+}

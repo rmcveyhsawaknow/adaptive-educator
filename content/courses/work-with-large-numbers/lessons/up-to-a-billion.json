@@ -5,7 +5,7 @@
   "summary": "Read, write and compare numbers up to a billion, and find them on a line.",
   "skills": ["math.place-value.large-numbers"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -58,6 +58,82 @@
       "type": "text",
       "title": "What each digit is worth",
       "body": "The rule is the same as before: each place is worth 10 times as much as the place to its right. Here the 3 is worth 300,000,000, and the 8 is worth 8,000,000. After 999,999,999 comes 1,000,000,000. That is one **billion**, or a thousand millions."
+    },
+    {
+      "id": "place-names",
+      "type": "image",
+      "title": "Each place has a name",
+      "image": {
+        "src": "media/place-names-millions.svg",
+        "alt": "A table of places. The groups are millions, thousands and ones. Each group has hundreds, tens and ones. The digits are 734 million 052 thousand 618."
+      },
+      "body": "Each group has the same three places: hundreds, tens and ones. So the digit in the **ten millions** place is the middle one of the millions. In 734,052,618 it is the 3."
+    },
+    {
+      "id": "try-place",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "hundred-thousands-digit",
+        "type": "numeric",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "Which digit stands in the **ten thousands** place of 268,145,903?",
+        "answer": 4,
+        "hints": [
+          {
+            "text": "Find the thousands group first. Then take its middle digit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The thousands group is 145. Its digits stand for hundred thousands, ten thousands and thousands. The middle one is 4.",
+        "difficulty": -0.5,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "That is the ten millions place."
+          },
+          {
+            "answer": 5,
+            "feedback": "That is the thousands place."
+          }
+        ]
+      }
+    },
+    {
+      "id": "listen",
+      "type": "narrated",
+      "title": "Listen and write",
+      "transcript": "Get a sheet of paper, and close your eyes or look away. You will hear a number, or read it in the transcript. Write it down in digits, with commas. Here it is: five hundred nine million, thirty thousand, two hundred seventy. Once more: five hundred nine million, thirty thousand, two hundred seventy."
+    },
+    {
+      "id": "try-heard",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "number-heard",
+        "type": "numeric",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "Which number did you hear or read in the last step? Type it in digits.",
+        "answer": 509030270,
+        "hints": [
+          {
+            "text": "How many digits does each group need? Thirty thousand needs a zero in front.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "509 million, 030 thousand, 270: that is 509,030,270.",
+        "difficulty": -0.3,
+        "mistakes": [
+          {
+            "answer": 50930270,
+            "feedback": "Each group after the first one needs three digits. Thirty thousand is 030."
+          },
+          {
+            "answer": 509300270,
+            "feedback": "That is three hundred thousand. You heard thirty thousand."
+          }
+        ]
+      }
     },
     {
       "id": "try-write",
@@ -262,6 +338,16 @@
         "explanation": "89,990,000 has the fewest digits. Then 407 million comes before 470 million. One billion has ten digits, so it is the greatest.",
         "difficulty": -0.3
       }
+    },
+    {
+      "id": "find-place",
+      "type": "image",
+      "title": "Find its place on a line",
+      "image": {
+        "src": "media/line-find-274.svg",
+        "alt": "A number line in millions from 270 to 280 in ten steps. A dot is at the fourth step, 274."
+      },
+      "body": "Where does 274,000,000 belong on a line?\n\n1. **Find the two marks around it.** It is more than 270 million and less than 280 million.\n2. **See what one step is worth.** There are 10 steps for 10 million, so each step is 1 million.\n3. **Count the steps.** 4 steps after 270 million is 274 million."
     },
     {
       "id": "try-line",

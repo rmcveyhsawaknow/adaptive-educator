@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-what-you-know",
-  "minutes": 30,
+  "minutes": 32,
   "title": "Show what you know about fractions",
-  "summary": "Twenty-one questions on naming, comparing, adding and subtracting fractions.",
+  "summary": "Twenty-three questions on naming, comparing, adding and subtracting fractions.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -25,7 +25,7 @@
       "id": "add-like",
       "title": "Same bottom numbers",
       "domains": ["math.fractions.add-like"],
-      "floor": 0.15
+      "floor": 0.12
     },
     {
       "id": "add-unlike",
@@ -438,6 +438,56 @@
           "feedback": "You took 3 twelfths away from 5 twelfths. The class cleaned both parts."
         }
       ]
+    },
+    {
+      "id": "unit-sum-fourths",
+      "type": "numeric",
+      "skills": ["math.fractions.add-like"],
+      "prompt": "You write $\\frac{9}{4}$ as a sum with only $\\frac{1}{4}$ in it. How many times do you write $\\frac{1}{4}$?",
+      "answer": 9,
+      "hints": [
+        {
+          "text": "What does the top number count?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The top number counts the fourths. There are 9 of them.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "why-ten-eighths",
+      "type": "choice",
+      "skills": ["math.fractions.add-like"],
+      "prompt": "Each strip is one whole. **Why** do $\\frac{5}{8}$ (orange) and $\\frac{5}{8}$ (blue) make $1\\frac{2}{8}$?",
+      "image": {
+        "src": "media/why-ten-eighths.svg",
+        "alt": "Two strips with 8 equal parts each. In the first one, 5 parts are orange and 3 are blue. In the second one, 2 parts are blue and 6 are empty."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "8 of the 10 eighths fill one whole strip, and 2 are left over."
+        },
+        {
+          "id": "b",
+          "text": "5 + 5 is 10, so it is 10 wholes.",
+          "feedback": "The parts are eighths, not wholes."
+        },
+        {
+          "id": "c",
+          "text": "There are 16 parts, and 10 of them are filled, so it is $\\frac{10}{16}$.",
+          "feedback": "Each strip is one whole, so the parts are eighths."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many eighths fill one whole strip?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 eighths and 5 eighths are 10 eighths. 8 of them fill a whole strip, and 2 are left.",
+      "difficulty": -0.3
     },
     {
       "id": "half-and-third",

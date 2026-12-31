@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "share-and-multiply",
-  "minutes": 32,
+  "minutes": 37,
   "title": "Show what you can do",
-  "summary": "Twenty-two questions and a task on multiplying, sharing and dividing fractions, on line plots, and on stem-and-leaf plots.",
+  "summary": "Twenty-four questions and two tasks on multiplying, sharing and dividing fractions, on line plots, and on stem-and-leaf plots.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -19,7 +19,7 @@
       "id": "line-plots",
       "title": "Line plots",
       "domains": ["math.data.line-plots"],
-      "floor": 0.12
+      "floor": 0.09
     },
     {
       "id": "as-division",
@@ -351,7 +351,8 @@
                 "value": 1
               },
               "feedback": "Every length needs its own mark, and the line goes from the shortest one to the longest one.",
-              "find": true
+              "find": true,
+              "stays": true
             },
             {
               "id": "t-stack-5",
@@ -364,7 +365,8 @@
                 "property": "placed",
                 "value": 2
               },
-              "feedback": "How many ropes in the list are 5 feet long?"
+              "feedback": "How many ropes in the list are 5 feet long?",
+              "stays": true
             },
             {
               "id": "t-stack-5-1",
@@ -377,7 +379,8 @@
                 "property": "placed",
                 "value": 3
               },
-              "feedback": "How many ropes in the list are 5 1/2 feet long?"
+              "feedback": "How many ropes in the list are 5 1/2 feet long?",
+              "stays": true
             },
             {
               "id": "t-stack-6-1",
@@ -390,7 +393,8 @@
                 "property": "placed",
                 "value": 1
               },
-              "feedback": "How many ropes in the list are 6 1/2 feet long?"
+              "feedback": "How many ropes in the list are 6 1/2 feet long?",
+              "stays": true
             }
           ]
         }
@@ -492,6 +496,245 @@
       ],
       "explanation": "There are four 4s, five 5s, two 6s and one 7. Together that is 12, as many as there are numbers in the list.",
       "difficulty": -0.5
+    },
+    {
+      "id": "check-middle",
+      "type": "numeric",
+      "skills": ["math.data.line-plots"],
+      "prompt": "9 children say how long they need to get to school. How many minutes are in the **middle** of the plot?",
+      "image": {
+        "src": "media/stem-minutes.svg",
+        "alt": "A plot called Minutes to get to school. Stem 0 has the leaves 5, 7 and 8. Stem 1 has 0, 2, 2, 5 and 6. Stem 2 has 4. The key says that 1 and 2 mean 12 minutes."
+      },
+      "answer": 12,
+      "hints": [
+        {
+          "text": "With 9 numbers in order, which one is in the middle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In order: 5, 7, 8, 10, 12, 12, 15, 16, 24. The fifth one is 12.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-choose-display",
+      "type": "choice",
+      "skills": ["math.data.line-plots"],
+      "prompt": "You have the ages of 20 people, from 12 to 58. You want to see how many are in their tens, twenties and so on, and still keep each age. What do you make?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a line plot with a mark for each half",
+          "feedback": "Ages in whole years need no halves. The line would be very long."
+        },
+        {
+          "id": "b",
+          "text": "a stem-and-leaf plot"
+        },
+        {
+          "id": "c",
+          "text": "only the sum of all ages",
+          "feedback": "Then every single age is lost."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which plot puts the numbers with the same tens in one row?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The tens are the stems, and the ones are the leaves. You see each group, and every age is still there.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-plot-eighths",
+      "type": "task",
+      "skills": ["math.data.line-plots"],
+      "prompt": "Make a line plot in eighths, with a title and a message.",
+      "explanation": "One seed is 1/2 inch, one is 5/8 inch, and four are 7/8 inch long. No seed is 3/4 inch long. A title says what was measured and in which unit.",
+      "difficulty": 0,
+      "points": 1,
+      "goal": "You measured 6 seeds, in inches: $\\frac{7}{8}$, $\\frac{1}{2}$, $\\frac{7}{8}$, $\\frac{5}{8}$, $\\frac{7}{8}$, $\\frac{7}{8}$. Make a line plot. Lay one mark for each seed on the pile for its length. Then put the best title on the chart “Title”, and on the chart “Message of the plot” put the sentence that is true. A stem-and-leaf plot next to it shows 1.6 and 2.3 inches. Put its key on the chart “Key”.",
+      "materials": [
+        {
+          "id": "seed-marks",
+          "name": "Mark",
+          "equipment": "counter",
+          "quantity": 6,
+          "values": {
+            "value": 1
+          }
+        },
+        {
+          "id": "seed-4",
+          "name": "Pile for 1/2 inch",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "seed-5",
+          "name": "Pile for 5/8 inch",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "seed-6",
+          "name": "Pile for 3/4 inch",
+          "equipment": "tray"
+        },
+        {
+          "id": "seed-7",
+          "name": "Pile for 7/8 inch",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-title",
+          "name": "Title",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-title-good",
+          "name": "How long the seeds are, in inches",
+          "equipment": "card"
+        },
+        {
+          "id": "t-title-many",
+          "name": "How many seeds each plant has",
+          "equipment": "card"
+        },
+        {
+          "id": "t-says",
+          "name": "Message of the plot",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-says-good",
+          "name": "Most of the seeds are 7/8 inch long",
+          "equipment": "card"
+        },
+        {
+          "id": "t-says-half",
+          "name": "No seed is shorter than 5/8 inch",
+          "equipment": "card"
+        },
+        {
+          "id": "t-key",
+          "name": "Key",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-key-good",
+          "name": "2 | 3 means 2.3 inches",
+          "equipment": "card"
+        },
+        {
+          "id": "t-key-23",
+          "name": "2 | 3 means 23 inches",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-plot-eighths-stage",
+          "title": "Make the plot",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-stack-4",
+              "instruction": "Lay marks on the pile for 1/2 inch: one for each seed of this length.",
+              "action": "place",
+              "target": "seed-marks",
+              "to": "seed-4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Count again how many of them are 1/2 inch long.",
+              "stays": true
+            },
+            {
+              "id": "t-stack-5",
+              "instruction": "Lay marks on the pile for 5/8 inch: one for each seed of this length.",
+              "action": "place",
+              "target": "seed-marks",
+              "to": "seed-5",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Count again how many of them are 5/8 inch long.",
+              "stays": true
+            },
+            {
+              "id": "t-stack-7",
+              "instruction": "Lay marks on the pile for 7/8 inch: one for each seed of this length.",
+              "action": "place",
+              "target": "seed-marks",
+              "to": "seed-7",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 4
+              },
+              "feedback": "Count again how many of them are 7/8 inch long.",
+              "stays": true
+            },
+            {
+              "id": "t-put-title",
+              "instruction": "Put the card with the best title on the chart “Title”.",
+              "action": "place",
+              "target": "t-title-good",
+              "to": "t-title",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The line shows lengths. So the title names the lengths and the unit.",
+              "find": true,
+              "stays": true
+            },
+            {
+              "id": "t-put-says",
+              "instruction": "Put the card with the true sentence on the chart “Message of the plot”.",
+              "action": "place",
+              "target": "t-says-good",
+              "to": "t-says",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look for the tallest pile. Is there a seed of 1/2 inch?",
+              "find": true,
+              "stays": true
+            },
+            {
+              "id": "t-put-key",
+              "instruction": "Put the right key on the chart “Key”.",
+              "action": "place",
+              "target": "t-key-good",
+              "to": "t-key",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The stem is the whole number, and the leaf is the tenth.",
+              "find": true,
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-share-cheese",

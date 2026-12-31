@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "grid-check",
-  "minutes": 33,
+  "minutes": 39,
   "title": "Show what you can do",
-  "summary": "Twenty-six questions and a task about angles, lines, shapes, symmetry and points on a grid.",
+  "summary": "Twenty-eight questions and four tasks about angles, lines, shapes, symmetry and points on a grid.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -285,6 +285,193 @@
       ],
       "explanation": "In the upper row, the numbers grow to the right. 48 is 2 marks before 50. That is dot B.",
       "difficulty": -0.2
+    },
+    {
+      "id": "check-make-angles",
+      "type": "task",
+      "skills": ["math.measurement.angles"],
+      "prompt": "Make an acute, a right and an obtuse angle.",
+      "explanation": "From one number to the next, a hand turns 30 degrees. 1 and 2 o’clock give 30 and 60 degrees, 3 o’clock gives 90, and 4 and 5 o’clock give 120 and 150.",
+      "difficulty": -0.4,
+      "points": 1,
+      "goal": "The hands of a clock are like two rays that start in the middle. There are three clocks. Set each one to a full hour from 1 to 5. The minute hand stays at the 12. The hands of clock 1 make an acute angle, the hands of clock 2 make a right angle, and the hands of clock 3 make an obtuse angle. Look closely at each clock when it is right.",
+      "materials": [
+        {
+          "id": "clock-1",
+          "name": "Clock 1",
+          "equipment": "clock",
+          "values": {
+            "start-hour": 5
+          }
+        },
+        {
+          "id": "clock-2",
+          "name": "Clock 2",
+          "equipment": "clock",
+          "values": {
+            "start-hour": 5
+          }
+        },
+        {
+          "id": "clock-3",
+          "name": "Clock 3",
+          "equipment": "clock",
+          "values": {
+            "start-hour": 2
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-make-angles-stage",
+          "title": "Set the clocks",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-acute",
+              "instruction": "Set clock 1 to a full hour with an acute angle.",
+              "action": "set",
+              "target": "clock-1",
+              "check": {
+                "type": "range",
+                "property": "hour",
+                "min": 1,
+                "max": 2
+              },
+              "feedback": "An acute angle is smaller than a right angle. At 3 o’clock, the angle is a right angle."
+            },
+            {
+              "id": "t-right",
+              "instruction": "Set clock 2 to a full hour with a right angle.",
+              "action": "set",
+              "target": "clock-2",
+              "check": {
+                "type": "range",
+                "property": "hour",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "A right angle is a quarter turn. That is 3 of the 12 numbers."
+            },
+            {
+              "id": "t-obtuse",
+              "instruction": "Set clock 3 to a full hour with an obtuse angle.",
+              "action": "set",
+              "target": "clock-3",
+              "check": {
+                "type": "range",
+                "property": "hour",
+                "min": 4,
+                "max": 5
+              },
+              "feedback": "An obtuse angle is between a right angle and a straight line."
+            },
+            {
+              "id": "t-look-1",
+              "instruction": "Look closely at clock 1 when it is right.",
+              "action": "inspect",
+              "target": "clock-1",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The angle has to be right when you look.",
+              "given": [
+                {
+                  "target": "clock-1",
+                  "check": {
+                    "type": "range",
+                    "property": "hour",
+                    "min": 1,
+                    "max": 2
+                  },
+                  "feedback": "The angle has to be right when you look."
+                },
+                {
+                  "target": "clock-1",
+                  "check": {
+                    "type": "range",
+                    "property": "minute",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "The minute hand has to point to the 12, or the angle is another one."
+                }
+              ],
+              "until": ["clock-1"],
+              "stays": true
+            },
+            {
+              "id": "t-look-2",
+              "instruction": "Look closely at clock 2 when it is right.",
+              "action": "inspect",
+              "target": "clock-2",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The angle has to be right when you look.",
+              "given": [
+                {
+                  "target": "clock-2",
+                  "check": {
+                    "type": "range",
+                    "property": "hour",
+                    "min": 3,
+                    "max": 3
+                  },
+                  "feedback": "The angle has to be right when you look."
+                },
+                {
+                  "target": "clock-2",
+                  "check": {
+                    "type": "range",
+                    "property": "minute",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "The minute hand has to point to the 12, or the angle is another one."
+                }
+              ],
+              "until": ["clock-2"],
+              "stays": true
+            },
+            {
+              "id": "t-look-3",
+              "instruction": "Look closely at clock 3 when it is right.",
+              "action": "inspect",
+              "target": "clock-3",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The angle has to be right when you look.",
+              "given": [
+                {
+                  "target": "clock-3",
+                  "check": {
+                    "type": "range",
+                    "property": "hour",
+                    "min": 4,
+                    "max": 5
+                  },
+                  "feedback": "The angle has to be right when you look."
+                },
+                {
+                  "target": "clock-3",
+                  "check": {
+                    "type": "range",
+                    "property": "minute",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "The minute hand has to point to the 12, or the angle is another one."
+                }
+              ],
+              "until": ["clock-3"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-ends",
@@ -640,7 +827,7 @@
       "explanation": "The corners match in pairs, one above the other: (1, 3) and (1, 7), (6, 1) and (6, 9). The middle between them is 5 up. So the line goes straight across at 5, through the tip.",
       "difficulty": -0.1,
       "points": 1,
-      "goal": "The dots are the corners of an arrow that points to the right: (1, 3), (1, 7), (6, 3), (6, 7), (6, 1), (6, 9) and the tip at (11, 5). Move the points A and B, so that the line through them is the line of symmetry of the arrow. A stays to the left of B.",
+      "goal": "The dots are the corners of an arrow that points to the right: (1, 3), (1, 7), (6, 3), (6, 7), (6, 1), (6, 9) and the tip at (11, 5). Move the points A and B, so that the line through them is the line of symmetry of the arrow. A stays to the left of B. Then look closely at the grid.",
       "materials": [
         {
           "id": "arrow-grid",
@@ -705,11 +892,435 @@
                 "max": 5
               },
               "feedback": "The tip at (11, 5) lies on the fold. So the line goes straight across."
+            },
+            {
+              "id": "t-look",
+              "instruction": "Look closely at the grid when A and B make the line of symmetry.",
+              "action": "inspect",
+              "target": "arrow-grid",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "A and B have to lie on the line of symmetry when you look.",
+              "given": [
+                {
+                  "target": "arrow-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 5,
+                    "max": 5
+                  },
+                  "feedback": "A and B have to lie on the line of symmetry when you look."
+                },
+                {
+                  "target": "arrow-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 5,
+                    "max": 5
+                  },
+                  "feedback": "A and B have to lie on the line of symmetry when you look."
+                },
+                {
+                  "target": "arrow-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "length",
+                    "min": 1,
+                    "max": 13
+                  },
+                  "feedback": "A and B lie on the same point, so they make no line. Move one of them across."
+                }
+              ],
+              "until": ["arrow-grid"],
+              "stays": true
             }
           ]
         }
       ],
       "hazards": []
+    },
+    {
+      "id": "check-make-lines",
+      "type": "task",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Draw a line segment and a ray.",
+      "explanation": "The dashed line is level, at a height of 2. The segment from A to B is level, too, at a height of 7. The ray starts at C on the dashed line and goes straight up through D.",
+      "difficulty": -0.1,
+      "points": 1,
+      "goal": "The grid has a level dashed line, and four points. Draw a line segment that is parallel to the dashed line: point A stays where it is, at (1, 7). Move B up or down, so that the segment from A to B is parallel to the dashed line. Then draw a ray that is perpendicular to the dashed line. It starts at point C and goes on through D. Move C up or down onto the dashed line, and move D across. D stays above C. Look closely at the grid when both are right.",
+      "materials": [
+        {
+          "id": "line-grid",
+          "name": "Grid with a dashed line",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 12,
+            "y-from": 0,
+            "y-to": 10,
+            "points": 4,
+            "given-slope": 0,
+            "given-start": 2,
+            "start-x1": 1,
+            "start-y1": 7,
+            "start-x2": 6,
+            "start-y2": 4,
+            "start-x3": 9,
+            "start-y3": 5,
+            "start-x4": 11,
+            "start-y4": 8
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-make-lines-stage",
+          "title": "Draw them",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-segment",
+              "instruction": "Move B, so that the segment from A to B is parallel to the dashed line.",
+              "action": "set",
+              "target": "line-grid",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 7,
+                "max": 7
+              },
+              "feedback": "Parallel lines are the same distance apart everywhere. A is 7 up, so B has to be 7 up, too."
+            },
+            {
+              "id": "t-ray-start",
+              "instruction": "Move C, the start of the ray, onto the dashed line.",
+              "action": "set",
+              "target": "line-grid",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "The dashed line is 2 up."
+            },
+            {
+              "id": "t-ray-through",
+              "instruction": "Move D, so that the ray from C through D is perpendicular to the dashed line.",
+              "action": "set",
+              "target": "line-grid",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 9,
+                "max": 9
+              },
+              "feedback": "The ray has to go straight up from C. C is 9 across."
+            },
+            {
+              "id": "t-look-lines",
+              "instruction": "Look closely at the grid when the segment and the ray are right.",
+              "action": "inspect",
+              "target": "line-grid",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The segment and the ray have to be right when you look.",
+              "given": [
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "Point A should be at (1, 7). Put it back."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 7,
+                    "max": 7
+                  },
+                  "feedback": "Point A should be at (1, 7). Put it back."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 2,
+                    "max": 12
+                  },
+                  "feedback": "B lies on A now, so there is no segment. Move B across."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 7,
+                    "max": 7
+                  },
+                  "feedback": "The segment and the ray have to be right when you look."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 9,
+                    "max": 9
+                  },
+                  "feedback": "C should be 9 across. Put it back."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "The segment and the ray have to be right when you look."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x4",
+                    "min": 9,
+                    "max": 9
+                  },
+                  "feedback": "The segment and the ray have to be right when you look."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y4",
+                    "min": 3,
+                    "max": 10
+                  },
+                  "feedback": "D has to be above C."
+                }
+              ],
+              "until": ["line-grid"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-make-triangle",
+      "type": "task",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Make a triangle that fits its names.",
+      "explanation": "With C at (2, 8), the sides from A go straight across and straight up, so they make a right angle. Both are 6 long. So the triangle is right and isosceles.",
+      "difficulty": 0,
+      "points": 1,
+      "goal": "The grid has a triangle. Corner A is at (2, 2), and corner B is at (8, 2). Leave them there. Move corner C, so that the triangle has a right angle at A, and the sides from A to B and from A to C are equal. C is higher than A. Look closely at the triangle when it is right.",
+      "materials": [
+        {
+          "id": "triangle-grid",
+          "name": "Grid with a triangle",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 12,
+            "y-from": 0,
+            "y-to": 10,
+            "points": 3,
+            "join": 2,
+            "start-x1": 2,
+            "start-y1": 2,
+            "start-x2": 8,
+            "start-y2": 2,
+            "start-x3": 5,
+            "start-y3": 6
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-make-triangle-stage",
+          "title": "Move corner C",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-c-across",
+              "instruction": "Move C across, so that the angle at A is a right angle.",
+              "action": "set",
+              "target": "triangle-grid",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "For a right angle at A, corner C has to be right above A."
+            },
+            {
+              "id": "t-c-up",
+              "instruction": "Move C up, so that the sides from A to B and from A to C are equal.",
+              "action": "set",
+              "target": "triangle-grid",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 8,
+                "max": 8
+              },
+              "feedback": "The side from A to B is 6 long. So C has to be 6 above A."
+            },
+            {
+              "id": "t-look-triangle",
+              "instruction": "Look closely at the triangle when it is right.",
+              "action": "inspect",
+              "target": "triangle-grid",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The triangle has to be right when you look.",
+              "given": [
+                {
+                  "target": "triangle-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "Point A should be at (2, 2). Put it back."
+                },
+                {
+                  "target": "triangle-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "Point A should be at (2, 2). Put it back."
+                },
+                {
+                  "target": "triangle-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 8,
+                    "max": 8
+                  },
+                  "feedback": "Point B should be at (8, 2). Put it back."
+                },
+                {
+                  "target": "triangle-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "Point B should be at (8, 2). Put it back."
+                },
+                {
+                  "target": "triangle-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "The triangle has to be right when you look."
+                },
+                {
+                  "target": "triangle-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 8,
+                    "max": 8
+                  },
+                  "feedback": "The triangle has to be right when you look."
+                }
+              ],
+              "until": ["triangle-grid"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-obtuse-scalene",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "A triangle has angles of 20, 45 and 115 degrees. Its sides are all different. What is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "obtuse and scalene"
+        },
+        {
+          "id": "b",
+          "text": "acute and scalene",
+          "feedback": "One angle is larger than 90 degrees."
+        },
+        {
+          "id": "c",
+          "text": "obtuse and isosceles",
+          "feedback": "No two sides are equal."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look at the largest angle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "115 degrees is more than 90, so it is obtuse. All sides are different, so it is scalene.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-equiangular",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "A triangle is **equiangular**. What do you know about it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One angle has 90 degrees.",
+          "feedback": "Then the others would be smaller, and not equal."
+        },
+        {
+          "id": "b",
+          "text": "All its sides are different.",
+          "feedback": "Equal angles go with equal sides."
+        },
+        {
+          "id": "c",
+          "text": "All its angles have 60 degrees."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does “equi” tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All three angles are equal. Together they have 180 degrees, so each one has 60. It is an acute triangle.",
+      "difficulty": -0.4
     },
     {
       "id": "check-find",

@@ -5,7 +5,7 @@
   "summary": "Count a list in a table, and sort it into stems and leaves.",
   "skills": ["math.data.line-plots"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "steps": [
     {
       "id": "recall",
@@ -84,6 +84,47 @@
       }
     },
     {
+      "id": "try-whole-table",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "pets-table",
+        "type": "match",
+        "skills": ["math.data.line-plots"],
+        "prompt": "Children tell how many pets they have: 1, 0, 2, 1, 1, 3, 0, 1, 2, 1, 0. Make a frequency table. Match each number of pets with how often it comes up.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "0 pets",
+            "right": "3 times"
+          },
+          {
+            "id": "p2",
+            "left": "1 pet",
+            "right": "5 times"
+          },
+          {
+            "id": "p3",
+            "left": "2 pets",
+            "right": "2 times"
+          },
+          {
+            "id": "p4",
+            "left": "3 pets",
+            "right": "1 time"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Go through the list, and cross out each number that you have counted.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0 comes up 3 times, 1 comes up 5 times, 2 comes up 2 times, and 3 comes up once. Together that is 11, as many as in the list.",
+        "difficulty": -0.6
+      }
+    },
+    {
       "id": "stems",
       "type": "image",
       "title": "Stems and leaves",
@@ -103,6 +144,40 @@
         "There are 7 jumps. The one in the middle is the fourth: 41 inches."
       ],
       "answer": "You see the middle and the ends at once, and you still have every number."
+    },
+    {
+      "id": "try-middle",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "middle-pages",
+        "type": "numeric",
+        "skills": ["math.data.line-plots"],
+        "prompt": "9 children counted the pages that they read. How many pages are in the **middle** of the plot?",
+        "image": {
+          "src": "media/stem-pages.svg",
+          "alt": "A plot called Pages read this week. Stem 1 has the leaves 5 and 8. Stem 2 has 1, 3, 4 and 7. Stem 3 has 0, 3 and 6. The key says that 2 and 1 mean 21 pages."
+        },
+        "answer": 24,
+        "hints": [
+          {
+            "text": "With 9 numbers in order, the middle is the fifth one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In order: 15, 18, 21, 23, 24, 27, 30, 33, 36. The fifth one is 24. 4 numbers are less, and 4 are more.",
+        "difficulty": -0.4,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "That is only the leaf. Read the stem, too."
+          },
+          {
+            "answer": 23,
+            "feedback": "That is the fourth number. Count again from the start."
+          }
+        ]
+      }
     },
     {
       "id": "try-make",
@@ -253,7 +328,7 @@
           {
             "id": "a",
             "text": "a stem-and-leaf plot",
-            "feedback": "It needs a last digit for the leaves. Halves of an inch do not have one."
+            "feedback": "It could show them, with 3.5 for $3\\frac{1}{2}$. But it has no line, so you do not see how the lengths lie on a ruler."
           },
           {
             "id": "b",
@@ -291,7 +366,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: what to do when things do not share out evenly."
+      "body": "Next, in the lab, you make a plot with a title, a key and a message. Then you find out what to do when things do not share out evenly."
     }
   ]
 }

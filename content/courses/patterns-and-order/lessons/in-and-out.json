@@ -5,7 +5,7 @@
   "summary": "Use a table to find any number of a pattern, without all the numbers before it.",
   "skills": ["math.operations.patterns"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -69,6 +69,77 @@
         "At place 10: 10 + 6 = 16."
       ],
       "answer": "16 is at place 10."
+    },
+    {
+      "id": "try-make",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ages-table",
+        "type": "match",
+        "skills": ["math.operations.patterns"],
+        "prompt": "Rosa is 6 years older than Ben. Ben’s age goes in, and Rosa’s age comes out. Make the table: match each age that goes in with the age that comes out.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Ben is 1",
+            "right": "7"
+          },
+          {
+            "id": "p2",
+            "left": "Ben is 4",
+            "right": "10"
+          },
+          {
+            "id": "p3",
+            "left": "Ben is 9",
+            "right": "15"
+          },
+          {
+            "id": "p4",
+            "left": "Ben is 12",
+            "right": "18"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Rosa is always 6 years older. What do you do with each number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rule is the same in each row: add 6. So 1 gives 7, 4 gives 10, 9 gives 15 and 12 gives 18.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-rule-place",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "place-8-times-7",
+        "type": "numeric",
+        "skills": ["math.operations.patterns"],
+        "prompt": "The number is always the place times 7. Which number is at place 8?",
+        "answer": 56,
+        "hints": [
+          {
+            "text": "Put 8 in the place of p in p × 7.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 × 7 = 56.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "You added. The rule says times 7."
+          },
+          {
+            "answer": 63,
+            "feedback": "That is place 9."
+          }
+        ]
+      }
     },
     {
       "id": "try-table",

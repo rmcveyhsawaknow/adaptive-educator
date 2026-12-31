@@ -5,7 +5,7 @@
   "summary": "Read and write numbers up to a million, and say what each digit is worth.",
   "skills": ["math.place-value.large-numbers"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -113,6 +113,36 @@
         "Check with the expanded form: 70,000 + 50 + 2."
       ],
       "answer": "It is 70,052. The zeros hold the empty places open."
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "expanded-missing",
+        "type": "numeric",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "What number goes in the box? 507,280 = 500,000 + □ + 200 + 80",
+        "answer": 7000,
+        "hints": [
+          {
+            "text": "Which digit of 507,280 is not in the sum yet? What is it worth?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The 7 is in the thousands place, so it is worth 7,000. The two zeros add nothing.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 700,
+            "feedback": "Count the places again. The 7 stands left of the comma."
+          },
+          {
+            "answer": 70000,
+            "feedback": "The ten thousands place has a 0. The 7 is one place further right."
+          }
+        ]
+      }
     },
     {
       "id": "try-write",

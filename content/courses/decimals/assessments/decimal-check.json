@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "decimal-check",
-  "minutes": 27,
+  "minutes": 33,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about reading, showing, comparing, adding, multiplying and dividing decimals.",
+  "summary": "Twenty-eight questions and a task about whole numbers in columns, and about reading, showing, comparing, adding, multiplying and dividing decimals.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -13,7 +13,7 @@
       "id": "decimal-fractions",
       "title": "Tenths and hundredths",
       "domains": ["math.fractions.decimal-fractions"],
-      "floor": 0.12
+      "floor": 0.09
     },
     {
       "id": "decimals-read",
@@ -26,6 +26,12 @@
       "title": "Work with decimals",
       "domains": ["math.place-value.decimals-operate"],
       "floor": 0.12
+    },
+    {
+      "id": "whole-numbers",
+      "title": "Whole numbers in columns",
+      "domains": ["math.place-value.add-sub-large"],
+      "floor": 0.25
     }
   ],
   "items": [
@@ -289,6 +295,95 @@
       ],
       "explanation": "0.25 is 25 hundredths. That is 25 of 100 small squares, or 2 dimes and 5 pennies.",
       "difficulty": -0.2
+    },
+    {
+      "id": "check-far-fraction",
+      "type": "numeric",
+      "skills": ["math.fractions.decimal-fractions"],
+      "prompt": "Look at the dot. How far is it from 0? Type a fraction.",
+      "image": {
+        "src": "media/line-nine-tenths.svg",
+        "alt": "A number line from 0 to 1 with ten equal steps. A dot is at the ninth step after 0."
+      },
+      "answer": "9/10",
+      "hints": [
+        {
+          "text": "How many equal steps are there from 0 to 1?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 10 steps, so each one is $\\frac{1}{10}$. The dot is 9 steps from 0.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "check-set-far",
+      "type": "task",
+      "skills": ["math.fractions.decimal-fractions"],
+      "prompt": "Set a fraction and a decimal on a line.",
+      "explanation": "$\\frac{29}{100}$ is 2 tenths and 9 hundredths, so it is at 0.29. 5.62 is 6 tenths and 2 hundredths after 5.",
+      "difficulty": -0.3,
+      "points": 1,
+      "goal": "There are two number lines, and each has 100 small steps. On line P, from 0 to 1, set the red marker as far from 0 as $\\frac{29}{100}$. On line Q, from 5 to 6, set the marker to the decimal 5.62.",
+      "materials": [
+        {
+          "id": "line-p",
+          "name": "Line P",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 1,
+            "step": 0.01,
+            "label-every": 0.1
+          }
+        },
+        {
+          "id": "line-q",
+          "name": "Line Q",
+          "equipment": "number-line",
+          "values": {
+            "from": 5,
+            "to": 6,
+            "step": 0.01,
+            "label-every": 0.1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-set-far-stage",
+          "title": "Set the markers",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "set-p",
+              "instruction": "Set the marker of line P as far from 0 as $\\frac{29}{100}$.",
+              "action": "set",
+              "target": "line-p",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 0.2899,
+                "max": 0.2901
+              },
+              "feedback": "Each small step is $\\frac{1}{100}$. 29 hundredths are 2 tenths and 9 hundredths."
+            },
+            {
+              "id": "set-q",
+              "instruction": "Set the marker of line Q to 5.62.",
+              "action": "set",
+              "target": "line-q",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 5.6199,
+                "max": 5.6201
+              },
+              "feedback": "5.62 lies between 5.6 and 5.7. Each small step is 0.01."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-expanded",
@@ -735,6 +830,51 @@
       ],
       "explanation": "6 tenths of 2 tenths are 12 hundredths. And a part of 0.2 must be less than 0.2.",
       "difficulty": 0.3
+    },
+    {
+      "id": "check-whole-add",
+      "type": "numeric",
+      "skills": ["math.place-value.add-sub-large"],
+      "prompt": "A stadium sells 47,836 tickets on Friday and 9,587 on Saturday. How many is that in all?",
+      "answer": 57423,
+      "hints": [
+        {
+          "text": "Put ones under ones.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "47,836 + 9,587 = 57,423.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-whole-minus",
+      "type": "numeric",
+      "skills": ["math.place-value.add-sub-large"],
+      "prompt": "What is 30,405 − 12,768?",
+      "answer": 17637,
+      "hints": [
+        {
+          "text": "Check by adding back.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30,405 − 12,768 = 17,637, because 17,637 + 12,768 = 30,405.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-whole-story",
+      "type": "numeric",
+      "skills": ["math.place-value.add-sub-large"],
+      "prompt": "A farm has 25,000 kg of corn. It sells 8,475 kg and then 6,950 kg. How many kilograms are left?",
+      "answer": 9575,
+      "hints": [
+        {
+          "text": "What does the farm sell in all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8,475 + 6,950 = 15,425. 25,000 − 15,425 = 9,575.",
+      "difficulty": -0.1
     }
   ]
 }
