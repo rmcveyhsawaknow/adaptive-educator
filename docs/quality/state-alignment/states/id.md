@@ -8,26 +8,30 @@ Department of education: [Idaho Department of Education](https://www.sde.idaho.g
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today                               | With all courses                    |
-| -------------- | ------------------ | ----------------------------------- | ----------------------------------- |
-| Math           | K-2                | 48 + 34 of 112, and 9 with a helper | 48 + 34 of 112, and 9 with a helper |
-| Math           | 3-5                | 114 + 46 of 175                     | 114 + 46 of 175                     |
-| Math           | 6-8                | 74 + 55 of 153                      | 74 + 55 of 153                      |
-| Math           | 9-12               | 55 + 117 of 214                     | 55 + 117 of 214                     |
-| English        | K-2                | 38 + 87 of 198                      | 38 + 87 of 198                      |
-| English        | 3-5                | 43 + 102 of 174                     | 43 + 102 of 174                     |
-| English        | 6-8                | 40 + 62 of 165                      | 40 + 62 of 165                      |
-| English        | 9-12               | 31 + 44 of 111                      | 31 + 44 of 111                      |
-| Science        | K-2                | 8 + 21 of 31                        | 8 + 21 of 31                        |
-| Science        | 3-5                | 23 + 19 of 42                       | 23 + 19 of 42                       |
-| Science        | 6-8                | 23 + 31 of 54                       | 23 + 31 of 54                       |
-| Science        | 9-12               | 32 + 36 of 71                       | 32 + 36 of 71                       |
-| Social studies | K-2                | 14 + 18 of 70                       | 14 + 18 of 70                       |
-| Social studies | 3-5                | 6 + 39 of 122                       | 6 + 39 of 122                       |
-| Social studies | 9-12               | 2 + 38 of 83                        | 2 + 38 of 83                        |
-| Social studies | More than one band | 5 + 35 of 159                       | 5 + 35 of 159                       |
+| Subject        | Grades             | Today                                | With all courses                     |
+| -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
+| Math           | K-2                | 48 + 34 of 112, and 9 with a helper  | 48 + 34 of 112, and 9 with a helper  |
+| Math           | 3-5                | 114 + 46 of 175                      | 114 + 46 of 175                      |
+| Math           | 6-8                | 98 + 31 of 153                       | 98 + 31 of 153                       |
+| Math           | 9-12               | 56 + 116 of 214                      | 56 + 116 of 214                      |
+| English        | K-2                | 41 + 83 of 198, and 1 with a helper  | 41 + 83 of 198, and 1 with a helper  |
+| English        | 3-5                | 82 + 47 of 174, and 20 with a helper | 82 + 47 of 174, and 20 with a helper |
+| English        | 6-8                | 52 + 43 of 165, and 9 with a helper  | 52 + 43 of 165, and 9 with a helper  |
+| English        | 9-12               | 32 + 43 of 111                       | 32 + 43 of 111                       |
+| Science        | K-2                | 8 + 21 of 31                         | 8 + 21 of 31                         |
+| Science        | 3-5                | 23 + 19 of 42                        | 23 + 19 of 42                        |
+| Science        | 6-8                | 23 + 31 of 54                        | 23 + 31 of 54                        |
+| Science        | 9-12               | 32 + 36 of 71                        | 32 + 36 of 71                        |
+| Social studies | K-2                | 14 + 18 of 70                        | 14 + 18 of 70                        |
+| Social studies | 3-5                | 6 + 39 of 122                        | 6 + 39 of 122                        |
+| Social studies | 9-12               | 2 + 38 of 83                         | 2 + 38 of 83                         |
+| Social studies | More than one band | 5 + 35 of 159                        | 5 + 35 of 159                        |
+| Computing      | K-2                | 4 + 11 of 31                         | 4 + 11 of 31                         |
+| Computing      | 3-5                | 2 + 20 of 32                         | 2 + 20 of 32                         |
+| Computing      | 6-8                | 5 + 22 of 44                         | 5 + 22 of 44                         |
+| Computing      | 9-12               | 3 + 31 of 52                         | 3 + 31 of 52                         |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 22 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 22 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.
 
 ## Standards
 

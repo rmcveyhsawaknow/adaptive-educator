@@ -5,7 +5,7 @@
   "summary": "Show that two figures match by naming the moves.",
   "skills": ["math.geometry.congruence"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 16,
   "place": {
     "bay": "desk"
   },
@@ -76,11 +76,120 @@
       "body": "You could also flip A across both axes, one after the other. There is often more than one way. One is enough."
     },
     {
+      "id": "try-decide",
+      "type": "check",
+      "title": "Decide with moves",
+      "item": {
+        "id": "decide-moves",
+        "type": "choice",
+        "skills": ["math.geometry.congruence"],
+        "prompt": "Triangle S has the corners (0, 0), (4, 0), (0, 2). Triangle T has the corners (0, −3), (−4, −3), (0, −1), in the same order. Are they congruent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No, because T lies on the other side",
+            "feedback": "A flip can bring it there."
+          },
+          {
+            "id": "b",
+            "text": "Yes: flip S across the y-axis, then slide it 3 down."
+          },
+          {
+            "id": "c",
+            "text": "Yes: turn S halfway around (0, 0), then slide it 3 down.",
+            "feedback": "Then (0, 2) would land on (0, −5)."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Follow each corner. What happens to its first number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The flip gives (0, 0), (−4, 0), (0, 2). The slide gives (0, −3), (−4, −3), (0, −1). So moves carry S exactly onto T.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-no",
+      "type": "check",
+      "title": "Or no moves at all?",
+      "item": {
+        "id": "decide-no",
+        "type": "choice",
+        "skills": ["math.geometry.congruence"],
+        "prompt": "Triangle S has the corners (0, 0), (3, 0), (0, 4). Triangle T has (1, 1), (1, 4), (6, 1). Are they congruent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, both have a right angle.",
+            "feedback": "Compare the two sides at the right angle."
+          },
+          {
+            "id": "b",
+            "text": "Yes, a quarter turn and a slide do it.",
+            "feedback": "Then a side of 4 would lie on a side of 5."
+          },
+          {
+            "id": "c",
+            "text": "No, the legs do not match."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which lengths would have to match?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Slides, turns and flips keep every length. S has the legs 3 and 4, and T has 3 and 5. So no moves can do it.",
+        "difficulty": 2.0
+      }
+    },
+    {
       "id": "names",
       "type": "text",
       "title": "The order of the letters",
       "body": "We write $\\triangle ABC \\cong  \\triangle DEF$. The **order** of the letters matters. A goes to D, B to E, and C to F. So AB = DE, BC = EF and AC = DF, and the angles at A and D are equal.\n\nIt works the other way, too. If all three pairs of sides and all three pairs of angles are equal, then moves can carry one triangle onto the other.",
       "sources": ["im-g-2-2", "im-g-2-3"]
+    },
+    {
+      "id": "try-enough",
+      "type": "check",
+      "title": "Why equal parts are enough",
+      "item": {
+        "id": "parts-proof",
+        "type": "order",
+        "skills": ["math.geometry.congruence"],
+        "prompt": "In the triangles ABC and DEF, all matching sides and angles are equal. Put the steps in order. They show that moves carry ABC onto DEF.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Slide ABC until A lies on D."
+          },
+          {
+            "id": "b",
+            "text": "Turn it around D until AB lies along DE. AB = DE, so B lies on E."
+          },
+          {
+            "id": "c",
+            "text": "If C is on the other side of DE, flip it across DE."
+          },
+          {
+            "id": "d",
+            "text": "The angles at A and D are equal, so AC lies along DF. AC = DF, so C lies on F."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First one corner, then one side, then the third corner.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each step brings one more corner to its place, and equal parts are the reason. So equal parts are enough for congruent, and congruent gives equal parts.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "try-same",
@@ -151,7 +260,7 @@
           "options": [
             {
               "id": "a",
-              "text": "A quarter turn against the clock around (0, 0), then 5 to the right"
+              "text": "A quarter turn counterclockwise around (0, 0), then 5 to the right"
             },
             {
               "id": "b",
@@ -188,7 +297,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "To compare two triangles, do you really have to check three sides and three angles? Next, you see that three facts are enough."
+      "body": "In the lab that comes next, you move tiles yourself. After it, you see that three facts are enough to compare two triangles."
     }
   ]
 }

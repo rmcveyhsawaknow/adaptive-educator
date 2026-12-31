@@ -12,11 +12,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2    | 61 + 71 of 169, and 14 with a helper | 61 + 71 of 169, and 14 with a helper |
 | Math           | 3-5    | 92 + 60 of 174                       | 92 + 60 of 174                       |
-| Math           | 6-8    | 102 + 106 of 234                     | 102 + 106 of 234                     |
-| Math           | 9-12   | 51 + 202 of 379                      | 51 + 202 of 379                      |
-| English        | K-2    | 40 + 75 of 186                       | 40 + 75 of 186                       |
-| English        | 3-5    | 45 + 143 of 215                      | 45 + 143 of 215                      |
-| English        | 6-8    | 76 + 71 of 196                       | 76 + 71 of 196                       |
+| Math           | 6-8    | 141 + 67 of 234                      | 141 + 67 of 234                      |
+| Math           | 9-12   | 52 + 201 of 379                      | 52 + 201 of 379                      |
+| English        | K-2    | 41 + 70 of 186, and 4 with a helper  | 41 + 70 of 186, and 4 with a helper  |
+| English        | 3-5    | 83 + 34 of 215, and 72 with a helper | 83 + 34 of 215, and 72 with a helper |
+| English        | 6-8    | 90 + 26 of 196, and 32 with a helper | 90 + 26 of 196, and 32 with a helper |
 | English        | 9-12   | 37 + 49 of 131                       | 37 + 49 of 131                       |
 | Science        | K-2    | 1 + 37 of 49                         | 1 + 37 of 49                         |
 | Science        | 3-5    | 10 + 54 of 77                        | 10 + 54 of 77                        |

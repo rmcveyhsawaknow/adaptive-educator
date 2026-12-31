@@ -3,9 +3,9 @@
   "id": "what-the-rule-tells",
   "title": "What the rule tells you",
   "summary": "Read the percent out of an exponential rule, and write it in a new form.",
-  "skills": ["math.functions.compare"],
+  "skills": ["math.functions.compare", "math.functions.equal-steps"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -185,6 +185,42 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-new-step",
+      "type": "check",
+      "title": "Another time step",
+      "item": {
+        "id": "month-to-year",
+        "type": "choice",
+        "skills": ["math.functions.equal-steps"],
+        "prompt": "A debt of \\$200 grows by 1.5% each month. With t in **years**, it is $200 \\cdot 1.015^{12t}$. Which rule shows the growth in one year?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$200 \\cdot 1.18^t$",
+            "feedback": "12 × 1.5% is 18%. But each month also adds 1.5% of what came before."
+          },
+          {
+            "id": "b",
+            "text": "about $200 \\cdot 1.196^t$"
+          },
+          {
+            "id": "c",
+            "text": "about $200 \\cdot 12.18^t$",
+            "feedback": "That is 12 × 1.015. The 12 is an exponent here."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Work out $1.015^{12}$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1.015^{12t} = (1.015^{12})^t$, and $1.015^{12}$ is about 1.196. So the debt grows by about 19.6% a year.",
+        "difficulty": 1.7
+      }
     },
     {
       "id": "why",

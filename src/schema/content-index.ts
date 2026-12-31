@@ -128,8 +128,8 @@ export interface AlignmentReport {
   programs: number
   /** All compared courses, with the few that are not published. `codes` counts the standards they name, and `full` those taught, practiced and tested. */
   groups: { name: string; courses: number; full: number; codes: number }[]
-  /** Percent of the codes that are covered in the state in the middle. */
-  middle: { subject: StateSubject; full: number; part: number }[]
+  /** Percent of the codes that are covered in the state in the middle. `helper` needs a task that a helper checks. */
+  middle: { subject: StateSubject; full: number; helper: number; part: number }[]
   /** The counts stand in the order of `middle`. Null when a state could not be compared. */
   states: { id: StateCode; counts: (StandardsCount | null)[] }[]
 }

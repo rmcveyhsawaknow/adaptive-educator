@@ -5,7 +5,7 @@
   "summary": "Prove facts about parallelograms, and use them to check a right angle.",
   "skills": ["math.geometry.parallelograms"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 20,
   "place": {
     "bay": "desk"
   },
@@ -83,6 +83,43 @@
       "answer": "Opposite sides are equal. The angles at B and D match as well, so opposite angles are equal, too."
     },
     {
+      "id": "try-proof",
+      "type": "check",
+      "title": "Build the proof",
+      "item": {
+        "id": "opposite-proof",
+        "type": "order",
+        "skills": ["math.geometry.parallelograms"],
+        "prompt": "KLMN is a parallelogram. Prove that KL = MN. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Draw the diagonal KM. It belongs to both triangles, KLM and MNK."
+          },
+          {
+            "id": "b",
+            "text": "KL is parallel to MN, and LM is parallel to NK. So two pairs of angles at KM are equal."
+          },
+          {
+            "id": "c",
+            "text": "So the triangles KLM and MNK are congruent, by ASA."
+          },
+          {
+            "id": "d",
+            "text": "KL and MN are matching sides. So they are equal."
+          }
+        ],
+        "hints": [
+          {
+            "text": "You need two triangles that hold KL and MN.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The parallel sides give the angles, the shared side gives the length. Then ASA gives all the rest.",
+        "difficulty": 2.0
+      }
+    },
+    {
       "id": "halves",
       "type": "example",
       "title": "The next fact",
@@ -99,6 +136,91 @@
       "type": "text",
       "title": "Back to the frame",
       "body": "Two facts help in practice.\n\n- If opposite sides of a four-sided shape are equal, it **is** a parallelogram.\n\n- If the diagonals of a parallelogram are equal, it **is** a rectangle.\n\nThe second one again uses triangles. With equal diagonals, ABC and BAD agree in three sides (SSS). So the angles at A and B are equal. Together they are 180°, so each is 90°. That is what the carpenter in Oslo knows."
+    },
+    {
+      "id": "converse-proof",
+      "type": "example",
+      "title": "Why the first fact holds",
+      "problem": "In a shape ABCD, AB = CD and BC = DA. Prove that it is a parallelogram.",
+      "work": [
+        "Draw AC. The triangles ABC and CDA have three pairs of equal sides: AC is in both.",
+        "By SSS, they are congruent. So the angles BAC and DCA are equal, and so are BCA and DAC.",
+        "These are angles between two lines, on opposite sides of AC. When they are equal, the lines are parallel."
+      ],
+      "answer": "So AB is parallel to DC, and BC is parallel to AD. That is what the word parallelogram means.",
+      "sources": ["im-g-2-12"]
+    },
+    {
+      "id": "try-converse",
+      "type": "check",
+      "title": "Which way around?",
+      "item": {
+        "id": "converse-which",
+        "type": "choice",
+        "skills": ["math.geometry.parallelograms"],
+        "prompt": "You know that both pairs of opposite sides are **equal**. You want to show that they are **parallel**. Which rule makes the two triangles congruent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ASA, with the angles between the parallel sides",
+            "feedback": "You do not know yet that they are parallel."
+          },
+          {
+            "id": "b",
+            "text": "SSS, with the diagonal as the third side"
+          },
+          {
+            "id": "c",
+            "text": "AA, because the angles match",
+            "feedback": "AA gives only the same shape. And you know no angles yet."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is given here: sides or angles?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two pairs of sides are given, and the diagonal is the third pair. SSS gives equal angles, and they show that the sides are parallel.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-rectangle",
+      "type": "check",
+      "title": "Equal diagonals",
+      "item": {
+        "id": "rectangle-reason",
+        "type": "choice",
+        "skills": ["math.geometry.parallelograms"],
+        "prompt": "ABCD is a parallelogram with AC = BD. Then ABC and BAD are congruent by SSS. Why is the angle at A a right angle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because the diagonals of every parallelogram cross at a right angle",
+            "feedback": "In a long rectangle, they do not."
+          },
+          {
+            "id": "b",
+            "text": "Because all four sides are equal",
+            "feedback": "That was not given."
+          },
+          {
+            "id": "c",
+            "text": "Because the angles at A and B are equal and make 180° together"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do you know about two neighbor angles of a parallelogram?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Neighbor angles make 180°. If they are equal, each is 90°.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "try-para",

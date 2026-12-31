@@ -8,26 +8,29 @@ Department of education: [Texas Education Agency](https://tea.texas.gov/), check
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                               | With all courses                    |
-| -------------- | ------ | ----------------------------------- | ----------------------------------- |
-| Math           | K-2    | 20 + 71 of 134, and 6 with a helper | 20 + 71 of 134, and 6 with a helper |
-| Math           | 3-5    | 82 + 48 of 150, and 3 with a helper | 82 + 48 of 150, and 3 with a helper |
-| Math           | 6-8    | 76 + 184 of 353                     | 76 + 184 of 353                     |
-| Math           | 9-12   | 34 + 205 of 444                     | 34 + 205 of 444                     |
-| English        | K-2    | 19 + 150 of 274                     | 19 + 150 of 274                     |
-| English        | 3-5    | 31 + 194 of 279                     | 31 + 194 of 279                     |
-| English        | 6-8    | 27 + 161 of 325                     | 27 + 161 of 325                     |
-| English        | 9-12   | 64 + 337 of 811                     | 64 + 337 of 811                     |
-| Science        | K-2    | 3 + 69 of 166                       | 3 + 69 of 166                       |
-| Science        | 3-5    | 4 + 87 of 169                       | 4 + 87 of 169                       |
-| Science        | 6-8    | 9 + 79 of 193                       | 9 + 79 of 193                       |
-| Science        | 9-12   | 16 + 190 of 568                     | 16 + 190 of 568                     |
-| Social studies | K-2    | 19 + 46 of 133                      | 19 + 46 of 133                      |
-| Social studies | 3-5    | 16 + 84 of 198                      | 16 + 84 of 198                      |
-| Social studies | 6-8    | 11 + 121 of 240                     | 11 + 121 of 240                     |
-| Social studies | 9-12   | 2 + 192 of 957                      | 2 + 192 of 957                      |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 20 + 71 of 134, and 6 with a helper   | 20 + 71 of 134, and 6 with a helper   |
+| Math           | 3-5    | 82 + 48 of 150, and 3 with a helper   | 82 + 48 of 150, and 3 with a helper   |
+| Math           | 6-8    | 116 + 149 of 353                      | 116 + 149 of 353                      |
+| Math           | 9-12   | 34 + 205 of 444                       | 34 + 205 of 444                       |
+| English        | K-2    | 22 + 144 of 274, and 3 with a helper  | 22 + 144 of 274, and 3 with a helper  |
+| English        | 3-5    | 62 + 142 of 279, and 24 with a helper | 62 + 142 of 279, and 24 with a helper |
+| English        | 6-8    | 36 + 141 of 325, and 15 with a helper | 36 + 141 of 325, and 15 with a helper |
+| English        | 9-12   | 64 + 337 of 811                       | 64 + 337 of 811                       |
+| Science        | K-2    | 3 + 69 of 166                         | 3 + 69 of 166                         |
+| Science        | 3-5    | 4 + 87 of 169                         | 4 + 87 of 169                         |
+| Science        | 6-8    | 9 + 79 of 193                         | 9 + 79 of 193                         |
+| Science        | 9-12   | 16 + 190 of 568                       | 16 + 190 of 568                       |
+| Social studies | K-2    | 19 + 46 of 133                        | 19 + 46 of 133                        |
+| Social studies | 3-5    | 16 + 82 of 198, and 2 with a helper   | 16 + 82 of 198, and 2 with a helper   |
+| Social studies | 6-8    | 11 + 121 of 240                       | 11 + 121 of 240                       |
+| Social studies | 9-12   | 2 + 192 of 957                        | 2 + 192 of 957                        |
+| Computing      | K-2    | 4 + 26 of 61                          | 4 + 26 of 61                          |
+| Computing      | 3-5    | 3 + 48 of 88                          | 3 + 48 of 88                          |
+| Computing      | 6-8    | 9 + 48 of 110                         | 9 + 48 of 110                         |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 115 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 115 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
 
 ## Standards
 

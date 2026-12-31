@@ -1,0 +1,380 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "say-why",
+  "minutes": 20,
+  "title": "Say why",
+  "summary": "Twelve tasks: put proofs in order, find reasons, and find an angle from two sides.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-interior",
+      "type": "order",
+      "skills": ["math.geometry.proofs"],
+      "prompt": "Two parallel lines are cut by a third line. Prove that two alternate interior angles, r and t, are equal. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Let s be the angle across from r at the same crossing."
+        },
+        {
+          "id": "b",
+          "text": "r = s, because they are vertical angles."
+        },
+        {
+          "id": "c",
+          "text": "s = t, because they are corresponding angles at parallel lines."
+        },
+        {
+          "id": "d",
+          "text": "So r = t."
+        }
+      ],
+      "hints": [
+        {
+          "text": "You need an angle that links the two crossings.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The angle s links both: it is equal to r at one crossing, and to t at the other one.",
+      "difficulty": 2
+    },
+    {
+      "id": "t-vertical",
+      "type": "choice",
+      "skills": ["math.geometry.proofs"],
+      "prompt": "In the proof that vertical angles are equal, you use an angle y beside both of them. What do you need it for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is always a right angle.",
+          "feedback": "It can have any size."
+        },
+        {
+          "id": "b",
+          "text": "Each of the two makes 180° together with y."
+        },
+        {
+          "id": "c",
+          "text": "It is equal to both of them, so they are equal, too.",
+          "feedback": "Only if all four are right angles."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a straight line tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "x + y = 180° and y + z = 180°. So x and z are both 180° − y.",
+      "difficulty": 2.05
+    },
+    {
+      "id": "t-bisector",
+      "type": "order",
+      "skills": ["math.geometry.proofs"],
+      "prompt": "P lies on the perpendicular bisector of AB, and M is the middle of AB. Prove that PA = PB.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Draw PA and PB. Now there are two triangles, AMP and BMP."
+        },
+        {
+          "id": "b",
+          "text": "AM = MB, both angles at M are right angles, and PM is in both triangles."
+        },
+        {
+          "id": "c",
+          "text": "So AMP and BMP are congruent, by SAS."
+        },
+        {
+          "id": "d",
+          "text": "PA and PB are matching sides. So they are equal."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which two triangles have PA and PB as sides?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two sides and the angle between them agree. So the triangles are congruent, and so are all their parts.",
+      "difficulty": 2.05
+    },
+    {
+      "id": "t-angle-sum",
+      "type": "order",
+      "skills": ["math.geometry.proofs"],
+      "prompt": "Prove that the angles a, b and c of a triangle make 180°. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Draw a line through the top corner, parallel to the base."
+        },
+        {
+          "id": "b",
+          "text": "Beside c, this line makes an angle equal to a and one equal to b."
+        },
+        {
+          "id": "c",
+          "text": "These three angles lie side by side on a straight line."
+        },
+        {
+          "id": "d",
+          "text": "So a + b + c = 180°."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The new line comes first. Why does it help?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The new angles are alternate interior angles to a and b. On a straight line, they make 180° with c.",
+      "difficulty": 2
+    },
+    {
+      "id": "t-base-reason",
+      "type": "choice",
+      "skills": ["math.geometry.proofs"],
+      "prompt": "To prove that base angles are equal, you cut the angle at the top A in half with AD. Why are ABD and ACD congruent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "by SSS, because D is the middle of BC",
+          "feedback": "You know this only after the proof."
+        },
+        {
+          "id": "b",
+          "text": "by AA, because two angles are equal",
+          "feedback": "AA shows only the same shape."
+        },
+        {
+          "id": "c",
+          "text": "by SAS, with AB = AC, the halves at A, and AD in both"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which three facts do you know, in this order around the triangle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Side, angle between, side: AB = AC, the two halves of the angle at A, and AD.",
+      "difficulty": 2.05
+    },
+    {
+      "id": "t-mid-reason",
+      "type": "choice",
+      "skills": ["math.geometry.proofs"],
+      "prompt": "D and E are the middles of CB and CA. Why is ED **half** as long as AB?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CED and CAB are similar, with the ratio 1 to 2."
+        },
+        {
+          "id": "b",
+          "text": "ED is parallel to AB, and that alone fixes its length.",
+          "feedback": "Many parallel lines are longer or shorter."
+        },
+        {
+          "id": "c",
+          "text": "CED and CAB are congruent.",
+          "feedback": "Then ED would be as long as AB."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Compare CE with CA, and CD with CB.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both pairs have the ratio 1 to 2, and the angle at C is shared. So all sides have this ratio.",
+      "difficulty": 2.05
+    },
+    {
+      "id": "t-median-reason",
+      "type": "choice",
+      "skills": ["math.geometry.proofs"],
+      "prompt": "The medians AD and BE cross at G. The median from C also cuts AD in the ratio 2 to 1. Why do all three meet at **one** point?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because all medians are equally long",
+          "feedback": "They usually are not."
+        },
+        {
+          "id": "b",
+          "text": "Because only one point of AD cuts it as 2 to 1, counted from A"
+        },
+        {
+          "id": "c",
+          "text": "Because three lines always meet at one point",
+          "feedback": "Three lines often make a triangle."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many points on AD are twice as far from A as from D?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both BE and the median from C go through this one point. So it lies on all three medians.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-converse",
+      "type": "order",
+      "skills": ["math.geometry.similarity"],
+      "prompt": "S lies on PQ, and T lies on PR. $\\frac{PQ}{PS} = \\frac{PR}{PT}$ is given. Prove that ST is parallel to QR.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The two pairs of sides have one ratio, and the angle at P is in both triangles."
+        },
+        {
+          "id": "b",
+          "text": "So PST and PQR are similar, by SAS similarity."
+        },
+        {
+          "id": "c",
+          "text": "So the angles at S and Q are equal."
+        },
+        {
+          "id": "d",
+          "text": "They are corresponding angles. So ST is parallel to QR."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you need to know to show that lines are parallel?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Similar triangles have equal angles, and equal corresponding angles make parallel lines.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-altitude",
+      "type": "choice",
+      "skills": ["math.geometry.similarity"],
+      "prompt": "The altitude cuts the longest side c of a right triangle into p, next to a, and q, next to b. You have $a^2 = cp$ and $b^2 = cq$. What is the last step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add: $a^2 + b^2 = c(p + q)$, and that is $c^2$."
+        },
+        {
+          "id": "b",
+          "text": "Multiply: $a^2b^2 = c^2pq$.",
+          "feedback": "True, but it does not lead to the sum of the squares."
+        },
+        {
+          "id": "c",
+          "text": "Take away: $a^2 - b^2 = c(p - q)$.",
+          "feedback": "True, but you want the sum."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What are p and q together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "p + q is the whole side c. So c(p + q) = c · c.",
+      "difficulty": 2.05
+    },
+    {
+      "id": "t-co-number",
+      "type": "numeric",
+      "skills": ["math.geometry.right-triangle-trig"],
+      "prompt": "Which angle x between 0° and 90° solves $\\sin x = \\cos 17°$?",
+      "answer": 73,
+      "mistakes": [
+        {
+          "answer": 17,
+          "feedback": "That works only for 45°."
+        },
+        {
+          "answer": 163,
+          "feedback": "The two angles make 90° together, not 180°."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The two small angles of a right triangle belong together.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "90 − 17 = 73.",
+      "difficulty": 2,
+      "unit": "°"
+    },
+    {
+      "id": "t-co-reason",
+      "type": "choice",
+      "skills": ["math.geometry.right-triangle-trig"],
+      "prompt": "A right triangle has the small angles A and B and the hypotenuse c. The side a is opposite A. Which line shows why $\\sin A = \\cos B$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\sin A = \\frac{a}{c}$ and $\\cos B = \\frac{c}{a}$",
+          "feedback": "These two are not equal. And the cosine is never above 1."
+        },
+        {
+          "id": "b",
+          "text": "A + B = 180°",
+          "feedback": "Together with the right angle, that would be 270°."
+        },
+        {
+          "id": "c",
+          "text": "$\\sin A = \\frac{a}{c}$ and $\\cos B = \\frac{a}{c}$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you call the side a when you stand at B?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Opposite A and adjacent to B: it is the same side. Both ratios are a over c.",
+      "difficulty": 2.05
+    },
+    {
+      "id": "t-find-angle",
+      "type": "numeric",
+      "skills": ["math.geometry.right-triangle-trig"],
+      "prompt": "A slide is 6 meters long, and its top is 2.4 meters above the ground. How many degrees does it make with the level ground? You may use $\\sin^{-1} 0.4 \\approx 23.6°$, $\\cos^{-1} 0.4 \\approx 66.4°$ and $\\tan^{-1} 0.4 \\approx 21.8°$.",
+      "answer": 23.6,
+      "mistakes": [
+        {
+          "answer": 66.4,
+          "feedback": "That is the angle at the top. Which side is opposite the angle at the ground?"
+        },
+        {
+          "answer": 21.8,
+          "feedback": "The tangent needs both legs. The slide is the hypotenuse."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is the slide a leg or the hypotenuse?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2.4 is opposite, and 6 is the hypotenuse. 2.4 ÷ 6 = 0.4 is the sine, so the angle is about 23.6°.",
+      "difficulty": 2.5,
+      "unit": "°",
+      "tolerance": 0.15
+    }
+  ]
+}

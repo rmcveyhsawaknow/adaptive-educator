@@ -5,7 +5,7 @@
   "summary": "Write a linear or exponential function from a story, a table, a graph or two points.",
   "skills": ["math.functions.exponential"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 15,
+  "minutes": 19,
   "steps": [
     {
       "id": "recall",
@@ -185,6 +185,114 @@
       ]
     },
     {
+      "id": "try-from-list",
+      "type": "check",
+      "title": "From a list",
+      "item": {
+        "id": "geo-list",
+        "type": "choice",
+        "skills": ["math.functions.exponential"],
+        "prompt": "A sequence starts with 48, 24, 12, 6. The first number belongs to x = 0. Which rule fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$f(x) = 48 \\times 0.5^x$"
+          },
+          {
+            "id": "b",
+            "text": "$f(x) = 48 - 24x$",
+            "feedback": "For x = 2 this gives 0, not 12."
+          },
+          {
+            "id": "c",
+            "text": "$f(x) = 48 \\times 2^x$",
+            "feedback": "This doubles. The numbers get smaller."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Are the differences or the quotients equal?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each number is half of the one before. So it is geometric: start with 48, and multiply by 0.5 each time.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "try-two-line",
+      "type": "check",
+      "title": "A line from two points",
+      "item": {
+        "id": "line-two-points",
+        "type": "choice",
+        "skills": ["math.functions.exponential"],
+        "prompt": "A linear function goes through (2, 11) and (6, 23). What is its rule?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$f(x) = 11 + 3x$",
+            "feedback": "11 is the value at x = 2, not at 0."
+          },
+          {
+            "id": "b",
+            "text": "$f(x) = 5 + 12x$",
+            "feedback": "12 is the change over 4 steps."
+          },
+          {
+            "id": "c",
+            "text": "$f(x) = 5 + 3x$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How much is added in one step? Then go back to x = 0.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In 4 steps it grows by 12, so by 3 in one step. Two steps back from 11 is 11 − 6 = 5.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "try-two-power",
+      "type": "check",
+      "title": "A power from two points",
+      "item": {
+        "id": "power-two-points",
+        "type": "choice",
+        "skills": ["math.functions.exponential"],
+        "prompt": "An exponential function goes through (0, 4) and (2, 100). What is its rule?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$f(x) = 4 + 48x$",
+            "feedback": "That is the line through the two points."
+          },
+          {
+            "id": "b",
+            "text": "$f(x) = 4 \\times 5^x$"
+          },
+          {
+            "id": "c",
+            "text": "$f(x) = 4 \\times 25^x$",
+            "feedback": "25 is the factor for two steps."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "By what does it multiply in two steps?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 ÷ 4 = 25 in two steps. So one step is $\\sqrt{25} = 5$.",
+        "difficulty": 1.7
+      }
+    },
+    {
       "id": "try-graph",
       "type": "check",
       "title": "Half-lives and starts",
@@ -286,7 +394,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: “When the model bends”. A real cup of coffee does not read our formulas."
+      "body": "Next: “Share, square, grow”. You write equations for stories that do not give a line."
     }
   ]
 }

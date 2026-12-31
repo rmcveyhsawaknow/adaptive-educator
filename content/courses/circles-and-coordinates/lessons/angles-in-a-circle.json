@@ -5,7 +5,7 @@
   "summary": "Compare the angle at the center with the angle on the circle.",
   "skills": ["math.geometry.circle-angles"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -21,6 +21,43 @@
       "type": "text",
       "title": "All circles have one shape",
       "body": "First, one fact about all circles. Slide one circle until its center lies on the center of another one. Then enlarge it from there. It fits exactly. So **all circles are similar**, like all squares. What we find out about angles in one circle holds for each of them."
+    },
+    {
+      "id": "try-all-similar",
+      "type": "check",
+      "title": "Show it",
+      "item": {
+        "id": "circles-similar",
+        "type": "order",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "Circle 1 has the center M and the radius 3. Circle 2 has the center N and the radius 12. Put the steps in order. They show that the circles are similar.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Slide circle 1 so that M lands on N."
+          },
+          {
+            "id": "b",
+            "text": "Enlarge it from N with the factor 4."
+          },
+          {
+            "id": "c",
+            "text": "Each of its points was 3 from N. Now it is 12 from N."
+          },
+          {
+            "id": "d",
+            "text": "So it lies exactly on circle 2: a slide and a dilation carry one onto the other."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First bring the centers together. Which factor do you need then?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 ÷ 3 = 4. This works for any two circles: slide, then use the quotient of the radii as the factor. So all circles are similar.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "half",
@@ -138,6 +175,41 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-diameter",
+      "type": "check",
+      "title": "Over a diameter",
+      "item": {
+        "id": "diameter-angle",
+        "type": "numeric",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "AB is a diameter of a circle, and P is another point on it. The angle at A is 34°. How large is the angle at B?",
+        "answer": 56,
+        "mistakes": [
+          {
+            "answer": 146,
+            "feedback": "The angle at P takes a part of the 180° as well."
+          },
+          {
+            "answer": 34,
+            "feedback": "The two angles are equal only if P is halfway."
+          },
+          {
+            "answer": 90,
+            "feedback": "That is the angle at P."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How large is the angle at P?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The angle at P is inscribed over a diameter, so it is 90°. 180° − 90° − 34° = 56°.",
+        "difficulty": 2.0,
+        "unit": "°"
+      }
     },
     {
       "id": "why",

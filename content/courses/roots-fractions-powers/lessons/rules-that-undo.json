@@ -5,7 +5,7 @@
   "summary": "Find the rule that undoes a function, and read its graph.",
   "skills": ["math.functions.undo-and-sum"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "place": {
     "bay": "desk"
   },
@@ -77,6 +77,42 @@
         "For g: y(x − 1) = x + 1, so yx − x = y + 1, and x(y − 1) = y + 1."
       ],
       "answer": "For f, take half, and then the cube root. For g, $x = \\frac{y + 1}{y - 1}$. So g undoes itself!"
+    },
+    {
+      "id": "try-write-inverse",
+      "type": "check",
+      "title": "Write the rule",
+      "item": {
+        "id": "inverse-rule",
+        "type": "choice",
+        "skills": ["math.functions.undo-and-sum"],
+        "prompt": "Find the rule of the inverse of $f(x) = 5x - 3$.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$f^{-1}(x) = \\frac{x}{5} + 3$",
+            "feedback": "Add 3 first. Then divide all of it by 5."
+          },
+          {
+            "id": "b",
+            "text": "$f^{-1}(x) = \\frac{x + 3}{5}$"
+          },
+          {
+            "id": "c",
+            "text": "$f^{-1}(x) = \\frac{1}{5x - 3}$",
+            "feedback": "The −1 is no power here."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Write y = 5x − 3, and solve for x.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "y + 3 = 5x, so $x = \\frac{y + 3}{5}$. Test it: f(2) = 7, and $\\frac{7 + 3}{5} = 2$.",
+        "difficulty": 2.3
+      }
     },
     {
       "id": "mirror",
