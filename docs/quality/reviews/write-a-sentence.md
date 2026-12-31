@@ -1,8 +1,8 @@
 # Review of Write a sentence
 
 - Verdict: passed
-- Fingerprint: c3047a513643d28e
-- Reviewed: 2026-12-30
+- Fingerprint: 570c5c928567501a
+- Reviewed: 2026-12-31
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -22,10 +22,10 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
-| `front-and-back`, `media/book-page.svg` | Every line was bold in the picture that teaches what a bold word is | Fix first | [#849](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/849) |
-| `media/clue.svg`, `media/big-letters.svg` | Boxes cut through letters | Can wait | [#849](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/849) |
+| Place                                     | What was wrong                                                      | Level     | Fixed in                                                              |
+| ----------------------------------------- | ------------------------------------------------------------------- | --------- | --------------------------------------------------------------------- |
+| `front-and-back`, `media/book-page.svg`   | Every line was bold in the picture that teaches what a bold word is | Fix first | [#849](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/849) |
+| `media/clue.svg`, `media/big-letters.svg` | Boxes cut through letters                                           | Can wait  | [#849](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/849) |
 
 The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/226#issuecomment-8168585316) has the details. After the fixes, the lesson `front-and-back` was played again in flat view and in 3D.
 
@@ -42,3 +42,4 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/2
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `build-a-sentence`, word blocks go into a printing press, which prints the sentence when it is right. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and at the size of a phone, and the pictures were looked at.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. The lesson `front-and-back` and the reason for having no study model speak of word blocks instead of word cards, as in the lab. The change was read. The lab did not change.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Two wrong options now start with a small letter. A new question and a changed one need the word without ly. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. Two explanations no longer give an untrue rule on words with “ly”. One wrong option now has the name of a place with a small letter. The lesson and the test were played in 3D and in flat view with the keyboard on a desktop.

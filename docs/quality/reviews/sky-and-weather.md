@@ -1,8 +1,8 @@
 # Review of Sky and weather
 
 - Verdict: passed
-- Fingerprint: 62afedd8ddb93c09
-- Reviewed: 2026-12-30
+- Fingerprint: 636fb9891feb8026
+- Reviewed: 2026-12-31
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. The home activities were [approved by Ryan](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/233#issuecomment-8168617996) with the [safety list for the home activities](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/232#issuecomment-8168594059). On 2026-12-30 he [approved](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/233#issuecomment-8235253672) the [new words](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/233#issuecomment-8235099225) "Never look right at the sun."
 
@@ -41,3 +41,4 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/2
 - 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#885](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/885)): the task with the thermometer takes both warm steps, and the question about Thursday asks the learner to say the days. In [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934) the test got a floor for each skill ([#887](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/887)).
 - 2026-12-30: the sentence "Never look right at the sun." was added in lesson `what-is-the-weather` ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)), word for word as Ryan approved it. All changes since the first review were read, and the whole course was played again, by keyboard in flat view and in 3D. On the same day, the nine sorting steps of the lab `make-a-weather-chart` got the names of the trays, because the app does not read them aloud. That lab was played again.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Two replies changed. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The reply on the red line fits a child who stopped too early and one who went too far. The test was played in 3D and in flat view with the keyboard on a desktop. The home activities have not changed.

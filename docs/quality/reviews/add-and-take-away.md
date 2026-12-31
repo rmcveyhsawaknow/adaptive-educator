@@ -1,8 +1,8 @@
 # Review of Add and take away to 20
 
 - Verdict: passed
-- Fingerprint: e66473215515370f
-- Reviewed: 2026-12-30
+- Fingerprint: 1ff1d410db362c74
+- Reviewed: 2026-12-31
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The test now has a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. The test was played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The test has a new story that asks how many more. The lab `ten-and-more` no longer shows the 4 that are left on a card. The lesson on longer stories has a required question on tens. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. In the lab `ten-and-more`, a counter too many on either card is noticed at the end. In code, the learner reads which card is not right any more, takes the counters off and finishes. The lab was played in 3D and in flat view with the keyboard on a desktop.

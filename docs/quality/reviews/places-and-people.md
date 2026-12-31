@@ -1,8 +1,8 @@
 # Review of Places and people
 
 - Verdict: passed
-- Fingerprint: eb010b6463f265ef
-- Reviewed: 2026-12-30
+- Fingerprint: d83d8eb1ae61fba3
+- Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers, and model answers. Temperatures are now in °F and °C. All of them were worked out again, and the new table matches its description. Every new number and answer was worked out again. Every lesson, the lab and the test were played to the end in 3D, and in flat view with the keyboard. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/254#issuecomment-8173205652).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Two clues in the lab have other words than the globe, and each clue was put on every wrong chart in code. The map step says that borders are left out. The task on the ger counts 1 point. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The task with the model alone no longer reaches the goal of the part “Compare places”: it counts 1 of 4 points, and the floor is 0.27 instead of 0.15. The points were worked out again. The test was played in 3D and in flat view with the keyboard on a desktop.
