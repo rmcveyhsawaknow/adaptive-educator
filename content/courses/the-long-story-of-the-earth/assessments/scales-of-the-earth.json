@@ -1,0 +1,247 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "scales-of-the-earth",
+  "minutes": 15,
+  "title": "Scales of the Earth",
+  "summary": "Eight tasks: compare times and sizes, and model how land and sea floor change.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-scale-task",
+      "type": "task",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "Set a model, with no hints.",
+      "explanation": "It gains 3 mm a year: 300 m, then 900 m. Then it loses 1 mm a year, which is 300 m in 300,000 years: 600 m.",
+      "difficulty": 2.4,
+      "points": 2,
+      "goal": "A made-up range rises by 4 mm a year, and 1 mm a year is worn off. Set the bars to its height in **meters**: bar 1 after 100,000 years, and bar 2 after 300,000 years. Then the rising stops, and only the wear goes on. Set bar 3 to the height another 300,000 years later.",
+      "materials": [
+        {
+          "id": "t-range",
+          "name": "Height of the range",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 3,
+            "most": 1000,
+            "step": 100
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-range-stage",
+          "title": "The model",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-a",
+              "instruction": "Set bar 1.",
+              "action": "set",
+              "target": "t-range",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 300
+              },
+              "feedback": "3 mm a year are left. 100,000 years give 300,000 mm."
+            },
+            {
+              "id": "t-b",
+              "instruction": "Set bar 2.",
+              "action": "set",
+              "target": "t-range",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 900
+              },
+              "feedback": "Three times as long as bar 1."
+            },
+            {
+              "id": "t-c",
+              "instruction": "Set bar 3.",
+              "action": "set",
+              "target": "t-range",
+              "check": {
+                "type": "equals",
+                "property": "bar-3",
+                "value": 600
+              },
+              "feedback": "300,000 years with 1 mm each take off 300 meters."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-order-time",
+      "type": "order",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "Put these in order of the time that they take. Begin with the shortest.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "A quake shifts a road."
+        },
+        {
+          "id": "b",
+          "text": "A lava flow cools until you can walk on it."
+        },
+        {
+          "id": "c",
+          "text": "A river builds a delta."
+        },
+        {
+          "id": "d",
+          "text": "An ocean opens between two continents."
+        }
+      ],
+      "explanation": "Minutes, weeks to years, thousands of years, and about 100 million years.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-quake-years",
+      "type": "numeric",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "Two plates move past each other by 4 cm a year, but at their edge they are stuck. In a quake, the edge jumps by 6 meters. How many years of motion were stored?",
+      "answer": 150,
+      "mistakes": [
+        {
+          "answer": 24,
+          "feedback": "Divide the jump by the motion of one year."
+        },
+        {
+          "answer": 1.5,
+          "feedback": "6 meters are 600 centimeters."
+        }
+      ],
+      "explanation": "600 cm ÷ 4 cm a year = 150 years.",
+      "difficulty": 2.4,
+      "unit": "years"
+    },
+    {
+      "id": "t-ocean-width",
+      "type": "numeric",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "At a ridge, an ocean gets wider by 5 cm a year. How many **kilometers** wide is it after 80 million years?",
+      "answer": 4000,
+      "mistakes": [
+        {
+          "answer": 400000000,
+          "feedback": "That is in centimeters."
+        },
+        {
+          "answer": 40,
+          "feedback": "1 km has 100,000 cm."
+        }
+      ],
+      "explanation": "5 × 80,000,000 = 400,000,000 cm. Divided by 100,000 cm in a km: 4,000 km.",
+      "difficulty": 2.4,
+      "unit": "km"
+    },
+    {
+      "id": "t-both-scales",
+      "type": "choice",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "Which pair is right about time **and** size?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An earthquake is over within minutes, so it can never change more than a few meters of the land around it.",
+          "feedback": "A great quake moves hundreds of kilometers of a plate boundary."
+        },
+        {
+          "id": "b",
+          "text": "A great landslide takes minutes and changes a valley, and a range takes millions of years and changes a continent."
+        },
+        {
+          "id": "c",
+          "text": "A mountain range is large, so it must have formed in one huge event.",
+          "feedback": "It grows by a few millimeters a year."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Size and time are two separate scales. Name both.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-trench",
+      "type": "choice",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "A trench off a coast with large rivers is shallow. Another trench off a dry coast is very deep. Both have the same plates and the same age. What explains this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sinking plate pulls harder at the dry coast, because dry rock is heavier.",
+          "feedback": "The plates are the same."
+        },
+        {
+          "id": "b",
+          "text": "Trenches get deeper in dry air, because the sun takes water out of the rock below.",
+          "feedback": "They lie under the sea."
+        },
+        {
+          "id": "c",
+          "text": "Rivers bring mud that fills the first trench, while hardly any mud reaches the second."
+        }
+      ],
+      "answer": "c",
+      "explanation": "The inside bends the floor down in both places. The outside fills only one of them.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-wins",
+      "type": "choice",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "An old range has not risen for 100 million years. It is low and rounded. A young one beside a plate boundary is high and has sharp peaks. Which model fits both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Old rock is softer than young rock, so it sags under its own weight over the years.",
+          "feedback": "Its rock can be just as hard."
+        },
+        {
+          "id": "b",
+          "text": "Height = what was lifted − what was worn off. In the old range, only the second part goes on."
+        },
+        {
+          "id": "c",
+          "text": "The old range was never high.",
+          "feedback": "The roots deep below show that it was."
+        }
+      ],
+      "answer": "b",
+      "explanation": "The same balance explains both. In the young range, the lifting is still larger.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-doubt",
+      "type": "choice",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "A model says: “This valley was cut by the river at 0.2 mm a year.” The valley is 300 meters deep. A lava flow that lies **on the floor** of the valley is 2 million years old. Does the model fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes: 300 meters need 1.5 million years. But the lava shows that the valley was already there 2 million years ago, so it began earlier."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because 1.5 million is less than 2 million, so the river needed no more time.",
+          "feedback": "The lava lies on the floor. What was there before it?"
+        },
+        {
+          "id": "c",
+          "text": "No, because a river is made of water, and water can’t cut 300 meters into solid rock, however long it runs.",
+          "feedback": "At 0.2 mm a year, it needs 1.5 million years."
+        }
+      ],
+      "answer": "a",
+      "explanation": "300,000 mm ÷ 0.2 = 1.5 million years. The floor was reached before the lava came, so the river began at least 3.5 million years ago.",
+      "difficulty": 2.4
+    }
+  ]
+}
