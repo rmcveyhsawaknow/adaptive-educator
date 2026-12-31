@@ -399,7 +399,7 @@ ${table(['State', ...main.map((subject) => AREA_NAMES[subject])], rows('today'))
 
 ### Subjects that joined later
 
-Computing joined on December 31, 2026 (${issue(1639)}). Its standards are not in the four subjects above.
+Computing (${issue(1639)}) and personal finance (${issue(1640)}) joined on December 31, 2026. Their standards are not in the four subjects above.
 
 ${ADDED_SUBJECTS.map((subject) => {
   const have = facts.filter(({ id }) => report.states[id].all[subject])
@@ -450,6 +450,7 @@ ${table(
 - The reviewers are AI agents. A teacher from the grade, a person from the trade and somebody who knows the state's tests should read the results (${issue(359)}).
 - Nobody opened the labs in a browser for this. The content review did.
 - Some states show their standards or tests only on pages that refused to open. The page of the state says what was not found.
+- Personal finance has a list only for the states whose own document we could read. Other states put money skills into social studies, where they count already.
 - Computing is compared by the national standards of 2017, which most states use or build on. The newer ones (CSTA 2026), whose codes our courses name, could not be read in full. Arts and career programs are not compared for every state.
 - Standards and tests change. The facts should be checked again every school year (${issue(360)}).
 `

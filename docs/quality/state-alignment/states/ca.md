@@ -6,17 +6,17 @@ Department of education: [California Department of Education](https://www.cde.ca
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                              | With all courses                   |
 | -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
 | Math           | K-2                | 44 + 26 of 78, and 7 with a helper | 44 + 26 of 78, and 7 with a helper |
 | Math           | 3-5                | 84 + 31 of 115                     | 84 + 31 of 115                     |
-| Math           | 6-8                | 77 + 49 of 126                     | 77 + 49 of 126                     |
+| Math           | 6-8                | 22 + 25 of 126                     | 22 + 25 of 126                     |
 | Math           | 9-12               | 52 + 118 of 239                    | 52 + 118 of 239                    |
 | English        | K-2                | 43 + 83 of 241                     | 43 + 83 of 241                     |
-| English        | 3-5                | 2 + 13 of 269                      | 2 + 13 of 269                      |
-| English        | 6-8                | 80 + 93 of 279                     | 80 + 93 of 279                     |
+| English        | 3-5                | 0 + 12 of 269                      | 0 + 12 of 269                      |
+| English        | 6-8                | 26 + 26 of 279                     | 26 + 26 of 279                     |
 | English        | 9-12               | 51 + 71 of 235                     | 51 + 71 of 235                     |
 | English        | More than one band | 0 + 0 of 1                         | 0 + 0 of 1                         |
 | Science        | K-2                | 8 + 24 of 33                       | 8 + 24 of 33                       |
@@ -33,7 +33,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing      | 6-8                | 9 + 11 of 24                       | 9 + 11 of 24                       |
 | Computing      | 9-12               | 6 + 37 of 60                       | 6 + 37 of 60                       |
 
-Not compared: Arts and Career and technical education. The reviewers compared 42 of our courses with tests or program standards of California. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 42 of our courses with tests or program standards of California. What they found stands in the result of each course.
 
 ## Standards
 
@@ -45,6 +45,7 @@ Not compared: Arts and Career and technical education. The reviewers compared 42
 | Social studies                 | [History–Social Science Content Standards for California Public Schools, Kindergarten Through Grade Twelve](https://www.cde.ca.gov/be/st/ss/documents/histsocscistnd.pdf). Kindergarten to grade 8 and grades 10 to 12. Written by the state itself. Adopted in 1998. A code looks like this: 8.10                                | 2026-12-27 |
 | Arts                           | [California Arts Standards for Public Schools, Prekindergarten Through Grade Twelve](https://www.cde.ca.gov/be/st/ss/documents/caartsstandards.pdf). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2019. A code looks like this: 6.DA:Cr2                                                          | 2026-12-27 |
 | Computing                      | [Computer Science Standards for California Public Schools, Kindergarten Through Grade Twelve](https://www.cde.ca.gov/be/st/ss/documents/csstandards.pdf). Kindergarten to grade 12. Based on: csta. The state made changes. Adopted in 2018. A code looks like this: K-2.CS.1                                                     | 2026-12-27 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                                                    | 2026-12-31 |
 | Career and technical education | [California Career Technical Education Model Curriculum Standards](https://www.cde.ca.gov/ci/ct/sf/ctemcstandards.asp). Grades 7 to 12. Adopted in 2013. A code looks like this: C4.1                                                                                                                                             | 2026-12-27 |
 | Career and technical education | [CTE Model Curriculum Standards and Framework Update](https://www.cde.ca.gov/ci/ct/sf/ctemcsupdate.asp).                                                                                                                                                                                                                          | 2026-12-27 |
 

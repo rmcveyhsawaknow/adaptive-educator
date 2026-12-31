@@ -6,29 +6,30 @@ Department of education: [South Dakota Department of Education](https://doe.sd.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                              | With all courses                   |
-| -------------- | ------ | ---------------------------------- | ---------------------------------- |
-| Math           | K-2    | 51 + 34 of 92, and 7 with a helper | 51 + 34 of 92, and 7 with a helper |
-| Math           | 3-5    | 98 + 34 of 132                     | 98 + 34 of 132                     |
-| Math           | 6-8    | 78 + 51 of 129                     | 78 + 51 of 129                     |
-| Math           | 9-12   | 56 + 130 of 227                    | 56 + 130 of 227                    |
-| English        | K-2    | 36 + 132 of 305                    | 36 + 132 of 305                    |
-| English        | 3-5    | 5 + 21 of 309                      | 5 + 21 of 309                      |
-| English        | 6-8    | 94 + 127 of 369                    | 94 + 127 of 369                    |
-| English        | 9-12   | 51 + 116 of 280                    | 51 + 116 of 280                    |
-| Science        | K-2    | 7 + 25 of 33                       | 7 + 25 of 33                       |
-| Science        | 3-5    | 24 + 21 of 45                      | 24 + 21 of 45                      |
-| Science        | 6-8    | 28 + 29 of 57                      | 28 + 29 of 57                      |
-| Science        | 9-12   | 31 + 35 of 69                      | 31 + 35 of 69                      |
-| Social studies | K-2    | 1 + 25 of 183                      | 1 + 25 of 183                      |
-| Social studies | 3-5    | 1 + 41 of 229                      | 1 + 41 of 229                      |
-| Social studies | 6-8    | 2 + 65 of 304                      | 2 + 65 of 304                      |
-| Social studies | 9-12   | 2 + 143 of 653                     | 2 + 143 of 653                     |
-| Computing      | K-2    | 1 + 6 of 11                        | 1 + 6 of 11                        |
-| Computing      | 3-5    | 6 + 13 of 19                       | 6 + 13 of 19                       |
-| Computing      | 6-8    | 10 + 9 of 23                       | 10 + 9 of 23                       |
+| Subject          | Grades | Today                              | With all courses                   |
+| ---------------- | ------ | ---------------------------------- | ---------------------------------- |
+| Math             | K-2    | 51 + 34 of 92, and 7 with a helper | 51 + 34 of 92, and 7 with a helper |
+| Math             | 3-5    | 98 + 34 of 132                     | 98 + 34 of 132                     |
+| Math             | 6-8    | 22 + 28 of 129                     | 22 + 28 of 129                     |
+| Math             | 9-12   | 56 + 130 of 227                    | 56 + 130 of 227                    |
+| English          | K-2    | 36 + 132 of 305                    | 36 + 132 of 305                    |
+| English          | 3-5    | 1 + 19 of 309                      | 1 + 19 of 309                      |
+| English          | 6-8    | 29 + 44 of 369                     | 29 + 44 of 369                     |
+| English          | 9-12   | 51 + 116 of 280                    | 51 + 116 of 280                    |
+| Science          | K-2    | 7 + 25 of 33                       | 7 + 25 of 33                       |
+| Science          | 3-5    | 24 + 21 of 45                      | 24 + 21 of 45                      |
+| Science          | 6-8    | 28 + 29 of 57                      | 28 + 29 of 57                      |
+| Science          | 9-12   | 31 + 35 of 69                      | 31 + 35 of 69                      |
+| Social studies   | K-2    | 1 + 25 of 183                      | 1 + 25 of 183                      |
+| Social studies   | 3-5    | 1 + 41 of 229                      | 1 + 41 of 229                      |
+| Social studies   | 6-8    | 2 + 60 of 304                      | 2 + 60 of 304                      |
+| Social studies   | 9-12   | 2 + 143 of 653                     | 2 + 143 of 653                     |
+| Computing        | K-2    | 1 + 6 of 11                        | 1 + 6 of 11                        |
+| Computing        | 3-5    | 6 + 13 of 19                       | 6 + 13 of 19                       |
+| Computing        | 6-8    | 10 + 9 of 23                       | 10 + 9 of 23                       |
+| Personal finance | 9-12   | 0 + 2 of 11                        | 0 + 2 of 11                        |
 
 Not compared: Arts and Career and technical education. No course was compared with a test of South Dakota itself.
 
@@ -44,6 +45,7 @@ Not compared: Arts and Career and technical education. No course was compared wi
 | Arts                           | [South Dakota Fine Arts Standards (2022)](https://doe.sd.gov/contentstandards/). Kindergarten to grade 12. Adopted in 2022. A code looks like this: HSp.DA.Cr.3.2                                                                         | 2026-12-28 |
 | Computing                      | [South Dakota Computer Science Standards (2025)](https://doe.sd.gov/contentstandards/). Kindergarten to grade 8. Adopted in 2025. A code looks like this: K-2.CS.02                                                                       | 2026-12-28 |
 | Computing                      | [South Dakota Educational Technology Standards (2021)](https://doe.sd.gov/contentstandards/). Kindergarten to grade 12. Based on: ISTE Standards for Students. The state made changes. Adopted in 2021. A code looks like this: 3.ET.EL.2 | 2026-12-28 |
+| Personal finance               | [Personal Finance Standards (2022)](https://doe.sd.gov/cte/documents/standards/19262-PerFinance.pdf). Grades 9 to 12. Written by the state itself. Adopted in 2022. A code looks like this: PF 1.1                                        | 2026-12-31 |
 | Career and technical education | [Career and Technical Education standards](https://doe.sd.gov/cte/careerclusters.aspx).                                                                                                                                                   | 2026-12-28 |
 | Career and technical education | [Personal Finance Standards (2022)](https://doe.sd.gov/contentstandards/). Adopted in 2022. A code looks like this: PF 1.1                                                                                                                | 2026-12-28 |
 

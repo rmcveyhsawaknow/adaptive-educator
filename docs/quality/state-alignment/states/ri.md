@@ -6,26 +6,28 @@ Department of education: [Rhode Island Department of Elementary and Secondary Ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                              | With all courses                   |
-| -------------- | ------ | ---------------------------------- | ---------------------------------- |
-| Math           | K-2    | 44 + 27 of 79, and 7 with a helper | 44 + 27 of 79, and 7 with a helper |
-| Math           | 3-5    | 84 + 31 of 115                     | 84 + 31 of 115                     |
-| Math           | 6-8    | 77 + 56 of 135                     | 77 + 56 of 135                     |
-| Math           | 9-12   | 52 + 113 of 200                    | 52 + 113 of 200                    |
-| English        | K-2    | 39 + 80 of 241                     | 39 + 80 of 241                     |
-| English        | 3-5    | 2 + 15 of 279                      | 2 + 15 of 279                      |
-| English        | 6-8    | 66 + 101 of 285                    | 66 + 101 of 285                    |
-| English        | 9-12   | 51 + 84 of 254                     | 51 + 84 of 254                     |
-| Science        | K-2    | 8 + 24 of 33                       | 8 + 24 of 33                       |
-| Science        | 3-5    | 25 + 20 of 45                      | 25 + 20 of 45                      |
-| Science        | 6-8    | 30 + 29 of 59                      | 30 + 29 of 59                      |
-| Science        | 9-12   | 33 + 35 of 71                      | 33 + 35 of 71                      |
-| Social studies | K-2    | 1 + 29 of 46                       | 1 + 29 of 46                       |
-| Social studies | 3-5    | 0 + 28 of 62                       | 0 + 28 of 62                       |
-| Social studies | 6-8    | 0 + 38 of 52                       | 0 + 38 of 52                       |
-| Social studies | 9-12   | 0 + 83 of 167                      | 0 + 83 of 167                      |
+| Subject          | Grades             | Today                              | With all courses                   |
+| ---------------- | ------------------ | ---------------------------------- | ---------------------------------- |
+| Math             | K-2                | 44 + 27 of 79, and 7 with a helper | 44 + 27 of 79, and 7 with a helper |
+| Math             | 3-5                | 84 + 31 of 115                     | 84 + 31 of 115                     |
+| Math             | 6-8                | 22 + 32 of 135                     | 22 + 32 of 135                     |
+| Math             | 9-12               | 52 + 113 of 200                    | 52 + 113 of 200                    |
+| English          | K-2                | 39 + 80 of 241                     | 39 + 80 of 241                     |
+| English          | 3-5                | 0 + 14 of 279                      | 0 + 14 of 279                      |
+| English          | 6-8                | 21 + 33 of 285                     | 21 + 33 of 285                     |
+| English          | 9-12               | 51 + 84 of 254                     | 51 + 84 of 254                     |
+| Science          | K-2                | 8 + 24 of 33                       | 8 + 24 of 33                       |
+| Science          | 3-5                | 25 + 20 of 45                      | 25 + 20 of 45                      |
+| Science          | 6-8                | 30 + 29 of 59                      | 30 + 29 of 59                      |
+| Science          | 9-12               | 33 + 35 of 71                      | 33 + 35 of 71                      |
+| Social studies   | K-2                | 1 + 29 of 46                       | 1 + 29 of 46                       |
+| Social studies   | 3-5                | 0 + 28 of 62                       | 0 + 28 of 62                       |
+| Social studies   | 6-8                | 0 + 38 of 52                       | 0 + 38 of 52                       |
+| Social studies   | 9-12               | 0 + 83 of 167                      | 0 + 83 of 167                      |
+| Personal finance | 9-12               | 0 + 16 of 68                       | 0 + 16 of 68                       |
+| Personal finance | More than one band | 1 + 42 of 66                       | 1 + 42 of 66                       |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Rhode Island itself.
 
@@ -39,6 +41,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [Rhode Island Social Studies Standards](https://ride.ri.gov/instruction-assessment/social-studies). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2026. A code looks like this: SSK.1.1                                                                                      | 2026-12-28 |
 | Arts                           | [National Core Arts Standards](https://ride.ri.gov/instruction-assessment/other-subjects). Kindergarten to grade 12. The same as: ncas. Adopted in 2017. Schools have used it since fall 2019.                                                                                                            | 2026-12-28 |
 | Computing                      | [Rhode Island K-12 Computer Science Education Standards](https://ride.ri.gov/instruction-assessment/other-subjects). Kindergarten to grade 12. Based on: csta. The state made changes. Adopted in 2018. A code looks like this: 1A-CT-A-1                                                                 | 2026-12-28 |
+| Personal finance               | [National Standards for Personal Financial Education](<https://ride.ri.gov/sites/g/files/xkgbur806/files/2025-10/Financial_Literacy_Guidance_Version_2_(October_2025)PDF_0.pdf>). Kindergarten to grade 12. The same as: npfe-2021. Adopted in 2021.                                                      | 2026-12-31 |
 | Career and technical education | [SY26-27 CTE Industry Standards](https://ride.ri.gov/students-families/career-technical-education). Schools have used it since fall 2026.                                                                                                                                                                 | 2026-12-28 |
 
 ## Tests

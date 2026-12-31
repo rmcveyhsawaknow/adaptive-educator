@@ -6,29 +6,29 @@ Department of education: [Nebraska Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                               | With all courses                    |
 | -------------- | ------ | ----------------------------------- | ----------------------------------- |
 | Math           | K-2    | 44 + 61 of 118, and 6 with a helper | 44 + 61 of 118, and 6 with a helper |
 | Math           | 3-5    | 62 + 49 of 115                      | 62 + 49 of 115                      |
-| Math           | 6-8    | 48 + 72 of 126                      | 48 + 72 of 126                      |
-| Math           | 9-12   | 11 + 101 of 141                     | 11 + 101 of 141                     |
+| Math           | 6-8    | 21 + 46 of 126                      | 21 + 46 of 126                      |
+| Math           | 9-12   | 11 + 99 of 141                      | 11 + 99 of 141                      |
 | English        | K-2    | 23 + 126 of 264                     | 23 + 126 of 264                     |
-| English        | 3-5    | 2 + 20 of 233                       | 2 + 20 of 233                       |
-| English        | 6-8    | 48 + 91 of 215                      | 48 + 91 of 215                      |
-| English        | 9-12   | 26 + 67 of 139                      | 26 + 67 of 139                      |
+| English        | 3-5    | 1 + 14 of 233                       | 1 + 14 of 233                       |
+| English        | 6-8    | 19 + 26 of 215                      | 19 + 26 of 215                      |
+| English        | 9-12   | 26 + 66 of 139                      | 26 + 66 of 139                      |
 | Science        | K-2    | 8 + 33 of 42                        | 8 + 33 of 42                        |
 | Science        | 3-5    | 27 + 31 of 58                       | 27 + 31 of 58                       |
 | Science        | 6-8    | 29 + 48 of 77                       | 29 + 48 of 77                       |
 | Science        | 9-12   | 50 + 118 of 225                     | 50 + 118 of 225                     |
 | Social studies | K-2    | 19 + 70 of 142                      | 19 + 70 of 142                      |
 | Social studies | 3-5    | 6 + 104 of 164                      | 6 + 104 of 164                      |
-| Social studies | 6-8    | 13 + 90 of 145                      | 13 + 90 of 145                      |
+| Social studies | 6-8    | 13 + 85 of 145                      | 13 + 85 of 145                      |
 | Social studies | 9-12   | 5 + 52 of 91                        | 5 + 52 of 91                        |
 | Computing      | 9-12   | 2 + 20 of 31                        | 2 + 20 of 31                        |
 
-Not compared: Arts and Career and technical education. No course was compared with a test of Nebraska itself.
+Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Nebraska itself.
 
 ## Standards
 
@@ -41,6 +41,7 @@ Not compared: Arts and Career and technical education. No course was compared wi
 | Arts                           | [Nebraska's College and Career Ready Standards for Arts Education](https://www.education.ne.gov/finearts/nebraska-arts-education-standards/). Kindergarten to grade 12. Schools start to use it in fall 2027. A code looks like this: NE.FA.1.1.1.A        | 2026-12-28 |
 | Arts                           | [Nebraska Fine Arts Standards](https://www.education.ne.gov/finearts/nebraska-arts-education-standards/). Kindergarten to grade 12. Adopted in 2014. Its use ends in spring 2027. A code looks like this: FA 5.4.1                                         | 2026-12-28 |
 | Computing                      | [Nebraska Computer Science and Technology Standards](https://www.education.ne.gov/nce/cst/). Grades 9 to 12. Adopted in 2024. Schools have used it since fall 2024. A code looks like this: CS.HS.1.a                                                      | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                             | 2026-12-31 |
 | Career and technical education | [State Model Programs of Study and course standards](https://www.education.ne.gov/nce/state-model-programs-of-study/). Schools have used it since fall 2023.                                                                                               | 2026-12-28 |
 
 ## Tests

@@ -6,17 +6,17 @@ Department of education: [Indiana Department of Education](https://www.in.gov/do
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                              | With all courses                   |
 | -------------- | ------ | ---------------------------------- | ---------------------------------- |
 | Math           | K-2    | 16 + 24 of 50, and 3 with a helper | 16 + 24 of 50, and 3 with a helper |
-| Math           | 3-5    | 31 + 41 of 72                      | 31 + 41 of 72                      |
-| Math           | 6-8    | 29 + 36 of 69                      | 29 + 36 of 69                      |
-| Math           | 9-12   | 33 + 181 of 331                    | 33 + 181 of 331                    |
+| Math           | 3-5    | 29 + 40 of 72                      | 29 + 40 of 72                      |
+| Math           | 6-8    | 10 + 23 of 69                      | 10 + 23 of 69                      |
+| Math           | 9-12   | 27 + 179 of 331                    | 27 + 179 of 331                    |
 | English        | K-2    | 6 + 55 of 89                       | 6 + 55 of 89                       |
-| English        | 3-5    | 0 + 10 of 94                       | 0 + 10 of 94                       |
-| English        | 6-8    | 16 + 36 of 82                      | 16 + 36 of 82                      |
+| English        | 3-5    | 0 + 8 of 94                        | 0 + 8 of 94                        |
+| English        | 6-8    | 8 + 12 of 82                       | 8 + 12 of 82                       |
 | English        | 9-12   | 12 + 26 of 55                      | 12 + 26 of 55                      |
 | Science        | K-2    | 8 + 24 of 33                       | 8 + 24 of 33                       |
 | Science        | 3-5    | 25 + 20 of 45                      | 25 + 20 of 45                      |
@@ -24,13 +24,13 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12   | 41 + 73 of 200                     | 41 + 73 of 200                     |
 | Social studies | K-2    | 12 + 29 of 73                      | 12 + 29 of 73                      |
 | Social studies | 3-5    | 7 + 60 of 141                      | 7 + 60 of 141                      |
-| Social studies | 6-8    | 10 + 65 of 175                     | 10 + 65 of 175                     |
+| Social studies | 6-8    | 4 + 60 of 175                      | 4 + 60 of 175                      |
 | Social studies | 9-12   | 21 + 128 of 676                    | 21 + 128 of 676                    |
 | Computing      | K-2    | 4 + 6 of 17                        | 4 + 6 of 17                        |
 | Computing      | 3-5    | 8 + 11 of 19                       | 8 + 11 of 19                       |
 | Computing      | 6-8    | 7 + 8 of 20                        | 7 + 8 of 20                        |
 
-Not compared: Arts and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of Indiana. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of Indiana. What they found stands in the result of each course.
 
 ## Standards
 
@@ -44,6 +44,7 @@ Not compared: Arts and Career and technical education. The reviewers compared 15
 | Social studies                 | [2023 Indiana Academic Standards for Social Studies](https://www.in.gov/doe/students/indiana-academic-standards/social-studies). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2024. A code looks like this: 3.H.1                                                                                             | 2026-12-28 |
 | Arts                           | [2023 Indiana Academic Standards for Fine Arts](https://www.in.gov/doe/students/indiana-academic-standards/fine-arts-dance-music-theatre-visual-arts). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2023. A code looks like this: Cn.1.2.1                                                                    | 2026-12-28 |
 | Computing                      | [2023 Indiana Academic Standards for K-8 Computer Science](https://www.in.gov/doe/students/indiana-academic-standards/science-and-computer-science). Kindergarten to grade 8. Based on: csta and K-12 Computer Science Framework. The state made changes. Adopted in 2023. A code looks like this: K-2.DI.1                                 | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                                                              | 2026-12-31 |
 | Career and technical education | [Next Level Programs of Study](https://www.in.gov/che/cte/career-pathways-programs-of-study). A code looks like this: 4796.D8.1                                                                                                                                                                                                             | 2026-12-28 |
 
 ## Tests

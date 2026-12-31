@@ -6,17 +6,17 @@ Department of education: [Massachusetts Department of Elementary and Secondary E
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                              | With all courses                   |
 | -------------- | ------ | ---------------------------------- | ---------------------------------- |
 | Math           | K-2    | 44 + 27 of 79, and 7 with a helper | 44 + 27 of 79, and 7 with a helper |
 | Math           | 3-5    | 84 + 31 of 115                     | 84 + 31 of 115                     |
-| Math           | 6-8    | 77 + 56 of 135                     | 77 + 56 of 135                     |
+| Math           | 6-8    | 22 + 32 of 135                     | 22 + 32 of 135                     |
 | Math           | 9-12   | 171 + 383 of 672                   | 171 + 383 of 672                   |
 | English        | K-2    | 39 + 82 of 235                     | 39 + 82 of 235                     |
-| English        | 3-5    | 2 + 14 of 275                      | 2 + 14 of 275                      |
-| English        | 6-8    | 67 + 102 of 282                    | 67 + 102 of 282                    |
+| English        | 3-5    | 0 + 13 of 275                      | 0 + 13 of 275                      |
+| English        | 6-8    | 22 + 30 of 282                     | 22 + 30 of 282                     |
 | English        | 9-12   | 52 + 79 of 252                     | 52 + 79 of 252                     |
 | Science        | K-2    | 4 + 26 of 32                       | 4 + 26 of 32                       |
 | Science        | 3-5    | 15 + 32 of 49                      | 15 + 32 of 49                      |
@@ -24,14 +24,14 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12   | 14 + 47 of 84                      | 14 + 47 of 84                      |
 | Social studies | K-2    | 25 + 51 of 154                     | 25 + 51 of 154                     |
 | Social studies | 3-5    | 0 + 48 of 234                      | 0 + 48 of 234                      |
-| Social studies | 6-8    | 3 + 62 of 176                      | 3 + 62 of 176                      |
+| Social studies | 6-8    | 0 + 58 of 176                      | 0 + 58 of 176                      |
 | Social studies | 9-12   | 12 + 171 of 398                    | 12 + 171 of 398                    |
 | Computing      | K-2    | 1 + 14 of 45                       | 1 + 14 of 45                       |
 | Computing      | 3-5    | 10 + 20 of 66                      | 10 + 20 of 66                      |
-| Computing      | 6-8    | 4 + 28 of 71                       | 4 + 28 of 71                       |
+| Computing      | 6-8    | 4 + 27 of 71                       | 4 + 27 of 71                       |
 | Computing      | 9-12   | 3 + 33 of 65                       | 3 + 33 of 65                       |
 
-Not compared: Arts and Career and technical education. The reviewers compared 116 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 116 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
 
 ## Standards
 
@@ -43,6 +43,7 @@ Not compared: Arts and Career and technical education. The reviewers compared 11
 | Social studies                 | [2018 History and Social Science Framework](https://www.doe.mass.edu/frameworks/current.html). Kindergarten to grade 12. Adopted in 2018. A code looks like this: 5.T1                                                                                             | 2026-12-28 |
 | Arts                           | [2019 Arts Framework](https://www.doe.mass.edu/frameworks/current.html). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2019. A code looks like this: 1-2.D.Cr.01                                                                    | 2026-12-28 |
 | Computing                      | [2016 Digital Literacy and Computer Science Framework](https://www.doe.mass.edu/frameworks/current.html). Kindergarten to grade 12. Adopted in 2016. A code looks like this: 3-5.CAS.a                                                                             | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                     | 2026-12-31 |
 | Career and technical education | [Career and Technical Education Frameworks](https://www.doe.mass.edu/ccte/frameworks/frameworks.html). Adopted in 2025.                                                                                                                                            | 2026-12-28 |
 
 ## Tests

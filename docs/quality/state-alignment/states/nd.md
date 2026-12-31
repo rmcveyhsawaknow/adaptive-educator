@@ -6,29 +6,33 @@ Department of education: [North Dakota Department of Public Instruction](https:/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today                              | With all courses                   |
-| -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
-| Math           | K-2                | 22 + 43 of 80, and 4 with a helper | 22 + 43 of 80, and 4 with a helper |
-| Math           | 3-5                | 46 + 43 of 91                      | 46 + 43 of 91                      |
-| Math           | 6-8                | 36 + 39 of 79                      | 36 + 39 of 79                      |
-| Math           | 9-12               | 44 + 114 of 197                    | 44 + 114 of 197                    |
-| English        | K-2                | 14 + 117 of 202                    | 14 + 117 of 202                    |
-| English        | 3-5                | 0 + 45 of 211                      | 0 + 45 of 211                      |
-| English        | 6-8                | 22 + 59 of 123                     | 22 + 59 of 123                     |
-| English        | 9-12               | 12 + 67 of 101                     | 12 + 67 of 101                     |
-| Science        | K-2                | 8 + 24 of 33                       | 8 + 24 of 33                       |
-| Science        | 3-5                | 22 + 20 of 42                      | 22 + 20 of 42                      |
-| Science        | 6-8                | 29 + 29 of 58                      | 29 + 29 of 58                      |
-| Science        | 9-12               | 31 + 35 of 69                      | 31 + 35 of 69                      |
-| Social studies | K-2                | 1 + 3 of 19                        | 1 + 3 of 19                        |
-| Social studies | 3-5                | 1 + 15 of 33                       | 1 + 15 of 33                       |
-| Social studies | More than one band | 5 + 45 of 147                      | 5 + 45 of 147                      |
-| Computing      | K-2                | 9 + 25 of 79                       | 9 + 25 of 79                       |
-| Computing      | 3-5                | 14 + 37 of 79                      | 14 + 37 of 79                      |
-| Computing      | 6-8                | 9 + 45 of 82                       | 9 + 45 of 82                       |
-| Computing      | 9-12               | 2 + 21 of 50                       | 2 + 21 of 50                       |
+| Subject          | Grades             | Today                              | With all courses                   |
+| ---------------- | ------------------ | ---------------------------------- | ---------------------------------- |
+| Math             | K-2                | 22 + 43 of 80, and 4 with a helper | 22 + 43 of 80, and 4 with a helper |
+| Math             | 3-5                | 46 + 43 of 91                      | 46 + 43 of 91                      |
+| Math             | 6-8                | 17 + 26 of 79                      | 17 + 26 of 79                      |
+| Math             | 9-12               | 44 + 114 of 197                    | 44 + 114 of 197                    |
+| English          | K-2                | 14 + 117 of 202                    | 14 + 117 of 202                    |
+| English          | 3-5                | 0 + 39 of 211                      | 0 + 39 of 211                      |
+| English          | 6-8                | 12 + 22 of 123                     | 12 + 22 of 123                     |
+| English          | 9-12               | 11 + 66 of 101                     | 11 + 66 of 101                     |
+| Science          | K-2                | 8 + 24 of 33                       | 8 + 24 of 33                       |
+| Science          | 3-5                | 22 + 20 of 42                      | 22 + 20 of 42                      |
+| Science          | 6-8                | 29 + 29 of 58                      | 29 + 29 of 58                      |
+| Science          | 9-12               | 31 + 35 of 69                      | 31 + 35 of 69                      |
+| Social studies   | K-2                | 1 + 3 of 19                        | 1 + 3 of 19                        |
+| Social studies   | 3-5                | 1 + 15 of 33                       | 1 + 15 of 33                       |
+| Social studies   | More than one band | 5 + 44 of 147                      | 5 + 44 of 147                      |
+| Computing        | K-2                | 9 + 25 of 79                       | 9 + 25 of 79                       |
+| Computing        | 3-5                | 14 + 37 of 79                      | 14 + 37 of 79                      |
+| Computing        | 6-8                | 9 + 45 of 82                       | 9 + 45 of 82                       |
+| Computing        | 9-12               | 2 + 21 of 50                       | 2 + 21 of 50                       |
+| Personal finance | K-2                | 4 + 25 of 48                       | 4 + 25 of 48                       |
+| Personal finance | 3-5                | 3 + 27 of 57                       | 3 + 27 of 57                       |
+| Personal finance | 6-8                | 3 + 46 of 69                       | 3 + 46 of 69                       |
+| Personal finance | 9-12               | 0 + 17 of 44                       | 0 + 17 of 44                       |
 
 Not compared: Arts and Career and technical education. No course was compared with a test of North Dakota itself.
 
@@ -43,6 +47,7 @@ Not compared: Arts and Career and technical education. No course was compared wi
 | Social studies                 | [2025 North Dakota Financial Literacy Content Standards](https://www.nd.gov/dpi/districtsschools/north-dakota-education-content-standards/financial-literacy). Kindergarten to grade 12. Adopted in 2025. Schools have used it since fall 2026. A code looks like this: 9-10.FA.T.1                        | 2026-12-28 |
 | Arts                           | [2019 North Dakota Fine Arts Content Standards](https://www.nd.gov/dpi/districtsschools/north-dakota-education-content-standards/fine-arts). Kindergarten to grade 12. Adopted in 2019. A code looks like this: VA:Cr1.7a                                                                                  | 2026-12-28 |
 | Computing                      | [2025 North Dakota Computer Science and Cybersecurity Content Standards](https://www.nd.gov/dpi/districtsschools/north-dakota-education-content-standards/computer-science-cybersecurity). Kindergarten to grade 12. Adopted in 2025. Schools have used it since fall 2026. A code looks like this: 3.NI.1 | 2026-12-28 |
+| Personal finance               | [2025 North Dakota Financial Literacy Content Standards](https://www.nd.gov/dpi/sites/default/files/documents/Academic%20Support/Financial%20Literacy%20Standards%202025-ada.pdf). Kindergarten to grade 12. Written by the state itself. Adopted in 2025. A code looks like this: 6.MM.B.2                | 2026-12-31 |
 | Career and technical education | [North Dakota Career and Technical Education content standards](https://www.cte.nd.gov/standards-frameworks-course-codes). A code looks like this: 1.1.1                                                                                                                                                   | 2026-12-28 |
 
 ## Tests

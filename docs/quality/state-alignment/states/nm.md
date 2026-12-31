@@ -6,17 +6,17 @@ Department of education: [New Mexico Public Education Department](https://web.pe
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                              | With all courses                   |
 | -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
 | Math           | K-2                | 44 + 26 of 77, and 7 with a helper | 44 + 26 of 77, and 7 with a helper |
 | Math           | 3-5                | 84 + 30 of 114                     | 84 + 30 of 114                     |
-| Math           | 6-8                | 77 + 49 of 126                     | 77 + 49 of 126                     |
+| Math           | 6-8                | 22 + 25 of 126                     | 22 + 25 of 126                     |
 | Math           | 9-12               | 52 + 107 of 192                    | 52 + 107 of 192                    |
 | English        | K-2                | 44 + 86 of 240                     | 44 + 86 of 240                     |
-| English        | 3-5                | 2 + 13 of 289                      | 2 + 13 of 289                      |
-| English        | 6-8                | 81 + 99 of 298                     | 81 + 99 of 298                     |
+| English        | 3-5                | 0 + 12 of 289                      | 0 + 12 of 289                      |
+| English        | 6-8                | 26 + 33 of 298                     | 26 + 33 of 298                     |
 | English        | 9-12               | 53 + 69 of 236                     | 53 + 69 of 236                     |
 | English        | More than one band | 0 + 0 of 1                         | 0 + 0 of 1                         |
 | Science        | K-2                | 8 + 24 of 34                       | 8 + 24 of 34                       |
@@ -25,10 +25,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12               | 33 + 36 of 73                      | 33 + 36 of 73                      |
 | Social studies | K-2                | 9 + 43 of 81                       | 9 + 43 of 81                       |
 | Social studies | 3-5                | 9 + 45 of 91                       | 9 + 45 of 91                       |
-| Social studies | 6-8                | 8 + 89 of 238                      | 8 + 89 of 238                      |
+| Social studies | 6-8                | 5 + 82 of 238                      | 5 + 82 of 238                      |
 | Social studies | 9-12               | 38 + 214 of 379                    | 38 + 214 of 379                    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 6 of our courses with tests or program standards of New Mexico. What they found stands in the result of each course.
+Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 6 of our courses with tests or program standards of New Mexico. What they found stands in the result of each course.
 
 ## Standards
 
@@ -40,6 +40,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [New Mexico Social Studies Standards](https://web.ped.nm.gov/bureaus/instructional-materials/new-mexico-adopted-content-standards/). Kindergarten to grade 12. Adopted in 2022. Schools have used it since fall 2023. A code looks like this: 9-12.Civ.40                                                 | 2026-12-28 |
 | Arts                           | [New Mexico Core Arts Standards](https://web.ped.nm.gov/bureaus/instructional-materials/new-mexico-adopted-content-standards/). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2018. Schools have used it since fall 2018.                                                  | 2026-12-28 |
 | Computing                      | [2026 CSTA PK–12 Computer Science Standards](https://web.ped.nm.gov/bureaus/instructional-materials/new-mexico-adopted-content-standards/). Kindergarten to grade 12. The same as: csta.                                                                                                                  | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                            | 2026-12-31 |
 | Career and technical education | [7-12 Career and Technical Education Standards (6.29.3 NMAC)](https://web.ped.nm.gov/bureaus/instructional-materials/new-mexico-adopted-content-standards/). Grades 7 to 12. Based on: Common Career Technical Core. The state made changes. Adopted in 2009. Schools have used it since fall 2009.       | 2026-12-28 |
 
 ## Tests

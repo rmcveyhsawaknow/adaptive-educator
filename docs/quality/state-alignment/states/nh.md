@@ -6,17 +6,17 @@ Department of education: [New Hampshire Department of Education](https://www.edu
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                              | With all courses                   |
 | -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
 | Math           | K-2                | 44 + 26 of 77, and 7 with a helper | 44 + 26 of 77, and 7 with a helper |
 | Math           | 3-5                | 84 + 30 of 114                     | 84 + 30 of 114                     |
-| Math           | 6-8                | 77 + 49 of 126                     | 77 + 49 of 126                     |
+| Math           | 6-8                | 22 + 25 of 126                     | 22 + 25 of 126                     |
 | Math           | 9-12               | 52 + 107 of 192                    | 52 + 107 of 192                    |
 | English        | K-2                | 44 + 81 of 224                     | 44 + 81 of 224                     |
-| English        | 3-5                | 2 + 13 of 262                      | 2 + 13 of 262                      |
-| English        | 6-8                | 81 + 88 of 273                     | 81 + 88 of 273                     |
+| English        | 3-5                | 0 + 12 of 262                      | 0 + 12 of 262                      |
+| English        | 6-8                | 26 + 24 of 273                     | 26 + 24 of 273                     |
 | English        | 9-12               | 53 + 65 of 228                     | 53 + 65 of 228                     |
 | English        | More than one band | 0 + 0 of 1                         | 0 + 0 of 1                         |
 | Science        | K-2                | 8 + 24 of 33                       | 8 + 24 of 33                       |
@@ -29,7 +29,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 9-12               | 4 + 52 of 106                      | 4 + 52 of 106                      |
 | Social studies | More than one band | 4 + 26 of 63                       | 4 + 26 of 63                       |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of New Hampshire itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of New Hampshire itself.
 
 ## Standards
 
@@ -41,6 +41,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [K-12 Social Studies New Hampshire Curriculum Framework](https://www.education.nh.gov/sites/g/files/ehbemt326/files/inline-documents/standards-socialstudies-framework.pdf). Kindergarten to grade 12. Adopted in 2006.       | 2026-12-28 |
 | Arts                           | [NH College and Career Ready Standards: The Arts](https://www.education.nh.gov/who-we-are/division-of-learner-support/bureau-of-instructional-support/career-and-college-ready-standards).                                    | 2026-12-28 |
 | Computing                      | [New Hampshire Computer Science Standards](https://www.education.nh.gov/sites/g/files/ehbemt326/files/inline-documents/standards-cs1.pdf). Kindergarten to grade 12. Based on: csta. The state made changes. Adopted in 2018. | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                | 2026-12-31 |
 | Career and technical education | [Career and technical education program competencies](https://www.education.nh.gov/sites/g/files/ehbemt326/files/inline-documents/2020-04/perkins-v-state-plan.pdf).                                                          | 2026-12-28 |
 
 ## Tests

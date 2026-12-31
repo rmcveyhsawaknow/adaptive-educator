@@ -6,46 +6,48 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today                               | With all courses                    |
-| -------------- | ------------------ | ----------------------------------- | ----------------------------------- |
-| Math           | K-2                | 17 + 80 of 123, and 8 with a helper | 17 + 80 of 123, and 8 with a helper |
-| Math           | 3-5                | 33 + 92 of 137                      | 33 + 92 of 137                      |
-| Math           | 6-8                | 25 + 69 of 97                       | 25 + 69 of 97                       |
-| Math           | More than one band | 40 + 186 of 268                     | 40 + 186 of 268                     |
-| English        | K-2                | 14 + 91 of 182                      | 14 + 91 of 182                      |
-| English        | 3-5                | 0 + 27 of 175                       | 0 + 27 of 175                       |
-| English        | 6-8                | 22 + 72 of 162                      | 22 + 72 of 162                      |
-| English        | 9-12               | 21 + 131 of 210                     | 21 + 131 of 210                     |
-| Science        | K-2                | 12 + 47 of 69                       | 12 + 47 of 69                       |
-| Science        | 3-5                | 24 + 30 of 99                       | 24 + 30 of 99                       |
-| Science        | 6-8                | 33 + 44 of 133                      | 33 + 44 of 133                      |
-| Science        | 9-12               | 50 + 96 of 200                      | 50 + 96 of 200                      |
-| Social studies | K-2                | 8 + 27 of 55                        | 8 + 27 of 55                        |
-| Social studies | 3-5                | 2 + 29 of 69                        | 2 + 29 of 69                        |
-| Social studies | 6-8                | 1 + 52 of 127                       | 1 + 52 of 127                       |
-| Social studies | 9-12               | 0 + 111 of 265                      | 0 + 111 of 265                      |
-| Computing      | K-2                | 13 + 22 of 57                       | 13 + 22 of 57                       |
-| Computing      | 3-5                | 13 + 41 of 66                       | 13 + 41 of 66                       |
-| Computing      | 6-8                | 16 + 34 of 66                       | 16 + 34 of 66                       |
-| Computing      | 9-12               | 6 + 37 of 54                        | 6 + 37 of 54                        |
+| Subject          | Grades             | Today                               | With all courses                    |
+| ---------------- | ------------------ | ----------------------------------- | ----------------------------------- |
+| Math             | K-2                | 17 + 80 of 123, and 8 with a helper | 17 + 80 of 123, and 8 with a helper |
+| Math             | 3-5                | 31 + 89 of 137                      | 31 + 89 of 137                      |
+| Math             | 6-8                | 12 + 38 of 97                       | 12 + 38 of 97                       |
+| Math             | More than one band | 24 + 184 of 268                     | 24 + 184 of 268                     |
+| English          | K-2                | 14 + 91 of 182                      | 14 + 91 of 182                      |
+| English          | 3-5                | 0 + 20 of 175                       | 0 + 20 of 175                       |
+| English          | 6-8                | 8 + 28 of 162                       | 8 + 28 of 162                       |
+| English          | 9-12               | 20 + 127 of 210                     | 20 + 127 of 210                     |
+| Science          | K-2                | 12 + 47 of 69                       | 12 + 47 of 69                       |
+| Science          | 3-5                | 24 + 30 of 99                       | 24 + 30 of 99                       |
+| Science          | 6-8                | 33 + 40 of 133                      | 33 + 40 of 133                      |
+| Science          | 9-12               | 50 + 96 of 200                      | 50 + 96 of 200                      |
+| Social studies   | K-2                | 8 + 27 of 55                        | 8 + 27 of 55                        |
+| Social studies   | 3-5                | 2 + 29 of 69                        | 2 + 29 of 69                        |
+| Social studies   | 6-8                | 1 + 52 of 127                       | 1 + 52 of 127                       |
+| Social studies   | 9-12               | 0 + 111 of 265                      | 0 + 111 of 265                      |
+| Computing        | K-2                | 13 + 22 of 57                       | 13 + 22 of 57                       |
+| Computing        | 3-5                | 13 + 41 of 66                       | 13 + 41 of 66                       |
+| Computing        | 6-8                | 16 + 34 of 66                       | 16 + 34 of 66                       |
+| Computing        | 9-12               | 6 + 37 of 54                        | 6 + 37 of 54                        |
+| Personal finance | More than one band | 0 + 19 of 39                        | 0 + 19 of 39                        |
 
 Not compared: Arts and Career and technical education. The reviewers compared 21 of our courses with tests or program standards of Oklahoma. What they found stands in the result of each course.
 
 ## Standards
 
-| Subject                        | Document                                                                                                                                                                                                                                                                                 | Checked    |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Math                           | [2022 Oklahoma Academic Standards for Mathematics](https://oklahoma.gov/education/services/standards-learning/mathematics.html). Kindergarten to grade 12. Adopted in 2022. Schools have used it since fall 2023. A code looks like this: 3.N.1.1                                        | 2026-12-28 |
-| English                        | [2021 Oklahoma Academic Standards for English Language Arts](https://oklahoma.gov/education/services/standards-learning/oklahoma-academic-standards.html). Kindergarten to grade 12. Adopted in 2021. A code looks like this: PK.4.R.1                                                   | 2026-12-28 |
-| Science                        | [2020 Oklahoma Academic Standards for Science](https://oklahoma.gov/education/services/standards-learning/oklahoma-academic-standards.html). Kindergarten to grade 12. Adopted in 2020. A code looks like this: 4.ESS1.1                                                                 | 2026-12-28 |
-| Science                        | [2026 Oklahoma Academic Standards for Science](https://oklahoma.gov/education/services/standards-learning/oklahoma-academic-standards.html). Kindergarten to grade 12. Adopted in 2025. A code looks like this: 4.PS3.1                                                                  | 2026-12-28 |
-| Social studies                 | [2019 Oklahoma Academic Standards for Social Studies](https://oklahoma.gov/education/services/standards-learning/oklahoma-academic-standards.html). Kindergarten to grade 12. Adopted in 2019. A code looks like this: 4.1.1                                                             | 2026-12-28 |
-| Social studies                 | [2026 Oklahoma Academic Standards for Social Studies](https://oklahoma.gov/education/services/standards-learning/oklahoma-academic-standards.html). Kindergarten to grade 12. Adopted in 2026. A code looks like this: 3.P.1.1                                                           | 2026-12-28 |
-| Arts                           | [Oklahoma Academic Standards for Fine Arts](https://oklahoma.gov/education/services/standards-learning/fine-arts.html). Kindergarten to grade 12. Adopted in 2023. A code looks like this: 7.D.CR.1.2                                                                                    | 2026-12-28 |
-| Computing                      | [2023 Oklahoma Academic Standards for Computer Science](https://oklahoma.gov/education/services/standards-learning/computer-science/computer-science-standards.html). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2024. A code looks like this: 3.CS.D.01 | 2026-12-28 |
-| Career and technical education | [Oklahoma Career Clusters](https://oklahoma.gov/careertech/educators/career-clusters.html). A code looks like this: CS.02.02.01.b                                                                                                                                                        | 2026-12-28 |
+| Subject                        | Document                                                                                                                                                                                                                                                                                                                       | Checked    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
+| Math                           | [2022 Oklahoma Academic Standards for Mathematics](https://oklahoma.gov/education/services/standards-learning/mathematics.html). Kindergarten to grade 12. Adopted in 2022. Schools have used it since fall 2023. A code looks like this: 3.N.1.1                                                                              | 2026-12-28 |
+| English                        | [2021 Oklahoma Academic Standards for English Language Arts](https://oklahoma.gov/education/services/standards-learning/oklahoma-academic-standards.html). Kindergarten to grade 12. Adopted in 2021. A code looks like this: PK.4.R.1                                                                                         | 2026-12-28 |
+| Science                        | [2020 Oklahoma Academic Standards for Science](https://oklahoma.gov/education/services/standards-learning/oklahoma-academic-standards.html). Kindergarten to grade 12. Adopted in 2020. A code looks like this: 4.ESS1.1                                                                                                       | 2026-12-28 |
+| Science                        | [2026 Oklahoma Academic Standards for Science](https://oklahoma.gov/education/services/standards-learning/oklahoma-academic-standards.html). Kindergarten to grade 12. Adopted in 2025. A code looks like this: 4.PS3.1                                                                                                        | 2026-12-28 |
+| Social studies                 | [2019 Oklahoma Academic Standards for Social Studies](https://oklahoma.gov/education/services/standards-learning/oklahoma-academic-standards.html). Kindergarten to grade 12. Adopted in 2019. A code looks like this: 4.1.1                                                                                                   | 2026-12-28 |
+| Social studies                 | [2026 Oklahoma Academic Standards for Social Studies](https://oklahoma.gov/education/services/standards-learning/oklahoma-academic-standards.html). Kindergarten to grade 12. Adopted in 2026. A code looks like this: 3.P.1.1                                                                                                 | 2026-12-28 |
+| Arts                           | [Oklahoma Academic Standards for Fine Arts](https://oklahoma.gov/education/services/standards-learning/fine-arts.html). Kindergarten to grade 12. Adopted in 2023. A code looks like this: 7.D.CR.1.2                                                                                                                          | 2026-12-28 |
+| Computing                      | [2023 Oklahoma Academic Standards for Computer Science](https://oklahoma.gov/education/services/standards-learning/computer-science/computer-science-standards.html). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2024. A code looks like this: 3.CS.D.01                                       | 2026-12-28 |
+| Personal finance               | [Oklahoma Academic Standards for Personal Financial Literacy](https://oklahoma.gov/content/dam/ok/en/osde/documents/services/standards-learning/personal-financial-literacy/2024_OAS_Personal_Financial_literacy_Standards.pdf). Grades 7 to 12. Written by the state itself. Adopted in 2024. A code looks like this: PFL 1.1 | 2026-12-31 |
+| Career and technical education | [Oklahoma Career Clusters](https://oklahoma.gov/careertech/educators/career-clusters.html). A code looks like this: CS.02.02.01.b                                                                                                                                                                                              | 2026-12-28 |
 
 ## Tests
 

@@ -6,30 +6,33 @@ Department of education: [Maryland State Department of Education](https://msde.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                               | With all courses                    |
-| -------------- | ------ | ----------------------------------- | ----------------------------------- |
-| Math           | K-2    | 52 + 45 of 112, and 8 with a helper | 52 + 45 of 112, and 8 with a helper |
-| Math           | 3-5    | 111 + 76 of 198                     | 111 + 76 of 198                     |
-| Math           | 6-8    | 95 + 91 of 192                      | 95 + 91 of 192                      |
-| Math           | 9-12   | 30 + 110 of 159                     | 30 + 110 of 159                     |
-| English        | K-2    | 117 + 437 of 1035                   | 117 + 437 of 1035                   |
-| English        | 3-5    | 14 + 121 of 1287                    | 14 + 121 of 1287                    |
-| English        | 6-8    | 270 + 398 of 993                    | 270 + 398 of 993                    |
-| English        | 9-12   | 115 + 291 of 597                    | 115 + 291 of 597                    |
-| Science        | K-2    | 17 + 75 of 118                      | 17 + 75 of 118                      |
-| Science        | 3-5    | 46 + 72 of 162                      | 46 + 72 of 162                      |
-| Science        | 6-8    | 67 + 104 of 225                     | 67 + 104 of 225                     |
-| Science        | 9-12   | 64 + 127 of 250                     | 64 + 127 of 250                     |
-| Social studies | K-2    | 19 + 82 of 161                      | 19 + 82 of 161                      |
-| Social studies | 3-5    | 2 + 60 of 114                       | 2 + 60 of 114                       |
-| Social studies | 6-8    | 1 + 76 of 183                       | 1 + 76 of 183                       |
-| Social studies | 9-12   | 0 + 137 of 279                      | 0 + 137 of 279                      |
-| Computing      | K-2    | 10 + 21 of 54                       | 10 + 21 of 54                       |
-| Computing      | 3-5    | 16 + 42 of 65                       | 16 + 42 of 65                       |
-| Computing      | 6-8    | 11 + 41 of 66                       | 11 + 41 of 66                       |
-| Computing      | 9-12   | 6 + 41 of 64                        | 6 + 41 of 64                        |
+| Subject          | Grades | Today                               | With all courses                    |
+| ---------------- | ------ | ----------------------------------- | ----------------------------------- |
+| Math             | K-2    | 52 + 45 of 112, and 8 with a helper | 52 + 45 of 112, and 8 with a helper |
+| Math             | 3-5    | 111 + 75 of 198                     | 111 + 75 of 198                     |
+| Math             | 6-8    | 34 + 48 of 192                      | 34 + 48 of 192                      |
+| Math             | 9-12   | 30 + 110 of 159                     | 30 + 110 of 159                     |
+| English          | K-2    | 117 + 437 of 1035                   | 117 + 437 of 1035                   |
+| English          | 3-5    | 5 + 102 of 1287                     | 5 + 102 of 1287                     |
+| English          | 6-8    | 101 + 139 of 993                    | 101 + 139 of 993                    |
+| English          | 9-12   | 114 + 290 of 597                    | 114 + 290 of 597                    |
+| Science          | K-2    | 17 + 75 of 118                      | 17 + 75 of 118                      |
+| Science          | 3-5    | 46 + 72 of 162                      | 46 + 72 of 162                      |
+| Science          | 6-8    | 67 + 101 of 225                     | 67 + 101 of 225                     |
+| Science          | 9-12   | 64 + 127 of 250                     | 64 + 127 of 250                     |
+| Social studies   | K-2    | 19 + 82 of 161                      | 19 + 82 of 161                      |
+| Social studies   | 3-5    | 2 + 60 of 114                       | 2 + 60 of 114                       |
+| Social studies   | 6-8    | 1 + 76 of 183                       | 1 + 76 of 183                       |
+| Social studies   | 9-12   | 0 + 137 of 279                      | 0 + 137 of 279                      |
+| Computing        | K-2    | 10 + 21 of 54                       | 10 + 21 of 54                       |
+| Computing        | 3-5    | 16 + 42 of 65                       | 16 + 42 of 65                       |
+| Computing        | 6-8    | 11 + 41 of 66                       | 11 + 41 of 66                       |
+| Computing        | 9-12   | 6 + 41 of 64                        | 6 + 41 of 64                        |
+| Personal finance | 3-5    | 0 + 10 of 14                        | 0 + 10 of 14                        |
+| Personal finance | 6-8    | 0 + 12 of 18                        | 0 + 12 of 18                        |
+| Personal finance | 9-12   | 0 + 12 of 19                        | 0 + 12 of 19                        |
 
 Not compared: Arts and Career and technical education. The reviewers compared 14 of our courses with tests or program standards of Maryland. What they found stands in the result of each course.
 
@@ -47,6 +50,7 @@ Not compared: Arts and Career and technical education. The reviewers compared 14
 | Arts                           | [Maryland Fine Arts Frameworks](https://msde.maryland.gov/academics/subjects/arts/arts-academic-standards). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2017. Its use ends in spring 2028. A code looks like this: I:P-2:1                                 | 2026-12-28 |
 | Arts                           | [Maryland Fine Arts Standards and Frameworks](https://msde.maryland.gov/academics/subjects/arts/arts-academic-standards). Kindergarten to grade 12. Adopted in 2026. Schools start to use it in fall 2028. A code looks like this: D.CR3.4.A                                                | 2026-12-28 |
 | Computing                      | [Maryland's K-12 Computer Science Standards](https://msde.maryland.gov/media/20338). Kindergarten to grade 12. Based on: csta. The state made changes. Adopted in 2018. A code looks like this: K.CS.D.01                                                                                   | 2026-12-28 |
+| Personal finance               | [The Maryland State Standards for Personal Financial Literacy Education](https://msde.maryland.gov/media/20342). Grades 3 to 12. Written by the state itself.                                                                                                                               | 2026-12-31 |
 | Career and technical education | [Career and Technical Education content standards](https://msde.maryland.gov/academics/paths-graduation/career-technical-education/cte-academic-standards). Adopted in 2025. Schools start to use it in fall 2027.                                                                          | 2026-12-28 |
 
 ## Tests

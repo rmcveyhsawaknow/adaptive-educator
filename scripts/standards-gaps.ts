@@ -42,7 +42,7 @@ export const FIRST_SUBJECTS = [
   'social-studies',
 ] as const satisfies readonly Subject[]
 /** Subjects that joined later (docs/quality/state-alignment.md). Each has its own line, so no older number changes. */
-export const ADDED_SUBJECTS = ['computing'] as const satisfies readonly Subject[]
+export const ADDED_SUBJECTS = ['computing', 'personal-finance'] as const satisfies readonly Subject[]
 
 /** Every status, with what closes it. */
 export const STATUSES = {
@@ -361,18 +361,20 @@ ${table(
 
 ## Subjects that joined later
 
-Computing joined on December 31, 2026 ([#1639](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1639)). It is not in the sums above, so the four first subjects keep their numbers. The states without a list are named in [the table of each subject](#every-state).
+Computing ([#1639](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1639)) and personal finance ([#1640](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1640)) joined on December 31, 2026. They are not in the sums above, so the four first subjects keep their numbers. The states without a list are named in [the table of each subject](#every-state).
 
 ${table(
-  ['Status', 'What it means', ...ADDED_SUBJECTS.map((subject) => AREA_NAMES[subject]), 'Share'],
+  ['Status', 'What it means', ...ADDED_SUBJECTS.flatMap((subject) => [AREA_NAMES[subject], 'Share'])],
   [
     ...ORDER.filter((status) => added.some(({ counts }) => counts[status])).map((status) => [
       `\`${status}\``,
       STATUSES[status],
-      ...added.map(({ counts }) => number(counts[status] ?? 0)),
-      share(added[0]!.counts[status] ?? 0, totalOf(added[0]!.counts)),
+      ...added.flatMap(({ counts }) => [
+        number(counts[status] ?? 0),
+        share(counts[status] ?? 0, totalOf(counts)),
+      ]),
     ]),
-    ['All', '', ...added.map(({ counts }) => number(totalOf(counts))), '100%'],
+    ['All', '', ...added.flatMap(({ counts }) => [number(totalOf(counts)), '100%'])],
   ],
 )}
 

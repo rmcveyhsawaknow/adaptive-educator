@@ -6,28 +6,28 @@ Department of education: [Minnesota Department of Education](https://education.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                              | With all courses                   |
 | -------------- | ------ | ---------------------------------- | ---------------------------------- |
 | Math           | K-2    | 20 + 44 of 79, and 1 with a helper | 20 + 44 of 79, and 1 with a helper |
-| Math           | 3-5    | 25 + 60 of 109                     | 25 + 60 of 109                     |
-| Math           | 6-8    | 26 + 67 of 107                     | 26 + 67 of 107                     |
-| Math           | 9-12   | 13 + 54 of 78                      | 13 + 54 of 78                      |
+| Math           | 3-5    | 25 + 55 of 109                     | 25 + 55 of 109                     |
+| Math           | 6-8    | 8 + 47 of 107                      | 8 + 47 of 107                      |
+| Math           | 9-12   | 13 + 53 of 78                      | 13 + 53 of 78                      |
 | English        | K-2    | 7 + 72 of 224                      | 7 + 72 of 224                      |
-| English        | 3-5    | 2 + 28 of 208                      | 2 + 28 of 208                      |
-| English        | 6-8    | 19 + 93 of 189                     | 19 + 93 of 189                     |
-| English        | 9-12   | 19 + 105 of 191                    | 19 + 105 of 191                    |
+| English        | 3-5    | 0 + 21 of 208                      | 0 + 21 of 208                      |
+| English        | 6-8    | 8 + 33 of 189                      | 8 + 33 of 189                      |
+| English        | 9-12   | 19 + 104 of 191                    | 19 + 104 of 191                    |
 | Science        | K-2    | 5 + 30 of 45                       | 5 + 30 of 45                       |
 | Science        | 3-5    | 14 + 23 of 40                      | 14 + 23 of 40                      |
 | Science        | 6-8    | 24 + 31 of 57                      | 24 + 31 of 57                      |
 | Science        | 9-12   | 27 + 33 of 71                      | 27 + 33 of 71                      |
 | Social studies | K-2    | 5 + 33 of 59                       | 5 + 33 of 59                       |
 | Social studies | 3-5    | 1 + 43 of 68                       | 1 + 43 of 68                       |
-| Social studies | 6-8    | 3 + 55 of 104                      | 3 + 55 of 104                      |
+| Social studies | 6-8    | 3 + 54 of 104                      | 3 + 54 of 104                      |
 | Social studies | 9-12   | 0 + 58 of 167                      | 0 + 58 of 167                      |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Minnesota itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Minnesota itself.
 
 ## Standards
 
@@ -40,6 +40,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [2021 Minnesota K–12 Academic Standards in Social Studies](https://education.mn.gov/mde/dse/stds/). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: 3.1.4.1               | 2026-12-28 |
 | Arts                           | [2018 Minnesota K-12 Academic Standards in Arts Education](https://education.mn.gov/MDE/dse/stds/Arts/). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2023.                                          | 2026-12-28 |
 | Computing                      | The state says it has none.                                                                                                                                                                                                        | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                     | 2026-12-31 |
 | Career and technical education | The state says it has none.                                                                                                                                                                                                        | 2026-12-28 |
 
 ## Tests

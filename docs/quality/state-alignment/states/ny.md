@@ -6,17 +6,17 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 179 published courses. "With all courses" counts the 179 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                              | With all courses                   |
 | -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
 | Math           | K-2                | 46 + 35 of 90, and 6 with a helper | 46 + 35 of 90, and 6 with a helper |
 | Math           | 3-5                | 90 + 38 of 128                     | 90 + 38 of 128                     |
-| Math           | 6-8                | 75 + 51 of 127                     | 75 + 51 of 127                     |
+| Math           | 6-8                | 22 + 25 of 127                     | 22 + 25 of 127                     |
 | Math           | 9-12               | 49 + 127 of 211                    | 49 + 127 of 211                    |
 | English        | K-2                | 25 + 65 of 156                     | 25 + 65 of 156                     |
-| English        | 3-5                | 2 + 17 of 184                      | 2 + 17 of 184                      |
-| English        | 6-8                | 45 + 103 of 225                    | 45 + 103 of 225                    |
+| English        | 3-5                | 0 + 12 of 184                      | 0 + 12 of 184                      |
+| English        | 6-8                | 21 + 36 of 225                     | 21 + 36 of 225                     |
 | English        | 9-12               | 15 + 54 of 112                     | 15 + 54 of 112                     |
 | Science        | K-2                | 8 + 25 of 34                       | 8 + 25 of 34                       |
 | Science        | 3-5                | 25 + 20 of 46                      | 25 + 20 of 46                      |
@@ -28,7 +28,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 9-12               | 13 + 81 of 241                     | 13 + 81 of 241                     |
 | Social studies | More than one band | 0 + 8 of 15                        | 0 + 8 of 15                        |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of New York itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of New York itself.
 
 ## Standards
 
@@ -40,6 +40,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [New York State K-12 Social Studies Framework](https://www.nysed.gov/standards-instruction/social-studies). Kindergarten to grade 12. Adopted in 2014. A code looks like this: 10.2a                                                                                                      | 2026-12-28 |
 | Arts                           | [New York State Learning Standards for the Arts](https://www.nysed.gov/standards-instruction/arts). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2017. Schools have used it since fall 2018. A code looks like this: VA:Cr1.1.K                           | 2026-12-28 |
 | Computing                      | [New York State K-12 Computer Science and Digital Fluency Learning Standards](https://www.nysed.gov/standards-instruction/computer-science-and-digital-fluency). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2024. A code looks like this: 4-6.CT.1        | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                            | 2026-12-31 |
 | Career and technical education | [Learning Standards for Career Development and Occupational Studies (CDOS)](https://www.nysed.gov/career-technical-education/new-york-state-learning-standards).                                                                                                                          | 2026-12-28 |
 
 ## Tests
