@@ -61,6 +61,34 @@ export const GRAPHS: Lab['materials'] = [
   material('bar-chart'),
 ]
 
+/** A simulation with chance and many runs, and one without. */
+export const MODELS: Lab['materials'] = [
+  {
+    ...material('simulation-board', 1, {
+      start: 40,
+      steps: 30,
+      grow: 30,
+      room: 120,
+      lose: 28,
+      'open-lose': 1,
+      spread: 1,
+      runs: 100,
+      limit: 10,
+      'cost-lose': 2,
+    }),
+    names: { amount: 'foxes', step: 'year', lose: 'foxes that die on the road' },
+  },
+  {
+    ...material(
+      'simulation-board',
+      1,
+      { start: 20, steps: 24, rest: -5, lose: 10, add: 0, 'open-add': 1, 'add-step': 0.5 },
+      'house',
+    ),
+    names: { amount: 'warmth in the house', step: 'hour', unit: '°C', add: 'heat from the stove' },
+  },
+]
+
 /** A quantum board with a tile of each kind. */
 export const QUBITS: Lab['materials'] = [
   material('quantum-board', 1, { qubits: 3, seed: 7 }),
