@@ -1,0 +1,482 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "beyond-the-real",
+  "minutes": 18,
+  "title": "Draw it and solve them all",
+  "summary": "Ten tasks: solve equations with every kind of solution, complete squares and draw two graphs.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-why-closed",
+      "type": "choice",
+      "skills": ["math.algebra.polynomials"],
+      "prompt": "Why is the product of two polynomials always a polynomial?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A term times a term is a term, and you only add them."
+        },
+        {
+          "id": "b",
+          "text": "The degree always stays the same when you multiply.",
+          "feedback": "The product of x and x has the degree 2. That is no reason either way."
+        },
+        {
+          "id": "c",
+          "text": "You can always divide the product back into its factors.",
+          "feedback": "Dividing is what can lead out of the family."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you get when you multiply $3x^2$ by $5x$?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A term times a term is a term, such as $15x^3$. A sum of such terms is a polynomial.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-closed",
+      "type": "multi",
+      "skills": ["math.algebra.polynomials"],
+      "prompt": "Which results are always polynomials, for any two polynomials P and Q? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{P}{Q}$",
+          "feedback": "Take P = 1 and Q = x."
+        },
+        {
+          "id": "b",
+          "text": "$Q - P$"
+        },
+        {
+          "id": "c",
+          "text": "$\\sqrt{P}$",
+          "feedback": "Take P = x. A root of x is not a power 0, 1, 2 and so on."
+        },
+        {
+          "id": "d",
+          "text": "$P \\times Q$"
+        }
+      ],
+      "answers": ["b", "d"],
+      "hints": [
+        {
+          "text": "Under which operations are polynomials closed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They are closed under adding, subtracting and multiplying, as integers are.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-roots",
+      "type": "choice",
+      "skills": ["math.algebra.quadratics"],
+      "prompt": "Solve $2(x + 1)^2 = 14$ by taking a square root.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$x = 1 \\pm \\sqrt{7}$",
+          "feedback": "From x + 1, take 1 away on both sides."
+        },
+        {
+          "id": "b",
+          "text": "$x = -1 \\pm \\sqrt{7}$"
+        },
+        {
+          "id": "c",
+          "text": "$x = -1 + \\sqrt{7}$ and nothing else",
+          "feedback": "Which other number has the square 7?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Divide by 2 first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$(x + 1)^2 = 7$, so $x + 1 = \\pm\\sqrt{7}$.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-imaginary",
+      "type": "choice",
+      "skills": ["math.algebra.quadratics"],
+      "prompt": "What are the solutions of $x^2 + 36 = 0$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 and −6",
+          "feedback": "Then $x^2$ would be +36."
+        },
+        {
+          "id": "b",
+          "text": "There are none of any kind.",
+          "feedback": "No **real** number fits. What is $(6i)^2$?"
+        },
+        {
+          "id": "c",
+          "text": "6i and −6i"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which numbers have the square −36?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$(6i)^2 = 36 \\times (-1) = -36$, and the same holds for −6i.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-complex",
+      "type": "choice",
+      "skills": ["math.algebra.quadratics"],
+      "prompt": "Solve $x^2 + 8x + 20 = 0$, and write the solutions as $a \\pm bi$.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$-4 \\pm 2i$"
+        },
+        {
+          "id": "b",
+          "text": "$-4 \\pm 4i$",
+          "feedback": "The root is 4i. It is divided by 2, too."
+        },
+        {
+          "id": "c",
+          "text": "$4 \\pm 2i$",
+          "feedback": "−b is −8."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Under the root stands 64 − 80.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$x = \\frac{-8 \\pm \\sqrt{-16}}{2} = \\frac{-8 \\pm 4i}{2} = -4 \\pm 2i$.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-kinds",
+      "type": "match",
+      "skills": ["math.algebra.quadratics"],
+      "prompt": "Match each equation with its solutions.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "$x^2 - 2x + 1 = 0$",
+          "right": "one real solution"
+        },
+        {
+          "id": "b",
+          "left": "$x^2 - 2x - 1 = 0$",
+          "right": "two real solutions"
+        },
+        {
+          "id": "c",
+          "left": "$x^2 - 2x + 2 = 0$",
+          "right": "$1 \\pm i$"
+        },
+        {
+          "id": "d",
+          "left": "$x^2 + 4 = 0$",
+          "right": "$\\pm 2i$"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Work out $b^2 - 4ac$ for each one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The discriminants are 0, 8, −4 and −16. When it is negative, the solutions are complex.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-square-front",
+      "type": "choice",
+      "skills": ["math.algebra.quadratics", "math.functions.quadratic-graphs"],
+      "prompt": "A workshop earns $E = -3x^2 + 30x - 27$ dollars an hour with x workers. Complete the square. What does it show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The most it earns is 75 dollars, with 5 workers.",
+          "feedback": "The −27 is still there. 75 − 27 is left."
+        },
+        {
+          "id": "b",
+          "text": "The least it earns is 48 dollars, with 5 workers.",
+          "feedback": "The number in front of the square is negative. Which way does the curve open?"
+        },
+        {
+          "id": "c",
+          "text": "The most it earns is 48 dollars, with 5 workers."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Take −3 out of the first two terms: $-3(x^2 - 10x) - 27$.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$-3(x - 5)^2 + 75 - 27 = -3(x - 5)^2 + 48$. The square takes something away, unless x is 5.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-smallest",
+      "type": "numeric",
+      "skills": ["math.algebra.quadratics", "math.functions.quadratic-graphs"],
+      "prompt": "Complete the square for $y = x^2 - 14x + 40$. What is the smallest value of y?",
+      "answer": -9,
+      "mistakes": [
+        {
+          "answer": 7,
+          "feedback": "This is the x of the vertex. What is y there?"
+        },
+        {
+          "answer": 40,
+          "feedback": "You added 49. So you must take it away again."
+        },
+        {
+          "answer": 89,
+          "feedback": "The 49 is taken away, not added."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Half of 14 is 7. What do you add, and then take away?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$(x - 7)^2 - 49 + 40 = (x - 7)^2 - 9$. The square is at least 0.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "draw-line",
+      "type": "task",
+      "skills": ["math.functions.quadratic-graphs"],
+      "prompt": "Draw a line from its rule.",
+      "explanation": "For x = 0, y is 8. For y = 0, 2x is 8, so x is 4. The line runs through (0, 8) and (4, 0).",
+      "difficulty": 1.7,
+      "points": 1,
+      "goal": "On the graph, draw the line $y = -2x + 8$. Move point A to where it crosses the y-axis, and point B to where it crosses the x-axis. Look closely at the line when it is right.",
+      "materials": [
+        {
+          "id": "sheet-line",
+          "name": "Graph of the line",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -3,
+            "x-to": 9,
+            "y-from": -5,
+            "y-to": 12,
+            "points": 2,
+            "join": 1,
+            "start-x1": 2,
+            "start-y1": 1,
+            "start-x2": 6,
+            "start-y2": 3
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-line-stage",
+          "title": "Draw the line",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-a-x",
+              "instruction": "Move point A across to the y-axis.",
+              "action": "set",
+              "target": "sheet-line",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 0
+              },
+              "feedback": "On the y-axis, x is 0."
+            },
+            {
+              "id": "t-a-y",
+              "instruction": "Move point A to its height.",
+              "action": "set",
+              "target": "sheet-line",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 8
+              },
+              "feedback": "For x = 0, the rule gives 8."
+            },
+            {
+              "id": "t-b-x",
+              "instruction": "Move point B across to where the line crosses the x-axis.",
+              "action": "set",
+              "target": "sheet-line",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 4
+              },
+              "feedback": "There, −2x + 8 is 0. So x is 4."
+            },
+            {
+              "id": "t-b-y",
+              "instruction": "Move point B to its height.",
+              "action": "set",
+              "target": "sheet-line",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 0
+              },
+              "feedback": "On the x-axis, y is 0."
+            },
+            {
+              "id": "t-look-line",
+              "instruction": "Look closely at the line when it is right.",
+              "action": "inspect",
+              "target": "sheet-line",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Both points have to be right when you look.",
+              "given": [
+                {
+                  "target": "sheet-line",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "Both points have to be right when you look."
+                },
+                {
+                  "target": "sheet-line",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 8,
+                    "max": 8
+                  },
+                  "feedback": "Both points have to be right when you look."
+                },
+                {
+                  "target": "sheet-line",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 4,
+                    "max": 4
+                  },
+                  "feedback": "Both points have to be right when you look."
+                },
+                {
+                  "target": "sheet-line",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "Both points have to be right when you look."
+                }
+              ],
+              "until": ["sheet-line"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "draw-parabola",
+      "type": "task",
+      "skills": ["math.functions.quadratic-graphs"],
+      "prompt": "Draw a parabola from its rule.",
+      "explanation": "$x^2 + 4x + 1 = (x + 2)^2 - 3$. So the vertex is (−2, −3), and the stretch is 1.",
+      "difficulty": 2.2,
+      "points": 1,
+      "goal": "On the graph, draw $y = x^2 + 4x + 1$. Set the vertex of the curve across and up, and then its stretch.",
+      "materials": [
+        {
+          "id": "sheet-curve",
+          "name": "Graph of the parabola",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -8,
+            "x-to": 5,
+            "y-from": -6,
+            "y-to": 8,
+            "curve": 1,
+            "start-vertex-x": 1,
+            "start-vertex-y": 2,
+            "start-stretch": -0.5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-curve-stage",
+          "title": "Draw the parabola",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-v-x",
+              "instruction": "Set how far across the vertex is.",
+              "action": "set",
+              "target": "sheet-curve",
+              "check": {
+                "type": "equals",
+                "property": "vertex-x",
+                "value": -2
+              },
+              "feedback": "$x^2 + 4x + 1$ is $(x + 2)^2 - 3$. The square is 0 for x = −2."
+            },
+            {
+              "id": "t-v-y",
+              "instruction": "Set how high the vertex is.",
+              "action": "set",
+              "target": "sheet-curve",
+              "check": {
+                "type": "equals",
+                "property": "vertex-y",
+                "value": -3
+              },
+              "feedback": "$x^2 + 4x + 1$ is $(x + 2)^2 - 3$. At the vertex, only −3 is left."
+            },
+            {
+              "id": "t-v-a",
+              "instruction": "Set the stretch.",
+              "action": "set",
+              "target": "sheet-curve",
+              "check": {
+                "type": "equals",
+                "property": "stretch",
+                "value": 1
+              },
+              "feedback": "The number in front of $x^2$ is 1."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

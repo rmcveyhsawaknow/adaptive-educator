@@ -39,15 +39,18 @@ export const today = ({ states }: Report, state: StateCode, subject: StateSubjec
   within(sum(states[state].today[subject]), sum(states[state].all[subject]))
 
 /** The shares, in percent, of the state in the middle, so that no state's way of cutting its standards decides. */
-export function middle(report: Report, subject: StateSubject): { full: number; part: number } {
+export function middle(
+  report: Report,
+  subject: StateSubject,
+): { full: number; helper: number; part: number } {
   const counts = (Object.keys(STATES) as StateCode[])
     .map((state) => today(report, state, subject))
     .filter((count) => count !== undefined)
-  const share = (index: 0 | 1) => {
-    const sorted = counts.map((count) => (100 * count[index]) / count[2]).sort((a, b) => a - b)
+  const share = (index: 0 | 1 | 3) => {
+    const sorted = counts.map((count) => (100 * (count[index] ?? 0)) / count[2]).sort((a, b) => a - b)
     return Math.round(sorted[Math.floor(sorted.length / 2)] ?? 0)
   }
-  return { full: share(0), part: share(1) }
+  return { full: share(0), helper: share(3), part: share(1) }
 }
 
 /** A state in the ledger, docs/quality/state-alignment/gaps/. */

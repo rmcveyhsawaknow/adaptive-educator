@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { format } from 'prettier'
-import { AREA_NAMES } from '../src/app/screens/states/words.ts'
+import { AREA_NAMES, listed } from '../src/app/screens/states/words.ts'
 import { STATES, type StateCode } from '../src/schema/state-names.ts'
 import type { Crosswalk } from './build-crosswalk.ts'
 import { evaluatedCourses, namedByCourses, readLinks, stateReadings } from './build-coverage.ts'
@@ -33,6 +33,16 @@ const ROOT = join(import.meta.dirname, '..')
 const FOLDER = join(ROOT, 'docs/quality/state-alignment')
 const GAPS = join(FOLDER, 'gaps')
 const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
+
+/** The subjects that the count began with. The sums for all subjects, and the way so far, are about these. */
+export const FIRST_SUBJECTS = [
+  'math',
+  'ela',
+  'science',
+  'social-studies',
+] as const satisfies readonly Subject[]
+/** Subjects that joined later (docs/quality/state-alignment.md). Each has its own line, so no older number changes. */
+export const ADDED_SUBJECTS = ['computing'] as const satisfies readonly Subject[]
 
 /** Every status, with what closes it. */
 export const STATUSES = {
@@ -284,17 +294,51 @@ const share = (value: number, total: number) => {
 const table = (head: string[], rows: string[][]) =>
   [head, head.map(() => '---'), ...rows].map((row) => `| ${row.join(' | ')} |`).join('\n')
 
+const stateTable = (rows: readonly { state: StateCode; counts: Counts; total: number }[]) =>
+  table(
+    [
+      'State',
+      'Standards',
+      'Covered',
+      'Course in part',
+      'State asks for more',
+      'Both',
+      'No course',
+      'Not read yet',
+      'Other',
+    ],
+    rows.map(({ state, counts, total }) => {
+      const { deepen = 0, 'state-adds': adds = 0, both = 0, 'no-course': none = 0, unlinked = 0 } = counts
+      const rest = total - covered(counts) - deepen - adds - both - none - unlinked
+      return [
+        `[${STATES[state]}](gaps/${state}.json)`,
+        number(total),
+        `${number(covered(counts))} (${share(covered(counts), total)})`,
+        ...[deepen, adds, both, none, unlinked, rest].map(number),
+      ]
+    }),
+  )
+
 /** The page with the sums and the widest work. */
 export function summaryOf(ledgers: ReadonlyMap<StateCode, Ledger>, work: readonly Work[]): string {
   const groupsIn = (subject: Subject) => [...ledgers.values()].flatMap((ledger) => ledger[subject] ?? [])
-  const subjects = ['math', 'ela', 'science', 'social-studies'] as const satisfies readonly Subject[]
+  const subjects = FIRST_SUBJECTS
   const all = countOf(subjects.flatMap(groupsIn))
   const totalOf = (counts: Counts) => Object.values(counts).reduce((sum, count) => sum + count, 0)
   const bySubject = subjects.map((subject) => countOf(groupsIn(subject)))
   const states = [...ledgers].map(([state, ledger]) => {
-    const counts = countOf(Object.values(ledger).flat())
+    const counts = countOf(FIRST_SUBJECTS.flatMap((subject) => ledger[subject] ?? []))
     return { state, counts, total: totalOf(counts) }
   })
+  const added = ADDED_SUBJECTS.map((subject) => ({
+    subject,
+    counts: countOf(groupsIn(subject)),
+    rows: [...ledgers].flatMap(([state, ledger]) => {
+      const counts = countOf(ledger[subject] ?? [])
+      return ledger[subject] ? [{ state, counts, total: totalOf(counts) }] : []
+    }),
+    without: [...ledgers].filter(([, ledger]) => !ledger[subject]).map(([state]) => STATES[state]),
+  }))
   return `# What is left to 100 percent
 
 Every standard of every state in math, English, science and social studies has one status here. \`npm run standards:gaps\` writes this page and [the list of each state](gaps/) from the evaluations and the links, so do not edit them. What each status means, and what counts, is in [the guide](../state-alignment.md#what-counts-toward-100-percent). The count is our own. No state has approved it.
@@ -312,6 +356,23 @@ ${table(
       share(all[status]!, totalOf(all)),
     ]),
     ['All', '', ...bySubject.map((counts) => number(totalOf(counts))), number(totalOf(all)), '100%'],
+  ],
+)}
+
+## Subjects that joined later
+
+Computing joined on December 31, 2026 ([#1639](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1639)). It is not in the sums above, so the four first subjects keep their numbers. The states without a list are named in [the table of each subject](#every-state).
+
+${table(
+  ['Status', 'What it means', ...ADDED_SUBJECTS.map((subject) => AREA_NAMES[subject]), 'Share'],
+  [
+    ...ORDER.filter((status) => added.some(({ counts }) => counts[status])).map((status) => [
+      `\`${status}\``,
+      STATUSES[status],
+      ...added.map(({ counts }) => number(counts[status] ?? 0)),
+      share(added[0]!.counts[status] ?? 0, totalOf(added[0]!.counts)),
+    ]),
+    ['All', '', ...added.map(({ counts }) => number(totalOf(counts))), '100%'],
   ],
 )}
 
@@ -336,29 +397,17 @@ ${table(
 
 Do not rank states by these numbers. States cut their standards into pieces of different size.
 
-${table(
-  [
-    'State',
-    'Standards',
-    'Covered',
-    'Course in part',
-    'State asks for more',
-    'Both',
-    'No course',
-    'Not read yet',
-    'Other',
-  ],
-  states.map(({ state, counts, total }) => {
-    const { deepen = 0, 'state-adds': adds = 0, both = 0, 'no-course': none = 0, unlinked = 0 } = counts
-    const rest = total - covered(counts) - deepen - adds - both - none - unlinked
-    return [
-      `[${STATES[state]}](gaps/${state}.json)`,
-      number(total),
-      `${number(covered(counts))} (${share(covered(counts), total)})`,
-      ...[deepen, adds, both, none, unlinked, rest].map(number),
-    ]
-  }),
-)}
+${stateTable(states)}
+
+${added
+  .map(
+    ({ subject, rows, without }) => `### ${AREA_NAMES[subject]}
+
+We have no list for ${listed(without)}. Either the state has none, or our tools could not open its document. The page of each state says which.
+
+${stateTable(rows)}`,
+  )
+  .join('\n\n')}
 `
 }
 
@@ -428,13 +477,29 @@ const HISTORY = join(FOLDER, 'history.json')
 export interface HistoryLine {
   date: string
   why?: string
+  /** The four first subjects together. */
   states: Partial<Record<StateCode, Counts>>
+  /** Each subject that joined later. */
+  added?: Partial<Record<Subject, Partial<Record<StateCode, Counts>>>>
 }
 export const readHistory = (): HistoryLine[] => (existsSync(HISTORY) ? json(HISTORY) : [])
 export const lineOf = (ledgers: ReadonlyMap<StateCode, Ledger>, date: string): HistoryLine => ({
   date,
   states: Object.fromEntries(
-    [...ledgers].map(([state, ledger]) => [state, countOf(Object.values(ledger).flat())]),
+    [...ledgers].map(([state, ledger]) => [
+      state,
+      countOf(FIRST_SUBJECTS.flatMap((subject) => ledger[subject] ?? [])),
+    ]),
+  ),
+  added: Object.fromEntries(
+    ADDED_SUBJECTS.map((subject) => [
+      subject,
+      Object.fromEntries(
+        [...ledgers].flatMap(([state, ledger]) =>
+          ledger[subject] ? [[state, countOf(ledger[subject])]] : [],
+        ),
+      ),
+    ]),
   ),
 })
 const waitingIn = (ledgers: ReadonlyMap<StateCode, Ledger>): string[] => {
@@ -446,9 +511,17 @@ const waitingIn = (ledgers: ReadonlyMap<StateCode, Ledger>): string[] => {
   ].sort()
 }
 
+/** The counts of a state, one for the four first subjects and one for each that joined later. */
+const partsOf = ({ states, added = {} }: HistoryLine, state: StateCode): Counts[] => [
+  states[state] ?? {},
+  ...ADDED_SUBJECTS.map((subject) => added[subject]?.[state] ?? {}),
+]
 /** States that cover fewer standards in the second line than in the first. */
 export const dropsBetween = (before: HistoryLine, now: HistoryLine): StateCode[] =>
-  STATE_CODES.filter((state) => covered(now.states[state] ?? {}) < covered(before.states[state] ?? {}))
+  STATE_CODES.filter((state) => {
+    const last = partsOf(before, state)
+    return partsOf(now, state).some((counts, i) => covered(counts) < covered(last[i]!))
+  })
 
 /**
  * The history with the line of today. A drop needs a reason. When all of it comes from courses that were changed and
@@ -464,10 +537,12 @@ export function nextHistory(
   if (!last) return [now]
   const drops = dropsBetween(last, now)
   if (drops.length > 0) {
-    const onlyWaiting = drops.every(
-      (state) =>
-        covered(now.states[state]!) + (now.states[state]!.waiting ?? 0) >= covered(last.states[state]!),
-    )
+    const onlyWaiting = drops.every((state) => {
+      const before = partsOf(last, state)
+      return partsOf(now, state).every(
+        (counts, i) => covered(counts) + (counts.waiting ?? 0) >= covered(before[i]!),
+      )
+    })
     const reason = why ?? (onlyWaiting && `Changed and waiting for a new evaluation: ${waiting.join(', ')}`)
     if (!reason)
       throw new Error(
@@ -475,7 +550,7 @@ export function nextHistory(
       )
     return [...lines, { ...now, why: reason }]
   }
-  const same = JSON.stringify(last.states) === JSON.stringify(now.states)
+  const same = JSON.stringify([last.states, last.added]) === JSON.stringify([now.states, now.added])
   if (same) return [...lines]
   // Several steps up on one day are one line. A line with a reason stays as it is.
   return last.date === now.date && !last.why ? [...lines.slice(0, -1), now] : [...lines, now]

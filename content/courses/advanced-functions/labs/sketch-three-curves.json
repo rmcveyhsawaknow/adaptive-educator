@@ -1,0 +1,422 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "sketch-three-curves",
+  "minutes": 14,
+  "title": "Sketch three curves",
+  "summary": "Draw a power, a logarithm and a wave from a few numbers.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.functions.logarithms", "math.functions.trig-functions"],
+  "difficulty": 2.3,
+  "goal": "You sketch three graphs, each from its rule. Press Check each time you have set something.\n\n1. **A power.** On the graph “Power”, sketch $y = 8 \\times 0.5^x$. Set the height at 0 and the growth factor. Then say what it does far to the right and far to the left: bring one card to the chart “Power, far right” and one to the chart “Power, far left”.\n2. **A logarithm.** On the graph “Logarithm”, sketch $y = \\log_3 x$ with three points. Set point A where the graph crosses the horizontal axis, point B at x = 3, and point C at x = 9. Look closely at the graph.\n3. **A wave.** On the graph “Wave”, sketch $y = 3 + 2\\sin(90x°)$. Set the middle, the height from the middle to the top, and the length of one wave. Then show on the number line where the first top is. Bring the right card to the chart “Wave, far right”.",
+  "materials": [
+    {
+      "id": "power",
+      "name": "Graph “Power”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -2,
+        "x-to": 8,
+        "y-from": 0,
+        "y-to": 12,
+        "curve": 2,
+        "start-first": 2,
+        "start-factor": 1.5
+      }
+    },
+    {
+      "id": "p-right",
+      "name": "Chart “Power, far right”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-left",
+      "name": "Chart “Power, far left”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-zero",
+      "name": "Card: closer and closer to 0",
+      "equipment": "card"
+    },
+    {
+      "id": "p-up",
+      "name": "Card: up without end",
+      "equipment": "card"
+    },
+    {
+      "id": "p-again",
+      "name": "Card: up and down again and again",
+      "equipment": "card"
+    },
+    {
+      "id": "loga",
+      "name": "Graph “Logarithm”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -1,
+        "x-to": 10,
+        "y-from": -3,
+        "y-to": 5,
+        "points": 3,
+        "start-x1": 0,
+        "start-y1": 3,
+        "start-x2": 4,
+        "start-y2": -1,
+        "start-x3": 7,
+        "start-y3": -2
+      }
+    },
+    {
+      "id": "wave",
+      "name": "Graph “Wave”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 12,
+        "y-from": -2,
+        "y-to": 8,
+        "curve": 3,
+        "start-middle": 1,
+        "start-height": 1,
+        "start-period": 6
+      }
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 6,
+        "step": 0.5,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "w-right",
+      "name": "Chart “Wave, far right”",
+      "equipment": "chart",
+      "only": true
+    }
+  ],
+  "stages": [
+    {
+      "id": "power-draw",
+      "title": "The power",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "first",
+          "instruction": "On the graph “Power”, set the height of $y = 8 \\times 0.5^x$ at 0.",
+          "action": "set",
+          "target": "power",
+          "check": {
+            "type": "equals",
+            "property": "first",
+            "value": 8
+          },
+          "hint": "What is 0.5 to the power 0?",
+          "feedback": "0.5 to the power 0 is 1. So the height at 0 is 8."
+        },
+        {
+          "id": "factor",
+          "instruction": "Set the growth factor.",
+          "action": "set",
+          "target": "power",
+          "check": {
+            "type": "equals",
+            "property": "factor",
+            "value": 0.5
+          },
+          "hint": "By what is y multiplied when x grows by 1?",
+          "feedback": "Each step to the right multiplies by 0.5."
+        }
+      ]
+    },
+    {
+      "id": "power-ends",
+      "title": "The ends of the power",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "right-end",
+          "instruction": "What does it do far to the right? Bring the card to the chart “Power, far right”.",
+          "action": "place",
+          "target": "p-zero",
+          "to": "p-right",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Half, and half again. Where does it go?",
+          "feedback": "Each step halves it: 8, 4, 2, 1, and so on. It gets small, but it is never 0."
+        },
+        {
+          "id": "left-end",
+          "instruction": "What does it do far to the left? Bring the card to the chart “Power, far left”.",
+          "action": "place",
+          "target": "p-up",
+          "to": "p-left",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "One step to the left undoes the halving.",
+          "feedback": "To the left it doubles with each step: 8, 16, 32, and so on."
+        }
+      ]
+    },
+    {
+      "id": "log-draw",
+      "title": "The logarithm",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "a-x",
+          "instruction": "Point A is where $y = \\log_3 x$ crosses the horizontal axis. Set it across.",
+          "action": "set",
+          "target": "loga",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 1
+          },
+          "hint": "Which number has the logarithm 0?",
+          "feedback": "$3^0 = 1$, so the logarithm of 1 is 0."
+        },
+        {
+          "id": "a-y",
+          "instruction": "Set point A up.",
+          "action": "set",
+          "target": "loga",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 0
+          },
+          "hint": "How high is a point on the horizontal axis?",
+          "feedback": "On this axis, the height is 0."
+        },
+        {
+          "id": "b-x",
+          "instruction": "Point B is at x = 3. Set it across.",
+          "action": "set",
+          "target": "loga",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 3
+          },
+          "hint": "x is given.",
+          "feedback": "Set it across to 3."
+        },
+        {
+          "id": "b-y",
+          "instruction": "Set point B up.",
+          "action": "set",
+          "target": "loga",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 1
+          },
+          "hint": "3 to which power is 3?",
+          "feedback": "$3^1 = 3$, so the logarithm of 3 is 1."
+        },
+        {
+          "id": "c-x",
+          "instruction": "Point C is at x = 9. Set it across.",
+          "action": "set",
+          "target": "loga",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 9
+          },
+          "hint": "x is given.",
+          "feedback": "Set it across to 9."
+        },
+        {
+          "id": "c-y",
+          "instruction": "Set point C up.",
+          "action": "set",
+          "target": "loga",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 2
+          },
+          "hint": "3 to which power is 9?",
+          "feedback": "$3^2 = 9$, so the logarithm of 9 is 2."
+        },
+        {
+          "id": "look-log",
+          "instruction": "Look closely at the graph “Logarithm”. From A to B it takes 2 steps across for 1 up. From B to C it takes 6.",
+          "action": "inspect",
+          "target": "loga",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when all three points are at their places.",
+          "given": [
+            {
+              "target": "loga",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "loga",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "loga",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "loga",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "loga",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 9,
+                "max": 9
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "loga",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            }
+          ],
+          "until": ["loga"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "wave-draw",
+      "title": "The wave",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "middle",
+          "instruction": "On the graph “Wave”, set the middle of $y = 3 + 2\\sin(90x°)$.",
+          "action": "set",
+          "target": "wave",
+          "check": {
+            "type": "equals",
+            "property": "middle",
+            "value": 3
+          },
+          "hint": "Which number is added outside?",
+          "feedback": "The wave goes up and down around 3."
+        },
+        {
+          "id": "height",
+          "instruction": "Set the height from the middle to the top.",
+          "action": "set",
+          "target": "wave",
+          "check": {
+            "type": "equals",
+            "property": "height",
+            "value": 2
+          },
+          "hint": "By what is the sine multiplied?",
+          "feedback": "The sine is at most 1. So the top is 2 above the middle."
+        },
+        {
+          "id": "period",
+          "instruction": "Set the length of one wave.",
+          "action": "set",
+          "target": "wave",
+          "check": {
+            "type": "equals",
+            "property": "period",
+            "value": 4
+          },
+          "hint": "When has 90x reached 360?",
+          "feedback": "360 ÷ 90 = 4."
+        },
+        {
+          "id": "first-top",
+          "instruction": "Where is the first top? Show how far across it is on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 1
+          },
+          "hint": "It comes after a quarter of the period.",
+          "feedback": "The sine is largest at 90°. 90x is 90 for x = 1."
+        },
+        {
+          "id": "wave-end",
+          "instruction": "What does the wave do far to the right? Bring the card to the chart “Wave, far right”.",
+          "action": "place",
+          "target": "p-again",
+          "to": "w-right",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it ever settle down?",
+          "feedback": "It repeats the same wave forever. So it does not come close to one number."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["im-a2-6-13"]
+}

@@ -1,0 +1,162 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "change-a-letter",
+  "minutes": 7,
+  "title": "Change a letter",
+  "summary": "Build a word on the train. Change one sound at a time to get new words.",
+  "skills": ["ela.foundations.letter-sounds", "ela.foundations.sounds"],
+  "goal": "You build “pig” on the train. Then you change one letter at a time: big, bug, bus. At the end, the train says “sub”.",
+  "difficulty": -3.8,
+  "materials": [
+    {
+      "id": "rack",
+      "name": "Letter train",
+      "equipment": "row",
+      "values": {
+        "train": 1
+      }
+    },
+    {
+      "id": "letter-p",
+      "name": "Letter p",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 16
+      }
+    },
+    {
+      "id": "letter-i",
+      "name": "Letter i",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 9
+      }
+    },
+    {
+      "id": "letter-g",
+      "name": "Letter g",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 7
+      }
+    },
+    {
+      "id": "letter-b",
+      "name": "Letter b",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 2
+      }
+    },
+    {
+      "id": "letter-u",
+      "name": "Letter u",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 21
+      }
+    },
+    {
+      "id": "letter-s",
+      "name": "Letter s",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 19
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "one",
+      "title": "Build a word",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "build-pig",
+          "instruction": "Say “pig” slowly. Put a letter on the train for each sound.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "pig"
+          },
+          "hint": "First p, then i, then g.",
+          "feedback": "Listen: pig. First p, then i, then g."
+        },
+        {
+          "id": "build-big",
+          "instruction": "Now make “big”. Which sound changes? Change just one letter.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "big"
+          },
+          "hint": "The first sound is new. Take off p. Put b in the first place.",
+          "feedback": "“Big” starts with b. The rest stays: i, g."
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "title": "Change the middle and the end",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "build-bug",
+          "instruction": "Make “bug”. Which sound is new now?",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "bug"
+          },
+          "hint": "The middle is new. Take off i. Put u in the middle.",
+          "feedback": "Listen to the middle of “bug”. It is the same as in “sun”."
+        },
+        {
+          "id": "build-bus",
+          "instruction": "Make “bus”. Change the last letter.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "bus"
+          },
+          "hint": "Take off g. Put s at the end.",
+          "feedback": "Listen to the end of “bus”. It is the same sound as at the start of “sun”."
+        },
+        {
+          "id": "build-sub",
+          "instruction": "Now take the same three letters. Turn the word around. Make “sub”, a boat that dives.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "sub"
+          },
+          "hint": "First s, then u, then b.",
+          "feedback": "“Sub” starts with s and ends with b. The same letters in a new order make a new word."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-rfk"]
+}

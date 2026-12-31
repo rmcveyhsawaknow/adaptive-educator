@@ -1,8 +1,8 @@
 # Review of Functions that model the world
 
 - Verdict: passed
-- Fingerprint: 568de12ca3725994
-- Reviewed: 2026-12-30
+- Fingerprint: e80ae6db981f846f
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), the points of [#1105](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105). Every change was read, every new number was worked out again, and every new source was opened. The changed lessons and the test were played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105#issuecomment-8201747725).
 - 2026-12-30, [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371), rechecked by the Quality team, not the author. Two questions no longer use f(x) before the lesson explains it, and the goal of the lab `a-cup-of-coffee` says when to press Check. The numbers were worked out again. The lesson `add-or-multiply` and the lab were played again in 3D and in flat view.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `a-cup-of-coffee`, small models go to two flights of steps. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. New: share-square-grow, wherever-you-start (new lessons), draw-the-story (lab), write-it-draw-it (test, 12). Taught, practiced by every learner and tested: HSA.CED.A.1, HSA.CED.A.2, HSF.IF.B.4, HSF.LE.A.1.a, HSF.LE.A.2, HSN.RN.A.2. The review asked for the quotients in the reason why $x^2$ is not exponential, which were missing, and for a clear wrong option about steps of 2. Both are done. Every new and changed step was read, every number, answer and reply was worked out again, and new sources and pictures were opened. The changed lessons, labs and tests were played in flat view with the keyboard on a desktop, the new ones in 3D, too.

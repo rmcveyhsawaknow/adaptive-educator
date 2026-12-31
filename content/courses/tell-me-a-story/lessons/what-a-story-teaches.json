@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-a-story-teaches",
+  "title": "What a story teaches",
+  "summary": "Tell a story again with its big points, and say what it teaches.",
+  "skills": ["ela.literature.retell"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-kofi-like",
+        "type": "choice",
+        "skills": ["ela.literature.retell"],
+        "prompt": "“Nena is small, but she lifts the big pot all by herself.” What is Nena like?",
+        "options": [
+          {
+            "id": "a",
+            "text": "strong"
+          },
+          {
+            "id": "b",
+            "text": "lazy",
+            "feedback": "She lifts a big pot!"
+          },
+          {
+            "id": "c",
+            "text": "tall",
+            "feedback": "The story says that she is small."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can she do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She lifts a big pot. That shows that she is strong.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Mine!",
+      "transcript": "“It is mine!” Do you know someone who says that a lot? Listen to the story of Bo."
+    },
+    {
+      "id": "ball",
+      "type": "image",
+      "title": "The new ball",
+      "image": {
+        "src": "media/ball-story.svg",
+        "alt": "Three pictures. Bo is sad with a ball. Bo looks at a girl. Bo and the girl play with the ball."
+      },
+      "body": "“Bo has a new ball. ‘It is mine!’ he says. He plays with it all alone. He throws it. No one throws it back. That is no fun! Then Bo sees Mira. ‘Do you want to play?’ he asks. They throw the ball back and forth. They laugh and laugh.”"
+    },
+    {
+      "id": "again",
+      "type": "text",
+      "title": "Start, middle, end",
+      "body": "Tell it again. Start: Bo does not share his ball. Middle: To play all alone is no fun. End: He asks Mira, and they laugh.",
+      "sources": ["ccss-rlk", "ccss-rl1"]
+    },
+    {
+      "id": "teach",
+      "type": "text",
+      "title": "What does it teach?",
+      "body": "Now ask: what did Bo learn? At first he keeps the ball. Then he shares it, and he is glad. So the story teaches: it is more fun to share.",
+      "sources": ["ccss-rl1"]
+    },
+    {
+      "id": "try-lesson",
+      "type": "check",
+      "title": "What did Bo learn?",
+      "item": {
+        "id": "bo-lesson",
+        "type": "choice",
+        "skills": ["ela.literature.retell"],
+        "prompt": "What does the story of Bo teach?",
+        "options": [
+          {
+            "id": "a",
+            "text": "You should not play with a ball.",
+            "feedback": "They have fun with the ball at the end."
+          },
+          {
+            "id": "b",
+            "text": "It is more fun when you share."
+          },
+          {
+            "id": "c",
+            "text": "Mira has no ball.",
+            "feedback": "That may be so. But what did Bo learn?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "When does Bo have fun?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All alone, Bo has no fun. With Mira, he laughs.",
+        "difficulty": -4.3
+      },
+      "others": [
+        {
+          "id": "bo-end",
+          "type": "choice",
+          "skills": ["ela.literature.retell"],
+          "prompt": "How does Bo feel at the end?",
+          "options": [
+            {
+              "id": "a",
+              "text": "sad",
+              "feedback": "He was sad at the start."
+            },
+            {
+              "id": "b",
+              "text": "mad",
+              "feedback": "Listen: what do they do at the end?"
+            },
+            {
+              "id": "c",
+              "text": "glad"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do Bo and Mira do at the end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They laugh and laugh. Bo is glad.",
+          "difficulty": -4.8
+        },
+        {
+          "id": "bo-which-story-too",
+          "type": "choice",
+          "skills": ["ela.literature.retell"],
+          "prompt": "Which story teaches the same as the story of Bo?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ela has a big cake. She gives some to all, and they sing."
+            },
+            {
+              "id": "b",
+              "text": "Sam runs fast. He wins, and he gets a big gold cup.",
+              "feedback": "This one is about running. Does he share?"
+            },
+            {
+              "id": "c",
+              "text": "Tim lost his cap in the park. He looked for it all day.",
+              "feedback": "This one is about a cap that is gone. Does he share?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "In which story does someone share?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Ela shares, and all are glad. It is the same lesson.",
+          "difficulty": -3.8
+        }
+      ]
+    },
+    {
+      "id": "try-retell",
+      "type": "check",
+      "title": "Tell it again",
+      "item": {
+        "id": "bo-retell",
+        "type": "choice",
+        "skills": ["ela.literature.retell"],
+        "prompt": "Which one tells the story of Bo best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bo has a ball. The ball is red.",
+            "feedback": "What happens to Bo?"
+          },
+          {
+            "id": "b",
+            "text": "Mira laughs. Then Bo is alone. Then he gets a ball.",
+            "feedback": "Is this the right order?"
+          },
+          {
+            "id": "c",
+            "text": "Bo plays alone and is sad. He asks Mira, and they have fun."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one has all three parts?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It has the start, the middle and the end, in order.",
+        "difficulty": -3.8
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“Ant works all day. Bug just naps. Then the rain comes. Ant has a dry home. Bug is wet.” What does it teach?",
+      "work": ["Ant works and gets ready. That goes well.", "Bug does not get ready. That goes badly."],
+      "answer": "It teaches: get ready in time."
+    },
+    {
+      "id": "try-new",
+      "type": "check",
+      "title": "A new story",
+      "item": {
+        "id": "puddle-lesson",
+        "type": "choice",
+        "skills": ["ela.literature.retell"],
+        "prompt": "“Dad says: ‘Tie your shoes!’ Leo does not listen. He runs. Plop! He falls over his own shoes. Now Leo ties them each time.” What does it teach?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Listen when someone wants to help you."
+          },
+          {
+            "id": "b",
+            "text": "Never run when you are outside.",
+            "feedback": "He can run again when his shoes are tied."
+          },
+          {
+            "id": "c",
+            "text": "Shoes with laces are bad.",
+            "feedback": "What did Leo not do?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does Leo do in a new way now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Dad wanted to help. Leo did not listen, and he fell.",
+        "difficulty": -3.8
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Does a story tell you its lesson in words? Say your own answer first. Then read on.",
+      "work": [
+        "Most of the time it does not.",
+        "Look at the start and at the end. What is not the same any more?"
+      ],
+      "answer": "What changes for the person tells you the lesson."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Listen to a story before bed. What does the person in it learn?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you ask questions."
+    }
+  ]
+}
