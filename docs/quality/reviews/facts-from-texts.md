@@ -1,8 +1,8 @@
 # Review of Facts from texts
 
 - Verdict: passed
-- Fingerprint: 07ee3fd741646673
-- Reviewed: 2026-12-30
+- Fingerprint: 110b570b8b832183
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -43,3 +43,4 @@
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `one-balloon-two-reports`, cards go to scenes such as a balloon, a newspaper and a microphone. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. After the corrections, the changes were read and the lab was played again.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. In the lab `one-balloon-two-reports`, the goal now says to leave the two numbers for the crowd on the table until their part comes. The change was read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The goal and the replies of the lab say that each place takes one card. Each card was put on every wrong place in code. The number of the Park Service is no longer called a second proof. The chart of the tea names Celsius. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The goal of the lab `one-balloon-two-reports` no longer says that each place takes one card, and both crowd numbers stay on the table only “for now”. The lab was played in 3D and in flat view with the keyboard on a desktop.

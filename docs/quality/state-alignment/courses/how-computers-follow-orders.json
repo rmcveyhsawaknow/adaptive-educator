@@ -1,27 +1,27 @@
 {
   "course": "how-computers-follow-orders",
-  "fingerprint": "8ba9cd7f9bd6bdfe",
+  "fingerprint": "ef46c2a0f24fbefa",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     }
   ],
   "ratings": [
@@ -51,14 +51,14 @@
         },
         {
           "place": "labs/robot-grid#reach-goal",
-          "note": "The step now only advises to try without “repeat until goal” first, so accepting a program with that block is no longer wrong. But with that block and 6 blocks the robot reaches A5, and the learner is asked where it first leaves the right way. That is misleading. The second question, about the number, points to the reason."
+          "note": "Corrected and played: a program of 6 blocks with “repeat until goal” reaches A5, and the learner now reads to keep it for the next task and to use a number here. A program that ends on B5 or C5 gets fitting words, too."
         },
         {
           "place": "lessons/if-this-then-that#why",
-          "note": "Unclear: in the sample, “repeat 3 times: light on, wait, light off” turns the light on again at once, so the three rounds look like one."
+          "note": "Still unclear, and the reason for a 2: in the sample, “repeat 3 times: light on, wait, light off” turns the light on again at once, so the three rounds look like one."
         }
       ],
-      "improve": "In reach-goal, tell a learner who used “repeat until goal” that the program works, and that the next task is the place for it. In the sample program for a night light, add a wait after “light off,” or nobody sees it blink."
+      "improve": "In the sample program for a night light, add a wait after “light off,” or nobody sees it blink."
     },
     {
       "question": "S2",
@@ -186,6 +186,10 @@
         {
           "place": "assessments/orders-check#check-two-ways",
           "note": "New, with two right programs. Each wrong one is told where it really ends, A3 or C1."
+        },
+        {
+          "place": "labs/robot-grid#reach-goal",
+          "note": "Played with eight programs: a robot that gets to A5 with “repeat until goal” is now told to keep that program for the next task and to use blocks with a number here. The same long reply also comes after a plain slip, such as 6 moves in place of 7, where only its first question helps."
         }
       ],
       "improve": "In the lab, say on which block the robot left the right way."
@@ -440,16 +444,9 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/robot-grid#reach-goal",
-      "what": "A program of 6 blocks with “repeat until goal” reaches the goal in the third task, but it is refused with a question that does not fit.",
-      "evidence": "Played in code: “repeat until goal, if wall, left, end, forward, end” ends on A5, and the room says “That is the goal.” Then the learner reads “Where does it first leave the right way?” The same program with a turn too many has 7 blocks and passes. The step only advises to try without this block first.",
-      "serious": "can wait"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/robot-grid#reach-goal",
-      "what": "A robot that got to the goal is told that it left the right way.",
-      "evidence": "Played: the step says to try it without “repeat until goal” first. A learner who then uses the 6 blocks repeat until goal, if wall, left, end, forward, end sees “it ends on A5. That is the goal” and at once “Where does it first leave the right way?” Only the last sentence, on repeat blocks with a number, fits. The same program with one more forward block passes.",
+      "place": "lessons/if-this-then-that#why",
+      "what": "The sample program for a night light has no wait after “light off,” so its loop cannot be seen.",
+      "evidence": "Traced: on, wait, off, on, wait, off, on, wait, off. After each “off,” the next “on” follows at once. The light seems to stay on for three waits. Learners compare their own program with this one.",
       "serious": "can wait"
     }
   ],

@@ -1,27 +1,27 @@
 {
   "course": "wire-a-light",
-  "fingerprint": "ffe8f0d7b65919ad",
+  "fingerprint": "ef4dfcaea48851eb",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     }
   ],
   "ratings": [
@@ -30,8 +30,16 @@
       "rating": 1,
       "evidence": [
         {
+          "place": "labs/switch-a-light#prove-dead",
+          "note": "What makes it a 1, found now and not new: in work after the first power-on, the lab accepts a zero from before the lock, as the task did until now. A lock taken off and put on again does not end the zero either."
+        },
+        {
+          "place": "labs/wire-an-outlet#prove-dead",
+          "note": "The same in this lab, played by moving the ground wire after the power was on."
+        },
+        {
           "place": "assessments/wiring-check#prove-dead",
-          "note": "What makes it a 1, found now and not new: the task gives full points when the board is tested before the lock is on, and not after it. The labs refuse this order."
+          "note": "Corrected and played: a zero from before the lock no longer counts, and work after it is a critical danger. Tests repeated under the lock earn all 19 steps, also in other safe orders and after a safe repair. But when the lock comes off and goes on again after the test, the old zero still counts, with 19 of 19."
         },
         {
           "place": "assessments/wiring-check#meter-again",
@@ -67,10 +75,10 @@
         },
         {
           "place": "lessons/make-it-dead#whose-lock",
-          "note": "Right by what I know of OSHA 1910.333: only the owner takes off the lock, and the exception has written steps. The page could not be opened here."
+          "note": "Right by what I know of OSHA’s lockout rules: only the owner takes off the lock, and the exception has written steps."
         }
       ],
-      "improve": "Add a caution as in the course “Electrical work after the first circuit”: the zero counts only while the lock is on."
+      "improve": "Add “lock” beside “panel” in `until` of the zero test. Tried in code: the relock is then stopped, and the right order still gives full marks. In both labs this also ends a zero from before the lock."
     },
     {
       "question": "S2",
@@ -175,6 +183,10 @@
         {
           "place": "assessments/wiring-check#wire-to-plan",
           "note": "The goal says before the start what is needed to pass. Played: a switch or cable taken off without the lock is now stopped and fails, as the goal says. A switch in the neutral wire that is found, made safe and repaired still gets all 19 steps."
+        },
+        {
+          "place": "assessments/wiring-check#prove-dead",
+          "note": "Played in many safe orders: glasses or lock first, extra tests, a look at the live board first, a new round of tests under the lock, a lock at the end. All get 19 of 19 and no stop."
         }
       ],
       "improve": "Add one item for everybody on the lock of another person."
@@ -209,14 +221,14 @@
         },
         {
           "place": "assessments/wiring-check#prove-dead",
-          "note": "Played: a board that is tested before the lock is on gets no answer at all in the task, although this is a likely and dangerous mix-up."
+          "note": "Played: tests before the lock no longer count. The learner is stopped at the first wire, and the words say that the lock comes first. At the test itself nothing is said, so the first word is the one that fails the check."
         }
       ],
       "improve": "Add `mistakes` to the two typed answers, for watts times volts and for a wrong decimal point."
     },
     {
       "question": "T4",
-      "rating": 2,
+      "rating": 1,
       "evidence": [
         {
           "place": "labs/wire-an-outlet#prove-dead",
@@ -240,10 +252,14 @@
         },
         {
           "place": "labs/switch-a-light#prove-dead",
-          "note": "Played: tests made before the lock do not count here. The wiring is refused until all three are done again, but the refusal says only that something else comes first. The task in the check lets the same order pass."
+          "note": "Played: tests made before the lock do not count, but the refusal says only that something else comes first. A lock that is taken off after the tests and put on again is not noticed, and the lab ends with full points. By the rule of the guide a lab that accepts a wrong way is a 1. The rest is real practice."
+        },
+        {
+          "place": "labs/wire-an-outlet#prove-dead",
+          "note": "Played: here, too, wiring goes on after the lock was off and on again, with no new test."
         }
       ],
-      "improve": "After any rewiring, ask for the test with power again before the lab ends."
+      "improve": "Let the zero end when the lock comes off, with \"lock\" beside \"panel\" in `until`. After any rewiring, ask for the test with power again before the lab ends."
     },
     {
       "question": "T5",
@@ -286,7 +302,7 @@
         },
         {
           "place": "assessments/wiring-check#wire-to-plan",
-          "note": "The whole procedure is done without hints. At the end, the board has to be proved dead after the last change."
+          "note": "The whole procedure is done without hints. At the end, the board has to be proved dead after the last change. A test made before the lock no longer counts, so the order is tested too."
         }
       ],
       "improve": "Make a special case, such as a lock that is not yours, the main item of a practice step."
@@ -398,9 +414,17 @@
         {
           "place": "assessments/wiring-check#meter-again",
           "note": "New: the test of the meter after the first zero counts only before the wire for the switch is chosen. Played in code, a later one costs one of 19 steps, but one after both cables are connected still counts."
+        },
+        {
+          "place": "assessments/wiring-check#prove-dead",
+          "note": "New: a zero without the lock no longer counts. Played in code, someone who tests first, then locks and works, is stopped and does not pass. Someone who tests again under the lock gets all 19 steps, also when the meter was tried before the lock or the board was measured twice."
+        },
+        {
+          "place": "assessments/wiring-check#prove-dead",
+          "note": "Taking the lock off and putting it on again after the test, without a new test, still gives all 19 steps and a pass."
         }
       ],
-      "improve": "Give switches and outlets a floor, and ask one question each on outlet screws and GFCI. Raise the floor for lockout above what the task gives alone."
+      "improve": "Give switches and outlets a floor, and ask one question each on outlet screws and GFCI. Raise the floor for lockout above what the task gives alone. Let the dead test end when the lock comes off."
     }
   ],
   "coverage": [
@@ -528,17 +552,80 @@
   "mistakes": [
     {
       "role": "subject",
+      "place": "labs/switch-a-light#prove-dead",
+      "what": "After the first power-on, the lab lets the learner change wires with a zero from before the lock.",
+      "evidence": "Played, guided and independent: switched on, switched off, meter, board and meter tested without the lock, then the lock laid on, the wire of the switch moved and the screws tightened. Nothing stops it, and the lab ends with full marks. The same happens when the lock is taken off and put on again right after the first tests. The lesson “Test and find” says that every repair starts again with off, locked, tested. Without any test the same work is stopped. 29 CFR 1910.333 (b)(1) treats parts without a lock as live, and (b)(2) asks for the lock first and the test after it (read at law.cornell.edu, because osha.gov could not be opened). 1910.147 (f)(1)(v) asks for the whole sequence again when a lock was taken off for a while. Level: the same gap was corrected in “The breaker that will not stay on” and in the task.",
+      "serious": "stops release"
+    },
+    {
+      "role": "subject",
+      "place": "labs/wire-an-outlet#prove-dead",
+      "what": "After the first power-on, the lab lets the learner change wires with a zero from before the lock.",
+      "evidence": "Played, guided and independent: switched on, switched off, meter, board and meter tested without the lock, then the lock laid on, the ground wire moved and the screws tightened. Nothing stops it, and the lab ends with full marks. The same happens when the lock is taken off and put on again right after the first tests. The lesson “Test and find” says that every repair starts again with off, locked, tested. Without any test the same work is stopped. 29 CFR 1910.333 (b)(1) treats parts without a lock as live, and (b)(2) asks for the lock first and the test after it (read at law.cornell.edu, because osha.gov could not be opened). 1910.147 (f)(1)(v) asks for the whole sequence again when a lock was taken off for a while. Level: the same gap was corrected in “The breaker that will not stay on” and in the task.",
+      "serious": "stops release"
+    },
+    {
+      "role": "subject",
       "place": "assessments/wiring-check#prove-dead",
-      "what": "The task gives full points for testing the board before the lock is on.",
-      "evidence": "Played: meter, board and meter again tested first, then the lock laid on, and no test after it: full points and no word. The lessons, the labs and 29 CFR 1910.333 (b)(2) lock first and test then. A zero before the lock does not hold, because somebody could switch on in between. Result: 19 of 19. Level: the safety test after locking is missing, the task does not stop the work on the wires, and somebody who copies this relies on a zero from before the lock.",
+      "what": "The task gives full points when the lock was off and on again after the test, and nobody tested anew.",
+      "evidence": "Played: all three tests under the lock, wires connected, lock off, lock on, screws tightened without a new test: 19 of 19 and no word. The teaching of the task says that the test counts only when the lock was on first. 29 CFR 1910.333 (b)(1) treats parts without a lock as live, and (b)(2) asks for the lock first and the test after it (read at law.cornell.edu, because osha.gov could not be opened). 1910.147 (f)(1)(v) asks for the whole sequence again when a lock was taken off for a while.",
+      "serious": "stops release"
+    },
+    {
+      "role": "subject",
+      "place": "assessments/wiring-check#prove-dead",
+      "what": "The review of the task says that there is still voltage on the board, when only the lock was missing.",
+      "evidence": "Played: board tested at 0 volts without the lock, and not tested again. The step is “Not yet”, and the review shows its `feedback`, “There is still voltage on the board”. The true words stand in `given`, which the review never shows (src/app/assessment/item-view.ts). The danger that stopped the work does give the true reason.",
       "serious": "stops release"
     },
     {
       "role": "teacher",
       "place": "assessments/wiring-check#prove-dead",
-      "what": "The task gives full points when the board is tested dead before the lock is on, with no test after it.",
-      "evidence": "Played: glasses, meter, board, meter, then the lock, then all the wiring. 19 of 19, no stop and no word. US workplace rules (OSHA 1910.333) and the lesson put the lock before the test: until the lock is on, somebody can switch the breaker on again. The learner never hears of it, so the check confirms work without a valid test. That is a missing safety step. The labs of this course do hold the learner back until the tests are done again under the lock.",
+      "what": "The task still gives full points when the lock comes off after the tests and goes on again, with no new test before the wiring.",
+      "evidence": "Played: glasses, lock, three tests, lock off, lock on, then all the wiring. 19 of 19, no stop and no word, although the feedback of this step says that a zero counts only while the breaker is locked. Taking your lock off ends the proof, because someone can switch the breaker on while it is off. OSHA 1910.147(f)(1), on locks that are taken off for a while, asks for the full sequence with its test again (from general knowledge, the OSHA site refused the page today). Few learners will do this, but nothing tells them. A trial with \"lock\" added to `until` of the first zero, beside \"panel\", noticed it and still passed the right order. The trial covered the tasks of “Wire a light” and “Electrical work after the first circuit” and the lab wire-an-outlet.",
       "serious": "stops release"
+    },
+    {
+      "role": "teacher",
+      "place": "labs/switch-a-light#prove-dead",
+      "what": "The labs let the learner wire after the lock was off and on again, with no new test.",
+      "evidence": "Played, independent: lock, three tests, lock off, lock on, wiring. switch-a-light and wire-an-outlet both end with full points for work and safety. prove-it-dead also ends when the lock was off and on after the zero. It is the same gap as in the task.",
+      "serious": "stops release"
+    },
+    {
+      "role": "teacher",
+      "place": "assessments/wiring-check#wire-to-plan",
+      "what": "A learner who does all that the goal asks to pass, but tests before locking, fails for good without a word at the test.",
+      "evidence": "Played: glasses, three tests, lock, first wire. The first wire is a critical stop. That is right for safety, and the stop now says that the lock comes first. But the goal says to pass, work on the board “only when you have proved it dead and your lock is on”, and at that moment both seem true. The order is not in it, and the zero without a lock gets no warning. The task of “Electrical work after the first circuit” names the order in its goal and warns at the test, without failing the learner.",
+      "serious": "fix first"
+    },
+    {
+      "role": "standards",
+      "place": "assessments/wiring-check#wire-to-plan",
+      "what": "After the board was proved dead, the learner can take the lock off, put it back on and work without a new test.",
+      "evidence": "Played in code: glasses, lock, three tests, lock off, lock on, then all work. The task gives 19 of 19 steps and no danger, also when the lock comes off in the middle of the wiring. The proof ends only at the breaker (`until` names only `panel`), not at the lock. The course says itself that a zero counts only while the breaker is locked, and OSHA 1910.333(b)(2) lists the test after the lock (read at law.cornell.edu, because osha.gov refused). With the lock added to `until`, a trial copy of the task stopped this move, and all right orders that were tried still got every step.",
+      "serious": "fix first"
+    },
+    {
+      "role": "standards",
+      "place": "assessments/wiring-check#wire-to-plan",
+      "what": "The goal names the two conditions in the wrong order: proved dead, and then the lock.",
+      "evidence": "It says to work only when the board is proved dead and the lock is on. A learner who does it in that order, test first and then lock, is stopped by a critical hazard and cannot pass any more. The lessons teach lock first, so the order is known, but the goal should say it: lock, prove dead, then work.",
+      "serious": "fix first"
+    },
+    {
+      "role": "tests",
+      "place": "assessments/wiring-check#prove-dead",
+      "what": "A dead test still counts after the lock was taken off and put on again.",
+      "evidence": "Played in code: lock, three tests, lock off, lock on, then all the wiring gives 19 of 19 steps, no danger and a pass. The same between two pieces of work. While the lock is off, someone can switch the breaker on, as the feedback itself says. The zero has to be taken again. Tried in code: with “lock” added to `until` of that test, this is stopped, and every safe order in the final still gives full points.",
+      "serious": "stops release"
+    },
+    {
+      "role": "tests",
+      "place": "assessments/wiring-check#wire-to-plan",
+      "what": "The goal names the test before the lock, and a learner who works in that order fails the whole check.",
+      "evidence": "The goal says to work “only when you have proved it dead and your lock is on”. Played in code, a test before the lock brings no message, and the first wire then sets off a critical danger. The lessons teach the lock first, so the stop is right, but the goal should say: lock first, then prove it dead.",
+      "serious": "fix first"
     }
   ],
   "disagreements": [
@@ -561,6 +648,11 @@
       "about": "assessments/wiring-check#wire-to-plan, third evaluation of the corrections of 30 December: how serious is a wire that comes off without a lock?",
       "views": ["teacher: it has to be fixed first", "subject: it can wait"],
       "ended": "Not settled. The stricter level stands, because the goal promises that nobody passes who does this."
+    },
+    {
+      "about": "assessments/wiring-check#prove-dead, second evaluation after the corrections of #1465: how serious is a dead test that still counts after the lock was off and on again?",
+      "views": ["subject and teacher: it stops a release", "standards and tests: it has to be fixed first"],
+      "ended": "The lead played it again. The stricter level stands, because the lab accepts unsafe work."
     }
   ],
   "issues": [

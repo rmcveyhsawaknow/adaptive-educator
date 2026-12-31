@@ -2,6 +2,7 @@ import { speakable } from '../../app/text/speakable'
 import type { LabAction } from '../../schema/content'
 import type { Deed, Guard, Outcome, World } from '../interaction/world'
 import { isSetting, StepChecks, type Hazard, type Procedure, type Step } from './checks'
+import { Presses } from './presses'
 import { Proofs } from './proofs'
 
 const PREPARING: ReadonlySet<LabAction> = new Set(['inspect', 'pick-up', 'wear', 'travel'])
@@ -40,6 +41,9 @@ export class TaskSession {
   readonly #steps: readonly Step[]
   readonly #checks: StepChecks
   readonly #proofs = new Proofs()
+  readonly #presses = new Presses()
+  /** Steps that were right but for something else, and which of their `given` that was. */
+  readonly #missing = new Map<string, number>()
   /** What each thing was on before its last deed. Taking one thing puts another back first, which is a deed too. */
   readonly #from = new Map<string, string | undefined>()
   readonly #world: World
@@ -126,6 +130,21 @@ export class TaskSession {
       if (cost) passed.delete(cost.id)
     }
     return this.#steps.map(({ id }) => id).filter((id) => passed.has(id) && !this.#unsafe.has(id))
+  }
+
+  /**
+   * For steps that would be right but for something that had to be true first: the place of it in their `given`. Its
+   * feedback tells more than that of the step.
+   */
+  get missing(): Record<string, number> {
+    const passed = new Set(this.passed)
+    return Object.fromEntries(
+      [...this.#missing].filter(([id, place]) => {
+        const step = this.#steps.find((one) => one.id === id)!
+        // What has been put right since says nothing any more.
+        return !passed.has(id) && this.#checks.missing({ ...step, given: [step.given![place]!] })
+      }),
+    )
   }
 
   /** Ids of the steps that were dangerous. */
@@ -230,7 +249,8 @@ export class TaskSession {
     return this.#steps.find(({ action, target }) => action === 'connect' && target === part)
   }
 
-  #follow({ deed, done, message, unsafe, readings }: Outcome) {
+  #follow(outcome: Outcome) {
+    const { deed, done, message, unsafe, readings } = outcome
     const matching = this.#matching(deed)
     if (!done) {
       // The room has safety rules of its own. The one who only reaches for a tool has done nothing yet.
@@ -251,6 +271,8 @@ export class TaskSession {
       this.#settle(this.#passed)
       this.#setting = undefined
     }
+    const left = this.#steps.filter(({ id }) => !this.#passed.has(id))
+    this.#presses.follow(this.#world, this.#checks, left, outcome)
     const settings = matching.filter(isSetting)
     const others = matching.filter((step) => !isSetting(step))
     if (settings.length) this.#setting = { steps: settings, unit: deed.target, property: deed.property }
@@ -258,6 +280,16 @@ export class TaskSession {
       const passes = (step: Step) => this.#checks.passes(step, readings, deed.target)
       const open = others.filter((step) => !this.#passed.has(step.id) && this.#hasItsTurn(step, others))
       const right = open.find(passes)
+      for (const step of open) {
+        const missing = this.#checks.missing(step, deed.target)
+        // Without a check of its own, any look at the thing would seem to be this step.
+        const isNear =
+          missing &&
+          step.check.type !== 'done' &&
+          this.#checks.passes({ ...step, given: [] }, readings, deed.target)
+        if (isNear) this.#missing.set(step.id, step.given!.indexOf(missing))
+        else this.#missing.delete(step.id)
+      }
       if (right) {
         this.#passed.add(right.id)
         this.#credited.set(right.id, this.#deeds + 1)
@@ -319,9 +351,12 @@ export class TaskSession {
     const { steps, unit } = this.#setting
     const right = steps.filter((step) => this.#checks.passes(step, [], unit))
     const next = right.find(({ id }) => !passed.has(id))
+    const pressed = steps.filter((step) => this.#presses.has(step))
+    for (const { id } of pressed) passed.add(id)
     if (next) passed.add(next.id)
     // A control that is set several times in a task cannot be right for all of them at the end.
-    else if (!right.length && steps.length === 1 && !this.#isUsed(steps[0]!)) passed.delete(steps[0]!.id)
+    else if (!right.length && !pressed.length && steps.length === 1 && !this.#isUsed(steps[0]!))
+      passed.delete(steps[0]!.id)
   }
 
   /** It has served for what comes after it, such as a vise for the cut or a voltage for a measurement. */

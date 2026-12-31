@@ -1,33 +1,33 @@
 {
   "course": "forces-and-magnets",
-  "fingerprint": "b0735d36c2fb7f78",
+  "fingerprint": "449c9bd08e436f8e",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     }
   ],
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 3,
       "evidence": [
         {
           "place": "assessments/forces-check",
@@ -43,7 +43,7 @@
         },
         {
           "place": "labs/push-pull-crash#closer",
-          "note": "The lab is wrong here, not the text. Played at all three levels: after the magnet was turned so that they push apart, a move to 2 cm without Check is refused with “They still pull each other.” That is untrue. The rule for labs sets 1."
+          "note": "Corrected and played at all three levels: after the magnet is turned, a move to 2 cm without Check is accepted and costs no try. “They still pull each other” now comes only while they really do."
         },
         {
           "place": "lessons/what-will-it-do#try-predict",
@@ -54,7 +54,7 @@
           "note": "New and right: the look shows 0.89 newtons at 2 cm against 0.5 at 3 cm. Another gap is noticed, and a change after the look asks for a new one."
         }
       ],
-      "improve": "In the step apart, leave out “find,” or let the room take the setting as done when the learner goes on to the gap. Then nobody is told that magnets pull that push."
+      "improve": "Nothing has to be corrected."
     },
     {
       "question": "S2",
@@ -209,14 +209,18 @@
         },
         {
           "place": "labs/push-pull-crash#apart",
-          "note": "The one untrue reply: a right turn of the magnet is called wrong when the learner goes on without Check."
+          "note": "The untrue reply is gone. Played: “They still pull each other” now comes only when Check is pressed while they do pull."
+        },
+        {
+          "place": "labs/push-pull-crash#fast-cart",
+          "note": "Played: with the red cart at 2 m/s, a change to clay before the second look is refused with words that sound as if the speed were wrong. The missing look is not named."
         }
       ],
       "improve": "In the extra match question which-change, say why a pair is wrong, as the choice questions do."
     },
     {
       "question": "T4",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/push-pull-crash#to-the-right",
@@ -236,10 +240,10 @@
         },
         {
           "place": "labs/push-pull-crash#apart",
-          "note": "Played by the goal alone and guided: whoever turns the magnet the right way and then sets the gap, without pressing Check in between, is refused and reads “They still pull each other”. The magnets do push each other apart at that moment, as the lab has just said."
+          "note": "Played by the goal alone and guided: turn the magnet, then set the gap at once, without Check, and the lab goes on. The gap first and then the turn works, too. Magnets that still pull are not accepted."
         }
       ],
-      "improve": "Let the gap be set as soon as the magnets push each other apart. In the compass lab, ask the learner to predict where the red end will point before each step."
+      "improve": "In the compass lab, ask the learner to predict where the red end will point before each step."
     },
     {
       "question": "T5",
@@ -680,18 +684,11 @@
   ],
   "mistakes": [
     {
-      "role": "subject",
-      "place": "labs/push-pull-crash#apart",
-      "what": "The learner turns the magnet so that both push apart, then moves them closer, and is told that they still pull each other. The right move is refused.",
-      "evidence": "Played in code, guided, hinted and independent: facing is “north,” no Check pressed, gap set to 2. The gap stays at 5, the feedback is “They still pull each other. Which poles face each other?”, and each go costs a wrong try (three goes: accuracy 0.96). Pressing Check first avoids it, but nothing says so, and the goal just goes on with “Bring them closer.” The cause is “find” on a setting: the guard in src/env/procedure/session.ts takes any other setting of the same thing as a wrong try.",
-      "serious": "fix first"
-    },
-    {
       "role": "teacher",
-      "place": "labs/push-pull-crash#apart",
-      "what": "The lab refuses a right move and says something untrue.",
-      "evidence": "Played at guided and independent: set the end that faces the left magnet to north. The room says “The magnets push each other apart with 0.22 newtons”. Then set the gap to 2 cm, as the goal asks next, without pressing Check. The gap stays as it was, and the reply is “They still pull each other. Which poles face each other?” It also counts as a wrong try. It goes on only after a press of Check or a look. The step apart has “find”, so the session (src/env/procedure/session.ts, guard) takes any other setting of the magnets for a wrong answer. A child who works alone will turn the right magnet back.",
-      "serious": "fix first"
+      "place": "labs/push-pull-crash#fast-cart",
+      "what": "A learner who forgets a look is told something about the speed, which is right.",
+      "evidence": "Played at guided and independent: set the red cart to 2 m/s, and then change the bumpers to clay without the second look or Check. The change is refused and counts as a wrong try. The reply is “… change only the speed of the red cart. The blue cart should go at 2 m/s.” It does already. The goal asks for a look before the clay, so the refusal is fair, but the reply should name the look. The step still has “find”, as the step with the magnets had.",
+      "serious": "can wait"
     }
   ],
   "disagreements": [
