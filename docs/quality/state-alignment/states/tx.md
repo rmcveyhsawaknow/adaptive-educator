@@ -11,7 +11,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 13 + 84 of 134  | 13 + 84 of 134   |
-| Math           | 3-5    | 29 + 80 of 150  | 29 + 80 of 150   |
+| Math           | 3-5    | 68 + 61 of 150  | 68 + 61 of 150   |
 | Math           | 6-8    | 76 + 184 of 353 | 76 + 184 of 353  |
 | Math           | 9-12   | 34 + 205 of 444 | 34 + 205 of 444  |
 | English        | K-2    | 19 + 150 of 274 | 19 + 150 of 274  |
@@ -27,7 +27,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8    | 11 + 121 of 240 | 11 + 121 of 240  |
 | Social studies | 9-12   | 2 + 192 of 957  | 2 + 192 of 957   |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 114 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 115 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
 
 ## Standards
 

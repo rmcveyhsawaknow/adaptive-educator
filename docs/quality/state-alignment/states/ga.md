@@ -11,7 +11,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 12 + 63 of 114  | 12 + 63 of 114   |
-| Math           | 3-5    | 34 + 72 of 135  | 34 + 72 of 135   |
+| Math           | 3-5    | 49 + 63 of 135  | 49 + 63 of 135   |
 | Math           | 6-8    | 62 + 71 of 164  | 62 + 71 of 164   |
 | Math           | 9-12   | 39 + 256 of 954 | 39 + 256 of 954  |
 | English        | K-2    | 25 + 220 of 584 | 25 + 220 of 584  |

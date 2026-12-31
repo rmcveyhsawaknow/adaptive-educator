@@ -11,7 +11,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
 | Math           | K-2                | 24 + 52 of 101  | 24 + 52 of 101   |
-| Math           | 3-5                | 64 + 50 of 138  | 64 + 50 of 138   |
+| Math           | 3-5                | 82 + 38 of 138  | 82 + 38 of 138   |
 | Math           | 6-8                | 77 + 49 of 150  | 77 + 49 of 150   |
 | Math           | 9-12               | 52 + 107 of 200 | 52 + 107 of 200  |
 | English        | K-2                | 46 + 88 of 224  | 46 + 88 of 224   |
@@ -28,7 +28,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8                | 4 + 83 of 215   | 4 + 83 of 215    |
 | Social studies | 9-12               | 0 + 77 of 338   | 0 + 77 of 338    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of District of Columbia. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 19 of our courses with tests or program standards of District of Columbia. What they found stands in the result of each course.
 
 ## Standards
 
