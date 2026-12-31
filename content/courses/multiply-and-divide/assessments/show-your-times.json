@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-your-times",
-  "minutes": 19,
+  "minutes": 23,
   "title": "Show what you can do",
-  "summary": "Nineteen questions on equal groups, times tables, stories and “times as many”.",
+  "summary": "Twenty-two questions on equal groups, times tables, stories and “times as many”.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -193,6 +193,36 @@
       "difficulty": -1.3
     },
     {
+      "id": "check-box-total",
+      "type": "numeric",
+      "skills": ["math.operations.multiply-meaning"],
+      "prompt": "What number goes in the box? □ ÷ 8 = 5",
+      "answer": 40,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "You took 5 away from 8. The box is the number that you share into 8 groups."
+        }
+      ],
+      "explanation": "8 groups of 5 are 40. So 40 ÷ 8 = 5.",
+      "difficulty": -1
+    },
+    {
+      "id": "check-box-groups",
+      "type": "numeric",
+      "skills": ["math.operations.multiply-meaning"],
+      "prompt": "What number goes in the box? 54 ÷ □ = 9",
+      "answer": 6,
+      "mistakes": [
+        {
+          "answer": 45,
+          "feedback": "You took 9 away. Ask: what times 9 is 54?"
+        }
+      ],
+      "explanation": "6 × 9 = 54. So 54 ÷ 6 = 9.",
+      "difficulty": -0.9
+    },
+    {
       "id": "eight-times-five",
       "type": "numeric",
       "skills": ["math.operations.times-tables"],
@@ -326,6 +356,41 @@
           "feedback": "You took 7 away. Ask: what times 7 is 63?"
         }
       ]
+    },
+    {
+      "id": "check-mixed-facts",
+      "type": "match",
+      "skills": ["math.operations.times-tables"],
+      "prompt": "Match each fact with its product.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "7 × 6",
+          "right": "42"
+        },
+        {
+          "id": "b",
+          "left": "8 × 4",
+          "right": "32"
+        },
+        {
+          "id": "c",
+          "left": "9 × 6",
+          "right": "54"
+        },
+        {
+          "id": "d",
+          "left": "7 × 9",
+          "right": "63"
+        },
+        {
+          "id": "e",
+          "left": "8 × 6",
+          "right": "48"
+        }
+      ],
+      "explanation": "7 × 6 = 42, 8 × 4 = 32, 9 × 6 = 54, 7 × 9 = 63 and 8 × 6 = 48.",
+      "difficulty": -1
     },
     {
       "id": "boats",

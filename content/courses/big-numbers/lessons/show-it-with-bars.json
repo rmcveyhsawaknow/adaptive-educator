@@ -1,0 +1,181 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "show-it-with-bars",
+  "title": "Show it with bars",
+  "summary": "Choose a scale, and make a bar graph that people can read at a glance.",
+  "skills": ["math.operations.multi-step-stories"],
+  "modalities": ["read", "interact"],
+  "minutes": 8,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which room is ahead?",
+      "body": "Three rooms read 150, 225 and 275 books. You can say the three numbers. But who can compare them at a glance? A **bar graph** shows it at once."
+    },
+    {
+      "id": "make",
+      "type": "text",
+      "title": "Make a bar graph",
+      "body": "1. Work out the number for each bar.\n\n2. Choose a **scale**. That is the row of numbers at the side. It starts at 0 and always goes up by the same number. The greatest number has to fit.\n\n3. Draw one bar for each number, and write its name below.\n\n4. Write a title that says what the bars count."
+    },
+    {
+      "id": "read",
+      "type": "image",
+      "title": "A bar between two lines",
+      "image": {
+        "src": "media/bars-books.svg",
+        "alt": "A bar graph with a scale from 0 to 300 that goes up by 50. Room 1 is at 150. Room 2 is halfway between 200 and 250. Room 3 is halfway between 250 and 300."
+      },
+      "body": "The scale goes up by 50 here. The bar of Room 2 ends halfway between 200 and 250. Half of 50 is 25, so Room 2 read 225 books."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You want to show 40, 95 and 120 stickers. Which scale fits?",
+      "work": [
+        "The greatest number is 120. So the scale must reach 120 or more.",
+        "Going up by 5 gives 24 lines. That is too many.",
+        "Going up by 100 gives lines only at 0, 100 and 200. Then 95 and 120 are hard to read.",
+        "Going up by 20 gives 0, 20, 40, 60, 80, 100 and 120."
+      ],
+      "answer": "A scale that goes up by 20 fits well."
+    },
+    {
+      "id": "try-scale",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "scale-for-bottles",
+        "type": "choice",
+        "skills": ["math.operations.multi-step-stories"],
+        "prompt": "You make a bar graph of 160, 280 and 440 bottles. You want about ten lines on the scale. Which scale fits **best**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Go up by 5 from 0 to 500",
+            "feedback": "That makes 100 lines. Nobody can read them."
+          },
+          {
+            "id": "b",
+            "text": "Go up by 50 from 0 to 500"
+          },
+          {
+            "id": "c",
+            "text": "Go up by 50 from 0 to 300",
+            "feedback": "440 is more than 300, so one bar does not fit."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "First look for the greatest number. It has to fit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Going up by 50 gives ten steps from 0 to 500, and the longest bar, 440, fits.",
+        "difficulty": -0.4
+      },
+      "others": [
+        {
+          "id": "books-of-room-3",
+          "type": "numeric",
+          "skills": ["math.operations.multi-step-stories"],
+          "prompt": "Look at the bar graph. How many books did **Room 3** read?",
+          "image": {
+            "src": "media/bars-books.svg",
+            "alt": "A bar graph with a scale from 0 to 300 that goes up by 50. Room 1 is at 150. Room 2 is halfway between 200 and 250. Room 3 is halfway between 250 and 300."
+          },
+          "answer": 275,
+          "mistakes": [
+            {
+              "answer": 250,
+              "feedback": "The bar goes on past 250. It ends halfway to 300."
+            },
+            {
+              "answer": 300,
+              "feedback": "The bar does not reach 300. It ends halfway between 250 and 300."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What is half of 50?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bar ends halfway between 250 and 300. That is 275.",
+          "difficulty": -1
+        },
+        {
+          "id": "three-lines-and-half",
+          "type": "numeric",
+          "skills": ["math.operations.multi-step-stories"],
+          "prompt": "The scale of a bar graph goes up by 40. A bar ends halfway between the fifth and the sixth line **after** 0. What number does it show?",
+          "answer": 220,
+          "mistakes": [
+            {
+              "answer": 200,
+              "feedback": "That is the fifth line. The bar goes half a step more."
+            },
+            {
+              "answer": 5.5,
+              "feedback": "That counts the lines. Each step is worth 40."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What is the fifth line worth?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The fifth line is 5 × 40 = 200. Half a step is 20 more. 200 + 20 = 220.",
+          "difficulty": 0.1
+        }
+      ]
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "cans-difference",
+        "type": "numeric",
+        "skills": ["math.operations.multi-step-stories"],
+        "prompt": "Look at the bar graph. How many more cans did Room C bring than Room B?",
+        "image": {
+          "src": "media/bars-cans.svg",
+          "alt": "A bar graph of cans. The scale goes from 0 to 360 and goes up by 40. The bars are Room A, Room B and Room C."
+        },
+        "answer": 160,
+        "mistakes": [
+          {
+            "answer": 320,
+            "feedback": "That is only Room C. Take away the cans of Room B."
+          },
+          {
+            "answer": 4,
+            "feedback": "That counts the lines between them. Each line is worth 40."
+          },
+          {
+            "answer": 480,
+            "feedback": "That is both rooms together. The question asks how many more."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Read the two bars first. Each line is 40 more.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Room C brought 320 and Room B brought 160. 320 − 160 = 160.",
+        "difficulty": -0.4
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in the lab, you make a bar graph from a story."
+    }
+  ]
+}

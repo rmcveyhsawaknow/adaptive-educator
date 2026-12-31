@@ -1,0 +1,600 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "numbers-check",
+  "minutes": 22,
+  "title": "Show what you know about numbers",
+  "summary": "Twenty questions about adding, numbers up to a billion, powers of ten and rounding.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "add-sub",
+      "title": "Add and take away",
+      "domains": ["math.place-value.add-sub-large"],
+      "floor": 0.25
+    },
+    {
+      "id": "powers",
+      "title": "Powers of ten",
+      "domains": ["math.place-value.powers-of-ten"],
+      "floor": 0.12
+    },
+    {
+      "id": "round",
+      "title": "Round decimals",
+      "domains": ["math.place-value.round-decimals"],
+      "floor": 0.25
+    },
+    {
+      "id": "large-numbers",
+      "title": "Read and compare",
+      "domains": ["math.place-value.large-numbers"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-add",
+      "type": "numeric",
+      "skills": ["math.place-value.add-sub-large"],
+      "prompt": "A town has 52,780 people. The next town has 16,455. How many people is that in all?",
+      "answer": 69235,
+      "hints": [
+        {
+          "text": "Write ones under ones.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0 + 5 = 5. 8 + 5 = 13: write 3, and 1 goes to the hundreds. 7 + 4 + 1 = 12: write 2, and 1 goes to the thousands. 2 + 6 + 1 = 9. 5 + 1 = 6.",
+      "difficulty": -1.1,
+      "mistakes": [
+        {
+          "answer": 68135,
+          "feedback": "You left out the small 1s. Ten of one place make one of the next."
+        },
+        {
+          "answer": 69135,
+          "feedback": "8 tens and 5 tens are 13 tens. The 1 goes to the hundreds."
+        },
+        {
+          "answer": 36325,
+          "feedback": "You took away. The question asks for both towns together."
+        }
+      ]
+    },
+    {
+      "id": "check-zeros",
+      "type": "numeric",
+      "skills": ["math.place-value.add-sub-large"],
+      "prompt": "What is 70,405 − 23,168?",
+      "answer": 47237,
+      "hints": [
+        {
+          "text": "There are no tens to take from. Go one place further to the left.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "15 − 8 = 7. Take 1 hundred for the tens: 9 − 6 = 3. 3 − 1 = 2. 10 − 3 = 7. 6 − 2 = 4.",
+      "difficulty": -0.6,
+      "mistakes": [
+        {
+          "answer": 53363,
+          "feedback": "You took the smaller digit from the larger one in each column. Take from the place on the left when the top digit is too small."
+        },
+        {
+          "answer": 47337,
+          "feedback": "You used 1 hundred for the tens. So only 3 hundreds are left."
+        },
+        {
+          "answer": 57237,
+          "feedback": "You used 1 ten thousand for the thousands. So only 6 ten thousands are left."
+        }
+      ]
+    },
+    {
+      "id": "check-visitors",
+      "type": "numeric",
+      "skills": ["math.place-value.add-sub-large"],
+      "prompt": "Last year, 128,940 people came to a museum. This year, 97,586 people came. How many fewer is that?",
+      "answer": 31354,
+      "hints": [
+        {
+          "text": "“How many fewer” asks for the difference.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "128,940 − 97,586 = 31,354. Check: 97,586 + 31,354 = 128,940.",
+      "difficulty": -0.1,
+      "mistakes": [
+        {
+          "answer": 171446,
+          "feedback": "You took the smaller digit from the larger one in each column. Take from the place on the left when the top digit is too small."
+        },
+        {
+          "answer": 226526,
+          "feedback": "You added both years. “How many fewer” asks for the difference."
+        }
+      ]
+    },
+    {
+      "id": "check-power",
+      "type": "choice",
+      "skills": ["math.place-value.powers-of-ten"],
+      "prompt": "Which number is the same as $10^{6}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "60",
+          "feedback": "You did 10 × 6. The 6 tells how many tens you multiply."
+        },
+        {
+          "id": "b",
+          "text": "1,000,000"
+        },
+        {
+          "id": "c",
+          "text": "100,000",
+          "feedback": "That is $10^{5}$. It has one ten too few."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Write out all the tens.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Six tens, six zeros: 1,000,000. That is one million.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-same-3400",
+      "type": "multi",
+      "skills": ["math.place-value.powers-of-ten"],
+      "prompt": "Which of these equal 3,400? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.4 × $10^{3}$"
+        },
+        {
+          "id": "b",
+          "text": "0.34 × $10^{3}$",
+          "feedback": "The digits move three places. That gives 340."
+        },
+        {
+          "id": "c",
+          "text": "34 × $10^{2}$"
+        },
+        {
+          "id": "d",
+          "text": "340 × $10^{2}$",
+          "feedback": "The digits move two places. That gives 34,000."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Move the digits in each one, and see what you get.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3.4 × 1,000 = 3,400, and 34 × 100 = 3,400.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-times-power",
+      "type": "numeric",
+      "skills": ["math.place-value.powers-of-ten"],
+      "prompt": "What is 0.72 × $10^{4}$?",
+      "answer": 7200,
+      "hints": [
+        {
+          "text": "How many places does each digit move?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each digit moves four places to the left. 7 tenths turn into 7 thousands, and 2 hundredths turn into 2 hundreds.",
+      "difficulty": 0,
+      "mistakes": [
+        {
+          "answer": 720,
+          "feedback": "The digits moved three places. The exponent is 4."
+        },
+        {
+          "answer": 72000,
+          "feedback": "The digits moved five places. The exponent is 4."
+        },
+        {
+          "answer": 28.8,
+          "feedback": "That is 0.72 × 40. The 4 tells how many tens you multiply."
+        },
+        {
+          "answer": 0.72,
+          "feedback": "Zeros after the last decimal place change nothing. Move the digits."
+        }
+      ]
+    },
+    {
+      "id": "check-why-moves",
+      "type": "choice",
+      "skills": ["math.place-value.powers-of-ten"],
+      "prompt": "5.26 × $10^{2}$ = 526. Why are there no digits after the point anymore?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two zeros were put at the end of the number",
+          "feedback": "5.2600 is still 5.26. What happens to the worth of each digit?"
+        },
+        {
+          "id": "b",
+          "text": "Multiplying takes the point away",
+          "feedback": "5.26 × 10 is 52.6, and that still has a point."
+        },
+        {
+          "id": "c",
+          "text": "Each digit is worth 100 times as much"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was the 6 worth before? What is it worth now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The 6 hundredths turn into 6 ones. So all digits now stand in the ones place or to the left of it.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-divide-power",
+      "type": "numeric",
+      "skills": ["math.place-value.powers-of-ten"],
+      "prompt": "What is 5,160 ÷ $10^{2}$?",
+      "answer": 51.6,
+      "hints": [
+        {
+          "text": "Which way do the digits move when you divide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each digit moves two places to the right. 5 thousands turn into 5 tens, 1 hundred into 1 one, and 6 tens into 6 tenths.",
+      "difficulty": 0.5,
+      "mistakes": [
+        {
+          "answer": 5.16,
+          "feedback": "The digits moved three places. The exponent is 2."
+        },
+        {
+          "answer": 516,
+          "feedback": "The digits moved one place. The exponent is 2."
+        },
+        {
+          "answer": 258,
+          "feedback": "That is 5,160 ÷ 20. $10^{2}$ is 10 × 10 = 100."
+        },
+        {
+          "answer": 516000,
+          "feedback": "You multiplied. Dividing makes this number smaller."
+        }
+      ]
+    },
+    {
+      "id": "check-why-zeros",
+      "type": "choice",
+      "skills": ["math.place-value.powers-of-ten"],
+      "prompt": "7 × $10^{5}$ = 700,000, and 7 × $10^{2}$ = 700. Why does the first answer have three more zeros?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 × 2 is 10, and 10 has a zero.",
+          "feedback": "Look at what each exponent counts."
+        },
+        {
+          "id": "b",
+          "text": "The 7 is worth more in the first one.",
+          "feedback": "That is true, but it does not tell why. How often is the 7 multiplied by ten?"
+        },
+        {
+          "id": "c",
+          "text": "It is multiplied by ten three more times."
+        }
+      ],
+      "answer": "c",
+      "explanation": "$10^{5}$ is five tens, and $10^{2}$ is two tens. Each ten adds one more zero to a whole number.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-whole-power",
+      "type": "numeric",
+      "skills": ["math.place-value.powers-of-ten"],
+      "prompt": "What is 43 × $10^{3}$?",
+      "answer": 43000,
+      "mistakes": [
+        {
+          "answer": 1290,
+          "feedback": "$10^{3}$ is 10 × 10 × 10, and not 10 × 3."
+        },
+        {
+          "answer": 4300,
+          "feedback": "That is 43 × $10^{2}$. The exponent here is 3."
+        }
+      ],
+      "explanation": "Three tens, so three more zeros: 43,000.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "check-why-divide",
+      "type": "choice",
+      "skills": ["math.place-value.powers-of-ten"],
+      "prompt": "81.5 ÷ $10^{2}$ = 0.815. Why does the 8 go from the tens place to the tenths place?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is worth a hundredth as much now."
+        },
+        {
+          "id": "b",
+          "text": "Two of its three digits were taken away.",
+          "feedback": "All three digits, 8, 1 and 5, are still there."
+        },
+        {
+          "id": "c",
+          "text": "It is worth 2 less than before.",
+          "feedback": "Dividing by ten twice is not the same as taking away 2."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Each ten that you divide by makes a digit worth a tenth as much. Two tens make it a hundredth, so it moves two places to the right.",
+      "difficulty": 0.3
+    },
+    {
+      "id": "check-tenth",
+      "type": "numeric",
+      "skills": ["math.place-value.round-decimals"],
+      "prompt": "Round 12.438 to the nearest tenth.",
+      "answer": 12.4,
+      "hints": [
+        {
+          "text": "Look at one digit only: the hundredths.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The digit after the tenths is 3. So the 4 stays.",
+      "difficulty": -0.5,
+      "mistakes": [
+        {
+          "answer": 12.5,
+          "feedback": "The hundredths digit is 3. So the 4 stays."
+        },
+        {
+          "answer": 12.44,
+          "feedback": "That is the nearest hundredth."
+        },
+        {
+          "answer": 12,
+          "feedback": "That is the nearest whole number."
+        }
+      ]
+    },
+    {
+      "id": "check-hundredth",
+      "type": "numeric",
+      "skills": ["math.place-value.round-decimals"],
+      "prompt": "A bolt is 0.845 inch long. Round it to the nearest hundredth.",
+      "answer": 0.85,
+      "hints": [
+        {
+          "text": "Look at the thousandths digit.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.845 is exactly in the middle between 0.84 and 0.85. A number in the middle goes up.",
+      "difficulty": 0,
+      "mistakes": [
+        {
+          "answer": 0.84,
+          "feedback": "The next digit is 5. So the 4 goes up."
+        },
+        {
+          "answer": 0.8,
+          "feedback": "That is the nearest tenth."
+        }
+      ]
+    },
+    {
+      "id": "check-smallest",
+      "type": "choice",
+      "skills": ["math.place-value.round-decimals"],
+      "prompt": "A number has three digits after the point. To the nearest hundredth, it rounds to 7.30. What is the **smallest** it can be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7.295"
+        },
+        {
+          "id": "b",
+          "text": "7.290",
+          "feedback": "7.290 rounds to 7.29."
+        },
+        {
+          "id": "c",
+          "text": "7.299",
+          "feedback": "7.299 rounds to 7.30. But there is a smaller number that does, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which number is in the middle between 7.29 and 7.30?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The middle between 7.29 and 7.30 is 7.295. It goes up to 7.30. All smaller ones round to 7.29 or less.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-write-million",
+      "type": "numeric",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "Write “sixty million, four hundred five thousand, thirty” in digits.",
+      "answer": 60405030,
+      "hints": [
+        {
+          "text": "Each group after the millions needs three digits.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The groups are 60, 405 and 030. So it is 60,405,030.",
+      "difficulty": -0.6,
+      "mistakes": [
+        {
+          "answer": 6040530,
+          "feedback": "The last group needs three digits: 030."
+        },
+        {
+          "answer": 60450030,
+          "feedback": "That is four hundred **fifty** thousand."
+        },
+        {
+          "answer": 60405300,
+          "feedback": "That ends in three hundred."
+        }
+      ]
+    },
+    {
+      "id": "check-read-million",
+      "type": "choice",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "How do you read 908,000,200?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nine hundred eight million, two hundred"
+        },
+        {
+          "id": "b",
+          "text": "nine hundred eight thousand, two hundred",
+          "feedback": "That is 908,200. How many groups do you see?"
+        },
+        {
+          "id": "c",
+          "text": "nine hundred eight million, two hundred thousand",
+          "feedback": "That is 908,200,000. In which group does the 200 stand?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Name the groups from the left: millions, thousands, ones.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The groups are 908 million, 000 thousand and 200.",
+      "difficulty": -1
+    },
+    {
+      "id": "check-worth-million",
+      "type": "numeric",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "What is the 7 worth in 173,402,000?",
+      "answer": 70000000,
+      "hints": [
+        {
+          "text": "Which group is the 7 in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The 7 is in the ten millions place. 7 ten millions are 70,000,000.",
+      "difficulty": -0.5,
+      "mistakes": [
+        {
+          "answer": 7000000,
+          "feedback": "The 3 is in the millions place. The 7 is one place further left."
+        },
+        {
+          "answer": 70000,
+          "feedback": "Count the groups. The 7 is in the group on the left."
+        }
+      ]
+    },
+    {
+      "id": "check-order-million",
+      "type": "order",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "Four companies count their visitors. Put the numbers in order, from the least to the greatest.",
+      "entries": [
+        {
+          "id": "e1",
+          "text": "97,850,000"
+        },
+        {
+          "id": "e2",
+          "text": "530,400,000"
+        },
+        {
+          "id": "e3",
+          "text": "534,000,000"
+        },
+        {
+          "id": "e4",
+          "text": "1,000,000,000"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Count the digits first. Then compare from the left.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "97,850,000 has the fewest digits. 530 million is less than 534 million. One billion is the greatest.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "check-line-million",
+      "type": "numeric",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "The line goes from 600 million to 700 million in ten steps. How many **million** is the number at the dot?",
+      "image": {
+        "src": "media/line-millions-test.svg",
+        "alt": "A number line from 600 million to 700 million with ten steps. A dot is at the third step after 600 million."
+      },
+      "answer": 630,
+      "hints": [
+        {
+          "text": "How much is one step?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each step is 10 million. 3 steps after 600 million is 630 million.",
+      "difficulty": -0.3,
+      "mistakes": [
+        {
+          "answer": 603,
+          "feedback": "One step is 10 million, and not 1 million."
+        },
+        {
+          "answer": 63,
+          "feedback": "The line starts at 600 million."
+        }
+      ]
+    },
+    {
+      "id": "check-place-name",
+      "type": "numeric",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "Which digit stands in the **hundred thousands** place of 912,476,308?",
+      "answer": 4,
+      "hints": [
+        {
+          "text": "Find the thousands group first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The thousands group is 476. Its first digit, 4, counts the hundred thousands.",
+      "difficulty": -0.5
+    }
+  ]
+}

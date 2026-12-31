@@ -1,20 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-your-measure",
-  "minutes": 30,
+  "minutes": 11,
   "title": "Show what you can do",
-  "summary": "Twenty-eight questions and a task on lengths, weights, liquids, time, tables of units and estimates.",
+  "summary": "Ten questions on lengths, weights, liquids and estimates.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "parts": [
-    {
-      "id": "elapsed-time",
-      "title": "Time",
-      "domains": ["math.measurement.elapsed-time"],
-      "floor": 0.25
-    },
     {
       "id": "liquid-mass",
       "title": "Weights and liquids",
@@ -28,12 +22,6 @@
       "floor": 0.25
     },
     {
-      "id": "convert-units",
-      "title": "Change the unit",
-      "domains": ["math.measurement.convert-units"],
-      "floor": 0.25
-    },
-    {
       "id": "estimate-first",
       "title": "Estimates",
       "domains": ["practical.estimating.estimate-first"],
@@ -41,32 +29,6 @@
     }
   ],
   "items": [
-    {
-      "id": "snack-minutes",
-      "type": "numeric",
-      "skills": ["math.measurement.elapsed-time"],
-      "prompt": "Lunch starts at 12:10 and ends at 12:50. How many minutes does it last?",
-      "answer": 40,
-      "unit": "min",
-      "hints": [
-        {
-          "text": "Count on from 10 to 50.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Both times are in the same hour. 50 − 10 = 40.",
-      "difficulty": -1.8,
-      "mistakes": [
-        {
-          "answer": 60,
-          "feedback": "You added the minutes. Count from 10 to 50."
-        },
-        {
-          "answer": 50,
-          "feedback": "That is when lunch ends. It starts at 10 minutes after 12."
-        }
-      ]
-    },
     {
       "id": "bath-unit",
       "type": "choice",
@@ -129,73 +91,6 @@
       ]
     },
     {
-      "id": "hours-to-minutes",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "A flight takes 3 hours. How many minutes is that?",
-      "answer": 180,
-      "unit": "min",
-      "hints": [
-        {
-          "text": "How many minutes are in 1 hour?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "1 hour is 60 minutes. 3 × 60 = 180.",
-      "difficulty": -1.1,
-      "mistakes": [
-        {
-          "answer": 300,
-          "feedback": "You used 100 minutes for each hour. An hour has 60."
-        },
-        {
-          "answer": 63,
-          "feedback": "You added 60 and 3. There are 3 groups of 60."
-        }
-      ]
-    },
-    {
-      "id": "check-clock",
-      "type": "task",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "Show what you know about seconds and minutes, with no hints. The clock ticks once in each second.",
-      "explanation": "A minute has 60 seconds. A quarter of 60 is 15, so the clock ticks 15 times.",
-      "difficulty": -0.7,
-      "points": 1,
-      "sources": ["usc-clock", "clock-repair"],
-      "goal": "Set the clock to the step in which it has ticked for a quarter of a minute.",
-      "materials": [
-        {
-          "id": "test-clock",
-          "name": "Pendulum clock",
-          "equipment": "study-model",
-          "model": "pendulum-clock"
-        }
-      ],
-      "stages": [
-        {
-          "id": "show-stage",
-          "title": "Show it",
-          "ordered": true,
-          "steps": [
-            {
-              "id": "t-quarter",
-              "instruction": "Set the step in which the clock has ticked for a quarter of a minute.",
-              "action": "set",
-              "target": "test-clock",
-              "check": {
-                "type": "equals",
-                "property": "step",
-                "value": 3
-              },
-              "feedback": "Cut 60 seconds into four equal parts. Each tick is one second."
-            }
-          ]
-        }
-      ],
-      "hazards": []
-    },
-    {
       "id": "about-the-difference",
       "type": "choice",
       "skills": ["practical.estimating.estimate-first"],
@@ -225,40 +120,6 @@
       ],
       "explanation": "812 is about 800, and 395 is about 400. 800 − 400 = 400.",
       "difficulty": -1.1
-    },
-    {
-      "id": "two-clocks",
-      "type": "numeric",
-      "skills": ["math.measurement.elapsed-time"],
-      "prompt": "The clocks show the start and the end of a music lesson. How many minutes did it last?",
-      "image": {
-        "src": "media/two-clocks.svg",
-        "alt": "Two clocks. Start: the short hand is between 3 and 4, the long hand is on the 8. End: the short hand is between 4 and 5, the long hand is on the 5."
-      },
-      "answer": 45,
-      "unit": "min",
-      "hints": [
-        {
-          "text": "Read both clocks. Then jump to the full hour.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "It started at 3:40 and ended at 4:25. 20 minutes lead to 4:00, and 25 more lead to 4:25. 20 + 25 = 45.",
-      "difficulty": -1.3,
-      "mistakes": [
-        {
-          "answer": 15,
-          "feedback": "You found the difference between 40 and 25. Jump to 4:00 first, then add."
-        },
-        {
-          "answer": 85,
-          "feedback": "An hour has 60 minutes, not 100."
-        },
-        {
-          "answer": 25,
-          "feedback": "That is the time after 4:00. Add the minutes before it."
-        }
-      ]
     },
     {
       "id": "melon-scale",
@@ -322,71 +183,6 @@
       "difficulty": -0.6
     },
     {
-      "id": "board-cm",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "A board is 5 m and 8 cm long. How many centimeters is that?",
-      "answer": 508,
-      "unit": "cm",
-      "hints": [
-        {
-          "text": "How many centimeters are 5 m?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "5 m are 5 × 100 = 500 cm. 500 + 8 = 508.",
-      "difficulty": -0.6,
-      "mistakes": [
-        {
-          "answer": 58,
-          "feedback": "You put the numbers side by side. 5 m are 500 cm."
-        },
-        {
-          "answer": 580,
-          "feedback": "That is 5 m and 80 cm. Here it is only 8 cm."
-        },
-        {
-          "answer": 5008,
-          "feedback": "5 m are 500 cm, not 5,000 cm."
-        }
-      ]
-    },
-    {
-      "id": "same-as-two-meters",
-      "type": "multi",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "Which ones are as long as 2 meters? Pick every right answer.",
-      "options": [
-        {
-          "id": "a",
-          "text": "20 cm",
-          "feedback": "1 m is 100 cm. So 20 cm is much shorter."
-        },
-        {
-          "id": "b",
-          "text": "200 cm"
-        },
-        {
-          "id": "c",
-          "text": "2,000 mm"
-        },
-        {
-          "id": "d",
-          "text": "200 mm",
-          "feedback": "1 m is 1,000 mm. So 200 mm is much shorter."
-        }
-      ],
-      "answers": ["b", "c"],
-      "hints": [
-        {
-          "text": "How many centimeters are in 1 meter? How many millimeters?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "2 × 100 cm = 200 cm, and 2 × 1,000 mm = 2,000 mm.",
-      "difficulty": -0.5
-    },
-    {
       "id": "estimate-cost",
       "type": "choice",
       "skills": ["practical.estimating.estimate-first"],
@@ -418,37 +214,6 @@
       "difficulty": -0.6
     },
     {
-      "id": "ferry-end",
-      "type": "choice",
-      "skills": ["math.measurement.elapsed-time"],
-      "prompt": "A ferry leaves at 10:40 in the morning. The trip takes 2 hours and 35 minutes. When does it get in?",
-      "options": [
-        {
-          "id": "a",
-          "text": "1:15 in the afternoon"
-        },
-        {
-          "id": "b",
-          "text": "12:75 in the afternoon",
-          "feedback": "75 minutes are 1 hour and 15 minutes. Add the hour."
-        },
-        {
-          "id": "c",
-          "text": "12:15 in the afternoon",
-          "feedback": "You forgot one hour. 40 + 35 is more than 60 minutes."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Add the 2 hours first. Then add the minutes in two jumps.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "2 hours after 10:40 is 12:40. 20 minutes lead to 1:00. 15 more lead to 1:15.",
-      "difficulty": -0.8
-    },
-    {
       "id": "stones-in-bucket",
       "type": "numeric",
       "skills": ["math.measurement.liquid-mass"],
@@ -473,6 +238,31 @@
           "feedback": "That is the bucket with all the stones in it."
         }
       ]
+    },
+    {
+      "id": "check-guess-both",
+      "type": "choice",
+      "skills": ["math.measurement.liquid-mass"],
+      "prompt": "Which guess fits a bucket for cleaning the floor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It holds about 8 milliliters.",
+          "feedback": "That is less than 2 small spoons."
+        },
+        {
+          "id": "b",
+          "text": "It holds about 800 liters.",
+          "feedback": "That is more than several bathtubs."
+        },
+        {
+          "id": "c",
+          "text": "It holds about 8 liters."
+        }
+      ],
+      "answer": "c",
+      "explanation": "A bucket holds a few large bottles of water, so about 8 liters fit.",
+      "difficulty": -1.3
     },
     {
       "id": "nail-from-five",
@@ -507,252 +297,6 @@
           "feedback": "You added the start and the end. Take the start away."
         }
       ]
-    },
-    {
-      "id": "water-bottles",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "A team drinks 6 bottles of water. Each bottle holds 500 mL. How many **liters** is that?",
-      "answer": 3,
-      "unit": "L",
-      "hints": [
-        {
-          "text": "How many milliliters is it in all? How many of them make 1 L?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "6 × 500 = 3,000 mL. 1,000 mL are 1 L, so 3,000 mL are 3 L.",
-      "difficulty": -0.1,
-      "mistakes": [
-        {
-          "answer": 3000,
-          "feedback": "That is the number of milliliters. How many liters is it?"
-        },
-        {
-          "answer": 30,
-          "feedback": "1,000 mL make 1 L, not 100 mL."
-        },
-        {
-          "answer": 12,
-          "feedback": "Two bottles make 1 L. You counted 2 L for each bottle."
-        }
-      ]
-    },
-    {
-      "id": "check-feet-table",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "Which number belongs in place of the question mark?",
-      "image": {
-        "src": "media/feet-table.svg",
-        "alt": "A table with two columns. 1 yard is 3 feet, 2 yards are 6, 3 yards are a question mark, and 4 yards are 12."
-      },
-      "answer": 9,
-      "hints": [
-        {
-          "text": "What is 3 × 3?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "1 yard is 3 feet. 3 × 3 = 9.",
-      "difficulty": -1.2,
-      "mistakes": [
-        {
-          "answer": 7,
-          "feedback": "One more yard is 3 more feet, and not 1 more."
-        }
-      ]
-    },
-    {
-      "id": "check-pounds",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "A dog weighs 5 pounds and 4 ounces. How many ounces is that?",
-      "answer": 84,
-      "hints": [
-        {
-          "text": "How many ounces are 5 pounds?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "5 × 16 = 80 ounces. 80 + 4 = 84.",
-      "difficulty": -0.4,
-      "mistakes": [
-        {
-          "answer": 80,
-          "feedback": "What about the 4 ounces?"
-        },
-        {
-          "answer": 54,
-          "feedback": "1 pound is 16 ounces, and not 10."
-        }
-      ]
-    },
-    {
-      "id": "check-km",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "A path is 6 km long. How many meters is that?",
-      "answer": 6000,
-      "hints": [
-        {
-          "text": "How many meters are 1 kilometer?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "1 km is 1,000 m. 6 × 1,000 = 6,000.",
-      "difficulty": -1,
-      "mistakes": [
-        {
-          "answer": 600,
-          "feedback": "1 kilometer is 1,000 meters, and not 100."
-        }
-      ]
-    },
-    {
-      "id": "check-cups-quarts",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "2 cups are 1 pint, and 2 pints are 1 quart. A pot holds 20 cups. How many **quarts** is that?",
-      "answer": 5,
-      "hints": [
-        {
-          "text": "Go in two steps: from cups to pints, and from pints to quarts.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "20 ÷ 2 = 10 pints. 10 ÷ 2 = 5 quarts.",
-      "difficulty": -0.1,
-      "mistakes": [
-        {
-          "answer": 10,
-          "feedback": "Those are pints. Go on to quarts."
-        },
-        {
-          "answer": 80,
-          "feedback": "You multiplied. A quart is larger than a cup, so you need fewer."
-        }
-      ]
-    },
-    {
-      "id": "check-kg-grams",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "A cat weighs 4 kg and 50 g. How many grams is that?",
-      "answer": 4050,
-      "hints": [
-        {
-          "text": "1 kg is 1,000 g.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "4 × 1,000 = 4,000, and 4,000 + 50 = 4,050.",
-      "difficulty": -0.6
-    },
-    {
-      "id": "check-liters-ml",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "A bucket holds 5 L and 400 mL. How many milliliters is that?",
-      "answer": 5400,
-      "hints": [
-        {
-          "text": "1 L is 1,000 mL.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "5 × 1,000 = 5,000, and 5,000 + 400 = 5,400.",
-      "difficulty": -0.6
-    },
-    {
-      "id": "check-ounces-pounds",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "A dog weighs 112 ounces. 16 ounces are 1 pound. How many pounds is that?",
-      "answer": 7,
-      "hints": [
-        {
-          "text": "How many groups of 16 are in 112?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "112 ÷ 16 = 7, because 7 × 16 = 112.",
-      "difficulty": -0.4
-    },
-    {
-      "id": "check-mm-cm",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "A pipe is 450 mm long. How many centimeters is that?",
-      "answer": 45,
-      "hints": [
-        {
-          "text": "10 mm are 1 cm.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "450 ÷ 10 = 45.",
-      "difficulty": -0.6
-    },
-    {
-      "id": "check-feet-yards",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "A garden is 36 feet long. 3 feet are 1 yard. How many yards is that?",
-      "answer": 12,
-      "hints": [
-        {
-          "text": "A yard is larger than a foot.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "36 ÷ 3 = 12.",
-      "difficulty": -0.6
-    },
-    {
-      "id": "check-days-hours",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "A snow storm lasts 4 days. How many hours is that?",
-      "answer": 96,
-      "hints": [
-        {
-          "text": "1 day is 24 hours.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "4 × 24 = 96.",
-      "difficulty": -0.6
-    },
-    {
-      "id": "check-hours-days",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "A train ride takes 120 hours. How many days is that?",
-      "answer": 5,
-      "hints": [
-        {
-          "text": "1 day is 24 hours.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "120 ÷ 24 = 5.",
-      "difficulty": -0.5
-    },
-    {
-      "id": "check-gallons-cups",
-      "type": "numeric",
-      "skills": ["math.measurement.convert-units"],
-      "prompt": "1 gallon is 4 quarts, 1 quart is 2 pints, and 1 pint is 2 cups. How many cups are in 2 gallons?",
-      "answer": 32,
-      "hints": [
-        {
-          "text": "Go step by step: quarts, then pints, then cups.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "2 gallons are 8 quarts. 8 quarts are 16 pints. 16 pints are 32 cups.",
-      "difficulty": 0
     },
     {
       "id": "too-much-paint",

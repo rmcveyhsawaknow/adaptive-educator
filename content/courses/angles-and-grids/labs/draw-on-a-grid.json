@@ -1,16 +1,16 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "draw-on-a-grid",
-  "minutes": 10,
+  "minutes": 14,
   "title": "Draw on a grid",
-  "summary": "Draw a line of symmetry, and make triangles that fit their names.",
+  "summary": "Draw a line of symmetry, and make triangles that fit their names, one of them from strips of paper.",
   "place": {
     "bay": "desk"
   },
   "skills": ["math.geometry.classify-shapes", "math.geometry.coordinate-plane"],
   "difficulty": -0.5,
   "guidance": ["guided", "hinted", "independent"],
-  "goal": "There are three grids. Grid 1 shows the five corners of a house as dots: (3, 1), (9, 1), (3, 5), (9, 5) and the top at (6, 9). Move the points A and B across, so that the line through them is the line of symmetry. A stays lower than B. Grid 2 has a triangle. A is at (2, 2) and B is at (8, 2). Move corner C to a height of 6, so that the sides from C to A and from C to B are equal. Grid 3 has the same A and B. Move corner C to a height of 7, so that the triangle has a right angle at B. Look closely at each grid when it is done.",
+  "goal": "There are three grids. Grid 1 shows the five corners of a house as dots: (3, 1), (9, 1), (3, 5), (9, 5) and the top at (6, 9). Move the points A and B across, so that the line through them is the line of symmetry. A stays lower than B. Grid 2 has a triangle. A is at (2, 2) and B is at (8, 2). Move corner C to a height of 6, so that the sides from C to A and from C to B are equal. Grid 3 has the same A and B. Move corner C to a height of 7, so that the triangle has a right angle at B. Look closely at each grid when it is done.\n\nNext to the grids are strips of paper and a tray. Lay three strips on the tray that can be the sides of an **equilateral** triangle. Then make a corner of this triangle on the protractor: the green ray is one side, and you turn the red ray. Look closely at the protractor when the corner is right.",
   "materials": [
     {
       "id": "grid-1",
@@ -76,12 +76,52 @@
         "start-x3": 5,
         "start-y3": 5
       }
+    },
+    {
+      "id": "strip-four",
+      "name": "Strip of 4 inches",
+      "equipment": "paper-strip",
+      "quantity": 3,
+      "values": {
+        "length": 4
+      }
+    },
+    {
+      "id": "strip-three",
+      "name": "Strip of 3 inches",
+      "equipment": "paper-strip",
+      "quantity": 2,
+      "values": {
+        "length": 3
+      }
+    },
+    {
+      "id": "strip-two",
+      "name": "Strip of 2 inches",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 2
+      }
+    },
+    {
+      "id": "side-tray",
+      "name": "Tray for an equilateral triangle",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "corner-board",
+      "name": "Corner of the triangle",
+      "equipment": "protractor-board",
+      "values": {
+        "start-angle": 90
+      }
     }
   ],
   "stages": [
     {
       "id": "fold-stage",
-      "title": "Draw the line of symmetry",
+      "title": "Draw the shapes",
       "ordered": false,
       "steps": [
         {
@@ -156,14 +196,7 @@
           ],
           "until": ["grid-1"],
           "stays": true
-        }
-      ]
-    },
-    {
-      "id": "equal-stage",
-      "title": "Two equal sides",
-      "ordered": false,
-      "steps": [
+        },
         {
           "id": "c2-up",
           "instruction": "Move corner C of the triangle on Grid 2 up to a height of 6.",
@@ -266,14 +299,7 @@
           ],
           "until": ["grid-2"],
           "stays": true
-        }
-      ]
-    },
-    {
-      "id": "right-stage",
-      "title": "A right angle",
-      "ordered": false,
-      "steps": [
+        },
         {
           "id": "c3-up",
           "instruction": "Move corner C of the triangle on Grid 3 up to a height of 7.",
@@ -376,6 +402,59 @@
           ],
           "until": ["grid-3"],
           "stays": true
+        },
+        {
+          "id": "lay-strips",
+          "instruction": "Three strips will be the sides of an equilateral triangle. Lay the right ones on the tray.",
+          "action": "place",
+          "target": "strip-four",
+          "to": "side-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 3
+          },
+          "hint": "Of which length do you have three strips?",
+          "feedback": "In an equilateral triangle, all three sides have the same length. Take off a strip that does not fit."
+        },
+        {
+          "id": "set-corner",
+          "instruction": "How large is each angle of an equilateral triangle? Turn the red ray, so that it makes this corner.",
+          "action": "set",
+          "target": "corner-board",
+          "check": {
+            "type": "range",
+            "property": "angle",
+            "min": 59,
+            "max": 61
+          },
+          "hint": "Share 180 degrees into 3 equal parts.",
+          "feedback": "The three angles are equal, and together they are 180 degrees."
+        },
+        {
+          "id": "look-corner",
+          "instruction": "Look closely at the corner on the protractor. Is it smaller than a right angle?",
+          "action": "inspect",
+          "target": "corner-board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "All three corners of this triangle look like this one.",
+          "feedback": "That is not a corner of an equilateral triangle now. Turn the red ray again. Then look closely.",
+          "given": [
+            {
+              "target": "corner-board",
+              "check": {
+                "type": "range",
+                "property": "angle",
+                "min": 59,
+                "max": 61
+              },
+              "feedback": "That is not a corner of an equilateral triangle now. Turn the red ray again. Then look closely."
+            }
+          ],
+          "until": ["corner-board"],
+          "stays": true
         }
       ]
     }
@@ -388,7 +467,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 10,
+    "targetMinutes": 14,
     "passScore": 0.7
   }
 }
