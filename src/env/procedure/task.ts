@@ -23,6 +23,8 @@ export interface TaskOptions {
   procedure: Procedure
   /** Steps that were dangerous in an earlier try. They earn nothing in this one either. */
   unsafe?: readonly string[]
+  /** The hazard that cost each of these steps, by the id of the step. */
+  stoppedBy?: Readonly<Record<string, string>>
   /** Critical hazards that stopped the learner in an earlier try. */
   dangers?: readonly string[]
   /** The learner did something that counts, or a hazard stopped or let go of the work. */
@@ -57,6 +59,9 @@ export class TaskSession {
   #lookedAt: string | undefined
   readonly #unsafe: Set<string>
   readonly #dangers: Set<string>
+  readonly #stoppedBy: Map<string, string>
+  /** Steps that were right at some time. */
+  readonly #wasRight = new Set<string>()
   /** A setting counts when the learner goes on, so that sliding through the right value does not. */
   #setting: { steps: Step[]; unit: string; property?: string } | undefined
   readonly #beyond = new Set<string>()
@@ -66,7 +71,10 @@ export class TaskSession {
   #touched = false
   readonly #detach: () => void
 
-  constructor(world: World, { procedure, unsafe = [], dangers = [], onChange = () => {} }: TaskOptions) {
+  constructor(
+    world: World,
+    { procedure, unsafe = [], stoppedBy = {}, dangers = [], onChange = () => {} }: TaskOptions,
+  ) {
     this.#world = world
     world.startTest()
     this.#hazards = procedure.hazards
@@ -76,6 +84,7 @@ export class TaskSession {
     this.#checks = new StepChecks(world, this.#steps, procedure.materials, this.#proofs.lapsed)
     this.#unsafe = new Set(unsafe)
     this.#dangers = new Set(dangers)
+    this.#stoppedBy = new Map(Object.entries(stoppedBy))
     for (const hazard of this.#hazards) if (this.#checks.isBeyond(hazard)) this.#beyond.add(hazard.id)
     // Nobody has to touch what is right already.
     for (const step of this.#steps) if (this.#isRightFromTheStart(step)) this.#passed.add(step.id)
@@ -150,6 +159,24 @@ export class TaskSession {
   /** Ids of the steps that were dangerous. */
   get unsafe(): string[] {
     return [...this.#unsafe]
+  }
+
+  /** For the steps that a hazard of the task cost, its id. The room has rules of its own, which are not here. */
+  get stoppedBy(): Record<string, string> {
+    return Object.fromEntries(this.#stoppedBy)
+  }
+
+  /** Ids of the steps that have to stay as they were left, were right, and are not so any more. */
+  get undone(): string[] {
+    return this.#steps
+      .filter(
+        (step) =>
+          step.stays &&
+          this.#wasRight.has(step.id) &&
+          !this.#unsafe.has(step.id) &&
+          !this.#checks.isAsLeft(step),
+      )
+      .map(({ id }) => id)
   }
 
   /** Ids of the critical hazards that stopped the learner. They decide that the assessment is not passed. */
@@ -237,7 +264,13 @@ export class TaskSession {
     const at = this.#steps.find(
       ({ id, critical }) => !critical && !this.#passed.has(id) && !this.#unsafe.has(id),
     )
-    for (const id of steps.length ? steps : at ? [at.id] : []) this.#unsafe.add(id)
+    for (const id of steps.length ? steps : at ? [at.id] : []) {
+      // A critical one decides about the assessment, so it is the one to read about.
+      const before = this.#hazards.find((one) => one.id === this.#stoppedBy.get(id))
+      if (!this.#unsafe.has(id) || (hazard.critical && !before?.critical))
+        this.#stoppedBy.set(id, hazard.id)
+      this.#unsafe.add(id)
+    }
   }
 
   /** The step that a deed against a safety rule of the room costs, if it belongs to one. */
@@ -301,6 +334,8 @@ export class TaskSession {
     if (deed.action === 'inspect') this.#look(deed.target)
     this.#deeds++
     for (const { id } of matching) this.#tried.set(id, this.#deeds)
+    for (const step of this.#steps)
+      if (this.#passed.has(step.id) && this.#cameAtItsTurn(step)) this.#wasRight.add(step.id)
     this.#lookAgain()
     // Looking around the room and getting ready is not an answer yet. A part of a study model is, see #look.
     if (matching.length || (!PREPARING.has(deed.action) && !(deed.action === 'place' && !deed.to)))
@@ -314,6 +349,20 @@ export class TaskSession {
       }
     }
     this.#onChange()
+  }
+
+  /**
+   * A last look or test proves something about the work before it. One that came earlier, such as a look at closed
+   * bottles before anything was done, was never what the step asks for.
+   */
+  #cameAtItsTurn(step: Step): boolean {
+    if (!step.until) return true
+    return (
+      this.#checks.isAsLeft(step) &&
+      this.#steps
+        .slice(0, this.#steps.indexOf(step))
+        .every(({ id }) => this.#tried.has(id) || this.#passed.has(id) || this.#unsafe.has(id))
+    )
   }
 
   /** The parts of a model that the task asks for. */

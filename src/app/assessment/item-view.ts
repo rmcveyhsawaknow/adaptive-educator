@@ -3,6 +3,7 @@
 import type { Item } from '../../schema/content.ts'
 import { button, el, uniqueId, type Child } from '../../ui'
 import { imageElement, largerButton, pictureElement } from '../picture.ts'
+import { reasonFor } from './task-reasons.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import './assessment.css'
 import { feedbackFor, parseNumber, type Response } from './score.ts'
@@ -364,16 +365,16 @@ function drawTask({ item, given, change, review, renderTask }: Context<'task'>):
         {},
         ...item.stages
           .flatMap(({ steps }) => steps)
-          .map(({ id, instruction, feedback, given: first = [] }) => {
+          .map(({ id, instruction }) => {
             const right = given?.passed.includes(id)
-            const why = first[given?.missing?.[id] ?? -1]?.feedback ?? feedback
+            const why = reasonFor(item, id, given)
             return el(
               'li',
               {},
               ...inlineMarkdown(instruction),
               ' ',
               mark(right ? 'Right' : 'Not yet'),
-              !right && why && el('span', {}, ' ', ...inlineMarkdown(why)),
+              why && el('span', {}, ' ', ...inlineMarkdown(why)),
             )
           }),
       ),
