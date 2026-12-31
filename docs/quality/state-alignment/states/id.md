@@ -6,16 +6,16 @@ Department of education: [Idaho Department of Education](https://www.sde.idaho.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2                | 48 + 34 of 112, and 9 with a helper  | 48 + 34 of 112, and 9 with a helper  |
 | Math           | 3-5                | 114 + 46 of 175                      | 114 + 46 of 175                      |
-| Math           | 6-8                | 98 + 31 of 153                       | 98 + 31 of 153                       |
-| Math           | 9-12               | 56 + 116 of 214                      | 56 + 116 of 214                      |
-| English        | K-2                | 41 + 83 of 198, and 1 with a helper  | 41 + 83 of 198, and 1 with a helper  |
-| English        | 3-5                | 82 + 47 of 174, and 20 with a helper | 82 + 47 of 174, and 20 with a helper |
+| Math           | 6-8                | 99 + 30 of 153                       | 99 + 30 of 153                       |
+| Math           | 9-12               | 104 + 65 of 214, and 3 with a helper | 104 + 65 of 214, and 3 with a helper |
+| English        | K-2                | 67 + 54 of 198, and 9 with a helper  | 67 + 54 of 198, and 9 with a helper  |
+| English        | 3-5                | 83 + 46 of 174, and 20 with a helper | 83 + 46 of 174, and 20 with a helper |
 | English        | 6-8                | 52 + 43 of 165, and 9 with a helper  | 52 + 43 of 165, and 9 with a helper  |
 | English        | 9-12               | 32 + 43 of 111                       | 32 + 43 of 111                       |
 | Science        | K-2                | 8 + 21 of 31                         | 8 + 21 of 31                         |
@@ -24,14 +24,14 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12               | 32 + 36 of 71                        | 32 + 36 of 71                        |
 | Social studies | K-2                | 14 + 18 of 70                        | 14 + 18 of 70                        |
 | Social studies | 3-5                | 6 + 39 of 122                        | 6 + 39 of 122                        |
-| Social studies | 9-12               | 2 + 38 of 83                         | 2 + 38 of 83                         |
+| Social studies | 9-12               | 2 + 41 of 83                         | 2 + 41 of 83                         |
 | Social studies | More than one band | 5 + 35 of 159                        | 5 + 35 of 159                        |
 | Computing      | K-2                | 4 + 11 of 31                         | 4 + 11 of 31                         |
 | Computing      | 3-5                | 2 + 20 of 32                         | 2 + 20 of 32                         |
 | Computing      | 6-8                | 5 + 22 of 44                         | 5 + 22 of 44                         |
 | Computing      | 9-12               | 3 + 31 of 52                         | 3 + 31 of 52                         |
 
-Not compared: Arts and Career and technical education. The reviewers compared 22 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 22 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.
 
 ## Standards
 
@@ -44,6 +44,7 @@ Not compared: Arts and Career and technical education. The reviewers compared 22
 | Arts                           | [Idaho Content Standards for the arts and humanities](https://www.sde.idaho.gov/about-us/departments/content-and-curriculum/arts-and-humanities/). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2025. A code looks like this: K-2.VA.1.1      | 2026-12-28 |
 | Computing                      | [K-8 Technology Standards](https://www.sde.idaho.gov/about-us/departments/content-and-curriculum/computer-science/). Kindergarten to grade 8. A code looks like this: K-2.CT.1.1                                                                                            | 2026-12-28 |
 | Computing                      | [Computer Science, grades 9-12](https://www.sde.idaho.gov/about-us/departments/content-and-curriculum/computer-science/). Grades 9 to 12. Adopted in 2024. Schools have used it since fall 2025. A code looks like this: 9-12.CS.1.1                                        | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                              | 2026-12-31 |
 | Career and technical education | [Idaho Career Technical Education Program Standards](https://cte.idaho.gov/programs/). Written by the state itself. A code looks like this: 2.1.6                                                                                                                           | 2026-12-28 |
 
 ## Tests

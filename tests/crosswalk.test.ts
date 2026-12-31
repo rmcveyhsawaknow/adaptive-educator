@@ -112,7 +112,7 @@ const known = (shared: string) =>
     ),
   )
 const CODES = Object.fromEntries(
-  ['ccss-math', 'ccss-ela', 'ngss', 'c3', 'csta-2017'].map((shared) => [shared, known(shared)]),
+  ['ccss-math', 'ccss-ela', 'ngss', 'c3', 'csta-2017', 'npfe-2021'].map((shared) => [shared, known(shared)]),
 )
 
 test.each(Object.keys(STATES))('the links of %s name known codes, each at one level', (state) => {
