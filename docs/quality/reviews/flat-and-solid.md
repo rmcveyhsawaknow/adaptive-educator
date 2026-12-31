@@ -1,7 +1,7 @@
 # Review of Flat and solid
 
 - Verdict: passed
-- Fingerprint: 80e489a89af6afbf
+- Fingerprint: 23358f1c86e7f842
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -44,3 +44,4 @@ The state evaluation found these after the first review.
 - 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full, with the points from [#983](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/983). The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The labs that changed, the lessons and the check were played in 3D and flat.
 - 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: the number of questions in the summary of the check (27, counted), and the words of the task on the can, the cone and the ball. The goal no longer gives away the step. The task and the check were played in 3D and flat.
 - 2026-12-31, [#1701](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1701), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. What changed: the lab "Test it with water" now uses the cone in two more steps, and the task of the check on the can, the cone and the ball has a larger size, so that the lab does not give it away. All numbers were worked out again (402, 134 and 268 in the lab; 785, 262 and 523 in the task). The lab was played in code at all levels of help, with wrong settings and other orders, and the lab and the task were played in 3D and flat.
+- 2026-12-31, [#1724](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1724), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A new question on the slices of a circle and its area. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons were played with the keyboard in 3D and in flat view, and on a screen 390 pixels wide. No fault is left.

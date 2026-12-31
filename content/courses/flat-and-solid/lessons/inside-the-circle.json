@@ -5,7 +5,7 @@
   "summary": "Find the area of a circle, and see why the rule works.",
   "skills": ["math.geometry.circles"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -62,6 +62,42 @@
       "spoken": "A equals pi times r squared",
       "body": "Square the radius first: r × r. Then multiply by π. The area of a circle is also half of the way around, times the radius.",
       "sources": ["im-circles"]
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Why is it so?",
+      "item": {
+        "id": "slices-parts",
+        "type": "match",
+        "skills": ["math.geometry.circles"],
+        "prompt": "You cut a circle into very thin slices and lay them side by side. You get almost a rectangle. What does each part of the rectangle come from? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "the height of the rectangle",
+            "right": "the radius of the circle"
+          },
+          {
+            "id": "p2",
+            "left": "the width of the rectangle",
+            "right": "half of the way around the circle"
+          },
+          {
+            "id": "p3",
+            "left": "the area of the rectangle",
+            "right": "the area of the circle"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Half of the slices point up, and half point down. Where do their round edges lie?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The straight edge of a slice is the radius. Half of the round edges lie on top, and half lie below. So the width is half of the way around, and the area is $\\frac{1}{2} \\times C \\times r$.",
+        "difficulty": 0.9
+      }
     },
     {
       "id": "worked",
