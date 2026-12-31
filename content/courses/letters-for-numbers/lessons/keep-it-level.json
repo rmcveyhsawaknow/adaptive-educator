@@ -5,7 +5,7 @@
   "summary": "Solve equations with one step.",
   "skills": ["math.algebra.one-step-equations"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -206,6 +206,54 @@
           ]
         }
       ]
+    },
+    {
+      "id": "part-of",
+      "type": "example",
+      "title": "A part of x",
+      "problem": "Three fourths of a tank are 36 liters. How much does the whole tank hold?",
+      "work": [
+        "Let t be the whole tank. Then $\\frac{3}{4}t = 36$.",
+        "Three fourths are 36, so divide by 3: one fourth is 12.",
+        "Multiply by 4: four fourths are 48. In one step, you multiply both sides by $\\frac{4}{3}$.",
+        "A decimal works like a whole number. For $0.4x = 10$, divide both sides by 0.4: $x = 25$."
+      ],
+      "answer": "The tank holds 48 liters. Check: $\\frac{3}{4}$ of 48 is 36."
+    },
+    {
+      "id": "try-part",
+      "type": "check",
+      "title": "A part is known",
+      "item": {
+        "id": "book-pages",
+        "type": "numeric",
+        "skills": ["math.algebra.one-step-equations"],
+        "prompt": "Mia has read 63 pages. That is $\\frac{3}{8}$ of her book. How many pages does the book have? Write an equation first.",
+        "answer": 168,
+        "unit": "pages",
+        "hints": [
+          {
+            "text": "Three eighths are 63 pages. How many pages are one eighth?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{3}{8}p = 63$. One eighth is 63 ÷ 3 = 21 pages. Eight eighths are 8 × 21 = 168.",
+        "difficulty": 0.85,
+        "mistakes": [
+          {
+            "answer": 21,
+            "feedback": "That is one eighth of the book. How many eighths does the whole book have?"
+          },
+          {
+            "answer": 189,
+            "feedback": "You multiplied by 3. But 63 pages are three eighths already, so divide by 3 first."
+          },
+          {
+            "answer": 504,
+            "feedback": "You multiplied by 8. But 63 pages are three eighths, not one."
+          }
+        ]
+      }
     },
     {
       "id": "why",
