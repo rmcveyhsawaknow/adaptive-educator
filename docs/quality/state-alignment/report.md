@@ -32,11 +32,13 @@ Washington, D.C. counts as a state here.
 
 The pages of the groups say what was found and which issues hold the work. For the trades, most states have no academic test, so 41 career programs of four states were compared instead.
 
+These courses were changed after their result, so they are not counted for any state: `electrical-work-after-the-first-circuit`.
+
 ## Every state
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. All grades together. **Do not rank states by these numbers.** States cut their standards into pieces of different size, and some list every elective.
 
-### With all 203 evaluated courses
+### With all 202 evaluated courses
 
 | State                                | Math              | English            | Science          | Social studies   |
 | ------------------------------------ | ----------------- | ------------------ | ---------------- | ---------------- |
@@ -92,7 +94,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | [Wisconsin](states/wi.md)            | 144 + 216 of 384  | 110 + 352 of 668   | 88 + 227 of 493  | 29 + 158 of 254  |
 | [Wyoming](states/wy.md)              | 140 + 212 of 358  | 250 + 403 of 987   | 30 + 56 of 87    | 5 + 65 of 125    |
 
-### Today, with the 203 published courses
+### Today, with the 202 published courses
 
 | State                                | Math              | English            | Science          | Social studies   |
 | ------------------------------------ | ----------------- | ------------------ | ---------------- | ---------------- |
