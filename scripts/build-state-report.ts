@@ -328,8 +328,8 @@ export function summary(
   const total = (key: 'courses' | 'published' | 'wrong' | 'stops' | 'gap' | 'full' | 'codes') =>
     report.groups.reduce((all, group) => all + group[key], 0)
   const shares = (subject: StateSubject) => {
-    const { full, part } = middle(report, subject)
-    return `${full} percent of the codes for ${AREA_NAMES[subject]} in full and ${part} percent in part`
+    const { full, helper, part } = middle(report, subject)
+    return `${full} percent of the codes for ${AREA_NAMES[subject]} in full${helper > 0 ? `, ${helper} percent with a helper` : ''} and ${part} percent in part`
   }
   const rows = (kind: 'today' | 'all') =>
     facts.map(({ id, name }) => [
@@ -348,7 +348,7 @@ Written on ${report.written} for the 50 states and Washington, D.C. (${issue(356
 - **Mistakes:** ${total('stops') === 0 ? 'No course has a mistake that stops a release.' : `${total('stops') === 1 ? 'One course has' : `${total('stops')} courses have`} a mistake that has to be fixed before the next release.`} In ${total('wrong')} at least one statement, answer or lab is still wrong. Most of these are in a lab.
 - **Checks:** In ${total('courses') - total('gap')} courses the final check shows who has learned each skill. In ${total('gap')} it does not: somebody could pass without one skill, or fail although they have it.
 - **Standards:** Of ${total('codes')} standards and parts that the courses name, ${total('full')} are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
-- **States:** In the middle state the published courses cover ${main.map((subject) => shares(subject)).join(', ')}. A code that is covered in part still needs other teaching.
+- **States:** In the middle state the published courses cover ${main.map((subject) => shares(subject)).join('; ')}. A code that is covered in part still needs other teaching.
 - **What is left:** [One page](gaps.md) lists every standard of every state that is not covered in full yet, and why.
 - **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
 

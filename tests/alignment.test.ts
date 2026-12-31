@@ -85,7 +85,7 @@ it('gives every state the same total in the ledger as on the page', () => {
 
 it('takes the shares of the state in the middle', () => {
   expect(states).toHaveLength(51)
-  expect(middle(report, 'math')).toEqual({ full: 26, part: 50 })
+  expect(middle(report, 'math')).toEqual({ full: 26, helper: 0, part: 50 })
 })
 
 it('gives the page what it shows, and null for what was not compared', () => {
@@ -100,9 +100,11 @@ it('says the same as the report', () => {
   const text = readFileSync(`${folder}/report.md`, 'utf8')
   const short = buildAlignment(real)
   expect(short.middle.map(({ subject }) => subject)).toEqual(MAIN_SUBJECTS)
-  for (const { full, part } of short.middle)
+  for (const { full, helper, part } of short.middle)
     expect(text).toMatch(
-      new RegExp(`${full} percent of the codes for [\\w ]+ in full and ${part} percent in part`),
+      new RegExp(
+        `${full} percent of the codes for [\\w ]+ in full${helper > 0 ? `, ${helper} percent with a helper` : ''} and ${part} percent in part`,
+      ),
     )
   for (const { id, counts } of short.states)
     for (const count of counts)

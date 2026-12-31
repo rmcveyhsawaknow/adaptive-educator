@@ -1,6 +1,6 @@
 {
   "course": "wire-a-light",
-  "fingerprint": "763004bcdda7074f",
+  "fingerprint": "bab1f12ac258bbee",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -29,6 +29,10 @@
       "question": "S1",
       "rating": 1,
       "evidence": [
+        {
+          "place": "assessments/wiring-check#lamp-on",
+          "note": "What sets the rating, found now and not new. Played: when the light switch is on already and the breaker comes on, the lamp lights, but the step is lost and the review says that the lamp is still dark. This is untrue."
+        },
         {
           "place": "assessments/wiring-check#prove-dead",
           "note": "Corrected and played: someone who tried the board before the meter, was stopped and then did all right gets 18 of 19 and reads the danger itself, “Trust a meter that nobody tested”. This is true. Tests from before the lock get the true words that a zero counts only under the lock."
@@ -83,18 +87,22 @@
         },
         {
           "place": "assessments/wiring-check#holder-dead",
-          "note": "Corrected and played: with the holder never measured and the work stopped, or the board not tested at the end, the words now say that there was still voltage or that nobody measured the holder with the light off and the breaker on. This is true, also with the switch in the white wire. With only this measurement left out, the review says that a zero with the breaker off tells nothing about the switch, which is true as well. The other reply of this step, for a zero with the breaker off, does not hold up in each case, see below."
+          "note": "Corrected and played: with the switch between black and white the breaker trips, and the review now says to leave it off, lock it and prove the board dead before looking for the mistake. This is true and safe, and it agrees with the room. With the repair done in that order, all 19 steps count."
         },
         {
           "place": "assessments/wiring-check#holder-dead",
-          "note": "Played: whoever measures the holder with the light still on and the breaker on reads in the review that the breaker is off and has to be switched on first. This misleads, because the light was the reason."
+          "note": "Played with the light left on, the breaker never switched on, and the holder never measured. Each time the words fit: a zero tells something about the switch only while the breaker is on and the light is off. With the switch in the white wire, the review speaks of the voltage that was still there."
         },
         {
-          "place": "assessments/wiring-check#holder-dead",
-          "note": "This makes it a 1: with the switch between black and white the breaker trips, and the review tells the learner to switch the breaker on first, while the short circuit is still there. This is an unsafe order."
+          "place": "labs/switch-a-light#holder-dead",
+          "note": "The same words, played guided and independent: they come only when the board is measured with the breaker off, and they are true there."
+        },
+        {
+          "place": "assessments/wiring-check#meter-again",
+          "note": "A smaller point: after a relock the task passes with only the board tested, and a second try of the meter before the zero counts as the one after it. The labs ask for more."
         }
       ],
-      "improve": "Reword the reply for a zero with the breaker off: “This zero was read with the breaker off, so it says nothing about the switch. If the breaker tripped, leave it off, lock it, prove the board dead and mend the mistake first. Then measure with the breaker on and the light off.” Let the task ask for the last try of the meter again after a relock, as the two labs do."
+      "improve": "Let the step count when the lamp is lit after the breaker comes on, whichever switch was last. Let the task ask for the try of the meter after the zero in the same way as the labs, also after a relock."
     },
     {
       "question": "S2",
@@ -249,14 +257,18 @@
         },
         {
           "place": "assessments/wiring-check#holder-dead",
-          "note": "Played with the switch in the white wire: the review says that there was still voltage, or nobody measured, and that the switch belongs in the black wire. That is true and helps. Who hands in with the breaker still on and never measured the holder reads it, too."
+          "note": "Played with the switch in the white wire: the review says that there was still voltage, or nobody measured, and that the switch belongs in the black wire. That is true and helps."
         },
         {
           "place": "assessments/wiring-check#holder-dead",
-          "note": "Played: who leaves out only this reading and then proves the board dead does not see the new reply. They read that the breaker is off and has to be switched on first. After a correct circuit this is true and enough to go on. With the light left on, or after a trip, it points the wrong way."
+          "note": "Fixed. Played with a wire that trips the breaker, the light left on, the breaker never switched on, and the holder never measured or measured too late: the new reply is true each time. It names breaker and light, and after a trip it says to leave the breaker off, lock it and prove the board dead first."
+        },
+        {
+          "place": "labs/switch-a-light#holder-dead",
+          "note": "Played, guided and independent: with the breaker off the reading is refused with the same true reply. Who switches on again, or first locks and tests, can go on and finish. With the light on, the lab says that the light has to be off."
         }
       ],
-      "improve": "Add `mistakes` to the two typed answers, for watts times volts and for a wrong decimal point. Give the last reading of the holder a reply that fits when the light was left on or the breaker tripped."
+      "improve": "Add `mistakes` to the two typed answers, for watts times volts and for a wrong decimal point."
     },
     {
       "question": "T4",
@@ -335,6 +347,10 @@
         {
           "place": "assessments/wiring-check#wire-to-plan",
           "note": "The whole procedure is done without hints, and the goal names its order: lock, prove dead, work. Played in code: a test before the lock, or a lock that comes off after the test, no longer counts, and new work is stopped until the board is tested again. The right order gets 19 of 19 steps, also with a new test after a relock. After a relock the zero has to be shown again, but not the last try of the meter. With the switch in the white wire, both that step and the test of the dead lamp holder stay wrong, also after the last test of the board. A safe repair brings back all 19."
+        },
+        {
+          "place": "labs/switch-a-light#holder-dead",
+          "note": "A zero at the lamp holder says something about the switch only while the breaker is on and the light is off. Played in code: with the breaker off, the reply says so and is true. It also names the special case of a breaker that trips: leave it off, lock it and prove the board dead first. The final check gives the same reply, which stays true with the light left on, with the breaker never on and with the holder not measured."
         }
       ],
       "improve": "Make a special case, such as a lock that is not yours, the main item of a practice step."
@@ -469,7 +485,7 @@
         },
         {
           "place": "assessments/wiring-check#holder-dead",
-          "note": "The old mistake is gone. Played in code: switch in the white wire, holder measured with the breaker on, and then the dead board tested. The review now names the voltage and the wrong wire. Someone who never measured the holder with the light off still reads that a zero with the breaker off says nothing, which is true."
+          "note": "The old mistake is gone. Played in code: switch in the white wire, holder measured with the breaker on, and then the dead board tested. The review names the voltage and the wrong wire. Someone who never measured the holder with the light off reads that 0 volts counts only with the breaker on and the light off, which is true."
         },
         {
           "place": "assessments/wiring-check#holder-dead",
@@ -477,10 +493,14 @@
         },
         {
           "place": "assessments/wiring-check#holder-dead",
-          "note": "The reworded reply is true. Played in code with the task handed in after the first step, handed in right before this test, and with the switch in the white wire. With the breaker already off, the learner reads the better reply about that."
+          "note": "The new reply is true and safe. Played in code with a wrong wire that trips the breaker, the light left on, the breaker switched off too early or never on, and the holder never measured. After a trip it says to leave the breaker off, lock it and prove the board dead first. The wrong wire itself is named by the reply for the wire."
+        },
+        {
+          "place": "assessments/wiring-check#lamp-on",
+          "note": "Played in code: when the light's switch is already on as the breaker comes on, the lamp lights, but this step does not count. It is 18 of 19 steps and still a pass."
         }
       ],
-      "improve": "Give switches and outlets a floor, and ask one question each on outlet screws and GFCI. Raise the floor for lockout above what the task gives alone."
+      "improve": "Give switches and outlets a floor, and ask one question each on outlet screws and GFCI. Raise the floor for lockout above what the task gives alone. Let the lamp step count when the lamp is lit, whichever of the two switches came last."
     }
   ],
   "coverage": [
@@ -609,13 +629,6 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "assessments/wiring-check#holder-dead",
-      "what": "The review tells a learner whose breaker tripped on a short circuit to switch the breaker on first.",
-      "evidence": "Played: switch between black and white, all tight, lock off, breaker on, light on. The breaker trips, and the room says to leave it off, lock it and prove the board dead. With the light then turned off and the board and the meter tested, with or without a try to measure the holder, the task gives 14 of 19. The review of holder-dead reads “The breaker is off, so 0 volts says nothing about the switch. Switch the breaker on first.” The short circuit is still there. The trade, and 29 CFR 1910.334(b)(2) by what I know of it (the page did not open here), ask to find the cause before a tripped breaker goes on again. The reply contradicts the room and the replies of lamp-on and test-live. It is not new, but was missed before.",
-      "serious": "stops release"
-    },
-    {
-      "role": "subject",
       "place": "assessments/wiring-check#meter-again",
       "what": "The task can pass without a try of the meter after the zero.",
       "evidence": "Played again: all three tests, lock off, lock on, only the board tested, then the work: 19 of 19 and no danger. The lesson “Make it dead” ends the order with a new test of the tester. The labs “switch-a-light” and “wire-an-outlet” do the same, guided and independent. Level: the lock is on, the board is at 0, and 29 CFR 1910.333(b)(2)(iv)(B) asks for the check before and after only above 600 volts, so this is no work on a live board. In the task, glasses, meter, lock, meter, board and then the work also gives 19 of 19: the second try before the zero counts as the one after it. The labs stop this order.",
@@ -623,17 +636,10 @@
     },
     {
       "role": "subject",
-      "place": "assessments/wiring-check#holder-dead",
-      "what": "The review names the breaker as the reason when the learner left the light on.",
-      "evidence": "Played: all right up to the lit lamp, the holder measured with the light still on (120 volts to ground, breaker on), then breaker off, board and meter tested: 17 of 19. The reply is “The breaker is off, so 0 volts says nothing about the switch. Switch the breaker on first.” It speaks of the later test of the board. The breaker was on when the learner measured the holder, and only the light was wrong. Level: the step to turn the light off is marked “Not yet” right above it, and the room itself said to measure again with the switch off. The reply is not new.",
-      "serious": "stops release"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/wiring-check#holder-dead",
-      "what": "After the breaker tripped, the review tells the learner to switch it on first. After a reading with the light left on, it blames the breaker.",
-      "evidence": "Played: switch between black and white, all else as asked. The breaker trips, the learner measures the board and hands in. For this step the review says “The breaker is off, so 0 volts says nothing about the switch. Switch the breaker on first.” The wires still make a short circuit, and the course itself teaches to find out why a breaker trips. The reply about the switch wire says that this wiring trips the breaker, but no reply says to leave it off until that is repaired. Also played: all right, but the light left on for the reading. The breaker was on and the meter showed 120 volts, and the review gives the same words, because the last test of the dead board is taken for this reading. The words should first send the learner to lock, prove dead and find the fault when the breaker went off by itself, as “Plan and wire a room” now does, and should name the light.",
-      "serious": "stops release"
+      "place": "assessments/wiring-check#lamp-on",
+      "what": "The review says that the lamp is dark although it was lit, and a step is lost.",
+      "evidence": "Played: all right, but the light switch is turned on before the breaker: the lamp lights and shows 120 volts, 18 of 19. The same after a short circuit, a safe repair and a switch left on. The reply is “The lamp is still dark. Is the breaker on?”. The goal names no order for the two switches. Turning the light off and on again gives 19 of 19. The check can still be passed, and the reply leads to nothing unsafe.",
+      "serious": "fix first"
     },
     {
       "role": "teacher",
@@ -648,6 +654,13 @@
       "what": "A try of the meter just before the lock does not count, and the lab then holds up safe work without saying why.",
       "evidence": "Played here and in “Switch a light”: glasses, meter, lock, board, meter, then the first wire. The lab answers “Something else has to be done before that”, or with the steps shown asks to measure the board, which the learner has just done. After one more test of the board and the meter it goes on. It costs a little of the order score and nothing of safety, and lock first is the order that the lesson teaches. The check gives the same order 19 of 19.",
       "serious": "can wait"
+    },
+    {
+      "role": "tests",
+      "place": "assessments/wiring-check#lamp-on",
+      "what": "A learner whose lamp is lit reads that the lamp is still dark.",
+      "evidence": "Played in code: the wrong wire trips the breaker, the learner locks it, proves the board dead, puts the wire right and brings the power back with the light's switch still on. The lamp lights and measures 120 volts. The same happens to someone who turns the switch on before the breaker. The step asks for the switch to be turned on under power, so it is missed (18 of 19 steps, a pass), and the review says that the lamp is still dark. The goal does not say that the switch has to be off when the power comes on.",
+      "serious": "fix first"
     }
   ],
   "disagreements": [
@@ -693,6 +706,11 @@
       "about": "assessments/wiring-check#holder-dead, second evaluation of the pilot and of #1465, 31 December: is the reply right after the breaker has tripped?",
       "views": ["teacher: no", "subject: not noticed"],
       "ended": "The subject expert played it and agreed: the review says to switch a breaker on again while the short circuit is still there. S1 is 1."
+    },
+    {
+      "about": "assessments/wiring-check#lamp-on, evaluation after PR 1662: is the reply true when the light switch was on first?",
+      "views": ["tests: no", "subject: not noticed"],
+      "ended": "The subject expert played it and agreed. S1 is 1."
     }
   ],
   "issues": [
