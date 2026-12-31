@@ -6,26 +6,26 @@ Department of education: [Rhode Island Department of Elementary and Secondary Ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2                | 58 + 11 of 79, and 9 with a helper   | 58 + 11 of 79, and 9 with a helper   |
-| Math             | 3-5                | 99 + 16 of 115                       | 99 + 16 of 115                       |
+| Math             | 3-5                | 95 + 12 of 115                       | 95 + 12 of 115                       |
 | Math             | 6-8                | 116 + 15 of 135                      | 116 + 15 of 135                      |
-| Math             | 9-12               | 97 + 65 of 200, and 3 with a helper  | 97 + 65 of 200, and 3 with a helper  |
-| English          | K-2                | 52 + 42 of 241, and 16 with a helper | 52 + 42 of 241, and 16 with a helper |
-| English          | 3-5                | 57 + 26 of 279, and 31 with a helper | 57 + 26 of 279, and 31 with a helper |
+| Math             | 9-12               | 137 + 29 of 200, and 3 with a helper | 137 + 29 of 200, and 3 with a helper |
+| English          | K-2                | 83 + 13 of 241, and 32 with a helper | 83 + 13 of 241, and 32 with a helper |
+| English          | 3-5                | 57 + 27 of 279, and 31 with a helper | 57 + 27 of 279, and 31 with a helper |
 | English          | 6-8                | 82 + 54 of 285, and 36 with a helper | 82 + 54 of 285, and 36 with a helper |
 | English          | 9-12               | 51 + 84 of 254                       | 51 + 84 of 254                       |
 | Science          | K-2                | 22 + 5 of 33, and 5 with a helper    | 22 + 5 of 33, and 5 with a helper    |
-| Science          | 3-5                | 38 + 6 of 45, and 1 with a helper    | 38 + 6 of 45, and 1 with a helper    |
-| Science          | 6-8                | 22 + 26 of 59                        | 22 + 26 of 59                        |
+| Science          | 3-5                | 41 + 3 of 45, and 1 with a helper    | 41 + 3 of 45, and 1 with a helper    |
+| Science          | 6-8                | 49 + 10 of 59                        | 49 + 10 of 59                        |
 | Science          | 9-12               | 33 + 35 of 71                        | 33 + 35 of 71                        |
 | Social studies   | K-2                | 2 + 28 of 46                         | 2 + 28 of 46                         |
-| Social studies   | 3-5                | 0 + 27 of 62                         | 0 + 27 of 62                         |
-| Social studies   | 6-8                | 0 + 29 of 52                         | 0 + 29 of 52                         |
-| Social studies   | 9-12               | 0 + 76 of 167                        | 0 + 76 of 167                        |
+| Social studies   | 3-5                | 0 + 28 of 62                         | 0 + 28 of 62                         |
+| Social studies   | 6-8                | 0 + 38 of 52                         | 0 + 38 of 52                         |
+| Social studies   | 9-12               | 1 + 82 of 167                        | 1 + 82 of 167                        |
 | Personal finance | 9-12               | 0 + 19 of 68                         | 0 + 19 of 68                         |
 | Personal finance | More than one band | 1 + 45 of 66                         | 1 + 45 of 66                         |
 

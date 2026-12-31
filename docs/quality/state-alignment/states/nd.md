@@ -6,27 +6,27 @@ Department of education: [North Dakota Department of Public Instruction](https:/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2                | 34 + 27 of 80, and 8 with a helper   | 34 + 27 of 80, and 8 with a helper   |
-| Math             | 3-5                | 58 + 29 of 91, and 2 with a helper   | 58 + 29 of 91, and 2 with a helper   |
+| Math             | 3-5                | 56 + 28 of 91, and 2 with a helper   | 56 + 28 of 91, and 2 with a helper   |
 | Math             | 6-8                | 55 + 19 of 79                        | 55 + 19 of 79                        |
-| Math             | 9-12               | 80 + 75 of 197, and 3 with a helper  | 80 + 75 of 197, and 3 with a helper  |
-| English          | K-2                | 19 + 60 of 202, and 19 with a helper | 19 + 60 of 202, and 19 with a helper |
-| English          | 3-5                | 31 + 65 of 211, and 22 with a helper | 31 + 65 of 211, and 22 with a helper |
+| Math             | 9-12               | 117 + 42 of 197, and 3 with a helper | 117 + 42 of 197, and 3 with a helper |
+| English          | K-2                | 45 + 61 of 202, and 31 with a helper | 45 + 61 of 202, and 31 with a helper |
+| English          | 3-5                | 31 + 74 of 211, and 22 with a helper | 31 + 74 of 211, and 22 with a helper |
 | English          | 6-8                | 32 + 34 of 123, and 22 with a helper | 32 + 34 of 123, and 22 with a helper |
 | English          | 9-12               | 12 + 67 of 101                       | 12 + 67 of 101                       |
 | Science          | K-2                | 22 + 6 of 33, and 4 with a helper    | 22 + 6 of 33, and 4 with a helper    |
-| Science          | 3-5                | 35 + 7 of 42                         | 35 + 7 of 42                         |
-| Science          | 6-8                | 21 + 26 of 58                        | 21 + 26 of 58                        |
+| Science          | 3-5                | 38 + 4 of 42                         | 38 + 4 of 42                         |
+| Science          | 6-8                | 48 + 10 of 58                        | 48 + 10 of 58                        |
 | Science          | 9-12               | 31 + 35 of 69                        | 31 + 35 of 69                        |
 | Social studies   | K-2                | 2 + 2 of 19                          | 2 + 2 of 19                          |
 | Social studies   | 3-5                | 2 + 14 of 33                         | 2 + 14 of 33                         |
-| Social studies   | More than one band | 5 + 37 of 147                        | 5 + 37 of 147                        |
-| Computing        | K-2                | 9 + 25 of 79                         | 9 + 25 of 79                         |
-| Computing        | 3-5                | 14 + 37 of 79                        | 14 + 37 of 79                        |
+| Social studies   | More than one band | 5 + 46 of 147                        | 5 + 46 of 147                        |
+| Computing        | K-2                | 9 + 25 of 79                         | 18 + 33 of 79, and 4 with a helper   |
+| Computing        | 3-5                | 14 + 37 of 79                        | 14 + 40 of 79                        |
 | Computing        | 6-8                | 9 + 45 of 82                         | 9 + 45 of 82                         |
 | Computing        | 9-12               | 2 + 21 of 50                         | 2 + 21 of 50                         |
 | Personal finance | K-2                | 6 + 23 of 48                         | 6 + 23 of 48                         |
