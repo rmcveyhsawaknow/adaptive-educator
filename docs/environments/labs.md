@@ -914,7 +914,7 @@ So the `feedback` of a step does not have to cover dangers and later changes. It
 
 ## Levers and triggers
 
-The trigger of the plasma cutter, the lever of the gas cutting set, the lever of the drill press and the table of the mill are let go after their work. A `set` step that asks for the press counts when the learner has pressed, also when they let go before they look or go on. One press counts for one step. A step that asks to let go counts only while the control is let go. In a practical task, the settings of the same machine that were right during the press have served and may be changed afterwards, such as the clamps of the mill. A setting with `stays` still has to be right at the end.
+The trigger of the plasma cutter, the lever of the gas cutting set, the lever of the drill press and the table of the mill are let go after their work. A `set` step that asks for the press counts when the learner has pressed, also when they let go before they look or go on. One press counts for one step. A step that asks to let go counts only while the control is let go. In a practical task, the settings of the same machine that were right during the press have served and may be changed afterwards, such as the clamps of the mill. This also holds for a press that no step asks for, such as the lever of a drill press that runs. A setting with `stays` still has to be right at the end.
 
 For new equipment, add `momentary: true` to such a control. Leave it out for a valve, a guard or anything else that has to stay as it was set.
 

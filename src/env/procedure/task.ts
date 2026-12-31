@@ -2,7 +2,7 @@ import { speakable } from '../../app/text/speakable'
 import type { LabAction } from '../../schema/content'
 import type { Deed, Guard, Outcome, World } from '../interaction/world'
 import { isSetting, StepChecks, type Hazard, type Procedure, type Step } from './checks'
-import { Presses } from './presses'
+import { isPress, Presses } from './presses'
 import { Proofs } from './proofs'
 
 const PREPARING: ReadonlySet<LabAction> = new Set(['inspect', 'pick-up', 'wear', 'travel'])
@@ -308,10 +308,8 @@ export class TaskSession {
     }
     const left = this.#steps.filter(({ id }) => !this.#passed.has(id))
     const press = this.#presses.follow(this.#world, this.#checks, left, outcome)
-    if (press)
-      for (const step of this.#steps.slice(0, this.#steps.indexOf(press)))
-        if (isSetting(step) && step.target === press.target && this.#checks.passes(step, [], deed.target))
-          this.#served.add(step.id)
+    // No step asks for the lever of a drill press, but it works all the same while the drill press runs.
+    if (press || this.#runs(deed)) this.#serve(deed.target, press)
     const settings = matching.filter(isSetting)
     const others = matching.filter((step) => !isSetting(step))
     if (settings.length) this.#setting = { steps: settings, unit: deed.target, property: deed.property }
@@ -412,6 +410,25 @@ export class TaskSession {
     // A control that is set several times in a task cannot be right for all of them at the end.
     else if (!right.length && !pressed.length && steps.length === 1 && !this.#isUsed(steps[0]!))
       passed.delete(steps[0]!.id)
+  }
+
+  /** A press on a machine that is switched on. */
+  #runs(deed: Deed): boolean {
+    if (!isPress(this.#world, deed)) return false
+    const { controls = [] } = this.#world.thing(deed.target)
+    return controls.some(
+      ({ type, property }) => type === 'switch' && this.#world.value(deed.target, property) === true,
+    )
+  }
+
+  /** A machine did its work. The settings that were right for it have served, and the last work counts. */
+  #serve(unit: string, press: Step | undefined) {
+    const before = press ? this.#steps.slice(0, this.#steps.indexOf(press)) : this.#steps
+    for (const step of before) {
+      if (!isSetting(step) || step.target !== this.#checks.material(unit)) continue
+      if (this.#checks.passes(step, [], unit)) this.#served.add(step.id)
+      else this.#served.delete(step.id)
+    }
   }
 
   /** It has served for what comes after it, such as a vise for the cut or a voltage for a measurement. */
