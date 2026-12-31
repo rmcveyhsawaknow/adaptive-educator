@@ -6,28 +6,28 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                | With all courses                     |
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2    | 55 + 22 of 94, and 8 with a helper   | 55 + 22 of 94, and 8 with a helper   |
-| Math           | 3-5    | 92 + 30 of 125                       | 92 + 30 of 125                       |
+| Math           | 3-5    | 88 + 26 of 125                       | 88 + 26 of 125                       |
 | Math           | 6-8    | 109 + 18 of 134                      | 109 + 18 of 134                      |
-| Math           | 9-12   | 92 + 64 of 192, and 3 with a helper  | 92 + 64 of 192, and 3 with a helper  |
-| English        | K-2    | 55 + 51 of 224, and 11 with a helper | 55 + 51 of 224, and 11 with a helper |
-| English        | 3-5    | 55 + 35 of 262, and 24 with a helper | 55 + 35 of 262, and 24 with a helper |
+| Math           | 9-12   | 132 + 28 of 192, and 3 with a helper | 132 + 28 of 192, and 3 with a helper |
+| English        | K-2    | 86 + 22 of 224, and 27 with a helper | 86 + 22 of 224, and 27 with a helper |
+| English        | 3-5    | 55 + 36 of 262, and 24 with a helper | 55 + 36 of 262, and 24 with a helper |
 | English        | 6-8    | 98 + 41 of 273, and 37 with a helper | 98 + 41 of 273, and 37 with a helper |
 | English        | 9-12   | 46 + 77 of 228                       | 46 + 77 of 228                       |
 | Science        | K-2    | 21 + 6 of 33, and 5 with a helper    | 21 + 6 of 33, and 5 with a helper    |
-| Science        | 3-5    | 37 + 6 of 44, and 1 with a helper    | 37 + 6 of 44, and 1 with a helper    |
-| Science        | 6-8    | 23 + 26 of 60                        | 23 + 26 of 60                        |
+| Science        | 3-5    | 38 + 5 of 44, and 1 with a helper    | 38 + 5 of 44, and 1 with a helper    |
+| Science        | 6-8    | 50 + 10 of 60                        | 50 + 10 of 60                        |
 | Science        | 9-12   | 31 + 37 of 71                        | 31 + 37 of 71                        |
-| Social studies | K-2    | 87 + 85 of 227                       | 87 + 85 of 227                       |
+| Social studies | K-2    | 88 + 84 of 227                       | 88 + 84 of 227                       |
 | Social studies | 3-5    | 86 + 144 of 258                      | 86 + 144 of 258                      |
-| Social studies | 6-8    | 6 + 90 of 205                        | 6 + 90 of 205                        |
-| Social studies | 9-12   | 12 + 145 of 301                      | 12 + 145 of 301                      |
-| Computing      | K-2    | 13 + 17 of 47                        | 13 + 17 of 47                        |
-| Computing      | 3-5    | 12 + 21 of 38                        | 12 + 21 of 38                        |
+| Social studies | 6-8    | 19 + 104 of 205                      | 19 + 104 of 205                      |
+| Social studies | 9-12   | 12 + 150 of 301                      | 12 + 150 of 301                      |
+| Computing      | K-2    | 13 + 17 of 47                        | 25 + 15 of 47, and 6 with a helper   |
+| Computing      | 3-5    | 12 + 21 of 38                        | 14 + 20 of 38                        |
 | Computing      | 6-8    | 10 + 34 of 50                        | 10 + 34 of 50                        |
 | Computing      | 9-12   | 6 + 32 of 48                         | 6 + 32 of 48                         |
 
