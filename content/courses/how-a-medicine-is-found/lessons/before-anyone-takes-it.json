@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "before-anyone-takes-it",
+  "title": "Before anyone takes it",
+  "summary": "Put the tests that come before the first human dose in order, and say what each one answers.",
+  "skills": ["science.pharma.preclinical-tests"],
+  "modalities": ["read", "interact"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "why-order",
+      "type": "text",
+      "title": "Why the tests come in this order",
+      "body": "A candidate that works in a dish has shown one thing only: that it blocks the protein. It has not shown that it reaches the target in a living body. It has not shown that the body leaves it whole for more than an hour. It has not shown that a person can be given it safely. Those are separate questions, and each has its own test. The order of the tests is not habit. Each one is cheap enough and quick enough to come before the next.",
+      "sources": ["fda-steps"]
+    },
+    {
+      "id": "order",
+      "type": "image",
+      "title": "The order of the work",
+      "image": {
+        "src": "media/order.svg",
+        "alt": "Four steps in order: in a dish of cells, in two kinds of animal, a file to the agency, and only then first doses in people."
+      },
+      "body": "Preclinical research is of two kinds: in a dish and in a living animal. Work in a dish comes first where a dish can answer. The principles that govern animal use in the United States ask that other ways be weighed first, among them work in a dish. They also ask that no more animals be used than a sound answer needs. Then the whole file goes to the Food and Drug Administration, and only after that may the first person take a dose.",
+      "sources": ["fda-steps", "gov-principles", "cfr-312-40"]
+    },
+    {
+      "id": "what-asked",
+      "type": "text",
+      "body": "Before anyone takes a dose, this work has to show whether the drug can do real harm, and at what amounts. The agency asks for the dosing and the toxicity in detail. Before the first human exposure, a core battery of studies looks at the heart and blood vessels, the lungs and the nervous system. Repeated-dose studies are run in two mammal species, one of them not a rodent. These expectations are not American alone. They come from a guideline that the regulators of the United States, the European Union and Japan drew up together and each recommended for adoption. The highest dose at which nothing harmful was seen is the one the first human dose is worked back from.",
+      "sources": ["fda-steps", "ich-m3"]
+    },
+    {
+      "id": "glp",
+      "type": "text",
+      "title": "The rules the safety studies follow",
+      "body": "How these safety studies are run is itself written into law. Part 58 of title 21 sets the minimum requirements for the people, the rooms, the written plan and the report, and for the quality unit that checks the study. A study run outside those rules is not simply thrown out. The file has to carry a brief statement of the reason it did not comply, and the agency may then refuse to count it.",
+      "sources": ["fda-steps", "cfr-58", "cfr-312-23"]
+    },
+    {
+      "id": "animals",
+      "type": "text",
+      "title": "What is asked before an animal is used",
+      "body": "Animals are used because no dish shows what a whole body does with a molecule. They are not used freely. A committee at the institution, the institutional animal care and use committee, has to review and approve the animal work before it is carried out. The application has to say which species will be used and about how many, and give the reason for both. The principles that govern this work ask for no more animals than a sound answer needs. They ask that other ways, a dish among them, be weighed first.",
+      "sources": ["phs-policy", "gov-principles"]
+    },
+    {
+      "id": "ind",
+      "type": "text",
+      "title": "The file that opens the door",
+      "body": "The file sent to the agency is called an investigational new drug application. It carries the results of the animal studies and what is known about how the drug is made. It also carries the plan for the first study in people. The agency has thirty days to object. If it does not, the study may begin.",
+      "sources": ["cfr-312-23", "cfr-312-40"]
+    },
+    {
+      "id": "odds",
+      "type": "text",
+      "title": "How often this works",
+      "body": "Even then, most candidates fail. Of the drugs that reach their first trial in people, about one in seven goes on to be approved. The rest stop somewhere along the way. That is why a company carries several candidates at once, and why the cheap tests come first.",
+      "sources": ["success-rates"]
+    },
+    {
+      "id": "work-days",
+      "type": "example",
+      "title": "Counting the thirty days",
+      "problem": "The agency receives an investigational new drug application on March 4, and tells the company that date in writing. The file takes effect thirty days after the agency receives it, unless the agency objects before then. On which day may the first person be given the drug?",
+      "work": [
+        "Day 1 of the thirty is March 5, the day after the file arrives.",
+        "March has 31 days, so March 5 to March 31 is 27 days.",
+        "Three days are left, and they take the count to April 3."
+      ],
+      "answer": "The file takes effect on April 3, so that is the first day a dose may be given. In practice a company also waits for an ethics committee at each hospital to approve the study.",
+      "sources": ["cfr-312-40"]
+    },
+    {
+      "id": "recall-first",
+      "type": "check",
+      "item": {
+        "id": "first-test",
+        "type": "choice",
+        "skills": ["science.pharma.preclinical-tests"],
+        "prompt": "Which of these comes first for a new candidate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a test in a dish of cells"
+          },
+          {
+            "id": "b",
+            "text": "a study in two kinds of animal",
+            "feedback": "Animal work comes after the dish, not before it."
+          },
+          {
+            "id": "c",
+            "text": "a first dose in a healthy volunteer",
+            "feedback": "People come last, and only after the agency has seen the file."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which test needs neither an animal nor a person?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The dish is the quickest and cheapest test, and it uses no animal.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "who-decides",
+          "type": "choice",
+          "skills": ["science.pharma.preclinical-tests"],
+          "prompt": "Who has to see the animal results before the first person is given a new drug?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the journal that will later publish the trial",
+              "feedback": "A journal reads the results afterwards, not before."
+            },
+            {
+              "id": "b",
+              "text": "the Food and Drug Administration"
+            },
+            {
+              "id": "c",
+              "text": "the company’s own shareholders at their yearly meeting",
+              "feedback": "Shareholders are told about a trial; they do not clear it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of the agency that clears medicines in the United States.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The company sends the agency an investigational new drug application, and the agency has thirty days to object.",
+          "difficulty": 2.4,
+          "sources": ["cfr-312-40"]
+        },
+        {
+          "id": "what-glp-proves",
+          "type": "choice",
+          "skills": ["science.pharma.preclinical-tests"],
+          "prompt": "A safety study was well run, but it did not follow part 58 of title 21. What does the company have to do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "leave the study out of the file altogether",
+              "feedback": "Leaving it out would hide a study the agency is entitled to see."
+            },
+            {
+              "id": "b",
+              "text": "nothing, because part 58 applies only to studies in people",
+              "feedback": "Part 58 is about studies that are not in people."
+            },
+            {
+              "id": "c",
+              "text": "say in the file, briefly, why the study did not comply"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the file have to say about such a study?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The file has to carry a brief statement of the reason for the noncompliance. The agency may then refuse to count the study.",
+          "difficulty": 3.4,
+          "sources": ["cfr-58", "cfr-312-23"]
+        }
+      ]
+    },
+    {
+      "id": "try-ind",
+      "type": "check",
+      "item": {
+        "id": "what-ind",
+        "type": "choice",
+        "skills": ["science.pharma.preclinical-tests"],
+        "prompt": "What does a company have to do before the first person takes a new drug?",
+        "options": [
+          {
+            "id": "a",
+            "text": "send the agency a file with the animal results and the plan, and wait thirty days"
+          },
+          {
+            "id": "b",
+            "text": "publish the animal results in a journal, so that other scientists can check them first",
+            "feedback": "Publishing is good practice, and it is not what opens a trial."
+          },
+          {
+            "id": "c",
+            "text": "get a patent on the molecule",
+            "feedback": "A patent protects the molecule and says nothing about safety."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who has to see the results before anyone is dosed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An investigational new drug application goes to the agency, which has thirty days to object.",
+        "difficulty": 2.9,
+        "sources": ["cfr-312-40"]
+      },
+      "others": [
+        {
+          "id": "why-animal",
+          "type": "choice",
+          "skills": ["science.pharma.preclinical-tests"],
+          "prompt": "Why is a study in animals done at all, when the molecule already works in a dish?",
+          "options": [
+            {
+              "id": "a",
+              "text": "cells in a dish cannot show whether a molecule blocks a protein",
+              "feedback": "A dish shows that well. It is the rest of the body it cannot show."
+            },
+            {
+              "id": "b",
+              "text": "only a living body shows where the molecule goes and what it harms"
+            },
+            {
+              "id": "c",
+              "text": "the agency wants to see that the company spent enough money",
+              "feedback": "Cost is not the point of any of these tests."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a dish of cells not have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A dish cannot show where a molecule travels in a body or what it does to an organ.",
+          "difficulty": 2.9
+        },
+        {
+          "id": "what-sets-dose",
+          "type": "choice",
+          "skills": ["science.pharma.preclinical-tests"],
+          "prompt": "Which result sets the first dose that a person is given?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the dose that blocked the protein in the dish, scaled up to the weight of a person",
+              "feedback": "The dish gives a strength, not a safe dose for a body."
+            },
+            {
+              "id": "b",
+              "text": "the largest dose the company can make",
+              "feedback": "How much can be made has nothing to do with what is safe."
+            },
+            {
+              "id": "c",
+              "text": "the dose in animals at which nothing was harmed, with a wide margin below it"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which test looked for harm?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first human dose sits far below the highest animal dose that harmed nothing.",
+          "difficulty": 3.4
+        }
+      ]
+    }
+  ]
+}

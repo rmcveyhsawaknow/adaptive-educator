@@ -1,6 +1,6 @@
 {
   "course": "sky-and-weather",
-  "fingerprint": "4c76b7b7b3e55fb4",
+  "fingerprint": "62afedd8ddb93c09",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -35,11 +35,11 @@
         },
         {
           "place": "assessments/sky-and-weather-check#t-warm",
-          "note": "Misleading for one wrong try: at step 4, “It gets cold”, the line is still longer than in the morning, so the question in the feedback is answered with yes."
+          "note": "Misleading for one wrong try: at step 4, “It gets cold”, the line is still longer than in the morning. The new feedback only says that it has to be longer than in the morning, which is true there already."
         },
         {
           "place": "lessons/warm-or-cold#recall-week",
-          "note": "Misleading: the feedback sends the child to both ends of the week, but it rained on Tuesday and on Saturday. Only one of them is an end."
+          "note": "Corrected: the feedback sends the child through each day from the first to the last, so both rainy days are found."
         },
         {
           "place": "assessments/sky-and-weather-check",
@@ -62,7 +62,7 @@
           "note": "Right: each shadow points away from the sun, long when it is low and short when it is high."
         }
       ],
-      "improve": "Ask in t-warm whether the line is on its way up or as long as it can get. Say in recall-week to look at every day, from Sunday to Saturday."
+      "improve": "Say in t-warm that the line must be on its way up or as long as it can get, and not on its way down."
     },
     {
       "question": "S2",
@@ -151,7 +151,7 @@
         },
         {
           "place": "labs/make-a-weather-chart#put-monday",
-          "note": "The step says \"Put it on the tray that says so.\" The trays have only a word on them, and the app does not read it aloud."
+          "note": "The step says \"Put it on the tray that says so.\" The trays have only a word on them, and the app does not read it aloud (#1471)."
         }
       ],
       "improve": "Put a picture on each tray, or say in the step where it stands. Lead with the length of the red line and let the numbers follow."
@@ -189,7 +189,7 @@
         },
         {
           "place": "lessons/warm-or-cold#recall",
-          "note": "Who finds one rainy day is told to look at both ends of the week. That is the usual slip."
+          "note": "Who finds one rainy day is told to look at each day, from the first to the last. That helps wherever the missed day was."
         },
         {
           "place": "lessons/moon-and-stars#try-moon",
@@ -205,7 +205,7 @@
         },
         {
           "place": "assessments/sky-and-weather-check#a-therm-task",
-          "note": "The new feedback asks if the line is longer than in the morning. A child can see that, and it fits both warm steps."
+          "note": "The feedback now says that the line has to be longer than in the morning. A child can see that, and it fits both warm steps."
         }
       ],
       "improve": "In the bar steps, also ask: is it the right bar?"
@@ -464,22 +464,15 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "lessons/warm-or-cold#recall-week",
-      "what": "The feedback for “1” tells the child to look at both ends of the week, where only one of the two rainy days is.",
-      "evidence": "The picture shows rain on Tuesday, the third day, and on Saturday, the last one. Sunday, the other end, is sunny. A child who found only Saturday looks at both ends and still counts one day.",
-      "serious": "can wait"
-    },
-    {
-      "role": "subject",
       "place": "assessments/sky-and-weather-check#t-warm",
       "what": "The feedback does not fit a child who stopped at the step where it gets cold.",
-      "evidence": "Played: step 4 fails, which is right. The feedback asks “Is it longer than in the morning?” By the motion of the model the line stands at about 60 there and at 50 in the morning, so the answer is yes, and the child does not learn what was wrong.",
+      "evidence": "Played: step 4 fails, which is right. The feedback now says “It has to be longer than in the morning.” By the motion of the model the line stands at about 60 there and at 50 in the morning, so this is already so, and the child does not learn what was wrong.",
       "serious": "can wait"
     },
     {
       "role": "teacher",
       "place": "labs/make-a-weather-chart#put-monday",
-      "what": "A child who cannot read cannot tell which tray is which, and the feedback does not help.",
+      "what": "A child who cannot read cannot tell which tray is which, and the feedback does not help (#1471).",
       "evidence": "The three trays, and later Day and Night, show only a word. The app reads the goal, steps, hints and feedback aloud, but no tray names (src/app/lab/view.ts). Played: Monday’s rain card on the tray \"Sunny\" gets \"Look at the picture again. Is it sun, rain or snow?\" The child had that right. The hint asks what is on the card, and \"Show me where\" says that finding the place is the task. Only guessing is left. The course is for kindergarten too.",
       "serious": "fix first"
     }

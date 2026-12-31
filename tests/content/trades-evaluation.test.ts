@@ -643,19 +643,16 @@ describe('the end of the work', () => {
     for (const id of all) if (id !== 't-a-look') attempt(id)
     expect(task!.passed).toEqual(all.filter((id) => id !== 't-a-look'))
   })
-  it.each([
-    ['t-loose-again', []],
-    // Nobody looked while the lever was down, so the cut counts as left out, too. Its feedback says so.
-    ['t-look', ['t-cut']],
-    ['t-closed', []],
-  ] as const)('names the look %s at the cutting set when only that is missing', async (left, more) => {
-    const { session, task, steps, attempt } = await start('cut-and-choose-metals', 'check-cut-task')
-    session.leave()
-    const all = steps.map(({ id }) => id)
-    for (const id of all) if (id !== left) attempt(id)
-    const lost: string[] = [left, ...more]
-    expect(task!.passed).toEqual(all.filter((id) => !lost.includes(id)))
-  })
+  it.each(['t-loose-again', 't-look', 't-closed'])(
+    'names the look %s at the cutting set when only that is missing',
+    async (left) => {
+      const { session, task, steps, attempt } = await start('cut-and-choose-metals', 'check-cut-task')
+      session.leave()
+      const all = steps.map(({ id }) => id)
+      for (const id of all) if (id !== left) attempt(id)
+      expect(task!.passed).toEqual(all.filter((id) => id !== left))
+    },
+  )
   it('needs a new look when the plate is changed after the last one', async () => {
     const { task, finish, act, steps } = await start('shape-metal', 'check-plate-task')
     finish()

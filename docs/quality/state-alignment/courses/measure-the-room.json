@@ -1,27 +1,27 @@
 {
   "course": "measure-the-room",
-  "fingerprint": "ffed6fcdb3075a5c",
+  "fingerprint": "ef226116543b023c",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     }
   ],
   "ratings": [
@@ -47,7 +47,7 @@
         },
         {
           "place": "labs/layer-by-layer#forty",
-          "note": "The model holds 20 cubes in a layer, so two layers are 40. Step and check agree."
+          "note": "The step now asks for room for just 20 more cubes. The box holds 60 and step 4 has 40, so there is one right step. Played with the full box first: the reply is true."
         },
         {
           "place": "lessons/cover-the-floor#hook",
@@ -56,6 +56,10 @@
         {
           "place": "labs/plan-the-room#both-boxes",
           "note": "The step now says that the second box is only in your head. So a learner does not rebuild the first box, which has to stay."
+        },
+        {
+          "place": "assessments/room-check#check-open-box",
+          "note": "Played: step 2 with 5 cubes and the ruler for the width are right, and both can be reached without cutting the box open."
         }
       ],
       "improve": "Say that the size of a mat differs a little from place to place."
@@ -208,7 +212,7 @@
         },
         {
           "place": "labs/layer-by-layer#forty",
-          "note": "The weaker lab. It shows the same box and the same steps as the lesson just before, and the text of the right step says: That makes 40."
+          "note": "Better: the learner has to find the step with room for 20 more cubes, so 60 − 20. Played: one row, one layer and the full box are refused with a fitting question. It is still the weaker lab, because the lesson just before has shown the same box and steps."
         },
         {
           "place": "labs/layer-by-layer#cut-open",
@@ -262,7 +266,7 @@
         },
         {
           "place": "labs/layer-by-layer#forty",
-          "note": "Counting cubes in layers is practiced on a box cut open, and tested in check-cubes and check-open-box."
+          "note": "Counting cubes in layers is practiced on a box cut open: the learner takes 20 cubes away from the full box and finds the step that fits. It is tested in check-cubes and check-open-box."
         },
         {
           "place": "lessons/same-fence#how-much-longer",
@@ -361,18 +365,18 @@
       "evidence": [
         {
           "place": "assessments/room-check",
-          "note": "21 points, 70 percent passes, and each skill has a floor. Whoever misses all of area does not pass, although 15 of 21 would be enough. Missing all of perimeter or all of volume falls short anyway."
+          "note": "19 points, 70 percent passes, and each skill has a floor. Missing all of area leaves 68 percent, of perimeter 63 and of volume 58, so nobody passes without a skill, even without the floors."
         },
         {
           "place": "assessments/room-check#check-open-box",
-          "note": "Worth 3 of the 9 points on volume, and it asks for no volume. A learner who does only this task and misses all 6 volume questions reaches the floor and has 15 of 21, which is 71 percent, and passes."
+          "note": "Now 1 of the 7 points on volume, and the step for the view is gone. The floor asks for 1.05, so the task alone does not reach it. Run in code: with only this right on volume, 12 of 19 does not pass."
         },
         {
           "place": "assessments/room-check#check-count",
           "note": "One right answer of 5 reaches the floor for area, and this one can be done by counting squares."
         }
       ],
-      "improve": "Give the task 1 or 2 points in place of 3, or raise the floor for volume above 0.34. Then the volume questions themselves decide."
+      "improve": "Ask for two right answers on area and perimeter, too, as the floor for volume already does."
     }
   ],
   "coverage": [
@@ -556,7 +560,11 @@
       "code": "5.MD.C.3.b",
       "coverage": "full",
       "taught": ["lessons/fill-a-box#layer", "lessons/fill-a-box#all-layers"],
-      "practiced": ["labs/layer-by-layer#forty", "labs/plan-the-room#box-high"],
+      "practiced": [
+        "labs/layer-by-layer#forty",
+        "labs/plan-the-room#box-high",
+        "lessons/fill-a-box#lunch-box"
+      ],
       "tested": ["assessments/room-check#check-cubes"],
       "missing": ""
     },
@@ -786,25 +794,11 @@
     {
       "role": "teacher",
       "place": "assessments/room-check#check-open-box",
-      "what": "The test task mostly checks how to use the model.",
-      "evidence": "Of three steps, one is to choose the cut open view. Another asks for the cubes that fill 5 cubic inches, and the next sentence of the goal says that a row has 5 cubes. The task counts 3 points, as much as three volume questions.",
-      "serious": "can wait"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/layer-by-layer#forty",
-      "what": "The lab repeats the lesson before it and tells the answer.",
-      "evidence": "fill-a-box shows the same packed box, cut open, at one layer and full. In the lab the text of the step “Two layers” says “That makes 40”, so reading along the steps is enough.",
-      "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/room-check#check-open-box",
-      "what": "A learner can pass with all six questions on volume wrong.",
-      "evidence": "The task asks for no volume but has 3 of the 9 points for that skill, over the floor of 0.15. With the 12 other points that is 15 of 21, or 71 percent. One of its steps only sets the view, which the goal says in plain words.",
+      "what": "Half of the test task gives its answer away.",
+      "evidence": "The goal says that the cubes fill 5 cubic inches and that they make one row, and the step to choose is called “One row”. So reading is enough and no volume is needed. The second half, which side counts the rows, is a real question. The task now counts 1 point, so little depends on it.",
       "serious": "can wait"
     }
   ],
   "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465"]
 }
