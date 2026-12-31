@@ -1,0 +1,30 @@
+name: Put feedback on the community board
+
+# Adds an issue to the GitHub project within a minute of its "feedback" label, which the feedback form sets. GitHub uses
+# the copy of this file on the default branch, main. The full run in board.yml sorts the issue later, and adds it if this
+# run failed. Setup: docs/community-board.md.
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  add:
+    if: ${{ github.event.label.name == 'feedback' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: develop
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node scripts/board-feedback.ts
+        env:
+          BOARD_TOKEN: ${{ secrets.BOARD_TOKEN }}
+          # Never pass the title or the text here: anyone can write them.
+          NODE_ID: ${{ github.event.issue.node_id }}

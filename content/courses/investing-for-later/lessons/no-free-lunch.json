@@ -1,0 +1,233 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "no-free-lunch",
+  "title": "No free lunch",
+  "summary": "See why a higher return comes with a higher risk, and find out how much risk fits you.",
+  "skills": ["social-studies.economics.investment-return-and-risk"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One bad year",
+      "body": "In 2008, large US stocks lost more than a third of their value. A teacher of 62 had all his savings in them. So did a nurse of 25. For one of them it was a disaster, and for the other it was a sale. Which one?"
+    },
+    {
+      "id": "long",
+      "type": "image",
+      "title": "The long run",
+      "image": {
+        "src": "media/long-run.svg",
+        "alt": "Table. Stocks of small firms: highest return, largest swings. Large firms: just over 10 percent, large swings. Bonds: under 6. Cash: under 4, no swings."
+      },
+      "body": "These are averages over about 80 years in the US, from 1925 on, before taxes and inflation. Nobody would take the large swings of stocks without the hope of more. So *riskier* things have to offer a higher expected return. Expected does not mean promised.",
+      "sources": ["smart"]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "From calm to wild",
+      "item": {
+        "id": "risk-order",
+        "type": "order",
+        "skills": ["social-studies.economics.investment-return-and-risk"],
+        "prompt": "Put these in order from the smallest swings to the largest.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "a savings account at an insured bank"
+          },
+          {
+            "id": "b",
+            "text": "a fund of US Treasury bonds"
+          },
+          {
+            "id": "c",
+            "text": "a fund of 500 large companies"
+          },
+          {
+            "id": "d",
+            "text": "the stock of one new, small company"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which is insured? Which can fail completely?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Cash does not swing. Government bonds move a little. A fund of large firms moves a lot. A single small firm can go to zero.",
+        "difficulty": 2.3,
+        "sources": ["smart"]
+      },
+      "others": [
+        {
+          "id": "higher-return",
+          "type": "choice",
+          "skills": ["social-studies.economics.investment-return-and-risk"],
+          "prompt": "Why do risky investments have to offer a higher expected return?",
+          "options": [
+            {
+              "id": "a",
+              "text": "therwise nobody would take the risk."
+            },
+            {
+              "id": "b",
+              "text": "he government sets a higher rate for them.",
+              "feedback": "Prices are made by buyers and sellers."
+            },
+            {
+              "id": "c",
+              "text": "hey are always better in the end.",
+              "feedback": "Some lose everything."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Would you take a risk for nothing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "People want to be paid for the chance of a loss.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "guaranteed",
+          "type": "choice",
+          "skills": ["social-studies.economics.investment-return-and-risk"],
+          "prompt": "Someone offers you 12% a year, “guaranteed and without risk”. Savings pay 4%. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ou were lucky to find it before the others.",
+              "feedback": "This is what the seller wants you to think."
+            },
+            {
+              "id": "b",
+              "text": "he offer hides a risk, or it is false."
+            },
+            {
+              "id": "c",
+              "text": "he seller is better at math than the bank.",
+              "feedback": "Math can’t remove a risk."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "If it were true, who would still put money in savings?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A safe 12% would draw everybody away from 4%. If the return is far above the safe rate, the risk is there, even if nobody names it.",
+          "difficulty": 2.75,
+          "sources": ["smart", "flags"]
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Three smaller rules",
+      "body": "- *Longer bonds usually pay more.* A loan for 20 years has more time to go wrong, and prices can rise meanwhile.\n- *Growth stocks* belong to firms that put all profit into growing. People hope for a lot, and may lose a lot.\n- *Value stocks* belong to steady firms with a low price for what they earn, often with a dividend. The risk is seen as smaller, so people *expect* less. What really happens can differ for many years."
+    },
+    {
+      "id": "try-bond",
+      "type": "check",
+      "title": "Which bond pays more?",
+      "item": {
+        "id": "long-bond",
+        "type": "choice",
+        "skills": ["social-studies.economics.investment-return-and-risk"],
+        "prompt": "The same city sells a bond for 2 years and one for 25 years. Which one pays the higher interest, as a rule?",
+        "options": [
+          {
+            "id": "a",
+            "text": "he short one, because you get your money back sooner",
+            "feedback": "This makes it safer, so it can pay less."
+          },
+          {
+            "id": "b",
+            "text": "oth pay the same, because it is the same city",
+            "feedback": "The time makes a difference."
+          },
+          {
+            "id": "c",
+            "text": "he one for 25 years"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "In which one can more go wrong?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Over 25 years, inflation or trouble in the city may hurt you. For this, you want more.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "tolerance",
+      "type": "text",
+      "title": "How much risk fits you?",
+      "body": "**Risk tolerance** is how large a loss you can stand, without selling in a panic. Write down an answer to each question, from 1 (no) to 5 (yes):\n\n1. I will not need this money for ten years.\n2. My income is safe.\n3. I have savings for an emergency.\n4. If \\$1,000 became \\$700, I would wait calmly.\n5. I have seen prices fall before, and know how it feels.\n\n*5 to 11*: low. *12 to 18*: medium. *19 to 25*: high. The first three ask what you *can* bear. The last two ask what you *want* to bear. The lower of the two counts.",
+      "sources": ["know", "feel-good"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The teacher and the nurse",
+      "problem": "Both had \\$100,000 in stocks, and lost \\$37,000.",
+      "work": [
+        "The teacher stops working in 3 years. He has to sell while prices are low.",
+        "The nurse works for 40 more years. She buys each month, now at low prices."
+      ],
+      "answer": "The same loss, but not the same risk. Time, income and savings decide what you can carry."
+    },
+    {
+      "id": "try-tolerance",
+      "type": "check",
+      "title": "Match the person",
+      "item": {
+        "id": "tolerance",
+        "type": "match",
+        "skills": ["social-studies.economics.investment-return-and-risk"],
+        "prompt": "Match each person with an investment that fits their risk tolerance.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Money for next year’s rent, a job that may end soon.",
+            "right": "insured savings"
+          },
+          {
+            "id": "b",
+            "left": "In five years she wants to buy a home. A loss of a tenth is fine.",
+            "right": "mostly bonds, and a few stocks"
+          },
+          {
+            "id": "c",
+            "left": "He is 24, has a safe job and an emergency fund, and stays calm.",
+            "right": "mostly stocks"
+          }
+        ],
+        "hints": [
+          {
+            "text": "When is the money needed? Can they wait after a fall?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sooner the money is needed, the less it may swing.",
+        "difficulty": 2.75
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Why the price moved”. A good report comes out, and the stock falls."
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-your-report",
+  "title": "Read your report",
+  "summary": "Get your credit report for free, read each part, and dispute what is wrong.",
+  "skills": ["social-studies.economics.credit-record"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A card she never had",
+      "body": "Noor wants to rent an apartment. The landlord says no, because of a late store card in her credit report. Noor has never had a store card. Who wrote that, and how does she get it out?"
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Who keeps the file",
+      "body": "Three large companies collect how people in the US pay their debts: **Equifax**, **Experian** and **TransUnion**. They are called credit bureaus. Banks and shops send them news about you. What they put together is your **credit report**.\n\nOther countries have their own systems, so a record does not always move with you across a border.",
+      "sources": ["ct-report"]
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "What stands in it",
+      "image": {
+        "src": "media/report.svg",
+        "alt": "A made-up credit report. Card, Bank N: limit 1,000, owed 250, on time. Phone loan: 600, paid off. Store card S: 500, owed 480, 2 late."
+      },
+      "body": "A report has these parts: who you are, your accounts and how you paid, debts that went to a collector, public records such as a bankruptcy, and who asked for the report. This is a made-up piece of Noor’s report.",
+      "sources": ["to-your-credit", "ct-report"]
+    },
+    {
+      "id": "use",
+      "type": "text",
+      "title": "Why a lender pays for it",
+      "body": "The lender has never met you. The report shows how you kept your promises before: on time or late, a little or up to the limit. It also shows debts that you may have forgotten to name on the form. It does not show your grades, your friends or your opinions."
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read a line",
+      "item": {
+        "id": "report-value",
+        "type": "choice",
+        "skills": ["social-studies.economics.credit-record"],
+        "prompt": "Look at the account “Store card S: limit \\$500, owed \\$480, 2 late.” What does it tell a lender?",
+        "options": [
+          {
+            "id": "a",
+            "text": "hat the person has a low income and few savings",
+            "feedback": "The report says nothing about income here."
+          },
+          {
+            "id": "b",
+            "text": "hat the card is nearly full, and was paid late"
+          },
+          {
+            "id": "c",
+            "text": "hat the person has paid \\$480",
+            "feedback": "This is what is still owed."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do “limit”, “owed” and “late” mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two late payments and a nearly full card are both signs of risk. That is what a lender pays for.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "bureaus",
+          "type": "choice",
+          "skills": ["social-studies.economics.credit-record"],
+          "prompt": "Who puts your credit report together?",
+          "options": [
+            {
+              "id": "a",
+              "text": "hree companies called credit bureaus"
+            },
+            {
+              "id": "b",
+              "text": "our employer and your landlord",
+              "feedback": "They may ask for a report, but do not write it."
+            },
+            {
+              "id": "c",
+              "text": "he police of your own state",
+              "feedback": "A credit report is about debts and payments."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who collects news from banks and shops?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "These three credit bureaus collect the information and sell reports to those who may have them.",
+          "difficulty": 1.55,
+          "sources": ["ct-report"]
+        },
+        {
+          "id": "three-reports",
+          "type": "choice",
+          "skills": ["social-studies.economics.credit-record"],
+          "prompt": "Your report from one bureau is fine. Why look at the other two as well?",
+          "options": [
+            {
+              "id": "a",
+              "text": "he law makes you read all three before a loan.",
+              "feedback": "It gives you the right, but no duty."
+            },
+            {
+              "id": "b",
+              "text": "hey will be the same, so it is safer.",
+              "feedback": "If they were always the same, one would be enough."
+            },
+            {
+              "id": "c",
+              "text": "ot every bank sends its news to all three."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Do all banks report to every bureau?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each bureau has its own file. A mistake can stand in one and be missing in the others.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "type": "text",
+      "title": "Free, once a year at least",
+      "body": "By US law, each of the three has to give you your report for free once every 12 months, if you ask. The official way is one shared website, AnnualCreditReport.com, or its phone line or letter. You also get a free one after someone turns you down because of a report. Offers with a similar name may cost money.\n\nLook once a year, and before a large loan. You may find mistakes, or accounts that a thief opened.",
+      "sources": ["free-report", "ct-report"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Check it line by line",
+      "problem": "How does Noor check her report?",
+      "work": [
+        "She lays her own papers beside it: statements, contracts, letters.",
+        "Bank N and the phone loan match her papers.",
+        "She has no paper for Store card S, and she knows nobody there.",
+        "She writes down the account number and what is wrong."
+      ],
+      "answer": "One account is not hers. She has something exact to dispute."
+    },
+    {
+      "id": "fix",
+      "type": "text",
+      "title": "Get it out",
+      "body": "To **dispute** is to say in writing that something is wrong. It costs nothing.\n\n1. Write to the bureau. Name the item, say why it is wrong, and add copies of your papers. Keep the originals.\n2. Tell the shop or bank that sent the wrong news, too.\n3. The bureau has to look into it, usually within 30 days. What is wrong or can’t be proved has to be changed or deleted.\n4. You get the result in writing. If you still disagree, you can add a short statement to your file.\n\nWhat is *true* stays: late payments up to seven years, and a bankruptcy up to ten.",
+      "sources": ["dispute", "how-long", "ct-report"]
+    },
+    {
+      "id": "try-dispute",
+      "type": "check",
+      "title": "The right steps",
+      "item": {
+        "id": "dispute-order",
+        "type": "order",
+        "skills": ["social-studies.economics.credit-record"],
+        "prompt": "Noor found a card that is not hers. Put her steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Compare the report with her own papers."
+          },
+          {
+            "id": "b",
+            "text": "Write to the bureau, with copies as proof."
+          },
+          {
+            "id": "c",
+            "text": "The bureau looks into it, usually within 30 days."
+          },
+          {
+            "id": "d",
+            "text": "Read the result, and check that the card is gone."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does she need before she writes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First she finds the mistake, and then she reports it with proof. The bureau checks, and she checks the bureau.",
+        "difficulty": 2.0,
+        "sources": ["dispute"]
+      }
+    },
+    {
+      "id": "try-true",
+      "type": "check",
+      "title": "Can it go?",
+      "item": {
+        "id": "can-dispute",
+        "type": "multi",
+        "skills": ["social-studies.economics.credit-record"],
+        "prompt": "Which lines can Noor get changed or deleted? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": " loan of another person with the same name"
+          },
+          {
+            "id": "b",
+            "text": " payment that she really made late last year",
+            "feedback": "It is true and recent, so it stays."
+          },
+          {
+            "id": "c",
+            "text": " debt that she paid, but that is shown as open"
+          },
+          {
+            "id": "d",
+            "text": " late payment from nine years ago"
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "Which lines are wrong or too old?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Wrong items have to be corrected, and late payments may be reported for up to seven years. A true late payment from last year stays.",
+        "difficulty": 2.45,
+        "sources": ["dispute", "how-long"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The number”. Out of the report comes a score, and it sets your price."
+    }
+  ]
+}

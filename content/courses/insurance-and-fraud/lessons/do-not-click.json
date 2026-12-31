@@ -1,0 +1,238 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "do-not-click",
+  "title": "Do not click",
+  "summary": "Read the signs of phishing and other tricks, and decide who may have your numbers.",
+  "skills": ["social-studies.economics.fraud-and-rights"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two hours left",
+      "body": "“Your account is LOCKED. Act in 2 hours!” Yuki’s heart beats faster. Her thumb is over the link. This is exactly what the sender wants. What should she look at?"
+    },
+    {
+      "id": "message",
+      "type": "image",
+      "title": "A message from “your bank”",
+      "image": {
+        "src": "media/message.svg",
+        "alt": "A message from help@yuor-bank.example. Your account is locked. Act in 2 hours. Confirm your password and PIN here: your-bank.secure-login.example."
+      },
+      "body": "**Phishing** means: someone plays a bank, a shop or an office, to get your data. It can come by e-mail, text or phone. Look at the sender: “yuor”. The message knows no name, makes you hurry, and asks for a PIN. No bank does this. In a web address, look at the last part before the first single slash: here it is “secure-login.example”, and not the bank.",
+      "sources": ["phishing", "handbook"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What does Yuki do?",
+      "problem": "She is not sure. Perhaps it is real?",
+      "work": [
+        "She does not click, and does not call the number in the message.",
+        "She types the address of her bank herself, or calls the number on her card.",
+        "The bank says: “All is fine.” She reports the message and deletes it."
+      ],
+      "answer": "It costs two minutes. If the message had been real, she would have lost nothing."
+    },
+    {
+      "id": "try-signs",
+      "type": "check",
+      "title": "Find the signs",
+      "item": {
+        "id": "signs",
+        "type": "multi",
+        "skills": ["social-studies.economics.fraud-and-rights"],
+        "prompt": "Which are warning signs? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "ou have to act within minutes."
+          },
+          {
+            "id": "b",
+            "text": "ou should pay with gift cards."
+          },
+          {
+            "id": "c",
+            "text": "he message uses your full name and is in good English.",
+            "feedback": "Alone, this says nothing. Thieves can do both."
+          },
+          {
+            "id": "d",
+            "text": "ou should keep it a secret."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What would an honest company never ask for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Hurry, secrets and strange ways to pay are signs of a trick.",
+        "difficulty": 2.0,
+        "sources": ["scammed", "handbook"]
+      },
+      "others": [
+        {
+          "id": "phish-first",
+          "type": "choice",
+          "skills": ["social-studies.economics.fraud-and-rights"],
+          "prompt": "A text says that your package is stuck, and asks for a card number. You expect a package. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "lick, because you are waiting for a package.",
+              "feedback": "The thieves send this to thousands of people. Some always wait for one."
+            },
+            {
+              "id": "b",
+              "text": "heck on the shop’s own site."
+            },
+            {
+              "id": "c",
+              "text": "nswer and ask who they are.",
+              "feedback": "Then they know that your number works."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How can you find out without the link?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Go to the shop or the carrier on your own. Never use the link in the message.",
+          "difficulty": 1.55,
+          "sources": ["phishing"]
+        },
+        {
+          "id": "grandchild",
+          "type": "choice",
+          "skills": ["social-studies.economics.fraud-and-rights"],
+          "prompt": "Grandpa’s phone rings. It sounds like his grandson: “I had an accident, I need \\$4,000 now, tell nobody!” What is the best step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "sk the caller to say his name, and then pay.",
+              "feedback": "The thief may know it from the internet."
+            },
+            {
+              "id": "b",
+              "text": "end only half of the money first.",
+              "feedback": "This half is gone, too."
+            },
+            {
+              "id": "c",
+              "text": "ang up and call the grandson’s own number."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How can he be sure who it is?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Voices can be copied. A call to a number that he has known for years shows the truth.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "type": "text",
+      "title": "More doors for thieves",
+      "body": "- *Calls*: “This is the tax office.” Offices write letters. Put your number on the national Do Not Call list. Then an honest firm may not call to sell you things, and one that still does is suspicious.\n- *Social media*: a quiz asks for your pet, street and first school. These are answers to security questions.\n- *Open Wi-Fi, old phones and paper*: others can read along, or search the trash.\n- *One password for all*: when one site leaks, all your accounts are open.",
+      "sources": ["calls", "handbook"]
+    },
+    {
+      "id": "give",
+      "type": "text",
+      "title": "Who may have your numbers?",
+      "body": "*Social Security number*: yes for an employer, a bank, a lender, the tax office. Often not needed by a gym, a school club or a shop. Ask: “Why do you need it? What if I say no?”\n\n*Account number*: yes for direct deposit and for a bill that *you* pay.\n\n*Password, PIN, or the code that you get by text*: never, for nobody. No real bank or office asks.",
+      "sources": ["stolen"]
+    },
+    {
+      "id": "try-give",
+      "type": "check",
+      "title": "Give it or not?",
+      "item": {
+        "id": "give-numbers",
+        "type": "match",
+        "skills": ["social-studies.economics.fraud-and-rights"],
+        "prompt": "Match each request with the best answer.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Your new employer needs your Social Security number for the tax form.",
+            "right": "give it on the official form"
+          },
+          {
+            "id": "b",
+            "left": "A gym wants your Social Security number for a free day.",
+            "right": "ask why, and offer another ID"
+          },
+          {
+            "id": "c",
+            "left": "“Bank support” wants the code that you just got by text.",
+            "right": "refuse, and hang up"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who needs it by law? Who only wants it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An employer must report your pay. A gym has no need. The code is the key to your account, and nobody else may have it.",
+        "difficulty": 2.0,
+        "sources": ["stolen"]
+      }
+    },
+    {
+      "id": "try-lower",
+      "type": "check",
+      "title": "Which step protects most?",
+      "item": {
+        "id": "protect",
+        "type": "choice",
+        "skills": ["social-studies.economics.fraud-and-rights"],
+        "prompt": "A site where Yuki shops has lost all its passwords to thieves. She used the same one for her e-mail. What is the most urgent step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "hange the password of her e-mail."
+          },
+          {
+            "id": "b",
+            "text": "rite an angry letter to the shop.",
+            "feedback": "Thieves will not wait for it."
+          },
+          {
+            "id": "c",
+            "text": "ait to see if something happens.",
+            "feedback": "Then it may be too late."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can a thief do with her e-mail?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With her e-mail, a thief can reset the passwords of all other accounts. So it comes first. Then she gives each site its own password and turns on a second step.",
+        "difficulty": 2.45
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Someone is using my name”. A bill comes for a phone that Yuki never bought."
+    }
+  ]
+}

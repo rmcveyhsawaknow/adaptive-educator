@@ -1,0 +1,233 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "get-the-job",
+  "title": "Get the job",
+  "summary": "Write the four papers for a job, and turn a wish into a career plan with steps.",
+  "skills": ["social-studies.economics.earning-paths"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Ten seconds",
+      "body": "Forty people want the same job. The manager has a pile of papers and ten seconds for each. What does she look for?"
+    },
+    {
+      "id": "papers",
+      "type": "text",
+      "title": "Four papers, four tasks",
+      "body": "- The **application** is a form. Fill in *every* line, neatly and truthfully.\n- The **résumé** is one page about you: contact, skills, experience, schooling. Unpaid work counts, too: a team, a church kitchen, care for a brother.\n- The **cover letter** is a short letter to *this* employer. It says why you fit this job.\n- The **follow-up letter** goes out right after the interview. It says thank you, and names one thing you talked about.",
+      "sources": ["apply", "resume", "cover", "thanks"]
+    },
+    {
+      "id": "try-papers",
+      "type": "check",
+      "title": "Which paper?",
+      "item": {
+        "id": "four-papers",
+        "type": "match",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "Match each sentence with the paper where it belongs.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“Thank you for showing me the workshop yesterday.”",
+            "right": "follow-up letter"
+          },
+          {
+            "id": "b",
+            "left": "“Cashier, school cafeteria, 2025 to 2026”",
+            "right": "résumé"
+          },
+          {
+            "id": "c",
+            "left": "“Your ad asks for someone who likes early mornings. I deliver papers at 5 a.m.”",
+            "right": "cover letter"
+          },
+          {
+            "id": "d",
+            "left": "“Social Security number: write it here only if it is needed”",
+            "right": "application form"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it a list, a letter to one employer, a thank-you or a form?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A résumé lists facts. A cover letter links them with one job. A follow-up letter comes after the interview.",
+        "difficulty": 2.0,
+        "sources": ["resume", "cover", "thanks"]
+      },
+      "others": [
+        {
+          "id": "resume-what",
+          "type": "choice",
+          "skills": ["social-studies.economics.earning-paths"],
+          "prompt": "What belongs in a résumé?",
+          "options": [
+            {
+              "id": "a",
+              "text": "our skills and what you have done"
+            },
+            {
+              "id": "b",
+              "text": "our religion, your age and your family",
+              "feedback": "They are private, and not needed."
+            },
+            {
+              "id": "c",
+              "text": "he pay that you want",
+              "feedback": "This comes later, when you talk about an offer."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the employer need to know about your work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A résumé shows skills and experience. Private facts stay out.",
+          "difficulty": 1.55,
+          "sources": ["resume"]
+        },
+        {
+          "id": "better-line",
+          "type": "choice",
+          "skills": ["social-studies.economics.earning-paths"],
+          "prompt": "Which line about the same work is the strongest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Was responsible for things in the kitchen”",
+              "feedback": "What things? How much?"
+            },
+            {
+              "id": "b",
+              "text": "I am a very hard worker and a great person”",
+              "feedback": "This is praise without proof."
+            },
+            {
+              "id": "c",
+              "text": "Served 120 lunches a day in a team of three”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which line could the manager check?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A number and a task say more than praise. It is short, true and easy to check.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "From an ad to a line",
+      "problem": "The ad says: “Garden center looks for helper. Must be reliable and able to lift 40 pounds.” Priya has never had a job. What can she write?",
+      "work": [
+        "She underlines: *reliable*, *lift*.",
+        "She looks for proof in her own life. For two years, she has watered a school garden each morning.",
+        "She carried bags of soil there."
+      ],
+      "answer": "“For two years I have watered our school garden every morning before class, and carried soil in 40-pound bags.”"
+    },
+    {
+      "id": "try-search",
+      "type": "check",
+      "title": "Search with a plan",
+      "item": {
+        "id": "search-steps",
+        "type": "order",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "Put the steps of a job search in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Choose the kind of job, and where you can get to."
+          },
+          {
+            "id": "b",
+            "text": "Look for openings, and read each ad closely."
+          },
+          {
+            "id": "c",
+            "text": "Fit your résumé and letter to the ad, and apply."
+          },
+          {
+            "id": "d",
+            "text": "Go to the interview."
+          },
+          {
+            "id": "e",
+            "text": "Send a thank-you letter within a day or two."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must you know before you can write?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First you know what you want, then you search. The papers fit one ad. The thank-you comes last.",
+        "difficulty": 2.0,
+        "sources": ["apply", "thanks"]
+      }
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "A plan with steps",
+      "body": "A job is a step. A **career plan** shows the way. Write five lines:\n\n1. *What suits me*: what I like, what I am good at\n2. *How I want to live*: place, hours, income\n3. *The goal*: a job that fits both\n4. *The steps*: courses, a license, first jobs, with dates\n5. *A check* once a year: is it still right?\n\nPlans change. The point is to have a next step."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "What is missing?",
+      "item": {
+        "id": "plan-missing",
+        "type": "choice",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "Sam’s plan: “I like animals. I want to be a vet technician. I want to live in a small town.” What does the plan need most?",
+        "options": [
+          {
+            "id": "a",
+            "text": " better reason to like animals",
+            "feedback": "It is a fine start."
+          },
+          {
+            "id": "b",
+            "text": "teps with dates, such as a course to apply for"
+          },
+          {
+            "id": "c",
+            "text": " promise that nothing in the plan will change",
+            "feedback": "Plans may change."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What will Sam do next month?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A goal without steps stays a wish. The first step can be small: visit a clinic, or ask about the course.",
+        "difficulty": 2.45
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: a first check on jobs and careers. After that, taxes."
+    }
+  ]
+}

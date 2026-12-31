@@ -5,7 +5,7 @@
   "summary": "Name a problem, and design a fix that uses magnets.",
   "skills": ["science.forces.magnets"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -62,6 +62,12 @@
       "type": "text",
       "title": "Three steps",
       "body": "You can do this, too. First say what the problem is. Then say what a good solution must do, and what it must *not* do. Last, build it and test it."
+    },
+    {
+      "id": "say-it",
+      "type": "text",
+      "title": "Say the problem first",
+      "body": "“I want to use a magnet” is no problem. “My pencils roll off the desk” is one. Say what goes wrong, and for whom. Then write a list. What must a good fix do? What must it **not** do? What may it cost?"
     },
     {
       "id": "worked",
@@ -176,6 +182,82 @@
       ]
     },
     {
+      "id": "try-name",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "name-the-problem",
+        "type": "choice",
+        "skills": ["science.forces.magnets"],
+        "prompt": "Leo’s grandfather sews. His steel pins fall on the rug, and he steps on them. Which line says the **problem**, and not an idea for a fix?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Buy a strong magnet on a long stick.",
+            "feedback": "That is an idea. What goes wrong?"
+          },
+          {
+            "id": "b",
+            "text": "Put a magnet strip on the sewing box.",
+            "feedback": "That is one way to fix it. First say what has to be fixed."
+          },
+          {
+            "id": "c",
+            "text": "The pins fall down, and he cannot find them all."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What goes wrong for his grandfather?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First comes the problem. Then you can think of many fixes. A magnet on a stick is one, and a strip on the box is another.",
+        "difficulty": -0.9
+      }
+    },
+    {
+      "id": "try-must",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "pin-criteria",
+        "type": "multi",
+        "skills": ["science.forces.magnets"],
+        "prompt": "Now choose what a good fix for the pins **must do**. Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "It must pick up steel pins from a rug."
+          },
+          {
+            "id": "b",
+            "text": "It must be red.",
+            "feedback": "Would a blue one work less well?"
+          },
+          {
+            "id": "c",
+            "text": "It must be easy to hold for old hands."
+          },
+          {
+            "id": "d",
+            "text": "It must pick up gold rings, too.",
+            "feedback": "A magnet does not pull gold. And the problem is the pins."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Which points help his grandfather?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A fix has to solve the problem, and the person must be able to use it. The color does not matter.",
+        "difficulty": -0.8
+      }
+    },
+    {
       "id": "try-test",
       "type": "check",
       "title": "Which one fits best?",
@@ -221,7 +303,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, you think about a force that never lets go of you."
+      "body": "Next, you show what you know about pushes and magnets. After that, you think about a force that never lets go of you."
     }
   ]
 }

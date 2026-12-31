@@ -1,0 +1,238 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "city-and-farm",
+  "title": "City and farm",
+  "summary": "Compare how people in a city and on a farm get what they need.",
+  "skills": ["social-studies.economics.near-and-far"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-export",
+        "type": "choice",
+        "skills": ["social-studies.economics.near-and-far"],
+        "prompt": "We grow beans, and a ship takes them to a far land. What do we do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "We buy beans.",
+            "feedback": "Who grows the beans?"
+          },
+          {
+            "id": "b",
+            "text": "We sell beans."
+          },
+          {
+            "id": "c",
+            "text": "We hide beans.",
+            "feedback": "Who gets the beans?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Do the beans go out or come in?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The beans go out. We sell them.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Two cousins",
+      "transcript": "Nia lives in a big city, on floor nine. Her cousin Joe lives on a farm. Who grows the food? Who has a hospital close by? Do they need each other?"
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "They need each other",
+      "image": {
+        "src": "media/city-farm.svg",
+        "alt": "City and farm land with arrows. From farm land to the city: food and water. From the city to farm land: jobs and a hospital."
+      },
+      "body": "A city is full of homes and streets. There is not much room for fields. So its food comes from farm land, and often its water, too. People on farms go to the city for some jobs and for a big hospital.",
+      "sources": ["umn-rural"]
+    },
+    {
+      "id": "near-far",
+      "type": "text",
+      "title": "Near for one, far for the other",
+      "body": "Joe eats eggs from his own hens. He gets that from **near**. For new boots, he goes far. Nia buys boots on her street. But her eggs come from **far away**."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How do Nia and Joe each get milk?",
+      "work": [
+        "Joe: there is a cow farm next door. He gets it there.",
+        "Nia: a truck brings the milk from the farm to her shop."
+      ],
+      "answer": "Both drink milk. For Joe it comes from near. For Nia it comes from farther away."
+    },
+    {
+      "id": "try-who",
+      "type": "check",
+      "title": "City or farm?",
+      "item": {
+        "id": "city-farm-needs",
+        "type": "match",
+        "skills": ["social-studies.economics.near-and-far"],
+        "prompt": "Who gets it from far away?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "fresh corn",
+            "right": "the people in the city"
+          },
+          {
+            "id": "p2",
+            "left": "help in a big hospital",
+            "right": "the people on a farm"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where does corn grow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Corn grows in fields. A big hospital is often in a city.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "city-gets-food",
+          "type": "choice",
+          "skills": ["social-studies.economics.near-and-far"],
+          "prompt": "Look at the picture. What goes **from** farm land **to** the city?",
+          "image": {
+            "src": "media/city-farm.svg",
+            "alt": "City and farm land with arrows. From farm land to the city: food and water. From the city to farm land: jobs and a hospital."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "food and water"
+            },
+            {
+              "id": "b",
+              "text": "jobs",
+              "feedback": "That arrow goes the other way."
+            },
+            {
+              "id": "c",
+              "text": "a hospital",
+              "feedback": "That arrow goes the other way."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which arrow goes to the city?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Fields and rivers are out in farm land. The city needs what they give.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "snow-shuts-road",
+          "type": "choice",
+          "skills": ["social-studies.economics.near-and-far"],
+          "prompt": "Deep snow shuts the road from the farms to the city for a week. Who feels it first, and how?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The hens feel it. They have no job.",
+              "feedback": "Who needs the road?"
+            },
+            {
+              "id": "b",
+              "text": "No one feels it. The city grows its own milk.",
+              "feedback": "Where are the cows?"
+            },
+            {
+              "id": "c",
+              "text": "The city feels it. The shops run out of fresh milk."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What comes on that road?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The milk can not get to the city. So people there have to wait.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "title": "What is the same?",
+      "item": {
+        "id": "city-farm-alike",
+        "type": "choice",
+        "skills": ["social-studies.economics.near-and-far"],
+        "prompt": "What is the **same** for Nia in the city and Joe on the farm?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both have cows next door.",
+            "feedback": "Nia lives on floor nine."
+          },
+          {
+            "id": "b",
+            "text": "Both need food, water and help when they are sick."
+          },
+          {
+            "id": "c",
+            "text": "Both have a big hospital on their street.",
+            "feedback": "Look at the farm land in the picture."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do all people need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They need the same things. They just get them from different places.",
+        "difficulty": -1.9
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "What if no one lived on farms any more? Say your own answer first. Then read on.",
+      "work": [
+        "Who would grow the corn? Who would milk the cows?",
+        "The shops in the city would be empty."
+      ],
+      "answer": "The people in the city would have no food. So they need the farms."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "What do you eat today? Pick one thing. Does it come from near your home or from far away?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out who leads a town."
+    }
+  ]
+}

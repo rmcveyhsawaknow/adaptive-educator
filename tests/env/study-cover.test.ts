@@ -33,6 +33,12 @@ describe('the labels of a study model', () => {
     expect(spots.map(({ id }) => id)).toEqual(['near', 'far'])
   })
 
+  it('keeps the left column below the words of the page', () => {
+    const spots = layOut([part('a', 400, 10), part('b', 600, 10)], { ...area, topLeft: 90 }, size)
+    expect(spots.find(({ side }) => side === 'left')!.y).toBe(90)
+    expect(spots.find(({ side }) => side === 'right')!.y).toBeLessThan(90)
+  })
+
   it('leave out the last ones when there is no room, and keep out of the way of a close-up', () => {
     const many = Array.from({ length: 10 }, (_, i) => part(`p${i}`, 360, 100))
     const small = layOut(many, { ...area, bottom: 100, bottomLeft: 40 }, size)

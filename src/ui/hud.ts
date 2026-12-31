@@ -113,7 +113,7 @@ export interface SceneLayout {
   panel: HTMLElement
 }
 
-/** The scene above the panel on a phone, and beside it on a wide screen. Text never floats over the scene. */
+/** The scene above the panel on a phone, and beside it on a wide screen. Long text never floats over the scene. */
 export function sceneLayout(scene: Child[], panel: Child[]): SceneLayout {
   const sceneBox = el('div', { class: 'scene-box' }, ...scene)
   const panelBox = el('div', { class: 'scene-panel' }, ...panel)

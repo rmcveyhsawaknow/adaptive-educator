@@ -102,7 +102,13 @@ const COURSE_TITLE = /^(?:Course|Pilot course|Pilot trade course): (.+?)(?: \(([
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T
 const jsonIn = (folder: string) => readdirSync(folder).filter((name) => name.endsWith('.json'))
 
-/** All issues that people with write access filed. Anyone can file an issue, and its title would end up in the wiki. */
+/** Labels of the forms that anyone may send. These issues count, whoever wrote them. */
+const FROM_ANYONE = ['course-request', 'feedback']
+
+/**
+ * All issues that people with write access filed, and the requests and feedback of everyone else. Those come without
+ * their title, because anyone can file an issue and its title would end up in the wiki.
+ */
 export async function loadIssues(token = process.env.GH_TOKEN): Promise<Issue[]> {
   const issues: Issue[] = []
   for (let page = 1; ; page++) {
@@ -129,7 +135,7 @@ export async function loadIssues(token = process.env.GH_TOKEN): Promise<Issue[]>
     for (const issue of found) {
       const labels = issue.labels.map((label) => label.name)
       const trusted = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(issue.author_association)
-      if (issue.pull_request || (!trusted && !labels.includes('course-request'))) continue
+      if (issue.pull_request || (!trusted && !FROM_ANYONE.some((label) => labels.includes(label)))) continue
       issues.push({
         number: issue.number,
         nodeId: issue.node_id,

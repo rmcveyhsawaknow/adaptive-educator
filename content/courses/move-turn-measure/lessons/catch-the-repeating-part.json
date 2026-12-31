@@ -5,7 +5,7 @@
   "summary": "Turn a decimal that repeats into a fraction.",
   "skills": ["math.numbers.square-roots"],
   "modalities": ["read", "interact"],
-  "minutes": 10,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -48,6 +48,48 @@
       "type": "text",
       "title": "Nine tenths, and more",
       "body": "A calculator shows 0.7777777778. Mei thinks that the exact answer was a fraction. How could she find out which one?"
+    },
+    {
+      "id": "why-repeat",
+      "type": "text",
+      "title": "Why it must repeat",
+      "body": "Work out 3 ÷ 11 by hand. After each digit, a remainder is left: 8, then 3, then 8 again. A remainder must be less than 11, so there are not many. Sooner or later, one comes back. From there on, all the digits come back, too: 0.272727… And if the remainder is 0, the decimal ends. So *every* fraction ends or repeats."
+    },
+    {
+      "id": "try-why-repeat",
+      "type": "check",
+      "title": "Why does it repeat?",
+      "item": {
+        "id": "why-repeats",
+        "type": "choice",
+        "skills": ["math.numbers.square-roots"],
+        "prompt": "You divide 2 by 7. The remainder is never 0. Why must the digits repeat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because 7 is an odd number, and odd numbers never divide without a remainder.",
+            "feedback": "2 ÷ 5 = 0.4, and 5 is odd."
+          },
+          {
+            "id": "b",
+            "text": "Because only the remainders 1 to 6 can come up, so one of them comes back."
+          },
+          {
+            "id": "c",
+            "text": "Because a calculator has room for only a few digits.",
+            "feedback": "The digits go on, also when no calculator shows them."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which remainders are possible when you divide by 7?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are only six remainders. After six steps at the latest, one comes back, and then the same digits follow again.",
+        "difficulty": 1.5
+      }
     },
     {
       "id": "repeat",
@@ -200,6 +242,54 @@
           "difficulty": 1.8
         }
       ]
+    },
+    {
+      "id": "late-start",
+      "type": "example",
+      "title": "When the repeating starts later",
+      "problem": "Write 0.1666… as a fraction. Only the 6 repeats, not the 1.",
+      "work": [
+        "Let x = 0.1666… Take 10 times as much, so that the point stands right before the sixes: $10x$ = 1.666…",
+        "Take 100 times as much, too: $100x$ = 16.666…",
+        "Subtract. The endless sixes are gone: $90x = 15$."
+      ],
+      "answer": "x = $\\frac{15}{90}$ = $\\frac{1}{6}$."
+    },
+    {
+      "id": "try-late-start",
+      "type": "check",
+      "title": "Your turn again",
+      "item": {
+        "id": "late-fraction",
+        "type": "choice",
+        "skills": ["math.numbers.square-roots"],
+        "prompt": "Which fraction is 0.8333…?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{83}{100}$",
+            "feedback": "That is 0.83. It ends."
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{5}{6}$"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{83}{99}$",
+            "feedback": "That is 0.838383… Here, only the 3 repeats."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Subtract 10x = 8.333… from 100x = 83.333…",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$100x - 10x$ = 83.333… − 8.333…, so $90x = 75$. And $\\frac{75}{90}$ = $\\frac{5}{6}$.",
+        "difficulty": 1.7
+      }
     },
     {
       "id": "why",

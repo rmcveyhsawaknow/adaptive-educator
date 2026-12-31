@@ -5,7 +5,7 @@
   "summary": "See how a radio got better, and improve an alarm.",
   "skills": ["science.electricity.simple-circuit"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "steps": [
     {
       "id": "recall",
@@ -187,6 +187,50 @@
       ]
     },
     {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "closet-parts",
+        "type": "multi",
+        "skills": ["science.electricity.simple-circuit"],
+        "prompt": "Design a light for a closet. It must go on when the door opens, and off when the door closes. It may use one battery. Which parts belong in your plan? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a battery and wires"
+          },
+          {
+            "id": "b",
+            "text": "a buzzer",
+            "feedback": "That makes noise. Your design has to make light."
+          },
+          {
+            "id": "c",
+            "text": "a small bulb"
+          },
+          {
+            "id": "d",
+            "text": "a switch that the closed door holds open"
+          },
+          {
+            "id": "e",
+            "text": "a switch that the closed door holds shut",
+            "feedback": "Then the loop would be full while the door is closed. The light would be on when nobody needs it."
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "When should there be a gap in the loop: with the door open, or with the door closed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The battery pushes the current, and the bulb changes the energy into light. When the door opens, the switch closes the loop.",
+        "difficulty": -0.4
+      }
+    },
+    {
       "id": "try-order",
       "type": "check",
       "title": "From wish to thing",
@@ -237,7 +281,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, you find out which things let current through."
+      "body": "Next, in the lab, you plan an alarm and make it better. After that, you find out which things let current through."
     }
   ]
 }

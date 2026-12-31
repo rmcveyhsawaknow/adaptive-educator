@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-many-families-do",
+  "title": "What many families do",
+  "summary": "Compare animal families, and find what they do alike.",
+  "skills": ["science.life.parents-help"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-seal-cry",
+        "type": "choice",
+        "skills": ["science.life.parents-help"],
+        "prompt": "A young goat cries. Its mother comes back to it. What was the cry?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a signal"
+          },
+          {
+            "id": "b",
+            "text": "a song for fun",
+            "feedback": "Why did the mother come?"
+          },
+          {
+            "id": "c",
+            "text": "a game",
+            "feedback": "Why did the mother come?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What did the cry tell her?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The cry is a signal. It tells the mother: I need you.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Alike or not?",
+      "transcript": "A duck and a coyote are not alike at all. But do they do the same things for their young? Let’s find out!"
+    },
+    {
+      "id": "read",
+      "type": "text",
+      "title": "What we read",
+      "body": "People watch animals and write down what they see. Ducks and geese sit on their eggs and keep the young warm. A father goose looks out for danger. Coyote parents bring food to their pups. Blackbirds bring food to the nest. Seal mothers give milk and lie in big groups, so the young are safe.",
+      "sources": ["fws-families", "noaa-seal"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Look for the pattern",
+      "image": {
+        "src": "media/family-table.svg",
+        "alt": "A table of what the parents do. Ducks: safe, warm. Geese: safe, warm. Coyotes: food, safe. Blackbirds: food, safe, warm. Seals: food, safe."
+      },
+      "body": "We put it in a table. Each row is one family. Now go down one column. Which one has a mark in **each** row? That is a pattern!",
+      "sources": ["fws-families", "noaa-seal"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What do all five families do?",
+      "work": [
+        "Go down the column “food”. Two rows have no mark: young ducks and geese find their own food.",
+        "Go down the column “safe”. Each row has a mark."
+      ],
+      "answer": "All five keep their young safe."
+    },
+    {
+      "id": "try-pattern",
+      "type": "check",
+      "title": "Find the pattern",
+      "item": {
+        "id": "all-five-do",
+        "type": "choice",
+        "skills": ["science.life.parents-help"],
+        "prompt": "Look at the table. Which one is true for **all** the families in it?",
+        "image": {
+          "src": "media/family-table.svg",
+          "alt": "A table of what the parents do. Ducks: safe, warm. Geese: safe, warm. Coyotes: food, safe. Blackbirds: food, safe, warm. Seals: food, safe."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "They all bring food.",
+            "feedback": "Look at the ducks. Is there a mark for food?"
+          },
+          {
+            "id": "b",
+            "text": "They all keep the young warm in a nest.",
+            "feedback": "Look at the coyotes and the seals."
+          },
+          {
+            "id": "c",
+            "text": "They all keep the young safe."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go down one column at a time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In the column “safe”, each row has a mark.",
+        "difficulty": -2.6
+      },
+      "others": [
+        {
+          "id": "who-brings-food",
+          "type": "choice",
+          "skills": ["science.life.parents-help"],
+          "prompt": "Look at the table. Who brings food to the young?",
+          "image": {
+            "src": "media/family-table.svg",
+            "alt": "A table of what the parents do. Ducks: safe, warm. Geese: safe, warm. Coyotes: food, safe. Blackbirds: food, safe, warm. Seals: food, safe."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "blackbirds and coyotes"
+            },
+            {
+              "id": "b",
+              "text": "ducks and geese",
+              "feedback": "They have no mark for food."
+            },
+            {
+              "id": "c",
+              "text": "all of them",
+              "feedback": "Look at the rows for ducks and geese."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Find the column “food”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The blackbirds, the coyotes and the seals have a mark for food.",
+          "difficulty": -3.1
+        },
+        {
+          "id": "young-do-alike",
+          "type": "choice",
+          "skills": ["science.life.parents-help"],
+          "prompt": "A chick peeps. A pup whines. A baby cries. What do all three do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They all look for food by themselves.",
+              "feedback": "Who gets the food for them?"
+            },
+            {
+              "id": "b",
+              "text": "They all give a signal, and a grown one comes."
+            },
+            {
+              "id": "c",
+              "text": "They all want to be alone.",
+              "feedback": "Then why do they call?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens when they call?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Young ones call when they need something. The parents hear it and help. That is a pattern, too.",
+          "difficulty": -2.1
+        }
+      ]
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "title": "What do they do?",
+      "item": {
+        "id": "do-for-young",
+        "type": "match",
+        "skills": ["science.life.parents-help"],
+        "prompt": "What do these parents do for their young? Find the pairs.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A bird drops a bug into an open beak.",
+            "right": "give food"
+          },
+          {
+            "id": "p2",
+            "left": "A duck sits down on her small ducklings.",
+            "right": "keep warm"
+          },
+          {
+            "id": "p3",
+            "left": "A goose hisses at a fox.",
+            "right": "keep safe"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the fox want?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Food, warmth and safety: many families do these things.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "try-help-live",
+      "type": "check",
+      "title": "What is it good for?",
+      "item": {
+        "id": "why-help-young",
+        "type": "choice",
+        "skills": ["science.life.parents-help"],
+        "prompt": "What is the same about all these things that parents do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They teach the young to talk.",
+            "feedback": "Do geese talk?"
+          },
+          {
+            "id": "b",
+            "text": "They help the young stay alive."
+          },
+          {
+            "id": "c",
+            "text": "They make the young sleep.",
+            "feedback": "A fox comes. Is it time to sleep?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would happen with no help?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Food, warmth and safety all help the young to live and grow.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You read about one new animal. How can you see if it fits the pattern? Say your own answer first. Then read on.",
+      "work": ["Look at what its parents do. Is it food, warmth or safety?", "Put a new row in the table."],
+      "answer": "If there is a mark in “safe”, it fits the pattern."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Who helps you with food? Who keeps you safe and warm? How do you tell them what you need?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you test what a plant needs."
+    }
+  ]
+}

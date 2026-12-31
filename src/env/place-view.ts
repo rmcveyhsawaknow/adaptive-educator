@@ -69,6 +69,8 @@ const RESTORE_MS = 4000
 export class PlaceView {
   readonly #host: PlaceHost
   readonly #board = new Board()
+  readonly #roomFollowers = new Set<(isShown: boolean) => void>()
+  #isRoomShown = true
   readonly #options: PlaceViewOptions
   #sound: Promise<RoomSound> | null = null
   /** What the sound was told last, for when its code has loaded. */
@@ -92,7 +94,15 @@ export class PlaceView {
   #drawing: Promise<void> = Promise.resolve()
 
   constructor(host: PlaceHost, options: PlaceViewOptions = {}) {
-    this.#host = { board: this.#board, ...host }
+    this.#host = {
+      board: this.#board,
+      room: (follow) => {
+        this.#roomFollowers.add(follow)
+        follow(this.#isRoomShown)
+        return () => this.#roomFollowers.delete(follow)
+      },
+      ...host,
+    }
     this.#options = options
     this.#flat = supportsWebGL2() ? (options.flat ? 'chosen' : null) : 'unsupported'
     // In the page from the start, so that screen readers read a notice when it appears.
@@ -197,6 +207,12 @@ export class PlaceView {
   /** Shows a question on the board of the room, or takes it down. It is a picture of what the page says. */
   present(card: QuestionCard | null): void {
     void this.#board.show(card)
+  }
+
+  /** Shows the room around the things, or a plain wall. It holds for the places that come later, too. */
+  showRoom(isShown: boolean): void {
+    this.#isRoomShown = isShown
+    for (const follow of this.#roomFollowers) follow(isShown)
   }
 
   /** The learner's switch. Going back to 3D does nothing while `can3D` is false. */

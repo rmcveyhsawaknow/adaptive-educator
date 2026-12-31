@@ -1,8 +1,8 @@
 # Review of Make it, trade it, share it
 
 - Verdict: passed
-- Fingerprint: dccc542daa0be766
-- Reviewed: 2026-12-30
+- Fingerprint: 30f77cc9ba16e93a
+- Reviewed: 2026-12-31
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. The safety sentences were [approved by Ryan](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189294003) with their [list](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189241722)
 
@@ -10,8 +10,8 @@
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
 - [x] Every answer, wrong option, number and lab range was worked out again
-- [x] Every standard named is taught and tested, and quoted only where its license allows. 18 codes of the C3 Framework: nine of D2.Civ, seven of D2.Eco, D2.Geo.5 and D2.Geo.8. They were checked against the list in this repository only
-- [x] Reading level, text length and new words fit the age band. Grade -0.3 by Flesch-Kincaid before the last fixes, at most two new words in a lesson
+- [x] Every standard named is taught and tested, and quoted only where its license allows. 18 codes of the C3 Framework, K-2: D2.Civ.1, D2.Civ.5, D2.Civ.6, D2.Civ.7, D2.Civ.8, D2.Civ.9, D2.Civ.10, D2.Civ.12, D2.Civ.14, D2.Eco.2, D2.Eco.3, D2.Eco.4, D2.Eco.5, D2.Eco.9, D2.Eco.14, D2.Eco.15, D2.Geo.5 and D2.Geo.8. They were checked against the list in this repository only
+- [x] Reading level, text length and new words fit the age band. Grade -0.3 by Flesch-Kincaid, at most two new words in a lesson
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The lab has no hazards. [Ryan approved](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189294003) the [safety sentences](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189241722), and they are word for word as on the list
 - [x] Assessment items cover every skill at three difficulties, and none gives away another
@@ -39,3 +39,4 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1
 
 - 2026-12-29: changed in [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338) after the state evaluation ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)): each sorting step of the lab names both choices. The floor of a skill with 4 or 5 points in the test is now 0.15. Every change was read, and the lab, also with late wrong moves, and the test were played again, by keyboard in flat view and in 3D. The safety sentences are unchanged.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. In the lab `load-the-ship`, two cards say how long the trip took, not if it was near or far. Each card was put on every wrong tray in code. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31: deepened in [#1670](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1670) for [#1548](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1548), so that each state standard is taught, practiced and tested. New are eight lessons on prices, goods and services, trade, city and farm, sharing a job, rules, and how people change a place, the lab `a-day-for-the-town`, and a second test. Every new and changed part was read, every answer was worked out again, and every new picture was looked at at phone size. The new and changed activities were played in 3D and in flat view with the keyboard on a desktop. Four points were mended first: three test questions that repeated a lesson, two facts that their sources did not say, children who picked up paper while a tree was cut, and cards in a wrong place that were not noticed at the end of the lab. No safety sentence is new or changed.

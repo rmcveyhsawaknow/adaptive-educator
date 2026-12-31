@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "zero-check",
-  "minutes": 38,
+  "minutes": 44,
   "title": "Show what you can do",
-  "summary": "Twenty-nine questions about negative numbers and dividing fractions.",
+  "summary": "Thirty-four questions about negative numbers and dividing fractions.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -39,6 +39,42 @@
       ],
       "explanation": "Zero means no money and no debts. −25 is 25 below that.",
       "difficulty": 0
+    },
+    {
+      "id": "check-zero-means",
+      "type": "match",
+      "skills": ["math.numbers.negative-numbers"],
+      "prompt": "What does zero stand for? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "0 on a bank statement",
+          "right": "no money and no debt"
+        },
+        {
+          "id": "p2",
+          "left": "0 meters on a map of mountains and valleys",
+          "right": "as high as the sea"
+        },
+        {
+          "id": "p3",
+          "left": "0 °C on a thermometer",
+          "right": "the temperature at which water freezes"
+        },
+        {
+          "id": "p4",
+          "left": "0 in the change since yesterday",
+          "right": "the same as the day before"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Think of what a number above zero and a number below zero would mean there.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Zero is the line between the two sides. What it stands for depends on what you measure.",
+      "difficulty": 0.4
     },
     {
       "id": "check-opposite",
@@ -446,6 +482,37 @@
       "difficulty": 0.8
     },
     {
+      "id": "check-two-mirrors",
+      "type": "choice",
+      "skills": ["math.numbers.negative-numbers"],
+      "prompt": "Point P is at (−5, 2), and point Q is at (5, −2). How do you get from P to Q with reflections?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Across the x-axis only.",
+          "feedback": "That changes only the second number: (−5, −2)."
+        },
+        {
+          "id": "b",
+          "text": "Across the y-axis only.",
+          "feedback": "That changes only the first number: (5, 2)."
+        },
+        {
+          "id": "c",
+          "text": "Across both axes, in turn."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which signs are different? Each mirror changes one of them.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both signs are different. The y-axis changes the first one, and the x-axis changes the second one.",
+      "difficulty": 0.95
+    },
+    {
       "id": "check-grid-distance",
       "type": "numeric",
       "skills": ["math.numbers.negative-numbers"],
@@ -671,6 +738,62 @@
       ]
     },
     {
+      "id": "check-regroup",
+      "type": "choice",
+      "skills": ["math.numbers.integer-operations"],
+      "prompt": "Which one is equal to −4.2 − 7.5 + 9.2, and is easy to work out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(9.2 + 4.2) − 7.5",
+          "feedback": "The 4.2 has a minus sign. It has to keep it."
+        },
+        {
+          "id": "b",
+          "text": "(9.2 − 4.2) − 7.5"
+        },
+        {
+          "id": "c",
+          "text": "(4.2 − 9.2) + 7.5",
+          "feedback": "Here, every sign is turned around."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Write it as a sum first: −4.2 + (−7.5) + 9.2. Then move the parts with their signs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "As a sum, it is −4.2 + (−7.5) + 9.2. Now −4.2 and 9.2 make 5, and 5 − 7.5 = −2.5.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-rewrite",
+      "type": "numeric",
+      "skills": ["math.numbers.integer-operations"],
+      "prompt": "Find an easy order. What is 3.6 − (−2.5) − 3.6 + 1.5?",
+      "answer": 4,
+      "mistakes": [
+        {
+          "answer": -1,
+          "feedback": "Subtracting −2.5 is the same as adding 2.5."
+        },
+        {
+          "answer": 11.2,
+          "feedback": "The second 3.6 is taken away."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Turn each minus into “add the opposite”. Which parts make 0?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3.6 + 2.5 + (−3.6) + 1.5. The 3.6 and the −3.6 make 0, and 2.5 + 1.5 = 4.",
+      "difficulty": 1.2
+    },
+    {
       "id": "check-height",
       "type": "numeric",
       "skills": ["math.numbers.integer-operations"],
@@ -787,6 +910,37 @@
           "feedback": "You added −6 and −3. Multiply the years by the change in one year."
         }
       ]
+    },
+    {
+      "id": "check-why-positive",
+      "type": "choice",
+      "skills": ["math.numbers.integer-operations"],
+      "prompt": "Ana knows that 5 × (−8) = −40. How can she show that −5 × (−8) must be 40?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 × (−8) and −5 × (−8) are 0 × (−8) together. So they add up to 0."
+        },
+        {
+          "id": "b",
+          "text": "−5 × (−8) has two minus signs, and minus signs look the same. So they go away.",
+          "feedback": "That is a trick for remembering. It does not say why."
+        },
+        {
+          "id": "c",
+          "text": "−5 is less than 5. So the answer must be less than −40.",
+          "feedback": "Then the two products could not add up to 0 × (−8). What is 5 + (−5)?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Add the two products. How many times −8 is that?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 + (−5) = 0, so the two products together are 0 × (−8) = 0. One is −40, so the other must be 40.",
+      "difficulty": 1.3
     },
     {
       "id": "check-group",

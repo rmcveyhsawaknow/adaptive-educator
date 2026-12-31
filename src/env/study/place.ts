@@ -2,6 +2,7 @@ import { Box3, Group, Object3D, Raycaster, Vector3 } from 'three'
 import type { EnvironmentContext } from '../core/stage'
 import { TIERS, type QualitySettings, type QualityTier } from '../core/quality'
 import { STUDY_STAND } from '../equipment/order'
+import { keepWithoutRoom } from '../interaction/backdrop'
 import type { InteractiveEnvironment } from '../interaction/interactive'
 import type { World } from '../interaction/world'
 import { COLOR, contactShadows, Kit, SIZE } from '../look'
@@ -10,6 +11,7 @@ import { StudyCover } from './cover'
 import { Finishes } from './finish'
 import { StudyLamp } from './lamp'
 import { advance, speed } from './model'
+import { MotionTeller, type MotionWords } from './motion'
 import { StudyOrbit } from './orbit'
 import { skin } from './skin'
 import { StudyModelView } from './view'
@@ -64,7 +66,7 @@ export async function addStudyModel(
   // The side that is cut away faces the learner.
   view.object.rotation.y =
     TURN + (axis === 'x' ? (keeps * Math.PI) / 2 : axis === 'z' && keeps > 0 ? Math.PI : 0)
-  const place = new Group().add(view.object)
+  const place = keepWithoutRoom(new Group()).add(view.object)
   place.position.set(...at)
   scene.add(place)
 
@@ -184,17 +186,28 @@ export async function addStudyModel(
   }
 
   let cover: StudyCover | undefined
+  let tell: ((words: MotionWords | undefined) => void) | undefined
+  const teller = new MotionTeller(model)
+  let told: MotionWords | undefined
+  const tellMotion = (words: MotionWords | undefined) => {
+    if (words === told) return
+    told = words
+    tell?.(words)
+  }
   const lamp = new StudyLamp(scene)
 
   return {
     ...environment,
     inset: () => (place.visible ? cover?.closeUp : undefined),
-    cover(overlay) {
-      cover = new StudyCover(world, id, model, view, orbit, scene, camera)
+    cover(overlay, { taken, onMotion } = {}) {
+      tell = onMotion
+      cover = new StudyCover(world, id, model, view, orbit, scene, camera, taken)
       overlay.append(cover.element)
       return () => {
         cover?.dispose()
         cover = undefined
+        tell?.(undefined)
+        tell = undefined
       }
     },
     update(frame) {
@@ -203,6 +216,7 @@ export async function addStudyModel(
       place.visible = world.station === STUDY_STAND
       if (cover) cover.element.hidden = !place.visible
       if (!place.visible) {
+        tellMotion(undefined)
         orbit.reset()
         orbit.update(0, true)
         cover?.rest()
@@ -222,6 +236,16 @@ export async function addStudyModel(
           phase = model.steps![resting].at
         }
       } else phase = advance(model, phase, { step, running, speed: speed(model, number), delta })
+      tellMotion(
+        running
+          ? teller.at(
+              phase,
+              delta,
+              reducedMotion ? 1 / (STEP_SECONDS * model.steps!.length) : speed(model, number),
+            )
+          : undefined,
+      )
+      if (!running) teller.rest()
       const picked = world.value(id, 'part')
       view.set(String(world.value(id, 'view')))
       view.step(running ? 0 : step)

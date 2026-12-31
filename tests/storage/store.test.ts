@@ -461,6 +461,7 @@ it('has no personal data fields', () => {
     'flatView',
     'sound',
     'captions',
+    'background',
     'fieldsAs',
     'ageGroup',
     'reducedMotion',
