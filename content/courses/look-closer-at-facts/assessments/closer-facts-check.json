@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "closer-facts-check",
-  "minutes": 26,
+  "minutes": 31,
   "title": "Show what you can do",
-  "summary": "Twenty-three questions about new texts: a road, the animals next to it, and more.",
+  "summary": "Twenty-seven questions about new texts: a road, the animals next to it, and more.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -351,6 +351,37 @@
       "sources": ["pc-crossings"]
     },
     {
+      "id": "check-group-acts",
+      "type": "choice",
+      "skills": ["ela.informational.how-and-why"],
+      "prompt": "“The farmers let their cows drink from the lake. The water got dirty, and the hotel lost its guests. The hotel paid for a pump. Now the cows drink from a tub in the field, and the guests are back.” How did the farmers and the hotel act on each other?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hotel bought the farm by the lake, so the cows had to go to another place.",
+          "feedback": "Did the cows go away?"
+        },
+        {
+          "id": "b",
+          "text": "The guests helped the farmers with the cows.",
+          "feedback": "What did the hotel pay for?"
+        },
+        {
+          "id": "c",
+          "text": "The cows hurt the hotel, so the hotel helped the farmers with a pump."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did each one do because of the other?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What one group did hurt the other. And the answer of the other changed what the first one did.",
+      "difficulty": -0.4
+    },
+    {
       "id": "check-barrier",
       "type": "choice",
       "skills": ["ela.informational.subject-words"],
@@ -536,6 +567,37 @@
       "explanation": "The years show time order. “Both” and “but” show that things are compared.",
       "difficulty": -0.1,
       "sources": ["pc-crossings"]
+    },
+    {
+      "id": "check-page-parts",
+      "type": "match",
+      "skills": ["ela.informational.compare-structures"],
+      "prompt": "What helps you most?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Which page has the word “heron” on it?",
+          "right": "the search box"
+        },
+        {
+          "id": "b",
+          "left": "What is a wetland? The word is blue and underlined.",
+          "right": "the link"
+        },
+        {
+          "id": "c",
+          "left": "Is there one more fun fact beside this text?",
+          "right": "the sidebar"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one looks for a word?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Search for a word, click on a link to go to its page, and look to the side for extra facts.",
+      "difficulty": -0.4
     },
     {
       "id": "check-opinion",
@@ -784,6 +846,68 @@
       ],
       "explanation": "A map with a scale shows where both bridges are and how far apart. The others may not have it at all.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-three-texts",
+      "type": "choice",
+      "skills": ["ela.informational.combine-texts"],
+      "prompt": "**Text 1:** “Swifts eat only insects that they catch in the air.”\n\n**Text 2:** “On cold, wet days, few insects fly.”\n\n**Text 3:** “Young swifts can live for days without food. Their bodies slow down.”\n\nWhich answer uses **all three** texts?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Swifts are fast birds, and they like cold days.",
+          "feedback": "Is that in the texts?"
+        },
+        {
+          "id": "b",
+          "text": "In cold weather, swifts find little food, but their young can wait for it."
+        },
+        {
+          "id": "c",
+          "text": "Few insects fly on cold, wet days, so there are fewer of them for swifts to catch.",
+          "feedback": "This leaves out text 3."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for one idea from each text.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Text 1 tells what they eat, text 2 why there is little of it, and text 3 how the young get through.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "check-accounts-differ",
+      "type": "choice",
+      "skills": ["ela.informational.combine-texts"],
+      "prompt": "**Text 1:** “I heard a crack, and then the ice moved under my feet. I have never run so fast.”\n\n**Text 2:** “On Sunday, the ice on Lake Moss broke. It was only two inches thick after a warm week.”\n\nWhat do you learn **only** from text 2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Why the ice broke"
+        },
+        {
+          "id": "b",
+          "text": "That the ice broke",
+          "feedback": "“I heard a crack, and then the ice moved.”"
+        },
+        {
+          "id": "c",
+          "text": "How it felt to be there",
+          "feedback": "Which text says “I”?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which text gives a reason?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Text 1 is firsthand and tells how it was. Text 2 tells the reason: thin ice after a warm week.",
+      "difficulty": -0.3
     }
   ]
 }

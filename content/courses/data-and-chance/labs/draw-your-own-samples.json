@@ -1,0 +1,244 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "draw-your-own-samples",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "minutes": 15,
+  "title": "Draw your own samples",
+  "summary": "Draw five random samples with random digits, see how they vary, and watch the percent settle.",
+  "skills": ["math.data.sampling", "math.data.probability"],
+  "difficulty": 1.1,
+  "place": {
+    "bay": "desk"
+  },
+  "goal": "In a town, some households have a dog. Nobody has counted them all. So you draw random samples. A computer has picked digits from 0 to 9 at random, and each digit stands for one household. The digits 0, 1 and 2 mean “has a dog”, and all others mean “no dog”.\n\nSample 1: 69232 32124 07710 82774\nSample 2: 71492 54185 03551 41392\nSample 3: 74484 31972 25739 27848\nSample 4: 38312 45836 34617 55429\nSample 5: 65350 07577 10156 68798\n\n1. Each sample has 20 households. Count the dogs in each one, and show them on the bar chart “Dogs in each sample”, from bar 1 to bar 5.\n2. How far apart are the samples? Show the greatest number of dogs minus the least on the line “Difference”.\n3. Now add the samples up. On the bar chart “Percent so far”, show what percent of all households so far have a dog: bar 1 after sample 1, bar 2 after samples 1 and 2 together, and bar 3 after all five.\n4. The town has 2,000 households. What do you estimate now? Lay the best card on the chart “Estimate”.",
+  "materials": [
+    {
+      "id": "dogs",
+      "name": "Dogs in each sample",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 5,
+        "most": 20,
+        "step": 1
+      }
+    },
+    {
+      "id": "apart",
+      "name": "Difference",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 20,
+        "step": 1,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "percent",
+      "name": "Percent so far",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 100,
+        "step": 1
+      }
+    },
+    {
+      "id": "estimate",
+      "name": "Estimate",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "exact",
+      "name": "exactly 600 households, because the samples prove it",
+      "equipment": "card"
+    },
+    {
+      "id": "about",
+      "name": "about 600 households, perhaps some more or fewer",
+      "equipment": "card"
+    },
+    {
+      "id": "none",
+      "name": "no idea, because the five samples do not agree",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "count",
+      "title": "Count five samples",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "sample-1",
+          "instruction": "Sample 1 is 69232 32124 07710 82774. The digits 0, 1 and 2 mean “has a dog”. Set bar 1 to the number of dogs.",
+          "action": "set",
+          "target": "dogs",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 9
+          },
+          "hint": "Go through the 20 digits one by one. Mark each 0, 1 and 2.",
+          "feedback": "Count again how many of the 20 digits in the first sample are 0, 1 or 2."
+        },
+        {
+          "id": "sample-2",
+          "instruction": "Sample 2 is 71492 54185 03551 41392. The digits 0, 1 and 2 mean “has a dog”. Set bar 2 to the number of dogs.",
+          "action": "set",
+          "target": "dogs",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 7
+          },
+          "hint": "Go through the 20 digits one by one. Mark each 0, 1 and 2.",
+          "feedback": "Count again how many of the 20 digits in the second sample are 0, 1 or 2."
+        },
+        {
+          "id": "sample-3",
+          "instruction": "Sample 3 is 74484 31972 25739 27848. The digits 0, 1 and 2 mean “has a dog”. Set bar 3 to the number of dogs.",
+          "action": "set",
+          "target": "dogs",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 4
+          },
+          "hint": "Go through the 20 digits one by one. Mark each 0, 1 and 2.",
+          "feedback": "Count again how many of the 20 digits in the third sample are 0, 1 or 2."
+        },
+        {
+          "id": "sample-4",
+          "instruction": "Sample 4 is 38312 45836 34617 55429. The digits 0, 1 and 2 mean “has a dog”. Set bar 4 to the number of dogs.",
+          "action": "set",
+          "target": "dogs",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 4
+          },
+          "hint": "Go through the 20 digits one by one. Mark each 0, 1 and 2.",
+          "feedback": "Count again how many of the 20 digits in the fourth sample are 0, 1 or 2."
+        },
+        {
+          "id": "sample-5",
+          "instruction": "Sample 5 is 65350 07577 10156 68798. The digits 0, 1 and 2 mean “has a dog”. Set bar 5 to the number of dogs.",
+          "action": "set",
+          "target": "dogs",
+          "check": {
+            "type": "equals",
+            "property": "bar-5",
+            "value": 5
+          },
+          "hint": "Go through the 20 digits one by one. Mark each 0, 1 and 2.",
+          "feedback": "Count again how many of the 20 digits in the fifth sample are 0, 1 or 2."
+        }
+      ]
+    },
+    {
+      "id": "vary",
+      "title": "How much do they vary?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "spread",
+          "instruction": "Show the greatest number of dogs in a sample minus the least on the line “Difference”.",
+          "action": "set",
+          "target": "apart",
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 5
+          },
+          "hint": "Look at your tallest and your lowest bar.",
+          "feedback": "Take the lowest of the five bars away from the tallest one."
+        }
+      ]
+    },
+    {
+      "id": "settle",
+      "title": "Add them up",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "after-one",
+          "instruction": "What percent of the 20 households in sample 1 have a dog? Show it with bar 1 of “Percent so far”.",
+          "action": "set",
+          "target": "percent",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 45
+          },
+          "hint": "One household of 20 is 5 percent.",
+          "feedback": "Divide the dogs in sample 1 by 20. As a percent, each household counts 5."
+        },
+        {
+          "id": "after-two",
+          "instruction": "Take samples 1 and 2 together. What percent of these 40 households have a dog? Show it with bar 2.",
+          "action": "set",
+          "target": "percent",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 40
+          },
+          "hint": "Add the dogs of both samples. Then divide by 40.",
+          "feedback": "Add the first two bars of your first chart, and divide by 40. One household of 40 is 2.5 percent."
+        },
+        {
+          "id": "after-five",
+          "instruction": "Take all five samples together. What percent of the 100 households have a dog? Show it with bar 3.",
+          "action": "set",
+          "target": "percent",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 29
+          },
+          "hint": "With 100 households, each one is 1 percent.",
+          "feedback": "Add all five bars of your first chart. There are 100 households, so the sum is the percent."
+        }
+      ]
+    },
+    {
+      "id": "say",
+      "title": "What do you say?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-estimate",
+          "instruction": "The town has 2,000 households. Lay the best card on the chart “Estimate”.",
+          "action": "place",
+          "target": "about",
+          "to": "estimate",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The samples vary. Does that make them useless? Does it allow an exact number?",
+          "feedback": "About 30 percent of the households in all samples have a dog. Each sample gives another number, so the estimate is close, but not exact."
+        }
+      ]
+    }
+  ]
+}

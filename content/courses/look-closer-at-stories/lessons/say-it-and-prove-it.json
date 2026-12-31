@@ -5,7 +5,7 @@
   "summary": "Answer a question about a story, and show the words that prove it.",
   "skills": ["ela.literature.quote-evidence"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 11,
   "place": {
     "bay": "desk"
   },
@@ -155,6 +155,42 @@
           "difficulty": -0.1
         }
       ]
+    },
+    {
+      "id": "try-exact",
+      "type": "check",
+      "title": "Copy it exactly",
+      "item": {
+        "id": "exact-boat",
+        "type": "choice",
+        "skills": ["ela.literature.quote-evidence"],
+        "prompt": "You want to prove that the island needs its ferry. The story says: “There was no bridge.” Which one quotes it **exactly**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Reed Island “had no bridge.”",
+            "feedback": "Is “had” in that line?"
+          },
+          {
+            "id": "b",
+            "text": "“There was no bridge” on Reed Island."
+          },
+          {
+            "id": "c",
+            "text": "“There was not a bridge” on Reed Island.",
+            "feedback": "Compare word by word. One word is new."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Read the line one more time. Point at each word.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Between the quotation marks stand four words, just as in the story.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "why",

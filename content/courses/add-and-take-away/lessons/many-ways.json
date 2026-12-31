@@ -1,0 +1,241 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "many-ways",
+  "title": "Many ways to make it",
+  "summary": "Split a number in two parts. Then find what makes ten.",
+  "skills": ["math.operations.add-sub-10"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-write-3-2",
+        "type": "choice",
+        "skills": ["math.operations.add-sub-10"],
+        "prompt": "Three fish swim. Two more fish come. Which one tells this story?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$3 - 2$",
+            "feedback": "Do the fish come, or go away?"
+          },
+          {
+            "id": "b",
+            "text": "$3 + 2$"
+          },
+          {
+            "id": "c",
+            "text": "$2 - 3$",
+            "feedback": "Do the fish come, or go away?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Do the fish come or go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "More fish come. So it is plus: $3 + 2 = 5$.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Two pockets",
+      "transcript": "You have six stones and two pockets. How can you put them in? Is there more than one way?"
+    },
+    {
+      "id": "six",
+      "type": "image",
+      "title": "Three ways to make 6",
+      "image": {
+        "src": "media/ways-6.svg",
+        "alt": "Three rows with six dots. Row one: one blue and five orange. Row two: two blue and four orange. Row three: three blue and three orange."
+      },
+      "body": "Look: $6 = 1 + 5$. And $6 = 2 + 4$. And $6 = 3 + 3$. The parts change. It is still six.",
+      "sources": ["ccss-koa"]
+    },
+    {
+      "id": "ten",
+      "type": "image",
+      "title": "Fill the ten",
+      "image": {
+        "src": "media/seven-to-ten.svg",
+        "alt": "A frame for ten with seven dots. Three places are empty."
+      },
+      "body": "Here are seven. How many more make ten? Count the empty places: three. So $7 + 3 = 10$.",
+      "sources": ["ccss-koa"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You have 2. How many more make ten?",
+      "work": ["Start at 2 and count up to ten: 3, 4, 5, 6, 7, 8, 9, 10.", "That is eight steps."],
+      "answer": "$2 + 8 = 10$"
+    },
+    {
+      "id": "try-ways",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "other-way-7",
+        "type": "choice",
+        "skills": ["math.operations.add-sub-10"],
+        "prompt": "You know that $7 = 5 + 2$. Which is one more way to make 7?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$4 + 4$",
+            "feedback": "That is 8."
+          },
+          {
+            "id": "b",
+            "text": "$6 + 2$",
+            "feedback": "That is 8, too."
+          },
+          {
+            "id": "c",
+            "text": "$4 + 3$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Move one from the 5 to the 2.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 and 3 make 7. So $7 = 5 + 2$, and $7 = 4 + 3$.",
+        "difficulty": -4.3
+      },
+      "others": [
+        {
+          "id": "other-way-4",
+          "type": "choice",
+          "skills": ["math.operations.add-sub-10"],
+          "prompt": "Which one makes 4?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3 + 1$"
+            },
+            {
+              "id": "b",
+              "text": "$4 + 1$",
+              "feedback": "That is one more than 4."
+            },
+            {
+              "id": "c",
+              "text": "$2 + 1$",
+              "feedback": "That is 3."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Start at 3. Count on one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 and 1 make 4.",
+          "difficulty": -4.8
+        },
+        {
+          "id": "not-a-way-9",
+          "type": "choice",
+          "skills": ["math.operations.add-sub-10"],
+          "prompt": "Three children split 9 cards into two heaps. One child lost a card. Who?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ali: 6 and 3",
+              "feedback": "6 and 3 make 9."
+            },
+            {
+              "id": "b",
+              "text": "Bea: 4 and 4"
+            },
+            {
+              "id": "c",
+              "text": "Cem: 8 and 1",
+              "feedback": "8 and 1 make 9."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Join the two heaps of each child.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 and 4 is just 8. So one card is lost.",
+          "difficulty": -3.8
+        }
+      ]
+    },
+    {
+      "id": "try-ten",
+      "type": "check",
+      "title": "Make ten",
+      "item": {
+        "id": "friends-of-ten",
+        "type": "match",
+        "skills": ["math.operations.add-sub-10"],
+        "prompt": "Which number goes with each one to make ten?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "9 and",
+            "right": "1"
+          },
+          {
+            "id": "p2",
+            "left": "6 and",
+            "right": "4"
+          },
+          {
+            "id": "p3",
+            "left": "3 and",
+            "right": "7"
+          },
+          {
+            "id": "p4",
+            "left": "5 and",
+            "right": "5"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Count up to ten, or draw a frame.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 and 1, 6 and 4, 3 and 7, 5 and 5: each pair makes ten.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You found $6 = 2 + 4$. Is $6 = 4 + 2$ a new way? What do you think?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Put 8 beans in two cups. Write it down with a plus. Find two more ways."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you get fast."
+    }
+  ]
+}

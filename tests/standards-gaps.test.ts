@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, test } from 'vitest'
 import {
+  ADDED_SUBJECTS,
+  FIRST_SUBJECTS,
   outOfCount,
   readHistory,
   countOf,
@@ -193,6 +195,12 @@ describe('the history', () => {
     )
   })
 
+  test('refuses a drop in a subject that joined later', () => {
+    const more = (full: number) => ({ ...line('2026-12-31', 5), added: { computing: { tx: { full } } } })
+    expect(nextHistory(start, more(4))).toHaveLength(2)
+    expect(() => nextHistory([more(4)], more(3))).toThrow(/tx.*--why/)
+  })
+
   test('names the changed courses by itself, when they are the whole reason', () => {
     expect(nextHistory(start, line('2026-12-31', 3, 2), ['x']).at(-1)!.why).toContain('x')
     expect(() => nextHistory(start, line('2026-12-31', 2, 2), ['x'])).toThrow()
@@ -206,7 +214,11 @@ describe('the history', () => {
     for (const state of STATE_CODES) {
       const { subjects }: File = read(join(FOLDER, `gaps/${state}.json`))
       const sums: Record<string, number> = {}
-      for (const { counts } of Object.values(subjects))
+      for (const subject of ADDED_SUBJECTS)
+        expect(lines.at(-1)!.added?.[subject]?.[state], `${state} ${subject}: ${AGAIN}`).toEqual(
+          subjects[subject]?.counts,
+        )
+      for (const counts of FIRST_SUBJECTS.map((subject) => subjects[subject]?.counts ?? {}))
         for (const [status, count] of Object.entries(counts)) sums[status] = (sums[status] ?? 0) + count
       expect(lines.at(-1)!.states[state], `${state}: ${AGAIN}`).toEqual(sums)
     }

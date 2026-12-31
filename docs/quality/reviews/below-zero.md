@@ -1,7 +1,7 @@
 # Review of Below zero
 
 - Verdict: passed
-- Fingerprint: 951e4eaee58c5e51
+- Fingerprint: 305133f2e26937df
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,3 +39,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `ice-station`, thermometers go to an ice cave and a hut. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. After the corrections, the changes were read and the lab was played again.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. In the lab `ice-station`, the column of each thermometer now stands at the temperature on its plate, the numbers on the plates no longer break in the middle, and the goal says to press Check before the number line is used again. The right answers and the checks stayed the same. Every change was read, every loose piece was put on every wrong place in code, and the lab was finished in 3D and in flat view with the keyboard on a desktop. The pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The goal of the lab says to press Check after each answer, because all answers go on one line. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1656](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1656), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. New lesson "An order that helps" and new lab "Between the marks", with new steps in four lessons and new questions in the check. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The lessons, the check and the labs were played with the keyboard in 3D and in flat view, and the new and changed lessons also on a screen 390 pixels wide. The new lab was played in code with wrong cards, in another order and with settings undone. One wrong answer got a clearer wording. No fault is left.

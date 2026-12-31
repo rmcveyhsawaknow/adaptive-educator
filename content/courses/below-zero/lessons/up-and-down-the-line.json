@@ -5,7 +5,7 @@
   "summary": "Add and subtract positive and negative numbers.",
   "skills": ["math.numbers.integer-operations"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -74,11 +74,44 @@
       "body": "A number and its opposite always make zero: 8 + (−8) = 0. You earn \\$8 and you spend \\$8, and you are back where you began."
     },
     {
-      "id": "any-order",
-      "type": "text",
-      "title": "Add in any order",
-      "body": "You can add in any order, and that can save work. For −38 + 17 + 38, start with −38 + 38 = 0. Then only 17 is left. With a subtraction, first write it as adding the opposite: 9 − 14 + 5 = 9 + (−14) + 5 = 14 + (−14) = 0.",
-      "sources": ["im-subtract"]
+      "id": "try-zero",
+      "type": "check",
+      "title": "Is it zero?",
+      "item": {
+        "id": "which-zero",
+        "type": "multi",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "In which stories do the two changes make 0 together? Pick every right one.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The water rises by 2.5 cm. Then it falls by 2.5 cm."
+          },
+          {
+            "id": "b",
+            "text": "A diver goes down 6 meters. Then the diver goes down 6 meters more.",
+            "feedback": "Both changes go the same way: −6 + (−6) = −12."
+          },
+          {
+            "id": "c",
+            "text": "You owe a friend \\$7. Then you earn \\$7 and pay it back."
+          },
+          {
+            "id": "d",
+            "text": "It gets 4 degrees colder. Then it gets 3 degrees warmer.",
+            "feedback": "−4 + 3 = −1. It is still 1 degree colder."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Write each change with its sign. Are the two numbers opposites?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2.5 + (−2.5) = 0 and −7 + 7 = 0. The two changes are opposites: equally large, and in opposite directions.",
+        "difficulty": 0.7
+      }
     },
     {
       "id": "worked-cold",
@@ -183,6 +216,39 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-add-negative",
+      "type": "check",
+      "item": {
+        "id": "steps-left",
+        "type": "numeric",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "Start at 4 on the number line and add −11. Where do you land?",
+        "answer": -7,
+        "mistakes": [
+          {
+            "answer": 7,
+            "feedback": "The distance from zero is right. On which side of it are you?"
+          },
+          {
+            "answer": 15,
+            "feedback": "You went to the right. To add a negative number, go to the left."
+          },
+          {
+            "answer": -15,
+            "feedback": "You started at −4. Start at 4."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which way do you go when you add a negative number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 + (−11): go 11 steps to the left. After 4 steps you are at zero. 7 steps are left, so you land on −7.",
+        "difficulty": 0.8
+      }
     },
     {
       "id": "worked",

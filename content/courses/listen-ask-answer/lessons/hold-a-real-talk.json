@@ -1,0 +1,184 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "hold-a-real-talk",
+  "title": "Hold a real talk",
+  "summary": "You prepare, talk with at least one person about a question, and sum it up.",
+  "skills": ["ela.speaking.build-on-others"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Now for real",
+      "body": "You have chosen what others could say. Now it is your turn to speak."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Your question",
+      "body": "Choose one:\n\n- Should children choose what is for dinner once a week?\n\n- Is it better to have a cat or a dog?\n\n- Should there be homework on Fridays?\n\nBefore you talk, find **two facts**. Read about it, or count something at home. Write them down."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How can you get ready for “a cat or a dog”?",
+      "work": [
+        "Read: how often must each one go out?",
+        "Write down: “A dog has to go out several times a day.”",
+        "Think: “I am for a cat, since nobody is home at noon.”",
+        "Write a question: “Who would feed it when we are away?”"
+      ],
+      "answer": "Two facts, what you think, and one question. Now you can begin."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "talk-plan",
+        "type": "order",
+        "skills": ["ela.speaking.build-on-others"],
+        "prompt": "What comes first? Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Read about the question and take notes."
+          },
+          {
+            "id": "b",
+            "text": "Agree on the rules for the talk."
+          },
+          {
+            "id": "c",
+            "text": "Talk, listen, ask and answer."
+          },
+          {
+            "id": "d",
+            "text": "Say what you all agreed on."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What can you do before the others come?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You prepare alone, then you agree on rules, then you talk, and at the end you look back.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "plan-rule",
+          "type": "choice",
+          "skills": ["ela.speaking.build-on-others"],
+          "prompt": "Which rule helps two people to talk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Speak as loudly as you can.",
+              "feedback": "Would you like to listen to that?"
+            },
+            {
+              "id": "b",
+              "text": "Let the other one finish."
+            },
+            {
+              "id": "c",
+              "text": "Do not ask anything.",
+              "feedback": "How would you learn more?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would you like the other one to do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So each one can say all of it.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "plan-stuck",
+          "type": "choice",
+          "skills": ["ela.speaking.build-on-others"],
+          "prompt": "You are asked something, and you do not know the answer. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing at all, and look at the table",
+              "feedback": "Then the other one does not know what is wrong."
+            },
+            {
+              "id": "b",
+              "text": "Something that you make up on the spot",
+              "feedback": "Then the other one learns something that is not true."
+            },
+            {
+              "id": "c",
+              "text": "“I do not know. Where could we look?”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would you like to hear?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "That is honest, and it keeps the talk going.",
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": "talk-for-real",
+      "title": "Talk with your helper",
+      "type": "helper",
+      "skills": ["ela.speaking.build-on-others"],
+      "difficulty": -0.4,
+      "body": "Your helper takes part in the talk. If you can, bring in one or two more people.\n\n1. Agree on two rules and on who watches the clock.\n2. Talk about your question for about five minutes.\n3. Use your two facts from your notes.\n4. Pick up something that someone else has said, and add to it or say why you see it differently.\n5. Ask at least one question. Your helper asks you one, too. Answer it.\n6. At the end, say the key ideas of **all** of you. Then say what you think now, and why.",
+      "minutes": 10,
+      "things": ["your notes with two facts", "a clock"],
+      "lookFor": [
+        {
+          "id": "came-ready",
+          "text": "Brought notes with two facts, and used at least one in the talk",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "kept-rules",
+          "text": "Kept the two rules, and let others finish",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "linked",
+          "text": "Linked to something that someone else had said",
+          "back": "worked"
+        },
+        {
+          "id": "asked-answered",
+          "text": "Asked a question, and answered the one that the helper asked",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "key-ideas",
+          "text": "Said at the end what the others think, and not only their own idea",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "own-view",
+          "text": "Said what they think now, and gave a reason",
+          "back": "worked",
+          "must": true
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}

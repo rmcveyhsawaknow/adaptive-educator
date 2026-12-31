@@ -549,6 +549,9 @@ A `graph-board` is a sheet with two axes. What the learner can move on it comes 
 | `points`: 0 to 4                                    | Points A to D. `x1` and `y1`, `x2` and `y2`, and so on                                                                                                                                                                      |
 | `join`: 1                                           | With 2 points, a line through both. It gives `join-slope`, `join-start`, which is its height at 0, and `length`, the distance from A to B                                                                                   |
 | `join`: 2                                           | With 3 or 4 points, a shape. It gives `area` and `perimeter`. When two sides cross, `area` is `none` and no check on it passes                                                                                              |
+| `join`: 3                                           | With 2 points, a ray from A through B and on to the edge of the grid, with an arrow. It gives `join-slope` and `join-start`                                                                                                 |
+| `join`: 4                                           | With 2 points, a line segment from A to B. It gives `join-slope`, `join-start` and `length`                                                                                                                                 |
+| `join-2`: 1, 3 or 4                                 | With 4 points, the same for C and D, also beside a `join` of A and B. It gives `join-slope-2` and `join-start-2`, and `length-2` unless it is a ray                                                                                                |
 | `lines`: 1 or 2                                     | `slope` and `start`, and `slope-2` and `start-2`. Two lines give `cross-x` and `cross-y`. `slope-step` is 0.5 unless set. Slopes go from -10 to 10, and further when the axes need it, such as 0 to 600 miles over 10 hours |
 | `curve`: 1                                          | A parabola: `vertex-x`, `vertex-y` and `stretch`, from -5 to 5. `stretch-step` is 0.25 unless set                                                                                                                           |
 | `curve`: 2                                          | Growth or decay: `first`, the height at 0, and `factor`, which it is multiplied by for each 1 across, up to 4. `factor-step` is 0.1 unless set. Growth of 5% needs 0.05. Count years from 0, not from 1900                  |
@@ -574,8 +577,39 @@ Any setting can start somewhere else with `start-` and its name, such as `start-
 - To fit a line to data, check a range on `slope`, then on `start`. The page says how many dots are above and below.
 - The learner reads where two lines cross, as others see it. Ask for the lines, or for what the crossing means.
 - Name the graph after what it shows. The axes have no names of their own, so say in the instruction what goes across and what goes up.
+- For a ray that points one way, check the points. Two points on an upright ray have the same number across, and `join-slope` is `none` there. The page says which way the ray goes, such as "straight up", and not that it is perpendicular to anything.
 
 A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` for the highest number and `step`. The learner sets `bar-1`, `bar-2` and so on. It gives `total` and `mean`. The bars have numbers, so say in the instruction what each one is.
+
+### Draw an angle
+
+A `protractor-board` is a sheet with a protractor on a corner point. A green ray lies on a zero of the protractor and stays there. The learner turns the red ray by single degrees and reads the scale. A step asks for `angle`, the size of the angle between the rays, from 0 to 180.
+
+| `values`      | What it does                                                                    |
+| ------------- | ------------------------------------------------------------------------------- |
+| `opens-left`  | 1 when the green ray points to the left. Then the outer scale counts            |
+| `start-angle` | The angle at the start, 90 unless set. Choose one that is not right for the step |
+
+```json
+"materials": [
+  { "id": "protractor", "name": "Protractor", "equipment": "protractor-board", "values": { "opens-left": 1 } }
+]
+```
+
+```json
+{
+  "id": "draw-48",
+  "instruction": "The green ray points to the left. Turn the red ray, so that the angle is 48 degrees.",
+  "action": "set",
+  "target": "protractor",
+  "check": { "type": "range", "property": "angle", "min": 47, "max": 49 },
+  "feedback": "Start at the 0 where the green ray lies, and count up on that scale."
+}
+```
+
+- The board never says how large the angle is, not even at a close look. The learner reads where the red ray crosses both scales, such as "8 marks past 40 on the inner scale, 2 marks past 130 on the outer scale". Which scale counts is for them to find out. Tell the size in the step that comes after.
+- With the green ray on the right, the inner scale counts. For practice with both scales, set out two boards, one for each side.
+- A range of one or two degrees on each side is fair, because the marks are close. A round picture in a corner of the sheet shows them larger.
 
 ### Pictures, letters and words
 
@@ -821,7 +855,7 @@ Counters come from one pile, so a learner can take one from a box that was right
 }
 ```
 
-- **A drawing or a row of cards stays by itself.** What a step sets on a `bar-chart`, `graph-board`, `tile-grid`, `grid-board`, `row`, `timeline` or `gallery-wall` has to be right at the end without `stays`, because the learner can change a bar by mistake while working on the next one. When a later step sets the same thing again, only the last one stays, and on a row any later step lays a new one. A step that asks for something worked out from several settings, such as an `area`, does not stay when a later step sets one of them, and the other way around. Say `"stays": false` when the learner may change it afterwards, such as a bar that shows a trial.
+- **A drawing or a row of cards stays by itself.** What a step sets on a `bar-chart`, `graph-board`, `protractor-board`, `tile-grid`, `grid-board`, `row`, `timeline` or `gallery-wall` has to be right at the end without `stays`, because the learner can change a bar by mistake while working on the next one. When a later step sets the same thing again, only the last one stays, and on a row any later step lays a new one. A step that asks for something worked out from several settings, such as an `area`, does not stay when a later step sets one of them, and the other way around. Say `"stays": false` when the learner may change it afterwards, such as a bar that shows a trial.
 - Number lines, study models and dials do not stay by themselves. They mostly answer one question, and then the next.
 - Use it when the same pieces go to several places, when more pieces could be added after the step was done, or when a card says that its number is right (`matches`).
 - When something is put on a thing that was right and is not any more, the learner reads it at once. This is no wrong try. What was taken away is told at the end, because the learner may be on the way with it.

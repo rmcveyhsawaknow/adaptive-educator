@@ -1,8 +1,8 @@
 # Review of Listen, ask, answer
 
 - Verdict: passed
-- Fingerprint: ad9fdc667dba667a
-- Reviewed: 2026-12-30
+- Fingerprint: 7d3af72db76e2053
+- Reviewed: 2026-12-31
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -36,3 +36,4 @@ Nothing had to be fixed before release.
 - 2026-12-29, [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). The sample answers no longer add a reason that the talk did not give, and the talk says “almost all” wild tuatara. Three cards of the lab have clearer names. The lab was played to 100% in 3D and in flat view, and the lessons in flat view.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `a-show-for-radio-kea`, cards and things go to a magnifying glass and a radio studio. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. In the lab, "Show me where" no longer gives away three cards. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: five lessons, on using facts in a talk, points and reasons, charts, giving a talk and holding a real talk, the last two with a helper, and two pictures. Taught, practiced by every learner and tested: SL.3.1, 4.1, 5.1 (.a), SL.3.2, 4.2, 5.2, SL.3.3, 5.3, SL.4.5, 5.5, SL.3.6, 4.6, 5.6. The review asked that picking up what someone else has said is asked of the learner, because the helper ticks it. The review also asked for wrong options that are as long as the right one. In the lessons with a helper, everything that the helper ticks is asked of the learner. No grown-up has tried them with a child yet. Every new and changed step was read and answered, and new sources and pictures were opened. The changed lessons and the test were played in flat view with the keyboard on a desktop, the new lessons in 3D, too. Can wait: some lessons take 13 to 15 minutes.

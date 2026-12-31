@@ -1,7 +1,7 @@
 # Review of A closer look at stories
 
 - Verdict: passed
-- Fingerprint: 9d710ce3886d1ba1
+- Fingerprint: 5f17447b19aaeac9
 - Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ The first version let the lab end while a wrong line was still marked. That is f
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. The summary of the last unit no longer promises charts, as the lab has none. The change was read. The lab did not change.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Commas and periods stand inside the quotation marks. In the lab, card 2 no longer tells what the picture of the tortoise shows. Each card was put on every wrong place in code. The learner says a line fast and slowly, and the film question has an answer. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. Three closing marks in a sample answer. The lesson was played in 3D and in flat view with the keyboard on a desktop.
+- 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: the lesson “Part by part”, and questions on two stories with one hero, on plays, poems and tellers. Taught, practiced by every learner and tested: RL.5.1, RL.3.2, RL.5.2, RL.4.4, RL.3.5, RL.4.5, RL.3.6, RL.4.6, RL.3.9. The review asked for wrong options that are as long as the right one. Every new and changed step was read and answered, and new sources and pictures were opened. The changed lessons and the test were played in flat view with the keyboard on a desktop, the new lessons in 3D, too. Can wait: one reply on the poem “The Tooth” says “both” of three stanzas.

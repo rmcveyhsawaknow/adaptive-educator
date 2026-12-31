@@ -1,8 +1,8 @@
 # Review of Crack a new word
 
 - Verdict: passed
-- Fingerprint: fb763698009376db
-- Reviewed: 2026-12-30
+- Fingerprint: 0fed36313044f31f
+- Reviewed: 2026-12-31
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -36,3 +36,4 @@ Nothing had to be fixed before release.
 - 2026-12-29, [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). All tasks of the lab can be done in any order, so a right card is no longer refused. The lab was played to 100% in 3D and in flat view. The text on “able” and the spelling “unlosable” are right.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `your-word-book`, words go on three trains and to a jar. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. In the lab, the word to build is "unbreakable", in three parts. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: six lessons, on splitting words, Latin roots, dictionaries and other helpers, words that point, metaphors and sayings, and reading words aloud to a helper. Taught, practiced by every learner and tested: RF.4.3 (.a), RF.5.3 (.a), L.3.4.c, L.5.4.b, L.3.4.d, L.5.4.c, L.3.5.b, L.3.6, L.4.6, L.5.6, L.5.5.a, L.5.5.b. The review asked that the helper’s point on saying the parts of a hard word is asked of the learner. In the lessons with a helper, everything that the helper ticks is asked of the learner. No grown-up has tried them with a child yet. Every new and changed step was read and answered, and new sources and pictures were opened. The changed lessons and the test were played in flat view with the keyboard on a desktop, the new lessons in 3D, too. Can wait: “Do one thing at a time” is only close to the meaning of its saying.

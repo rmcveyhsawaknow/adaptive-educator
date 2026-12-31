@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "read-with-ease-check",
-  "minutes": 22,
+  "minutes": 32,
   "title": "Show what you can do",
-  "summary": "Seventeen questions on long words, long sentences and word parts, and on how to read aloud.",
+  "summary": "Twenty-five questions on long words, long sentences and word parts, and on how to read aloud.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -199,6 +199,99 @@
       "difficulty": -0.6
     },
     {
+      "id": "check-suffixes",
+      "type": "match",
+      "skills": ["ela.foundations.multisyllable"],
+      "prompt": "What does the **ending** tell you? Match.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "pain**less**",
+          "right": "without pain"
+        },
+        {
+          "id": "b",
+          "left": "color**ful**",
+          "right": "full of color"
+        },
+        {
+          "id": "c",
+          "left": "fold**able**",
+          "right": "can be folded"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look only at the ending.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*-less* is without, *-ful* is full of, and *-able* is can be.",
+      "difficulty": -0.9
+    },
+    {
+      "id": "check-odd-vowel",
+      "type": "choice",
+      "skills": ["ela.foundations.multisyllable"],
+      "prompt": "Which two words **rhyme**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "does, fuzz"
+        },
+        {
+          "id": "b",
+          "text": "paid, said",
+          "feedback": "They end in the same letters, but they do not sound alike."
+        },
+        {
+          "id": "c",
+          "text": "heart, near",
+          "feedback": "Say them out loud."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Say each pair out loud.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Does” is an odd word. It sounds like “duz.”",
+      "difficulty": -0.9
+    },
+    {
+      "id": "check-odd-friend",
+      "type": "choice",
+      "skills": ["ela.foundations.multisyllable"],
+      "prompt": "Which word sounds as if you would write it **frend**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "fiend",
+          "feedback": "That one sounds like “feend.”"
+        },
+        {
+          "id": "b",
+          "text": "find",
+          "feedback": "That one has the vowel of “kind.”"
+        },
+        {
+          "id": "c",
+          "text": "friend"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Think of someone you like.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You do not hear the “i” in *friend*.",
+      "difficulty": -1.0
+    },
+    {
       "id": "check-groups",
       "type": "choice",
       "skills": ["ela.foundations.fluency"],
@@ -338,6 +431,37 @@
       "difficulty": -0.8
     },
     {
+      "id": "check-purpose",
+      "type": "choice",
+      "skills": ["ela.foundations.fluency"],
+      "prompt": "“**Pancakes.** Mix the flour and the milk. Let it rest for ten minutes. Then add the eggs. Cook each side in a pan until it is brown.”\n\nYou read this because you want to **make** pancakes. How do you read it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fast, only to see how it ends",
+          "feedback": "Then you may forget a step."
+        },
+        {
+          "id": "b",
+          "text": "Slowly, one step at a time"
+        },
+        {
+          "id": "c",
+          "text": "Only the first line, to see what it is about",
+          "feedback": "You need all the steps."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you need when you cook?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You want to do it, so you need each step.",
+      "difficulty": -1.1
+    },
+    {
       "id": "check-leave-out",
       "type": "choice",
       "skills": ["ela.foundations.fluency-grade-5"],
@@ -444,6 +568,68 @@
       ],
       "explanation": "“Only when” tells you what had to be done first: the lanterns. After that he sat down.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-fix-hard",
+      "type": "choice",
+      "skills": ["ela.foundations.fluency-grade-5"],
+      "prompt": "Omar reads: “The judge, known for her patience, listened to both sides before she gave her *vertical*.” What should he do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read on, since the word is a real one.",
+          "feedback": "It is a real word. But does it fit?"
+        },
+        {
+          "id": "b",
+          "text": "Leave the word out.",
+          "feedback": "Then he does not know what the judge gave."
+        },
+        {
+          "id": "c",
+          "text": "Look at the word again. It must be *verdict*."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a judge give at the end?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A judge listens and then decides: she gives a verdict. “Vertical” means straight up.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-whole-text",
+      "type": "choice",
+      "skills": ["ela.foundations.fluency-grade-5"],
+      "prompt": "“The library had one window, and in front of it stood a plum tree. Every few years, someone from the town would say that the tree took away the light. And every few years, Ms. Petrov, who had run the library since she was young, would hand that person a bowl of plums and wait.\n\nThe tree is still there.”\n\nYou read this to find out how Ms. Petrov saved the tree. What did she do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She wrote letters to the town.",
+          "feedback": "Does the text tell of a letter?"
+        },
+        {
+          "id": "b",
+          "text": "She let people taste the plums."
+        },
+        {
+          "id": "c",
+          "text": "She moved the tree away from the window.",
+          "feedback": "“The tree is still there.”"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does she hand to them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She did not argue. She gave them plums, and then nobody wanted to cut the tree.",
+      "difficulty": 0.3
     },
     {
       "id": "check-misread",
@@ -621,6 +807,68 @@
       ],
       "explanation": "You can carry a portable radio. Trucks that transport apples carry them to another place.",
       "difficulty": 0
+    },
+    {
+      "id": "check-say-word",
+      "type": "choice",
+      "skills": ["ela.vocabulary.word-parts"],
+      "prompt": "A dictionary shows: *chef* (SHEF), noun: the head cook. How do you say the word?",
+      "options": [
+        {
+          "id": "a",
+          "text": "with “sh,” as in *ship*"
+        },
+        {
+          "id": "b",
+          "text": "with “ch,” as in *chair*",
+          "feedback": "Look at the brackets."
+        },
+        {
+          "id": "c",
+          "text": "with “k,” as in *chorus*",
+          "feedback": "Look at the brackets."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Read what is in the brackets.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "(SHEF) shows the sounds.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-online",
+      "type": "choice",
+      "skills": ["ela.vocabulary.word-parts"],
+      "prompt": "You read a book about the sea. You want to know what *swell* means **in this book**, and how to say it. What is the best plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Look in a thesaurus, and then guess how to say it.",
+          "feedback": "A thesaurus gives words that mean the same."
+        },
+        {
+          "id": "b",
+          "text": "Read the title of the book again.",
+          "feedback": "It does not explain the word."
+        },
+        {
+          "id": "c",
+          "text": "Look in the glossary, and then type the word into an online dictionary."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Two questions, two helpers.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The glossary gives the meaning for this book. The online dictionary lets you hear the word.",
+      "difficulty": -0.4
     }
   ]
 }

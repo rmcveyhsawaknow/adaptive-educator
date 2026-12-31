@@ -5,7 +5,7 @@
   "summary": "Solve two equations at the same time with a graph.",
   "skills": ["math.algebra.systems"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -75,6 +75,16 @@
         "alt": "Two lines side by side with the same slope. They never meet."
       },
       "body": "These two lines have the same slope and different starts. They never meet, so there is no solution. If both equations describe the *same* line, every point on it is a solution. In all other cases, there is exactly one."
+    },
+    {
+      "id": "between",
+      "type": "image",
+      "title": "Between the lines of the grid",
+      "image": {
+        "src": "media/near-cross.svg",
+        "alt": "Two lines on a grid. They cross between 1 and 2 across, and between 3 and 4 up."
+      },
+      "body": "These are $y = 2x + 1$ and $y = -x + 5$. They do not cross on a corner of the grid. So *estimate*: about 1.3 across and 3.7 up. Is that exact? Test it in both: 2 × 1.3 + 1 = 3.6, and −1.3 + 5 = 3.7. Almost the same, but not quite. It is a good estimate. For the exact answer, you need the next lesson."
     },
     {
       "id": "worked",
@@ -218,6 +228,41 @@
         ],
         "explanation": "The lines cross 1 to the left of zero, on the x-axis.",
         "difficulty": 1.2
+      }
+    },
+    {
+      "id": "try-near",
+      "type": "check",
+      "title": "Estimate it",
+      "item": {
+        "id": "estimate-cross",
+        "type": "numeric",
+        "skills": ["math.algebra.systems"],
+        "prompt": "These are the lines $y = 0.5x + 1$ and $y = -x + 5$. Estimate the solution. About how much is x? Type a decimal with one digit after the point.",
+        "image": {
+          "src": "media/try-near.svg",
+          "alt": "Two lines on a grid, one rising and one falling. They cross between 2 and 3 across, and between 2 and 3 up."
+        },
+        "answer": 2.7,
+        "mistakes": [
+          {
+            "answer": 2.3,
+            "feedback": "That is about the height, y. Read across for x."
+          },
+          {
+            "answer": 3.3,
+            "feedback": "Look again: the crossing is to the left of 3."
+          }
+        ],
+        "tolerance": 0.25,
+        "hints": [
+          {
+            "text": "Between which two numbers across is the crossing? Is it nearer to one of them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lines cross a little to the left of 3, at about 2.7, and about 2.3 up. Test it: 0.5 × 2.7 + 1 = 2.35, and −2.7 + 5 = 2.3. That is very close.",
+        "difficulty": 1.3
       }
     },
     {

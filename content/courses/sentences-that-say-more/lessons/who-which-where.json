@@ -5,7 +5,7 @@
   "summary": "Add a part that tells which person, thing or place you mean.",
   "skills": ["ela.language.tell-more"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "place": {
     "bay": "desk"
   },
@@ -152,6 +152,83 @@
           "difficulty": -0.1
         }
       ]
+    },
+    {
+      "id": "try-gaps",
+      "type": "check",
+      "title": "Four gaps",
+      "item": {
+        "id": "lighthouse-gaps",
+        "type": "match",
+        "skills": ["ela.language.tell-more"],
+        "prompt": "Fill the gaps. Match each part with the word that fits.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“the friend ___ I called last night”",
+            "right": "whom"
+          },
+          {
+            "id": "b",
+            "left": "“the ladder, ___ was made of rope”",
+            "right": "which"
+          },
+          {
+            "id": "c",
+            "left": "“the summer ___ we met”",
+            "right": "when"
+          },
+          {
+            "id": "d",
+            "left": "“the reason ___ she laughed”",
+            "right": "why"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it a person, a thing, a time or a reason?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "I called *him*, so: *whom*. A ladder is a thing: *which*. A summer is a time: *when*. A reason goes with *why*.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "try-who-whom",
+      "type": "check",
+      "title": "Who or whom?",
+      "item": {
+        "id": "who-or-whom",
+        "type": "choice",
+        "skills": ["ela.language.tell-more"],
+        "prompt": "“The keeper ___ lit the lamp was my uncle. The keeper ___ we met was his friend.” Which two words fit?",
+        "options": [
+          {
+            "id": "a",
+            "text": "whom, who",
+            "feedback": "Who did something in the first sentence? Try “he” and “him.”"
+          },
+          {
+            "id": "b",
+            "text": "which, that",
+            "feedback": "A keeper is a person."
+          },
+          {
+            "id": "c",
+            "text": "who, whom"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Try “he” or “him” in its place.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*He* lit the lamp: *who*. We met *him*: *whom*.",
+        "difficulty": -0.2
+      }
     },
     {
       "id": "why",

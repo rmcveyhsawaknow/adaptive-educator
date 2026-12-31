@@ -5,7 +5,7 @@
   "summary": "Multiply and divide with negative numbers.",
   "skills": ["math.numbers.integer-operations"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -75,10 +75,80 @@
       "sources": ["im-signs", "im-divide"]
     },
     {
-      "id": "group",
-      "type": "text",
-      "title": "Multiply in any order",
-      "body": "You can multiply in any order, too. For −4 × 7 × (−25), start with −4 × (−25) = 100. Then 100 × 7 = 700."
+      "id": "try-places",
+      "type": "check",
+      "title": "Where can the minus sign go?",
+      "item": {
+        "id": "minus-places",
+        "type": "multi",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "Which of these are equal to −$\\frac{5}{8}$? Pick every right one.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{5}{−8}$"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{−5}{−8}$",
+            "feedback": "Both numbers are negative, so the answer is positive."
+          },
+          {
+            "id": "c",
+            "text": "−$\\frac{8}{5}$",
+            "feedback": "The sign is right, but the two numbers have changed places."
+          },
+          {
+            "id": "d",
+            "text": "$\\frac{−5}{8}$"
+          }
+        ],
+        "answers": ["a", "d"],
+        "hints": [
+          {
+            "text": "Read each fraction as a division. What sign does the answer have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One minus sign makes the fraction negative, above, below or in front. With one above *and* one below, it is positive.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "try-by-zero",
+      "type": "check",
+      "title": "Divide by zero?",
+      "item": {
+        "id": "by-zero",
+        "type": "choice",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "Someone types −8 ÷ 0, and the calculator shows an error. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because −8 is negative.",
+            "feedback": "−8 ÷ 2 works well. What about the 0?"
+          },
+          {
+            "id": "b",
+            "text": "Because no number times 0 gives −8."
+          },
+          {
+            "id": "c",
+            "text": "Because the answer is 0, and that is nothing.",
+            "feedback": "Check it: 0 × 0 is 0, and not −8."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Turn the division into a multiplication: What times 0 gives −8?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A division asks: What times 0 gives −8? But everything times 0 is 0. So there is no answer. The other way around is fine: 0 ÷ (−8) = 0, because −8 × 0 = 0.",
+        "difficulty": 0.9
+      }
     },
     {
       "id": "worked",
@@ -215,7 +285,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: “Fractions, decimals and signs”. You put it all together."
+      "body": "Next: “An order that helps”. With the right order, some long calculations take a few seconds."
     }
   ]
 }

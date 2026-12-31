@@ -1,0 +1,295 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "shapes-in-a-room",
+  "title": "Shapes in a room",
+  "summary": "Name the shapes of real things, and say where they are.",
+  "skills": ["math.geometry.where-and-why"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-lamp-bed",
+        "type": "choice",
+        "skills": ["math.geometry.where-and-why"],
+        "prompt": "A hat is on the shelf. Your shoes are under the shelf. What is above the shoes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the shelf"
+          },
+          {
+            "id": "b",
+            "text": "the floor",
+            "feedback": "The floor is below the shoes."
+          },
+          {
+            "id": "c",
+            "text": "the socks",
+            "feedback": "You wear socks in your shoes. What is over them?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look up from the shoes.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The shelf is above the shoes.",
+        "difficulty": -3.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Look around you",
+      "transcript": "Stop! Look around. Do you see a circle? Do you see a cube? The things in a room are full of shapes."
+    },
+    {
+      "id": "room",
+      "type": "image",
+      "title": "What shape is it?",
+      "image": {
+        "src": "media/shapes-room.svg",
+        "alt": "A room. A ball lies at the tall door. A round clock is over a table. A block and a can stand side by side on it. The window has 4 sides, all the same."
+      },
+      "body": "The door is a rectangle. The clock is a circle. The block is a cube, and the can is a cylinder. The window is a square.",
+      "sources": ["ccss-kg"]
+    },
+    {
+      "id": "where",
+      "type": "image",
+      "title": "Where is it?",
+      "image": {
+        "src": "media/shapes-room.svg",
+        "alt": "A room. A ball lies at the tall door. A round clock is over a table. A block and a can stand side by side on it. The window has 4 sides, all the same."
+      },
+      "body": "Now say where. The clock is above the table. The can is next to the block. The ball is in front of the door. So the door is behind the ball.",
+      "sources": ["ccss-kg"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You look for a sphere. Where is it?",
+      "work": ["A sphere is round on all sides, like a ball.", "I see one at the door."],
+      "answer": "The sphere is in front of the door."
+    },
+    {
+      "id": "try-name",
+      "type": "check",
+      "title": "Name it",
+      "item": {
+        "id": "name-real-shapes",
+        "type": "match",
+        "skills": ["math.geometry.where-and-why"],
+        "prompt": "What shape does each thing have?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a door",
+            "right": "rectangle"
+          },
+          {
+            "id": "p2",
+            "left": "a dice cube",
+            "right": "cube"
+          },
+          {
+            "id": "p3",
+            "left": "a coin",
+            "right": "circle"
+          },
+          {
+            "id": "p4",
+            "left": "a ball",
+            "right": "sphere"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which ones are flat? Which ones are solid?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A ball is round on all sides: a sphere. A coin is flat and round: we call it a circle.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "name-the-window",
+          "type": "choice",
+          "skills": ["math.geometry.where-and-why"],
+          "prompt": "What shape is the window?",
+          "image": {
+            "src": "media/shapes-room.svg",
+            "alt": "A room. A ball lies at the tall door. A round clock is over a table. A block and a can stand side by side on it. The window has 4 sides, all the same."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "a circle",
+              "feedback": "A circle is round."
+            },
+            {
+              "id": "b",
+              "text": "a triangle",
+              "feedback": "A triangle has 3 sides."
+            },
+            {
+              "id": "c",
+              "text": "a square"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Count the sides.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has 4 sides that are the same: a square.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "name-by-place",
+          "type": "choice",
+          "skills": ["math.geometry.where-and-why"],
+          "prompt": "Find the thing that is next to the block. What shape does it have?",
+          "image": {
+            "src": "media/shapes-room.svg",
+            "alt": "A room. A ball lies at the tall door. A round clock is over a table. A block and a can stand side by side on it. The window has 4 sides, all the same."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "a cube",
+              "feedback": "That is the block. What is at its side?"
+            },
+            {
+              "id": "b",
+              "text": "a cylinder"
+            },
+            {
+              "id": "c",
+              "text": "a circle",
+              "feedback": "That is the clock. It is above the table."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look on the table.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The can is next to the block. A can is a cylinder.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-front",
+      "type": "check",
+      "title": "In front of",
+      "item": {
+        "id": "front-of-house",
+        "type": "choice",
+        "skills": ["math.geometry.where-and-why"],
+        "prompt": "Look at the house. Which shape is in front of it?",
+        "image": {
+          "src": "media/shapes-garden.svg",
+          "alt": "A house with a roof. A blue cube hides a part of its wall. A blue can stands at the side of the house. A tree is on the other side."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "a cube"
+          },
+          {
+            "id": "b",
+            "text": "a triangle",
+            "feedback": "That is the roof. It is above the door."
+          },
+          {
+            "id": "c",
+            "text": "a cylinder",
+            "feedback": "That one is next to the house."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What hides a part of the house?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The blue cube is in front of the house. It hides a part of the wall.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "try-next-to",
+      "type": "check",
+      "title": "Next to",
+      "item": {
+        "id": "next-to-house",
+        "type": "choice",
+        "skills": ["math.geometry.where-and-why"],
+        "prompt": "Now find a cylinder. Where is it?",
+        "image": {
+          "src": "media/shapes-garden.svg",
+          "alt": "A house with a roof. A blue cube hides a part of its wall. A blue can stands on the ground at the side of the house. A ball is over the roof."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "above the house",
+            "feedback": "Look up. What do you see over the roof?"
+          },
+          {
+            "id": "b",
+            "text": "behind the house",
+            "feedback": "You can see all of it. Does the house hide it?"
+          },
+          {
+            "id": "c",
+            "text": "next to the house"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "A cylinder is like a can. Where is it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The cylinder stands at the side of the house. It is next to the house.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You are behind a tree. Your friend is on the other side. Your friend says: “You are in front of the tree!” Can both be right? Say your own answer first. Then read on.",
+      "work": ["You look from one side.", "Your friend looks from the other side."],
+      "answer": "It depends on where you look from. So say it: “in front, when I look from here”."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Name one thing of each shape at home: circle, square, rectangle, cube, cylinder. Say where it is."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out what makes a triangle a triangle."
+    }
+  ]
+}

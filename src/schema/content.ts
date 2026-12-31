@@ -72,7 +72,7 @@ export const modalitySchema = z.enum(['read', 'watch', 'listen', 'interact', 'ha
 /** The own standards of one state, such as "state.tx.math". */
 const stateFramework = z
   .string()
-  .regex(/^state\.[a-z]{2}\.(math|ela|science|social-studies)$/, 'Write it like "state.tx.math"')
+  .regex(/^state\.[a-z]{2}\.(math|ela|science|social-studies|computing)$/, 'Write it like "state.tx.math"')
 
 export const standardSchema = z.strictObject({
   framework: z
@@ -261,7 +261,7 @@ const procedureStepSchema = z.strictObject({
     .boolean()
     .optional()
     .describe(
-      'What the step put in place, put on, switched or set has to be so at the end, too, such as the number of counters in a box or a breaker that is off. With until, what it showed has to count at the end. What is set on a bar chart, a graph board, a tile grid, a grid board, a row, a timeline or a gallery wall stays by itself, unless a later step changes it or this is false',
+      'What the step put in place, put on, switched or set has to be so at the end, too, such as the number of counters in a box or a breaker that is off. With until, what it showed has to count at the end. What is set on a bar chart, a graph board, a protractor board, a tile grid, a grid board, a row, a timeline or a gallery wall stays by itself, unless a later step changes it or this is false',
     ),
   until: z
     .array(id)

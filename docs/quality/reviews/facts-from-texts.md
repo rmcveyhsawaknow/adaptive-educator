@@ -1,7 +1,7 @@
 # Review of Facts from texts
 
 - Verdict: passed
-- Fingerprint: 110b570b8b832183
+- Fingerprint: 34ffca4324d320a0
 - Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -44,3 +44,4 @@
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. In the lab `one-balloon-two-reports`, the goal now says to leave the two numbers for the crowd on the table until their part comes. The change was read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The goal and the replies of the lab say that each place takes one card. Each card was put on every wrong place in code. The number of the Park Service is no longer called a second proof. The chart of the tea names Celsius. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The goal of the lab `one-balloon-two-reports` no longer says that each place takes one card, and both crowd numbers stay on the table only “for now”. The lab was played in 3D and in flat view with the keyboard on a desktop.
+- 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: three lessons, on diagrams next to a text, telling what happened, and talking to a helper, and two pictures. Taught, practiced by every learner and tested: RI.4.7, RI.5.6, SL.4.4. The review found an untrue sentence on how deep the water of a well can sink. It is mended. The review also asked for wrong options that are as long as the right one. In the lessons with a helper, everything that the helper ticks is asked of the learner. No grown-up has tried them with a child yet. Every new and changed step was read and answered, and new sources and pictures were opened. The changed lessons and the test were played in flat view with the keyboard on a desktop, the new lessons in 3D, too. Can wait: in the test, the right option is still often the longest one.

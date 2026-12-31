@@ -1,0 +1,178 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "your-research-project",
+  "title": "Your own small research project",
+  "summary": "You answered a question of your own from several sources, and a helper checked your work.",
+  "skills": ["ela.writing.research", "social-studies.inquiry.plan-inquiry"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "plan-first",
+      "type": "text",
+      "title": "Spread it out",
+      "body": "This project takes more than one day. Do step 1 today. Then search, take notes and write when you have time, and come back with your half page. Work with a grown-up when you search on the web or want to talk with someone."
+    },
+    {
+      "id": "sample",
+      "type": "example",
+      "title": "A page from start to end",
+      "problem": "What does a finished half page look like? Rosa wrote this about the clock.",
+      "work": [
+        "Question: “Why does the school clock stand still?”",
+        "Answer in her own words: “A storm stopped it in 1952, says the town museum. The council then paid for a new roof first, as Tom Reyes writes. Mr. Bell still remembers that day.”",
+        "New question: “What would a repair cost today?”",
+        "Sources: the book by Tom Reyes and the page of the museum, each with title and date. The talk with Mr. Bell, with the day."
+      ],
+      "answer": "It has a question, an answer from three sources in new words, a new question, and a list."
+    },
+    {
+      "id": "check-question",
+      "type": "check",
+      "title": "Check your question first",
+      "item": {
+        "id": "small-enough",
+        "type": "choice",
+        "skills": ["ela.writing.research"],
+        "prompt": "Which question fits a small project of half a page?",
+        "options": [
+          {
+            "id": "a",
+            "text": "How has the world changed in the last 100 years, and why?",
+            "feedback": "How many books would you need for that?"
+          },
+          {
+            "id": "b",
+            "text": "Why is there a stone lion in front of our post office?"
+          },
+          {
+            "id": "c",
+            "text": "Is our post office open on Saturday?",
+            "feedback": "One look at the door tells you. What would you research?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one is neither too large nor done in a minute?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is about one thing near you, and you have to put several facts together to answer it.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "not-web",
+          "type": "choice",
+          "skills": ["ela.writing.research"],
+          "prompt": "You want to know how your street looked 50 years ago. Which source is **not** a web page?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a neighbor who has lived there for 60 years"
+            },
+            {
+              "id": "b",
+              "text": "an online map",
+              "feedback": "You need the web for that."
+            },
+            {
+              "id": "c",
+              "text": "a video about your street on the site of the town",
+              "feedback": "You need the web for that, too."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one can you use without a computer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A person who was there can be a source. Write down the name and the day on which you talked.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "why-trust",
+          "type": "choice",
+          "skills": ["ela.writing.research"],
+          "prompt": "Which reason to trust a source is the best one?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It was the first page that came up.",
+              "feedback": "Does the search tool know what is true?"
+            },
+            {
+              "id": "b",
+              "text": "It says just what I had thought about the bridge all along.",
+              "feedback": "Can you be wrong?"
+            },
+            {
+              "id": "c",
+              "text": "Its writer looked after the bridge for 20 years."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which reason is about what the writer *knows*?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This person was there for many years and knows the subject.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "your-project",
+      "title": "Show your project",
+      "type": "helper",
+      "skills": ["ela.writing.research", "social-studies.inquiry.plan-inquiry"],
+      "difficulty": 1.1,
+      "body": "1. Choose a question about something near you. Write it down, with the search terms that you will try.\n2. Find three sources. At least one of them is not a web page, such as a book or a person whom you know.\n3. Take notes in your own words, with the name of each source.\n4. Answer your question in half a page, and list the sources.\n5. Show your notes, your page and one source to your helper.",
+      "minutes": 11,
+      "things": ["paper and a pencil, or a screen to write on", "your sources, or their names"],
+      "lookFor": [
+        {
+          "id": "question-answered",
+          "text": "Wrote down one clear question and answered it",
+          "must": true,
+          "back": "plan-first"
+        },
+        {
+          "id": "three-sources",
+          "text": "Used three sources, and one was not a web page",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "trust-reason",
+          "text": "Said for one source why it can be trusted",
+          "must": true,
+          "back": "plan-first"
+        },
+        {
+          "id": "own-words",
+          "text": "Wrote it in own words, or used quotation marks for the words of others",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "sources-listed",
+          "text": "Listed each source with its title, and with a writer or a date",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "new-question",
+          "text": "Wrote down a new question that came up",
+          "back": "sample"
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}

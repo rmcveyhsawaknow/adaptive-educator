@@ -1,7 +1,7 @@
 # Review of Add and take away to 20
 
 - Verdict: passed
-- Fingerprint: 302d4b40ca919275
+- Fingerprint: 8b2a9e3bd8540632
 - Reviewed: 2026-12-31
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -10,7 +10,7 @@
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
 - [x] Every answer, wrong option, number and lab range was worked out again
-- [x] Every standard named is taught and tested, and quoted only where its license allows. K.OA.A.1, K.OA.A.2, 1.OA.A.1, 1.OA.C.6, 1.OA.D.7, 1.OA.D.8 and 2.OA.A.1
+- [x] Every standard named is taught and tested, and quoted only where its license allows. K.OA.A.1 to K.OA.A.4, 1.OA.A.1, 1.OA.A.2, 1.OA.B.3, 1.OA.B.4, 1.OA.C.6, 1.OA.D.7, 1.OA.D.8 and 2.OA.A.1
 - [x] Reading level, text length and new words fit the age band. Grade -1.0 by Flesch-Kincaid, at most two new words in a lesson
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The test has a new story that asks how many more. The lab `ten-and-more` no longer shows the 4 that are left on a card. The lesson on longer stories has a required question on tens. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. In the lab `ten-and-more`, a counter too many on either card is noticed at the end. In code, the learner reads which card is not right any more, takes the counters off and finishes. The lab was played in 3D and in flat view with the keyboard on a desktop.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. In the lab `ten-and-more`, the last look at the scale counts only with 9 weights on each side and no bags, and the step says so. Played in 3D and in flat view with the keyboard on a desktop, in the right way and with 10 on each side: the reply asks the child to count the weights, and with 9 and 9 the lab ends. Other amounts were tried in code. Can wait: after such a try, “Worth another look” at the end says that the scale was not level, which is not true for 10 and 10.
+- 2026-12-31: deepened in [#1653](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1653) for [#1536](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1536), so that each state standard is taught, practiced and tested. New are seven lessons, the lab `show-it-with-counters`, a question on doubles in `make-ten`, and a second test. Every new and changed part was read, every answer was worked out again, and every new picture was looked at at phone size. The new and changed activities were played in 3D and in flat view with the keyboard on a desktop. In the lab, one counter too many does not count as done. In the test task, 7 and 9 counters do not count, and 8 do. No safety sentence is new or changed.

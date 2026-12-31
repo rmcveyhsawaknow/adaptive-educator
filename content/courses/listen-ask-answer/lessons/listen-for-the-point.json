@@ -5,7 +5,7 @@
   "summary": "Find out what a talk is mostly about.",
   "skills": ["ela.speaking.heard-main-ideas"],
   "modalities": ["listen", "read", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -173,6 +173,88 @@
           "difficulty": -0.1
         }
       ]
+    },
+    {
+      "id": "hear-weka",
+      "type": "narrated",
+      "title": "Listen: the lost bag",
+      "transcript": "A bag was left on bus number nine. It is green, and it has a silver bell on it. There is a library book inside, and it is due today. If it is your bag, come to the front office before three o’clock. If you know whose bag it is, tell them. We made up this talk."
+    },
+    {
+      "id": "try-heard",
+      "type": "check",
+      "title": "What did you hear?",
+      "item": {
+        "id": "heard-bag",
+        "type": "choice",
+        "skills": ["ela.speaking.heard-main-ideas"],
+        "prompt": "Do not look back at the words. What was the talk **mostly** about?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a library book that is due today",
+            "feedback": "That was one fact. What was the book in?"
+          },
+          {
+            "id": "b",
+            "text": "a lost bag that someone should pick up"
+          },
+          {
+            "id": "c",
+            "text": "a bus that came late",
+            "feedback": "The bus was only the place where it was left."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the speaker want someone to do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All the facts help one person to find the bag: how it looks, what is in it and where it is.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-back-up",
+      "type": "check",
+      "title": "Which facts back it up?",
+      "item": {
+        "id": "heard-facts",
+        "type": "multi",
+        "skills": ["ela.speaking.heard-main-ideas"],
+        "prompt": "The main idea was: “A lost bag is waiting for its owner.” Which facts from the talk **back this up**? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "It was left on bus number nine."
+          },
+          {
+            "id": "b",
+            "text": "Library books are free.",
+            "feedback": "Did the speaker say that?"
+          },
+          {
+            "id": "c",
+            "text": "It is in the front office until three."
+          },
+          {
+            "id": "d",
+            "text": "The bus is green.",
+            "feedback": "What was green?"
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Which facts are about the bag?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One fact tells how it got lost. The other one tells where it is waiting.",
+        "difficulty": -0.5
+      }
     },
     {
       "id": "why",
