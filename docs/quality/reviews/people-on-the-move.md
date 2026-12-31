@@ -1,7 +1,7 @@
 # Review of People on the move
 
 - Verdict: passed
-- Fingerprint: d24e1d3e714f4a66
+- Fingerprint: 7f7d69b77df785a9
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -40,3 +40,4 @@ The state evaluation found these after the first review.
 
 - 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#986](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986). They have to be fixed and checked before the course can pass again.
 - 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full, with the points from [#986](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986). The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The labs that changed, the lessons and the check were played in 3D and flat.
+- 2026-12-31, [#1743](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1743), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A new lab "Make a shaded map", new questions in three lessons on patterns and on how the use of land changes where people live, and two in the check. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the changed checks were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. The lab was played in 3D and in flat view, and in code with wrong cards or values, in another order and with settings undone. Corrected before the merge: the drawing left a gap between the fields and the canal that they touch.

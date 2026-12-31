@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "energy-check",
-  "minutes": 31,
+  "minutes": 36,
   "title": "Energy check",
-  "summary": "Twenty-one questions on stored energy, energy chains, heat, data and design.",
+  "summary": "Twenty-four questions on stored energy, energy chains, heat, data and design.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -455,6 +455,42 @@
       "difficulty": 1.15
     },
     {
+      "id": "check-brake-evidence",
+      "type": "choice",
+      "skills": ["science.energy.energy-types"],
+      "prompt": "A bicycle brakes hard and stops. The claim is: “Its kinetic energy did not vanish. It passed into the brakes.” Which observation supports the claim **best**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bicycle has thick tires, a bell, and new brakes at both wheels",
+          "feedback": "That tells how the bicycle is built. What changed while it braked?"
+        },
+        {
+          "id": "b",
+          "text": "The bicycle got slower, and at the same time the brakes got hot"
+        },
+        {
+          "id": "c",
+          "text": "The rider pulled both brake levers as hard as the rider could",
+          "feedback": "That tells what the rider did. Which change shows energy?"
+        },
+        {
+          "id": "d",
+          "text": "The road was dry, so the bicycle stopped after three meters",
+          "feedback": "That tells how far it went. Where did the energy show up?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for energy that gets less in one place and more in another.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The kinetic energy went down, and the thermal energy of the brakes went up at the same time. That fits energy passing from one to the other.",
+      "difficulty": 1.1
+    },
+    {
       "id": "check-lunch-soup",
       "type": "multi",
       "skills": ["science.energy.heat-transfer"],
@@ -587,6 +623,63 @@
       ],
       "explanation": "Only the thickness differs. The amount, the start and the place are the same, and a thermometer gives a number.",
       "difficulty": 1.1
+    },
+    {
+      "id": "check-plan-mass",
+      "type": "choice",
+      "skills": ["science.energy.heat-transfer"],
+      "prompt": "You want to know how the *mass* of water changes how much it warms up. Which plan gives you the answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Heat 200 g and 400 g of water in equal pots on the same burner for 3 minutes each. Compare how many degrees they rise."
+        },
+        {
+          "id": "b",
+          "text": "Heat 200 g of water for 3 minutes and 400 g for 6 minutes on the same burner. Compare how many degrees they rise.",
+          "feedback": "Here two things change: the mass and the heat that goes in."
+        },
+        {
+          "id": "c",
+          "text": "Heat 200 g of water and 400 g of oil for 3 minutes each on the same burner. Compare how many degrees they rise.",
+          "feedback": "Here two things change: the mass and the material."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Only the mass may differ. Is the rest the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the mass differs. The material, the pot, the burner and the time stay the same, so both get the same heat.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-mass-warms",
+      "type": "numeric",
+      "skills": ["science.energy.heat-transfer"],
+      "prompt": "(The numbers are made up.) A burner makes 200 g of water 12 degrees warmer in 3 minutes. How many degrees warmer does it make 400 g of water in 3 minutes? No heat gets lost.",
+      "answer": 6,
+      "unit": "degrees",
+      "hints": [
+        {
+          "text": "The same heat is shared by twice as much water.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same energy goes into twice as many particles. So each one gets half as much, and the water gets 12 ÷ 2 = 6 degrees warmer.",
+      "difficulty": 1.2,
+      "mistakes": [
+        {
+          "answer": 24,
+          "feedback": "That is more than for 200 g. Does more water get warmer from the same heat?"
+        },
+        {
+          "answer": 12,
+          "feedback": "The heat is the same, but there is twice as much water."
+        }
+      ]
     },
     {
       "id": "check-average",

@@ -1,7 +1,7 @@
 # Review of Rocks, plates and deep time
 
 - Verdict: passed
-- Fingerprint: ad94b1c0a45b5f1e
+- Fingerprint: 734fd8c729e2f1f7
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ Nothing had to be fixed before release.
 - 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: one worked example on layers. It now has a worn surface under the sandstone, so the order of events is certain. The lesson was played in 3D and flat.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The new picture of the rock layers shows a band that ends at a worn line, and the question no longer tells what covers it. The drawing is used in the lesson in which it is made. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
 - 2026-12-31, [#1724](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1724), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A new lab "Build the rock cycle" with a path of rock, a shortcut and what drives each step. The lesson before it leads to the lab. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons were played with the keyboard in 3D and in flat view, and on a screen 390 pixels wide. The lab was played in 3D and in flat view, and in code with wrong cards or values, in another order and with settings undone. Corrected before the merge: the names of the charts read badly in the replies.
+- 2026-12-31, [#1743](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1743), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. Two steps on the drill in the lab “A cliff, a ridge and three rocks” now ask for Check. Every change was read. The lab was played in 3D and in flat view, and in code with wrong cards or values, in another order and with settings undone. No fault is left.
