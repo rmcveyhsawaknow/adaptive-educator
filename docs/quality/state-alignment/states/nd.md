@@ -8,22 +8,23 @@ Department of education: [North Dakota Department of Public Instruction](https:/
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
-| Subject | Grades | Today           | With all courses |
-| ------- | ------ | --------------- | ---------------- |
-| Math    | K-2    | 13 + 56 of 80   | 13 + 56 of 80    |
-| Math    | 3-5    | 28 + 59 of 91   | 28 + 59 of 91    |
-| Math    | 6-8    | 36 + 39 of 79   | 36 + 39 of 79    |
-| Math    | 9-12   | 44 + 114 of 197 | 44 + 114 of 197  |
-| English | K-2    | 16 + 128 of 202 | 16 + 128 of 202  |
-| English | 3-5    | 29 + 157 of 211 | 29 + 157 of 211  |
-| English | 6-8    | 22 + 64 of 123  | 22 + 64 of 123   |
-| English | 9-12   | 12 + 67 of 101  | 12 + 67 of 101   |
-| Science | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science | 3-5    | 22 + 20 of 42   | 22 + 20 of 42    |
-| Science | 6-8    | 29 + 29 of 58   | 29 + 29 of 58    |
-| Science | 9-12   | 31 + 35 of 69   | 31 + 35 of 69    |
+| Subject        | Grades             | Today           | With all courses |
+| -------------- | ------------------ | --------------- | ---------------- |
+| Math           | K-2                | 13 + 56 of 80   | 13 + 56 of 80    |
+| Math           | 3-5                | 28 + 59 of 91   | 28 + 59 of 91    |
+| Math           | 6-8                | 36 + 39 of 79   | 36 + 39 of 79    |
+| Math           | 9-12               | 44 + 114 of 197 | 44 + 114 of 197  |
+| English        | K-2                | 16 + 128 of 202 | 16 + 128 of 202  |
+| English        | 3-5                | 29 + 157 of 211 | 29 + 157 of 211  |
+| English        | 6-8                | 22 + 64 of 123  | 22 + 64 of 123   |
+| English        | 9-12               | 12 + 67 of 101  | 12 + 67 of 101   |
+| Science        | K-2                | 8 + 24 of 33    | 8 + 24 of 33     |
+| Science        | 3-5                | 22 + 20 of 42   | 22 + 20 of 42    |
+| Science        | 6-8                | 29 + 29 of 58   | 29 + 29 of 58    |
+| Science        | 9-12               | 31 + 35 of 69   | 31 + 35 of 69    |
+| Social studies | More than one band | 5 + 44 of 146   | 5 + 44 of 146    |
 
-Not compared: Social studies, Arts, Computing and Career and technical education. No course was compared with a test of North Dakota itself.
+Not compared: Arts, Computing and Career and technical education. No course was compared with a test of North Dakota itself.
 
 ## Standards
 

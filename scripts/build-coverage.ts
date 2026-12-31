@@ -47,10 +47,13 @@ export function coverageOfState(
   evaluated: readonly Evaluated[],
   read: readonly ReadLinks[] = [],
   readings: Readings = {},
+  /** Evaluations of courses that were changed afterwards. What only they cover waits, and is not called missing. */
+  changed: readonly Evaluated[] = [],
 ): Coverage | undefined {
   const subjects: Coverage['subjects'] = {}
   const used = new Set<Evaluated>()
   const reached = reachedBy(evaluated)
+  const before = reachedBy(changed)
   for (const [subject, links] of Object.entries(crosswalk.subjects) as [
     Subject,
     NonNullable<Crosswalk['subjects'][Subject]>,
@@ -59,9 +62,16 @@ export function coverageOfState(
     if (known?.status !== 'found') continue
 
     const marks = new Map<string, { mark: Mark; courses: Set<string> }>()
+    const readHere = readings[crosswalk.id]?.subjects[subject] ?? {}
+    // Read by the script or by a reader, and no course names what it asks for.
+    const untaught = new Set(Object.keys(readHere).filter((own) => 'only' in readHere[own]!))
     for (const [own, ways] of waysOf(crosswalk.id, subject, links, read, readings, reached)) {
       const mark = markOf(ways, reached)
-      if (mark === undefined) continue
+      if (mark === undefined) {
+        if (markOf(ways, before) === undefined) untaught.add(own)
+        continue
+      }
+      untaught.delete(own)
       const found = ways.flatMap(({ shared }) => shared.flatMap((key) => reached.get(key) ?? []))
       found.forEach(({ evaluations }) => evaluations.forEach((evaluation) => used.add(evaluation)))
       marks.set(own, { mark, courses: new Set(found.flatMap(({ courses }) => [...courses])) })
@@ -69,15 +79,18 @@ export function coverageOfState(
 
     const title = links.documents.join('; ')
     const link = known.documents.find((document) => plain(document.title) === plain(title))?.link
-    const groups = groupsOf(links, readings[crosswalk.id]?.subjects[subject]).map((group) => ({
+    const groups = groupsOf(links, readHere).map((group) => ({
       ...group,
       found: group.own.filter((code) => marks.has(code)),
+      rest: group.own.filter((code) => untaught.has(code)).length,
     }))
-    const compared = new Set(groups.flatMap(({ grades, found }) => (found.length > 0 ? grades : [])))
-    const entries = groups.flatMap(({ grades, own, repeated, found }) => {
+    const compared = new Set(
+      groups.flatMap(({ grades, found, rest }) => (found.length + rest > 0 ? grades : [])),
+    )
+    const entries = groups.flatMap(({ grades, own, repeated, found, rest }) => {
       // The page says by itself that a grade was not compared. It cannot know of more standards for a grade that
       // was, so those stay here, with nothing compared.
-      if (found.length === 0 && (own.length === 0 || !grades.some((grade) => compared.has(grade))))
+      if (found.length + rest === 0 && (own.length === 0 || !grades.some((grade) => compared.has(grade))))
         return []
       // Nobody can say which of the standards behind a repeated code is meant.
       const markOf = (code: string): Mark => {
@@ -96,6 +109,7 @@ export function coverageOfState(
           ...(list('helper').length > 0 && { helper: list('helper') }),
           part: list('part'),
           missing: list('missing'),
+          ...(rest > 0 && { untaught: rest }),
           ...(courses.length > 0 && { courses }),
           ...(found.some((code) => repeated.includes(code)) && {
             note: 'This state uses some codes for more than one standard. Such a code counts as partly covered at most.',
@@ -105,7 +119,7 @@ export function coverageOfState(
     })
     if (entries.length > 0) subjects[subject] = entries
   }
-  if (Object.keys(subjects).length === 0) return undefined
+  if (used.size === 0) return undefined
   const compared = [...used].map(({ date }) => date).sort()[0]!
   return { id: crosswalk.id, compared, subjects }
 }
@@ -150,6 +164,7 @@ export const coverageFor = (
   evaluated: readonly Evaluated[],
   read = readLinks(),
   readings = stateReadings(),
+  changed: readonly Evaluated[] = [],
 ) =>
   coverageOfState(
     json(join(FOLDER, `crosswalk/${state}.json`)),
@@ -157,17 +172,19 @@ export const coverageFor = (
     evaluated,
     read,
     readings,
+    changed,
   )
 
 if (import.meta.main) {
   const evaluated = evaluatedCourses()
   const read = readLinks()
   const readings = stateReadings()
+  const changed = evaluatedCourses(false, true)
   let count = 0
   mkdirSync(OUT, { recursive: true })
   for (const state of Object.keys(STATES) as StateCode[]) {
     const path = join(OUT, `${state}.json`)
-    const coverage = coverageFor(state, evaluated, read, readings)
+    const coverage = coverageFor(state, evaluated, read, readings, changed)
     if (coverage) {
       writeFileSync(path, await format(JSON.stringify(coverage), { parser: 'json', printWidth: 108 }))
       count++

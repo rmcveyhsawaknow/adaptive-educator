@@ -8,23 +8,24 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 59 of 108  | 24 + 59 of 108   |
-| Math           | 3-5    | 69 + 62 of 155  | 69 + 62 of 155   |
-| Math           | 6-8    | 79 + 53 of 157  | 79 + 53 of 157   |
-| Math           | 9-12   | 59 + 127 of 259 | 59 + 127 of 259  |
-| English        | K-2    | 12 + 83 of 139  | 12 + 83 of 139   |
-| English        | 3-5    | 19 + 92 of 137  | 19 + 92 of 137   |
-| English        | 6-8    | 13 + 55 of 88   | 13 + 55 of 88    |
-| English        | 9-12   | 5 + 57 of 92    | 5 + 57 of 92     |
-| Science        | K-2    | 6 + 26 of 32    | 6 + 26 of 32     |
-| Science        | 3-5    | 16 + 24 of 40   | 16 + 24 of 40    |
-| Science        | 6-8    | 30 + 37 of 89   | 30 + 37 of 89    |
-| Science        | 9-12   | 32 + 117 of 217 | 32 + 117 of 217  |
-| Social studies | K-2    | 7 + 24 of 53    | 7 + 24 of 53     |
-| Social studies | 3-5    | 2 + 55 of 77    | 2 + 55 of 77     |
-| Social studies | 6-8    | 0 + 8 of 21     | 0 + 8 of 21      |
+| Subject        | Grades             | Today           | With all courses |
+| -------------- | ------------------ | --------------- | ---------------- |
+| Math           | K-2                | 24 + 59 of 108  | 24 + 59 of 108   |
+| Math           | 3-5                | 69 + 62 of 155  | 69 + 62 of 155   |
+| Math           | 6-8                | 79 + 53 of 157  | 79 + 53 of 157   |
+| Math           | 9-12               | 59 + 127 of 259 | 59 + 127 of 259  |
+| English        | K-2                | 12 + 83 of 139  | 12 + 83 of 139   |
+| English        | 3-5                | 19 + 92 of 137  | 19 + 92 of 137   |
+| English        | 6-8                | 13 + 55 of 88   | 13 + 55 of 88    |
+| English        | 9-12               | 5 + 57 of 92    | 5 + 57 of 92     |
+| Science        | K-2                | 6 + 26 of 32    | 6 + 26 of 32     |
+| Science        | 3-5                | 16 + 24 of 40   | 16 + 24 of 40    |
+| Science        | 6-8                | 30 + 37 of 89   | 30 + 37 of 89    |
+| Science        | 9-12               | 32 + 117 of 217 | 32 + 117 of 217  |
+| Social studies | K-2                | 7 + 24 of 53    | 7 + 24 of 53     |
+| Social studies | 3-5                | 2 + 55 of 77    | 2 + 55 of 77     |
+| Social studies | 6-8                | 0 + 8 of 21     | 0 + 8 of 21      |
+| Social studies | More than one band | 2 + 119 of 165  | 2 + 119 of 165   |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 12 of our courses with tests or program standards of Utah. What they found stands in the result of each course.
 
