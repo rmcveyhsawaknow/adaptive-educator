@@ -154,10 +154,11 @@ The first number counts codes that are fully covered, the second counts codes th
 
 Standards covered in full, of all standards in math, English, science and social studies. A line stands here for each day on which a count changed. When a state covers less than before, the line says why.
 
-| Day        | All states | State in the middle | Lowest | Highest | Why less                                                     |
-| ---------- | ---------- | ------------------- | ------ | ------- | ------------------------------------------------------------ |
-| 2026-12-31 | 27,178     | 24.0%               | 6.7%   | 35.2%   |                                                              |
-| 2026-12-31 | 26,989     | 23.8%               | 6.7%   | 35.0%   | Changed and waiting for a new evaluation: how-long-what-time |
+| Day        | All states | State in the middle | Lowest | Highest | Why less                                                                                                                                                                                                                                  |
+| ---------- | ---------- | ------------------- | ------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-31 | 26,324     | 23.3%               | 6.4%   | 34.4%   |                                                                                                                                                                                                                                           |
+| 2026-12-31 | 23,800     | 20.5%               | 5.7%   | 31.3%   | Changed and waiting for a new evaluation: angles-and-grids, big-numbers, decimals, fractions, measure-everything, measure-the-room, money-and-trade, multiply-and-divide, multiply-fractions, patterns-and-order, work-with-large-numbers |
+| 2026-12-31 | 26,989     | 23.8%               | 6.7%   | 35.0%   |                                                                                                                                                                                                                                           |
 
 ## How it was done
 

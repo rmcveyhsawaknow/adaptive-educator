@@ -27,6 +27,8 @@ export interface CourseCard extends Pick<
     skills: string[]
     /** From 0 to 1. A lesson has none. */
     passScore?: number
+    /** It ends with a task that a person beside the learner checks. */
+    helper?: true
   }[]
   /** Fields of study that list it. */
   fields?: string[]
@@ -97,6 +99,7 @@ export type StandardsCount = [covered: number, part: number, total: number, help
 /** What a standard that is not covered in full still needs (scripts/standards-gaps.ts). */
 export type Need =
   | 'waiting'
+  | 'written'
   | 'deepen'
   | 'state-adds'
   | 'both'

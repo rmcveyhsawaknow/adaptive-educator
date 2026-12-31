@@ -111,9 +111,9 @@ The reviewer of curriculum records such a standard as `full` with `"helper": tru
 Two examples:
 
 - **Speaking, `SL.4.4`** (telling about a topic in an order that makes sense, with facts and details that fit, clearly and at a pace others can follow). The lesson shows two talks and asks which order works. The learner puts cards for their own talk in order, and the app checks that each fact belongs to the topic. Then the helper task: give the talk in two minutes. The helper ticks: said what the talk is about at the start; gave at least three facts; every fact was about the topic; the helper could follow every sentence without asking to repeat. Three of four, with the last one among them, is done. An app question alone, such as "Which talk is in a good order?", would be `part`.
-- **Writing, `W.4.1`** (an opinion with reasons, grouped and linked, and an ending). The app tests what can be chosen: which reason supports the opinion, which linking word fits, which ending belongs. The learner then writes a text on paper or in the app, where it stays on the device. The helper ticks: the first sentences say the opinion; there are at least two reasons; each reason has a fact or an example; a word such as "because" or "for example" links them; the ending comes back to the opinion. All five are needed, because each is named in the standard.
+- **Writing, `W.4.1`** (an opinion with reasons, grouped and linked, and an ending). The app tests what can be chosen: which reason supports the opinion, which linking word fits, which ending belongs. The learner then writes a text on paper. The helper ticks: the first sentences say the opinion; there are at least two reasons; each reason has a fact or an example; a word such as "because" or "for example" links them; the ending comes back to the opinion. All five are needed, because each is named in the standard.
 
-The app cannot yet show such a task ([#1558](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1558)). Until it can, a course that lacks only this stays `part`.
+In a course, such a task is a [`helper` step](../content/schema.md#lesson) at the end of a lesson.
 
 ## From a course to a state
 
@@ -241,6 +241,7 @@ The goal is that every state reaches 100 percent. The number means something onl
 | `state-only`  | Read, and only this state asks for it                                     | Content for this state                 |
 | `repeated`    | The state uses the code for several standards, and one of them is covered | A reader who says what all of them ask |
 | `waiting`     | Was covered, and the course was changed since                             | A new evaluation of the course         |
+| `written`     | A new or changed course names what it needs, and has no evaluation yet    | The evaluation of the course           |
 | `out`         | Left the count                                                            | The reason stands beside it            |
 
 - Of several links, the one with the least work left decides.
@@ -252,6 +253,7 @@ The goal is that every state reaches 100 percent. The number means something onl
 `docs/quality/state-alignment/history.json` keeps the counts of every state for each day on which one changed, and [the report](state-alignment/report.md#the-way-so-far) shows them. The scripts compare the new counts with the last line:
 
 - When a course was changed and lost its evaluation, its standards are `waiting`, and the script writes the name of the course as the reason.
+- A standard is `written` when no course covered it before, and the courses that name it now wait for their evaluation. It explains no drop, because the evaluation may still say no.
 - For any other drop, such as a link that claimed too much or a state with new standards, the script stops and asks. Give the reason in one sentence with the issue: `npm run standards:gaps -- --why "…"`, then run `node scripts/build-state-report.ts` again.
 - `npm test` fails when a drop has no reason, or when the last line is not the ledger.
 

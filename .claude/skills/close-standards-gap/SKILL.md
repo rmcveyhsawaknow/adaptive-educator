@@ -13,18 +13,18 @@ You write content here. You do not review it and you do not evaluate it. Read fi
 
 ## 1. Get the list
 
-- State, subject and grade: `npm run standards:gaps -- tx math 4 --missing`
+- State, subject and grade: `npm run standards:gaps -- tx math 4 --missing`. Lines with `waiting` or `written` only need an evaluation. Do not write them again.
 - One shared standard: find it in `docs/quality/state-alignment/gaps/work.json`. Then read `missing` in the evaluations of the courses that name it (`docs/quality/state-alignment/courses/<course>.json`).
 
 Claim the issue with a comment before you change anything. When another session has claimed a course on your list, leave that course to it.
 
 ## 2. Plan before you write
 
-Make a table with one row for each open line: status, what is missing, course, place, kind of change (item, test item, step, lesson, course). Use "The smallest change" of the guide. Then join rows: one new test item often closes three lines.
+Make a table with one row for each open line: status, what is missing, course, place, kind of change (item, test item, step, lesson, course). Use "The smallest change" of the guide. Then join rows: one new test item often closes three lines. Add up the new minutes of each lesson, and plan a split where a lesson gets too long.
 
 Set these aside, each with its reason:
 
-- it needs a person to judge it (#1558), or a supplement for one state (#1560)
+- it needs a supplement for one state (#1560)
 - it touches a safety text, a hazard or a safe setting
 - it needs equipment that no lab has (file an issue for Environments)
 - the course would grow past its time (then plan a new course, and file its issue by the course template)
@@ -36,7 +36,7 @@ Post the table on the issue. Then go on without waiting.
 For each line, check that every thing the standard asks for is there for **every** learner:
 
 - [ ] taught in a lesson before it is asked
-- [ ] practiced with feedback, not only in `others`
+- [ ] practiced with feedback in an item that everybody gets. `others` do not count, though one check in each lesson still needs them
 - [ ] tested, at the full range the standard names
 - [ ] the reason is asked where the standard says explain, justify or understand
 - [ ] the item cannot be answered by guessing from the longest option, and wrong answers get feedback that is true for them
@@ -53,6 +53,8 @@ npm run content:lint
 npm run check
 npx vitest run tests/content
 ```
+
+Go through "Before the review" in `docs/quality/closing-gaps.md`: minutes, number of questions, repeated questions, pictures, placement bank.
 
 Play each changed lesson, lab and test once in the browser, also with the keyboard only.
 
@@ -74,4 +76,4 @@ npm run standards:gaps -- tx math 4 --missing
 
 A line that is still open goes back to step 2 with what the evaluator wrote. After two rounds, stop and write down why it does not close.
 
-End with a comment on the issue: the list before and after, a reason for each open line, how many sessions each step took and what went wrong.
+End with a comment on the issue: the list before and after, a reason for each open line, how many sessions and minutes each step took, the number of new lessons, labs and items, and what went wrong.

@@ -590,6 +590,50 @@ export const lessonStepSchema = z.discriminatedUnion('type', [
         ),
     })
     .describe('A quick check'),
+  z
+    .strictObject({
+      ...stepFields,
+      type: z.literal('helper'),
+      skills,
+      difficulty,
+      body: markdown.describe('What to do, for the learner. Nothing is written or recorded in the app'),
+      minutes: z.number().int().min(1).max(60).describe('How long the task takes, with the helper'),
+      things: z
+        .array(label)
+        .min(1)
+        .max(8)
+        .optional()
+        .describe('What it takes, such as "paper and a pencil"'),
+      grownUp: z
+        .literal(true)
+        .optional()
+        .describe('Only a grown-up may help, for example because of a tool. For K-2 this is always so'),
+      lookFor: z
+        .array(
+          z.strictObject({
+            id,
+            text: label.describe('Something the helper can see or hear, answered with yes or no'),
+            must: z.literal(true).optional().describe('The task is not done without it'),
+            back: id.describe('Id of the step of this lesson to go back to when it is missing'),
+          }),
+        )
+        .min(3)
+        .max(6)
+        .refine(uniqueIds, uniqueIdsMessage),
+      enough: z
+        .number()
+        .int()
+        .min(1)
+        .max(6)
+        .optional()
+        .describe('How many of them are needed. All of them unless set'),
+    })
+    .refine(
+      ({ lookFor, enough = lookFor.length }) =>
+        enough <= lookFor.length && enough >= lookFor.filter(({ must }) => must).length,
+      { path: ['enough'], error: 'Ask for no more than there are, and for at least those with "must"' },
+    )
+    .describe('A task that a person beside the learner checks. The last step of its lesson'),
 ])
 
 // --- Files ---

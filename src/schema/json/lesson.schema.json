@@ -224,6 +224,26 @@
           "required": ["id", "type", "item"],
           "additionalProperties": false,
           "description": "A quick check"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": { "$ref": "#/definitions/__schema1" },
+            "title": { "$ref": "#/definitions/__schema11" },
+            "sources": { "$ref": "#/definitions/__schema12" },
+            "type": { "$ref": "#/definitions/__schema105" },
+            "skills": { "$ref": "#/definitions/__schema4" },
+            "difficulty": { "$ref": "#/definitions/__schema35" },
+            "body": { "$ref": "#/definitions/__schema106" },
+            "minutes": { "$ref": "#/definitions/__schema107" },
+            "things": { "$ref": "#/definitions/__schema108" },
+            "grownUp": { "$ref": "#/definitions/__schema110" },
+            "lookFor": { "$ref": "#/definitions/__schema112" },
+            "enough": { "$ref": "#/definitions/__schema115" }
+          },
+          "required": ["id", "type", "skills", "difficulty", "body", "minutes", "lookFor"],
+          "additionalProperties": false,
+          "description": "A task that a person beside the learner checks. The last step of its lesson"
         }
       ]
     },
@@ -902,6 +922,64 @@
       "type": "array",
       "items": { "$ref": "#/definitions/__schema104" }
     },
-    "__schema104": { "allOf": [{ "$ref": "#/definitions/__schema26" }] }
+    "__schema104": { "allOf": [{ "$ref": "#/definitions/__schema26" }] },
+    "__schema105": { "type": "string", "const": "helper" },
+    "__schema106": {
+      "description": "What to do, for the learner. Nothing is written or recorded in the app",
+      "allOf": [{ "$ref": "#/definitions/__schema3" }]
+    },
+    "__schema107": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60,
+      "description": "How long the task takes, with the helper"
+    },
+    "__schema108": {
+      "description": "What it takes, such as \"paper and a pencil\"",
+      "allOf": [{ "$ref": "#/definitions/__schema109" }]
+    },
+    "__schema109": {
+      "minItems": 1,
+      "maxItems": 8,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema2" }
+    },
+    "__schema110": {
+      "description": "Only a grown-up may help, for example because of a tool. For K-2 this is always so",
+      "allOf": [{ "$ref": "#/definitions/__schema111" }]
+    },
+    "__schema111": { "type": "boolean", "const": true },
+    "__schema112": {
+      "minItems": 3,
+      "maxItems": 6,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema113" }
+    },
+    "__schema113": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema1" },
+        "text": {
+          "description": "Something the helper can see or hear, answered with yes or no",
+          "allOf": [{ "$ref": "#/definitions/__schema2" }]
+        },
+        "must": {
+          "description": "The task is not done without it",
+          "allOf": [{ "$ref": "#/definitions/__schema114" }]
+        },
+        "back": {
+          "description": "Id of the step of this lesson to go back to when it is missing",
+          "allOf": [{ "$ref": "#/definitions/__schema1" }]
+        }
+      },
+      "required": ["id", "text", "back"],
+      "additionalProperties": false
+    },
+    "__schema114": { "type": "boolean", "const": true },
+    "__schema115": {
+      "description": "How many of them are needed. All of them unless set",
+      "allOf": [{ "$ref": "#/definitions/__schema116" }]
+    },
+    "__schema116": { "type": "integer", "minimum": 1, "maximum": 6 }
   }
 }

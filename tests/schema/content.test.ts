@@ -73,6 +73,41 @@ function problemsAfter(edits: Record<string, Edit>): string[] {
 const problems = (files: Map<string, string>) =>
   validateContent(files).problems.map(({ file, path, message }) => `${file} ${path}: ${message}`)
 
+describe('a task for a helper', () => {
+  const file = `${root}/lessons/tell-a-helper.json`
+  const after = (edit: Edit) => problemsAfter({ [file]: edit })
+
+  it('comes last and leads back to earlier steps', () => {
+    expect(after((lesson) => lesson.steps.reverse())).toEqual(
+      expect.arrayContaining([`${file} steps[0]: A task for a helper is the last step of its lesson`]),
+    )
+    expect(after((lesson) => (lesson.steps.at(-1).lookFor[1].back = 'your-talk'))).toEqual([
+      `${file} steps[2].lookFor[1].back: No earlier step has the id "your-talk"`,
+    ])
+  })
+
+  it('asks for points that can be reached, and for all that must be there', () => {
+    for (const enough of [1, 5])
+      expect(after((lesson) => (lesson.steps.at(-1).enough = enough))).toEqual([
+        expect.stringContaining('Ask for no more than there are'),
+      ])
+    expect(after((lesson) => delete lesson.steps.at(-1).enough)).toEqual([])
+  })
+
+  it('counts as a test of its skills', () => {
+    const uncovered = (withHelper: boolean) =>
+      problemsAfter({
+        [courseFile]: (course: Course) => course.skills.push('math.fractions.equal-shares'),
+        [lessonFile]: (lesson: Lesson) => lesson.skills.push('math.fractions.equal-shares'),
+        [file]: (lesson) => withHelper && (lesson.steps.at(-1).skills = ['math.fractions.equal-shares']),
+      })
+    expect(uncovered(false)).toEqual([
+      expect.stringContaining('No assessment item or task for a helper covers'),
+    ])
+    expect(uncovered(true)).toEqual([])
+  })
+})
+
 describe('the sample course', () => {
   it('validates and loads', () => {
     const { library, problems } = validateContent(sample())
@@ -85,10 +120,7 @@ describe('the sample course', () => {
     const types = (schema: { options: readonly { shape: { type: { value: string } } }[] }) =>
       schema.options.map((option) => option.shape.type.value).sort()
     expect(
-      lessons
-        .get('one-part')!
-        .steps.map((step) => step.type)
-        .sort(),
+      [...new Set([...lessons.values()].flatMap(({ steps }) => steps.map(({ type }) => type)))].sort(),
     ).toEqual(types(lessonStepSchema))
     expect(
       assessments
@@ -214,7 +246,7 @@ describe('rules across files', () => {
       { [lessonFile]: (l) => (l.id = 'other') },
       'must match the file or folder name "one-part"',
     ],
-    ['a wrong time total', { [courseFile]: (c) => (c.minutes = 99) }, 'add up to 25 minutes'],
+    ['a wrong time total', { [courseFile]: (c) => (c.minutes = 99) }, 'add up to 32 minutes'],
     [
       'a skill that nothing teaches',
       {
@@ -229,7 +261,7 @@ describe('rules across files', () => {
         [courseFile]: (c) => c.skills.push('math.fractions.equivalence'),
         [lessonFile]: (l) => l.skills.push('math.fractions.equivalence'),
       },
-      'No assessment item covers "math.fractions.equivalence"',
+      'No assessment item or task for a helper covers "math.fractions.equivalence"',
     ],
     [
       'an item skill missing from the course',
