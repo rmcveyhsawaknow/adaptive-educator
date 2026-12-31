@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "files-words-slides-check",
-  "minutes": 26,
+  "minutes": 28,
   "title": "Show what you can do",
-  "summary": "Twenty-one questions and tasks about hardware and software, bits, files, storage, pages, slides and typing.",
+  "summary": "Twenty-three questions and tasks about hardware and software, bits, files, storage, pages, slides and typing.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -175,13 +175,13 @@
       "difficulty": -0.1
     },
     {
-      "id": "t-write-e",
+      "id": "t-write-m",
       "type": "task",
       "skills": ["computing.data.on-and-off"],
-      "prompt": "Write the letter E in bits.",
-      "goal": "The code for E is 69. The eight values from left to right are 128, 64, 32, 16, 8, 4, 2, 1. Lay eight bits on the rack “Letter in bits”: a 1 for each value you need, and a 0 for each one you do not need. Then take a close look at the rack.",
+      "prompt": "Write the letter M in bits.",
+      "goal": "The code for M is 77. The eight values from left to right are 128, 64, 32, 16, 8, 4, 2, 1. Lay eight bits on the rack “Letter in bits”: a 1 for each value you need, and a 0 for each one you do not need. Then take a close look at the rack.",
       "difficulty": 0,
-      "explanation": "$69 = 64 + 4 + 1$, so the bits are 01000101.",
+      "explanation": "$77 = 64 + 8 + 4 + 1$, so the bits are 01001101.",
       "points": 2,
       "materials": [
         {
@@ -210,15 +210,15 @@
           "steps": [
             {
               "id": "see-e",
-              "instruction": "Lay eight bits for 69 on the rack. Then take a close look at it.",
+              "instruction": "Lay eight bits for 77 on the rack. Then take a close look at it.",
               "action": "inspect",
               "target": "e-rack",
               "check": {
                 "type": "equals",
                 "property": "order",
-                "value": "off-on-off-off-off-on-off-on"
+                "value": "off-on-off-off-on-on-off-on"
               },
-              "feedback": "Add up the values of your ones: 64, 4 and 1 make 69.",
+              "feedback": "Add up the values of your ones: 64, 8, 4 and 1 make 77.",
               "stays": true,
               "until": ["e-rack", "off", "on"]
             }
@@ -326,6 +326,41 @@
       "explanation": "png is a picture, wav is sound, and mp4 is video.",
       "difficulty": -1.1,
       "sources": ["um-formats"]
+    },
+    {
+      "id": "t-data",
+      "type": "multi",
+      "skills": ["computing.data.kinds-and-sizes"],
+      "prompt": "A game is saved on a tablet. Which of these are data, kept in bits? Choose all.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the points of each player"
+        },
+        {
+          "id": "b",
+          "text": "the sound when you win"
+        },
+        {
+          "id": "c",
+          "text": "the hand that holds the tablet",
+          "feedback": "You can touch it. It is not in the storage."
+        },
+        {
+          "id": "d",
+          "text": "the color of each pixel in the pictures"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What is in the storage of the tablet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Numbers, sounds and colors are all kept in bits.",
+      "difficulty": -0.6,
+      "sources": ["uri-bits"]
     },
     {
       "id": "t-read-sizes",
@@ -496,31 +531,31 @@
       "id": "t-best-place",
       "type": "choice",
       "skills": ["computing.systems.keep-and-move-files"],
-      "prompt": "A class of 25 works on one table of plant heights, at school and at home. The table must not get lost. What is best?",
+      "prompt": "Ida cuts a very large video, all by herself. Her network is slow and often breaks. Where should the video be while she works on it?",
       "options": [
         {
           "id": "a",
-          "text": "a flash drive that goes from child to child",
-          "feedback": "It is easy to lose, and only one child has it."
+          "text": "only in the cloud",
+          "feedback": "Each step would wait for the slow network."
         },
         {
           "id": "b",
-          "text": "the cloud, with a backup on another computer"
+          "text": "on her laptop, with a backup on a second drive"
         },
         {
           "id": "c",
-          "text": "the laptop of the teacher, locked in a drawer",
-          "feedback": "No one can work on it from home."
+          "text": "on a flash drive in the pocket of a friend",
+          "feedback": "She needs it all day, and it could get lost."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Who has to reach it? What if it gets lost?",
+          "text": "What does she need all the time? What if the laptop breaks?",
           "cost": 0.25
         }
       ],
-      "explanation": "In the cloud, all can reach it. The backup helps if something happens to it.",
+      "explanation": "The storage of the laptop is fast and works without a network. The backup helps if the laptop breaks.",
       "difficulty": -0.1,
       "sources": ["lehigh", "miami"]
     },
@@ -557,34 +592,66 @@
     },
     {
       "id": "t-programs",
-      "type": "match",
+      "type": "choice",
       "skills": ["computing.design.pages-and-slides"],
-      "prompt": "Which program fits best?",
-      "pairs": [
+      "prompt": "Lin wrote three pages about frogs in a word processor. Now she wants a small table with four frogs and their sizes in it. What is the easiest way?",
+      "options": [
         {
-          "id": "p1",
-          "left": "word processor",
-          "right": "a report with four pages"
+          "id": "a",
+          "text": "Type all three pages again in a spreadsheet.",
+          "feedback": "A spreadsheet is not made for long texts."
         },
         {
-          "id": "p2",
-          "left": "spreadsheet",
-          "right": "the scores of all games, with the average"
+          "id": "b",
+          "text": "Make the small table in the word processor."
         },
         {
-          "id": "p3",
-          "left": "web browser",
-          "right": "the opening times on the page of the zoo"
+          "id": "c",
+          "text": "Open the page in a web browser and add it there.",
+          "feedback": "A browser shows pages. It does not change them."
         }
       ],
+      "answer": "b",
       "hints": [
         {
-          "text": "Will you write, count or look something up?",
+          "text": "Does she want to count with the numbers, or just show them?",
           "cost": 0.25
         }
       ],
-      "explanation": "Long texts, numbers and web pages each have a program.",
+      "explanation": "Two programs can make a table. She does not have to count or sort, so a small one in the text is fine.",
       "difficulty": -1.1
+    },
+    {
+      "id": "t-format",
+      "type": "choice",
+      "skills": ["computing.design.pages-and-slides"],
+      "prompt": "Max’s page: the title is as small as the text, and the part “How to help” should come last, but stands first. What does he do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He makes the title larger, and cuts and pastes the part to the end."
+        },
+        {
+          "id": "b",
+          "text": "He makes all of the text larger, and deletes the part.",
+          "feedback": "Then the title does not stand out, and the part is gone."
+        },
+        {
+          "id": "c",
+          "text": "He uses a new font for each word.",
+          "feedback": "That makes it hard to read."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "One thing is about how it looks, one is about where it stands.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A large title helps the reader. To cut and paste moves the part.",
+      "difficulty": -0.6,
+      "sources": ["word-manual"]
     },
     {
       "id": "t-find-replace",
@@ -621,31 +688,31 @@
       "id": "t-list-kind",
       "type": "choice",
       "skills": ["computing.design.pages-and-slides"],
-      "prompt": "Which text should be a **numbered** list?",
+      "prompt": "You plan a talk on birds. Each bird gets a part, and each part has “food” and “nest” below it. What shows that best?",
       "options": [
         {
           "id": "a",
-          "text": "what animals live in the creek",
-          "feedback": "The order does not matter."
+          "text": "one long sentence",
+          "feedback": "No one sees what belongs to what."
         },
         {
           "id": "b",
-          "text": "how to plant a tree"
+          "text": "a numbered list from 1 to 20",
+          "feedback": "It shows an order, but not what belongs to which bird."
         },
         {
           "id": "c",
-          "text": "colors you like",
-          "feedback": "The order does not matter."
+          "text": "an outline"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "hints": [
         {
-          "text": "Where does the order matter?",
+          "text": "What shows parts and smaller parts?",
           "cost": 0.25
         }
       ],
-      "explanation": "To plant a tree, you do one step after the other.",
+      "explanation": "An outline shows the parts, and what is below each part.",
       "difficulty": -0.6
     },
     {

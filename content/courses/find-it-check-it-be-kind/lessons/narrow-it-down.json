@@ -60,7 +60,7 @@
         "src": "media/and-or-not.svg",
         "alt": "Three pairs of circles. Bees AND honey: only the part in both. Bees OR wasps: all. Bees NOT honey: bees without the part in both."
       },
-      "body": "Three small words help. **AND**: both words must be there. You get fewer results. **OR**: one of them is enough. You get more. **NOT**: the word must not be there. You get fewer. In many search engines, a minus sign does the job of NOT.",
+      "body": "Three small words help. **AND**: both words must be there. You get fewer results. **OR**: one of them is enough. You get more. **NOT**: the word must not be there. You get fewer.",
       "sources": ["boolean"]
     },
     {
@@ -194,6 +194,42 @@
           "sources": ["boolean"]
         }
       ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Use a limiter",
+      "item": {
+        "id": "use-limiter",
+        "type": "choice",
+        "skills": ["computing.data.search"],
+        "prompt": "Room 5 needs a photo of a bee hotel, and it must be free to use. The search shows 5,000 pages with text. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "add OR to the search",
+            "feedback": "That gives even more results."
+          },
+          {
+            "id": "b",
+            "text": "set the limiters: pictures, free to use"
+          },
+          {
+            "id": "c",
+            "text": "read all 5,000 pages",
+            "feedback": "That would take weeks."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "You know what kind of result you need. What sorts by kind?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two limiters, and only the kind of result you need is left.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "why",

@@ -69,21 +69,21 @@
         "alt": "Three ways: a password, you know it. A code on a phone, you have it. A fingerprint, you are it."
       },
       "body": "A device must find out if it is really you. That is **authentication**. There are three ways: something you *know*, such as a password or a PIN. Something you *have*, such as a phone that gets a code. Something you *are*, such as your fingerprint or your face. Two ways are safer than one: a thief who has your password still needs your phone.",
-      "sources": ["arizona"]
+      "sources": ["mfa-factors"]
     },
     {
       "id": "update",
       "type": "text",
       "title": "Close the holes",
       "body": "Programs have small holes that no one saw at first. An **update** closes them. It can also add new things. So do not put it off. But take updates only from the program itself or from the store of the device, not from a pop-up on a web page. Ask an adult if you are not sure.",
-      "sources": ["arizona", "lamar"]
+      "sources": ["cu-popups", "lamar"]
     },
     {
       "id": "net",
       "type": "text",
       "title": "Which network?",
       "body": "Wi-Fi in a café is open to all. Others on it may see what you send. So do nothing private there. At home, the Wi-Fi should have a password. If the browser says *Not secure* next to the address of a page, type no password there.",
-      "sources": ["windsor"]
+      "sources": ["windsor", "iowa-home"]
     },
     {
       "id": "habits",
@@ -136,7 +136,7 @@
         ],
         "explanation": "Real updates come from the device or its store.",
         "difficulty": -0.6,
-        "sources": ["lamar"]
+        "sources": ["cu-popups"]
       },
       "others": [
         {
@@ -203,6 +203,43 @@
           "sources": ["windsor"]
         }
       ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Look at the address",
+      "item": {
+        "id": "not-secure",
+        "type": "choice",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "Theo wants to log in to a chess page. Next to the address, it says *Not secure*. What does he do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He does not type his password there."
+          },
+          {
+            "id": "b",
+            "text": "He types it very fast.",
+            "feedback": "Others can still read it."
+          },
+          {
+            "id": "c",
+            "text": "He types it two times, to be sure.",
+            "feedback": "Then he sends it two times."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who could read what he types?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What he types there could be read by others on the way.",
+        "difficulty": -0.6,
+        "sources": ["windsor"]
+      }
     },
     {
       "id": "why",

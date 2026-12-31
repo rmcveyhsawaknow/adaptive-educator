@@ -75,8 +75,8 @@
       "id": "way",
       "type": "text",
       "title": "Which way?",
-      "body": "Each way is good for something. An *email* is good for a longer text that can wait. A *chat* is good for a quick question. In a *shared document*, you add a comment and do not delete the work of others. In a *video call*, turn off your microphone when you do not talk. Bad news is best told face to face.",
-      "sources": ["uw-netiquette"]
+      "body": "Each way is good for something. An *email* is good for a longer text that can wait. A *chat* is good for a quick question. A *video call* is good if you have to talk back and forth. Bad news is best told face to face. In a *shared document*, add a comment, and do not delete the work of others.",
+      "sources": ["bu-channels"]
     },
     {
       "id": "worked",
@@ -195,6 +195,43 @@
           "sources": ["uw-netiquette"]
         }
       ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Choose the way",
+      "item": {
+        "id": "which-way",
+        "type": "match",
+        "skills": ["computing.design.stand-up-online"],
+        "prompt": "Which way fits best?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "email",
+            "right": "three questions to a zoo, with no hurry"
+          },
+          {
+            "id": "p2",
+            "left": "chat",
+            "right": "“Bus is late, save me a seat!”"
+          },
+          {
+            "id": "p3",
+            "left": "face to face",
+            "right": "to tell a friend that you lost her book"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one is quick? Which one is hard to hear?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What can wait goes in an email, a quick note in a chat, and bad news is told face to face.",
+        "difficulty": -0.6,
+        "sources": ["bu-channels"]
+      }
     },
     {
       "id": "why",

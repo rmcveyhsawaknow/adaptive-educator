@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "find-check-kind-check",
-  "minutes": 28,
+  "minutes": 30,
   "title": "Show what you can do",
-  "summary": "Twenty-three questions and tasks about searching, sources, credit, private information, footprints and kind words.",
+  "summary": "Twenty-five questions and tasks about searching, sources, credit, private information, footprints and kind words.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -159,33 +159,32 @@
       "id": "t-refine",
       "type": "choice",
       "skills": ["computing.data.search"],
-      "prompt": "You search for *“blue whale song at night”* with the quotation marks and get no result. What do you change first?",
+      "prompt": "Finn needs a *video* on how a beaver builds, and it should be new. His search *beaver AND dam* brings 8,000 results, most of them old texts. What works best?",
       "options": [
         {
           "id": "a",
-          "text": "Add NOT whale.",
-          "feedback": "You want whales."
+          "text": "Type *beaver OR dam*.",
+          "feedback": "That brings even more."
         },
         {
           "id": "b",
-          "text": "Search for the same again.",
-          "feedback": "You will get the same: nothing."
+          "text": "Set limiters: videos, from the last year."
         },
         {
           "id": "c",
-          "text": "Take the marks away."
+          "text": "Put *“beaver dam video new”* in quotation marks.",
+          "feedback": "Hardly any page has these four words in this order."
         }
       ],
-      "answer": "c",
+      "answer": "b",
       "hints": [
         {
-          "text": "What do the marks ask for?",
+          "text": "Are the words wrong, or is it the kind of result?",
           "cost": 0.25
         }
       ],
-      "explanation": "The marks ask for just these words in this order. Hardly any page has that.",
-      "difficulty": -0.1,
-      "sources": ["boolean"]
+      "explanation": "The words are fine. He knows the kind and the age of the result, and limiters sort by that.",
+      "difficulty": -0.1
     },
     {
       "id": "t-trust",
@@ -317,7 +316,39 @@
       ],
       "explanation": "It belongs to all, so you do not have to ask.",
       "difficulty": -0.6,
-      "sources": ["cc"]
+      "sources": ["cc-public-domain"]
+    },
+    {
+      "id": "t-fair-legal",
+      "type": "choice",
+      "skills": ["computing.design.use-with-credit"],
+      "prompt": "Rosa writes a report on a new comic book. What may she do **without** asking?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put the whole book on her web page.",
+          "feedback": "That is against the law. She may have to take it down, and it can cost money."
+        },
+        {
+          "id": "b",
+          "text": "Get the film of the book from a page that may not share it.",
+          "feedback": "A copy from there is not legal, and it can cost money."
+        },
+        {
+          "id": "c",
+          "text": "Show one small picture and say what she thinks of it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one takes only a small part?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A small part, to write about it, is most likely fair use. She names who drew it.",
+      "difficulty": -0.6,
+      "sources": ["law-fair-use", "law-damages"]
     },
     {
       "id": "t-purpose",
@@ -440,6 +471,11 @@
           "id": "p3",
           "left": "a made-up user name",
           "right": "A game shows your name to all."
+        },
+        {
+          "id": "p4",
+          "left": "a secure connection",
+          "right": "You must type a password on a web page."
         }
       ],
       "hints": [
@@ -552,31 +588,31 @@
       "id": "t-tracking",
       "type": "choice",
       "skills": ["computing.design.footprint"],
-      "prompt": "A page asks: “May we use cookies for ads?” You say no. What changes?",
+      "prompt": "A radio app is free and full of ads. How does it earn money, and what do you give for it?",
       "options": [
         {
           "id": "a",
-          "text": "Ad firms learn less about you."
+          "text": "Firms pay for the ads, and it collects data about you."
         },
         {
           "id": "b",
-          "text": "You will never see an ad again.",
-          "feedback": "You still see ads. They just know less about you."
+          "text": "It earns nothing. The makers just like to be nice.",
+          "feedback": "Making an app costs money."
         },
         {
           "id": "c",
-          "text": "The page has to close.",
-          "feedback": "The page can go on without them."
+          "text": "You pay with the battery of the tablet.",
+          "feedback": "No one earns money with your battery."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "What do ad firms do with a cookie?",
+          "text": "Who pays, and for what?",
           "cost": 0.25
         }
       ],
-      "explanation": "Without these cookies, it is harder for ad firms to follow you from page to page.",
+      "explanation": "Firms pay more for ads that fit you. So the app, or a cookie on a page, follows what you do. That is tracking.",
       "difficulty": -0.6,
       "sources": ["ny-tracking"]
     },
@@ -677,7 +713,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Each answer makes it grow. An adult can end it.",
+      "explanation": "Each answer makes it grow. An adult can end it, and the sooner, the fewer people get hurt.",
       "difficulty": -0.1,
       "sources": ["ucla-cyberbullying"]
     },
@@ -685,33 +721,68 @@
       "id": "t-polite",
       "type": "choice",
       "skills": ["computing.design.stand-up-online"],
-      "prompt": "You write to a museum that you do not know. How do you start?",
+      "prompt": "You do not know the people at the museum. You have four questions for them, and there is no hurry. What do you do?",
       "options": [
         {
           "id": "a",
-          "text": "“Dear museum team,”"
+          "text": "I write an email: “Dear museum team, …”"
         },
         {
           "id": "b",
-          "text": "“HEY YOU!!!”",
-          "feedback": "That looks like shouting."
+          "text": "I write in a chat: “HEY YOU, FOUR QUESTIONS!!!”",
+          "feedback": "That looks like shouting, and a chat is for short things."
         },
         {
           "id": "c",
-          "text": "“sup”",
-          "feedback": "That is for a friend."
+          "text": "I make a video call at night: “sup?”",
+          "feedback": "No one is there, and “sup” is for a friend."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "Who will read it?",
+          "text": "Which way can wait? Which words fit people you do not know?",
           "cost": 0.25
         }
       ],
-      "explanation": "You do not know them, so you are polite.",
+      "explanation": "An email can wait, and it has room for four questions. You do not know them, so you are polite.",
       "difficulty": -1.1,
-      "sources": ["uw-netiquette"]
+      "sources": ["uw-netiquette", "bu-channels"]
+    },
+    {
+      "id": "t-effects",
+      "type": "multi",
+      "skills": ["computing.design.stand-up-online"],
+      "prompt": "What can cyberbullying do? Choose **all** that are true.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The child sleeps badly or is afraid of school."
+        },
+        {
+          "id": "b",
+          "text": "The family of the child worries."
+        },
+        {
+          "id": "c",
+          "text": "The tablet of the child gets slower.",
+          "feedback": "It hurts people, not devices."
+        },
+        {
+          "id": "d",
+          "text": "A whole class feels less safe and learns less."
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "It hurts more than one person.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It hurts the child, the family and the class. So tell an adult right away.",
+      "difficulty": -0.6,
+      "sources": ["ucla-cyberbullying"]
     },
     {
       "id": "t-policy",
@@ -812,33 +883,33 @@
       "id": "t-views-why",
       "type": "choice",
       "skills": ["computing.design.many-views"],
-      "prompt": "The wide, soft handle was made for people with sore hands. Why did so many others buy it, too?",
+      "prompt": "The wide, soft handle was made for people with sore hands. Why can it help **others**, too?",
       "options": [
         {
           "id": "a",
-          "text": "It was the only peeler in the store.",
-          "feedback": "There were many others."
+          "text": "Because it makes their hands sore.",
+          "feedback": "No one wants that."
         },
         {
           "id": "b",
-          "text": "A thing that is easy for them is easy for all."
+          "text": "Because it is easy to hold for wet or small hands as well."
         },
         {
           "id": "c",
-          "text": "They wanted to have sore hands.",
-          "feedback": "No one wants that."
+          "text": "Because it is the only peeler in the store.",
+          "feedback": "There are many others."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "How does a wide, soft handle feel to you?",
+          "text": "How does a wide, soft handle feel with wet fingers?",
           "cost": 0.25
         }
       ],
       "explanation": "Asking people who have it hard can make a product better for everyone.",
       "difficulty": -0.1,
-      "sources": ["cooper-hewitt"]
+      "sources": ["peeler-story"]
     }
   ]
 }
