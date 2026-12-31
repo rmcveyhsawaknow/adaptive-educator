@@ -6,17 +6,17 @@ Department of education: [New Hampshire Department of Education](https://www.edu
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
-| Math           | 3-5                | 84 + 30 of 114                        | 84 + 30 of 114                        |
+| Math           | 3-5                | 99 + 15 of 114                        | 99 + 15 of 114                        |
 | Math           | 6-8                | 99 + 27 of 126                        | 99 + 27 of 126                        |
-| Math           | 9-12               | 53 + 106 of 192                       | 53 + 106 of 192                       |
-| English        | K-2                | 50 + 83 of 224, and 2 with a helper   | 50 + 83 of 224, and 2 with a helper   |
-| English        | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
-| English        | 6-8                | 102 + 43 of 273, and 32 with a helper | 102 + 43 of 273, and 32 with a helper |
+| Math           | 9-12               | 96 + 60 of 192, and 3 with a helper   | 96 + 60 of 192, and 3 with a helper   |
+| English        | K-2                | 79 + 37 of 224, and 17 with a helper  | 79 + 37 of 224, and 17 with a helper  |
+| English        | 3-5                | 60 + 21 of 262, and 31 with a helper  | 60 + 21 of 262, and 31 with a helper  |
+| English        | 6-8                | 101 + 39 of 273, and 32 with a helper | 101 + 39 of 273, and 32 with a helper |
 | English        | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 8 + 24 of 33                          | 8 + 24 of 33                          |
@@ -26,10 +26,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 1 + 18 of 39                          | 1 + 18 of 39                          |
 | Social studies | 3-5                | 3 + 29 of 66                          | 3 + 29 of 66                          |
 | Social studies | 6-8                | 1 + 14 of 54                          | 1 + 14 of 54                          |
-| Social studies | 9-12               | 4 + 52 of 106                         | 4 + 52 of 106                         |
+| Social studies | 9-12               | 4 + 54 of 106                         | 4 + 54 of 106                         |
 | Social studies | More than one band | 4 + 26 of 63                          | 4 + 26 of 63                          |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of New Hampshire itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of New Hampshire itself.
 
 ## Standards
 
@@ -41,6 +41,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [K-12 Social Studies New Hampshire Curriculum Framework](https://www.education.nh.gov/sites/g/files/ehbemt326/files/inline-documents/standards-socialstudies-framework.pdf). Kindergarten to grade 12. Adopted in 2006.       | 2026-12-28 |
 | Arts                           | [NH College and Career Ready Standards: The Arts](https://www.education.nh.gov/who-we-are/division-of-learner-support/bureau-of-instructional-support/career-and-college-ready-standards).                                    | 2026-12-28 |
 | Computing                      | [New Hampshire Computer Science Standards](https://www.education.nh.gov/sites/g/files/ehbemt326/files/inline-documents/standards-cs1.pdf). Kindergarten to grade 12. Based on: csta. The state made changes. Adopted in 2018. | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                | 2026-12-31 |
 | Career and technical education | [Career and technical education program competencies](https://www.education.nh.gov/sites/g/files/ehbemt326/files/inline-documents/2020-04/perkins-v-state-plan.pdf).                                                          | 2026-12-28 |
 
 ## Tests

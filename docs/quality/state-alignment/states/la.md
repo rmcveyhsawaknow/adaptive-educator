@@ -6,17 +6,17 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 48 + 32 of 87, and 7 with a helper    | 48 + 32 of 87, and 7 with a helper    |
-| Math           | 3-5                | 92 + 37 of 129                        | 92 + 37 of 129                        |
+| Math           | 3-5                | 106 + 23 of 129                       | 106 + 23 of 129                       |
 | Math           | 6-8                | 98 + 28 of 126                        | 98 + 28 of 126                        |
-| Math           | 9-12               | 55 + 91 of 159                        | 55 + 91 of 159                        |
-| English        | K-2                | 50 + 85 of 225, and 2 with a helper   | 50 + 85 of 225, and 2 with a helper   |
-| English        | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
-| English        | 6-8                | 102 + 43 of 272, and 31 with a helper | 102 + 43 of 272, and 31 with a helper |
+| Math           | 9-12               | 99 + 44 of 159, and 3 with a helper   | 99 + 44 of 159, and 3 with a helper   |
+| English        | K-2                | 79 + 38 of 225, and 17 with a helper  | 79 + 38 of 225, and 17 with a helper  |
+| English        | 3-5                | 61 + 21 of 262, and 31 with a helper  | 61 + 21 of 262, and 31 with a helper  |
+| English        | 6-8                | 101 + 39 of 272, and 31 with a helper | 101 + 39 of 272, and 31 with a helper |
 | English        | 9-12               | 52 + 68 of 228                        | 52 + 68 of 228                        |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 8 + 24 of 33                          | 8 + 24 of 33                          |
@@ -31,7 +31,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing      | 9-12               | 3 + 35 of 49                          | 3 + 35 of 49                          |
 | Computing      | More than one band | 4 + 17 of 34                          | 4 + 17 of 34                          |
 
-Not compared: Arts and Career and technical education. The reviewers compared 88 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 90 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
 
 ## Standards
 
@@ -45,6 +45,7 @@ Not compared: Arts and Career and technical education. The reviewers compared 88
 | Social studies                 | [2022 K-12 Louisiana Student Standards for Social Studies](https://doe.louisiana.gov/school-system-leaders/academic-strategy/louisiana-student-standards). Kindergarten to grade 12. Adopted in 2022. Schools have used it since fall 2023. A code looks like this: 1.10                                  | 2026-12-28 |
 | Arts                           | [Bulletin 1963: Louisiana Arts Content Standards](https://doe.louisiana.gov/school-system-leaders/academic-strategy/louisiana-student-standards). Kindergarten to grade 12. Adopted in 2004. A code looks like this: D-CE-M3                                                                              | 2026-12-28 |
 | Computing                      | [K-12 Louisiana Student Standards for Computer Science](https://doe.louisiana.gov/school-system-leaders/academic-strategy/louisiana-student-standards). Kindergarten to grade 12. Adopted in 2024. Schools start to use it in fall 2027. A code looks like this: E.CS.1A                                  | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                            | 2026-12-31 |
 | Career and technical education | [Career and technical education content standards (Bulletins 106 to 110, 114, 115, 122, 128 and 1977)](https://bese.louisiana.gov/policy).                                                                                                                                                                | 2026-12-28 |
 
 ## Tests

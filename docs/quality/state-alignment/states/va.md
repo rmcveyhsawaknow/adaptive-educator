@@ -6,28 +6,28 @@ Department of education: [Virginia Department of Education](https://www.doe.virg
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 27 + 131 of 211, and 5 with a helper  | 27 + 131 of 211, and 5 with a helper  |
-| Math           | 3-5    | 70 + 177 of 310                       | 70 + 177 of 310                       |
-| Math           | 6-8    | 78 + 148 of 265                       | 78 + 148 of 265                       |
-| Math           | 9-12   | 45 + 379 of 868                       | 45 + 379 of 868                       |
-| English        | K-2    | 25 + 118 of 234, and 1 with a helper  | 25 + 118 of 234, and 1 with a helper  |
-| English        | 3-5    | 54 + 121 of 257, and 39 with a helper | 54 + 121 of 257, and 39 with a helper |
-| English        | 6-8    | 25 + 108 of 244, and 21 with a helper | 25 + 108 of 244, and 21 with a helper |
+| Math           | 3-5    | 86 + 156 of 310, and 5 with a helper  | 86 + 156 of 310, and 5 with a helper  |
+| Math           | 6-8    | 91 + 135 of 265                       | 91 + 135 of 265                       |
+| Math           | 9-12   | 96 + 332 of 868                       | 96 + 332 of 868                       |
+| English        | K-2    | 46 + 79 of 234, and 15 with a helper  | 46 + 79 of 234, and 15 with a helper  |
+| English        | 3-5    | 30 + 76 of 257, and 11 with a helper  | 30 + 76 of 257, and 11 with a helper  |
+| English        | 6-8    | 25 + 100 of 244, and 21 with a helper | 25 + 100 of 244, and 21 with a helper |
 | English        | 9-12   | 42 + 192 of 347                       | 42 + 192 of 347                       |
 | Science        | K-2    | 6 + 61 of 130                         | 6 + 61 of 130                         |
-| Science        | 3-5    | 9 + 60 of 150                         | 9 + 60 of 150                         |
+| Science        | 3-5    | 9 + 59 of 150                         | 9 + 59 of 150                         |
 | Science        | 6-8    | 14 + 63 of 175                        | 14 + 63 of 175                        |
 | Science        | 9-12   | 18 + 81 of 261                        | 18 + 81 of 261                        |
 | Social studies | K-2    | 5 + 42 of 154                         | 5 + 42 of 154                         |
-| Social studies | 3-5    | 4 + 64 of 167                         | 4 + 64 of 167                         |
+| Social studies | 3-5    | 4 + 63 of 167                         | 4 + 63 of 167                         |
 | Social studies | 6-8    | 6 + 98 of 210                         | 6 + 98 of 210                         |
-| Social studies | 9-12   | 4 + 110 of 336                        | 4 + 110 of 336                        |
+| Social studies | 9-12   | 4 + 113 of 336                        | 4 + 113 of 336                        |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Virginia itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Virginia itself.
 
 ## Standards
 
@@ -41,6 +41,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Arts                           | [Fine Arts Standards of Learning](https://www.doe.virginia.gov/teaching-learning-assessment/instruction/fine-arts). Adopted in 2020.                                                                                                                                                                     | 2026-12-28 |
 | Computing                      | [2024 Computer Science Standards of Learning](https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/standards-of-learning). Kindergarten to grade 8. Adopted in 2024. Schools have used it since fall 2025.                                                               | 2026-12-28 |
 | Computing                      | [Digital Learning Integration Standards of Learning](https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/digital-learning-integration/standards-of-learning). Kindergarten to grade 12. Based on: ISTE Standards for Students. The state made changes. Adopted in 2020. | 2026-12-27 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                           | 2026-12-31 |
 | Career and technical education | [Career and technical education curriculum frameworks](https://www.cteresource.org/career-clusters/).                                                                                                                                                                                                    | 2026-12-28 |
 
 ## Tests

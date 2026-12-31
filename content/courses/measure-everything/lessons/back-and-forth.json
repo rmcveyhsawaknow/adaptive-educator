@@ -5,7 +5,7 @@
   "summary": "Fill in tables, change pounds, cups and yards, and go from a small unit to a larger one.",
   "skills": ["math.measurement.convert-units"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -221,6 +221,62 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-liquid",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "cups-to-pints",
+        "type": "numeric",
+        "skills": ["math.measurement.convert-units"],
+        "prompt": "A school kitchen has 18 cups of milk. 2 cups are 1 pint. How many **pints** is that?",
+        "answer": 9,
+        "mistakes": [
+          {
+            "answer": 36,
+            "feedback": "A pint is larger than a cup. So divide, and do not multiply."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is a pint smaller or larger than a cup?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A pint is larger, so divide: 18 ÷ 2 = 9.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-liters",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ml-to-liters",
+        "type": "numeric",
+        "skills": ["math.measurement.convert-units"],
+        "prompt": "A fish tank gets 7,000 mL of water. 1,000 mL are 1 L. How many **liters** is that?",
+        "answer": 7,
+        "mistakes": [
+          {
+            "answer": 7000000,
+            "feedback": "A liter is larger than a milliliter. So divide."
+          },
+          {
+            "answer": 70,
+            "feedback": "There are 1,000 mL in a liter, and not 100."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many thousands are in 7,000?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7,000 ÷ 1,000 = 7.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "try-days",

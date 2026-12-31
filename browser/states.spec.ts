@@ -24,7 +24,7 @@ const facts = (id: string, name: string, over: object = {}) => ({
       ],
     },
     ...Object.fromEntries(
-      ['ela', 'science', 'social-studies', 'arts', 'computing', 'practical'].map((subject) => [
+      ['ela', 'science', 'social-studies', 'arts', 'computing', 'personal-finance', 'practical'].map((subject) => [
         subject,
         none,
       ]),

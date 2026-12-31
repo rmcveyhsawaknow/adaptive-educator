@@ -5,7 +5,7 @@
   "summary": "Give a chance as a number from 0 to 1.",
   "skills": ["math.data.probability"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -51,6 +51,47 @@
       },
       "body": "Will it rain? Will your team win? The **probability** of an event is a number from 0 to 1. It tells how likely the event is. You can write it as a fraction, a decimal or a percent: ¼ = 0.25 = 25%.",
       "sources": ["im-probabilities"]
+    },
+    {
+      "id": "try-near",
+      "type": "check",
+      "title": "What does the number say?",
+      "item": {
+        "id": "near-numbers",
+        "type": "match",
+        "skills": ["math.data.probability"],
+        "prompt": "What does each probability tell you? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "0.04",
+            "right": "It hardly ever happens."
+          },
+          {
+            "id": "p2",
+            "left": "0.51",
+            "right": "It happens about as often as not."
+          },
+          {
+            "id": "p3",
+            "left": "0.97",
+            "right": "It nearly always happens."
+          },
+          {
+            "id": "p4",
+            "left": "1",
+            "right": "It is certain."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look for each number on the bar from 0 to 1.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Near 0 means unlikely, near one half means neither likely nor unlikely, and near 1 means likely. Only 1 itself is certain.",
+        "difficulty": 0.5
+      }
     },
     {
       "id": "wheel",

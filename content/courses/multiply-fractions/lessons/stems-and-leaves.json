@@ -5,7 +5,7 @@
   "summary": "Count a list in a table, and sort it into stems and leaves.",
   "skills": ["math.data.line-plots"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -125,6 +125,53 @@
       }
     },
     {
+      "id": "table-worked",
+      "type": "example",
+      "title": "Solve a problem with the table",
+      "problem": "The table of the pea pods says: 5 seeds, 2 pods. 6 seeds, 4 pods. 7 seeds, 3 pods. 8 seeds, 1 pod. How many seeds are that in all?",
+      "work": [
+        "2 pods with 5 seeds: 2 × 5 = 10.",
+        "4 pods with 6 seeds: 4 × 6 = 24.",
+        "3 pods with 7 seeds: 3 × 7 = 21. One pod with 8 seeds: 8.",
+        "10 + 24 + 21 + 8 = 63."
+      ],
+      "answer": "63 seeds. Do not just add 5, 6, 7 and 8: most of them come up more than once."
+    },
+    {
+      "id": "try-goals",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "goals-in-all",
+        "type": "numeric",
+        "skills": ["math.data.line-plots"],
+        "prompt": "The table shows how many goals a team scored in its games. How many **goals** did the team score in all?",
+        "image": {
+          "src": "media/frequency-goals.svg",
+          "alt": "A frequency table. 0 goals: 3 games. 1 goal: 5 games. 2 goals: 4 games. 3 goals: 2 games."
+        },
+        "answer": 19,
+        "mistakes": [
+          {
+            "answer": 14,
+            "feedback": "That is the number of games. Multiply the goals by the games in each row."
+          },
+          {
+            "answer": 6,
+            "feedback": "You added 0, 1, 2 and 3. But 1 goal came up in 5 games, so it counts 5 times."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many goals are in the 4 games with 2 goals?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 × 0 = 0, 5 × 1 = 5, 4 × 2 = 8 and 2 × 3 = 6. 5 + 8 + 6 = 19.",
+        "difficulty": -0.3
+      }
+    },
+    {
       "id": "stems",
       "type": "image",
       "title": "Stems and leaves",
@@ -224,6 +271,78 @@
         "alt": "A plot called Plants, in centimeters. Stem 2 has the leaves 7 and 9. Stem 3 has 0, 4, 4 and 8. Stem 4 has 2. The key says that 3 and 4 mean 3.4 centimeters."
       },
       "body": "It works for tenths, too. Here the stem is the whole number, and the leaf is the tenth. Always read the key first: 3 | 4 means 3.4 cm here, and not 34."
+    },
+    {
+      "id": "try-make-decimals",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "match-stems-decimals",
+        "type": "match",
+        "skills": ["math.data.line-plots"],
+        "prompt": "Make a stem-and-leaf plot of these tomatoes, in ounces: 5.8, 4.1, 6.3, 5.0, 4.7, 5.8, 6.6. The key is 5 | 8 means 5.8. Match each stem with its leaves.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Stem 4",
+            "right": "1 7"
+          },
+          {
+            "id": "b",
+            "left": "Stem 5",
+            "right": "0 8 8"
+          },
+          {
+            "id": "c",
+            "left": "Stem 6",
+            "right": "3 6"
+          }
+        ],
+        "hints": [
+          {
+            "text": "The whole number is the stem.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4.1 and 4.7 share stem 4. 5.0, 5.8 and 5.8 share stem 5. 6.3 and 6.6 share stem 6.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "try-title",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "title-for-tomatoes",
+        "type": "choice",
+        "skills": ["math.data.line-plots"],
+        "prompt": "Someone who was not there looks at the plot of the tomatoes. Which title is the **best**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tomatoes",
+            "feedback": "That does not tell what the numbers are: how heavy, how long or how many?"
+          },
+          {
+            "id": "b",
+            "text": "How many tomatoes grow on each plant",
+            "feedback": "The plot does not count tomatoes. Each number tells how heavy one is."
+          },
+          {
+            "id": "c",
+            "text": "How heavy our tomatoes are, in ounces"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does one number, such as 5.8, tell you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A good title says what was measured, and in which unit.",
+        "difficulty": -0.4
+      }
     },
     {
       "id": "try-plants",
@@ -366,7 +485,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, in the lab, you make a plot with a title, a key and a message. Then you find out what to do when things do not share out evenly."
+      "body": "Next, in the lab, you make a plot with a title, a key and a message. Then you show what you know about plots."
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "investigator-check",
-  "minutes": 42,
+  "minutes": 45,
   "title": "Show what you can do",
-  "summary": "Thirty-six questions about new cases: a pond, some bees, a ship in the ice, and more.",
+  "summary": "Thirty-nine questions about new cases: a pond, some bees, a ship in the ice, and more.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -483,6 +483,78 @@
       "difficulty": 1.45
     },
     {
+      "id": "check-technical",
+      "type": "choice",
+      "skills": ["ela.informational.words-in-sources"],
+      "prompt": "This text is made up. “After the storm, the *turbidity* of the lake went up. The day before, we could see our white test plate 12 feet down. Now it was gone from sight at 2 feet.” What does **turbidity** mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how cold the water is",
+          "feedback": "Did they measure how warm it was?"
+        },
+        {
+          "id": "b",
+          "text": "how deep the lake is",
+          "feedback": "The lake did not get less deep. What happened to the plate?"
+        },
+        {
+          "id": "c",
+          "text": "how cloudy the water is"
+        },
+        {
+          "id": "d",
+          "text": "how fast the water flows",
+          "feedback": "Does the text tell how fast it moved?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Why can they no longer see the plate?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The plate is out of sight sooner, so the water has become cloudy. The word names just that.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-public",
+      "type": "choice",
+      "skills": ["ela.informational.words-in-sources"],
+      "prompt": "This text is made up. “In 1871, the farmers of the valley sent a *petition* to the governor. More than 200 of them had signed it. They asked for a bridge, and in spring he sent an answer.” What is a **petition**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a law that everybody in the valley must follow",
+          "feedback": "Do the farmers give an order here?"
+        },
+        {
+          "id": "b",
+          "text": "a written request that many people sign"
+        },
+        {
+          "id": "c",
+          "text": "a drawing that shows how to build a bridge",
+          "feedback": "A bridge is what they ask for. What did they sign?"
+        },
+        {
+          "id": "d",
+          "text": "a tax that farmers pay to the governor",
+          "feedback": "Do they send money?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did they do with it, and what did they want?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Many people signed it, and it asked someone in power for something. So it is a request.",
+      "difficulty": 1
+    },
+    {
       "id": "check-ship-kind",
       "type": "choice",
       "skills": ["ela.informational.first-and-second-hand"],
@@ -574,6 +646,42 @@
       ],
       "explanation": "A later author can put many sources together. The writer of the log saw only his own ship.",
       "difficulty": 1.45
+    },
+    {
+      "id": "check-built",
+      "type": "choice",
+      "skills": ["ela.informational.first-and-second-hand"],
+      "prompt": "You want to know **how many trees** the city planted on Mill Street in 1931. Which source do you open first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the memories of a gardener, told in no fixed order",
+          "feedback": "He may know. But how long would you search, and would he know the number?"
+        },
+        {
+          "id": "b",
+          "text": "a stack of all the city’s newspapers of 1931",
+          "feedback": "It may be in there. How would you find it?"
+        },
+        {
+          "id": "c",
+          "text": "the city’s report for 1931, with a table by street"
+        },
+        {
+          "id": "d",
+          "text": "a photo of Mill Street with its young trees, from 1931",
+          "feedback": "You could count the trees in the picture. Are they all in it?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is sorted by what you look for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The report comes from the city that planted them. And its table is sorted by street, so you find the number at once.",
+      "difficulty": 1.1
     },
     {
       "id": "check-fact",

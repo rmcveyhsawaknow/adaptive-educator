@@ -5,7 +5,7 @@
   "summary": "Count the cubes in a box, one layer at a time.",
   "skills": ["math.measurement.volume"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -99,6 +99,18 @@
       "answer": "The volume is 90 cubic centimeters."
     },
     {
+      "id": "bottom-worked",
+      "type": "example",
+      "title": "When you know the bottom",
+      "problem": "The bottom of a crate has an area of 18 square feet. The crate is 4 feet high. What is its volume?",
+      "work": [
+        "One layer of cubes, 1 foot high, covers the bottom. That is 18 cubes.",
+        "The crate is 4 feet high, so there are 4 layers.",
+        "18 × 4 = 72."
+      ],
+      "answer": "The volume is 72 cubic feet. With B for the area of the bottom, the rule is V = B × h. You do not need the length and the width."
+    },
+    {
       "id": "try-box",
       "type": "check",
       "title": "Your turn",
@@ -187,6 +199,72 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-bottom",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "pond-volume",
+        "type": "numeric",
+        "skills": ["math.measurement.volume"],
+        "prompt": "The bottom of a pool has an area of 25 square meters. The water is 2 meters deep. How many cubic meters of water is that?",
+        "answer": 50,
+        "mistakes": [
+          {
+            "answer": 27,
+            "feedback": "You added. Each meter of height is one more layer of 25 cubes."
+          },
+          {
+            "answer": 100,
+            "feedback": "You multiplied by 4. The pool has two layers of 25 cubes."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many cubes are in one layer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "V = B × h: 25 × 2 = 50.",
+        "difficulty": 0.1
+      }
+    },
+    {
+      "id": "try-both-rules",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "two-rules-one-box",
+        "type": "choice",
+        "skills": ["math.measurement.volume"],
+        "prompt": "A box is 5 inches long, 3 inches wide and 4 inches high. Which line uses the **area of the bottom** in the right way?",
+        "options": [
+          {
+            "id": "a",
+            "text": "15 × 4 = 60"
+          },
+          {
+            "id": "b",
+            "text": "5 + 3 = 8, and 8 × 4 = 32",
+            "feedback": "The area of the bottom is 5 × 3, not 5 + 3."
+          },
+          {
+            "id": "c",
+            "text": "20 × 5 = 100",
+            "feedback": "5 × 4 is the area of a side. Then you have to multiply it by the width."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is the area of the bottom?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bottom has an area of 5 × 3 = 15. 15 × 4 = 60. That is the same as 5 × 3 × 4.",
+        "difficulty": 0
+      }
     },
     {
       "id": "try-turn",

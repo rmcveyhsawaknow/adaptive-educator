@@ -6,31 +6,35 @@ Department of education: [Office of Superintendent of Public Instruction](https:
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today                                 | With all courses                      |
-| -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
-| Math           | 3-5                | 84 + 30 of 114                        | 84 + 30 of 114                        |
-| Math           | 6-8                | 99 + 27 of 126                        | 99 + 27 of 126                        |
-| Math           | 9-12               | 53 + 106 of 192                       | 53 + 106 of 192                       |
-| English        | K-2                | 50 + 83 of 224, and 2 with a helper   | 50 + 83 of 224, and 2 with a helper   |
-| English        | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
-| English        | 6-8                | 102 + 43 of 273, and 32 with a helper | 102 + 43 of 273, and 32 with a helper |
-| English        | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
-| English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| Science        | K-2                | 8 + 24 of 33                          | 8 + 24 of 33                          |
-| Science        | 3-5                | 25 + 20 of 45                         | 25 + 20 of 45                         |
-| Science        | 6-8                | 30 + 29 of 59                         | 30 + 29 of 59                         |
-| Science        | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies | K-2                | 33 + 66 of 141                        | 33 + 66 of 141                        |
-| Social studies | 3-5                | 40 + 109 of 194                       | 40 + 109 of 194                       |
-| Social studies | 6-8                | 3 + 44 of 72                          | 3 + 44 of 72                          |
-| Social studies | 9-12               | 27 + 70 of 132                        | 27 + 70 of 132                        |
-| Computing      | K-2                | 4 + 6 of 18                           | 4 + 6 of 18                           |
-| Computing      | 3-5                | 9 + 12 of 21                          | 9 + 12 of 21                          |
-| Computing      | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |
-| Computing      | 9-12               | 9 + 33 of 58                          | 9 + 33 of 58                          |
+| Subject          | Grades             | Today                                 | With all courses                      |
+| ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
+| Math             | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
+| Math             | 3-5                | 99 + 15 of 114                        | 99 + 15 of 114                        |
+| Math             | 6-8                | 99 + 27 of 126                        | 99 + 27 of 126                        |
+| Math             | 9-12               | 96 + 60 of 192, and 3 with a helper   | 96 + 60 of 192, and 3 with a helper   |
+| English          | K-2                | 79 + 37 of 224, and 17 with a helper  | 79 + 37 of 224, and 17 with a helper  |
+| English          | 3-5                | 60 + 21 of 262, and 31 with a helper  | 60 + 21 of 262, and 31 with a helper  |
+| English          | 6-8                | 101 + 39 of 273, and 32 with a helper | 101 + 39 of 273, and 32 with a helper |
+| English          | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
+| English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
+| Science          | K-2                | 8 + 24 of 33                          | 8 + 24 of 33                          |
+| Science          | 3-5                | 25 + 20 of 45                         | 25 + 20 of 45                         |
+| Science          | 6-8                | 30 + 29 of 59                         | 30 + 29 of 59                         |
+| Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
+| Social studies   | K-2                | 33 + 66 of 141                        | 33 + 66 of 141                        |
+| Social studies   | 3-5                | 41 + 106 of 194                       | 41 + 106 of 194                       |
+| Social studies   | 6-8                | 3 + 44 of 72                          | 3 + 44 of 72                          |
+| Social studies   | 9-12               | 27 + 73 of 132                        | 27 + 73 of 132                        |
+| Computing        | K-2                | 4 + 6 of 18                           | 4 + 6 of 18                           |
+| Computing        | 3-5                | 9 + 12 of 21                          | 9 + 12 of 21                          |
+| Computing        | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |
+| Computing        | 9-12               | 9 + 33 of 58                          | 9 + 33 of 58                          |
+| Personal finance | K-2                | 4 + 37 of 68                          | 4 + 37 of 68                          |
+| Personal finance | 3-5                | 4 + 82 of 115                         | 4 + 82 of 115                         |
+| Personal finance | 6-8                | 3 + 111 of 219                        | 3 + 111 of 219                        |
+| Personal finance | 9-12               | 0 + 73 of 253                         | 0 + 73 of 253                         |
 
 Not compared: Arts and Career and technical education. The reviewers compared 25 of our courses with tests or program standards of Washington. What they found stands in the result of each course.
 
@@ -48,6 +52,7 @@ Not compared: Arts and Career and technical education. The reviewers compared 25
 | Arts                           | [Arts K–12 Learning Standards](https://ospi.k12.wa.us/student-success/resources-subject-area/arts/arts-k-12-learning-standards). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2017. A code looks like this: MU:Cr1.1.K                                                                                                                           | 2026-12-28 |
 | Computing                      | [Computer Science K–12 Learning Standards](https://ospi.k12.wa.us/student-success/resources-subject-area/computer-science/computer-science-k-12-learning-standards). Kindergarten to grade 12. The same as: csta. Adopted in 2018. A code looks like this: 1A-CS-01                                                                                                              | 2026-12-28 |
 | Computing                      | [Educational Technology K–12 Learning Standards](https://ospi.k12.wa.us/student-success/resources-subject-area/educational-technology-edtech/educational-technology-learning-standards). Kindergarten to grade 12. Based on: ISTE Standards for Students. The state made changes. Adopted in 2018. A code looks like this: 1.a.                                                  | 2026-12-28 |
+| Personal finance               | [Financial Education K-12 Learning Standards (2016)](https://ospi.k12.wa.us/sites/default/files/2023-08/fek-12learningstandardsoct2016.pdf). Kindergarten to grade 12. Adopted in 2016. A code looks like this: 6.SS.1                                                                                                                                                           | 2026-12-31 |
 | Career and technical education | [Career and Technical Education Program Standards](https://ospi.k12.wa.us/student-success/career-technical-education-cte/cte-course-and-program-approval).                                                                                                                                                                                                                       | 2026-12-28 |
 
 ## Tests
