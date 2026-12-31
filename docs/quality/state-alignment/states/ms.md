@@ -6,7 +6,7 @@ Department of education: [Mississippi Department of Education](https://mdek12.or
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -20,12 +20,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 9-12   | 111 + 180 of 548                      | 111 + 180 of 548                      |
 | Science        | K-2    | 10 + 45 of 81, and 2 with a helper    | 10 + 45 of 81, and 2 with a helper    |
 | Science        | 3-5    | 22 + 53 of 98                         | 22 + 53 of 98                         |
-| Science        | 6-8    | 18 + 69 of 109                        | 18 + 69 of 109                        |
-| Science        | 9-12   | 26 + 217 of 608                       | 26 + 217 of 608                       |
+| Science        | 6-8    | 15 + 55 of 109                        | 15 + 55 of 109                        |
+| Science        | 9-12   | 25 + 207 of 608                       | 25 + 207 of 608                       |
 | Social studies | K-2    | 11 + 42 of 133                        | 11 + 42 of 133                        |
 | Social studies | 3-5    | 5 + 40 of 122                         | 5 + 40 of 122                         |
-| Social studies | 6-8    | 4 + 79 of 245                         | 4 + 79 of 245                         |
-| Social studies | 9-12   | 8 + 162 of 669                        | 8 + 162 of 669                        |
+| Social studies | 6-8    | 6 + 68 of 245                         | 6 + 68 of 245                         |
+| Social studies | 9-12   | 8 + 153 of 669                        | 8 + 153 of 669                        |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Mississippi itself.
 

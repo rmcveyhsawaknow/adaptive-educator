@@ -1,6 +1,6 @@
 {
   "course": "wire-a-light",
-  "fingerprint": "bab1f12ac258bbee",
+  "fingerprint": "8096037b6f7739de",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,11 +27,11 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "assessments/wiring-check#lamp-on",
-          "note": "What sets the rating, found now and not new. Played: when the light switch is on already and the breaker comes on, the lamp lights, but the step is lost and the review says that the lamp is still dark. This is untrue."
+          "note": "Corrected and played: the goal now says breaker first, then the light. Who does it the other way still loses this one step, 18 of 19, but the review now says that the light was not switched on after the breaker, or stayed dark. This is true in each case played, also after a short circuit and a repair with the switch left on."
         },
         {
           "place": "assessments/wiring-check#prove-dead",
@@ -99,10 +99,10 @@
         },
         {
           "place": "assessments/wiring-check#meter-again",
-          "note": "A smaller point: after a relock the task passes with only the board tested, and a second try of the meter before the zero counts as the one after it. The labs ask for more."
+          "note": "What keeps the rating at 2. Played again: after a relock the task passes with only the board tested, and a second try of the meter before the zero counts as the one after it. The lesson and the labs ask for more, but no work on a live board is let through."
         }
       ],
-      "improve": "Let the step count when the lamp is lit after the breaker comes on, whichever switch was last. Let the task ask for the try of the meter after the zero in the same way as the labs, also after a relock."
+      "improve": "Let the task ask for the try of the meter after the zero in the same way as the labs, also after a relock."
     },
     {
       "question": "S2",
@@ -206,7 +206,7 @@
         },
         {
           "place": "assessments/wiring-check#wire-to-plan",
-          "note": "The goal says before the start what is needed to pass. Played: a switch or cable taken off without the lock is now stopped and fails, as the goal says. A switch in the neutral wire that is found, made safe and repaired still gets all 19 steps."
+          "note": "The goal says before the start what is needed to pass, and now also that the breaker comes on before the light. Played: a switch or cable taken off without the lock is now stopped and fails, as the goal says. A switch in the neutral wire that is found, made safe and repaired still gets all 19 steps."
         },
         {
           "place": "assessments/wiring-check#prove-dead",
@@ -266,6 +266,10 @@
         {
           "place": "labs/switch-a-light#holder-dead",
           "note": "Played, guided and independent: with the breaker off the reading is refused with the same true reply. Who switches on again, or first locks and tests, can go on and finish. With the light on, the lab says that the light has to be off."
+        },
+        {
+          "place": "assessments/wiring-check#lamp-on",
+          "note": "Played with only the goal: breaker first and then the light gets 19 of 19. Light first and then the breaker costs one step, and the new reply says truly that the light was not switched on after the breaker. Switching the light off and on again brings the step back. With a wire that trips the breaker, the reply fits too, and it says to lock and test before a repair."
         }
       ],
       "improve": "Add `mistakes` to the two typed answers, for watts times volts and for a wrong decimal point."
@@ -346,7 +350,7 @@
         },
         {
           "place": "assessments/wiring-check#wire-to-plan",
-          "note": "The whole procedure is done without hints, and the goal names its order: lock, prove dead, work. Played in code: a test before the lock, or a lock that comes off after the test, no longer counts, and new work is stopped until the board is tested again. The right order gets 19 of 19 steps, also with a new test after a relock. After a relock the zero has to be shown again, but not the last try of the meter. With the switch in the white wire, both that step and the test of the dead lamp holder stay wrong, also after the last test of the board. A safe repair brings back all 19."
+          "note": "The whole procedure is done without hints, and the goal names its order: lock, prove dead, work, then the breaker before the light. Played in code: the right order gets 19 of 19 steps. Whoever puts the light on before the breaker gets 18, the reply names the order, and a new try with the light brings back all 19. A learner who begins with the wires is stopped with a true reason."
         },
         {
           "place": "labs/switch-a-light#holder-dead",
@@ -497,10 +501,10 @@
         },
         {
           "place": "assessments/wiring-check#lamp-on",
-          "note": "Played in code: when the light's switch is already on as the breaker comes on, the lamp lights, but this step does not count. It is 18 of 19 steps and still a pass."
+          "note": "The old mistake is gone. The goal now says to switch on the breaker first, and then the light. Played in code: when the light's switch is already on as the breaker comes on, also after rework, the step does not count (18 of 19, a pass), and the review gives that as the first reason, which is true. Turning the light off and on again gives all 19 steps."
         }
       ],
-      "improve": "Give switches and outlets a floor, and ask one question each on outlet screws and GFCI. Raise the floor for lockout above what the task gives alone. Let the lamp step count when the lamp is lit, whichever of the two switches came last."
+      "improve": "Give switches and outlets a floor, and ask one question each on outlet screws and GFCI. Raise the floor for lockout above what the task gives alone."
     }
   ],
   "coverage": [
@@ -635,13 +639,6 @@
       "serious": "can wait"
     },
     {
-      "role": "subject",
-      "place": "assessments/wiring-check#lamp-on",
-      "what": "The review says that the lamp is dark although it was lit, and a step is lost.",
-      "evidence": "Played: all right, but the light switch is turned on before the breaker: the lamp lights and shows 120 volts, 18 of 19. The same after a short circuit, a safe repair and a switch left on. The reply is “The lamp is still dark. Is the breaker on?”. The goal names no order for the two switches. Turning the light off and on again gives 19 of 19. The check can still be passed, and the reply leads to nothing unsafe.",
-      "serious": "fix first"
-    },
-    {
       "role": "teacher",
       "place": "assessments/wiring-check#meter-again",
       "what": "A second try of the meter before the zero counts as the try after it.",
@@ -654,13 +651,6 @@
       "what": "A try of the meter just before the lock does not count, and the lab then holds up safe work without saying why.",
       "evidence": "Played here and in “Switch a light”: glasses, meter, lock, board, meter, then the first wire. The lab answers “Something else has to be done before that”, or with the steps shown asks to measure the board, which the learner has just done. After one more test of the board and the meter it goes on. It costs a little of the order score and nothing of safety, and lock first is the order that the lesson teaches. The check gives the same order 19 of 19.",
       "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/wiring-check#lamp-on",
-      "what": "A learner whose lamp is lit reads that the lamp is still dark.",
-      "evidence": "Played in code: the wrong wire trips the breaker, the learner locks it, proves the board dead, puts the wire right and brings the power back with the light's switch still on. The lamp lights and measures 120 volts. The same happens to someone who turns the switch on before the breaker. The step asks for the switch to be turned on under power, so it is missed (18 of 19 steps, a pass), and the review says that the lamp is still dark. The goal does not say that the switch has to be off when the power comes on.",
-      "serious": "fix first"
     }
   ],
   "disagreements": [

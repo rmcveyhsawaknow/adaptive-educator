@@ -6,7 +6,7 @@ Department of education: [Maryland State Department of Education](https://msde.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                   | With all courses                        |
 | ---------------- | ------ | --------------------------------------- | --------------------------------------- |
@@ -20,12 +20,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | 9-12   | 116 + 290 of 597                        | 116 + 290 of 597                        |
 | Science          | K-2    | 49 + 35 of 118, and 10 with a helper    | 49 + 35 of 118, and 10 with a helper    |
 | Science          | 3-5    | 69 + 56 of 162, and 1 with a helper     | 69 + 56 of 162, and 1 with a helper     |
-| Science          | 6-8    | 67 + 104 of 225                         | 67 + 104 of 225                         |
+| Science          | 6-8    | 51 + 92 of 225                          | 51 + 92 of 225                          |
 | Science          | 9-12   | 64 + 127 of 250                         | 64 + 127 of 250                         |
 | Social studies   | K-2    | 24 + 78 of 161                          | 24 + 78 of 161                          |
-| Social studies   | 3-5    | 2 + 60 of 114                           | 2 + 60 of 114                           |
-| Social studies   | 6-8    | 1 + 76 of 183                           | 1 + 76 of 183                           |
-| Social studies   | 9-12   | 0 + 141 of 279                          | 0 + 141 of 279                          |
+| Social studies   | 3-5    | 3 + 59 of 114                           | 3 + 59 of 114                           |
+| Social studies   | 6-8    | 1 + 67 of 183                           | 1 + 67 of 183                           |
+| Social studies   | 9-12   | 0 + 127 of 279                          | 0 + 127 of 279                          |
 | Computing        | K-2    | 10 + 21 of 54                           | 10 + 21 of 54                           |
 | Computing        | 3-5    | 16 + 42 of 65                           | 16 + 42 of 65                           |
 | Computing        | 6-8    | 11 + 41 of 66                           | 11 + 41 of 66                           |

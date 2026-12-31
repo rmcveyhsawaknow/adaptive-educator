@@ -6,7 +6,7 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -20,12 +20,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | 9-12               | 21 + 131 of 210                      | 21 + 131 of 210                      |
 | Science          | K-2                | 36 + 17 of 69, and 7 with a helper   | 36 + 17 of 69, and 7 with a helper   |
 | Science          | 3-5                | 44 + 14 of 99, and 1 with a helper   | 44 + 14 of 99, and 1 with a helper   |
-| Science          | 6-8                | 33 + 44 of 133                       | 33 + 44 of 133                       |
-| Science          | 9-12               | 50 + 96 of 200                       | 50 + 96 of 200                       |
+| Science          | 6-8                | 24 + 40 of 133                       | 24 + 40 of 133                       |
+| Science          | 9-12               | 49 + 96 of 200                       | 49 + 96 of 200                       |
 | Social studies   | K-2                | 11 + 24 of 55                        | 11 + 24 of 55                        |
-| Social studies   | 3-5                | 2 + 29 of 69                         | 2 + 29 of 69                         |
-| Social studies   | 6-8                | 1 + 52 of 127                        | 1 + 52 of 127                        |
-| Social studies   | 9-12               | 0 + 117 of 265                       | 0 + 117 of 265                       |
+| Social studies   | 3-5                | 2 + 27 of 69                         | 2 + 27 of 69                         |
+| Social studies   | 6-8                | 0 + 42 of 127                        | 0 + 42 of 127                        |
+| Social studies   | 9-12               | 0 + 110 of 265                       | 0 + 110 of 265                       |
 | Computing        | K-2                | 13 + 22 of 57                        | 13 + 22 of 57                        |
 | Computing        | 3-5                | 13 + 41 of 66                        | 13 + 41 of 66                        |
 | Computing        | 6-8                | 16 + 34 of 66                        | 16 + 34 of 66                        |

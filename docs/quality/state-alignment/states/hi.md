@@ -6,7 +6,7 @@ Department of education: [Hawaiʻi State Department of Education](https://hawaii
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -20,12 +20,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 9-12   | 57 + 67 of 195                        | 57 + 67 of 195                        |
 | Science        | K-2    | 22 + 5 of 33, and 5 with a helper     | 22 + 5 of 33, and 5 with a helper     |
 | Science        | 3-5    | 38 + 6 of 45, and 1 with a helper     | 38 + 6 of 45, and 1 with a helper     |
-| Science        | 6-8    | 30 + 29 of 59                         | 30 + 29 of 59                         |
+| Science        | 6-8    | 22 + 26 of 59                         | 22 + 26 of 59                         |
 | Science        | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
 | Social studies | K-2    | 20 + 22 of 50                         | 20 + 22 of 50                         |
-| Social studies | 3-5    | 7 + 34 of 67                          | 7 + 34 of 67                          |
-| Social studies | 6-8    | 2 + 38 of 77                          | 2 + 38 of 77                          |
-| Social studies | 9-12   | 2 + 65 of 95                          | 2 + 65 of 95                          |
+| Social studies | 3-5    | 17 + 24 of 67                         | 17 + 24 of 67                         |
+| Social studies | 6-8    | 2 + 31 of 77                          | 2 + 31 of 77                          |
+| Social studies | 9-12   | 2 + 63 of 95                          | 2 + 63 of 95                          |
 | Computing      | K-2    | 4 + 6 of 18                           | 4 + 6 of 18                           |
 | Computing      | 3-5    | 9 + 12 of 21                          | 9 + 12 of 21                          |
 | Computing      | 6-8    | 10 + 9 of 23                          | 10 + 9 of 23                          |
