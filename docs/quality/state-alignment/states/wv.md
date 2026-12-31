@@ -19,7 +19,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 6-8    | 86 + 34 of 246, and 38 with a helper  | 86 + 34 of 246, and 38 with a helper  |
 | English        | 9-12   | 84 + 215 of 537                       | 84 + 215 of 537                       |
 | Science        | K-2    | 8 + 28 of 37                          | 8 + 28 of 37                          |
-| Science        | 3-5    | 19 + 19 of 38                         | 19 + 19 of 38                         |
+| Science        | 3-5    | 36 + 1 of 38, and 1 with a helper     | 36 + 1 of 38, and 1 with a helper     |
 | Science        | 6-8    | 25 + 33 of 59                         | 25 + 33 of 59                         |
 | Science        | 9-12   | 30 + 107 of 231                       | 30 + 107 of 231                       |
 | Social studies | K-2    | 4 + 27 of 66                          | 4 + 27 of 66                          |

@@ -20,7 +20,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | 9-12               | 28 + 42 of 126                        | 28 + 42 of 126                        |
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science          | K-2                | 0 + 12 of 18                          | 0 + 12 of 18                          |
-| Science          | 3-5                | 7 + 11 of 23                          | 7 + 11 of 23                          |
+| Science          | 3-5                | 8 + 10 of 23                          | 8 + 10 of 23                          |
 | Science          | 6-8                | 4 + 21 of 33                          | 4 + 21 of 33                          |
 | Science          | 9-12               | 5 + 57 of 115                         | 5 + 57 of 115                         |
 | Social studies   | K-2                | 6 + 22 of 43                          | 6 + 22 of 43                          |
