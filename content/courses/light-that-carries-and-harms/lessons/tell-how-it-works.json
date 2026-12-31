@@ -1,0 +1,264 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "tell-how-it-works",
+  "title": "Tell how it works",
+  "summary": "You explain to others how a device uses waves to carry information or energy.",
+  "skills": ["science.waves.two-models-of-light", "science.waves.digital-or-not"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-chip",
+        "type": "choice",
+        "skills": ["science.waves.two-models-of-light"],
+        "prompt": "In a phone camera, what does the light do in the **chip**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It bends around the corners of the chip, so that a picture appears.",
+            "feedback": "The lens uses the bending."
+          },
+          {
+            "id": "b",
+            "text": "Its photons free electrons, and the chip counts them."
+          },
+          {
+            "id": "c",
+            "text": "It warms the chip, and the chip measures the heat.",
+            "feedback": "A camera works with photons, not with warmth."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which model fits: wave, or photon?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each photon with enough energy frees an electron. More light, more electrons, a brighter spot in the picture.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "How does the door know?",
+      "body": "A door opens when you walk up to it. A thermometer reads your forehead without touching it. A remote control changes the channel. All of them use waves that you can’t see. Can you explain one of them, so that a child could draw it afterward, and an engineer would not object?"
+    },
+    {
+      "id": "path",
+      "type": "text",
+      "title": "Follow the signal",
+      "body": "Every such device has the same path:\n\n1. **Source**: what makes the wave?\n2. **On the way**: what does it do? It spreads, bends, bounces, or carries a pattern.\n3. **Meeting matter**: what happens where it lands? Is it bounced back, let through, or taken in? What do the photons do there?\n4. **Signal**: how does this become a voltage, and then a number?\n5. **Use**: what does somebody get out of it?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A remote control",
+      "problem": "Explain it along the path.",
+      "work": [
+        "Source: a small lamp for *infrared* light at the front. You can’t see it, because its photons are too weak for your eyes.",
+        "On the way: it goes straight and bounces off walls. The lamp blinks thousands of times each second, in a pattern. Each button has its own pattern of 0s and 1s.",
+        "Meeting matter: in the TV, photons free electrons inside a small chip.",
+        "Signal: light on, current. Light off, none. So the pattern comes out as bits.",
+        "Use: the TV compares the bits with its list, and changes the channel."
+      ],
+      "answer": "“Your remote flashes a code in a color that you can’t see. The TV has an eye for this color, reads the code, and does what it says.” That is the short version for everyone.",
+      "sources": ["infrared"]
+    },
+    {
+      "id": "try-path",
+      "type": "check",
+      "title": "Put a device in order",
+      "item": {
+        "id": "order-solar",
+        "type": "order",
+        "skills": ["science.waves.two-models-of-light"],
+        "prompt": "A solar cell charges the battery of a road sign. Put its path in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Light leaves the Sun."
+          },
+          {
+            "id": "b",
+            "text": "It crosses space and air as a wave."
+          },
+          {
+            "id": "c",
+            "text": "Photons free electrons in the cell."
+          },
+          {
+            "id": "d",
+            "text": "The electrons flow through a wire as a current."
+          },
+          {
+            "id": "e",
+            "text": "The battery stores the energy for the night."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Source, way, matter, signal, use.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Here, the wave carries energy, and in the remote control, it carries a message. The path is the same.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "solar-source",
+          "type": "choice",
+          "skills": ["science.waves.two-models-of-light"],
+          "prompt": "In a microwave oven, what takes in the waves?",
+          "options": [
+            {
+              "id": "a",
+              "text": "water in the food"
+            },
+            {
+              "id": "b",
+              "text": "the metal wall",
+              "feedback": "It bounces them back."
+            },
+            {
+              "id": "c",
+              "text": "the air around the food",
+              "feedback": "It hardly takes them in."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What gets hot first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The molecules of water are turned back and forth, and this makes the food hot.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "fiber-why",
+          "type": "choice",
+          "skills": ["science.waves.two-models-of-light"],
+          "prompt": "Your explanation of the internet cable under the sea says: “Light carries the bits through glass.” An engineer asks: “Why light, and not radio waves?” What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Light is faster than radio waves.”",
+              "feedback": "In empty space, both are equally fast."
+            },
+            {
+              "id": "b",
+              "text": "“Light swings far more often each second, so it can carry many more bits in the same time.”"
+            },
+            {
+              "id": "c",
+              "text": "“Radio waves from a cable are dangerous for the fish that swim near it, and light is not.”",
+              "feedback": "Radio photons are even weaker."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What limits how fast you can blink a code?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fast wave can be switched on and off faster. So one thin fiber carries millions of calls.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "Find the gap in the talk",
+      "item": {
+        "id": "gap-thermometer",
+        "type": "choice",
+        "skills": ["science.waves.two-models-of-light"],
+        "prompt": "“An ear thermometer works like this: the ear is warm, and then the number appears on the display.” What should be added in the middle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the price, how long the battery lasts, and which company built the very first one",
+            "feedback": "This does not explain how it works."
+          },
+          {
+            "id": "b",
+            "text": "the ear gives off infrared light, a sensor takes it in, and this becomes a voltage"
+          },
+          {
+            "id": "c",
+            "text": "the thermometer sends heat into the ear and waits until it comes back",
+            "feedback": "It sends nothing. The ear is the source."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the source, and what meets the matter?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Warm things give off infrared light, and warmer ones give off more. The sensor turns it into a voltage, and a chip turns this into a number.",
+        "difficulty": 2.4,
+        "sources": ["infrared"]
+      }
+    },
+    {
+      "id": "tell-device",
+      "title": "Explain a device",
+      "type": "helper",
+      "skills": ["science.waves.two-models-of-light", "science.waves.digital-or-not"],
+      "difficulty": 2.3,
+      "body": "1. Choose one: a barcode scanner, wireless headphones, a door that opens by itself, a pulse oximeter, satellite navigation, an X-ray picture, a contactless card.\n2. Read about it in two sources. Write down who wrote them.\n3. Draw the path: source, way, matter, signal, use.\n4. Explain it in two to three minutes with your drawing. Say where the *wave* idea helps, and where the *photon* idea does.\n5. Let your helper ask two questions. At the end, say it in one sentence for a child.",
+      "minutes": 12,
+      "things": ["paper and a pencil", "the device, or a photo of it"],
+      "lookFor": [
+        {
+          "id": "path-drawn",
+          "text": "Showed a drawing with source, way, matter, signal and use",
+          "must": true,
+          "back": "path"
+        },
+        {
+          "id": "named-wave",
+          "text": "Said which kind of wave it is, and what makes it",
+          "must": true,
+          "back": "worked"
+        },
+        {
+          "id": "matter-does",
+          "text": "Said what the wave does where it meets matter",
+          "must": true,
+          "back": "try-gap"
+        },
+        {
+          "id": "info-or-energy",
+          "text": "Said whether the wave carries a message or energy, and how it is turned into a signal",
+          "must": true,
+          "back": "try-path"
+        },
+        {
+          "id": "two-sources",
+          "text": "Named two sources",
+          "back": "path"
+        },
+        {
+          "id": "child-sentence",
+          "text": "Said it in one easy sentence that was still right",
+          "must": true,
+          "back": "worked"
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}
