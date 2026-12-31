@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "light-warmth-check",
-  "minutes": 11,
+  "minutes": 15,
   "title": "Show what you know",
-  "summary": "Twelve questions and one task about light, the sun and a push.",
+  "summary": "Fifteen questions and three tasks about light, the sun and a push.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -13,25 +13,25 @@
       "id": "see",
       "title": "Light to see",
       "domains": ["science.waves.light-to-see"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "meets",
       "title": "What light does",
       "domains": ["science.waves.light-meets-things"],
-      "floor": 0.15
+      "floor": 0.25
     },
     {
       "id": "warm",
       "title": "Sun and shade",
       "domains": ["science.energy.sun-warms"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "push",
       "title": "Did it work?",
       "domains": ["science.forces.does-it-work"],
-      "floor": 0.25
+      "floor": 0.15
     }
   ],
   "items": [
@@ -285,6 +285,163 @@
       "difficulty": -2.6
     },
     {
+      "id": "b-plan-test",
+      "type": "choice",
+      "skills": ["science.waves.light-meets-things"],
+      "prompt": "Sam wants to know: does light go through his T-shirt? Which plan is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold it in front of a flashlight. Look at the wall behind it."
+        },
+        {
+          "id": "b",
+          "text": "Ask his sister what color it is.",
+          "feedback": "The color does not tell what the light does."
+        },
+        {
+          "id": "c",
+          "text": "Put it in a dark box, and wait.",
+          "feedback": "There is no light in the box to test it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where would the light go after the T-shirt?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The wall shows if light gets through.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-read-test",
+      "type": "match",
+      "skills": ["science.waves.light-meets-things"],
+      "prompt": "Ida shines a flashlight at three things. What did the light do?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Plastic wrap: the wall stays very bright.",
+          "right": "It goes through."
+        },
+        {
+          "id": "p2",
+          "left": "A pot lid: the wall is dark, and there is a spot on the door.",
+          "right": "It bounces off."
+        },
+        {
+          "id": "p3",
+          "left": "A book: the wall is dark. There is no spot.",
+          "right": "It stops."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look for a new spot of light.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The wall and the new spot tell where the light went.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-sort-light",
+      "type": "task",
+      "skills": ["science.waves.light-meets-things"],
+      "prompt": "You shine a flashlight at three things. Put each one on the tray that fits.",
+      "explanation": "The wall behind each thing tells you what the light did.",
+      "difficulty": -2.6,
+      "points": 1,
+      "goal": "The wall behind the tissue is a bit bright. The wall behind the board is dark. The wall behind the glass of water is bright. Put each thing on the tray that fits.",
+      "materials": [
+        {
+          "id": "t-through",
+          "name": "Tray “All or some light goes through”",
+          "equipment": "tray"
+        },
+        {
+          "id": "t-stop",
+          "name": "Tray “No light goes through”",
+          "equipment": "tray"
+        },
+        {
+          "id": "t-tissue",
+          "name": "Thin tissue",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-board",
+          "name": "Board",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-glass",
+          "name": "Glass of water",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "sort",
+          "title": "Test and sort",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "s-tissue",
+              "instruction": "Thin tissue: the wall behind it is a bit bright. Does light go through it or not?",
+              "action": "place",
+              "target": "t-tissue",
+              "to": "t-through",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "A bit bright means that some light got there."
+            },
+            {
+              "id": "s-board",
+              "instruction": "Board: the wall behind it is dark. Does light go through it or not?",
+              "action": "place",
+              "target": "t-board",
+              "to": "t-stop",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Did any light get to the wall?"
+            },
+            {
+              "id": "s-glass",
+              "instruction": "Glass of water: the wall behind it is bright. Does light go through it or not?",
+              "action": "place",
+              "target": "t-glass",
+              "to": "t-through",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Did light get to the wall?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
       "id": "a-slide-hot",
       "type": "choice",
       "skills": ["science.energy.sun-warms"],
@@ -376,6 +533,122 @@
       ],
       "explanation": "The box stops the light. So that water stays cooler.",
       "difficulty": -3.8
+    },
+    {
+      "id": "b-shade-design",
+      "type": "choice",
+      "skills": ["science.energy.sun-warms"],
+      "prompt": "A bird bath stands in the sun. You want to keep the water cool. What do you build?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a fence of thin wire",
+          "feedback": "Light goes right through it."
+        },
+        {
+          "id": "b",
+          "text": "a roof of wood on poles"
+        },
+        {
+          "id": "c",
+          "text": "a small hill next to it",
+          "feedback": "At noon, the sun is high up."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What stops the light from above?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The wood stops the light. The poles hold it over the water.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-build-shade",
+      "type": "task",
+      "skills": ["science.energy.sun-warms"],
+      "prompt": "Build shade for a box of sand in the hot sun.",
+      "explanation": "The legs hold the board up. The board stops the light. So the sand stays cool.",
+      "difficulty": -3.8,
+      "points": 1,
+      "goal": "Build shade on the sunny spot. Put up legs that can hold a roof, and a roof that stops the light best. Leave out the rest.",
+      "materials": [
+        {
+          "id": "t-spot",
+          "name": "Sunny spot",
+          "equipment": "scene-sun"
+        },
+        {
+          "id": "t-legs",
+          "name": "Four legs of wood",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-rope",
+          "name": "Soft rope",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-net",
+          "name": "Net with big holes",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-roof",
+          "name": "Thick board",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "build",
+          "title": "Build it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "b-legs",
+              "instruction": "What can hold up a roof? Put it on the sunny spot.",
+              "action": "place",
+              "target": "t-legs",
+              "to": "t-spot",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Can a soft rope stand up?"
+            },
+            {
+              "id": "b-roof",
+              "instruction": "What stops the light best? Put it on the sunny spot as the roof.",
+              "action": "place",
+              "target": "t-roof",
+              "to": "t-spot",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Light gets in through holes."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "a-swing",

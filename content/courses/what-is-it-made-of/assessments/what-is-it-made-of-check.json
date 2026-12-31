@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "what-is-it-made-of-check",
-  "minutes": 13,
+  "minutes": 20,
   "title": "Show what you know about materials",
-  "summary": "Thirteen questions, and one of them is with a pencil.",
+  "summary": "Twenty questions and two tasks about materials, change, questions and art.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -13,13 +13,13 @@
       "id": "describe-materials",
       "title": "What things are made of",
       "domains": ["science.matter.describe-materials"],
-      "floor": 0.27
+      "floor": 0.25
     },
     {
       "id": "heating-cooling",
       "title": "Warming and cooling",
       "domains": ["science.matter.heating-cooling"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "ask-questions",
@@ -31,7 +31,7 @@
       "id": "materials",
       "title": "Making art",
       "domains": ["arts.visual.materials"],
-      "floor": 0.25
+      "floor": 0.15
     }
   ],
   "items": [
@@ -131,6 +131,188 @@
       ],
       "explanation": "Clear plastic lets light through. So Ana can look in.",
       "difficulty": -2.4
+    },
+    {
+      "id": "b-umbrella-table",
+      "type": "choice",
+      "skills": ["science.matter.describe-materials"],
+      "prompt": "You want to make an umbrella. It must bend, so that you can fold it. And it must keep water out. Look at the test. Which material do you take?",
+      "image": {
+        "src": "media/coat-table.svg",
+        "alt": "A table. A: bends no, keeps water out yes. B: bends yes, keeps water out no. C: bends yes, keeps water out yes."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "Can you fold it?"
+        },
+        {
+          "id": "b",
+          "text": "B",
+          "feedback": "Does it keep you dry?"
+        },
+        {
+          "id": "c",
+          "text": "C"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Find the row with yes and yes.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "C has yes two times: it bends, and it keeps water out.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-plan-soft-test",
+      "type": "choice",
+      "skills": ["science.matter.describe-materials"],
+      "prompt": "Kit wants to know which paper is the strongest. What is a good test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hang the same bag of blocks on each paper. See which one tears."
+        },
+        {
+          "id": "b",
+          "text": "Hang a heavy bag on one, and a light bag on one.",
+          "feedback": "Then the test is not the same for each."
+        },
+        {
+          "id": "c",
+          "text": "Look for the paper with the best picture.",
+          "feedback": "Does a picture make it strong?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What must be the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each paper gets the same bag. So Kit can compare.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-sort-four",
+      "type": "task",
+      "skills": ["science.matter.describe-materials"],
+      "prompt": "Sort four things by the rule “It bends”.",
+      "explanation": "You used one rule for all four things.",
+      "difficulty": -1.6,
+      "points": 1,
+      "goal": "The things that bend lie on one tray. The things that do not bend lie on the other tray.",
+      "materials": [
+        {
+          "id": "t-yes",
+          "name": "Tray “It bends”",
+          "equipment": "tray"
+        },
+        {
+          "id": "t-no",
+          "name": "Tray “It does not bend”",
+          "equipment": "tray"
+        },
+        {
+          "id": "t-band",
+          "name": "Rubber band",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-brick",
+          "name": "Brick",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-belt",
+          "name": "Leather belt",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-plate",
+          "name": "Glass plate",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "sort",
+          "title": "Sort them",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "s-band",
+              "instruction": "The rubber band: does it bend or not?",
+              "action": "place",
+              "target": "t-band",
+              "to": "t-yes",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What does it do when you press it?"
+            },
+            {
+              "id": "s-brick",
+              "instruction": "The brick: does it bend or not?",
+              "action": "place",
+              "target": "t-brick",
+              "to": "t-no",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What does it do when you press it?"
+            },
+            {
+              "id": "s-belt",
+              "instruction": "The leather belt: does it bend or not?",
+              "action": "place",
+              "target": "t-belt",
+              "to": "t-yes",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "It goes around you."
+            },
+            {
+              "id": "s-plate",
+              "instruction": "The glass plate: does it bend or not?",
+              "action": "place",
+              "target": "t-plate",
+              "to": "t-no",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Can you roll up a plate?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "a-pencil-task",
@@ -324,6 +506,68 @@
       "difficulty": -2.6
     },
     {
+      "id": "b-ask-garden",
+      "type": "choice",
+      "skills": ["science.practices.ask-questions"],
+      "prompt": "Something eats the lettuce in the garden at night. You want to help. Which question do you ask first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How do I paint a fence?",
+          "feedback": "Do you know that a fence helps?"
+        },
+        {
+          "id": "b",
+          "text": "What tracks are in the soil next to the lettuce?"
+        },
+        {
+          "id": "c",
+          "text": "Is lettuce good with cheese?",
+          "feedback": "That does not help the garden."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you have to find out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The tracks tell you who eats it. Then you know what the problem is.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-fact-door",
+      "type": "choice",
+      "skills": ["science.practices.ask-questions"],
+      "prompt": "The class door slams shut each day. You collect facts. Which one helps you the most to fix it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It slams when the window is open."
+        },
+        {
+          "id": "b",
+          "text": "The door has a number on it.",
+          "feedback": "Does the number make it slam?"
+        },
+        {
+          "id": "c",
+          "text": "Kids do not like the noise.",
+          "feedback": "That is so. But does it tell why it slams?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one tells why?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Now you know: wind comes in and pushes the door.",
+      "difficulty": -1.6
+    },
+    {
       "id": "a-tool-berries",
       "type": "choice",
       "skills": ["science.practices.ask-questions"],
@@ -352,6 +596,37 @@
         }
       ],
       "explanation": "The water runs out of the small holes. The berries are too big for them.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-shape-drawing",
+      "type": "choice",
+      "skills": ["science.practices.ask-questions"],
+      "prompt": "You want to carry six eggs so that they do not roll. Which drawing do you make?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a flat tray",
+          "feedback": "Eggs roll on a flat tray."
+        },
+        {
+          "id": "b",
+          "text": "one big bag",
+          "feedback": "Then the eggs bump into each other."
+        },
+        {
+          "id": "c",
+          "text": "a box with six round dips"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which shape holds each egg?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each egg sits in its own dip. The shape keeps it in its place.",
       "difficulty": -2.1
     },
     {
@@ -446,6 +721,68 @@
       ],
       "explanation": "A wide brush makes wide lines. It fills a big space fast.",
       "difficulty": -2.1
+    },
+    {
+      "id": "b-try-grass",
+      "type": "choice",
+      "skills": ["arts.visual.materials"],
+      "prompt": "Noor wants to draw grass. She does not know what looks best. What does a good artist do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give up, because she does not know.",
+          "feedback": "She can find out!"
+        },
+        {
+          "id": "b",
+          "text": "Take the green pen, because grass is green.",
+          "feedback": "There may be a better way. How can she find out?"
+        },
+        {
+          "id": "c",
+          "text": "Try a few tools on scrap paper and look at the marks."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How can she find out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She tries things out. Then she picks what fits her idea.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-clean-room",
+      "type": "choice",
+      "skills": ["arts.visual.materials"],
+      "prompt": "Art time is over. The brushes are clean, and the paint is closed. There is glue on the table. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I wipe the table."
+        },
+        {
+          "id": "b",
+          "text": "I go out to play.",
+          "feedback": "What will the next child find?"
+        },
+        {
+          "id": "c",
+          "text": "I put paper over the glue.",
+          "feedback": "Then the paper sticks to the table."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is all of it clean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You care for the room, too, and not just for the tools.",
+      "difficulty": -1.6
     },
     {
       "id": "a-clean-up",

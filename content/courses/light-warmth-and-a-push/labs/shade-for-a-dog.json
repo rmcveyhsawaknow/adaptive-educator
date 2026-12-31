@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "shade-for-a-dog",
+  "minutes": 7,
+  "title": "Shade for a toy dog",
+  "summary": "Build a roof, test it, and make it better.",
+  "skills": ["science.energy.sun-warms"],
+  "goal": "The roof stands in the sun: poles, a roof that stops the light, and a wall for the evening. The cool cup and the warm cup lie on the right trays.",
+  "difficulty": -3.8,
+  "materials": [
+    {
+      "id": "sunny-spot",
+      "name": "Sunny spot in the yard",
+      "equipment": "scene-sun"
+    },
+    {
+      "id": "four-poles",
+      "name": "Four strong sticks",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "soft-yarn",
+      "name": "Soft yarn",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "clear-roof",
+      "name": "Roof of clear plastic",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "cloth-roof",
+      "name": "Roof of thick cloth",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "side-wall",
+      "name": "Wall of cardboard",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "open-net",
+      "name": "Net with big holes",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "cool-tray",
+      "name": "Tray “Cool”",
+      "equipment": "tray"
+    },
+    {
+      "id": "warm-tray",
+      "name": "Tray “Warm”",
+      "equipment": "tray"
+    },
+    {
+      "id": "cup-under",
+      "name": "Cup under the roof",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "cup-sun",
+      "name": "Cup in the sun",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "build",
+      "title": "Build it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-poles",
+          "instruction": "Something has to hold up the roof: four strong sticks, or soft yarn? Put it on the sunny spot.",
+          "action": "place",
+          "target": "four-poles",
+          "to": "sunny-spot",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Can it stand up and hold a roof?"
+        },
+        {
+          "id": "put-roof",
+          "instruction": "Now the roof. It must stop the light: clear plastic, or thick cloth? Put it on the sunny spot.",
+          "action": "place",
+          "target": "cloth-roof",
+          "to": "sunny-spot",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "What does light do when it hits this roof?"
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Test it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-cup-under",
+          "instruction": "Two cups of water stood there for one hour. Is the cup under the roof cool, or is it warm? Put it on the tray that says so.",
+          "action": "place",
+          "target": "cup-under",
+          "to": "cool-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "The cloth stopped the light."
+        },
+        {
+          "id": "put-cup-sun",
+          "instruction": "Is the cup in the sun cool, or is it warm? Put it on the tray that says so.",
+          "action": "place",
+          "target": "cup-sun",
+          "to": "warm-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "What does the sun do to water?"
+        }
+      ]
+    },
+    {
+      "id": "better",
+      "title": "Make it better",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-wall",
+          "instruction": "In the evening, the sun is low. Light comes in from the side! What do you add: a wall of cardboard, or a net with big holes? Put it on the sunny spot.",
+          "action": "place",
+          "target": "side-wall",
+          "to": "sunny-spot",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Which one stops the light?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  }
+}

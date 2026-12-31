@@ -1,0 +1,184 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "watch-your-weather",
+  "title": "Watch your weather",
+  "summary": "Watch the weather where you live for five days, and tell what you see.",
+  "skills": ["science.earth.weather-patterns"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Now it is your sky",
+      "transcript": "You know Ana’s week. Now make your own! What is the weather like where you live?"
+    },
+    {
+      "id": "chart",
+      "type": "image",
+      "title": "Your chart",
+      "image": {
+        "src": "media/my-week.svg",
+        "alt": "A chart with five days. Monday has a sun. Tuesday has rain. The other days are still empty."
+      },
+      "body": "Draw five boxes, one for each day. Look out at the same time each day. Draw what you see. Is it warm, cool or cold? Write or say that, too.",
+      "sources": ["ngss-kess2"]
+    },
+    {
+      "id": "count",
+      "type": "text",
+      "title": "Count and tell",
+      "body": "After five days, count. How many days had sun? How many had rain? Which weather came the most? Then tell someone about it.",
+      "sources": ["ngss-kess2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Ola’s chart has rain, rain, sun, rain, clouds. What can she tell?",
+      "work": ["Rain: 3 days. Sun: 1 day. Clouds: 1 day.", "3 is the most."],
+      "answer": "“It rained on most days this week.”"
+    },
+    {
+      "id": "try",
+      "type": "check",
+      "title": "Get ready",
+      "item": {
+        "id": "ready-same-time",
+        "type": "choice",
+        "skills": ["science.earth.weather-patterns"],
+        "prompt": "Why do you look out at the same time each day?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is a rule of the sky.",
+            "feedback": "The sky has no rules for you."
+          },
+          {
+            "id": "b",
+            "text": "Then you can compare the days."
+          },
+          {
+            "id": "c",
+            "text": "The weather is just there at that time.",
+            "feedback": "There is weather all day."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What if you look in the morning one day, and at noon the next day?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In the morning it is often cooler than at noon. At the same time each day, you compare fairly.",
+        "difficulty": -4.3
+      },
+      "others": [
+        {
+          "id": "ready-what-draw",
+          "type": "choice",
+          "skills": ["science.earth.weather-patterns"],
+          "prompt": "You look out. Water falls from gray clouds. What do you draw?",
+          "options": [
+            {
+              "id": "a",
+              "text": "rain"
+            },
+            {
+              "id": "b",
+              "text": "a sun",
+              "feedback": "Can you see the sun?"
+            },
+            {
+              "id": "c",
+              "text": "snow",
+              "feedback": "Is it white and soft?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What gets you wet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Water that falls from clouds is rain.",
+          "difficulty": -4.8
+        },
+        {
+          "id": "ready-tell-week",
+          "type": "choice",
+          "skills": ["science.earth.weather-patterns"],
+          "prompt": "Your chart has 4 suns and 1 cloud. What do you tell?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“It was sunny each day.”",
+              "feedback": "What about the day with the cloud?"
+            },
+            {
+              "id": "b",
+              "text": "“It rained a lot.”",
+              "feedback": "Is there rain on your chart?"
+            },
+            {
+              "id": "c",
+              "text": "“It was sunny on most days.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is it each day, or most days?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 is more than 1, but it is not all 5 days.",
+          "difficulty": -3.8
+        }
+      ]
+    },
+    {
+      "id": "watch-weather",
+      "type": "helper",
+      "title": "Your own weather week",
+      "skills": ["science.earth.weather-patterns"],
+      "difficulty": -4.3,
+      "body": "1. Draw a chart with five boxes.\n2. Look out at the same time each day, for five days. Draw what you see.\n3. Say each time if it is warm, cool or cold.\n4. On day five, count the days. Say which weather came the most.\n5. Tell someone about your week, and show the chart.",
+      "minutes": 15,
+      "things": ["paper and crayons", "a window"],
+      "lookFor": [
+        {
+          "id": "days",
+          "text": "The chart has a picture for each of the five days.",
+          "back": "chart",
+          "must": true
+        },
+        {
+          "id": "true",
+          "text": "The pictures fit the weather that was there.",
+          "back": "chart",
+          "must": true
+        },
+        {
+          "id": "warm",
+          "text": "They said if it was warm, cool or cold.",
+          "back": "chart"
+        },
+        {
+          "id": "count",
+          "text": "They counted, and they said which weather came the most.",
+          "back": "count",
+          "must": true
+        },
+        {
+          "id": "tell",
+          "text": "They told someone about the week and showed the chart.",
+          "back": "count",
+          "must": true
+        }
+      ],
+      "grownUp": true
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "our-earth-check",
-  "minutes": 12,
+  "minutes": 20,
   "title": "Show what you know",
-  "summary": "Fifteen questions and one task about daylight, land, water, places and care.",
+  "summary": "Twenty-three questions and three tasks about daylight, land, water, places and care.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -13,19 +13,19 @@
       "id": "daylight",
       "title": "Daylight",
       "domains": ["science.earth.daylight-year"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "land",
       "title": "Land that changes",
       "domains": ["science.earth.land-changes"],
-      "floor": 0.15
+      "floor": 0.25
     },
     {
       "id": "water",
       "title": "Water on Earth",
       "domains": ["science.earth.water-on-earth"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "place",
@@ -196,6 +196,68 @@
       "difficulty": -2.1
     },
     {
+      "id": "b-two-sources",
+      "type": "choice",
+      "skills": ["science.earth.land-changes"],
+      "prompt": "“Wind and rain made this rock smaller in a slow way.” You need two sources to show it. Which two are best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a photo from today, and a photo from today",
+          "feedback": "Can you see a change with just today?"
+        },
+        {
+          "id": "b",
+          "text": "a photo from 1930, and a photo from today"
+        },
+        {
+          "id": "c",
+          "text": "a new rock, and a hat",
+          "feedback": "What do they tell about this rock?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which two show the rock long ago and now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You compare the rock then and now. There are many years between the photos.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-landslide-proof",
+      "type": "choice",
+      "skills": ["science.earth.land-changes"],
+      "prompt": "A part of a hill slid down. Was it fast? A woman says: “I heard it at noon. It was over in a minute.” What is a good second source?",
+      "options": [
+        {
+          "id": "a",
+          "text": "photos of the hill from 11 o’clock and from 1 o’clock"
+        },
+        {
+          "id": "b",
+          "text": "a photo of the woman",
+          "feedback": "That does not show the hill."
+        },
+        {
+          "id": "c",
+          "text": "a book about the moon",
+          "feedback": "That does not tell about the hill."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one shows the hill?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The photos show the hill right before and right after. They say the same as the woman.",
+      "difficulty": -1.6
+    },
+    {
       "type": "task",
       "id": "a-hill-task",
       "skills": ["science.earth.land-changes"],
@@ -276,6 +338,143 @@
       ],
       "explanation": "The hill with grass lost less soil. So grass works best here.",
       "difficulty": -1.6
+    },
+    {
+      "id": "b-bank-ways",
+      "type": "choice",
+      "skills": ["science.earth.land-changes"],
+      "prompt": "A river takes soil from its bank. People test two ways for one year. Big rocks at the bank: 4 trucks of soil are gone. Young trees at the bank: 7 trucks are gone. Nothing at all: 12 trucks are gone. Which is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trees work best here.",
+          "feedback": "Is 7 less than 4?"
+        },
+        {
+          "id": "b",
+          "text": "Both ways are bad. Nothing is best.",
+          "feedback": "With nothing, 12 trucks are gone."
+        },
+        {
+          "id": "c",
+          "text": "Both ways help, and rocks help the most here."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Do you want a big or a small number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 is the smallest number. So the rocks held the most soil. Trees helped, too: 7 is less than 12.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-test-ways",
+      "type": "task",
+      "skills": ["science.earth.land-changes"],
+      "prompt": "Compare two ways to hold the sand. Test them on this hill.",
+      "explanation": "With plants, just 40 grams are gone. That is less than 80 grams.",
+      "difficulty": -1.6,
+      "points": 1,
+      "goal": "Way 1, a hill with a slope of 4, lost 80 grams of sand. Now you test way 2. Set the slope to 10 and the time to 5 minutes, and put plants on the hill. How much sand is gone? Put the card with the way that kept more sand on the tray.",
+      "materials": [
+        {
+          "id": "t-hill",
+          "name": "Sand hill",
+          "equipment": "stream-table"
+        },
+        {
+          "id": "t-tray",
+          "name": "Tray “This way works best”",
+          "equipment": "tray"
+        },
+        {
+          "id": "t-less",
+          "name": "Way 1: less steep",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-plants",
+          "name": "Way 2: plants",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "test",
+          "title": "Test it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "h-steep",
+              "instruction": "Make a steep hill: set the slope to 10.",
+              "action": "set",
+              "target": "t-hill",
+              "check": {
+                "type": "range",
+                "property": "slope",
+                "min": 10,
+                "max": 10
+              },
+              "feedback": "Set the slope to 10."
+            },
+            {
+              "id": "h-time",
+              "instruction": "Set the time to 5 minutes.",
+              "action": "set",
+              "target": "t-hill",
+              "check": {
+                "type": "range",
+                "property": "minutes",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "Set the time to 5 minutes."
+            },
+            {
+              "id": "h-plants",
+              "instruction": "Put plants on the hill.",
+              "action": "set",
+              "target": "t-hill",
+              "check": {
+                "type": "equals",
+                "property": "cover",
+                "value": "plants"
+              },
+              "feedback": "The cover is a setting of the hill."
+            }
+          ]
+        },
+        {
+          "id": "say",
+          "title": "Say it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "h-best",
+              "instruction": "Which way kept more sand on the hill? Put its card on the tray.",
+              "action": "place",
+              "target": "t-plants",
+              "to": "t-tray",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which number was smaller?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "a-lake-ocean",
@@ -428,6 +627,68 @@
       "difficulty": -4.3
     },
     {
+      "id": "b-change-need",
+      "type": "match",
+      "skills": ["science.earth.living-things-and-place"],
+      "prompt": "What do they get when they change the place?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "A bird puts twigs in a tree.",
+          "right": "a home for its eggs"
+        },
+        {
+          "id": "p2",
+          "left": "A tree pushes its roots into the soil.",
+          "right": "water"
+        },
+        {
+          "id": "p3",
+          "left": "People dig a well.",
+          "right": "something to drink"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who has eggs?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Animals, plants and people all change a place to get what they need.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-people-place",
+      "type": "choice",
+      "skills": ["science.earth.living-things-and-place"],
+      "prompt": "People dig up a hill to get sand and stones. What do they need them for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to build houses and roads"
+        },
+        {
+          "id": "b",
+          "text": "to feed their cats",
+          "feedback": "Do cats eat stones?"
+        },
+        {
+          "id": "c",
+          "text": "to make it rain",
+          "feedback": "Can stones make rain?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is made with sand and stones?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People change the hill to get what they need to build.",
+      "difficulty": -3.8
+    },
+    {
       "id": "a-polar-bear",
       "type": "choice",
       "skills": ["science.earth.living-things-and-place"],
@@ -459,6 +720,37 @@
       "difficulty": -3.8
     },
     {
+      "id": "b-plant-people-place",
+      "type": "match",
+      "skills": ["science.earth.living-things-and-place"],
+      "prompt": "Which place gives them what they need?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "tall reeds that need wet soil",
+          "right": "the edge of a pond"
+        },
+        {
+          "id": "p2",
+          "left": "a family that grows apples",
+          "right": "land with good soil"
+        },
+        {
+          "id": "p3",
+          "left": "people who fish",
+          "right": "a town by the sea"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where is the soil wet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Plants and people live where they find what they need.",
+      "difficulty": -3.8
+    },
+    {
       "id": "a-snow-ask",
       "type": "choice",
       "skills": ["science.earth.ready-and-kind"],
@@ -483,6 +775,37 @@
       ],
       "explanation": "Then you know how much time you have.",
       "difficulty": -4.8
+    },
+    {
+      "id": "b-flood-ask",
+      "type": "choice",
+      "skills": ["science.earth.ready-and-kind"],
+      "prompt": "The radio says: “The river will be very high.” Your home is next to the river. Which question helps your family the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How deep is the sea?",
+          "feedback": "That does not tell about the river."
+        },
+        {
+          "id": "b",
+          "text": "What do fish eat?",
+          "feedback": "That does not help you get ready."
+        },
+        {
+          "id": "c",
+          "text": "When do we have to leave, and where do we go?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What must your family know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The answer helps you to be safe in time.",
+      "difficulty": -3.8
     },
     {
       "id": "a-forecast-why",
@@ -545,6 +868,113 @@
       ],
       "explanation": "It does not drip now. So no water is lost.",
       "difficulty": -3.8
+    },
+    {
+      "id": "b-tell-class",
+      "type": "choice",
+      "skills": ["science.earth.ready-and-kind"],
+      "prompt": "Kids leave empty bottles in the yard. You want to tell others how to help. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Put the bottles in the bin, so that they can be used again.”"
+        },
+        {
+          "id": "b",
+          "text": "“I saw a bottle.”",
+          "feedback": "Does that tell what to do?"
+        },
+        {
+          "id": "c",
+          "text": "“Bottles are made of glass or plastic.”",
+          "feedback": "Does that tell what to do?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one tells what to do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You say what to do and why it helps.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-print-sign",
+      "type": "task",
+      "skills": ["science.earth.ready-and-kind"],
+      "prompt": "Print a sign that tells others how to help the birds.",
+      "explanation": "First what to do. Then because. Then why it helps.",
+      "difficulty": -3.8,
+      "points": 1,
+      "goal": "Print three blocks in this order: what to do, then “because”, then a reason that is about birds. At the end, look closely at the press.",
+      "materials": [
+        {
+          "id": "t-press",
+          "name": "Press",
+          "equipment": "row",
+          "values": {
+            "press": 1
+          }
+        },
+        {
+          "id": "trash",
+          "name": "Put trash in the bin",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "because",
+          "name": "because",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "birds",
+          "name": "birds may eat it.",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "blue",
+          "name": "the bin is blue.",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "print",
+          "title": "Print it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "p-sign",
+              "instruction": "Put three blocks on the press: what to do, then “because”, then a reason that is about birds. Then look closely at the press.",
+              "action": "inspect",
+              "target": "t-press",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "trash-because-birds"
+              },
+              "feedback": "Which reason tells how it helps the birds?",
+              "until": ["trash", "because", "birds", "blue"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

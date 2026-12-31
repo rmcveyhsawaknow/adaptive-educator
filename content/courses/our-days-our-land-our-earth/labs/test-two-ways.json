@@ -1,0 +1,164 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "test-two-ways",
+  "minutes": 8,
+  "title": "Test two ways",
+  "summary": "Let water run over sand. Compare a less steep hill with plants.",
+  "skills": ["science.earth.land-changes"],
+  "goal": "You tested the sand hill three times with the same water. The bars show how much sand is gone each time. You put plants on the hill at the end.",
+  "difficulty": -1.6,
+  "materials": [
+    {
+      "id": "hill-box",
+      "name": "Box with a sand hill",
+      "equipment": "stream-table"
+    },
+    {
+      "id": "bars",
+      "name": "Chart of lost sand",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 200,
+        "step": 20
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "first",
+      "title": "Do nothing",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "steep",
+          "instruction": "The hill is steep and bare. Set the slope to 10.",
+          "action": "set",
+          "target": "hill-box",
+          "check": {
+            "type": "range",
+            "property": "slope",
+            "min": 10,
+            "max": 10
+          },
+          "feedback": "The slope tells how steep the hill is."
+        },
+        {
+          "id": "rain",
+          "instruction": "Let the water run for 5 minutes. How much sand is gone? Look at the number.",
+          "action": "set",
+          "target": "hill-box",
+          "check": {
+            "type": "range",
+            "property": "minutes",
+            "min": 5,
+            "max": 5
+          },
+          "feedback": "Set the time to 5 minutes."
+        },
+        {
+          "id": "bar-one",
+          "instruction": "200 grams of sand are gone. Set bar 1 to 200.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 200
+          },
+          "feedback": "The first bar is for the steep, bare hill."
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "title": "Less steep",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "less",
+          "instruction": "Now try way one. Make the hill less steep: set the slope to 4. The water and the time stay the same.",
+          "action": "set",
+          "target": "hill-box",
+          "check": {
+            "type": "range",
+            "property": "slope",
+            "min": 4,
+            "max": 4
+          },
+          "feedback": "Change just the slope."
+        },
+        {
+          "id": "bar-two",
+          "instruction": "Now 80 grams are gone. Set bar 2 to 80.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 80
+          },
+          "feedback": "The second bar is for the hill that is less steep."
+        }
+      ]
+    },
+    {
+      "id": "third",
+      "title": "Plants",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "back",
+          "instruction": "Now try way two. First make the hill steep again: set the slope to 10.",
+          "action": "set",
+          "target": "hill-box",
+          "check": {
+            "type": "range",
+            "property": "slope",
+            "min": 10,
+            "max": 10
+          },
+          "feedback": "Go back to the first hill. Then the test is fair."
+        },
+        {
+          "id": "plants",
+          "instruction": "Now put plants on it. Set the cover to plants.",
+          "action": "set",
+          "target": "hill-box",
+          "check": {
+            "type": "equals",
+            "property": "cover",
+            "value": "plants"
+          },
+          "feedback": "The cover is a setting of the box.",
+          "stays": true
+        },
+        {
+          "id": "bar-three",
+          "instruction": "Now just 40 grams are gone. Set bar 3 to 40. Look at the three bars. Which way is best?",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 40
+          },
+          "feedback": "The third bar is for the plants."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ngss-k2"]
+}

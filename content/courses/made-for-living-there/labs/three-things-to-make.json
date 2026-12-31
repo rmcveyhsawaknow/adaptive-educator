@@ -1,0 +1,172 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "three-things-to-make",
+  "minutes": 7,
+  "title": "Three things to make",
+  "summary": "Pick the material that does the same job as a part of an animal.",
+  "skills": ["science.life.parts-at-work"],
+  "goal": "The bean plant holds on with its roots. Each spot on the bench has the material that does the same job as the part in nature.",
+  "difficulty": -2.6,
+  "materials": [
+    {
+      "id": "bean",
+      "name": "Bean plant",
+      "equipment": "study-model",
+      "model": "bean-plant"
+    },
+    {
+      "id": "pad",
+      "name": "Spot “Knee pad, like a shell”",
+      "equipment": "tray"
+    },
+    {
+      "id": "flipper",
+      "name": "Spot “Flipper, like a duck foot”",
+      "equipment": "tray"
+    },
+    {
+      "id": "tent",
+      "name": "Spot “Pegs for a tent, like roots”",
+      "equipment": "tray"
+    },
+    {
+      "id": "hard-bowl",
+      "name": "Hard plastic bowl",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "paper-napkin",
+      "name": "Paper napkin",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "rubber-sheet",
+      "name": "Wide rubber sheet",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "thin-string",
+      "name": "Thin string",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "long-pegs",
+      "name": "Long pegs that go deep",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "flat-coins",
+      "name": "Flat coins",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "Look at nature",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Set the view of the bean plant to cut open.",
+          "action": "set",
+          "target": "bean",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "feedback": "The view is a setting of the plant."
+        },
+        {
+          "id": "find-roots",
+          "instruction": "What holds the plant in the soil? Look closely at it.",
+          "action": "inspect",
+          "target": "bean-roots",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look down in the soil.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "make",
+      "title": "Make it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-pegs",
+          "instruction": "Wind pulls at your tent. It should hold on like a plant: long pegs that go deep, or flat coins? Put your pick on the spot for the tent.",
+          "action": "place",
+          "target": "long-pegs",
+          "to": "tent",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Which one goes down into the soil like a root?"
+        },
+        {
+          "id": "put-bowl",
+          "instruction": "Now the knee pad. It should work like a shell: a hard plastic bowl, or a paper napkin? Put your pick on the spot for the knee pad.",
+          "action": "place",
+          "target": "hard-bowl",
+          "to": "pad",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "A shell is hard. Which one is hard, too?"
+        },
+        {
+          "id": "put-rubber",
+          "instruction": "Now the flipper. It should work like a duck foot: a wide rubber sheet, or a thin string? Put your pick on the spot for the flipper.",
+          "action": "place",
+          "target": "rubber-sheet",
+          "to": "flipper",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Which one can push a lot of water?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["si-bio"]
+}

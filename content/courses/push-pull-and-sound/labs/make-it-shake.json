@@ -1,0 +1,161 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "make-it-shake",
+  "minutes": 6,
+  "title": "Make it shake",
+  "summary": "Pluck a string, and test if a sound can move paper.",
+  "skills": ["science.waves.sound-vibration"],
+  "goal": "The string shook and made a sound. The loud horn made the paper shake, and nobody touched it.",
+  "difficulty": -2.6,
+  "materials": [
+    {
+      "id": "strings",
+      "name": "String box",
+      "equipment": "string-box"
+    },
+    {
+      "id": "horn-on",
+      "name": "Loud horn",
+      "equipment": "scene-megaphone"
+    },
+    {
+      "id": "horn-off",
+      "name": "Corner with no sound",
+      "equipment": "tray"
+    },
+    {
+      "id": "paper-one",
+      "name": "Thin paper 1",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "paper-two",
+      "name": "Thin paper 2",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "shook-tray",
+      "name": "Tray “It shook”",
+      "equipment": "tray"
+    },
+    {
+      "id": "still-tray",
+      "name": "Tray “It was still”",
+      "equipment": "tray"
+    },
+    {
+      "id": "near",
+      "name": "Paper at the horn",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "far",
+      "name": "Paper in the corner",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "one",
+      "title": "Shaking makes sound",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "pluck",
+          "instruction": "Make the string 30 long. It gets a pluck. Look: does it shake? Can you hear it?",
+          "action": "set",
+          "target": "strings",
+          "check": {
+            "type": "equals",
+            "property": "length",
+            "value": 30
+          },
+          "feedback": "Set the length to 30."
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "title": "Sound makes things shake",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-one",
+          "instruction": "Now test if a sound can move paper. Hang paper 1 at the loud horn.",
+          "action": "place",
+          "target": "paper-one",
+          "to": "horn-on",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Paper 1 goes to the horn."
+        },
+        {
+          "id": "put-two",
+          "instruction": "To compare, you need a place with no sound. Hang paper 2 there.",
+          "action": "place",
+          "target": "paper-two",
+          "to": "horn-off",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Where is it quiet?"
+        },
+        {
+          "id": "put-near",
+          "instruction": "The horn is on. No one touches the paper, and there is no wind. The paper at the horn goes back and forth. Did it shake, or was it still? Put its card on the tray that says so.",
+          "action": "place",
+          "target": "near",
+          "to": "shook-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Back and forth, back and forth. What is that?"
+        },
+        {
+          "id": "put-far",
+          "instruction": "The paper in the corner just hangs there. Did it shake, or was it still? Put its card on the tray that says so.",
+          "action": "place",
+          "target": "far",
+          "to": "still-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Did it move?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  }
+}

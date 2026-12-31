@@ -1,0 +1,297 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "photos-and-graphs",
+  "title": "Photos and graphs",
+  "summary": "Find out about a place from a photo and a graph.",
+  "skills": ["geography.environment.place-weather"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ganvie-poles",
+        "type": "choice",
+        "skills": ["geography.environment.place-weather"],
+        "prompt": "In Ganvié, the homes stand on tall poles. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "There is water all around."
+          },
+          {
+            "id": "b",
+            "text": "There is snow all around.",
+            "feedback": "Think of the boats."
+          },
+          {
+            "id": "c",
+            "text": "The kids like to climb.",
+            "feedback": "What is under the homes?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is under the homes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The town is in a lake. The poles keep the floor dry.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "You have not been there",
+      "transcript": "Lila lives far away. You have not been to her town. How can you find out what it is like? She sends you a photo and a graph!"
+    },
+    {
+      "id": "photo",
+      "type": "image",
+      "title": "The photo",
+      "image": {
+        "src": "media/lila-photo.svg",
+        "alt": "A photo: a home with thick walls, a water tank on tall legs, dry sand, two plants with thick stems, and the sun."
+      },
+      "body": "Look at the photo. What did nature make? Sand, sun, plants. What did people make? A home and a water tank. Why do they need a tank?"
+    },
+    {
+      "id": "graph",
+      "type": "image",
+      "title": "The graph",
+      "image": {
+        "src": "media/rain-days.svg",
+        "alt": "A graph of days with rain in one month. Spring: 2. Summer: 8. Fall: 3. Winter: 1."
+      },
+      "body": "A **graph** shows how many. Each bar is for a part of the year. A tall bar means a lot of days with rain. When does it rain the most?"
+    },
+    {
+      "id": "both",
+      "type": "text",
+      "title": "Two are better than one",
+      "body": "Now put the two together. It rains in summer, and just a little in winter. So people catch the rain in the tank. Then they have water when it is dry. The place changes what people do!"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Lila says: “We fill the tank before fall.” How does the graph show why?",
+      "work": [
+        "Find summer: 8 days with rain. Find fall: 3. Find winter: 1.",
+        "After summer, there is not much rain."
+      ],
+      "answer": "They save the summer rain for the dry months."
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read the graph",
+      "item": {
+        "id": "rain-most-graph",
+        "type": "choice",
+        "skills": ["geography.environment.place-weather"],
+        "prompt": "Look at the graph. When does it rain on the most days?",
+        "image": {
+          "src": "media/rain-days.svg",
+          "alt": "A graph of days with rain in one month. Spring: 2. Summer: 8. Fall: 3. Winter: 1."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "in spring",
+            "feedback": "That bar shows 2."
+          },
+          {
+            "id": "b",
+            "text": "in summer"
+          },
+          {
+            "id": "c",
+            "text": "in winter",
+            "feedback": "That is the lowest bar."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for the tallest bar.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bar for summer is the tallest. It goes up to 8.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "rain-least-graph",
+          "type": "choice",
+          "skills": ["geography.environment.place-weather"],
+          "prompt": "Look at the graph. When does it rain on the fewest days?",
+          "image": {
+            "src": "media/rain-days.svg",
+            "alt": "A graph of days with rain in one month. Spring: 2. Summer: 8. Fall: 3. Winter: 1."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "in summer",
+              "feedback": "That is the tallest bar."
+            },
+            {
+              "id": "b",
+              "text": "in fall",
+              "feedback": "That bar shows 3. Is there a lower one?"
+            },
+            {
+              "id": "c",
+              "text": "in winter"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for the lowest bar.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bar for winter shows just 1 day.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "garden-when-graph",
+          "type": "choice",
+          "skills": ["geography.environment.place-weather"],
+          "prompt": "Lila wants to plant beans. Beans need a lot of water. Look at the graph. When will the rain help her the most?",
+          "image": {
+            "src": "media/rain-days.svg",
+            "alt": "A graph of days with rain in one month. Spring: 2. Summer: 8. Fall: 3. Winter: 1."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "in summer"
+            },
+            {
+              "id": "b",
+              "text": "in fall",
+              "feedback": "It rains on just 3 days then."
+            },
+            {
+              "id": "c",
+              "text": "in spring",
+              "feedback": "It rains on just 2 days then."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Find the time with the most rain.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It rains on 8 days in a month then. So the beans get water.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Read the photo",
+      "item": {
+        "id": "tank-why",
+        "type": "choice",
+        "skills": ["geography.environment.place-weather"],
+        "prompt": "Look at the photo. Why did people build the water tank?",
+        "image": {
+          "src": "media/lila-photo.svg",
+          "alt": "A photo: a home with thick walls, a water tank on tall legs, dry sand, two plants with thick stems, and the sun."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "to swim in it when it snows",
+            "feedback": "Do you see snow?"
+          },
+          {
+            "id": "b",
+            "text": "to make the place look tall",
+            "feedback": "What is in the tank?"
+          },
+          {
+            "id": "c",
+            "text": "to save water for the dry months"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do people need when it does not rain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It does not rain much for most of the year. So people save water.",
+        "difficulty": -1.9
+      }
+    },
+    {
+      "id": "try-sources",
+      "type": "check",
+      "title": "What helps?",
+      "item": {
+        "id": "photo-graph-map",
+        "type": "match",
+        "skills": ["geography.environment.place-weather"],
+        "prompt": "What helps you find out about a place?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "How many days does it snow there?",
+            "right": "a graph"
+          },
+          {
+            "id": "p2",
+            "left": "What do the homes look like?",
+            "right": "a photo"
+          },
+          {
+            "id": "p3",
+            "left": "Which road goes to the lake?",
+            "right": "a map"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one shows roads?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A graph shows how many. A photo shows how it looks. A map shows where things are.",
+        "difficulty": -1.9
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A photo shows a street full of snow. Does it snow there all year? Say your own answer first. Then read on.",
+      "work": ["A photo shows just one day.", "A graph shows more: it shows all the months."],
+      "answer": "You can not tell from one photo. Look at a graph, too."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look out of the window for five days. Draw a small box for each day with rain. Now you have a graph!"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you read about a very cold place."
+    }
+  ]
+}

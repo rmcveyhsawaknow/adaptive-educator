@@ -1,0 +1,246 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "graph-map-and-kite",
+  "minutes": 10,
+  "title": "A graph, a map and a kite",
+  "summary": "Make a graph of rain, pick what fits two places, and show the way of the kite.",
+  "skills": ["geography.environment.place-weather", "geography.movement.why-move"],
+  "goal": "The graph shows the rain of each season. The snow land and the lake each have what fits. The train shows how the kite came to Japan.",
+  "difficulty": -1.9,
+  "materials": [
+    {
+      "id": "rain-graph",
+      "name": "Rain graph",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 10,
+        "step": 1
+      }
+    },
+    {
+      "id": "snow-land",
+      "name": "Cold land with snow and trees",
+      "equipment": "land-snow"
+    },
+    {
+      "id": "lake-land",
+      "name": "Land with a lake",
+      "equipment": "land-lake"
+    },
+    {
+      "id": "log-home",
+      "name": "Home of logs",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "steep-roof",
+      "name": "Steep roof for the snow",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "row-boat",
+      "name": "Boat",
+      "equipment": "thing-rowboat"
+    },
+    {
+      "id": "pole-home",
+      "name": "Home on tall poles",
+      "equipment": "thing-pole-house"
+    },
+    {
+      "id": "way",
+      "name": "Train",
+      "equipment": "row",
+      "values": {
+        "train": 1
+      }
+    },
+    {
+      "id": "china",
+      "name": "People in China fly kites",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "trip",
+      "name": "Men from China go to Japan",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "own",
+      "name": "People in Japan make kites",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "fish",
+      "name": "A fish swims",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "graph",
+      "title": "Make a graph",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bar-spring",
+          "instruction": "Lila counts days with rain. Bar 1 is for spring. It rained on 2 days. Set bar 1 to 2.",
+          "action": "set",
+          "target": "rain-graph",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 2
+          },
+          "feedback": "Bar 1 is for spring: 2 days."
+        },
+        {
+          "id": "bar-summer",
+          "instruction": "Bar 2 is for summer. It rained on 8 days. Set bar 2 to 8.",
+          "action": "set",
+          "target": "rain-graph",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 8
+          },
+          "feedback": "Bar 2 is for summer: 8 days."
+        },
+        {
+          "id": "bar-fall",
+          "instruction": "Bar 3 is for fall. It rained on 3 days. Set bar 3 to 3.",
+          "action": "set",
+          "target": "rain-graph",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 3
+          },
+          "feedback": "Bar 3 is for fall: 3 days."
+        },
+        {
+          "id": "bar-winter",
+          "instruction": "Bar 4 is for winter. It rained on 1 day. Set bar 4 to 1.",
+          "action": "set",
+          "target": "rain-graph",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 1
+          },
+          "feedback": "Bar 4 is for winter: 1 day."
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "title": "What fits the place?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-logs",
+          "instruction": "Many trees grow in the cold land. Where does the home of logs fit: in the cold land with snow, or in the land with a lake and no trees? Put it there.",
+          "action": "place",
+          "target": "log-home",
+          "to": "snow-land",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "You need trees for logs. Where are they?"
+        },
+        {
+          "id": "put-boat",
+          "instruction": "Where does a boat fit: in the cold land with snow, or in the land with a lake? Put it there.",
+          "action": "place",
+          "target": "row-boat",
+          "to": "lake-land",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "A boat needs water."
+        },
+        {
+          "id": "put-roof",
+          "instruction": "Snow must slide off this steep roof. Does it fit in the cold land with snow, or in the land with a lake? Put it there.",
+          "action": "place",
+          "target": "steep-roof",
+          "to": "snow-land",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Where does it snow?"
+        },
+        {
+          "id": "put-poles",
+          "instruction": "This home stands on poles, so the floor stays dry. Does it fit in the cold land with snow, or in the land with a lake? Put it there.",
+          "action": "place",
+          "target": "pole-home",
+          "to": "lake-land",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Where can water come up?"
+        }
+      ]
+    },
+    {
+      "id": "kite",
+      "title": "The way of the kite",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "kite-train",
+          "instruction": "How did the kite come to Japan? Put three blocks on the train, first to last. Leave out the one that is not about kites.",
+          "action": "set",
+          "target": "way",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "china-trip-own"
+          },
+          "feedback": "Where was the kite first? Who went to Japan? What came last?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["loc-kites", "nps-cabins"]
+}
