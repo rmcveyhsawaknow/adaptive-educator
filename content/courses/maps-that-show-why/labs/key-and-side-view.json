@@ -1,0 +1,278 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "key-and-side-view",
+  "minutes": 9,
+  "title": "A key and a side view",
+  "summary": "Make the key for a map, and show the same place from the side.",
+  "skills": ["geography.maps.make-a-map"],
+  "difficulty": -0.4,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "A valley needs a map for hikers. We made it up. The signs are on the map already, but it has no key, and nobody can see how high the land is.\n\n1. *The key.* Three signs lie in front of you. Put the card with the right meaning on each one: the sign with a tent, the sign with a wavy blue line and the sign with a small house and a flag.\n2. *The side view.* A path goes from the west to the east. Stop 1 is on a hill, 60 meters high. Stop 2 is at 20 meters. Stop 3 is by the river, at 10 meters. Stop 4 is at 40 meters. Set the four bars. Look closely at the picture.\n3. *Use it.* Where does the path go down the most? Put that card on the chart “Steepest part”.",
+  "materials": [
+    {
+      "id": "tent-sign",
+      "name": "Sign: tent",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "wave-sign",
+      "name": "Sign: wavy blue line",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "flag-sign",
+      "name": "Sign: small house with a flag",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "camp-card",
+      "name": "You may camp here",
+      "equipment": "card"
+    },
+    {
+      "id": "river-card",
+      "name": "A river",
+      "equipment": "card"
+    },
+    {
+      "id": "school-card",
+      "name": "A school",
+      "equipment": "card"
+    },
+    {
+      "id": "north-card",
+      "name": "This way is north",
+      "equipment": "card"
+    },
+    {
+      "id": "side",
+      "name": "Height of the land, in meters",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 80,
+        "step": 10
+      }
+    },
+    {
+      "id": "steep-chart",
+      "name": "Steepest part",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "s12",
+      "name": "From stop 1 to stop 2",
+      "equipment": "card"
+    },
+    {
+      "id": "s23",
+      "name": "From stop 2 to stop 3",
+      "equipment": "card"
+    },
+    {
+      "id": "s34",
+      "name": "From stop 3 to stop 4",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "key-stage",
+      "title": "Make the key",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-camp",
+          "instruction": "What does the tent mean? Put the right card on “Sign: tent”.",
+          "action": "place",
+          "target": "camp-card",
+          "to": "tent-sign",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "What do people do in a tent?",
+          "find": true
+        },
+        {
+          "id": "put-river",
+          "instruction": "What does the wavy blue line mean? Put the right card on it.",
+          "action": "place",
+          "target": "river-card",
+          "to": "wave-sign",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "What is blue, long and winding in a valley?",
+          "find": true
+        },
+        {
+          "id": "put-school",
+          "instruction": "What does the small house with a flag mean? Put the right card on it.",
+          "action": "place",
+          "target": "school-card",
+          "to": "flag-sign",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Which card names a building? The way north needs an arrow, and not a house.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "side-stage",
+      "title": "Make the side view",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "stop-1",
+          "instruction": "Set Bar 1 to the height of stop 1.",
+          "action": "set",
+          "target": "side",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 60,
+            "max": 60
+          },
+          "feedback": "Stop 1 is 60 meters high."
+        },
+        {
+          "id": "stop-2",
+          "instruction": "Set Bar 2 to the height of stop 2.",
+          "action": "set",
+          "target": "side",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 20,
+            "max": 20
+          },
+          "feedback": "Stop 2 is 20 meters high."
+        },
+        {
+          "id": "stop-3",
+          "instruction": "Set Bar 3 to the height of stop 3.",
+          "action": "set",
+          "target": "side",
+          "check": {
+            "type": "range",
+            "property": "bar-3",
+            "min": 10,
+            "max": 10
+          },
+          "feedback": "Stop 3 is 10 meters high."
+        },
+        {
+          "id": "stop-4",
+          "instruction": "Set Bar 4 to the height of stop 4.",
+          "action": "set",
+          "target": "side",
+          "check": {
+            "type": "range",
+            "property": "bar-4",
+            "min": 40,
+            "max": 40
+          },
+          "feedback": "Stop 4 is 40 meters high."
+        },
+        {
+          "id": "look-side",
+          "instruction": "Look closely at the side view. Where is the valley?",
+          "action": "inspect",
+          "target": "side",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "The bars do not fit the four stops now. Put them right. Then look closely again.",
+          "given": [
+            {
+              "target": "side",
+              "check": {
+                "type": "range",
+                "property": "bar-1",
+                "min": 60,
+                "max": 60
+              },
+              "feedback": "The bars do not fit the four stops now. Put them right. Then look closely again."
+            },
+            {
+              "target": "side",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 20,
+                "max": 20
+              },
+              "feedback": "The bars do not fit the four stops now. Put them right. Then look closely again."
+            },
+            {
+              "target": "side",
+              "check": {
+                "type": "range",
+                "property": "bar-3",
+                "min": 10,
+                "max": 10
+              },
+              "feedback": "The bars do not fit the four stops now. Put them right. Then look closely again."
+            },
+            {
+              "target": "side",
+              "check": {
+                "type": "range",
+                "property": "bar-4",
+                "min": 40,
+                "max": 40
+              },
+              "feedback": "The bars do not fit the four stops now. Put them right. Then look closely again."
+            }
+          ],
+          "until": ["side"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "use-stage",
+      "title": "Use the side view",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-steep",
+          "instruction": "Where does the path go down the most? Put its card on the chart “Steepest part”.",
+          "action": "place",
+          "target": "s12",
+          "to": "steep-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Compare the bars next to each other. The path has to go down there, and by the most meters.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 9,
+    "passScore": 0.7
+  }
+}
