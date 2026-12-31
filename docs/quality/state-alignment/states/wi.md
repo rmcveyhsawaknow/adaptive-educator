@@ -6,7 +6,7 @@ Department of education: [Wisconsin Department of Public Instruction](https://dp
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 207 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -31,8 +31,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | More than one band | 4 + 33 of 80                         | 7 + 39 of 80                         |
 | Personal finance | K-2                | 1 + 20 of 41                         | 1 + 20 of 41                         |
 | Personal finance | 3-5                | 0 + 27 of 44                         | 0 + 27 of 44                         |
-| Personal finance | 6-8                | 0 + 28 of 43                         | 0 + 28 of 43                         |
-| Personal finance | 9-12               | 0 + 16 of 43                         | 0 + 16 of 43                         |
+| Personal finance | 6-8                | 0 + 28 of 43                         | 1 + 35 of 43                         |
+| Personal finance | 9-12               | 0 + 16 of 43                         | 1 + 27 of 43                         |
 
 Not compared: Arts and Career and technical education. The reviewers compared 26 of our courses with tests or program standards of Wisconsin. What they found stands in the result of each course.
 

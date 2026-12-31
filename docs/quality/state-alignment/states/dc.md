@@ -6,7 +6,7 @@ Department of education: [Office of the State Superintendent of Education](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 207 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -27,7 +27,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 3-5                | 3 + 55 of 151                         | 3 + 55 of 151                         |
 | Social studies   | 6-8                | 8 + 79 of 215                         | 8 + 79 of 215                         |
 | Social studies   | 9-12               | 0 + 77 of 338                         | 0 + 77 of 338                         |
-| Personal finance | 9-12               | 0 + 20 of 57                          | 0 + 20 of 57                          |
+| Personal finance | 9-12               | 0 + 20 of 57                          | 1 + 45 of 57                          |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 19 of our courses with tests or program standards of District of Columbia. What they found stands in the result of each course.
 

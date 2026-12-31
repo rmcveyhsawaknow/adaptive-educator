@@ -6,7 +6,7 @@ Department of education: [Kansas State Department of Education](https://www.ksde
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 207 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -29,7 +29,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | K-2                | 11 + 27 of 72                         | 21 + 39 of 72, and 10 with a helper   |
 | Computing        | 3-5                | 12 + 48 of 75                         | 13 + 50 of 75                         |
 | Computing        | 9-12               | 9 + 43 of 76                          | 9 + 43 of 76                          |
-| Personal finance | 9-12               | 0 + 19 of 68                          | 0 + 19 of 68                          |
+| Personal finance | 9-12               | 0 + 19 of 68                          | 6 + 52 of 68                          |
 | Personal finance | More than one band | 1 + 45 of 66                          | 1 + 45 of 66                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 7 of our courses with tests or program standards of Kansas. What they found stands in the result of each course.

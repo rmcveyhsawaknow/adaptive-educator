@@ -6,7 +6,7 @@ Department of education: [Alabama State Department of Education](https://www.ala
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 207 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                 | With all courses                      |
 | ---------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -30,9 +30,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 3-5    | 13 + 26 of 67                         | 15 + 30 of 67                         |
 | Computing        | 6-8    | 11 + 55 of 97, and 1 with a helper    | 11 + 55 of 97, and 1 with a helper    |
 | Computing        | 9-12   | 4 + 30 of 45                          | 4 + 30 of 45                          |
-| Personal finance | 9-12   | 0 + 18 of 32                          | 0 + 18 of 32                          |
+| Personal finance | 9-12   | 0 + 18 of 32                          | 0 + 27 of 32                          |
 
-Not compared: Arts and Career and technical education. The reviewers compared 17 of our courses with tests or program standards of Alabama. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 20 of our courses with tests or program standards of Alabama. What they found stands in the result of each course.
 
 ## Standards
 

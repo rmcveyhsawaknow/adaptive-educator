@@ -6,7 +6,7 @@ Department of education: [Delaware Department of Education](https://education.de
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 207 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -29,7 +29,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | More than one band | 5 + 12 of 19                          | 5 + 12 of 19                          |
 | Personal finance | 3-5                | 0 + 3 of 4                            | 0 + 3 of 4                            |
 | Personal finance | 6-8                | 0 + 3 of 4                            | 0 + 3 of 4                            |
-| Personal finance | 9-12               | 0 + 3 of 7                            | 0 + 3 of 7                            |
+| Personal finance | 9-12               | 0 + 3 of 7                            | 0 + 5 of 7                            |
 | Personal finance | More than one band | 0 + 4 of 5                            | 0 + 4 of 5                            |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Delaware. What they found stands in the result of each course.

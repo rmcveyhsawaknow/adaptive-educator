@@ -4,10 +4,10 @@ Written on 2026-12-31 for the 50 states and Washington, D.C. ([#356](https://git
 
 ## In short
 
-- **Evaluated:** 207 courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. 203 of them are published.
-- **Mistakes:** 19 courses have a mistake that has to be fixed before the next release. In 54 at least one statement, answer or lab is still wrong. Most of these are in a lab.
-- **Checks:** In 206 courses the final check shows who has learned each skill. In 1 it does not: somebody could pass without one skill, or fail although they have it.
-- **Standards:** Of 1758 standards and parts that the courses name, 1375 are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
+- **Evaluated:** 212 courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. 203 of them are published.
+- **Mistakes:** 24 courses have a mistake that has to be fixed before the next release. In 59 at least one statement, answer or lab is still wrong. Most of these are in a lab.
+- **Checks:** In 211 courses the final check shows who has learned each skill. In 1 it does not: somebody could pass without one skill, or fail although they have it.
+- **Standards:** Of 1856 standards and parts that the courses name, 1386 are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
 - **States:** In the middle state the published courses cover 73 percent of the codes for Math in full, 2 percent with a helper and 15 percent in part; 34 percent of the codes for English in full, 15 percent with a helper and 19 percent in part; 65 percent of the codes for Science in full, 3 percent with a helper and 30 percent in part; 6 percent of the codes for Social studies in full and 42 percent in part. A code that is covered in part still needs other teaching.
 - **What is left:** [One page](gaps.md) lists every standard of every state that is not covered in full yet, and why.
 - **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
@@ -27,7 +27,7 @@ Washington, D.C. counts as a state here.
 | [Kindergarten to grade 2](k-2.md) | 30      | 26        | 9                       | 20                 | 0                | 261 of 307    |
 | [Grades 3 to 5](3-5.md)           | 44      | 44        | 8                       | 14                 | 1                | 457 of 500    |
 | [Grades 6 to 8](6-8.md)           | 52      | 52        | 2                       | 7                  | 0                | 380 of 494    |
-| [Grades 9 to 12](9-12.md)         | 50      | 50        | 0                       | 9                  | 0                | 267 of 414    |
+| [Grades 9 to 12](9-12.md)         | 55      | 50        | 5                       | 14                 | 0                | 278 of 512    |
 | [Trades](trades.md)               | 31      | 31        | 0                       | 4                  | 0                | 10 of 43      |
 
 The pages of the groups say what was found and which issues hold the work. For the trades, most states have no academic test, so 41 career programs of four states were compared instead.
@@ -38,7 +38,7 @@ These courses were changed after their result, so they are not counted for any s
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. All grades together. **Do not rank states by these numbers.** States cut their standards into pieces of different size, and some list every elective.
 
-### With all 202 evaluated courses
+### With all 207 evaluated courses
 
 | State                                | Math                                    | English                                    | Science                                | Social studies                        |
 | ------------------------------------ | --------------------------------------- | ------------------------------------------ | -------------------------------------- | ------------------------------------- |
@@ -189,25 +189,25 @@ No list for computing: Arizona, Arkansas, Colorado, Delaware, District of Columb
 
 | State                                | Personal finance, all evaluated courses | Today, with the published courses |
 | ------------------------------------ | --------------------------------------- | --------------------------------- |
-| [Alabama](states/al.md)              | 0 + 18 of 32                            | 0 + 18 of 32                      |
-| [Connecticut](states/ct.md)          | 0 + 14 of 34                            | 0 + 14 of 34                      |
-| [Delaware](states/de.md)             | 0 + 13 of 20                            | 0 + 13 of 20                      |
-| [District of Columbia](states/dc.md) | 0 + 20 of 57                            | 0 + 20 of 57                      |
-| [Kansas](states/ks.md)               | 1 + 64 of 134                           | 1 + 64 of 134                     |
-| [Maryland](states/md.md)             | 0 + 39 of 51                            | 0 + 39 of 51                      |
-| [Missouri](states/mo.md)             | 0 + 32 of 73                            | 0 + 32 of 73                      |
-| [New Jersey](states/nj.md)           | 0 + 58 of 125                           | 0 + 58 of 125                     |
-| [North Dakota](states/nd.md)         | 11 + 117 of 218                         | 11 + 117 of 218                   |
-| [Ohio](states/oh.md)                 | 0 + 44 of 67                            | 0 + 44 of 67                      |
-| [Oklahoma](states/ok.md)             | 0 + 20 of 39                            | 0 + 20 of 39                      |
-| [Oregon](states/or.md)               | 0 + 8 of 16                             | 0 + 8 of 16                       |
-| [Pennsylvania](states/pa.md)         | 2 + 73 of 147                           | 2 + 73 of 147                     |
-| [Rhode Island](states/ri.md)         | 1 + 64 of 134                           | 1 + 64 of 134                     |
-| [South Carolina](states/sc.md)       | 0 + 18 of 50                            | 0 + 18 of 50                      |
-| [South Dakota](states/sd.md)         | 0 + 3 of 11                             | 0 + 3 of 11                       |
-| [Utah](states/ut.md)                 | 0 + 8 of 15                             | 0 + 8 of 15                       |
-| [Washington](states/wa.md)           | 11 + 303 of 655                         | 11 + 303 of 655                   |
-| [Wisconsin](states/wi.md)            | 1 + 91 of 171                           | 1 + 91 of 171                     |
+| [Alabama](states/al.md)              | 0 + 27 of 32                            | 0 + 18 of 32                      |
+| [Connecticut](states/ct.md)          | 0 + 26 of 34                            | 0 + 14 of 34                      |
+| [Delaware](states/de.md)             | 0 + 15 of 20                            | 0 + 13 of 20                      |
+| [District of Columbia](states/dc.md) | 1 + 45 of 57                            | 0 + 20 of 57                      |
+| [Kansas](states/ks.md)               | 7 + 97 of 134                           | 1 + 64 of 134                     |
+| [Maryland](states/md.md)             | 0 + 44 of 51                            | 0 + 39 of 51                      |
+| [Missouri](states/mo.md)             | 1 + 52 of 73                            | 0 + 32 of 73                      |
+| [New Jersey](states/nj.md)           | 3 + 79 of 125                           | 0 + 58 of 125                     |
+| [North Dakota](states/nd.md)         | 13 + 127 of 218                         | 11 + 117 of 218                   |
+| [Ohio](states/oh.md)                 | 0 + 52 of 67                            | 0 + 44 of 67                      |
+| [Oklahoma](states/ok.md)             | 0 + 36 of 39                            | 0 + 20 of 39                      |
+| [Oregon](states/or.md)               | 0 + 11 of 16                            | 0 + 8 of 16                       |
+| [Pennsylvania](states/pa.md)         | 5 + 103 of 147                          | 2 + 73 of 147                     |
+| [Rhode Island](states/ri.md)         | 7 + 97 of 134                           | 1 + 64 of 134                     |
+| [South Carolina](states/sc.md)       | 0 + 33 of 50                            | 0 + 18 of 50                      |
+| [South Dakota](states/sd.md)         | 0 + 5 of 11                             | 0 + 3 of 11                       |
+| [Utah](states/ut.md)                 | 0 + 13 of 15                            | 0 + 8 of 15                       |
+| [Washington](states/wa.md)           | 16 + 424 of 655                         | 11 + 303 of 655                   |
+| [Wisconsin](states/wi.md)            | 3 + 109 of 171                          | 1 + 91 of 171                     |
 
 No list for personal finance: Alaska, Arizona, Arkansas, California, Colorado, Florida, Georgia, Hawaii, Idaho, Illinois, Indiana, Iowa, Kentucky, Louisiana, Maine, Massachusetts, Michigan, Minnesota, Mississippi, Montana, Nebraska, Nevada, New Hampshire, New Mexico, New York, North Carolina, Tennessee, Texas, Vermont, Virginia, West Virginia and Wyoming. The state has none, or our tools could not open its document. The page of the state says what we found.
 
