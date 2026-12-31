@@ -1,4 +1,4 @@
-import type { Consequence, Control, World } from '../interaction/world'
+import type { ChoiceControl, Consequence, Control, World } from '../interaction/world'
 import { lyingOn, number, runModels, useTools, type Model } from '../lab/model-table'
 import { pick } from './building'
 import { inches } from './inches'
@@ -17,8 +17,13 @@ const CATCH = {
 }
 const CUTTING_GEAR = ['cutting-goggles', 'welding-gloves', 'welding-jacket']
 const inch = { unit: 'in', show: inches }
-const lever = (property: string, name: string, up: string, down: string): Control =>
-  pick(property, name, { [up]: up.replaceAll('-', ' '), [down]: down.replaceAll('-', ' ') })
+const lever = (property: string, name: string, up: string, down: string): Control => ({
+  ...(pick(property, name, {
+    [up]: up.replaceAll('-', ' '),
+    [down]: down.replaceAll('-', ' '),
+  }) as ChoiceControl),
+  momentary: true,
+})
 
 /** Bits by the size of the hole, in inches. The one in the middle leaves room for a 1/4-20 thread. */
 export const BITS: Record<string, number> = { small: 0.125, 'for-thread': 0.201, 'quarter-inch': 0.25 }

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import type { LearningEvent } from '../src/engine/events'
-import { expect, openFixture, test } from './helpers'
+import { DEV_URL, disableWebGL, expect, openFixture, test } from './helpers'
 
 const events = (page: Page) =>
   page.evaluate(() => (window as unknown as { events(): Promise<LearningEvent[]> }).events())
@@ -215,4 +215,35 @@ test('a young learner hears which skill to practice, without percent', async ({ 
   await expect(rows.nth(0)).toHaveText('CivilYou can do this.')
   await expect(rows.nth(1)).toHaveText('FluidsPractice this more.')
   await expect(page.locator('.assessment')).not.toContainText('%')
+})
+
+test('the review of a task says what had to be true first', async ({ page }) => {
+  await disableWebGL(page)
+  await page.goto(DEV_URL)
+  const text = await page.evaluate(async () => {
+    const path = '/src/app/assessment/item-view.ts'
+    const { createItemView } = await import(/* @vite-ignore */ path)
+    const step = (id: string) => ({
+      id,
+      instruction: `Do ${id}.`,
+      action: 'inspect',
+      target: 'torch',
+      check: { type: 'done' },
+      given: [{ target: 'torch', check: { type: 'done' }, feedback: 'The gas is closed already.' }],
+      feedback: 'The cut is not clean.',
+    })
+    const item = { id: 't', type: 'task', prompt: 'P', goal: 'G', skills: [], materials: [], hazards: [] }
+    const { element } = createItemView({
+      item: { ...item, stages: [{ id: 's', title: 'S', ordered: true, steps: [step('a'), step('b')] }] },
+      seed: 1,
+      media: String,
+      response: { type: 'task', passed: [], missing: { a: 0 } },
+      review: true,
+      onChange() {},
+    })
+    return [...element.querySelectorAll('li')].map((line: HTMLElement) => line.textContent)
+  })
+  expect(text[0]).toContain('The gas is closed already.')
+  expect(text[0]).not.toContain('not clean')
+  expect(text[1]).toContain('The cut is not clean.')
 })

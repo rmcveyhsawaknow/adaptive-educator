@@ -104,13 +104,14 @@ export function createTaskView({ item, before, openRoom, onChange }: TaskViewOpt
           unsafe: before?.unsafe,
           dangers: before?.dangers,
           onChange() {
-            const { alarm, passed, unsafe, dangers } = work
+            const { alarm, passed, unsafe, dangers, missing } = work
             if (work.touched)
               onChange({
                 type: 'task',
                 passed,
                 ...(unsafe.length && { unsafe }),
                 ...(dangers.length && { dangers }),
+                ...(Object.keys(missing).length && { missing }),
               })
             if (!!alarm !== alarmed) {
               alarmed = !!alarm

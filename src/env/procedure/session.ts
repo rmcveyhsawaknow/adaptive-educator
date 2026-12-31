@@ -13,6 +13,7 @@ import {
   type Stage,
   type Step,
 } from './checks'
+import { Presses } from './presses'
 import { Proofs } from './proofs'
 
 // Follows a learner through the steps of a lab or a practical task, whatever room it happens in. It only
@@ -139,6 +140,7 @@ export class ProcedureSession {
   /** Set together with the room. */
   #checks: StepChecks | undefined
   readonly #proofs = new Proofs()
+  readonly #presses = new Presses()
   #detach = () => {}
   #feedback: Feedback | undefined
   #alarm: Hazard | undefined
@@ -431,7 +433,7 @@ export class ProcedureSession {
     // In a stage without an order, another setting can be right first.
     const open = this.#openSteps().filter(isSetting)
     const isAgain = this.#counted.has(step.id)
-    const passes = (one: Step) => this.#checks!.passes(one)
+    const passes = (one: Step) => this.#isSet(one)
     // What was put right again needs one press for all of it.
     const right = isAgain ? open.filter(passes) : open.filter(passes).slice(0, 1)
     if (right.length) {
@@ -444,12 +446,34 @@ export class ProcedureSession {
       this.#feedback = { kind: 'miss', text: this.#whatIsWrong(step) }
     } else {
       const { target, property } = this.#changedLast ?? {}
-      const about = open.filter((one) => one.target === target && !this.#checks!.passes(one))
+      const about = open.filter((one) => one.target === target && !this.#isSet(one))
       this.#miss(
         about.find(({ check }) => 'property' in check && check.property === property) ?? about[0] ?? step,
       )
     }
     this.#changed()
+  }
+
+  /** Steps that are left and have nothing before them but settings that are right. */
+  #withinReach(): Step[] {
+    const reach: Step[] = []
+    for (const { steps, ordered } of this.procedure.stages) {
+      let isBlocked = false
+      for (const step of steps) {
+        if (this.#counted.has(step.id) || (isSetting(step) && this.#presses.has(step))) continue
+        reach.push(step)
+        if (isSetting(step) ? this.#isSet(step) : this.#early.has(step.id)) continue
+        isBlocked = true
+        if (ordered) break
+      }
+      if (isBlocked) break
+    }
+    return reach
+  }
+
+  /** The setting is right, or it was and has done its work. */
+  #isSet(step: Step): boolean {
+    return this.#checks!.passes(step) || (!this.#counted.has(step.id) && this.#presses.has(step))
   }
 
   /** The learner has read why it was dangerous. */
@@ -508,7 +532,7 @@ export class ProcedureSession {
     // Going on to the next thing says that the settings before it are right.
     const goesOn = this.#comesNext(later)
     for (let { step } = this; step && step !== later && isSetting(step); step = this.step) {
-      if (!this.#checks!.passes(step)) {
+      if (!this.#isSet(step)) {
         if (free) return null
         // Something much later says nothing about the setting, so its feedback would only give it away.
         if (!goesOn) break
@@ -536,7 +560,8 @@ export class ProcedureSession {
     return speakable(this.#feedback.text)
   }
 
-  #follow({ deed, done, message, unsafe, readings }: Outcome) {
+  #follow(outcome: Outcome) {
+    const { deed, done, message, unsafe, readings } = outcome
     if (!this.open || this.#alarm) return
     if (!done) {
       // The room has safety rules of its own, such as goggles for chemicals.
@@ -550,6 +575,7 @@ export class ProcedureSession {
     this.#feedback = undefined
     const from = this.#from.get(deed.target)
     this.#proofs.follow(this.#checks!, this.#steps, deed, from, readings)
+    this.#presses.follow(this.#world!, this.#checks!, this.#withinReach(), outcome)
     for (const id of this.#proofs.lapsed) this.#early.delete(id)
     this.#checkLimits()
     const steps = this.#openSteps()

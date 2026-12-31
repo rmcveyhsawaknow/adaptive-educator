@@ -364,15 +364,16 @@ function drawTask({ item, given, change, review, renderTask }: Context<'task'>):
         {},
         ...item.stages
           .flatMap(({ steps }) => steps)
-          .map(({ id, instruction, feedback }) => {
+          .map(({ id, instruction, feedback, given: first = [] }) => {
             const right = given?.passed.includes(id)
+            const why = first[given?.missing?.[id] ?? -1]?.feedback ?? feedback
             return el(
               'li',
               {},
               ...inlineMarkdown(instruction),
               ' ',
               mark(right ? 'Right' : 'Not yet'),
-              !right && feedback && el('span', {}, ' ', ...inlineMarkdown(feedback)),
+              !right && why && el('span', {}, ' ', ...inlineMarkdown(why)),
             )
           }),
       ),
