@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "circuit-check",
-  "minutes": 22,
+  "minutes": 26,
   "title": "Circuit check",
-  "summary": "Twelve questions. In one you build a circuit on the bench, and in one you open an electric bell.",
+  "summary": "Fifteen questions. In one you build a circuit on the bench, and in one you open an electric bell.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -437,6 +437,108 @@
       ],
       "explanation": "In a fair test only one thing changes. Then a change in the result must come from it.",
       "difficulty": 0.95
+    },
+    {
+      "id": "ask-gap",
+      "type": "choice",
+      "skills": ["science.forces.electromagnets"],
+      "prompt": "A magnet on a crane has “Wire” turns. “Gap” is the space between the magnet and the clips. (The numbers are made up.) Which question can rows 1 and 2 answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How do more turns change the pull?",
+          "feedback": "How many turns are in row 1 and in row 2?"
+        },
+        {
+          "id": "b",
+          "text": "How does a gap change the pull?"
+        },
+        {
+          "id": "c",
+          "text": "What is the best metal for the core?",
+          "feedback": "Which column tells about metal?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What changes between the two rows?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both rows have 50 turns. Only the gap changes, and the clips drop from 14 to 6.",
+      "difficulty": 0.95,
+      "image": {
+        "src": "media/check-gap-table.svg",
+        "alt": "A table. 50 turns with a gap of 0 mm lift 14 clips. 50 turns with a gap of 2 mm lift 6. 100 turns with a gap of 2 mm lift 12."
+      }
+    },
+    {
+      "id": "ask-charge",
+      "type": "choice",
+      "skills": ["science.forces.electromagnets"],
+      "prompt": "Two balloons hang side by side. Both were rubbed on wool, so they push each other away. The angle shows how strong the push is. (The numbers are made up.) What do the data show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More rubbing and more distance both help the push.",
+          "feedback": "Compare rows 2 and 3. What does more distance do?"
+        },
+        {
+          "id": "b",
+          "text": "Only the distance matters, and the rubbing changes nothing.",
+          "feedback": "Compare rows 1 and 2. What changes there?"
+        },
+        {
+          "id": "c",
+          "text": "More rubbing helps the push, and more distance weakens it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare rows 1 and 2 first, and then rows 2 and 3.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 3 cm, more rubbing takes the angle from 8 to 22 degrees. With the same rubbing, more distance brings it down to 6.",
+      "difficulty": 1.3,
+      "image": {
+        "src": "media/check-charge-table.svg",
+        "alt": "A table. 5 rubs at 3 cm: 8 degrees. 15 rubs at 3 cm: 22 degrees. 15 rubs at 6 cm: 6 degrees."
+      },
+      "sources": ["nasa-static"]
+    },
+    {
+      "id": "core-swap",
+      "type": "choice",
+      "skills": ["science.forces.electromagnets"],
+      "prompt": "A coil lifts 11 clips with an iron core. The turns and the current stay the same, and a rod of wood takes the place of the iron. What do you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It lifts far fewer clips."
+        },
+        {
+          "id": "b",
+          "text": "It lifts 11 clips, since the coil has not changed.",
+          "feedback": "What does iron do that wood does not?"
+        },
+        {
+          "id": "c",
+          "text": "It lifts nothing, since a coil without iron is no magnet.",
+          "feedback": "Does the current still flow through the coil?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which part makes the magnet of the coil much stronger?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The coil is still a weak magnet. But without the iron, most of its strength is gone.",
+      "difficulty": 0.7
     },
     {
       "id": "bell-task",

@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import sample from '../content/courses/sample-fractions/labs/fraction-strips.json' with { type: 'json' }
 import { addVoice, said } from './fixtures/voice'
 import { DEV_URL, disableWebGL, expect, test } from './helpers'
 
@@ -51,6 +52,19 @@ test('a lab says its feedback and hints, and the button repeats them', async ({ 
   await page.locator('.lab').getByRole('button', { name: 'Stop reading' }).click()
   await page.locator('.lab').getByRole('button', { name: 'Read aloud' }).click()
   await last(page).toBe(`${step} Done. ${hint}`)
+})
+
+test('the goal of a lab can be heard again during the steps', async ({ page }) => {
+  await open(page, 'lab=fraction-strips')
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await last(page).toBe('Look at the whole strip.')
+  await page.locator('.lab').getByRole('button', { name: 'Stop reading' }).click()
+  await page.locator('.lab summary', { hasText: 'Your goal' }).press('Enter')
+  await page.getByRole('button', { name: 'Read the goal aloud' }).press('Enter')
+  await last(page).toBe(sample.goal)
+  // The next step is read, and not the rest of the goal.
+  await act(page, 'inspect:whole')
+  await last(page).toBe('Done. Look at a one-fourth strip.')
 })
 
 test('a lesson says a hint when it opens', async ({ page }) => {
