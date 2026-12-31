@@ -5,7 +5,7 @@
   "summary": "Bring sources of different kinds together, and answer one question.",
   "skills": ["ela.informational.join-many-sources"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -76,6 +76,42 @@
       "title": "When a result does not fit",
       "body": "When a new test does not fit the old ones, look at the *method* first. Ask who took part, how many there were, and for how long. In the review of colds, runners and soldiers under short, hard strain got another result than everybody else. That is no mistake. It is a new question: what is different about them?",
       "sources": ["pmc-colds"]
+    },
+    {
+      "id": "try-three-kinds",
+      "type": "check",
+      "title": "Bring them together",
+      "item": {
+        "id": "join-secondary",
+        "type": "choice",
+        "skills": ["ela.informational.join-many-sources"],
+        "prompt": "Question: “Did Preston give the order?” You have Preston’s own account (1770), what the witnesses said in court (1770), and a page by the National Park Service (today), which says that the witnesses contradicted each other. Which answer joins all three, and notes the clash?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No, because he says so himself.",
+            "feedback": "Which two sources are missing?"
+          },
+          {
+            "id": "b",
+            "text": "Yes, because some witnesses heard the word “fire”.",
+            "feedback": "What do the other two say?"
+          },
+          {
+            "id": "c",
+            "text": "It was never proved: he denied it, the witnesses clashed, and that still holds for those who look back."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Each source should have left something in the answer.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It uses his denial, the clash in court, and the later look at both. And it claims no more than the three can carry together.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "worked",
