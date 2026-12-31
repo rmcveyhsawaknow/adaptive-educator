@@ -5,7 +5,7 @@
   "summary": "Fit a line to data, and say what its numbers mean.",
   "skills": ["math.data.fit-lines"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -147,6 +147,42 @@
           "difficulty": 2.3
         }
       ]
+    },
+    {
+      "id": "try-start",
+      "type": "check",
+      "title": "What does the start mean?",
+      "item": {
+        "id": "start-of-line",
+        "type": "choice",
+        "skills": ["math.data.fit-lines"],
+        "prompt": "A line for the price of a taxi ride is $y = 2.5x + 4$. x is the way in miles, and y the price in dollars. What does the 4 mean here?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each mile costs 4 dollars.",
+            "feedback": "That is the number in front of x."
+          },
+          {
+            "id": "b",
+            "text": "A ride costs 4 dollars before the first mile, as a fixed fee."
+          },
+          {
+            "id": "c",
+            "text": "After 4 miles, the ride is free.",
+            "feedback": "The price goes on rising."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is y for x = 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "For x = 0, the price is 4 dollars: a fee that does not depend on the way. The slope, 2.5, is the price per mile.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "why",

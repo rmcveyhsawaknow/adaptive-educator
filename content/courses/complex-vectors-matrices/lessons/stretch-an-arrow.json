@@ -5,7 +5,7 @@
   "summary": "Multiply a vector by a number, and add forces that are given by size and angle.",
   "skills": ["math.numbers.vectors"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 16,
+  "minutes": 18,
   "steps": [
     {
       "id": "recall",
@@ -258,6 +258,42 @@
         "$\\tan^{-1}(46 \\div 19.6)$ ≈ 66.9°."
       ],
       "answer": "The total pull is about 50 kilonewtons, at about 67°. It is less than 40 + 30."
+    },
+    {
+      "id": "try-slanted",
+      "type": "check",
+      "title": "Two slanted pulls",
+      "item": {
+        "id": "sum-slanted",
+        "type": "choice",
+        "skills": ["math.numbers.vectors"],
+        "prompt": "One rope pulls with 10 newtons at 30°, the other one with 10 newtons at 150°. Add the components. What are the magnitude and the direction of the sum?",
+        "options": [
+          {
+            "id": "a",
+            "text": "20 newtons at 90°",
+            "feedback": "The two pull partly against each other. Add the components."
+          },
+          {
+            "id": "b",
+            "text": "10 newtons at 90°"
+          },
+          {
+            "id": "c",
+            "text": "17.3 newtons at 0°",
+            "feedback": "cos 150° is negative. So the parts across cancel."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Across: 10 cos 30° + 10 cos 150°. Up: 10 sin 30° + 10 sin 150°.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Across: 8.66 − 8.66 = 0. Up: 5 + 5 = 10. So the sum has 10 newtons and points straight up.",
+        "difficulty": 2.7
+      }
     },
     {
       "id": "try-angle",
