@@ -6,17 +6,17 @@ Department of education: [West Virginia Department of Education](https://wvde.us
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 35 + 31 of 75, and 7 with a helper    | 35 + 31 of 75, and 7 with a helper    |
 | Math           | 3-5    | 69 + 12 of 81                         | 69 + 12 of 81                         |
-| Math           | 6-8    | 65 + 21 of 86                         | 65 + 21 of 86                         |
+| Math           | 6-8    | 79 + 7 of 86                          | 79 + 7 of 86                          |
 | Math           | 9-12   | 155 + 197 of 482, and 3 with a helper | 155 + 197 of 482, and 3 with a helper |
 | English        | K-2    | 78 + 38 of 236, and 17 with a helper  | 78 + 38 of 236, and 17 with a helper  |
-| English        | 3-5    | 62 + 22 of 262, and 31 with a helper  | 62 + 22 of 262, and 31 with a helper  |
-| English        | 6-8    | 85 + 37 of 246, and 34 with a helper  | 85 + 37 of 246, and 34 with a helper  |
+| English        | 3-5    | 62 + 23 of 262, and 31 with a helper  | 62 + 23 of 262, and 31 with a helper  |
+| English        | 6-8    | 86 + 34 of 246, and 38 with a helper  | 86 + 34 of 246, and 38 with a helper  |
 | English        | 9-12   | 84 + 215 of 537                       | 84 + 215 of 537                       |
 | Science        | K-2    | 8 + 28 of 37                          | 8 + 28 of 37                          |
 | Science        | 3-5    | 19 + 19 of 38                         | 19 + 19 of 38                         |

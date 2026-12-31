@@ -6,17 +6,17 @@ Department of education: [Montana Office of Public Instruction](https://opi.mt.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2                | 37 + 35 of 81, and 8 with a helper   | 37 + 35 of 81, and 8 with a helper   |
 | Math           | 3-5                | 95 + 23 of 118                       | 95 + 23 of 118                       |
-| Math           | 6-8                | 68 + 33 of 101                       | 68 + 33 of 101                       |
+| Math           | 6-8                | 86 + 15 of 101                       | 86 + 15 of 101                       |
 | Math           | 9-12               | 41 + 79 of 145                       | 41 + 79 of 145                       |
 | English        | K-2                | 74 + 43 of 224, and 16 with a helper | 74 + 43 of 224, and 16 with a helper |
-| English        | 3-5                | 56 + 25 of 262, and 31 with a helper | 56 + 25 of 262, and 31 with a helper |
-| English        | 6-8                | 86 + 57 of 274, and 30 with a helper | 86 + 57 of 274, and 30 with a helper |
+| English        | 3-5                | 56 + 26 of 262, and 31 with a helper | 56 + 26 of 262, and 31 with a helper |
+| English        | 6-8                | 87 + 55 of 274, and 33 with a helper | 87 + 55 of 274, and 33 with a helper |
 | English        | 9-12               | 39 + 79 of 228                       | 39 + 79 of 228                       |
 | English        | More than one band | 0 + 0 of 1                           | 0 + 0 of 1                           |
 | Science        | K-2                | 7 + 22 of 30                         | 7 + 22 of 30                         |
