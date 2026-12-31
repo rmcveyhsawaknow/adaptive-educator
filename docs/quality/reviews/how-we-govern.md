@@ -1,8 +1,8 @@
 # Review of How we govern ourselves
 
 - Verdict: passed
-- Fingerprint: 17eb995a56566036
-- Reviewed: 2026-12-30
+- Fingerprint: fcce08d29fd25f57
+- Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: New feedback for the six letters in the lab. It now fits every card on a wrong chart. The lab was finished in 3D and in flat view with the keyboard, and four wrong cards were tried. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/255#issuecomment-8183537303).
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `the-mail-room`, the letters go to a town hall, a state house and the Capitol, and the steps of a law go up four stairs. The right answers and the checks stayed the same. All new texts were read. One fault was found and corrected: the goal called the Capitol only the place where laws are made, but its two letters are about coins and a treaty. It now stands for the whole country. Every letter was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard, on a desktop and at the size of a phone, and played again on a desktop after the correction.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `the-mail-room`, each of the four steps of a law now has its own feedback, and the goal says what the Capitol stands for. The right answers and the checks stayed the same. The new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop and at the size of a phone, and the pictures were looked at.
+- 2026-12-31, [#1549](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1549), rechecked by the Quality team, not the author. Deepened for the state standards: how governments began, governors then and now, state constitutions, and questions that matter to others. The review found that not all thirteen governors ruled in the name of the king. The text now says “most”, and the questions name New Jersey and Georgia, where it is true. The review asked for right options that do not stand out by their length, and they are shorter now. The changed lessons, labs and tests were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
