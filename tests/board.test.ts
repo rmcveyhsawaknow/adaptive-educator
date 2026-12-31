@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FIELDS, newMilestones, sortIssue, VIEWS } from '../scripts/board-rules.ts'
-import { changesFor, hasGroups, type BoardField } from '../scripts/project-board.ts'
+import { belongsOnBoard, changesFor, hasGroups, type BoardField } from '../scripts/project-board.ts'
 import type { CourseRow, Issue } from '../scripts/wiki-status.ts'
 
 const issue = (number: number, more: Partial<Issue> = {}): Issue => ({
@@ -67,6 +67,17 @@ describe('the place of an issue on the board', () => {
     expect(newMilestones([goal, issue(1, { milestone: 'M5 Pathways' })])).toEqual(['M99 New'])
     expect(sortIssue(issue(3, { state: 'closed' }))).toMatchObject({ Stage: 'Done', When: undefined })
     expect(sortIssue(issue(9003, { labels: ['type:bug'] })).When).toBe('Now')
+  })
+})
+
+describe('feedback', () => {
+  it('is on the board, whoever sent it', () => {
+    expect(belongsOnBoard({ title: '', labels: ['feedback', 'needs-triage'] })).toBe(true)
+    expect(belongsOnBoard({ title: 'Feedback: a lab', labels: ['feedback'] })).toBe(true)
+    expect(belongsOnBoard({ title: '', labels: ['course-request'] })).toBe(false)
+    expect(sortIssue(issue(9004, { title: '', labels: ['feedback', 'needs-triage'] })).Stage).toBe(
+      'Planned',
+    )
   })
 })
 
