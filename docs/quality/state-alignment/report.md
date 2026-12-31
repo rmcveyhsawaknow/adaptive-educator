@@ -32,13 +32,13 @@ Washington, D.C. counts as a state here.
 
 The pages of the groups say what was found and which issues hold the work. For the trades, most states have no academic test, so 41 career programs of four states were compared instead.
 
-These courses were changed after their result, so they are not counted for any state: `angles-and-grids`, `big-numbers`, `conduit-and-the-code`, `decimals`, `electrical-work-after-the-first-circuit`, `fractions`, `measure-everything`, `measure-the-room`, `money-and-trade`, `multiply-and-divide`, `multiply-fractions`, `patterns-and-order`, `plan-and-wire-a-room`, `work-with-large-numbers`.
+These courses were changed after their result, so they are not counted for any state: `angles-and-grids`, `big-numbers`, `decimals`, `fractions`, `measure-everything`, `measure-the-room`, `money-and-trade`, `multiply-and-divide`, `multiply-fractions`, `patterns-and-order`, `work-with-large-numbers`.
 
 ## Every state
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. All grades together. **Do not rank states by these numbers.** States cut their standards into pieces of different size, and some list every elective.
 
-### With all 189 evaluated courses
+### With all 192 evaluated courses
 
 | State                                | Math              | English            | Science          | Social studies   |
 | ------------------------------------ | ----------------- | ------------------ | ---------------- | ---------------- |
@@ -94,7 +94,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | [Wisconsin](states/wi.md)            | 112 + 197 of 384  | 110 + 352 of 668   | 26 + 155 of 337  | 28 + 156 of 254  |
 | [Wyoming](states/wy.md)              | 113 + 191 of 358  | 250 + 403 of 988   | 30 + 56 of 87    | 5 + 65 of 125    |
 
-### Today, with the 189 published courses
+### Today, with the 192 published courses
 
 | State                                | Math              | English            | Science          | Social studies   |
 | ------------------------------------ | ----------------- | ------------------ | ---------------- | ---------------- |
