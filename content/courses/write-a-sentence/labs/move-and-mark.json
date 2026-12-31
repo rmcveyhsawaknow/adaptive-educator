@@ -1,11 +1,11 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "move-and-mark",
-  "minutes": 9,
+  "minutes": 12,
   "title": "Move and mark",
-  "summary": "Turn sentences around in the press, and end each one with the right mark.",
+  "summary": "Turn sentences around in the press, join two of them, and end each one with the right mark.",
   "skills": ["ela.writing.sentences", "ela.language.grammar-basics"],
-  "goal": "The press prints four sentences, one after the other: one that tells, the same one turned around, a question, and one with a strong feeling.",
+  "goal": "The press prints six sentences, one after the other: one that tells, the same one turned around, a question, one with a strong feeling, two sentences joined with “but”, and one that says what to do.",
   "difficulty": -2.6,
   "materials": [
     {
@@ -111,6 +111,54 @@
       "values": {
         "block": 1
       }
+    },
+    {
+      "id": "wet",
+      "name": "Block “I am wet,”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "or",
+      "name": "Block “or”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "but",
+      "name": "Block “but”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "happy",
+      "name": "Block “I am happy”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "shut",
+      "name": "Block “Shut”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "door",
+      "name": "Block “the door”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
     }
   ],
   "stages": [
@@ -177,6 +225,39 @@
           },
           "hint": "Which mark shows a strong feeling?",
           "feedback": "“Look out!” An exclamation point shows a strong feeling."
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "title": "Join two, and say what to do",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "m-join",
+          "instruction": "Clear the press. Make one long sentence from two short ones: you are wet, and still you are happy. Join them with the word for a surprise. End with a period.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "wet-but-happy-period"
+          },
+          "hint": "The part with the comma comes first. Then the word for a surprise.",
+          "feedback": "“I am wet, but I am happy.” Two sentences are one now. The comma comes before “but”."
+        },
+        {
+          "id": "m-order",
+          "instruction": "Clear the press. Now tell someone what to do: it is cold, and the door is open. Use two blocks. Say it in a calm way, so end with a period.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "shut-door-period"
+          },
+          "hint": "Start with what to do. You do not need the word “you”.",
+          "feedback": "“Shut the door.” It says what to do. The one you talk to knows that it means “you”."
         }
       ]
     }

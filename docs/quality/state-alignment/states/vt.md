@@ -6,7 +6,7 @@ Department of education: [Vermont Agency of Education](https://education.vermont
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -21,11 +21,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 22 + 5 of 33, and 5 with a helper     | 22 + 5 of 33, and 5 with a helper     |
 | Science        | 3-5                | 38 + 6 of 45, and 1 with a helper     | 38 + 6 of 45, and 1 with a helper     |
-| Science        | 6-8                | 30 + 29 of 59                         | 30 + 29 of 59                         |
+| Science        | 6-8                | 22 + 26 of 59                         | 22 + 26 of 59                         |
 | Science        | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
 | Social studies | K-2                | 41 + 13 of 75                         | 41 + 13 of 75                         |
-| Social studies | 3-5                | 34 + 38 of 75                         | 34 + 38 of 75                         |
-| Social studies | 6-8                | 37 + 33 of 75                         | 37 + 33 of 75                         |
+| Social studies | 3-5                | 57 + 14 of 75, and 1 with a helper    | 57 + 14 of 75, and 1 with a helper    |
+| Social studies | 6-8                | 32 + 21 of 75                         | 32 + 21 of 75                         |
 | Social studies | 9-12               | 31 + 38 of 75                         | 31 + 38 of 75                         |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Vermont itself.

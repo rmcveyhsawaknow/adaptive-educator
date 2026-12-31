@@ -1,7 +1,7 @@
 # Review of Write a sentence
 
 - Verdict: passed
-- Fingerprint: c94ed67196fc3f35
+- Fingerprint: 7880d9fa204068b7
 - Reviewed: 2026-12-31
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -11,7 +11,7 @@
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
 - [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. L.K.1.b, L.K.1.f, L.K.2.a, L.K.2.b, L.1.1.e, L.1.1.f, L.1.1.j, L.1.2.a, L.1.2.b, L.2.1, L.2.2.a, L.2.4.a, L.2.4.c to L.2.4.e and RI.2.5
-- [x] Reading level, text length and new words fit the age band. Grade -0.3 by Flesch-Kincaid, at most two new words in a lesson
+- [x] Reading level, text length and new words fit the age band. Grade -0.2 by Flesch-Kincaid, at most two new words in a lesson
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
 - [x] Assessment items cover every skill at three difficulties, and none gives away another
@@ -44,3 +44,4 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/2
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Two wrong options now start with a small letter. A new question and a changed one need the word without ly. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. Two explanations no longer give an untrue rule on words with “ly”. One wrong option now has the name of a place with a small letter. The lesson and the test were played in 3D and in flat view with the keyboard on a desktop.
 - 2026-12-31: deepened in [#1661](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1661) for [#1540](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1540), so that each state standard is taught, practiced and tested. New are seven lessons on moving parts, time, groups, marks, names, roots and looking up words, the lab `move-and-mark`, a second test, and a lesson for a helper, who checks written sentences. Every new and changed part was read, every answer was worked out again, and every new picture was looked at at phone size. The new and changed activities were played in 3D and in flat view with the keyboard on a desktop. Two points were mended first: a group word that was not taught, and an example that was not a good one for a class. The helper task was read on a phone screen. No helper has tried it with a child yet. Can wait: one question in each test asks for the glossary of a book about ships. No safety sentence is new or changed.
+- 2026-12-31: deepened a second time in [#1710](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1710) for the [evaluation](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1540#issuecomment-8264220827). In the lab `move-and-mark` and the test task `b-join-and-tell`, the learner joins two sentences and tells someone to do something. New questions ask for the word I, for the names of days, months and people, and for looking up a word on a screen. In `before-now-later`, a wrong reason about the word “read” was corrected. Every change was read, every answer was worked out again, and every new picture was looked at at phone size. The changed activities, apart from the lessons for a helper, were played in 3D and in flat view with the keyboard on a desktop. The helper task was read on a phone screen. No helper has tried it with a child yet. No safety sentence is new or changed.

@@ -6,7 +6,7 @@ Department of education: [Idaho Department of Education](https://www.sde.idaho.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -20,12 +20,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 9-12               | 32 + 43 of 111                       | 32 + 43 of 111                       |
 | Science        | K-2                | 19 + 6 of 31, and 4 with a helper    | 19 + 6 of 31, and 4 with a helper    |
 | Science        | 3-5                | 34 + 7 of 42, and 1 with a helper    | 34 + 7 of 42, and 1 with a helper    |
-| Science        | 6-8                | 23 + 31 of 54                        | 23 + 31 of 54                        |
-| Science        | 9-12               | 32 + 36 of 71                        | 32 + 36 of 71                        |
+| Science        | 6-8                | 18 + 25 of 54                        | 18 + 25 of 54                        |
+| Science        | 9-12               | 32 + 35 of 71                        | 32 + 35 of 71                        |
 | Social studies | K-2                | 16 + 18 of 70                        | 16 + 18 of 70                        |
-| Social studies | 3-5                | 6 + 39 of 122                        | 6 + 39 of 122                        |
-| Social studies | 9-12               | 2 + 41 of 83                         | 2 + 41 of 83                         |
-| Social studies | More than one band | 5 + 35 of 159                        | 5 + 35 of 159                        |
+| Social studies | 3-5                | 8 + 37 of 122                        | 8 + 37 of 122                        |
+| Social studies | 9-12               | 2 + 35 of 83                         | 2 + 35 of 83                         |
+| Social studies | More than one band | 5 + 27 of 159                        | 5 + 27 of 159                        |
 | Computing      | K-2                | 4 + 11 of 31                         | 4 + 11 of 31                         |
 | Computing      | 3-5                | 2 + 20 of 32                         | 2 + 20 of 32                         |
 | Computing      | 6-8                | 5 + 22 of 44                         | 5 + 22 of 44                         |

@@ -6,7 +6,7 @@ Department of education: [Michigan Department of Education](https://www.michigan
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -21,12 +21,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 22 + 7 of 35, and 5 with a helper     | 22 + 7 of 35, and 5 with a helper     |
 | Science        | 3-5                | 38 + 10 of 49, and 1 with a helper    | 38 + 10 of 49, and 1 with a helper    |
-| Science        | 6-8                | 30 + 30 of 60                         | 30 + 30 of 60                         |
+| Science        | 6-8                | 22 + 26 of 60                         | 22 + 26 of 60                         |
 | Science        | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies | K-2                | 19 + 63 of 106                        | 19 + 63 of 106                        |
-| Social studies | 3-5                | 5 + 75 of 139                         | 5 + 75 of 139                         |
-| Social studies | 6-8                | 1 + 87 of 154                         | 1 + 87 of 154                         |
-| Social studies | 9-12               | 3 + 66 of 143                         | 3 + 66 of 143                         |
+| Social studies | K-2                | 21 + 61 of 106                        | 21 + 61 of 106                        |
+| Social studies | 3-5                | 7 + 73 of 139                         | 7 + 73 of 139                         |
+| Social studies | 6-8                | 1 + 69 of 154                         | 1 + 69 of 154                         |
+| Social studies | 9-12               | 3 + 55 of 143                         | 3 + 55 of 143                         |
 | Computing      | K-2                | 4 + 6 of 18                           | 4 + 6 of 18                           |
 | Computing      | 3-5                | 9 + 12 of 21                          | 9 + 12 of 21                          |
 | Computing      | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |

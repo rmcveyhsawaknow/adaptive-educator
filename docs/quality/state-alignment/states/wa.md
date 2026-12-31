@@ -6,7 +6,7 @@ Department of education: [Office of Superintendent of Public Instruction](https:
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -21,12 +21,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science          | K-2                | 22 + 5 of 33, and 5 with a helper     | 22 + 5 of 33, and 5 with a helper     |
 | Science          | 3-5                | 38 + 6 of 45, and 1 with a helper     | 38 + 6 of 45, and 1 with a helper     |
-| Science          | 6-8                | 30 + 29 of 59                         | 30 + 29 of 59                         |
+| Science          | 6-8                | 22 + 26 of 59                         | 22 + 26 of 59                         |
 | Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
 | Social studies   | K-2                | 44 + 55 of 141                        | 44 + 55 of 141                        |
-| Social studies   | 3-5                | 42 + 105 of 194                       | 42 + 105 of 194                       |
-| Social studies   | 6-8                | 3 + 44 of 72                          | 3 + 44 of 72                          |
-| Social studies   | 9-12               | 27 + 73 of 132                        | 27 + 73 of 132                        |
+| Social studies   | 3-5                | 66 + 78 of 194, and 3 with a helper   | 66 + 78 of 194, and 3 with a helper   |
+| Social studies   | 6-8                | 3 + 35 of 72                          | 3 + 35 of 72                          |
+| Social studies   | 9-12               | 27 + 70 of 132                        | 27 + 70 of 132                        |
 | Computing        | K-2                | 4 + 6 of 18                           | 4 + 6 of 18                           |
 | Computing        | 3-5                | 9 + 12 of 21                          | 9 + 12 of 21                          |
 | Computing        | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |

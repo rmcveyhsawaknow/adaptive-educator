@@ -1,0 +1,246 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "shadows-and-stars",
+  "minutes": 9,
+  "title": "Where shadows point, when Orion is up",
+  "summary": "Sort shadows by the time of day, and make a graph of a star group through the year.",
+  "skills": ["science.earth.earth-orbit"],
+  "difficulty": 0.1,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "You have three charts for cards and a bar graph. You can start with either part.\n\n**Where shadows point.** Zoe lives in Ohio. She marks the shadow of a post at 8 am, at noon and at 4 pm. Where does it point each time? Put the right card on each of the charts “8 am”, “Noon” and “4 pm”. One card fits none of them.\n\n**Hours with Orion.** The graph shows for how many hours of the night Orion is up. The numbers are rounded: 4 hours in March, 0 in June, 5 in September and 11 in December. Bar 1 is March, and Bar 4 is December. Bar 5 is **next March**. Nobody has measured it yet, so use the pattern. Look closely at the graph when it is right.",
+  "materials": [
+    {
+      "id": "morning",
+      "name": "Chart “8 am”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "noon",
+      "name": "Chart “Noon”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "afternoon",
+      "name": "Chart “4 pm”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "west-card",
+      "name": "The shadow points west",
+      "equipment": "card"
+    },
+    {
+      "id": "north-card",
+      "name": "The shadow points north",
+      "equipment": "card"
+    },
+    {
+      "id": "east-card",
+      "name": "The shadow points east",
+      "equipment": "card"
+    },
+    {
+      "id": "sun-card",
+      "name": "The shadow points toward the Sun",
+      "equipment": "card"
+    },
+    {
+      "id": "orion",
+      "name": "Hours with Orion",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 5,
+        "most": 12,
+        "step": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "shadow-stage",
+      "title": "Shadows and stars",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-west",
+          "instruction": "Where does the shadow point at 8 am? Put the card on the chart “8 am”.",
+          "action": "place",
+          "target": "west-card",
+          "to": "morning",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "In the morning, the Sun is in the east.",
+          "feedback": "Think of the Sun at this time of day. A shadow points away from it.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-north",
+          "instruction": "Where does the shadow point at noon? Put the card on the chart “Noon”.",
+          "action": "place",
+          "target": "north-card",
+          "to": "noon",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "At noon in Ohio, the Sun is in the south.",
+          "feedback": "Think of the Sun at this time of day. A shadow points away from it.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-east",
+          "instruction": "Where does the shadow point at 4 pm? Put the card on the chart “4 pm”.",
+          "action": "place",
+          "target": "east-card",
+          "to": "afternoon",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "In the afternoon, the Sun is in the west.",
+          "feedback": "Think of the Sun at this time of day. A shadow points away from it.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "orion-march",
+          "instruction": "Set Bar 1 to March: 4 hours.",
+          "action": "set",
+          "target": "orion",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 4,
+            "max": 4
+          },
+          "feedback": "Read the number for March again. Bar 1 has to end there."
+        },
+        {
+          "id": "orion-september",
+          "instruction": "June has 0 hours, so Bar 2 stays empty. Set Bar 3 to September: 5 hours.",
+          "action": "set",
+          "target": "orion",
+          "check": {
+            "type": "range",
+            "property": "bar-3",
+            "min": 5,
+            "max": 5
+          },
+          "feedback": "Read the number for September again. Bar 3 has to end there."
+        },
+        {
+          "id": "orion-december",
+          "instruction": "Set Bar 4 to December: 11 hours.",
+          "action": "set",
+          "target": "orion",
+          "check": {
+            "type": "range",
+            "property": "bar-4",
+            "min": 11,
+            "max": 11
+          },
+          "feedback": "Read the number for December again. Bar 4 has to end there."
+        },
+        {
+          "id": "orion-next",
+          "instruction": "Bar 5 is next March. What do you expect? Set it.",
+          "action": "set",
+          "target": "orion",
+          "check": {
+            "type": "range",
+            "property": "bar-5",
+            "min": 4,
+            "max": 4
+          },
+          "hint": "After one year, the night side looks at the same stars again.",
+          "feedback": "How long does Earth take to come back to the same place in its orbit? Which bar shows the same month?"
+        },
+        {
+          "id": "look-orion",
+          "instruction": "Look closely at the graph. In which month is Orion not up at night? When does the pattern start again?",
+          "action": "inspect",
+          "target": "orion",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "The graph does not fit the numbers now. June has 0 hours. Put the bars right. Then look closely again.",
+          "given": [
+            {
+              "target": "orion",
+              "check": {
+                "type": "range",
+                "property": "bar-1",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "The graph does not fit the numbers now. June has 0 hours. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "orion",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "The graph does not fit the numbers now. June has 0 hours. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "orion",
+              "check": {
+                "type": "range",
+                "property": "bar-3",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "The graph does not fit the numbers now. June has 0 hours. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "orion",
+              "check": {
+                "type": "range",
+                "property": "bar-4",
+                "min": 11,
+                "max": 11
+              },
+              "feedback": "The graph does not fit the numbers now. June has 0 hours. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "orion",
+              "check": {
+                "type": "range",
+                "property": "bar-5",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "The graph does not fit the numbers now. June has 0 hours. Put the bars right. Then look closely again."
+            }
+          ],
+          "until": ["orion"],
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 9,
+    "passScore": 0.7
+  }
+}

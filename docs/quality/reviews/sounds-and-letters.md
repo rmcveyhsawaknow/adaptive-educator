@@ -1,7 +1,7 @@
 # Review of Sounds and letters
 
 - Verdict: passed
-- Fingerprint: fd7d61ce52120769
+- Fingerprint: 4f2d01fec78c8656
 - Reviewed: 2026-12-31
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -11,7 +11,7 @@
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
 - [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. RF.K.1, RF.K.2, RF.K.3, L.K.5.a, L.K.5.b, L.K.5.d, L.K.2.d and L.1.5.d
-- [x] Reading level, text length and new words fit the age band. Grade -0.7 by Flesch-Kincaid, at most two new words in a lesson
+- [x] Reading level, text length and new words fit the age band. Grade -0.6 by Flesch-Kincaid, at most two new words in a lesson
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
 - [x] Assessment items cover every skill at three difficulties, and none gives away another
@@ -38,3 +38,4 @@ Nothing had to be fixed before release.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. In the lab `sort-and-build`, a toy that is moved to the wrong sound is now told as wrong, and the lab does not end until it is back. This was tried in code with each of the six toys, right after its step and also later. The lesson `words-that-go-together` names toys instead of pictures. The change was read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop and at the size of a phone, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. All five long vowels are named, with a question. Claps and gluing sounds have required questions and two new questions in the test. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
 - 2026-12-31: deepened in [#1661](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1661) for [#1540](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1540), so that each state standard is taught, practiced and tested. New are lessons on books and pages, letter names, sounds in words, vowels, and words that go together, the lab `change-a-letter`, a second test, and a lesson for a helper, who checks letter names, sounds and rhymes. Every new and changed part was read, every answer was worked out again, and every new picture was looked at at phone size. The new and changed activities were played in 3D and in flat view with the keyboard on a desktop. Six points were mended first: two wrong letter counts in answers, a picture that did not show the first letter, a reply that was not true for the sound, the order of a list, and a turned-around word that some families may mind. The helper task was read on a phone screen. No helper has tried it with a child yet. Can wait: the second test has 21 questions and takes 14 minutes, which is long for kindergarten. No safety sentence is new or changed.
+- 2026-12-31: deepened a second time in [#1710](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1710) for the [evaluation](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1540#issuecomment-8264220827). New are the lessons `words-to-know-by-heart` and `how-strong-is-the-word`, and `act-it-out` for a helper. All 26 letters are asked, and the learner goes from the letter to its sound. The lab `change-a-letter` and the test task `b-build-words` give a clue and not the word. Every change was read, every answer was worked out again, and every new picture was looked at at phone size. The changed activities, apart from the lessons for a helper, were played in 3D and in flat view with the keyboard on a desktop. One point was mended first: two test questions had the same groups of letters as the lesson. Both helper tasks were read on a phone screen. No helper has tried them with a child yet. No safety sentence is new or changed.

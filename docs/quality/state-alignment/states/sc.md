@@ -6,7 +6,7 @@ Department of education: [South Carolina Department of Education](https://ed.sc.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -21,12 +21,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | 9-12               | 44 + 231 of 371                       | 44 + 231 of 371                       |
 | Science          | K-2                | 46 + 28 of 115, and 17 with a helper  | 46 + 28 of 115, and 17 with a helper  |
 | Science          | 3-5                | 67 + 49 of 157, and 1 with a helper   | 67 + 49 of 157, and 1 with a helper   |
-| Science          | 6-8                | 52 + 120 of 201                       | 52 + 120 of 201                       |
+| Science          | 6-8                | 42 + 100 of 201                       | 42 + 100 of 201                       |
 | Science          | 9-12               | 61 + 182 of 335                       | 61 + 182 of 335                       |
 | Social studies   | K-2                | 1 + 27 of 44                          | 1 + 27 of 44                          |
 | Social studies   | 3-5                | 0 + 30 of 76                          | 0 + 30 of 76                          |
-| Social studies   | 6-8                | 0 + 59 of 96                          | 0 + 59 of 96                          |
-| Social studies   | 9-12               | 1 + 73 of 151                         | 1 + 73 of 151                         |
+| Social studies   | 6-8                | 0 + 57 of 96                          | 0 + 57 of 96                          |
+| Social studies   | 9-12               | 1 + 68 of 151                         | 1 + 68 of 151                         |
 | Computing        | K-2                | 4 + 29 of 75                          | 4 + 29 of 75                          |
 | Computing        | 3-5                | 15 + 43 of 108                        | 15 + 43 of 108                        |
 | Computing        | 6-8                | 22 + 47 of 119                        | 22 + 47 of 119                        |
