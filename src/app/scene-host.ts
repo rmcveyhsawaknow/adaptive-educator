@@ -111,6 +111,7 @@ export class SceneHost {
     this.#options = options
     this.#switch.classList.add('scene-switch')
     this.#switch.hidden = true // it has no name until the room is known
+    this.#backgroundSwitch.hidden = true // the same
     this.#switch.addEventListener('click', () => void this.#toggle())
     captions.follow((caption) => {
       this.#caption.textContent = this.#options.choice().captions ? (caption?.text ?? '') : ''
