@@ -11,7 +11,7 @@ import { format } from 'prettier'
 import { AREA_NAMES } from '../src/app/screens/states/words.ts'
 import { STATES, type StateCode } from '../src/schema/state-names.ts'
 import type { Crosswalk } from './build-crosswalk.ts'
-import { evaluatedCourses, readLinks, stateReadings } from './build-coverage.ts'
+import { evaluatedCourses, namedByCourses, readLinks, stateReadings } from './build-coverage.ts'
 import {
   groupsOf,
   keyOf,
@@ -39,6 +39,7 @@ export const STATUSES = {
   full: 'Covered in the app alone',
   'full-helper': 'Covered with a task that a helper checks',
   waiting: 'Was covered. The course was changed and waits for a new evaluation',
+  written: 'A new or changed course names it, and its evaluation is still to come',
   deepen: 'A course covers a part of it. Deepen the course',
   'state-adds': 'The course is complete, but this state asks for more',
   both: 'The course covers a part, and this state asks for more',
@@ -58,7 +59,7 @@ export interface Row {
   shared: string[]
   /** The state asks for more than these. In our own words once somebody has read it. */
   adds?: true | string
-  /** Courses that covered it before they were changed. */
+  /** Courses that covered it before they were changed, or name it now, and wait for their evaluation. */
   waiting?: string[]
   /** The reason why it left the count. */
   reason?: string
@@ -108,12 +109,33 @@ export function ledgerOf(
   out: Out = {},
   readings: Readings = {},
   changed: ReachedBy = new Map(),
+  named: ReachedBy = new Map(),
 ): Ledger {
+  const current = new Set(
+    [...reached.values()].flatMap(({ evaluations }) => [...evaluations].map(({ course }) => course)),
+  )
   return Object.fromEntries(
     (Object.entries(crosswalk.subjects) as [Subject, SubjectLinks][]).map(([subject, links]) => {
       const ways = waysOf(crosswalk.id, subject, links, read, readings, reached)
       const waysBefore = waysOf(crosswalk.id, subject, links, read, readings, changed)
+      const waysNamed = waysOf(crosswalk.id, subject, links, read, readings, named)
       const readHere = readings[crosswalk.id]?.subjects[subject] ?? {}
+      /** The row, when courses without a current evaluation would cover the standard. */
+      const waitsFor = (
+        code: string,
+        status: 'waiting' | 'written',
+        ways: ReadonlyMap<string, Way[]>,
+        then: ReachedBy,
+        repeated: boolean,
+      ): Row | undefined => {
+        const row = rowOf(code, ways.get(code) ?? [], then, repeated)
+        if (row.status !== 'full' && row.status !== 'full-helper') return undefined
+        const waiting = row.shared
+          .filter((key) => !done(reached.get(key)?.mark))
+          .flatMap((key) => [...(then.get(key)?.courses ?? [])])
+          .filter((id) => !current.has(id))
+        return { code, status, shared: row.shared, waiting: [...new Set(waiting)].sort() }
+      }
       const reasons = out[crosswalk.id]?.[subject] ?? {}
       const groups = groupsOf(links, readHere)
         .filter(({ own }) => own.length > 0)
@@ -124,18 +146,10 @@ export function ledgerOf(
             if (reason) return { code, status: 'out', shared: [], reason }
             const row = rowOf(code, ways.get(code) ?? [], reached, repeated.includes(code))
             if (row.status === 'full' || row.status === 'full-helper') return row
-            const before = rowOf(code, waysBefore.get(code) ?? [], changed, repeated.includes(code))
-            if (before.status === 'full' || before.status === 'full-helper') {
-              const waiting = before.shared.flatMap((key) =>
-                [...(changed.get(key)?.courses ?? [])].filter((id) => !reached.get(key)?.courses.has(id)),
-              )
-              return {
-                code,
-                status: 'waiting',
-                shared: before.shared,
-                waiting: [...new Set(waiting)].sort(),
-              }
-            }
+            const later =
+              waitsFor(code, 'waiting', waysBefore, changed, repeated.includes(code)) ??
+              waitsFor(code, 'written', waysNamed, named, repeated.includes(code))
+            if (later) return later
             const reading = Object.hasOwn(readHere, code) ? readHere[code]! : ({} as Reading)
             if ('only' in reading && row.status === 'unlinked')
               return { ...row, status: 'state-only', adds: reading.only }
@@ -167,14 +181,16 @@ export const STATE_CODES = Object.keys(STATES) as StateCode[]
 export function allLedgers(): { reached: ReachedBy; ledgers: Map<StateCode, Ledger> } {
   const reached = reachedBy(evaluatedCourses())
   // One course may be changed and the next one not, so what was covered before takes both together.
-  const changed = reachedBy([...evaluatedCourses(), ...evaluatedCourses(false, true)])
+  const before = [...evaluatedCourses(), ...evaluatedCourses(false, true)]
+  const changed = reachedBy(before)
+  const named = reachedBy([...before, ...namedByCourses()])
   const read = readLinks()
   const readings = stateReadings()
   const out = outOfCount()
   const ledgers = new Map(
     STATE_CODES.map((state) => [
       state,
-      ledgerOf(crosswalkOf(state), reached, read, out, readings, changed),
+      ledgerOf(crosswalkOf(state), reached, read, out, readings, changed, named),
     ]),
   )
   return { reached, ledgers }
@@ -396,7 +412,8 @@ export function listOf(
               const why = [wordsOf(row), courses.join(', ')].filter(Boolean).join(' | ')
               return [
                 `    ${row.status.padEnd(11)} ${row.code}${why && `  ${why}`}`,
-                ...row.shared
+                // What an old evaluation lacked says nothing about a course that was changed since.
+                ...(row.waiting ? [] : row.shared)
                   .filter((key) => !done(reached.get(key)?.mark))
                   .flatMap((key) => (missing.get(key) ?? []).map((text) => `        ${key} in ${text}`)),
               ]
@@ -421,8 +438,12 @@ export const lineOf = (ledgers: ReadonlyMap<StateCode, Ledger>, date: string): H
   ),
 })
 const waitingIn = (ledgers: ReadonlyMap<StateCode, Ledger>): string[] => {
-  const rows = [...ledgers.values()].flatMap((ledger) => Object.values(ledger).flatMap((g) => g))
-  return [...new Set(rows.flatMap((group) => group.rows.flatMap(({ waiting }) => waiting ?? [])))].sort()
+  const rows = [...ledgers.values()].flatMap((ledger) =>
+    Object.values(ledger).flatMap((groups) => groups.flatMap(({ rows }) => rows)),
+  )
+  return [
+    ...new Set(rows.flatMap(({ status, waiting = [] }) => (status === 'waiting' ? waiting : []))),
+  ].sort()
 }
 
 /** States that cover fewer standards in the second line than in the first. */

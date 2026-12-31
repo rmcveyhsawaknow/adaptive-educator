@@ -97,6 +97,7 @@ export type StandardsCount = [covered: number, part: number, total: number, help
 /** What a standard that is not covered in full still needs (scripts/standards-gaps.ts). */
 export type Need =
   | 'waiting'
+  | 'written'
   | 'deepen'
   | 'state-adds'
   | 'both'

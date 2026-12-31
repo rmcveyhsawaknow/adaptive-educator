@@ -234,7 +234,8 @@ export function adviseOn(id: string, content: CourseContent, library: ContentLib
     const missing = [...ofSkills].filter((code) => !listed.has(code))
     if (missing.length)
       suggest(file, `Its skills also meet ${missing.join(', ')}. Add what the course covers`)
-    const other = [...listed].filter((code) => !ofSkills.has(code))
+    // Skills name only shared standards, so our own targets and the codes of one state never stand there.
+    const other = [...listed].filter((code) => !ofSkills.has(code) && !/^(target |state\.)/.test(code))
     // Skills of our own, such as most trade skills, name no standard to compare with.
     if (ofSkills.size && other.length) suggest(file, `No skill of the course meets ${other.join(', ')}`)
 

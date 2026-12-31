@@ -6,12 +6,12 @@ Department of education: [Idaho Department of Education](https://www.sde.idaho.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 192 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
 | Math           | K-2                | 22 + 65 of 112  | 22 + 65 of 112   |
-| Math           | 3-5                | 71 + 80 of 175  | 71 + 80 of 175   |
+| Math           | 3-5                | 5 + 45 of 175   | 5 + 45 of 175    |
 | Math           | 6-8                | 74 + 55 of 153  | 74 + 55 of 153   |
 | Math           | 9-12               | 55 + 117 of 214 | 55 + 117 of 214  |
 | English        | K-2                | 38 + 87 of 198  | 38 + 87 of 198   |
@@ -23,7 +23,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8                | 23 + 31 of 54   | 23 + 31 of 54    |
 | Science        | 9-12               | 32 + 36 of 71   | 32 + 36 of 71    |
 | Social studies | K-2                | 14 + 18 of 70   | 14 + 18 of 70    |
-| Social studies | 3-5                | 6 + 39 of 122   | 6 + 39 of 122    |
+| Social studies | 3-5                | 6 + 38 of 122   | 6 + 38 of 122    |
 | Social studies | 9-12               | 2 + 38 of 83    | 2 + 38 of 83     |
 | Social studies | More than one band | 5 + 35 of 159   | 5 + 35 of 159    |
 

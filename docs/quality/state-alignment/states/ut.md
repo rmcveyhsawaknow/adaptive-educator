@@ -6,12 +6,12 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 192 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
 | Math           | K-2                | 24 + 59 of 108  | 24 + 59 of 108   |
-| Math           | 3-5                | 69 + 62 of 155  | 69 + 62 of 155   |
+| Math           | 3-5                | 6 + 35 of 155   | 6 + 35 of 155    |
 | Math           | 6-8                | 79 + 53 of 157  | 79 + 53 of 157   |
 | Math           | 9-12               | 59 + 127 of 259 | 59 + 127 of 259  |
 | English        | K-2                | 12 + 83 of 139  | 12 + 83 of 139   |
@@ -23,7 +23,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8                | 30 + 37 of 89   | 30 + 37 of 89    |
 | Science        | 9-12               | 32 + 117 of 217 | 32 + 117 of 217  |
 | Social studies | K-2                | 7 + 24 of 53    | 7 + 24 of 53     |
-| Social studies | 3-5                | 2 + 55 of 77    | 2 + 55 of 77     |
+| Social studies | 3-5                | 2 + 53 of 77    | 2 + 53 of 77     |
 | Social studies | 6-8                | 0 + 8 of 21     | 0 + 8 of 21      |
 | Social studies | More than one band | 2 + 119 of 165  | 2 + 119 of 165   |
 

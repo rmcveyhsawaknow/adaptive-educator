@@ -6,12 +6,12 @@ Department of education: [California Department of Education](https://www.cde.ca
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 192 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
 | Math           | K-2                | 24 + 52 of 78   | 24 + 52 of 78    |
-| Math           | 3-5                | 64 + 51 of 115  | 64 + 51 of 115   |
+| Math           | 3-5                | 5 + 28 of 115   | 5 + 28 of 115    |
 | Math           | 6-8                | 77 + 49 of 126  | 77 + 49 of 126   |
 | Math           | 9-12               | 52 + 118 of 239 | 52 + 118 of 239  |
 | English        | K-2                | 45 + 90 of 241  | 45 + 90 of 241   |
@@ -24,7 +24,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8                | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12               | 33 + 35 of 71   | 33 + 35 of 71    |
 | Social studies | K-2                | 4 + 15 of 44    | 4 + 15 of 44     |
-| Social studies | 3-5                | 2 + 27 of 95    | 2 + 27 of 95     |
+| Social studies | 3-5                | 1 + 28 of 95    | 1 + 28 of 95     |
 | Social studies | 6-8                | 0 + 40 of 179   | 0 + 40 of 179    |
 | Social studies | 9-12               | 0 + 83 of 178   | 0 + 83 of 178    |
 | Social studies | More than one band | 0 + 5 of 5      | 0 + 5 of 5       |

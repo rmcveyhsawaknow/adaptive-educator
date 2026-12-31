@@ -6,12 +6,12 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 192 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 25 + 58 of 94   | 25 + 58 of 94    |
-| Math           | 3-5    | 58 + 60 of 125  | 58 + 60 of 125   |
+| Math           | 3-5    | 5 + 30 of 125   | 5 + 30 of 125    |
 | Math           | 6-8    | 72 + 56 of 134  | 72 + 56 of 134   |
 | Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
 | English        | K-2    | 44 + 90 of 224  | 44 + 90 of 224   |
@@ -23,7 +23,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8    | 31 + 29 of 60   | 31 + 29 of 60    |
 | Science        | 9-12   | 31 + 37 of 71   | 31 + 37 of 71    |
 | Social studies | K-2    | 66 + 104 of 227 | 66 + 104 of 227  |
-| Social studies | 3-5    | 56 + 174 of 258 | 56 + 174 of 258  |
+| Social studies | 3-5    | 49 + 172 of 258 | 49 + 172 of 258  |
 | Social studies | 6-8    | 11 + 112 of 205 | 11 + 112 of 205  |
 | Social studies | 9-12   | 12 + 147 of 301 | 12 + 147 of 301  |
 

@@ -6,12 +6,12 @@ Department of education: [Illinois State Board of Education](https://www.isbe.ne
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 192 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 24 + 52 of 77   | 24 + 52 of 77    |
-| Math           | 3-5    | 64 + 50 of 114  | 64 + 50 of 114   |
+| Math           | 3-5    | 5 + 27 of 114   | 5 + 27 of 114    |
 | Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
 | Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
 | English        | K-2    | 46 + 88 of 224  | 46 + 88 of 224   |
@@ -22,8 +22,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 47 + 80 of 161  | 47 + 80 of 161   |
 | Science        | 6-8    | 68 + 109 of 226 | 68 + 109 of 226  |
 | Science        | 9-12   | 66 + 127 of 249 | 66 + 127 of 249  |
-| Social studies | K-2    | 12 + 22 of 37   | 12 + 22 of 37    |
-| Social studies | 3-5    | 13 + 34 of 51   | 13 + 34 of 51    |
+| Social studies | K-2    | 11 + 22 of 37   | 11 + 22 of 37    |
+| Social studies | 3-5    | 12 + 34 of 51   | 12 + 34 of 51    |
 | Social studies | 6-8    | 20 + 41 of 71   | 20 + 41 of 71    |
 | Social studies | 9-12   | 12 + 45 of 106  | 12 + 45 of 106   |
 

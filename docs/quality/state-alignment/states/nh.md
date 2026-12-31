@@ -6,12 +6,12 @@ Department of education: [New Hampshire Department of Education](https://www.edu
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 192 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
 | Math           | K-2                | 24 + 52 of 77   | 24 + 52 of 77    |
-| Math           | 3-5                | 64 + 50 of 114  | 64 + 50 of 114   |
+| Math           | 3-5                | 5 + 27 of 114   | 5 + 27 of 114    |
 | Math           | 6-8                | 77 + 49 of 126  | 77 + 49 of 126   |
 | Math           | 9-12               | 52 + 107 of 192 | 52 + 107 of 192  |
 | English        | K-2                | 46 + 88 of 224  | 46 + 88 of 224   |
@@ -24,10 +24,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8                | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12               | 33 + 35 of 71   | 33 + 35 of 71    |
 | Social studies | K-2                | 1 + 18 of 39    | 1 + 18 of 39     |
-| Social studies | 3-5                | 3 + 29 of 66    | 3 + 29 of 66     |
+| Social studies | 3-5                | 3 + 27 of 66    | 3 + 27 of 66     |
 | Social studies | 6-8                | 1 + 14 of 54    | 1 + 14 of 54     |
 | Social studies | 9-12               | 4 + 52 of 106   | 4 + 52 of 106    |
-| Social studies | More than one band | 4 + 26 of 63    | 4 + 26 of 63     |
+| Social studies | More than one band | 4 + 25 of 63    | 4 + 25 of 63     |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of New Hampshire itself.
 
