@@ -1,0 +1,245 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "whose-work-is-it",
+  "title": "Whose work is it?",
+  "summary": "Find out what copyright is for, and what you may do.",
+  "skills": ["computing.design.use-with-credit"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-trust",
+        "type": "choice",
+        "skills": ["computing.data.judge-sources"],
+        "prompt": "What does the word “Ad” next to a result tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is the best result.",
+            "feedback": "Someone paid to be there."
+          },
+          {
+            "id": "b",
+            "text": "It was added today.",
+            "feedback": "“Ad” is short for something else."
+          },
+          {
+            "id": "c",
+            "text": "Someone paid to show it to you."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is “ad” short for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Ad” is short for “advertisement.” Someone paid for it.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A bee on a mug",
+      "body": "Amira draws a bee for the garden sign. A week later, a shop sells mugs with her bee. No one asked her. Is that fair? Is it even allowed?"
+    },
+    {
+      "id": "law",
+      "type": "text",
+      "title": "The law",
+      "body": "**Copyright** is a law. If you make a drawing, a story, a song, a photo or a program, it is yours. You decide who may copy it, change it, share it or sell it. The law names no age, so kids have copyright, too. You do not have to write anything on it.",
+      "sources": ["law-rights", "law-author", "rutgers"]
+    },
+    {
+      "id": "purpose",
+      "type": "text",
+      "title": "Why we have it",
+      "body": "What is it for? People who make things can earn money with them. So they go on, and we all get new songs, books and games. It also gives you a duty: ask before you use what others made. If you do not, you may have to take it down. Grown-ups may have to pay.",
+      "sources": ["rutgers", "law-damages"]
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "Fair use",
+      "body": "There is a part of the law called **fair use**. You may use a small part of a work without asking, for example to teach, to report or to write what you think of it. A few lines of a poem in your book report are fine. The whole book on your web page is not.",
+      "sources": ["law-fair-use"]
+    },
+    {
+      "id": "download",
+      "type": "text",
+      "title": "Legal or not?",
+      "body": "To download a film from a page that has no right to share it is not legal. It is also not legal to change a song a little and say it is yours. To hear the song in a program that pays the band is fine. If you cannot tell, ask an adult.",
+      "sources": ["law-rights"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Theo writes about his favorite comic. He wants to show one small picture from it and say what he likes. May he?",
+      "work": ["It is a small part.", "He writes what he thinks of it."],
+      "answer": "Yes, that is most likely fair use. And he says who drew it."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "is-legal",
+        "type": "choice",
+        "skills": ["computing.design.use-with-credit"],
+        "prompt": "Which one is **not** legal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "You write a new song and share it.",
+            "feedback": "It is your own work."
+          },
+          {
+            "id": "b",
+            "text": "You copy a game and give it to all your friends."
+          },
+          {
+            "id": "c",
+            "text": "You read a book from the library.",
+            "feedback": "The library bought it so that people can read it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who has the right to make copies?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The makers of the game decide who may copy it.",
+        "difficulty": -0.6,
+        "sources": ["law-rights"]
+      },
+      "others": [
+        {
+          "id": "who-owns",
+          "type": "choice",
+          "skills": ["computing.design.use-with-credit"],
+          "prompt": "Lena, 9, takes a photo of a snail. Who has the copyright?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Lena"
+            },
+            {
+              "id": "b",
+              "text": "the snail",
+              "feedback": "A snail cannot take a photo."
+            },
+            {
+              "id": "c",
+              "text": "no one, because she is a child",
+              "feedback": "Kids have copyright, too."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who made it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She made the photo, so it is hers.",
+          "difficulty": -1.1,
+          "sources": ["law-rights"]
+        },
+        {
+          "id": "is-fair",
+          "type": "choice",
+          "skills": ["computing.design.use-with-credit"],
+          "prompt": "Which one is most likely fair use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You put a whole film on your page, so that all can watch it.",
+              "feedback": "It is the whole work, and the makers lose money."
+            },
+            {
+              "id": "b",
+              "text": "You print a poster from a film and sell it.",
+              "feedback": "You make money with the work of others."
+            },
+            {
+              "id": "c",
+              "text": "You use one line of a poem in a report about it."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How much do you take, and what for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a small part, and you write about it to learn.",
+          "difficulty": -0.1,
+          "sources": ["law-fair-use"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Fair, or not?",
+      "item": {
+        "id": "law-cases",
+        "type": "match",
+        "skills": ["computing.design.use-with-credit"],
+        "prompt": "What fits to each case?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "fair use",
+            "right": "three lines of a song in a report about it"
+          },
+          {
+            "id": "p2",
+            "left": "against the law",
+            "right": "a film from a page that may not share it"
+          },
+          {
+            "id": "p3",
+            "left": "what can follow",
+            "right": "to take it down, and to pay money"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How much is taken, and may the page share it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A small part to write about is fair use. To copy without the right is against the law, and it can cost money.",
+        "difficulty": -0.6,
+        "sources": ["law-fair-use", "law-damages"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "No rule at all",
+      "problem": "What would happen if anyone could copy a new game for free and no one had to pay?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["It takes many people a long time to make a game.", "They have to live from it."],
+      "answer": "Fewer people could make games, because they would not get paid. So there would be fewer new ones for all of us."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find works that you may use."
+    }
+  ]
+}

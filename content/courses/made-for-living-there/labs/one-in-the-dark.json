@@ -1,0 +1,315 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "one-in-the-dark",
+  "minutes": 7,
+  "title": "One in the dark",
+  "summary": "Test if a plant needs light. Water both plants the same.",
+  "skills": ["science.life.test-a-plant"],
+  "goal": "First, plan the test. What is the one thing you change? Then set the light: 12 hours for plant 1, and 0 for plant 2. Give both 60 milliliters of water a day. Let 14 days go by for both. Look closely at plant 2 and at plant 1. At the end, put the card that says what you found out on the tray.",
+  "difficulty": -2.6,
+  "materials": [
+    {
+      "id": "sun-plant",
+      "name": "Plant 1",
+      "equipment": "plant"
+    },
+    {
+      "id": "dark-plant",
+      "name": "Plant 2",
+      "equipment": "plant"
+    },
+    {
+      "id": "change",
+      "name": "Tray “I change it”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "same",
+      "name": "Tray “Stays the same”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "the-light",
+      "name": "The light",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "the-water",
+      "name": "The water",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "found",
+      "name": "Tray “I found it out”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "needs",
+      "name": "A plant needs light to stay green",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "no-need",
+      "name": "A plant does well in the dark",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "plan",
+      "title": "Make a plan",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "plan-light",
+          "instruction": "You want to know: does a plant need light? What do you do with the light: do you change it, or does it stay the same? Put its card on the tray that says so.",
+          "action": "place",
+          "target": "the-light",
+          "to": "change",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "You want to find out about the light. So one plant gets light, and one gets none."
+        },
+        {
+          "id": "plan-water",
+          "instruction": "And the water: do you change it, or does it stay the same? Put its card on the tray that says so.",
+          "action": "place",
+          "target": "the-water",
+          "to": "same",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "In a fair test, you change just one thing. That is the light."
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Do the test",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "light-on",
+          "instruction": "Plant 1 stands in the light. Set its light to 12 hours a day.",
+          "action": "set",
+          "target": "sun-plant",
+          "check": {
+            "type": "range",
+            "property": "light",
+            "min": 12,
+            "max": 12
+          },
+          "feedback": "Set the light of plant 1 to 12 hours.",
+          "stays": true
+        },
+        {
+          "id": "light-off",
+          "instruction": "The lamp of plant 2 stays off, as in a dark closet. Set its light to 0.",
+          "action": "set",
+          "target": "dark-plant",
+          "check": {
+            "type": "range",
+            "property": "light",
+            "min": 0,
+            "max": 0
+          },
+          "feedback": "Plant 2 gets no light at all. Set the light of plant 2 to 0 hours.",
+          "stays": true
+        },
+        {
+          "id": "water-one",
+          "instruction": "Now the water. Give plant 1 60 milliliters a day.",
+          "action": "set",
+          "target": "sun-plant",
+          "check": {
+            "type": "range",
+            "property": "water",
+            "min": 60,
+            "max": 60
+          },
+          "feedback": "Set the water of plant 1 to 60.",
+          "stays": true
+        },
+        {
+          "id": "water-two",
+          "instruction": "The water must be the same. What do you give plant 2?",
+          "action": "set",
+          "target": "dark-plant",
+          "check": {
+            "type": "range",
+            "property": "water",
+            "min": 60,
+            "max": 60
+          },
+          "feedback": "Plant 2 must get just as much water as plant 1: 60 milliliters.",
+          "stays": true
+        },
+        {
+          "id": "days-one",
+          "instruction": "Let 14 days go by for plant 1.",
+          "action": "set",
+          "target": "sun-plant",
+          "check": {
+            "type": "range",
+            "property": "days",
+            "min": 14,
+            "max": 14
+          },
+          "feedback": "Set the days of plant 1 to 14.",
+          "stays": true
+        },
+        {
+          "id": "days-two",
+          "instruction": "Let 14 days go by for plant 2, too.",
+          "action": "set",
+          "target": "dark-plant",
+          "check": {
+            "type": "range",
+            "property": "days",
+            "min": 14,
+            "max": 14
+          },
+          "feedback": "Set the days of plant 2 to 14.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "see",
+      "title": "What do you see?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-dark",
+          "instruction": "Look closely at plant 2. It is tall and thin. What color are its leaves?",
+          "action": "inspect",
+          "target": "dark-plant",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look closely at plant 2.",
+          "given": [
+            {
+              "target": "dark-plant",
+              "check": {
+                "type": "range",
+                "property": "light",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Look at the light again. It should be 0 hours a day."
+            },
+            {
+              "target": "dark-plant",
+              "check": {
+                "type": "range",
+                "property": "water",
+                "min": 60,
+                "max": 60
+              },
+              "feedback": "Look at the water again. It should be 60 milliliters a day."
+            },
+            {
+              "target": "dark-plant",
+              "check": {
+                "type": "range",
+                "property": "days",
+                "min": 14,
+                "max": 14
+              },
+              "feedback": "Let 14 days go by, and look again."
+            }
+          ]
+        },
+        {
+          "id": "look-sun",
+          "instruction": "Now look closely at plant 1. What color are its leaves? Are there more of them?",
+          "action": "inspect",
+          "target": "sun-plant",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look closely at plant 1.",
+          "given": [
+            {
+              "target": "sun-plant",
+              "check": {
+                "type": "range",
+                "property": "light",
+                "min": 12,
+                "max": 12
+              },
+              "feedback": "Look at the light again. It should be 12 hours a day."
+            },
+            {
+              "target": "sun-plant",
+              "check": {
+                "type": "range",
+                "property": "water",
+                "min": 60,
+                "max": 60
+              },
+              "feedback": "Look at the water again. It should be 60 milliliters a day."
+            },
+            {
+              "target": "sun-plant",
+              "check": {
+                "type": "range",
+                "property": "days",
+                "min": 14,
+                "max": 14
+              },
+              "feedback": "Let 14 days go by, and look again."
+            }
+          ]
+        },
+        {
+          "id": "say-found",
+          "instruction": "What did you find out: does a plant need light to stay green, or does it do well in the dark? Put your card on the tray “I found it out”.",
+          "action": "place",
+          "target": "needs",
+          "to": "found",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Think of the leaves. Which plant was green? Which one was yellow?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 7,
+    "passScore": 0.6
+  },
+  "sources": ["ngss-k2"]
+}

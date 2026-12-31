@@ -6,22 +6,22 @@ Department of education: [California Department of Education](https://www.cde.ca
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 213 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 58 + 10 of 78, and 9 with a helper    | 58 + 10 of 78, and 9 with a helper    |
-| Math           | 3-5                | 95 + 12 of 115                        | 95 + 12 of 115                        |
-| Math           | 6-8                | 114 + 10 of 126                       | 114 + 10 of 126                       |
+| Math           | 3-5                | 107 + 8 of 115                        | 107 + 8 of 115                        |
+| Math           | 6-8                | 126 + 0 of 126                        | 126 + 0 of 126                        |
 | Math           | 9-12               | 137 + 38 of 239, and 3 with a helper  | 137 + 38 of 239, and 3 with a helper  |
-| English        | K-2                | 91 + 9 of 241, and 35 with a helper   | 91 + 9 of 241, and 35 with a helper   |
-| English        | 3-5                | 59 + 23 of 269, and 31 with a helper  | 59 + 23 of 269, and 31 with a helper  |
-| English        | 6-8                | 101 + 42 of 279, and 35 with a helper | 101 + 42 of 279, and 35 with a helper |
+| English        | K-2                | 95 + 10 of 241, and 37 with a helper  | 95 + 10 of 241, and 37 with a helper  |
+| English        | 3-5                | 136 + 16 of 269, and 78 with a helper | 136 + 16 of 269, and 78 with a helper |
+| English        | 6-8                | 121 + 25 of 279, and 37 with a helper | 121 + 25 of 279, and 37 with a helper |
 | English        | 9-12               | 51 + 71 of 235                        | 51 + 71 of 235                        |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 22 + 5 of 33, and 5 with a helper     | 22 + 5 of 33, and 5 with a helper     |
 | Science        | 3-5                | 41 + 3 of 45, and 1 with a helper     | 41 + 3 of 45, and 1 with a helper     |
-| Science        | 6-8                | 49 + 10 of 59                         | 49 + 10 of 59                         |
+| Science        | 6-8                | 54 + 5 of 59                          | 54 + 5 of 59                          |
 | Science        | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
 | Social studies | K-2                | 5 + 14 of 44                          | 5 + 14 of 44                          |
 | Social studies | 3-5                | 6 + 23 of 95                          | 6 + 23 of 95                          |

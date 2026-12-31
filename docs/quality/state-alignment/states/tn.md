@@ -6,26 +6,26 @@ Department of education: [Tennessee Department of Education](https://www.tn.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 213 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                                | With all courses                     |
-| -------------- | ------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2    | 51 + 16 of 76, and 8 with a helper   | 51 + 16 of 76, and 8 with a helper   |
-| Math           | 3-5    | 92 + 16 of 117                       | 92 + 16 of 117                       |
-| Math           | 6-8    | 115 + 12 of 129                      | 115 + 12 of 129                      |
-| Math           | 9-12   | 210 + 92 of 344, and 2 with a helper | 210 + 92 of 344, and 2 with a helper |
-| English        | K-2    | 92 + 24 of 286, and 48 with a helper | 92 + 24 of 286, and 48 with a helper |
-| English        | 3-5    | 58 + 28 of 260, and 38 with a helper | 58 + 28 of 260, and 38 with a helper |
-| English        | 6-8    | 86 + 50 of 233, and 35 with a helper | 86 + 50 of 233, and 35 with a helper |
-| English        | 9-12   | 20 + 66 of 135                       | 20 + 66 of 135                       |
-| Science        | K-2    | 15 + 24 of 55, and 2 with a helper   | 15 + 24 of 55, and 2 with a helper   |
-| Science        | 3-5    | 20 + 32 of 59                        | 20 + 32 of 59                        |
-| Science        | 6-8    | 25 + 33 of 62                        | 25 + 33 of 62                        |
-| Science        | 9-12   | 35 + 176 of 437                      | 35 + 176 of 437                      |
-| Social studies | K-2    | 10 + 26 of 84                        | 10 + 26 of 84                        |
-| Social studies | 3-5    | 0 + 21 of 126                        | 0 + 21 of 126                        |
-| Social studies | 6-8    | 2 + 46 of 202                        | 2 + 46 of 202                        |
-| Social studies | 9-12   | 4 + 80 of 618                        | 4 + 80 of 618                        |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 51 + 16 of 76, and 8 with a helper    | 51 + 16 of 76, and 8 with a helper    |
+| Math           | 3-5    | 104 + 12 of 117                       | 104 + 12 of 117                       |
+| Math           | 6-8    | 127 + 2 of 129                        | 127 + 2 of 129                        |
+| Math           | 9-12   | 210 + 92 of 344, and 2 with a helper  | 210 + 92 of 344, and 2 with a helper  |
+| English        | K-2    | 94 + 26 of 286, and 49 with a helper  | 94 + 26 of 286, and 49 with a helper  |
+| English        | 3-5    | 129 + 17 of 260, and 76 with a helper | 129 + 17 of 260, and 76 with a helper |
+| English        | 6-8    | 112 + 27 of 233, and 36 with a helper | 112 + 27 of 233, and 36 with a helper |
+| English        | 9-12   | 20 + 66 of 135                        | 20 + 66 of 135                        |
+| Science        | K-2    | 15 + 24 of 55, and 2 with a helper    | 15 + 24 of 55, and 2 with a helper    |
+| Science        | 3-5    | 20 + 32 of 59                         | 20 + 32 of 59                         |
+| Science        | 6-8    | 27 + 31 of 62                         | 27 + 31 of 62                         |
+| Science        | 9-12   | 35 + 176 of 437                       | 35 + 176 of 437                       |
+| Social studies | K-2    | 10 + 26 of 84                         | 10 + 26 of 84                         |
+| Social studies | 3-5    | 0 + 21 of 126                         | 0 + 21 of 126                         |
+| Social studies | 6-8    | 2 + 46 of 202                         | 2 + 46 of 202                         |
+| Social studies | 9-12   | 4 + 80 of 618                         | 4 + 80 of 618                         |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 43 of our courses with tests or program standards of Tennessee. What they found stands in the result of each course.
 

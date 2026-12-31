@@ -1,0 +1,276 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "sum-up-a-study",
+  "title": "Sum up a study",
+  "summary": "Put a whole report into a few exact sentences, and quote the line that carries your point.",
+  "skills": ["ela.informational.read-a-study"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-limit",
+        "type": "choice",
+        "skills": ["ela.informational.read-a-study"],
+        "prompt": "“We asked 30 swimmers how they sleep. All sleep well.” Which limit matters most for the claim “Sport helps all people to sleep”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "30 is an even number.",
+            "feedback": "Does this change what we learn?"
+          },
+          {
+            "id": "b",
+            "text": "Only swimmers were asked."
+          },
+          {
+            "id": "c",
+            "text": "The word “well” is short.",
+            "feedback": "What does it tell, or not tell?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who is in the group, and who is not?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The group is small and special. “All people” is much larger than 30 swimmers.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Forty pages, four sentences",
+      "body": "A friend asks: “You read that long report. What does it say?” You have half a minute. What goes in, and what stays out?"
+    },
+    {
+      "id": "frame",
+      "type": "text",
+      "title": "Four parts, four sentences",
+      "body": "A **summary** of a study needs one sentence for each part:\n\n1. **Question**: what did they want to know?\n2. **Method**: who or what was compared, how many, for how long?\n3. **Result**: what came out, with the most important number?\n4. **Conclusion and limit**: what does it mean, and what can’t it tell?\n\nUse your own words. Name the writers and the year. Leave out your opinion, small steps, and numbers that change nothing."
+    },
+    {
+      "id": "process",
+      "type": "text",
+      "title": "If the text explains a process",
+      "body": "Some science texts explain *how something works*. Then keep the steps in order, with the links between them: “Without vitamin C, the body can’t build strong tissue. *So* the gums bleed, *and* wounds heal badly. *When* the vitamin comes back, the body repairs them.” If you change the order, or drop the links, the summary is wrong, even if each part is true.",
+      "sources": ["msd-scurvy"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Sum up Lind",
+      "problem": "Sum up James Lind’s test of 1747 in four sentences. Then add one short quote that carries the result.",
+      "work": [
+        "Question: which of the known cures works against scurvy?",
+        "Method: twelve sick sailors, as alike as possible; six cures, two men each, up to 14 days.",
+        "Result: the two men with oranges and lemons got better fastest.",
+        "Limit: only two men for each cure, and he judged by eye.",
+        "Left out: the name of the ship, what the other cures tasted like, and that I admire him."
+      ],
+      "answer": "“In 1747, James Lind wanted to know which cure works against scurvy. He gave six cures to twelve similar sailors, two men each. The two with oranges and lemons showed ‘the most sudden and visible good effects’. The groups were very small, so his test is a strong hint, and not yet a proof.”",
+      "sources": ["jll-lind", "ari-lind"]
+    },
+    {
+      "id": "support",
+      "type": "text",
+      "title": "Quote exactly",
+      "body": "When you use a report to back your own view, quote the few words that carry it, and say where they stand. Look for the *exact* line: a number, a unit, a condition. “Plants like music” is not a quote. “With music, the plants were 31 cm tall, and without it, 30 cm” is. And read around the line. Does the next sentence take something back?"
+    },
+    {
+      "id": "try-summary",
+      "type": "check",
+      "title": "Choose the best summary",
+      "item": {
+        "id": "summary-sleep",
+        "type": "choice",
+        "skills": ["ela.informational.read-a-study"],
+        "prompt": "A made-up report: “Do cooler rooms help people to sleep? For two weeks, 60 adults slept in rooms at 65 °F (18 °C), and for two weeks at 75 °F (24 °C). In the cooler room, they slept 22 minutes longer. We tested no children.” Which summary is best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sleep is important, and the report has many interesting numbers.",
+            "feedback": "What was found?"
+          },
+          {
+            "id": "b",
+            "text": "In a test with 60 adults, people slept 22 minutes longer in the cooler room. Children were not tested."
+          },
+          {
+            "id": "c",
+            "text": "Cool rooms make everybody sleep better, so buy a fan.",
+            "feedback": "Who is “everybody”? And who said anything about fans?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is there a method, a result and a limit? Is there an opinion?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It has who, what came out, and what the test can’t tell. The claim is no larger than the data.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "summary-out",
+          "type": "choice",
+          "skills": ["ela.informational.read-a-study"],
+          "prompt": "You sum up this report on cool rooms. Which detail can you leave out?",
+          "options": [
+            {
+              "id": "a",
+              "text": "60 adults",
+              "feedback": "Your reader wants to know how many."
+            },
+            {
+              "id": "b",
+              "text": "the beds were made of pine"
+            },
+            {
+              "id": "c",
+              "text": "22 minutes longer",
+              "feedback": "This is the result."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would change nothing if you did not know it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The wood of the beds has nothing to do with the question or the result.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "summary-wrong",
+          "type": "choice",
+          "skills": ["ela.informational.read-a-study"],
+          "prompt": "Summary: “A test proves that people sleep 22 minutes longer in cool rooms.” The report says: “In our group, the average was 22 minutes. Some slept less.” What is wrong with the summary?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It turns an average of one group into a proof for each person."
+            },
+            {
+              "id": "b",
+              "text": "It has a number in it.",
+              "feedback": "Is a number a fault?"
+            },
+            {
+              "id": "c",
+              "text": "It is too short.",
+              "feedback": "Would more words mend it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does “average” mean for one single person?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Some slept less. A fair summary says “on average”, and names the group.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-steps-order",
+      "type": "check",
+      "title": "Sum up a process",
+      "item": {
+        "id": "process-scurvy",
+        "type": "order",
+        "skills": ["ela.informational.read-a-study"],
+        "prompt": "Put the sentences of this summary in the right order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "For weeks at sea, sailors eat no fresh fruit."
+          },
+          {
+            "id": "b",
+            "text": "So their bodies run out of vitamin C."
+          },
+          {
+            "id": "c",
+            "text": "Without it, the body can’t keep its tissue strong."
+          },
+          {
+            "id": "d",
+            "text": "That is why gums bleed and wounds heal badly."
+          },
+          {
+            "id": "e",
+            "text": "Fresh fruit brings the vitamin back, and the men get better."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look at the links: *so*, *without it*, *that is why*.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each sentence needs the one before it. That is what makes it an explanation and not a list.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-carry-line",
+      "type": "check",
+      "title": "Which line backs you?",
+      "item": {
+        "id": "line-bees",
+        "type": "choice",
+        "skills": ["ela.informational.read-a-study"],
+        "prompt": "A made-up report on city bees: “(1) We counted for 30 days in June. (2) Roofs with flowers had 14 visits an hour, and bare roofs had 2. (3) We enjoyed the view. (4) We do not know what happens in fall.” You write: “Flowers on roofs bring bees, at least in summer.” Which *two* sentences do you quote?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1 and 3",
+            "feedback": "What does the view prove?"
+          },
+          {
+            "id": "b",
+            "text": "2 and 4"
+          },
+          {
+            "id": "c",
+            "text": "3 and 4",
+            "feedback": "Which sentence has the result?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "You need the result. And where does “at least in summer” come from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sentence 2 carries the claim with numbers. Sentence 4 is the reason for “at least in summer”.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "own",
+      "type": "text",
+      "title": "Your turn",
+      "body": "Find a short report in a newspaper or on the web. Write four sentences: question, method, result, limit. Which of the four is missing in the article? Very often, it is the last one."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, a report uses words, tables and graphs. What does each one do best?"
+    }
+  ]
+}

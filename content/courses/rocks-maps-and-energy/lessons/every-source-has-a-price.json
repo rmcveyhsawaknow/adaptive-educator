@@ -5,7 +5,7 @@
   "summary": "Tell how the use of energy changes the land, the water and the air.",
   "skills": ["science.earth.energy-sources"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 8,
+  "minutes": 12,
   "steps": [
     {
       "id": "recall",
@@ -196,6 +196,103 @@
           "sources": ["eia-wind-env"]
         }
       ]
+    },
+    {
+      "id": "two-sources",
+      "type": "text",
+      "title": "Put two sources together",
+      "body": "One source rarely tells you everything. Then you need a second one.\n\n1. Ask your question.\n2. Take from **each** source the facts that help.\n3. Join them in one answer.\n4. Say which fact comes from which source."
+    },
+    {
+      "id": "join-two",
+      "type": "example",
+      "title": "Two sources, one answer",
+      "problem": "Where should Reed Bay, a made-up town, put its wind turbines: on the hill or on the old pier?\n\n**Source 1**, a letter from a bird club: “Each fall, thousands of birds rest on the hill. We see very few at the pier.”\n\n**Source 2**, a table from the town. Days with good wind in a year: hill 300, pier 290.",
+      "work": [
+        "From the letter: many birds rest on the hill. Birds can fly into the blades and die.",
+        "From the table: the pier has almost as much wind as the hill.",
+        "Join both: the pier is safer for the birds, and it still gives a lot of energy."
+      ],
+      "answer": "The pier is the better place. The table shows that it has almost as much wind, and the letter shows that few birds are there. The letter alone says nothing about wind. The table alone says nothing about birds.",
+      "sources": ["eia-wind-env"]
+    },
+    {
+      "id": "try-two-sources",
+      "type": "check",
+      "title": "Join two sources",
+      "item": {
+        "id": "oak-town-air",
+        "type": "choice",
+        "skills": ["science.earth.energy-sources"],
+        "prompt": "**Source 1**, a text: “When coal burns, dust and gases go into the air. Wind turbines make no smoke.” **Source 2** is the table for Oak Town, a made-up town. The town used 100 units of electricity in each of the two years. The table shows how many units came from coal and from wind. Which sentence joins *both* sources?",
+        "image": {
+          "src": "media/oak-town.svg",
+          "alt": "A table of the electricity in Oak Town. 2015: coal 80, wind 20. 2025: coal 30, wind 70."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Oak Town used less coal in 2025 than in 2015.",
+            "feedback": "That is only in the table. What does the text add?"
+          },
+          {
+            "id": "b",
+            "text": "Burning coal puts dust into the air, and wind turbines do not.",
+            "feedback": "That is only in the text. What does the table add?"
+          },
+          {
+            "id": "c",
+            "text": "Oak Town burns less coal now, so less dust goes into its air."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for a sentence with one fact from the table and one from the text.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The table shows less coal, from 80 units down to 30. The text tells what coal does to the air. Only together do they tell you about the air of Oak Town.",
+        "sources": ["eia-coal-env", "eia-wind-env"],
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "try-which-source",
+      "type": "check",
+      "title": "Which source says it?",
+      "item": {
+        "id": "which-source",
+        "type": "match",
+        "skills": ["science.earth.energy-sources"],
+        "prompt": "Should people dig for coal at Pine Hill, a made-up place? **Source 1**, a list: “Pine Hill: coal near the top of the ground. A forest grows on it.” **Source 2**, a text: “To get coal near the top, people take off the soil and rock.” Where does each sentence come from? Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "There is coal at Pine Hill.",
+            "right": "source 1 alone"
+          },
+          {
+            "id": "b",
+            "left": "People take off soil and rock to get coal.",
+            "right": "source 2 alone"
+          },
+          {
+            "id": "c",
+            "left": "A mine at Pine Hill would take away the forest.",
+            "right": "both sources together"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which sentence do you find in neither source by itself?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The list tells what is at Pine Hill. The text tells how people get such coal. Join them, and you know what would happen to the forest.",
+        "sources": ["eia-coal-env"],
+        "difficulty": 0
+      }
     },
     {
       "id": "try-choose",

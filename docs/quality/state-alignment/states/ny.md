@@ -6,21 +6,21 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 213 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2                | 65 + 14 of 90, and 8 with a helper   | 65 + 14 of 90, and 8 with a helper   |
-| Math           | 3-5                | 103 + 16 of 128, and 1 with a helper | 103 + 16 of 128, and 1 with a helper |
-| Math           | 6-8                | 110 + 14 of 127                      | 110 + 14 of 127                      |
+| Math           | 3-5                | 114 + 13 of 128, and 1 with a helper | 114 + 13 of 128, and 1 with a helper |
+| Math           | 6-8                | 122 + 4 of 127                       | 122 + 4 of 127                       |
 | Math           | 9-12               | 133 + 47 of 211                      | 133 + 47 of 211                      |
-| English        | K-2                | 52 + 23 of 156, and 25 with a helper | 52 + 23 of 156, and 25 with a helper |
-| English        | 3-5                | 38 + 33 of 184, and 29 with a helper | 38 + 33 of 184, and 29 with a helper |
-| English        | 6-8                | 57 + 58 of 225, and 38 with a helper | 57 + 58 of 225, and 38 with a helper |
+| English        | K-2                | 54 + 23 of 156, and 27 with a helper | 54 + 23 of 156, and 27 with a helper |
+| English        | 3-5                | 72 + 20 of 184, and 68 with a helper | 72 + 20 of 184, and 68 with a helper |
+| English        | 6-8                | 70 + 47 of 225, and 40 with a helper | 70 + 47 of 225, and 40 with a helper |
 | English        | 9-12               | 15 + 54 of 112                       | 15 + 54 of 112                       |
 | Science        | K-2                | 22 + 6 of 34, and 5 with a helper    | 22 + 6 of 34, and 5 with a helper    |
 | Science        | 3-5                | 41 + 3 of 46, and 1 with a helper    | 41 + 3 of 46, and 1 with a helper    |
-| Science        | 6-8                | 49 + 11 of 62                        | 49 + 11 of 62                        |
+| Science        | 6-8                | 54 + 6 of 62                         | 54 + 6 of 62                         |
 | Science        | 9-12               | 33 + 36 of 79                        | 33 + 36 of 79                        |
 | Social studies | K-2                | 16 + 49 of 105                       | 16 + 49 of 105                       |
 | Social studies | 3-5                | 3 + 32 of 95                         | 3 + 32 of 95                         |

@@ -6,24 +6,24 @@ Department of education: [West Virginia Department of Education](https://wvde.us
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 213 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 50 + 14 of 75, and 9 with a helper    | 50 + 14 of 75, and 9 with a helper    |
-| Math           | 3-5    | 68 + 10 of 81                         | 68 + 10 of 81                         |
-| Math           | 6-8    | 74 + 10 of 86                         | 74 + 10 of 86                         |
+| Math           | 3-5    | 75 + 6 of 81                          | 75 + 6 of 81                          |
+| Math           | 6-8    | 84 + 2 of 86                          | 84 + 2 of 86                          |
 | Math           | 9-12   | 228 + 132 of 482, and 3 with a helper | 228 + 132 of 482, and 3 with a helper |
-| English        | K-2    | 92 + 8 of 236, and 34 with a helper   | 92 + 8 of 236, and 34 with a helper   |
-| English        | 3-5    | 62 + 23 of 262, and 31 with a helper  | 62 + 23 of 262, and 31 with a helper  |
-| English        | 6-8    | 86 + 34 of 246, and 38 with a helper  | 86 + 34 of 246, and 38 with a helper  |
+| English        | K-2    | 96 + 9 of 236, and 37 with a helper   | 96 + 9 of 236, and 37 with a helper   |
+| English        | 3-5    | 137 + 10 of 262, and 78 with a helper | 137 + 10 of 262, and 78 with a helper |
+| English        | 6-8    | 110 + 14 of 246, and 41 with a helper | 110 + 14 of 246, and 41 with a helper |
 | English        | 9-12   | 84 + 215 of 537                       | 84 + 215 of 537                       |
 | Science        | K-2    | 23 + 6 of 37, and 7 with a helper     | 23 + 6 of 37, and 7 with a helper     |
 | Science        | 3-5    | 35 + 2 of 38, and 1 with a helper     | 35 + 2 of 38, and 1 with a helper     |
-| Science        | 6-8    | 47 + 11 of 59                         | 47 + 11 of 59                         |
+| Science        | 6-8    | 52 + 6 of 59                          | 52 + 6 of 59                          |
 | Science        | 9-12   | 31 + 106 of 231                       | 31 + 106 of 231                       |
 | Social studies | K-2    | 4 + 27 of 66                          | 4 + 27 of 66                          |
-| Social studies | 3-5    | 1 + 32 of 71                          | 1 + 32 of 71                          |
+| Social studies | 3-5    | 3 + 31 of 71                          | 3 + 31 of 71                          |
 | Social studies | 6-8    | 1 + 27 of 70                          | 1 + 27 of 70                          |
 | Social studies | 9-12   | 1 + 99 of 275                         | 1 + 99 of 275                         |
 
