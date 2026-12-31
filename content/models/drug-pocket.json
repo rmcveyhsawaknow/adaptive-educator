@@ -1,0 +1,234 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "drug-pocket",
+  "name": "Drug in its pocket",
+  "kind": "other",
+  "summary": "A protein with a deep pocket, and a drug that fits into it. Cut the protein open to see what holds the drug, and what it keeps out.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the protein"
+  },
+  "groups": [
+    {
+      "id": "protein",
+      "name": "The protein"
+    },
+    {
+      "id": "pocket",
+      "name": "Inside the pocket"
+    },
+    {
+      "id": "guests",
+      "name": "What comes and goes"
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "parts": [
+    {
+      "id": "protein",
+      "name": "Protein",
+      "about": "A lumpy ball with a deep hole on top. It is carbonic anhydrase, an enzyme that the body uses to handle carbon dioxide. Each bump stands for a few atoms.",
+      "layer": "shell",
+      "group": "protein",
+      "sources": ["pdb-ca"]
+    },
+    {
+      "id": "chain",
+      "name": "Folded chain",
+      "about": "A pale thread that winds through the ball, close behind the face of the cut. The whole protein is one long chain of amino acids that has folded up.",
+      "layer": "inside",
+      "group": "protein",
+      "sources": ["pdb-ca"]
+    },
+    {
+      "id": "greasy-wall",
+      "name": "Greasy wall",
+      "about": "The yellow side of the pocket. It repels water. Greasy parts of a drug like to lie against it.",
+      "layer": "inside",
+      "group": "pocket",
+      "sources": ["krish", "mckenna"]
+    },
+    {
+      "id": "polar-wall",
+      "name": "Polar wall",
+      "about": "The blue side of the pocket. It attracts water, and it can form hydrogen bonds.",
+      "layer": "inside",
+      "group": "pocket",
+      "sources": ["krish", "mckenna"]
+    },
+    {
+      "id": "zinc",
+      "name": "Zinc",
+      "about": "A single metal atom at the bottom of the pocket. The work of the enzyme happens here.",
+      "layer": "inside",
+      "group": "pocket",
+      "sources": ["pdb-ca"]
+    },
+    {
+      "id": "holders",
+      "name": "Three holders",
+      "about": "Three flat rings that meet the metal and hold it in its place. They belong to three amino acids named histidine.",
+      "layer": "inside",
+      "group": "pocket",
+      "sources": ["pdb-ca", "krish"],
+      "cut": true
+    },
+    {
+      "id": "water",
+      "name": "Water on the zinc",
+      "about": "One small molecule that sits on the metal: one red ball with two white ones. The enzyme needs it for its work.",
+      "layer": "inside",
+      "group": "pocket",
+      "sources": ["krish", "mckenna"]
+    },
+    {
+      "id": "carbon-dioxide",
+      "name": "Carbon dioxide",
+      "about": "A short rod of three balls, red, black and red. It is what the enzyme works on.",
+      "layer": "outside",
+      "group": "guests",
+      "sources": ["pdb-ca"]
+    },
+    {
+      "id": "bicarbonate",
+      "name": "Bicarbonate",
+      "about": "The product: one black ball, three red ones and a white one. It dissolves well in blood.",
+      "layer": "outside",
+      "group": "guests",
+      "sources": ["pdb-ca"]
+    },
+    {
+      "id": "drug",
+      "name": "Drug",
+      "about": "A flat ring with a head and a tail. The head has a yellow ball for sulfur, a blue one for nitrogen, two red ones for oxygen and a white one for hydrogen. The tail is greasy.",
+      "layer": "outside",
+      "group": "guests",
+      "sources": ["krish", "mckenna"]
+    },
+    {
+      "id": "hydrogen-bond",
+      "name": "Hydrogen bond",
+      "about": "A row of small dots from the head of the drug to the polar wall. It is a weak pull, and it works only at the right distance.",
+      "layer": "inside",
+      "group": "guests",
+      "sources": ["krish"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "comes-in",
+      "name": "The enzyme at work",
+      "body": "Carbon dioxide falls into the open pocket. At the bottom, a molecule of water waits on the zinc.",
+      "parts": ["carbon-dioxide", "zinc", "water"],
+      "at": 0.13,
+      "sources": ["pdb-ca"]
+    },
+    {
+      "id": "goes-out",
+      "name": "The product leaves",
+      "body": "Water and carbon dioxide have become bicarbonate. It leaves, and the pocket is free for the next one. The enzyme itself has not changed.",
+      "parts": ["bicarbonate", "zinc"],
+      "at": 0.25,
+      "sources": ["pdb-ca"]
+    },
+    {
+      "id": "drifts-in",
+      "name": "The drug drifts in",
+      "body": "The drug has come by chance. It gets in with its head first, because only the head fits the narrow end.",
+      "parts": ["drug", "greasy-wall", "polar-wall"],
+      "at": 0.43,
+      "sources": ["krish"]
+    },
+    {
+      "id": "holds",
+      "name": "The drug holds on",
+      "body": "The head has pushed the water away and sits on the zinc. A hydrogen bond pulls it to the polar wall, and the tail stands close to the greasy one. All of it together holds the drug.",
+      "parts": ["drug", "zinc", "hydrogen-bond", "greasy-wall", "polar-wall"],
+      "at": 0.56,
+      "sources": ["krish", "mckenna"]
+    },
+    {
+      "id": "blocked",
+      "name": "No way through",
+      "body": "Carbon dioxide comes again. But the drug fills the pocket, so it has to turn back. This enzyme does no work now.",
+      "parts": ["carbon-dioxide", "drug"],
+      "at": 0.69,
+      "sources": ["pdb-drugs", "pdb-ca"]
+    },
+    {
+      "id": "lets-go",
+      "name": "It lets go again",
+      "body": "No bond here is forever. After a while, the drug gets loose, and the enzyme can work again. The better the fit, the longer the drug stays.",
+      "parts": ["drug", "zinc"],
+      "at": 0.87,
+      "sources": ["tonge"]
+    }
+  ],
+  "simplifies": [
+    "The model is about twenty-four million times as large as the real protein.",
+    "Atoms have no color and no hard edge. The colors only help to tell them apart.",
+    "The bumps of the protein do not show its true atoms. Only the size and the shape of the pocket follow measurements.",
+    "The atoms of the drug and the gas are drawn smaller than they are, with sticks between them. In truth, the drug fills the pocket much more tightly.",
+    "The drug is a simple example of its family. It is not a medicine that is for sale.",
+    "In a body, all of this is surrounded by water, which is left out. Both molecules and protein shake and bump all the time.",
+    "The enzyme is far faster than here. It can change up to a million molecules in a second.",
+    "The change of water into bicarbonate has more steps than the model shows. A tiny part of the water, a proton, leaves by itself.",
+    "Other drugs work in other ways. Some fit beside the place of work, and some switch a protein on.",
+    "The folded chain is drawn as an even thread in one plane behind the cut, and its way through the protein is made up."
+  ],
+  "sources": [
+    {
+      "id": "pdb-ca",
+      "title": "Molecule of the Month: Carbonic Anhydrase",
+      "publisher": "PDB-101, RCSB Protein Data Bank",
+      "url": "https://pdb101.rcsb.org/motm/49",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["which is held by three histidines"]
+    },
+    {
+      "id": "krish",
+      "title": "Carbonic Anhydrase as a Model for Biophysical and Physical-Organic Studies of Proteins and Protein-Ligand Binding",
+      "publisher": "V. M. Krishnamurthy and others, Chemical Reviews, 2008, copy at the National Library of Medicine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2740730",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "15 Å in diameter at its mouth and 15 Å deep",
+        "three histidine residues, His94, His96, and His119"
+      ]
+    },
+    {
+      "id": "mckenna",
+      "title": "Probing the Surface of Human Carbonic Anhydrase for Clues towards the Design of Isoform Specific Inhibitors",
+      "publisher": "M. A. Pinard, B. Mahon and R. McKenna, BioMed Research International, 2015, copy at the National Library of Medicine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4355338",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["large conical cavity spanning from the protein's surface to its center"]
+    },
+    {
+      "id": "pdb-drugs",
+      "title": "How do Drugs Work?",
+      "publisher": "PDB-101, RCSB Protein Data Bank",
+      "url": "https://cdn.rcsb.org/pdb101/learn/resources/how-do-drugs-work-flyer.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["bind tightly to the protein and block the site that usually performs the task"]
+    },
+    {
+      "id": "tonge",
+      "title": "Quantifying the Interactions between Biomolecules: Guidelines for Assay Design and Data Analysis",
+      "publisher": "P. J. Tonge, ACS Infectious Diseases, 2019, copy at the National Library of Medicine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6570549",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["concentration of inhibitor (ligand) that results in 50% inhibition (effect)"]
+    }
+  ]
+}

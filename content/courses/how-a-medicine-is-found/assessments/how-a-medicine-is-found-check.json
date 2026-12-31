@@ -1,0 +1,558 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "how-a-medicine-is-found-check",
+  "minutes": 22,
+  "title": "What you can do now",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "summary": "Fifteen questions and one task on the model, over targets, candidates and the tests that come first.",
+  "parts": [
+    {
+      "id": "targets",
+      "title": "Targets and the fit",
+      "domains": ["science.pharma.drug-targets"],
+      "floor": 0.25
+    },
+    {
+      "id": "candidates",
+      "title": "From hits to a candidate",
+      "domains": ["science.pharma.lead-optimization"],
+      "floor": 0.25
+    },
+    {
+      "id": "tests",
+      "title": "The tests before people",
+      "domains": ["science.pharma.preclinical-tests"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-target",
+      "type": "choice",
+      "skills": ["science.pharma.drug-targets"],
+      "prompt": "Which of these makes a protein a good target for a medicine?",
+      "options": [
+        {
+          "id": "a",
+          "text": "its job matters in the disease, and it has a pocket a molecule can sit in"
+        },
+        {
+          "id": "b",
+          "text": "it is the most common protein in the blood",
+          "feedback": "How common it is says nothing about the disease."
+        },
+        {
+          "id": "c",
+          "text": "it is the largest protein in the cell",
+          "feedback": "Size is not what decides."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What has to be true about its job?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A target needs both: a job that matters in the disease and somewhere to bind.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-walls",
+      "type": "choice",
+      "skills": ["science.pharma.drug-targets"],
+      "prompt": "One wall of this pocket is greasy and the other attracts water. Why does that matter to a chemist?",
+      "options": [
+        {
+          "id": "a",
+          "text": "only the greasy wall can hold a molecule",
+          "feedback": "Both walls contribute, in different ways."
+        },
+        {
+          "id": "b",
+          "text": "a molecule is held best when each of its ends matches the wall it lies against"
+        },
+        {
+          "id": "c",
+          "text": "the two walls take turns holding the drug, first the greasy one and then the other",
+          "feedback": "Both walls are in contact at the same time."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What lies against each wall?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The fit is to both walls at once, so each end of the molecule has to suit the wall it meets.",
+      "difficulty": 2.9,
+      "sources": ["krish"]
+    },
+    {
+      "id": "check-leaves",
+      "type": "choice",
+      "skills": ["science.pharma.drug-targets"],
+      "prompt": "A drug sits in the pocket for a while and then lets go. What does a better fit change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the drug never lets go of the pocket again, so one dose lasts for the rest of a life",
+          "feedback": "Heat shakes every drug loose in the end."
+        },
+        {
+          "id": "b",
+          "text": "the protein is destroyed instead of blocked",
+          "feedback": "Blocking is not destroying. The protein works again afterwards."
+        },
+        {
+          "id": "c",
+          "text": "the drug spends a larger share of its time in the pocket, so less of it is needed"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is it that a better fit makes longer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Binding is a share of time, not a permanent state, and a better fit raises that share.",
+      "difficulty": 3.4,
+      "sources": ["tonge"]
+    },
+    {
+      "id": "check-depth",
+      "type": "numeric",
+      "skills": ["science.pharma.drug-targets"],
+      "prompt": "A pocket is about 12 ångströms deep. How deep is that in nanometers?",
+      "answer": 1.2,
+      "unit": "nanometers",
+      "hints": [
+        {
+          "text": "Ten ångströms make one nanometer.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An ångström is 0.1 nanometers, so 12 ångströms is 1.2 nanometers.",
+      "difficulty": 2.9,
+      "sources": ["krish"],
+      "mistakes": [
+        {
+          "answer": 120,
+          "feedback": "That is the other way round: an ångström is smaller than a nanometer."
+        },
+        {
+          "answer": 12,
+          "feedback": "The number has to change with the unit."
+        }
+      ]
+    },
+    {
+      "id": "check-lookalike",
+      "type": "choice",
+      "skills": ["science.pharma.drug-targets"],
+      "prompt": "Why does a chemist test a candidate against proteins that are not the target?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to find out whether it tells the target apart from its relatives"
+        },
+        {
+          "id": "b",
+          "text": "to see whether it dissolves",
+          "feedback": "Dissolving is measured in water, not against other proteins."
+        },
+        {
+          "id": "c",
+          "text": "to measure how long the body takes to clear it from the blood after a dose",
+          "feedback": "That is measured in a living body."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where do unwanted effects often come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Relatives of the target have similar pockets, and a molecule that blocks them too brings effects nobody wants.",
+      "difficulty": 3.4,
+      "sources": ["mckenna"]
+    },
+    {
+      "id": "check-hits",
+      "type": "choice",
+      "skills": ["science.pharma.lead-optimization"],
+      "prompt": "In a wide first pass, thousands of molecules are tested against a target. What are the few that slow the protein down called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "targets",
+          "feedback": "The target is the protein, not the molecule."
+        },
+        {
+          "id": "b",
+          "text": "hits"
+        },
+        {
+          "id": "c",
+          "text": "candidates",
+          "feedback": "A candidate comes much later, after a hit has been improved and tested."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the molecule called before it is improved?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The molecules that do something in the first pass are hits.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-times",
+      "type": "numeric",
+      "skills": ["science.pharma.lead-optimization"],
+      "prompt": "One molecule halves the work of the target at 800 nanomoles in a liter, another at 50. How many times stronger is the second?",
+      "answer": 16,
+      "unit": "times",
+      "hints": [
+        {
+          "text": "Divide the larger concentration by the smaller one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "800 ÷ 50 = 16, so sixteen times less of the second one does the same job.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 750,
+          "feedback": "That is the difference between the two numbers, not how many times."
+        },
+        {
+          "answer": 0.0625,
+          "feedback": "That is the smaller number divided by the larger one."
+        }
+      ]
+    },
+    {
+      "id": "check-pick",
+      "type": "choice",
+      "skills": ["science.pharma.lead-optimization"],
+      "prompt": "Four molecules are tested. Which one is the most promising candidate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "halves the work at 2 nmol/L, dissolves at 0.4 µmol/L, leaves the look-alike alone",
+          "feedback": "The strongest of the four, and far too little of it dissolves to reach the target."
+        },
+        {
+          "id": "b",
+          "text": "halves the work at 25 nmol/L, dissolves at 80 µmol/L, blocks the look-alike just as well",
+          "feedback": "Nearly as good on the first two columns, and it cannot tell the two proteins apart."
+        },
+        {
+          "id": "c",
+          "text": "halves the work at 30 nmol/L, dissolves at 90 µmol/L, leaves the look-alike alone"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one has no fault bad enough to stop it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is strong enough, dissolves well enough, and tells the target from its relative. No column stops it.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-greasy",
+      "type": "choice",
+      "skills": ["science.pharma.lead-optimization"],
+      "prompt": "Chemists often find that making a molecule stronger also makes it greasier. Why is that a problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a greasier molecule usually dissolves less, and what does not dissolve does not reach the target"
+        },
+        {
+          "id": "b",
+          "text": "a greasier molecule cannot form a hydrogen bond at all",
+          "feedback": "It can. Greasy parts and water-liking parts sit on different ends."
+        },
+        {
+          "id": "c",
+          "text": "a greasier molecule is always cleared from the body within minutes, whatever else is true of it",
+          "feedback": "Clearance depends on much more than how greasy a molecule is."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What has to happen before a molecule can travel in blood?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Strength bought with grease is often paid for in solubility, and a molecule has to dissolve to travel.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-share",
+      "type": "numeric",
+      "skills": ["science.pharma.lead-optimization"],
+      "prompt": "Without a candidate the assay reads 1.00. With candidate B it reads 0.25. What share of the work did B block, in percent?",
+      "answer": 75,
+      "unit": "percent",
+      "hints": [
+        {
+          "text": "Compare the fall in the reading with the reading that had no candidate.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1.00 − 0.25 = 0.75, and 0.75 ÷ 1.00 is 75 percent.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "That is the share still working, not the share blocked."
+        },
+        {
+          "answer": 0.75,
+          "feedback": "The answer is asked for in percent."
+        }
+      ]
+    },
+    {
+      "id": "check-order",
+      "type": "order",
+      "skills": ["science.pharma.preclinical-tests"],
+      "prompt": "One candidate goes through these four. Put them in the order in which they happen.",
+      "entries": [
+        {
+          "id": "chosen",
+          "text": "one candidate is chosen from the molecules of the search"
+        },
+        {
+          "id": "safety",
+          "text": "the animal safety work is done"
+        },
+        {
+          "id": "arrives",
+          "text": "the file arrives at the agency"
+        },
+        {
+          "id": "thirty",
+          "text": "thirty days pass and the first dose is given"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start with the step that happens before there is anything to test.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A candidate is chosen first, then the animal safety work is done, then the file goes in, and the first dose comes only after the thirty days.",
+      "difficulty": 2.9,
+      "sources": ["fda-steps", "cfr-312-40"]
+    },
+    {
+      "id": "check-glp",
+      "type": "choice",
+      "skills": ["science.pharma.preclinical-tests"],
+      "prompt": "What does part 58 of title 21 set out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "which diseases a company is allowed to work on",
+          "feedback": "Nothing in these rules picks the disease."
+        },
+        {
+          "id": "b",
+          "text": "how a safety study is to be run, recorded and checked"
+        },
+        {
+          "id": "c",
+          "text": "how much a company may charge for a medicine",
+          "feedback": "Price is not what these rules are about."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which part of the work does it describe?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Part 58 is the good laboratory practice rule: responsibilities, housing, records and the check of the report.",
+      "difficulty": 2.9,
+      "sources": ["cfr-58"]
+    },
+    {
+      "id": "check-committee",
+      "type": "choice",
+      "skills": ["science.pharma.preclinical-tests"],
+      "prompt": "A team can answer its next question either in a dish or in mice. What does the rule on animal work expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the question goes to the mice, because a living body is always the better answer to any question",
+          "feedback": "A living body answers more, and that is not a reason to use one when a dish will do."
+        },
+        {
+          "id": "b",
+          "text": "both are done, so that the results can be compared",
+          "feedback": "Doing both would use animals for a question already answered."
+        },
+        {
+          "id": "c",
+          "text": "the question goes to the dish, because an animal is used only where nothing else will do"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do the principles say about other ways of answering?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The principles ask for no more animals than a sound answer needs, and that other ways, among them work in a dish, be weighed first.",
+      "difficulty": 3.4,
+      "sources": ["gov-principles", "phs-policy"]
+    },
+    {
+      "id": "check-dose",
+      "type": "choice",
+      "skills": ["science.pharma.preclinical-tests"],
+      "prompt": "What is the first dose given to a person worked back from?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the highest animal dose at which nothing harmful was seen, with a margin below it"
+        },
+        {
+          "id": "b",
+          "text": "the highest animal dose that was given at all",
+          "feedback": "The highest dose given is often one that did harm. That is why it was given."
+        },
+        {
+          "id": "c",
+          "text": "the concentration that blocked half the protein in the dish",
+          "feedback": "A dish gives a concentration in a well, not an amount for a body."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which animal dose is the safe one to start from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The animal dose at which nothing harmful was seen is turned into a human dose and divided by a safety factor, normally ten.",
+      "difficulty": 2.4,
+      "sources": ["mrsd"]
+    },
+    {
+      "id": "check-odds",
+      "type": "choice",
+      "skills": ["science.pharma.preclinical-tests"],
+      "prompt": "About how many of the drugs that reach their first trial in people go on to be approved?",
+      "options": [
+        {
+          "id": "a",
+          "text": "about one in a hundred",
+          "feedback": "The odds at this stage are poor, and not that poor."
+        },
+        {
+          "id": "b",
+          "text": "about one in seven"
+        },
+        {
+          "id": "c",
+          "text": "about four in five",
+          "feedback": "If that were so, few companies would need more than one candidate."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Most stop, but not almost all of them.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Of the drugs that start a first trial in people, about one in seven is approved in the end.",
+      "difficulty": 3.4,
+      "sources": ["success-rates"]
+    },
+    {
+      "id": "model-task",
+      "type": "task",
+      "skills": ["science.pharma.drug-targets"],
+      "difficulty": 2.9,
+      "points": 2,
+      "prompt": "Cut the model open. Show the single metal atom at the floor of the pocket. Then set the step in which carbon dioxide arrives and has to turn back. No hints.",
+      "explanation": "The zinc is the one metal atom at the floor, held by three parts of the chain. Step 5, “No way through”, is the one in which carbon dioxide meets a pocket that the drug has filled.",
+      "goal": "Cut the model open. Find the single metal atom at the floor of the pocket. Then set the step in which carbon dioxide arrives and has to turn back.",
+      "hazards": [],
+      "materials": [
+        {
+          "id": "test-pocket",
+          "name": "Drug in its pocket",
+          "equipment": "study-model",
+          "model": "drug-pocket"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the model open.",
+              "action": "set",
+              "target": "test-pocket",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings.",
+              "stays": true
+            },
+            {
+              "id": "t-zinc",
+              "instruction": "Look closely at the single metal atom at the floor of the pocket.",
+              "action": "inspect",
+              "target": "test-pocket-zinc",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is one atom, and the work of the enzyme happens there.",
+              "find": true
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which carbon dioxide arrives and has to turn back.",
+              "action": "set",
+              "target": "test-pocket",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "It is the step after the drug takes hold.",
+              "stays": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
