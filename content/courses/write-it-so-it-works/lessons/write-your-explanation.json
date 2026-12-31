@@ -1,0 +1,182 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "write-your-explanation",
+  "title": "Your own explanation",
+  "summary": "You explained something in writing, and a helper could follow it.",
+  "skills": ["ela.writing.explain-with-a-plan", "ela.writing.fit-and-revise"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 15,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "plan-first",
+      "type": "text",
+      "title": "Choose what you know",
+      "body": "Choose something that you know well and your helper may not: how a game works, how to care for an animal, how a tool does its job. Which plan fits: step by step, point by point, or problem and solution?"
+    },
+    {
+      "id": "sample-plan",
+      "type": "example",
+      "title": "A plan for a short text",
+      "problem": "How would you plan a text on how to train a dog to sit?",
+      "work": [
+        "Reader: someone who has just got a dog.",
+        "Opening: names the topic, and previews three parts: a treat, a word, many short tries.",
+        "Word to define: “reward, something the dog likes.”",
+        "Links: first, then, as a result.",
+        "Closing: what the three parts mean together."
+      ],
+      "answer": "With such a plan, no step gets lost. A heading for each part helps if the text gets longer."
+    },
+    {
+      "id": "check-plan",
+      "type": "check",
+      "title": "Check a plan first",
+      "item": {
+        "id": "expl-reader",
+        "type": "choice",
+        "skills": ["ela.writing.explain-with-a-plan"],
+        "prompt": "You explain chess to someone who has never seen it. What must come first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how to win in four moves",
+            "feedback": "Does the reader know how the pieces move?"
+          },
+          {
+            "id": "b",
+            "text": "what the game is about, and what you need for it"
+          },
+          {
+            "id": "c",
+            "text": "who the best players in the world are, and where they live",
+            "feedback": "Does that help the reader to play?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the reader know already? Nothing at all.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the topic, then the parts, one after the other. Without the aim of the game, no single move makes sense.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "expl-define",
+          "type": "choice",
+          "skills": ["ela.writing.explain-with-a-plan"],
+          "prompt": "In a text on tents, which word should you explain to a new reader?",
+          "options": [
+            {
+              "id": "a",
+              "text": "guy line"
+            },
+            {
+              "id": "b",
+              "text": "rain",
+              "feedback": "The reader knows it."
+            },
+            {
+              "id": "c",
+              "text": "tent",
+              "feedback": "That is the topic, and most people have seen one. Which word is harder?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which word would you have to look up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A guy line is a rope that holds the tent to the ground. Most new readers do not know the word.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "expl-gap",
+          "type": "choice",
+          "skills": ["ela.writing.explain-with-a-plan"],
+          "prompt": "“Put the seeds into wet paper. After five days, plant them.” Which gap should the writer close?",
+          "options": [
+            {
+              "id": "a",
+              "text": "that seeds come in many colors",
+              "feedback": "Does the reader need this to do it?"
+            },
+            {
+              "id": "b",
+              "text": "that plants are important for all of us and for the animals",
+              "feedback": "That is an opinion. What does the reader not know?"
+            },
+            {
+              "id": "c",
+              "text": "what the seeds should look like before you plant them"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What could go wrong if you only count the days?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After five days, they should have a small root. Without this, the reader cannot tell if it has worked.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "your-explanation",
+      "title": "Write it, and see if it works",
+      "type": "helper",
+      "skills": ["ela.writing.explain-with-a-plan", "ela.writing.fit-and-revise"],
+      "difficulty": 1,
+      "body": "1. Write a plan: reader, parts, one word to define, closing.\n2. Write the explanation, about ten sentences. Stay neutral.\n3. Read it with the eyes of your reader. Close one gap.\n4. Give it to your helper. Then ask them to tell you in their own words what they learned.",
+      "minutes": 11,
+      "things": ["paper and a pencil, or a screen to write on"],
+      "lookFor": [
+        {
+          "id": "opening-preview",
+          "text": "Named the topic at the start, and told what would come",
+          "must": true,
+          "back": "sample-plan"
+        },
+        {
+          "id": "facts",
+          "text": "Gave at least three facts, details or examples that explain the topic",
+          "must": true,
+          "back": "plan-first"
+        },
+        {
+          "id": "order-fits",
+          "text": "Kept to one order, such as step by step or point by point",
+          "must": true,
+          "back": "plan-first"
+        },
+        {
+          "id": "defines",
+          "text": "Said what one new word means",
+          "back": "sample-plan"
+        },
+        {
+          "id": "links-used",
+          "text": "Used at least two linking words, such as “then” or “as a result”",
+          "must": true,
+          "back": "sample-plan"
+        },
+        {
+          "id": "closing",
+          "text": "Ended with a sentence that says what follows from it all",
+          "must": true,
+          "back": "sample-plan"
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}

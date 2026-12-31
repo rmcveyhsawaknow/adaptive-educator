@@ -5,7 +5,7 @@
   "summary": "Compare a probability with what really happens.",
   "skills": ["math.data.probability"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -50,6 +50,38 @@
       "body": "The part of all tries in which something happens is its **relative frequency**. With few tries, it can be far from the probability. With many tries, it usually gets close and stays close. In 10 flips, 7 heads are not unusual. In 1,000 flips, 700 heads would be very strange."
     },
     {
+      "id": "try-coin",
+      "type": "check",
+      "title": "Collect your own data",
+      "item": {
+        "id": "flip-fifty",
+        "type": "numeric",
+        "skills": ["math.data.probability"],
+        "prompt": "Now you. Flip a coin 50 times, and make a mark for heads or tails each time. After every 10 flips, write down the percent of heads so far. How many heads do you have after 50 flips?",
+        "answer": 25,
+        "mistakes": [
+          {
+            "answer": 0,
+            "feedback": "A coin with two different sides hardly ever does that. Did you mark each flip?"
+          },
+          {
+            "answer": 50,
+            "feedback": "A coin with two different sides hardly ever does that. Did you mark each flip?"
+          }
+        ],
+        "unit": "heads",
+        "tolerance": 13,
+        "hints": [
+          {
+            "text": "No coin? Use a bottle cap, and call its top heads. But are both sides equally likely then?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Most people get 18 to 32 heads. Look at your list of percents: usually, it jumps more after 10 and 20 flips than after 40 and 50.",
+        "difficulty": 0.9
+      }
+    },
+    {
       "id": "expect",
       "type": "text",
       "title": "About, not exactly",
@@ -60,6 +92,48 @@
       "type": "text",
       "title": "When you cannot count parts",
       "body": "For many things, no rule gives the probability. How likely is a thumbtack to land point up? The two ways are not equally likely. So drop it many times. If 124 of 200 land point up, your estimate is 124 ÷ 200 = 0.62."
+    },
+    {
+      "id": "poor-fit",
+      "type": "text",
+      "title": "When the counts do not fit",
+      "body": "You expect 50 sixes in 300 rolls, and you count 95. What now? There are three questions to ask. Were there too few tries? No, 300 are many. Are the outcomes really equally likely? Perhaps the die is heavier on one side. Was each try fair? Perhaps somebody put the die down and did not roll it. If the counts are far off in *many* tries, change your model, or look for the mistake."
+    },
+    {
+      "id": "try-compare-model",
+      "type": "check",
+      "title": "Does the model fit?",
+      "item": {
+        "id": "spinner-off",
+        "type": "choice",
+        "skills": ["math.data.probability"],
+        "prompt": "A spinner has four equal parts: red, blue, green and white. In 400 spins, it stops at red 98 times, blue 102, green 40 and white 160. What fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The four parts are equal, so this is only luck.",
+            "feedback": "You expect 100 for each. After 400 spins, 40 and 160 are far from that."
+          },
+          {
+            "id": "b",
+            "text": "Red and blue fit, but something pulls the spinner from green to white."
+          },
+          {
+            "id": "c",
+            "text": "400 spins are too few to say anything about a spinner with four equal parts.",
+            "feedback": "With 400 spins, the counts are usually close to 100 each."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How often do you expect each color in 400 spins?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The model says 100 for each color. 98 and 102 fit, 40 and 160 do not. So the four outcomes are not equally likely here. A table that is not level can be the reason.",
+        "difficulty": 1.3
+      }
     },
     {
       "id": "worked",

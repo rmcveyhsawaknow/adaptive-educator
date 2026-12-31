@@ -8,24 +8,24 @@ Department of education: [Pennsylvania Department of Education](https://www.pa.g
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 4 + 28 of 32    | 4 + 28 of 32     |
-| Math           | 3-5    | 18 + 22 of 41   | 18 + 22 of 41    |
-| Math           | 6-8    | 10 + 21 of 31   | 10 + 21 of 31    |
-| Math           | 9-12   | 9 + 36 of 47    | 9 + 36 of 47     |
-| English        | K-2    | 17 + 75 of 164  | 17 + 75 of 164   |
-| English        | 3-5    | 31 + 103 of 168 | 31 + 103 of 168  |
-| English        | 6-8    | 34 + 74 of 162  | 34 + 74 of 162   |
-| English        | 9-12   | 15 + 60 of 108  | 15 + 60 of 108   |
-| Science        | K-2    | 8 + 28 of 65    | 8 + 28 of 65     |
-| Science        | 3-5    | 22 + 34 of 84   | 22 + 34 of 84    |
-| Science        | 6-8    | 35 + 41 of 121  | 35 + 41 of 121   |
-| Science        | 9-12   | 42 + 48 of 157  | 42 + 48 of 157   |
-| Social studies | K-2    | 21 + 40 of 222  | 21 + 40 of 222   |
-| Social studies | 3-5    | 15 + 72 of 222  | 15 + 72 of 222   |
-| Social studies | 6-8    | 17 + 98 of 252  | 17 + 98 of 252   |
-| Social studies | 9-12   | 17 + 155 of 429 | 17 + 155 of 429  |
+| Subject        | Grades | Today                              | With all courses                   |
+| -------------- | ------ | ---------------------------------- | ---------------------------------- |
+| Math           | K-2    | 11 + 16 of 32, and 5 with a helper | 11 + 16 of 32, and 5 with a helper |
+| Math           | 3-5    | 18 + 22 of 41                      | 18 + 22 of 41                      |
+| Math           | 6-8    | 10 + 21 of 31                      | 10 + 21 of 31                      |
+| Math           | 9-12   | 9 + 36 of 47                       | 9 + 36 of 47                       |
+| English        | K-2    | 17 + 75 of 164                     | 17 + 75 of 164                     |
+| English        | 3-5    | 31 + 103 of 168                    | 31 + 103 of 168                    |
+| English        | 6-8    | 34 + 74 of 162                     | 34 + 74 of 162                     |
+| English        | 9-12   | 15 + 60 of 108                     | 15 + 60 of 108                     |
+| Science        | K-2    | 8 + 28 of 65                       | 8 + 28 of 65                       |
+| Science        | 3-5    | 22 + 34 of 84                      | 22 + 34 of 84                      |
+| Science        | 6-8    | 35 + 41 of 121                     | 35 + 41 of 121                     |
+| Science        | 9-12   | 42 + 48 of 157                     | 42 + 48 of 157                     |
+| Social studies | K-2    | 21 + 40 of 222                     | 21 + 40 of 222                     |
+| Social studies | 3-5    | 15 + 72 of 222                     | 15 + 72 of 222                     |
+| Social studies | 6-8    | 17 + 98 of 252                     | 17 + 98 of 252                     |
+| Social studies | 9-12   | 17 + 155 of 429                    | 17 + 155 of 429                    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of Pennsylvania. What they found stands in the result of each course.
 

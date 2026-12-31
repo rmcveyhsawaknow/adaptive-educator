@@ -8,25 +8,25 @@ Department of education: [Vermont Agency of Education](https://education.vermont
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today           | With all courses |
-| -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 22 + 54 of 77   | 22 + 54 of 77    |
-| Math           | 3-5                | 84 + 30 of 114  | 84 + 30 of 114   |
-| Math           | 6-8                | 77 + 49 of 126  | 77 + 49 of 126   |
-| Math           | 9-12               | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2                | 46 + 88 of 224  | 46 + 88 of 224   |
-| English        | 3-5                | 70 + 156 of 262 | 70 + 156 of 262  |
-| English        | 6-8                | 81 + 94 of 273  | 81 + 94 of 273   |
-| English        | 9-12               | 53 + 65 of 228  | 53 + 65 of 228   |
-| English        | More than one band | 0 + 0 of 1      | 0 + 0 of 1       |
-| Science        | K-2                | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5                | 25 + 20 of 45   | 25 + 20 of 45    |
-| Science        | 6-8                | 30 + 29 of 59   | 30 + 29 of 59    |
-| Science        | 9-12               | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2                | 30 + 24 of 75   | 30 + 24 of 75    |
-| Social studies | 3-5                | 32 + 40 of 75   | 32 + 40 of 75    |
-| Social studies | 6-8                | 34 + 36 of 75   | 34 + 36 of 75    |
-| Social studies | 9-12               | 31 + 34 of 75   | 31 + 34 of 75    |
+| Subject        | Grades             | Today                              | With all courses                   |
+| -------------- | ------------------ | ---------------------------------- | ---------------------------------- |
+| Math           | K-2                | 44 + 26 of 77, and 7 with a helper | 44 + 26 of 77, and 7 with a helper |
+| Math           | 3-5                | 84 + 30 of 114                     | 84 + 30 of 114                     |
+| Math           | 6-8                | 77 + 49 of 126                     | 77 + 49 of 126                     |
+| Math           | 9-12               | 52 + 107 of 192                    | 52 + 107 of 192                    |
+| English        | K-2                | 46 + 88 of 224                     | 46 + 88 of 224                     |
+| English        | 3-5                | 70 + 156 of 262                    | 70 + 156 of 262                    |
+| English        | 6-8                | 81 + 94 of 273                     | 81 + 94 of 273                     |
+| English        | 9-12               | 53 + 65 of 228                     | 53 + 65 of 228                     |
+| English        | More than one band | 0 + 0 of 1                         | 0 + 0 of 1                         |
+| Science        | K-2                | 8 + 24 of 33                       | 8 + 24 of 33                       |
+| Science        | 3-5                | 25 + 20 of 45                      | 25 + 20 of 45                      |
+| Science        | 6-8                | 30 + 29 of 59                      | 30 + 29 of 59                      |
+| Science        | 9-12               | 33 + 35 of 71                      | 33 + 35 of 71                      |
+| Social studies | K-2                | 30 + 24 of 75                      | 30 + 24 of 75                      |
+| Social studies | 3-5                | 32 + 40 of 75                      | 32 + 40 of 75                      |
+| Social studies | 6-8                | 34 + 36 of 75                      | 34 + 36 of 75                      |
+| Social studies | 9-12               | 31 + 34 of 75                      | 31 + 34 of 75                      |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Vermont itself.
 

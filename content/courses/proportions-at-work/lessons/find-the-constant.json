@@ -1,0 +1,284 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-constant",
+  "title": "Find the constant anywhere",
+  "summary": "Read the constant from a table, a rule, a double number line and a graph.",
+  "skills": ["math.ratios.proportions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-rule",
+        "type": "choice",
+        "skills": ["math.ratios.proportions"],
+        "prompt": "3 meters of fabric cost \\$24. The price is proportional to the length. Let x be the meters and y the dollars. Which rule fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "y = 24x",
+            "feedback": "\\$24 is for 3 meters, not for one."
+          },
+          {
+            "id": "b",
+            "text": "y = 3x",
+            "feedback": "3 is the number of meters."
+          },
+          {
+            "id": "c",
+            "text": "y = 8x"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How much does one meter cost?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "24 ÷ 3 = 8 dollars for each meter.",
+        "difficulty": 0.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One number, four places",
+      "body": "The same relationship can stand in a table, in a rule, on number lines or on a graph. The constant k is always in it. But each time, you look in another place."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "From a table and from a rule",
+      "problem": "A table shows gallons of gas x and miles y: 5 and 140, 8 and 224, 12 and 336. What is k in y = kx? And what is k in the rule $y = \\frac{3}{4}x$?",
+      "work": [
+        "Table: divide y by x in each row. 140 ÷ 5 = 28, 224 ÷ 8 = 28 and 336 ÷ 12 = 28.",
+        "All rows give the same number, so k = 28 miles for each gallon.",
+        "Rule: k is the number that x is multiplied by. No calculation is needed."
+      ],
+      "answer": "In the table, k = 28. In the rule, k = $\\frac{3}{4}$."
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "From a table",
+      "item": {
+        "id": "k-from-table",
+        "type": "numeric",
+        "skills": ["math.ratios.proportions"],
+        "prompt": "A table shows hours x and dollars y: 3 and 40.50, 5 and 67.50, 8 and 108. What is the constant k in y = kx?",
+        "answer": 13.5,
+        "mistakes": [
+          {
+            "answer": 40.5,
+            "feedback": "That is y when x is 3. How much is it for *one* hour?"
+          },
+          {
+            "answer": 27,
+            "feedback": "That is the step from the first row to the second one. But x grows by 2 there."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Divide y by x. Do it for two rows, to be sure.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "40.50 ÷ 3 = 13.5, 67.50 ÷ 5 = 13.5 and 108 ÷ 8 = 13.5. That is \\$13.50 for each hour.",
+        "difficulty": 0.8
+      },
+      "others": [
+        {
+          "id": "k-easy-table",
+          "type": "numeric",
+          "skills": ["math.ratios.proportions"],
+          "prompt": "A table shows boxes x and pencils y: 2 and 24, 5 and 60. What is k in y = kx?",
+          "answer": 12,
+          "mistakes": [
+            {
+              "answer": 24,
+              "feedback": "That is for 2 boxes."
+            },
+            {
+              "answer": 36,
+              "feedback": "That is the difference between the rows."
+            }
+          ],
+          "hints": [
+            {
+              "text": "How many pencils are in one box?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "24 ÷ 2 = 12, and 60 ÷ 5 = 12 pencils for each box.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "k-missing-row",
+          "type": "numeric",
+          "skills": ["math.ratios.proportions"],
+          "prompt": "A proportional table shows x and y: 6 and 4.5, 10 and 7.5, 14 and a number that nobody can read. What is that number?",
+          "answer": 10.5,
+          "mistakes": [
+            {
+              "answer": 8.5,
+              "feedback": "You added 4 to y, because x grew by 4. Use the constant."
+            },
+            {
+              "answer": 0.75,
+              "feedback": "That is k. Now use it for x = 14."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Find k first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "k = 4.5 ÷ 6 = 0.75. And 0.75 × 14 = 10.5.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-equation",
+      "type": "check",
+      "title": "From a rule",
+      "item": {
+        "id": "k-from-rules",
+        "type": "match",
+        "skills": ["math.ratios.proportions"],
+        "prompt": "What is the constant of proportionality in each rule? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "y = 7x",
+            "right": "7"
+          },
+          {
+            "id": "p2",
+            "left": "$y = \\frac{x}{4}$",
+            "right": "0.25"
+          },
+          {
+            "id": "p3",
+            "left": "y = x",
+            "right": "1"
+          },
+          {
+            "id": "p4",
+            "left": "d = 60t",
+            "right": "60"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How much is each one when x, or t, is 1?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "k is the number that the other amount is multiplied by. Dividing by 4 is the same as multiplying by 0.25. And y = x is the same as y = 1x.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "double",
+      "type": "image",
+      "title": "From two number lines",
+      "image": {
+        "src": "media/dough-line.svg",
+        "alt": "Two number lines. Above: 0, 2, 4, 6, 8 cups of water. Below: 0, 5, 10, 15, 20 cups of flour."
+      },
+      "body": "Numbers that stand above each other belong together: 2 cups of water go with 5 cups of flour. Where is the constant? It is the flour for *one* cup of water. One is halfway from 0 to 2, so it is halfway from 0 to 5: k = 2.5. Or divide any pair: 20 ÷ 8 = 2.5."
+    },
+    {
+      "id": "try-lines",
+      "type": "check",
+      "title": "From two number lines",
+      "item": {
+        "id": "k-from-lines",
+        "type": "numeric",
+        "skills": ["math.ratios.proportions"],
+        "prompt": "The number lines show how much ink a printer uses. Let x be the pages and y the milliliters of ink. What is k in y = kx? Type a decimal.",
+        "image": {
+          "src": "media/ink-line.svg",
+          "alt": "Two number lines. Above: 0, 40, 80, 120, 160 pages. Below: 0, 2, 4, 6, 8 milliliters of ink."
+        },
+        "answer": 0.05,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "That is the pages for one milliliter. Here, x is the pages."
+          },
+          {
+            "answer": 2,
+            "feedback": "That is the ink for 40 pages. How much is it for one page?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Take one pair. Which number is y, and which one is x?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "40 pages need 2 milliliters: 2 ÷ 40 = 0.05. Another pair gives the same: 8 ÷ 160 = 0.05.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "try-points",
+      "type": "check",
+      "title": "What the points say",
+      "item": {
+        "id": "points-tell",
+        "type": "match",
+        "skills": ["math.ratios.proportions"],
+        "prompt": "The graph shows nuts. Pounds go across, and dollars go up. What does each point tell? Match.",
+        "image": {
+          "src": "media/nuts-graph.svg",
+          "alt": "A line through A at (0, 0), B at (1, 1.5) and C at (6, 9)."
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "point A, (0, 0)",
+            "right": "No nuts cost nothing."
+          },
+          {
+            "id": "p2",
+            "left": "point B, (1, 1.5)",
+            "right": "One pound costs \\$1.50."
+          },
+          {
+            "id": "p3",
+            "left": "point C, (6, 9)",
+            "right": "6 pounds cost \\$9."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Read across first: how many pounds?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first number is the pounds, and the second is the dollars. Point B has x = 1, so its height is the constant, 1.5.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Which of the four do you like best to find k: the table, the rule, the number lines or the graph? Draw the same relationship in two of them."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Up and down in percent”. You will use one number to make things grow and shrink."
+    }
+  ]
+}
