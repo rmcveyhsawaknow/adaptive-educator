@@ -5,7 +5,7 @@
   "summary": "Add a part that tells which person, thing or place you mean.",
   "skills": ["ela.language.tell-more"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -152,6 +152,47 @@
           "difficulty": -0.1
         }
       ]
+    },
+    {
+      "id": "try-that",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "rope-that-held",
+        "type": "choice",
+        "skills": ["ela.language.tell-more"],
+        "prompt": "“The rope ___ held the boat was old.” Which word fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "who",
+            "feedback": "*Who* is for people. A rope is a thing."
+          },
+          {
+            "id": "b",
+            "text": "whose",
+            "feedback": "*Whose* shows that something belongs to someone. Here the rope itself held the boat."
+          },
+          {
+            "id": "c",
+            "text": "that"
+          },
+          {
+            "id": "d",
+            "text": "where",
+            "feedback": "*Where* is for places. Here the gap is about the rope and what it did."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is a rope a person, a place or a thing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A rope is a thing, and the new part tells what it did: “the rope *that* held the boat.” *Which* would be right, too.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "try-gaps",

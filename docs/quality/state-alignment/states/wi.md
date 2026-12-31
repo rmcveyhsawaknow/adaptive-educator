@@ -6,7 +6,7 @@ Department of education: [Wisconsin Department of Public Instruction](https://dp
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -20,12 +20,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | 9-12               | 16 + 56 of 110                       | 16 + 56 of 110                       |
 | Science          | K-2                | 19 + 45 of 104, and 5 with a helper  | 19 + 45 of 104, and 5 with a helper  |
 | Science          | 3-5                | 19 + 49 of 110                       | 19 + 49 of 110                       |
-| Science          | 6-8                | 7 + 33 of 61                         | 7 + 33 of 61                         |
+| Science          | 6-8                | 6 + 30 of 61                         | 6 + 30 of 61                         |
 | Science          | 9-12               | 6 + 35 of 62                         | 6 + 35 of 62                         |
-| Social studies   | K-2                | 7 + 34 of 63                         | 7 + 34 of 63                         |
-| Social studies   | 3-5                | 9 + 37 of 63                         | 9 + 37 of 63                         |
-| Social studies   | 6-8                | 7 + 45 of 64                         | 7 + 45 of 64                         |
-| Social studies   | 9-12               | 11 + 38 of 64                        | 11 + 38 of 64                        |
+| Social studies   | K-2                | 8 + 33 of 63                         | 8 + 33 of 63                         |
+| Social studies   | 3-5                | 13 + 33 of 63                        | 13 + 33 of 63                        |
+| Social studies   | 6-8                | 6 + 40 of 64                         | 6 + 40 of 64                         |
+| Social studies   | 9-12               | 11 + 37 of 64                        | 11 + 37 of 64                        |
 | Computing        | 6-8                | 12 + 46 of 80                        | 12 + 46 of 80                        |
 | Computing        | 9-12               | 3 + 54 of 84                         | 3 + 54 of 84                         |
 | Computing        | More than one band | 4 + 33 of 80                         | 4 + 33 of 80                         |

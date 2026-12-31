@@ -1,8 +1,8 @@
 # Review of Meet the fractions
 
 - Verdict: passed
-- Fingerprint: 36a844e61daf5523
-- Reviewed: 2026-12-30
+- Fingerprint: fb0866d40e1f3456
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -40,3 +40,4 @@
 - 2026-12-29: Rechecked by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. New for [#948](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/948): shapes cut into parts with equal area, with three pictures, three practice questions and two test questions. So 3.G.A.2 is now named, practiced and tested. The equal parts in the pictures were measured, and they are equal. Every new number and answer was worked out. Each lesson and the test were played to the end in 3D, and in flat view with the keyboard. The labs did not change. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/948#issuecomment-8177748131).
 - 2026-12-29: Rechecked after the fixes for [#1148](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: only the lab “Build fractions” changed: its three cover steps are looked at again at the end. The lab was finished in 3D and in the flat view with the keyboard. In the flat view, a one-sixth strip was put in place of a one-fourth strip after its step. The lab then said that something on the three-fourths strip is gone, and it did not end until the right strip was back. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/213#issuecomment-8185824756).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lesson says how long the plot on paper takes. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
+- 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: the lab “Divide it yourself”, shapes and lines that the learner divides, why two fractions are the same amount, and two tasks and five questions in the tests. Every number was worked out again. The review asked for options of similar length in one question. It is done. The lessons, the lab and the tests were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.

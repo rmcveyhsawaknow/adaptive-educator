@@ -6,7 +6,7 @@ Department of education: [Kansas State Department of Education](https://www.ksde
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -20,11 +20,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | 9-12               | 46 + 60 of 172                       | 46 + 60 of 172                       |
 | Science          | K-2                | 22 + 5 of 33, and 5 with a helper    | 22 + 5 of 33, and 5 with a helper    |
 | Science          | 3-5                | 38 + 6 of 45, and 1 with a helper    | 38 + 6 of 45, and 1 with a helper    |
-| Science          | 6-8                | 30 + 29 of 59                        | 30 + 29 of 59                        |
+| Science          | 6-8                | 22 + 26 of 59                        | 22 + 26 of 59                        |
 | Science          | 9-12               | 33 + 35 of 71                        | 33 + 35 of 71                        |
 | Social studies   | K-2                | 1 + 9 of 15                          | 1 + 9 of 15                          |
 | Social studies   | 3-5                | 1 + 15 of 35                         | 1 + 15 of 35                         |
-| Social studies   | 6-8                | 4 + 44 of 100                        | 4 + 44 of 100                        |
+| Social studies   | 6-8                | 4 + 40 of 100                        | 4 + 40 of 100                        |
 | Social studies   | 9-12               | 35 + 71 of 175                       | 35 + 71 of 175                       |
 | Computing        | K-2                | 11 + 27 of 72                        | 11 + 27 of 72                        |
 | Computing        | 3-5                | 12 + 48 of 75                        | 12 + 48 of 75                        |

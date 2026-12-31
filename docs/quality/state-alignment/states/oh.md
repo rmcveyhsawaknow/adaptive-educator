@@ -6,7 +6,7 @@ Department of education: [Ohio Department of Education and Workforce](https://ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -21,11 +21,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science          | K-2                | 5 + 8 of 18                           | 5 + 8 of 18                           |
 | Science          | 3-5                | 8 + 10 of 23                          | 8 + 10 of 23                          |
-| Science          | 6-8                | 4 + 21 of 33                          | 4 + 21 of 33                          |
-| Science          | 9-12               | 5 + 57 of 115                         | 5 + 57 of 115                         |
+| Science          | 6-8                | 3 + 17 of 33                          | 3 + 17 of 33                          |
+| Science          | 9-12               | 5 + 52 of 115                         | 5 + 52 of 115                         |
 | Social studies   | K-2                | 7 + 21 of 43                          | 7 + 21 of 43                          |
-| Social studies   | 3-5                | 3 + 34 of 58                          | 3 + 34 of 58                          |
-| Social studies   | 6-8                | 5 + 37 of 63                          | 5 + 37 of 63                          |
+| Social studies   | 3-5                | 7 + 30 of 58                          | 7 + 30 of 58                          |
+| Social studies   | 6-8                | 5 + 35 of 63                          | 5 + 35 of 63                          |
 | Computing        | K-2                | 9 + 26 of 88                          | 9 + 26 of 88                          |
 | Computing        | 3-5                | 17 + 53 of 108                        | 17 + 53 of 108                        |
 | Computing        | 6-8                | 25 + 67 of 131                        | 25 + 67 of 131                        |

@@ -6,7 +6,7 @@ Department of education: [Iowa Department of Education](https://educate.iowa.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -20,12 +20,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 9-12   | 53 + 69 of 232                        | 53 + 69 of 232                        |
 | Science        | K-2    | 24 + 7 of 39, and 7 with a helper     | 24 + 7 of 39, and 7 with a helper     |
 | Science        | 3-5    | 44 + 6 of 51, and 1 with a helper     | 44 + 6 of 51, and 1 with a helper     |
-| Science        | 6-8    | 34 + 33 of 67                         | 34 + 33 of 67                         |
+| Science        | 6-8    | 24 + 32 of 67                         | 24 + 32 of 67                         |
 | Science        | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies | K-2    | 12 + 36 of 64                         | 12 + 36 of 64                         |
-| Social studies | 3-5    | 2 + 47 of 71                          | 2 + 47 of 71                          |
-| Social studies | 6-8    | 9 + 66 of 142                         | 9 + 66 of 142                         |
-| Social studies | 9-12   | 5 + 104 of 212                        | 5 + 104 of 212                        |
+| Social studies | K-2    | 12 + 35 of 64, and 1 with a helper    | 12 + 35 of 64, and 1 with a helper    |
+| Social studies | 3-5    | 7 + 38 of 71, and 3 with a helper     | 7 + 38 of 71, and 3 with a helper     |
+| Social studies | 6-8    | 9 + 53 of 142                         | 9 + 53 of 142                         |
+| Social studies | 9-12   | 5 + 97 of 212                         | 5 + 97 of 212                         |
 | Computing      | K-2    | 4 + 6 of 18                           | 4 + 6 of 18                           |
 | Computing      | 3-5    | 9 + 12 of 21                          | 9 + 12 of 21                          |
 | Computing      | 6-8    | 10 + 9 of 23                          | 10 + 9 of 23                          |

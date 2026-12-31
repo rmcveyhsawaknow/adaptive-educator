@@ -1,0 +1,236 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "may-i-use-it",
+  "title": "May I use it?",
+  "summary": "Find out when to borrow, and whom to ask.",
+  "skills": ["social-studies.economics.borrow-and-return"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-borrow",
+        "type": "choice",
+        "skills": ["social-studies.economics.borrow-and-return"],
+        "prompt": "What does it mean to borrow?",
+        "options": [
+          {
+            "id": "a",
+            "text": "to keep it for good",
+            "feedback": "Then it would be yours."
+          },
+          {
+            "id": "b",
+            "text": "to use it, and then give it back"
+          },
+          {
+            "id": "c",
+            "text": "to pay for it",
+            "feedback": "Then you buy it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does the thing go at the end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You use it for some time. Then it goes back.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "One big tent",
+      "transcript": "Kofi goes on a trip. He needs a tent for two nights. A tent costs a lot. Must he buy one?"
+    },
+    {
+      "id": "when",
+      "type": "text",
+      "title": "When to borrow",
+      "body": "It is good to borrow when you need a thing just once. Or when it costs a lot. Or when you forgot yours at home."
+    },
+    {
+      "id": "who",
+      "type": "image",
+      "title": "Whom to ask",
+      "image": {
+        "src": "media/ask-who.svg",
+        "alt": "Four people: family, a friend, a neighbor, and a person at the library."
+      },
+      "body": "Ask in your family. Ask a friend. Ask a neighbor. Ask your teacher. And at a **library**, you can borrow books.",
+      "sources": ["library"]
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "How to ask",
+      "body": "Say what you need. Say when you will bring it back. Then wait for a yes. If it is a no, that is fine. It is not your thing."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What does Kofi say?",
+      "problem": "His neighbor has a tent. How can Kofi ask?",
+      "work": [
+        "He says what he needs: the tent.",
+        "He says for how long: two nights.",
+        "He waits for her answer."
+      ],
+      "answer": "“May I please borrow your tent? You get it back on Sunday.”"
+    },
+    {
+      "id": "try-when",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "when-borrow",
+        "type": "choice",
+        "skills": ["social-studies.economics.borrow-and-return"],
+        "prompt": "When is it a good idea to borrow?",
+        "options": [
+          {
+            "id": "a",
+            "text": "You need a long ladder just once."
+          },
+          {
+            "id": "b",
+            "text": "You want a bun to eat.",
+            "feedback": "You can not give it back."
+          },
+          {
+            "id": "c",
+            "text": "You need a new brush for your teeth.",
+            "feedback": "You need your own."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can you give back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One day with the ladder is all you need.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "forgot-pencil",
+          "type": "choice",
+          "skills": ["social-studies.economics.borrow-and-return"],
+          "prompt": "You forgot your pencil at home. Whom can you ask?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the cat",
+              "feedback": "Cats have no pencils."
+            },
+            {
+              "id": "b",
+              "text": "no one, never",
+              "feedback": "Asking is fine."
+            },
+            {
+              "id": "c",
+              "text": "the child next to you"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who is near you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Ask, use it, and give it back.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "from-whom",
+          "type": "match",
+          "skills": ["social-studies.economics.borrow-and-return"],
+          "prompt": "Whom would you ask?",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "You want a book about sharks.",
+              "right": "the library"
+            },
+            {
+              "id": "b",
+              "left": "You need glue in class.",
+              "right": "your teacher"
+            },
+            {
+              "id": "c",
+              "left": "You need an egg pan for one night.",
+              "right": "a neighbor"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Who has such a thing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Think of who has the thing, and then ask.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "Ask first",
+      "item": {
+        "id": "take-or-ask",
+        "type": "choice",
+        "skills": ["social-studies.economics.borrow-and-return"],
+        "prompt": "Ben wants to use Ada’s sled. She is not there. What should he do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "take it, and tell no one",
+            "feedback": "It is not his sled."
+          },
+          {
+            "id": "b",
+            "text": "wait, and ask her first"
+          },
+          {
+            "id": "c",
+            "text": "take it, and say it is his",
+            "feedback": "That is not true."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Whose sled is it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You may borrow it when the owner says yes.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Go to a library with a grown-up. Ask how many days you may keep a book."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “I will bring it back”. What if you forget?"
+    }
+  ]
+}

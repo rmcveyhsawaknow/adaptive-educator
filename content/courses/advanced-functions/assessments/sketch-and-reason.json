@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "sketch-and-reason",
-  "minutes": 24,
+  "minutes": 28,
   "title": "Sketch it and say why",
-  "summary": "Thirteen tasks: find the change between two graphs, solve, divide, and sketch three curves.",
+  "summary": "Fifteen tasks: find the change between two graphs, solve, divide, and sketch three curves.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -295,6 +295,72 @@
         "src": "media/t-wave-read.svg",
         "alt": "A wave between 2 and 8. It starts at (0, 5) and goes up. Its tops are at 2.5 and 12.5, and its lowest points at 7.5 and 17.5."
       }
+    },
+    {
+      "id": "t-log-ends",
+      "type": "multi",
+      "skills": ["math.functions.logarithms"],
+      "prompt": "What does the graph of $y = \\log_4 x$ do at its ends? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Close to x = 0, it comes to the point (0, 0).",
+          "feedback": "4 to which power is close to 0?"
+        },
+        {
+          "id": "b",
+          "text": "Close to x = 0, it falls without end."
+        },
+        {
+          "id": "c",
+          "text": "Far to the right, it rises without end."
+        },
+        {
+          "id": "d",
+          "text": "Far to the right, it comes closer to a level line.",
+          "feedback": "It gets slow, but at 4096 it is 6, and it goes on."
+        }
+      ],
+      "answers": ["b", "c"],
+      "hints": [
+        {
+          "text": "What is $\\log_4 \\frac{1}{64}$? And $\\log_4 4096$?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For $\\frac{1}{4}, \\frac{1}{16}, \\frac{1}{64}$ it is −1, −2, −3, and so on. For 4, 16, 64 it is 1, 2, 3, and so on.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-frequency",
+      "type": "choice",
+      "skills": ["math.functions.trig-functions"],
+      "prompt": "A machine shakes 4 times in a second, up to 3 millimeters to each side. At t = 0, it is in the middle. Which rule fits, with t in seconds?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$y = 3 \\times \\sin(1440t°)$"
+        },
+        {
+          "id": "b",
+          "text": "$y = 3 \\times \\sin(90t°)$",
+          "feedback": "That takes 4 seconds for one shake."
+        },
+        {
+          "id": "c",
+          "text": "$y = 4 \\times \\sin(1080t°)$",
+          "feedback": "The amplitude is 3, and there are 4 full turns in a second."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many degrees go by in one second?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 full turns are 4 × 360° = 1440°. The amplitude is 3.",
+      "difficulty": 2.3
     },
     {
       "id": "t-power",

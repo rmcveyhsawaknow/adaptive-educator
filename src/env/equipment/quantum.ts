@@ -1,5 +1,5 @@
 import type { Consequence, Thing, World } from '../interaction/world'
-import { number, tidy, tidyList } from './numbers'
+import { chanceOf, number, tidy, tidyList } from './numbers'
 import { arrange } from './order'
 import type { Catalog, Values } from './outfit'
 
@@ -474,13 +474,7 @@ export function matchOf({ qubits, size, re, im }: State, values: Values = {}): n
 
 /** Draws results by chance. The same seed always gives the same ones. */
 export function sample(chances: readonly number[], shots: number, seed: number): number[] {
-  let state = Math.round(seed) | 0
-  const next = () => {
-    state = (state + 0x6d2b79f5) | 0
-    let mixed = Math.imul(state ^ (state >>> 15), 1 | state)
-    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed
-    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296
-  }
+  const next = chanceOf(seed)
   const counts = chances.map(() => 0)
   const whole = chances.reduce((sum, chance) => sum + chance, 0)
   const last = chances.findLastIndex((chance) => chance > 1e-12)

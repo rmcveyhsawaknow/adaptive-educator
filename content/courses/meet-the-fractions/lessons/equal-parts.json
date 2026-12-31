@@ -5,7 +5,7 @@
   "summary": "Cut a whole into equal parts and name what you have.",
   "skills": ["math.fractions.unit-fractions"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 13,
   "steps": [
     {
       "id": "hook",
@@ -64,6 +64,12 @@
         "alt": "Three squares of the same size, each in 4 equal parts. The first has 4 strips, the second 4 small squares, the third 4 triangles. In each, 1 part is colored."
       },
       "body": "The space inside a flat shape is its **area**. Here are three squares of the same size. Each one is cut into 4 parts with the same area. So each colored part is $\\frac{1}{4}$ of the area of its square, even though the parts look different.\n\nTry it with a square sheet of paper. Can you fold it into 4 equal parts in two ways?"
+    },
+    {
+      "id": "cut-shape",
+      "type": "text",
+      "title": "How to cut a shape",
+      "body": "You have a rectangle that is 12 squares wide, and you want 4 equal parts. Share the width: 12 ÷ 4 = 3. So you cut after 3, 6 and 9 squares. For 4 parts you need only *3* cuts."
     },
     {
       "id": "egypt",
@@ -388,6 +394,47 @@
           "difficulty": -0.8
         }
       ]
+    },
+    {
+      "id": "try-cut",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "where-to-cut",
+        "type": "choice",
+        "skills": ["math.fractions.unit-fractions"],
+        "prompt": "A rectangle is **8 squares** wide. You cut it from top to bottom into **4 equal parts**. Where do you cut?",
+        "options": [
+          {
+            "id": "a",
+            "text": "after 1, 2 and 3 squares",
+            "feedback": "Then the last part is 5 squares wide. Is that fair?"
+          },
+          {
+            "id": "b",
+            "text": "after 4 squares",
+            "feedback": "That makes only 2 parts."
+          },
+          {
+            "id": "c",
+            "text": "after 2, 4 and 6 squares"
+          },
+          {
+            "id": "d",
+            "text": "after 4, 5 and 6 squares",
+            "feedback": "Then the first part is 4 squares wide, and the next one only 1."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How wide is each part if 4 parts share 8 squares?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 ÷ 4 = 2. Each part is 2 squares wide. So each part is $\\frac{1}{4}$ of the area.",
+        "difficulty": -1.1
+      }
     },
     {
       "id": "why",

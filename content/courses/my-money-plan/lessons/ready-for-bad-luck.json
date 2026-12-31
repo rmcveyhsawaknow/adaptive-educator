@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ready-for-bad-luck",
+  "title": "Ready for bad luck",
+  "summary": "Save for a bad day, keep track of your things, and learn what insurance is.",
+  "skills": ["social-studies.economics.keep-it-safe"],
+  "modalities": ["read", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three bad days",
+      "body": "On Monday, Mom’s car breaks. On Tuesday, Grandpa falls ill. On Friday, the shop where Dad works shuts. One family. One week. What helps now?"
+    },
+    {
+      "id": "fund",
+      "type": "text",
+      "title": "Money for a bad day",
+      "body": "Some money should wait for bad days. It is called an **emergency fund**. It pays for a new tire, or for food when a job is lost. Even \\$20 can help. You start small.",
+      "sources": ["smart"]
+    },
+    {
+      "id": "insure",
+      "type": "text",
+      "title": "When it is too big",
+      "body": "A fire can take a whole house. No jar is big enough. So people buy **insurance**. Many people pay a bit each month. The few who have bad luck get help from the pot.\n\nThere is insurance for health, cars, homes, and for when a parent dies.",
+      "sources": ["glossary"]
+    },
+    {
+      "id": "track",
+      "type": "text",
+      "title": "Keep track",
+      "body": "Know what you have. Make a list of your best things, and put your name in them. For money, use one page: date, in, out, left. Count it each Sunday. If the numbers do not fit, find out why."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Pam’s page",
+      "problem": "Pam starts with \\$14.",
+      "work": ["Mon: in \\$5. Left: \\$19.", "Wed: out \\$3. Left: \\$16.", "Sun: she counts \\$15."],
+      "answer": "\\$1 is missing. She looks in her coat. There it is!"
+    },
+    {
+      "id": "try-track",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "track-page",
+        "type": "numeric",
+        "skills": ["social-studies.economics.keep-it-safe"],
+        "prompt": "You start with \\$22. You get \\$8. Then you spend \\$11 and \\$2. How many dollars should be left?",
+        "answer": 17,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "Take off what you spent."
+          },
+          {
+            "answer": 19,
+            "feedback": "You spent money two times."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Add what came in. Take off what went out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "22 + 8 = 30, and 30 − 13 = 17.",
+        "difficulty": -0.6,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "fund-for",
+          "type": "choice",
+          "skills": ["social-studies.economics.keep-it-safe"],
+          "prompt": "What is an emergency fund for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a trip to the beach",
+              "feedback": "You can plan this."
+            },
+            {
+              "id": "b",
+              "text": "a birthday gift",
+              "feedback": "You know the day."
+            },
+            {
+              "id": "c",
+              "text": "a sudden broken tooth"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one comes as a surprise?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You do not know when bad luck comes. So the money must be ready.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "fund-or-insure",
+          "type": "choice",
+          "skills": ["social-studies.economics.keep-it-safe"],
+          "prompt": "Which loss is too big for savings, so that people buy insurance?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a lost glove",
+              "feedback": "A new one costs a few dollars."
+            },
+            {
+              "id": "b",
+              "text": "a home that burns down"
+            },
+            {
+              "id": "c",
+              "text": "a flat bike tire",
+              "feedback": "It costs a few dollars."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one costs more than most people can save?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Small losses: savings. Huge losses: insurance.",
+          "difficulty": -0.1,
+          "sources": ["glossary"]
+        }
+      ]
+    },
+    {
+      "id": "try-kinds",
+      "type": "check",
+      "title": "Which insurance?",
+      "item": {
+        "id": "insure-kinds",
+        "type": "match",
+        "skills": ["social-studies.economics.keep-it-safe"],
+        "prompt": "Match each bad day with the insurance that helps.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "A crash on Main Street.",
+            "right": "car insurance"
+          },
+          {
+            "id": "b",
+            "left": "A week in the hospital.",
+            "right": "health insurance"
+          },
+          {
+            "id": "c",
+            "left": "A tree falls on the roof.",
+            "right": "home insurance"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What was hurt: the car, the person or the house?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each kind is for one kind of loss.",
+        "difficulty": -0.6,
+        "sources": ["glossary"]
+      }
+    },
+    {
+      "id": "try-pot",
+      "type": "check",
+      "title": "The pot",
+      "item": {
+        "id": "pot-share",
+        "type": "numeric",
+        "skills": ["social-studies.economics.keep-it-safe"],
+        "prompt": "100 families each put \\$6 in a pot. One roof is hit by a tree. The repair costs \\$550. How many dollars are left in the pot?",
+        "answer": 50,
+        "mistakes": [
+          {
+            "answer": 600,
+            "feedback": "Take off the repair."
+          }
+        ],
+        "hints": [
+          {
+            "text": "100 × 6. Then take off 550.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "600 − 550 = 50. No family had to pay \\$550 alone.",
+        "difficulty": -0.1,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Your secret name”. What should nobody online know?"
+    }
+  ]
+}

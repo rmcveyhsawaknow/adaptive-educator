@@ -145,6 +145,13 @@ describe.each(courses)('course %s', (id, content) => {
     }
   })
 
+  // A script once cut the first letter of each option, so "-a loan" became " loan" and "-The bank" became "he bank".
+  it('has no option that starts with a space, as it does when its first letter is cut', () => {
+    for (const item of itemsOf(content))
+      if (item.type === 'choice' || item.type === 'multi')
+        for (const { id, text } of item.options) expect(text, `${item.id} ${id}`).toBe(text.trim())
+  })
+
   it('does not put the right answer in the same place each time', () => {
     const choices = itemsOf(content).flatMap((item) => (item.type === 'choice' ? [item.answer] : []))
     for (const place of new Set(choices))

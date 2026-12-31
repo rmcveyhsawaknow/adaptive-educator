@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-goal-that-works",
+  "title": "A goal that works",
+  "summary": "Set goals of any kind with five questions, and pay yourself first.",
+  "skills": ["social-studies.economics.choose-and-save"],
+  "modalities": ["read", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“I want to be better”",
+      "body": "Two friends make a wish in January. Jo says: “I want to read more.” Kim says: “I will read 12 books by June 30.” Who will do it?"
+    },
+    {
+      "id": "five",
+      "type": "image",
+      "title": "Five questions",
+      "image": {
+        "src": "media/smart.svg",
+        "alt": "Table of weak and strong goals. What: read 12 books. How much: 1 book a month. Can I do it: 20 pages a day. Why: I love stories. By when: June 30."
+      },
+      "body": "A good **goal** has five answers. Kim must read two books a month to have 12 by June 30. Look: is there a mistake in the table?"
+    },
+    {
+      "id": "fix",
+      "type": "text",
+      "title": "Yes, there is",
+      "body": "January to June is six months. One book a month makes only 6. So Kim plans 2 books a month. The question “Can I do it?” helps you to find such mistakes early."
+    },
+    {
+      "id": "near-far",
+      "type": "text",
+      "title": "Near and far",
+      "body": "A *short* goal takes days or weeks: “I learn to tie a knot by Friday.” A *long* goal takes a year or more: “I save \\$150 for camp next summer.” Break a long goal into small steps. Goals can be about sport, school, friends or money."
+    },
+    {
+      "id": "first",
+      "type": "text",
+      "title": "Pay yourself first",
+      "body": "You get \\$10. Put \\$3 in the jar *before* you spend any. This is called to **pay yourself first**. If you wait until the end, the jar stays empty. To find more to save, look at prices in two shops, or skip a snack.",
+      "sources": ["first"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Camp costs \\$150",
+      "problem": "Leo gets \\$10 a week. Camp starts in 30 weeks.",
+      "work": [
+        "150 ÷ 30 = \\$5 a week.",
+        "Can he do it? Half of his money. Yes.",
+        "\\$5 goes into the jar first.",
+        "After 15 weeks, he should have \\$75."
+      ],
+      "answer": "His goal: “I save \\$5 a week, and have \\$150 for camp in 30 weeks.”"
+    },
+    {
+      "id": "try-goal",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "goal-week",
+        "type": "numeric",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "You want skates for \\$48 in 8 weeks. How many dollars must you save each week?",
+        "answer": 6,
+        "mistakes": [
+          {
+            "answer": 40,
+            "feedback": "Divide. Do not subtract."
+          }
+        ],
+        "hints": [
+          {
+            "text": "48 ÷ 8.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "48 ÷ 8 = 6.",
+        "difficulty": -0.6,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "best-goal",
+          "type": "choice",
+          "skills": ["social-studies.economics.choose-and-save"],
+          "prompt": "Which goal is the strongest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“I will swim a lot.”",
+              "feedback": "How much is a lot?"
+            },
+            {
+              "id": "b",
+              "text": "“I will swim 10 laps by May 1.”"
+            },
+            {
+              "id": "c",
+              "text": "“I want to swim really well some day.”",
+              "feedback": "When is some day?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one has a number and a day?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can check on May 1 if you did it.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "goal-late",
+          "type": "numeric",
+          "skills": ["social-studies.economics.choose-and-save"],
+          "prompt": "You need \\$60 in 10 weeks. After 4 weeks, you have only \\$12. How many dollars a week must you save from now on?",
+          "answer": 8,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "This was the plan at the start."
+            },
+            {
+              "answer": 48,
+              "feedback": "Share it over the weeks that are left."
+            }
+          ],
+          "hints": [
+            {
+              "text": "How much is missing? How many weeks are left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 − 12 = 48, and 10 − 4 = 6. 48 ÷ 6 = 8.",
+          "difficulty": -0.1,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Find the parts",
+      "item": {
+        "id": "goal-parts",
+        "type": "match",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "Ella says: “I will run 2 miles without a stop by May 30, to join the team.” Match each part with its question.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "2 miles",
+            "right": "How much?"
+          },
+          {
+            "id": "b",
+            "left": "May 30",
+            "right": "By when?"
+          },
+          {
+            "id": "c",
+            "left": "to join the team",
+            "right": "Why?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Number, day or reason?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A goal of any kind can have these parts.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-first",
+      "type": "check",
+      "title": "Who pays herself first?",
+      "item": {
+        "id": "pay-first",
+        "type": "choice",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "Each girl gets \\$20 and wants to save. Who pays herself first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Amy buys lunch and a toy, and saves the rest.",
+            "feedback": "The rest may be nothing."
+          },
+          {
+            "id": "b",
+            "text": "Bea buys herself a treat first.",
+            "feedback": "This is spending."
+          },
+          {
+            "id": "c",
+            "text": "Cleo puts \\$6 away, and then plans the rest."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who saves *before* she spends?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Yourself” means you in the future.",
+        "difficulty": -0.1,
+        "sources": ["first"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A safe place”. Is the jar good enough?"
+    }
+  ]
+}

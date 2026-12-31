@@ -1,11 +1,11 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "spell-on-the-train",
-  "minutes": 9,
+  "minutes": 10,
   "title": "Spell on the train",
-  "summary": "No one shows you the word. You hear it, and you spell it.",
+  "summary": "No one shows you the word. You hear what it means, and you spell it.",
   "skills": ["ela.foundations.spelling"],
-  "goal": "You spell five words on the train, one after the other: “chat”, “that”, “boat”, “coat” and “they”.",
+  "goal": "You spell six words on the train, one after the other. No one shows you the words. You hear a clue, you find the word, and you spell it.",
   "difficulty": -2.1,
   "materials": [
     {
@@ -87,6 +87,30 @@
       "values": {
         "letter": 20
       }
+    },
+    {
+      "id": "letter-r",
+      "name": "Letter r",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 18
+      }
+    },
+    {
+      "id": "letter-u",
+      "name": "Letter u",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 21
+      }
+    },
+    {
+      "id": "letter-s",
+      "name": "Letter s",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 19
+      }
     }
   ],
   "stages": [
@@ -97,7 +121,7 @@
       "steps": [
         {
           "id": "s-chat",
-          "instruction": "To talk with a friend is to “chat”. Spell it. The first sound is a pair of letters.",
+          "instruction": "You do it when you talk with a friend for a bit, just for fun. The word has four letters. The first sound is a pair of letters.",
           "action": "set",
           "target": "rack",
           "check": {
@@ -105,12 +129,12 @@
             "property": "spells",
             "value": "chat"
           },
-          "hint": "The pair is c and h. Then comes a, then t.",
+          "hint": "It starts like “chin” and ends like “hat”.",
           "feedback": "Say it slowly: chat. C and h make the first sound. Then a, then t."
         },
         {
           "id": "s-that",
-          "instruction": "Now spell “that”, as in “that dog”. Change just one letter.",
+          "instruction": "Now change just one letter. The new word is missing here: “This dog is mine, and ___ dog over there is yours.”",
           "action": "set",
           "target": "rack",
           "check": {
@@ -118,7 +142,7 @@
             "property": "spells",
             "value": "that"
           },
-          "hint": "The pair at the start is t and h. Take off c. Put a t in front.",
+          "hint": "It starts like “then”. Take off the first letter, and put a new one in front.",
           "feedback": "“That” starts with t and h. It ends with t, too."
         }
       ]
@@ -130,7 +154,7 @@
       "steps": [
         {
           "id": "s-boat",
-          "instruction": "Clear the train. Spell “boat”. It floats on the lake. The middle is a vowel team.",
+          "instruction": "Clear the train. It floats on a lake, and you can row it. The middle is a vowel team.",
           "action": "set",
           "target": "rack",
           "check": {
@@ -138,12 +162,12 @@
             "property": "spells",
             "value": "boat"
           },
-          "hint": "The team is o and a. The start is b, the end is t.",
+          "hint": "It starts like “bed”. The team is the one in “road”.",
           "feedback": "Say it slowly: boat. B, then the team o and a, then t."
         },
         {
           "id": "s-coat",
-          "instruction": "You wear it when it is cold. It rhymes with “boat”. Change one letter, and spell “coat”.",
+          "instruction": "Change just one letter. You wear it over your clothes when it is cold.",
           "action": "set",
           "target": "rack",
           "check": {
@@ -151,8 +175,28 @@
             "property": "spells",
             "value": "coat"
           },
-          "hint": "Take off b. Put c in front.",
+          "hint": "The end stays. The start is the first sound of “cap”.",
           "feedback": "“Coat” ends like “boat”. Just the first letter is new."
+        }
+      ]
+    },
+    {
+      "id": "new",
+      "title": "A new word",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "s-brush",
+          "instruction": "Clear the train. Maybe you never wrote this word before. You need it for your teeth, and one for your hair. It has five letters. Say it slowly, and spell each sound.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "brush"
+          },
+          "hint": "It starts with two sounds, b and r. The last sound is a pair of letters.",
+          "feedback": "B, r, u, and then the pair s and h: brush."
         }
       ]
     },
@@ -163,7 +207,7 @@
       "steps": [
         {
           "id": "s-they",
-          "instruction": "Clear the train. Spell “they”, as in “they run”. It is an odd word.",
+          "instruction": "Clear the train. The word is missing here: “My two cats are small, but ___ run fast.” It is an odd word.",
           "action": "set",
           "target": "rack",
           "check": {
@@ -171,7 +215,7 @@
             "property": "spells",
             "value": "they"
           },
-          "hint": "It starts like “the”. One letter comes at the end.",
+          "hint": "It starts with the word “the”. One more letter comes at the end.",
           "feedback": "T, h, e, y. The end sounds like “day”, but we write e and y."
         }
       ]
