@@ -4,7 +4,7 @@ import { createLessonView } from '../lesson/view.ts'
 import { modelOf, settingOf, studyOf } from '../place.ts'
 import { Narrator } from '../narrator.ts'
 import { readingOffer } from '../reading-offer.ts'
-import { hrefTo, type ActivityRoute, type Route } from '../router.ts'
+import { EXITS, hrefTo, type ActivityRoute, type Route } from '../router.ts'
 import type { AppContext, ScreenScene, ShowScreen } from '../screen.ts'
 import { findSpeaker } from '../speech.ts'
 
@@ -40,7 +40,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
     narrate: learner?.preferences.narration ?? band === 'k-2',
     readingOffer: readingOffer(context, coach && ((skills) => coach.offersReading(skills))),
     findReview: (skills) => findLesson(context, skills, place),
-    ...(from && { exit: 'Back to the labs' }),
+    ...(from && { exit: EXITS[from] }),
     nextUp: !from &&
       following && {
         title: following.title,

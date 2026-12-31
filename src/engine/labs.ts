@@ -13,6 +13,8 @@ import { rankStrengths, STRENGTH_LABELS } from './strengths.ts'
 export const LABS = {
   /** How many labs are suggested at once, and how many steps a way back has. */
   count: 3,
+  /** How many the Today page suggests. Kindergarten to grade 2 sees `count`. */
+  today: 6,
   /** The main skill of a suggested lab is less than this above the learner, in logits, and the others than twice this. */
   reach: 0.5,
   /** The same for a lab that goes further after one that was passed. No two grades are further apart than this. */

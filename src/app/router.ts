@@ -5,8 +5,8 @@ export type ActivityRoute = {
   name: 'lesson' | 'lab' | 'assessment'
   course: string
   id: string
-  /** Opened from the page about labs, so the way back leads there and not to the course. */
-  from?: 'labs'
+  /** Opened from the page about labs or from Today (`plan`), so the way back leads there and not to the course. */
+  from?: (typeof FROM)[number]
 }
 /** A question from an industry. It is not an activity, because it never counts toward progress. */
 export type ExampleRoute = { name: 'example'; course: string; id: string }
@@ -43,8 +43,12 @@ const NAMES = [
   'standards',
   'settings',
 ] as const
+const FROM = ['labs', 'plan'] as const
 const IN_COURSE = ['lesson', 'lab', 'assessment', 'example'] as const
 const ID = /^[a-zA-Z0-9]+([-._][a-zA-Z0-9]+)*$/
+
+/** What the button at the end of an activity says when it does not lead to the course. */
+export const EXITS = { labs: 'Back to the labs', plan: 'Back to Today' } as const
 
 const isOneOf = <T extends string>(list: readonly T[], value: string): value is T =>
   (list as readonly string[]).includes(value)
@@ -64,8 +68,13 @@ export function parseRoute(hash: string): Route | undefined {
     if (!activity) return { name, course: id }
     const activityId = parts.get(activity)
     if (!activityId) return undefined
-    const from = activity !== 'example' && parts.get('from') === 'labs' && ({ from: 'labs' } as const)
-    return { name: activity, course: id, id: activityId, ...from }
+    const from = parts.get('from') ?? ''
+    return {
+      name: activity,
+      course: id,
+      id: activityId,
+      ...(activity !== 'example' && isOneOf(FROM, from) && { from }),
+    }
   }
   return isOneOf(NAMES, name) ? { name, ...(id && { id }) } : undefined
 }

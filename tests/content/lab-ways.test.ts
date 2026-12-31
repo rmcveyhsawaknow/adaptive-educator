@@ -34,6 +34,14 @@ describe.each([0, 2, 4, 7, 10, 12])('a new grade %i learner', (grade) => {
     }
   })
 
+  it('gets enough other labs for Today, whatever is in the plan', () => {
+    // Kindergarten has few labs in reach. All others have some to spare for those in the plan.
+    const least = grade <= 2 ? LABS.count : LABS.today + 3
+    const steps = guide(grade).start(LABS.today + 3)
+    expect(steps.length).toBeGreaterThanOrEqual(least)
+    expect(new Set(steps.map(({ course, activity }) => `${course}.${activity}`)).size).toBe(steps.length)
+  })
+
   it('never calls a lab of the same subject one of the same field', () => {
     const subjects = new Map(catalog.courses.map(({ id, subject }) => [id, subject]))
     for (const key of labs)

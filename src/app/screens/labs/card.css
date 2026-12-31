@@ -1,5 +1,5 @@
 /* Pictures need more room beside each other than words do. */
-.without-scene .screen:has(> .lab-cards, > .browse-groups .lab-cards) {
+.without-scene .screen:has(> .lab-cards, > .browse-groups .lab-cards, > .browse-groups .place-tiles) {
   width: min(100%, 72rem);
 }
 .lab-cards {
@@ -89,4 +89,38 @@
   align-items: center;
   gap: var(--gap-small);
   margin: 0;
+}
+.place-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: var(--gap-small);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.place-tiles > li {
+  display: grid;
+}
+.place-tile {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.place-tile:hover {
+  border-color: var(--edge);
+  background: var(--sunken);
+}
+.place-tile > span:last-child {
+  display: grid;
+  gap: 0.2em;
+  padding: var(--gap-small);
+  overflow-wrap: anywhere;
 }
