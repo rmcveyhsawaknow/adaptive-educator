@@ -1070,29 +1070,35 @@ describe('the step that shows the skill decides (#1226)', () => {
     expect(task!.passed).toContain('t-measure')
   })
 
-  it.each(['t-again', 't-again-two'])('needs the last try of the meter: %s', async (left) => {
-    const { session, task, steps, attempt } = await start(...PANEL)
-    session.leave()
-    for (const { id } of steps) if (id !== left) attempt(id)
-    expect(task!.dangers).toEqual([])
-    expect(steps.filter(({ id }) => !task!.passed.includes(id)).map(({ id }) => id)).toEqual([left])
-    expect(steps.find(({ id }) => id === left)!.critical).toBe(true)
-  })
-
   it.each([
-    ['t-again', 't-hot'],
-    ['t-again-two', 't-correct'],
-    ['t-again-two', 't-live'],
-  ])('does not count the last try of the meter too late: %s after %s', async (left, after) => {
-    const { session, task, steps, attempt } = await start(...PANEL)
-    session.leave()
-    for (const { id } of steps) {
-      if (id !== left) attempt(id)
-      if (id === after) attempt(left)
-    }
-    expect(task!.dangers).toEqual([])
-    expect(task!.passed).not.toContain(left)
-  })
+    ['t-again', 't-connect', 't-connect', []],
+    ['t-again', 't-connect', 't-connect', ['t-meter', 't-lock', 't-meter']],
+    ['t-again-two', 't-correct', 't-correct', []],
+  ])(
+    'stops the work without the last try of the meter: %s, %s, %s, %j',
+    async (left, work, lost, first) => {
+      const { session, task, steps, attempt, redo } = await start(...PANEL)
+      session.leave()
+      attempt('t-glasses')
+      // The meter tried twice before the board is not a try after it.
+      first.forEach((id, place) => (first.indexOf(id) < place ? redo(id) : attempt(id)))
+      for (const { id } of steps) {
+        if (id === left || id === 't-glasses' || first.includes(id)) continue
+        attempt(id)
+        if (id !== work) continue
+        expect(task!.alarm?.name).toBe('Working before the last try of the meter')
+        task!.goOn()
+        redo(left)
+        attempt(id)
+        expect(task!.alarm).toBeFalsy()
+      }
+      // One step is lost, and the task can still be passed.
+      expect(task!.dangers).toEqual([])
+      expect(steps.filter(({ id }) => !task!.passed.includes(id)).map(({ id }) => id)).toEqual([lost])
+      expect(steps.find(({ id }) => id === lost)!.critical).toBeFalsy()
+      expect(steps.find(({ id }) => id === left)!.critical).toBe(true)
+    },
+  )
 
   it('stops the white wire without a lock', async () => {
     const { session, task, to, act, attempt } = await start(...PANEL)
@@ -1819,12 +1825,15 @@ describe('what was still untrue or unnoticed (#1294)', () => {
     expect(place.alarm?.rule).toMatchObject({ step: dead, before: work })
     place.goOn()
     redo(dead)
-    // In the conduit course, the meter has to be shown to work again after the new zero, too.
-    if (course === 'conduit-and-the-code') {
+    // In some, the meter has to be shown to work again after the new zero, too.
+    const again = ['meter-again', 't-meter-again', 't-again'].find((step) =>
+      steps.some(({ id, until }) => id === step && until?.includes(dead)),
+    )
+    if (again) {
       attempt(work)
-      expect(place.alarm?.rule).toMatchObject({ step: task ? 't-meter-again' : 'meter-again' })
+      expect(place.alarm?.rule).toMatchObject({ step: again })
       place.goOn()
-      redo(task ? 't-meter-again' : 'meter-again')
+      redo(again)
     }
     // The rest can be done without another stop.
     for (const step of steps.slice(steps.findIndex((step) => step.id === work))) {
