@@ -1,11 +1,11 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "show-it-with-counters",
-  "minutes": 8,
+  "minutes": 10,
   "title": "Show it with counters",
-  "summary": "Show a story with counters and with numbers. Then split 7 in two ways.",
+  "summary": "Show a story with counters and with numbers. Then split 7 in two ways, and make ten.",
   "skills": ["math.operations.add-sub-10"],
-  "goal": "Show how 8 ducks swim and 3 fly off. Use counters. Then write it in the row. Split 7 counters in two parts, and find a new way.",
+  "goal": "Show how 8 ducks swim and 3 fly off. Use counters. Write it in the row. Then split 7 nuts into two pockets, and find a new way. Write it, too. At the end, make ten with 4 and one more number.",
   "difficulty": -4.3,
   "materials": [
     {
@@ -19,12 +19,14 @@
     {
       "id": "left",
       "name": "Left pocket",
-      "equipment": "tray"
+      "equipment": "tray",
+      "only": true
     },
     {
       "id": "right",
       "name": "Right pocket",
-      "equipment": "tray"
+      "equipment": "tray",
+      "only": true
     },
     {
       "id": "counter",
@@ -78,6 +80,26 @@
       "id": "five",
       "name": "Card “5”",
       "equipment": "word-card"
+    },
+    {
+      "id": "seven",
+      "name": "Card “7”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "four",
+      "name": "Card “4”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "ten",
+      "name": "Card “10”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "six",
+      "name": "Card “6”",
+      "equipment": "word-card"
     }
   ],
   "stages": [
@@ -110,7 +132,8 @@
             "value": 5
           },
           "hint": "Take three counters off.",
-          "feedback": "Three of the eight ducks fly off. Take away three counters, no more."
+          "feedback": "Three of the eight ducks fly off. Take away three counters, no more.",
+          "stays": true
         },
         {
           "id": "write-story",
@@ -190,6 +213,39 @@
           "feedback": "There are still 7 nuts. The right pocket has 4. So the left one needs 3."
         }
       ]
+    },
+    {
+      "id": "write",
+      "title": "Write your numbers",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "write-split",
+          "instruction": "Clear the row. Now write the new way. Start with 7 and the equal sign. Then lay how many are in the left pocket, a plus, and how many are in the right pocket.",
+          "action": "set",
+          "target": "row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "seven-equals-three-plus-four"
+          },
+          "hint": "Count the nuts in each pocket.",
+          "feedback": "The left pocket has 3 nuts, and the right one has 4. So it is 7, equals, 3, plus, 4."
+        },
+        {
+          "id": "write-ten",
+          "instruction": "Clear the row. Now make ten. Start with 10 and the equal sign. Then lay 4, a plus, and the number that goes with 4 to make ten.",
+          "action": "set",
+          "target": "row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "ten-equals-four-plus-six"
+          },
+          "hint": "Count on from 4 to 10. How many steps is that?",
+          "feedback": "4 and 6 make ten. So it is 10, equals, 4, plus, 6."
+        }
+      ]
     }
   ],
   "hazards": [],
@@ -201,7 +257,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 8,
+    "targetMinutes": 10,
     "passScore": 0.6
   },
   "sources": ["ccss-koa"]

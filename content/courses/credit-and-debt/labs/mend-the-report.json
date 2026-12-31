@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "mend-the-report",
+  "minutes": 16,
+  "title": "Mend the report",
+  "summary": "Compare a credit report with somebody’s own papers, sort out what is wrong, and put the steps of a dispute in order.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.credit-record"],
+  "difficulty": 2.0,
+  "goal": "It is December 2026. Amir compares his credit report with his own papers. The people and numbers are made up.\n\n*His papers:* a card with a limit of \\$2,000, on which he owes \\$500. One payment in March 2026 was late. His car loan was paid off in May 2025. He never had a store card.\n\n1. *How full?* Set the line “Used” to the percent of the limit of his card that he uses.\n2. *Line by line.* Five things stand for five lines of the report. Bring each one to the magnifying glass, “Dispute”, if it is wrong or too old, or to the cabinet, “It stays”, if it is right. Late payments may be reported for seven years.\n3. *In order.* Lay the four step cards on the row, from the first step on the left to the last on the right.",
+  "materials": [
+    {
+      "id": "used",
+      "name": "Line “Used”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 5,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "wrong",
+      "name": "Magnifying glass “Dispute”",
+      "equipment": "place-magnifier",
+      "only": true
+    },
+    {
+      "id": "right",
+      "name": "Cabinet “It stays”",
+      "equipment": "place-cabinet",
+      "only": true
+    },
+    {
+      "id": "l-card",
+      "name": "Coins “Card: limit $2,000, owed $500”",
+      "equipment": "thing-coins"
+    },
+    {
+      "id": "l-late",
+      "name": "Calendar “Card: late in March 2026”",
+      "equipment": "thing-calendar"
+    },
+    {
+      "id": "l-car",
+      "name": "Car “Car loan: open, $3,000 owed”",
+      "equipment": "thing-car"
+    },
+    {
+      "id": "l-store",
+      "name": "Price tag “Store card: $350 owed”",
+      "equipment": "thing-price-tag"
+    },
+    {
+      "id": "l-old",
+      "name": "Phone “Phone bill: late in June 2017”",
+      "equipment": "thing-phone"
+    },
+    {
+      "id": "row",
+      "name": "Row “Steps”",
+      "equipment": "row"
+    },
+    {
+      "id": "write",
+      "name": "Card “Write to the bureau, with copies”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "find",
+      "name": "Card “Compare with my papers”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "result",
+      "name": "Card “Check the new report”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "wait",
+      "name": "Card “The bureau looks into it”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "used-stage",
+      "title": "How full?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-used",
+          "instruction": "Amir owes \\$500, and his limit is \\$2,000. Set the line “Used” to the percent that he uses.",
+          "action": "set",
+          "target": "used",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 25
+          },
+          "hint": "What part of 2,000 is 500?",
+          "feedback": "Divide 500 by 2,000, and write it as a percent.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "line-stage",
+      "title": "Line by line",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-card",
+          "instruction": "“Card: limit \\$2,000, owed \\$500”. Bring it to the magnifying glass, “Dispute”, if it is wrong or too old, or to the cabinet, “It stays”, if it is right.",
+          "action": "place",
+          "target": "l-card",
+          "to": "right",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look into his papers.",
+          "feedback": "His papers say the same."
+        },
+        {
+          "id": "put-late",
+          "instruction": "“Card: late in March 2026”. Bring it to the magnifying glass, “Dispute”, if it is wrong or too old, or to the cabinet, “It stays”, if it is right.",
+          "action": "place",
+          "target": "l-late",
+          "to": "right",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look into his papers.",
+          "feedback": "He really paid late, and it is less than seven years ago. It is true, so it stays."
+        },
+        {
+          "id": "put-car",
+          "instruction": "“Car loan: open, \\$3,000 owed”. Bring it to the magnifying glass, “Dispute”, if it is wrong or too old, or to the cabinet, “It stays”, if it is right.",
+          "action": "place",
+          "target": "l-car",
+          "to": "wrong",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look into his papers.",
+          "feedback": "He paid this loan off in May 2025."
+        },
+        {
+          "id": "put-store",
+          "instruction": "“Store card: \\$350 owed”. Bring it to the magnifying glass, “Dispute”, if it is wrong or too old, or to the cabinet, “It stays”, if it is right.",
+          "action": "place",
+          "target": "l-store",
+          "to": "wrong",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look into his papers.",
+          "feedback": "He never had a store card. It may be a mix-up, or a thief."
+        },
+        {
+          "id": "put-old",
+          "instruction": "“Phone bill: late in June 2017”. Bring it to the magnifying glass, “Dispute”, if it is wrong or too old, or to the cabinet, “It stays”, if it is right.",
+          "action": "place",
+          "target": "l-old",
+          "to": "wrong",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How long ago is it?",
+          "feedback": "More than seven years have passed. It may not be reported any more."
+        }
+      ]
+    },
+    {
+      "id": "order-stage",
+      "title": "In order",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-steps",
+          "instruction": "Lay the four step cards on the row, from the first step on the left to the last on the right. Then press Check.",
+          "action": "set",
+          "target": "row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "find-write-wait-result"
+          },
+          "hint": "What does he need before he can write?",
+          "feedback": "First he finds the mistake, and then he writes. The bureau needs time before there is a result.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 16,
+    "passScore": 0.7
+  },
+  "sources": ["dispute", "how-long"]
+}

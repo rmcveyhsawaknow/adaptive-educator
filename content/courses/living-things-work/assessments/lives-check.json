@@ -1,0 +1,360 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "lives-check",
+  "minutes": 14,
+  "title": "Show what you know about lives and places",
+  "summary": "Eleven questions about life cycles and habitats.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "life-cycles",
+      "title": "Life cycles",
+      "domains": ["science.life.life-cycles"],
+      "floor": 0.2
+    },
+    {
+      "id": "habitats",
+      "title": "Places to live",
+      "domains": ["science.life.habitats"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-mouse",
+      "type": "order",
+      "skills": ["science.life.life-cycles"],
+      "prompt": "Put the life of a mouse in order.",
+      "entries": [
+        {
+          "id": "m1",
+          "text": "It is born with no fur, and its eyes are closed."
+        },
+        {
+          "id": "m2",
+          "text": "It drinks milk and grows fur."
+        },
+        {
+          "id": "m3",
+          "text": "It has babies of its own."
+        },
+        {
+          "id": "m4",
+          "text": "It gets old and dies."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What can only a grown mouse do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The four parts are birth, growth, having young and death. Young mice are not ready to have babies.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-arrow",
+      "type": "choice",
+      "skills": ["science.life.life-cycles"],
+      "prompt": "In a picture of a life cycle, an arrow goes from the grown dragonfly back to the egg. What does it show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The grown dragonfly turns into an egg again.",
+          "feedback": "A grown animal does not get young again. What can it do?"
+        },
+        {
+          "id": "b",
+          "text": "It lays eggs, and new lives begin."
+        },
+        {
+          "id": "c",
+          "text": "The egg grows into a dragonfly.",
+          "feedback": "That is true. But this arrow goes the other way."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where do new eggs come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The circle closes, because grown animals have young.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-salmon",
+      "type": "choice",
+      "skills": ["science.life.life-cycles"],
+      "prompt": "Nets catch all the grown salmon before they get back to their home river. What will be missing in the river after that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "new eggs"
+        },
+        {
+          "id": "b",
+          "text": "young salmon that hatched last year",
+          "feedback": "They were in the river before. What can the grown salmon no longer do?"
+        },
+        {
+          "id": "c",
+          "text": "water plants",
+          "feedback": "Salmon do not make water plants."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Why do the grown salmon swim back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Grown salmon come back to lay eggs. If none gets there, the cycle breaks at that point.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-both",
+      "type": "choice",
+      "skills": ["science.life.life-cycles"],
+      "prompt": "A baby deer is born. It drinks milk and gets large. In the end, it gets old and dies. Which part of the life cycle of deer is missing in this story?",
+      "options": [
+        {
+          "id": "a",
+          "text": "birth",
+          "feedback": "The baby deer is born. That is in the story."
+        },
+        {
+          "id": "b",
+          "text": "growth",
+          "feedback": "It gets large. That is in the story."
+        },
+        {
+          "id": "c",
+          "text": "having young"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Name the four parts, and look for each one in the story.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The story tells about birth, growth and death. It leaves out that grown deer have young.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-two-lives",
+      "type": "choice",
+      "skills": ["science.life.life-cycles"],
+      "prompt": "Look at the two life cycles. How are they **different**?",
+      "image": {
+        "src": "media/two-lives.svg",
+        "alt": "Two life cycles. Pea plant: seed, seedling, plant with flowers, pods with seeds. Butterfly: egg, caterpillar, pupa, grown butterfly."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the butterfly has young.",
+          "feedback": "The pea plant makes seeds. New plants grow from them."
+        },
+        {
+          "id": "b",
+          "text": "Only the butterfly has a pupa stage."
+        },
+        {
+          "id": "c",
+          "text": "Only the pea plant grows.",
+          "feedback": "The caterpillar grows a lot, too."
+        }
+      ],
+      "answer": "b",
+      "explanation": "The stages have different names and shapes. But in both, a new life starts, grows and has young. In the end, it dies.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-plant-life",
+      "type": "order",
+      "skills": ["science.life.life-cycles"],
+      "prompt": "Put the life of a tomato plant in order. Start with the seed.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "A seed lies in damp soil."
+        },
+        {
+          "id": "b",
+          "text": "A tiny root and a stem come out."
+        },
+        {
+          "id": "c",
+          "text": "The plant blooms."
+        },
+        {
+          "id": "d",
+          "text": "Tomatoes with new seeds grow."
+        }
+      ],
+      "explanation": "After the flowers come the fruits, and the new seeds are inside them. Then the cycle can start again.",
+      "difficulty": -1.4
+    },
+    {
+      "id": "check-same-lives",
+      "type": "choice",
+      "skills": ["science.life.life-cycles"],
+      "prompt": "What is **the same** in the life cycles of an oak tree, a frog and a bear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each one starts from an egg in water.",
+          "feedback": "An oak starts from an acorn, and a bear is born on land."
+        },
+        {
+          "id": "b",
+          "text": "Each one takes just one year.",
+          "feedback": "An oak can live for hundreds of years."
+        },
+        {
+          "id": "c",
+          "text": "Each one starts, grows, can have young, and dies."
+        }
+      ],
+      "answer": "c",
+      "explanation": "The stages look very different. But every kind of living thing has these four parts in its life.",
+      "difficulty": -1.2
+    },
+    {
+      "id": "check-worms",
+      "type": "choice",
+      "skills": ["science.life.habitats"],
+      "prompt": "Earthworms need damp soil, and the sun dries them out. Where will you find the most earthworms?",
+      "options": [
+        {
+          "id": "a",
+          "text": "on a hot, dry beach with a lot of sand",
+          "feedback": "The sand is dry, and the sun is strong."
+        },
+        {
+          "id": "b",
+          "text": "under wet leaves in the shade"
+        },
+        {
+          "id": "c",
+          "text": "on a dry stone wall",
+          "feedback": "There is no damp soil."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare each place with what the worms need.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Under wet leaves it is damp, and the sun does not reach them. That fits what they need.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-flood",
+      "type": "choice",
+      "skills": ["science.life.habitats"],
+      "prompt": "Here is a test with made-up numbers. Water stands on a field for some time, up to your ankles. Someone counts how many of 20 plants of each kind are still alive. What does the evidence show?",
+      "image": {
+        "src": "media/wet-field.svg",
+        "alt": "Bars for plants that are still alive, out of 20 of each kind: rice 19, corn 6, beans 0."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Rice does well here, and corn does less well."
+        },
+        {
+          "id": "b",
+          "text": "All three kinds of plants do well in a wet field.",
+          "feedback": "Look at the beans."
+        },
+        {
+          "id": "c",
+          "text": "Corn does better than rice.",
+          "feedback": "Which bar is longer?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Compare the bars.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "19 of 20 rice plants are alive, 6 of 20 corn plants, and no beans.",
+      "difficulty": -1.2
+    },
+    {
+      "id": "check-frost",
+      "type": "choice",
+      "skills": ["science.life.habitats"],
+      "prompt": "A gardener plants a cactus from a hot desert on a high mountain. It dies in the first frost. What explains it best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mountain has fewer visitors.",
+          "feedback": "A cactus does not need visitors."
+        },
+        {
+          "id": "b",
+          "text": "The cactus did not try to get used to it.",
+          "feedback": "A plant cannot choose to change its body."
+        },
+        {
+          "id": "c",
+          "text": "The water in its stem froze."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is different on the mountain? What could that do to a stem full of water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A thick stem full of water fits a hot, dry place. In frost, the water turns to ice and harms the plant.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-claim",
+      "type": "choice",
+      "skills": ["science.life.habitats"],
+      "prompt": "Omar says: “Frogs do better in Pond A than in Pond B.” What is the best evidence for that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pond A is prettier.",
+          "feedback": "That does not tell you about frogs."
+        },
+        {
+          "id": "b",
+          "text": "He counts 40 frogs at A and 6 at B."
+        },
+        {
+          "id": "c",
+          "text": "He once saw a very large frog at Pond A.",
+          "feedback": "One frog does not let you compare the ponds."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What lets you compare the two ponds?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He counted at both ponds. So he can compare them.",
+      "difficulty": -0.8
+    }
+  ]
+}

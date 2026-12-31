@@ -3,7 +3,7 @@
   "id": "teens-check",
   "minutes": 9,
   "title": "Show what is in a teen number",
-  "summary": "Ten questions. In two of them, you do it with your hands.",
+  "summary": "Fourteen questions. In two of them, you do it with your hands.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -25,6 +25,12 @@
       "id": "write-numbers",
       "title": "Writing numbers",
       "domains": ["math.counting.write-numbers"],
+      "floor": 0.15
+    },
+    {
+      "id": "compare-groups",
+      "title": "Comparing groups",
+      "domains": ["math.counting.compare-groups"],
       "floor": 0.15
     }
   ],
@@ -216,6 +222,35 @@
       "difficulty": -4.3
     },
     {
+      "id": "b-ring-11",
+      "type": "choice",
+      "skills": ["math.counting.count-objects"],
+      "prompt": "Count the beads in the ring. How many are there?",
+      "image": {
+        "src": "media/ring-shells.svg",
+        "alt": "Beads in a ring: 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "10",
+          "feedback": "You missed one. Where did you start?"
+        },
+        {
+          "id": "b",
+          "text": "12",
+          "feedback": "You counted one bead two times. Keep a finger on the first one."
+        },
+        {
+          "id": "c",
+          "text": "11"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Keep a finger on the first bead. Stop just before you come back to it: 11.",
+      "difficulty": -3.8
+    },
+    {
       "id": "b-count-out",
       "type": "task",
       "skills": ["math.counting.count-objects"],
@@ -223,7 +258,7 @@
       "explanation": "Say one number for each duck. Stop when you say 13. The other ducks stay out.",
       "difficulty": -4.3,
       "points": 1,
-      "goal": "Put 13 ducks on the pond with 13.",
+      "goal": "Put 13 ducks on the pond with 13. Stop at the right number.",
       "materials": [
         {
           "id": "pond",
@@ -248,15 +283,17 @@
           "steps": [
             {
               "id": "t-ducks",
-              "instruction": "Put 13 ducks on the pond. Stop at the right number. Then look closely at the pond with 13.",
-              "action": "inspect",
-              "target": "pond",
+              "instruction": "Put 13 ducks on the pond. Stop at the right number.",
+              "action": "place",
+              "target": "duck",
               "check": {
                 "type": "equals",
-                "property": "pieces",
+                "property": "placed",
                 "value": 13
               },
-              "feedback": "The pond needs 13 ducks. Say one number for each duck, and stop at 13."
+              "feedback": "The pond needs 13 ducks. Say one number for each duck, and stop at 13.",
+              "to": "pond",
+              "stays": true
             }
           ]
         }
@@ -337,7 +374,7 @@
       "explanation": "The 1 in 15 is a ten. Five more go with it: $15 = 10 + 5$.",
       "difficulty": -3.8,
       "points": 1,
-      "goal": "Write 15 in the row with a ten and a plus.",
+      "goal": "Write 15 with a ten. Lay cards in the row in this order: first 15, then the equal sign, then 10, a plus and the rest. At the end, look closely at the row.",
       "materials": [
         {
           "id": "test-row",
@@ -391,12 +428,93 @@
                 "property": "order",
                 "value": "fifteen-equals-ten-plus-five"
               },
-              "feedback": "15 is ten and five more. So the row says 15, equals, 10, plus, 5."
+              "feedback": "15 is ten and five more. So the row says 15, equals, 10, plus, 5.",
+              "until": ["fifteen", "ten", "five", "one", "equals", "plus"],
+              "stays": true
             }
           ]
         }
       ],
       "hazards": []
+    },
+    {
+      "id": "b-hats-cups",
+      "type": "choice",
+      "skills": ["math.counting.compare-groups"],
+      "prompt": "Look at the hats and the cups. What is true?",
+      "image": {
+        "src": "media/b-hats-cups.svg",
+        "alt": "Hats on top: 1, 1, 1, 1, 1, 1, 1. Cups below: 1, 1, 1, 1, 1, 1, 1. The hats stand a bit wider apart."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "There are more hats.",
+          "feedback": "The hats just take more room. Count them."
+        },
+        {
+          "id": "b",
+          "text": "There are more cups.",
+          "feedback": "Count the cups, then the hats."
+        },
+        {
+          "id": "c",
+          "text": "There are as many hats as cups."
+        }
+      ],
+      "answer": "c",
+      "explanation": "There are 7 hats and 7 cups. It is the same number.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-7-and-9",
+      "type": "choice",
+      "skills": ["math.counting.compare-groups"],
+      "prompt": "Look at two numbers: 7 and 9. Which one is less?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "9",
+          "feedback": "When you count, you say 9 later. So it is more."
+        },
+        {
+          "id": "c",
+          "text": "Both are the same",
+          "feedback": "They are two numbers that are not the same."
+        }
+      ],
+      "answer": "a",
+      "explanation": "You say 7 before 9. So 7 is less.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-five-kids",
+      "type": "choice",
+      "skills": ["math.counting.compare-groups"],
+      "prompt": "There are 5 children and 5 chairs. Each child takes one chair. What is true now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One chair is left over",
+          "feedback": "Give each child one chair. Count along: 5 and 5."
+        },
+        {
+          "id": "b",
+          "text": "Each child has a chair, and none is left"
+        },
+        {
+          "id": "c",
+          "text": "One child has to stand",
+          "feedback": "There are as many chairs as children."
+        }
+      ],
+      "answer": "b",
+      "explanation": "5 and 5 is the same number. So nothing is left over.",
+      "difficulty": -3.8
     }
   ]
 }

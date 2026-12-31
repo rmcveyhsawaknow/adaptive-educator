@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-an-investment-pays",
+  "title": "What an investment pays",
+  "summary": "Work out a rate of return from price changes and yearly payments.",
+  "skills": ["social-studies.economics.investment-return-and-risk"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two sisters, \\$1,000 each",
+      "body": "Sara buys stock for \\$1,000. A year later it is worth \\$1,030, and she got \\$40 in cash. Lena buys a rare coin for \\$1,000. It is now worth \\$1,060. Who did better? (The numbers are made up.)"
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "You lend, or you own",
+      "body": "A **stock** is a small part of a company. If it earns well, it may pay you a **dividend**. A **bond** is a loan to a company or a government. It pays *interest*, and at the end you get your money back. A **mutual fund** owns many stocks or bonds, and you own a part of the fund. A house can pay *rent*.",
+      "sources": ["smart", "fund"]
+    },
+    {
+      "id": "flows",
+      "type": "image",
+      "title": "Where the money comes from",
+      "image": {
+        "src": "media/cash-flows.svg",
+        "alt": "Table. A stock: often a dividend each year, price moves a lot. A bond: interest, price moves a little. A house: rent, price moves. Gold or a coin: nothing."
+      },
+      "body": "Money can come in two ways: payments each year, and a change in price. A thing that pays nothing brings a gain only if somebody pays more for it later. If its price also jumps up and down, it is called **speculative**. Coins, gold and cryptocurrency belong here.",
+      "sources": ["smart", "crypto"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Who did better?",
+      "problem": "The **rate of return** counts both: (change in price + payments) ÷ price at the start.",
+      "work": [
+        "Sara: 1,030 − 1,000 = 30. With the dividend: 30 + 40 = \\$70.",
+        "70 ÷ 1,000 = 7%.",
+        "Lena: 60 ÷ 1,000 = 6%."
+      ],
+      "answer": "Sara did better, although her price rose less. Always count the payments."
+    },
+    {
+      "id": "try-return",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "return-year",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investment-return-and-risk"],
+        "prompt": "You buy a bond for \\$800. In a year, it pays \\$36 in interest, and its price falls to \\$780. What is the rate of return, in percent?",
+        "answer": 2,
+        "mistakes": [
+          {
+            "answer": 4.5,
+            "feedback": "The price fell. Count this, too."
+          },
+          {
+            "answer": 7,
+            "feedback": "The price went down, and not up."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Add the change in price and the interest. Then divide by 800.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−20 + 36 = 16, and 16 ÷ 800 = 0.02 = 2%.",
+        "difficulty": 2.3,
+        "unit": "percent"
+      },
+      "others": [
+        {
+          "id": "flow-names",
+          "type": "match",
+          "skills": ["social-studies.economics.investment-return-and-risk"],
+          "prompt": "Match each investment with the payment it can bring.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "a stock",
+              "right": "dividend"
+            },
+            {
+              "id": "b",
+              "left": "a bond",
+              "right": "interest"
+            },
+            {
+              "id": "c",
+              "left": "an apartment",
+              "right": "rent"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Do you own a part, lend money, or own a building?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Owners of stock may get a dividend, lenders get interest, and landlords get rent.",
+          "difficulty": 1.8,
+          "sources": ["smart"]
+        },
+        {
+          "id": "return-loss",
+          "type": "numeric",
+          "skills": ["social-studies.economics.investment-return-and-risk"],
+          "prompt": "Ravi buys 50 shares for \\$20 each. He gets \\$0.60 per share in dividends, and sells the shares after one year for \\$18.40 each. What is his rate of return, in percent? Use a minus sign for a loss.",
+          "answer": -5,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "He sold for less than he paid."
+            },
+            {
+              "answer": -8,
+              "feedback": "Count the dividends."
+            },
+            {
+              "answer": -11,
+              "feedback": "The dividends are money that comes in."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Do it for one share: change in price plus dividend.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "18.40 − 20 = −1.60. −1.60 + 0.60 = −1.00. −1 ÷ 20 = −5%.",
+          "difficulty": 2.75,
+          "unit": "percent"
+        }
+      ]
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Which paid the most?",
+      "item": {
+        "id": "compare-return",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investment-return-and-risk"],
+        "prompt": "Which rate of return is the best? A: \\$500 becomes \\$520, plus \\$15 paid. B: \\$2,000 becomes \\$2,000, plus \\$120 paid. C: \\$300 becomes \\$315, nothing paid. Write the rate of the best one, in percent.",
+        "answer": 7,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "Look at A again: 20 + 15."
+          },
+          {
+            "answer": 5,
+            "feedback": "Look at A and B, too."
+          },
+          {
+            "answer": 4,
+            "feedback": "Count the \\$15 that A paid."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Work out all three, with the payments.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A: 35 ÷ 500 = 7%. B: 120 ÷ 2,000 = 6%. C: 15 ÷ 300 = 5%.",
+        "difficulty": 2.3,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "try-speculate",
+      "type": "check",
+      "title": "Investment or bet?",
+      "item": {
+        "id": "speculative",
+        "type": "choice",
+        "skills": ["social-studies.economics.investment-return-and-risk"],
+        "prompt": "Why is a rare sneaker called a *speculative* investment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "t is made for sports and not for money.",
+            "feedback": "People buy it for money, too."
+          },
+          {
+            "id": "b",
+            "text": "ts price can only go down after you buy it.",
+            "feedback": "It can go up."
+          },
+          {
+            "id": "c",
+            "text": "t earns nothing until someone pays more."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does it pay you each year?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A company makes goods and earns money. A sneaker in a box earns nothing. All hope lies on the next buyer.",
+        "difficulty": 2.75,
+        "sources": ["smart"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “No free lunch”. Why did stocks pay more than bonds, year after year?"
+    }
+  ]
+}

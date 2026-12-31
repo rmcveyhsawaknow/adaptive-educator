@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "give-with-your-head-too",
+  "title": "Give with your head, too",
+  "summary": "Name why people give, choose causes, and check a charity before you give.",
+  "skills": ["social-studies.economics.check-before-you-sign"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“Just \\$50, for the children”",
+      "body": "The phone rings after a big storm. “Hundreds of children lost their homes. Can you give \\$50 right now? A gift card is easiest.” You want to help. What do you do?"
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Why give?",
+      "body": "People give money, things or time.\n\n- They value the work: food for hungry families, a shelter for cats, clean rivers.\n- Somebody once helped *them*.\n- Their faith or their family asks for it.\n- It feels good, and they meet people.\n- In some cases, it lowers their income tax.\n\nIn many cultures, giving has its own rules and days. And it is not only for people with money. Two hours of work or a warm coat count, too.",
+      "sources": ["wise-giving"]
+    },
+    {
+      "id": "try-give",
+      "type": "check",
+      "title": "Match the gift",
+      "item": {
+        "id": "gift-fit",
+        "type": "match",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Match each person with a gift that fits.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Eli has free Saturdays, but no money.",
+            "right": "help at the food bank"
+          },
+          {
+            "id": "b",
+            "left": "Jo has a closet of coats that are too small.",
+            "right": "give them to a shelter"
+          },
+          {
+            "id": "c",
+            "left": "Max works long hours and earns well.",
+            "right": "\\$20 a month to a clinic"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each person have to spare?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Time, things or money: groups need all three. Ask first what they need.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "why-donate",
+          "type": "choice",
+          "skills": ["social-studies.economics.check-before-you-sign"],
+          "prompt": "Which is a good reason to give to a group?",
+          "options": [
+            {
+              "id": "a",
+              "text": "he caller will not stop asking.",
+              "feedback": "This is pressure, and not a reason."
+            },
+            {
+              "id": "b",
+              "text": "ou value what it does."
+            },
+            {
+              "id": "c",
+              "text": "ts name sounds like a famous one.",
+              "feedback": "False groups use such names."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you want to happen with the money?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Start with a cause that you care about. Then look for a group that does it well.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "gift-share",
+          "type": "numeric",
+          "skills": ["social-studies.economics.check-before-you-sign"],
+          "prompt": "Group A spends 88% of gifts on its work, group B 55%. You give \\$60 to B. How many dollars more would have reached the work if you had given them to A?",
+          "answer": 19.8,
+          "mistakes": [
+            {
+              "answer": 33,
+              "feedback": "This is what reaches the work in B."
+            },
+            {
+              "answer": 52.8,
+              "feedback": "This is what reaches the work in A."
+            }
+          ],
+          "hints": [
+            {
+              "text": "33% of 60.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "88% − 55% = 33%, and 0.33 × 60 = 19.80. Some costs are needed, but a very low share is a reason to ask.",
+          "difficulty": 2.75,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "Six steps before you give",
+      "body": "1. Write down the *exact name*. False groups pick names that are close to real ones.\n2. Search for the name with “scam” or “complaint”.\n3. See if it is *registered* with your state, if your state asks for this.\n4. Look it up in the tax office’s list of groups with tax-free status. Most have to show their yearly report to anyone who asks.\n5. How much goes to the *work*, and how much to ads and callers?\n6. Pay by card or check, never by gift card, wire or cash. Keep the receipt.\n\nGive to a person’s online appeal only if you know the person.",
+      "sources": ["charity", "wise-giving", "open-books"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Back to the caller",
+      "problem": "You ask three questions: “What is the exact name? Where are you registered? Can I give on your site tomorrow?”",
+      "work": [
+        "The caller says “Children’s Storm Help”, and no state.",
+        "He says: “Tomorrow is too late.”",
+        "He wants a gift card."
+      ],
+      "answer": "Three warning signs. You hang up, and give \\$50 to a group that you looked up yourself."
+    },
+    {
+      "id": "try-check",
+      "type": "check",
+      "title": "Put it to the test",
+      "item": {
+        "id": "charity-signs",
+        "type": "multi",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Which are good signs? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "t sends you its yearly report."
+          },
+          {
+            "id": "b",
+            "text": "t thanks you for a gift that you never gave.",
+            "feedback": "This is a known trick."
+          },
+          {
+            "id": "c",
+            "text": "t takes your gift tomorrow as well."
+          },
+          {
+            "id": "d",
+            "text": "t asks for a wire.",
+            "feedback": "You can’t get this back."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Would a real group need to hurry you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Real groups have open books and patience.",
+        "difficulty": 2.3,
+        "sources": ["charity"]
+      }
+    },
+    {
+      "id": "try-list",
+      "type": "check",
+      "title": "Three groups",
+      "item": {
+        "id": "best-group",
+        "type": "choice",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "You want to help people learn to read. Which group do you choose?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Book Heroes”: great video, no report, wants gift cards",
+            "feedback": "You can’t check it."
+          },
+          {
+            "id": "b",
+            "text": "Readers First”: 30% to its work, 70% to callers",
+            "feedback": "Most of your gift pays for calls."
+          },
+          {
+            "id": "c",
+            "text": "Page One”: 82% to its work, report online"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can you check, and what reaches the work?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A group with open books and a high share for its work is the best start. You could also visit it, or give time.",
+        "difficulty": 2.75
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the lab: “Three cars, one choice”. You work out what each car really costs."
+    }
+  ]
+}

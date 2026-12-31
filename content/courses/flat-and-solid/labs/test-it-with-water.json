@@ -3,7 +3,7 @@
   "id": "test-it-with-water",
   "minutes": 8,
   "title": "Test it with water",
-  "summary": "Find the volume of a ball with a full can of water, and check it with your own numbers.",
+  "summary": "Find the volume of a ball with a full can of water, and compare it with a cone.",
   "place": {
     "bay": "desk"
   },
@@ -11,7 +11,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["math.geometry.round-solids"],
   "difficulty": 1.3,
-  "goal": "On its own stand, there is a model of a ball and a can. Inside, the can is 8 centimeters wide and 8 centimeters high. On the table is a number line. Use 3.14 for π, and do the tasks in order.\n\n1. Cut the can open.\n2. Go to the step in which the ball touches the can on every side.\n3. Find the water that takes up as much space as the ball.\n4. How many cubic centimeters does the full can hold? Round to a whole number, and show it on the number line.\n5. Go to the step that shows how much water the ball has left in the can.\n6. How many cubic centimeters are left? Round to a whole number, and show it on the number line.",
+  "goal": "On its own stand, there is a model of a ball, a can and a cone. Inside, the can is 8 centimeters wide and 8 centimeters high, and the cone is, too. On the table is a number line. Use 3.14 for π, and do the tasks in order.\n\n1. Cut the can open.\n2. Go to the step in which the ball touches the can on every side.\n3. Find the water that takes up as much space as the ball.\n4. How many cubic centimeters does the full can hold? Round to a whole number, and show it on the number line.\n5. Go to the step that shows how much water the ball has left in the can.\n6. How many cubic centimeters are left? Round to a whole number, and show it on the number line.\n7. Go to the step in which the water that was left is in the cone.\n8. The can holds as much as three full cones. How many cubic centimeters does the ball take up? Round to a whole number, and show it on the number line.",
   "materials": [
     {
       "id": "test",
@@ -121,6 +121,39 @@
           },
           "hint": "At which mark does the water stand? Which part of the can is that?",
           "feedback": "The marks divide the can into three equal parts. How many of them are still full?"
+        }
+      ]
+    },
+    {
+      "id": "into-cone",
+      "title": "Compare with the cone",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "go-cone",
+          "instruction": "Go to the step in which the water that was left is in the cone.",
+          "action": "set",
+          "target": "test",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "The can must be empty, and the cone full to the rim.",
+          "feedback": "Not this step. The cone must be full of water."
+        },
+        {
+          "id": "two-cones",
+          "instruction": "The can holds as much as three full cones. When the ball came out, one cone of water was left. How many cubic centimeters does the ball take up? Round to a whole number. Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 268
+          },
+          "hint": "How many cones of water did the ball push out?",
+          "feedback": "The ball pushed out two of the three cones. How much do two cones hold?"
         }
       ]
     }

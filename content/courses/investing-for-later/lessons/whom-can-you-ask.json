@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "whom-can-you-ask",
+  "title": "Whom can you ask?",
+  "summary": "Know who makes the rules for markets, and how to check an adviser.",
+  "skills": ["social-studies.economics.investor-protection"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“Trust me, I am a consultant”",
+      "body": "Mrs. Ortiz has inherited \\$60,000. A friendly man in a good suit offers help. His card says “Senior Wealth Consultant”. This title means nothing at all. What should she ask him?"
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "Referees of the market",
+      "body": "After the crash of 1929, Congress made two large laws. Companies that sell stock to the public must tell the truth about their business, their risks and their money, first when they start, and then again and again. The **Securities and Exchange Commission**, or SEC, makes sure that they do. It does not say if a stock is *good*. It makes sure that you can find out. States have their own offices for this.\n\n**Insider trading** is forbidden: if you know secret news from inside a firm, you may not use it to trade, and may not tip a friend. Otherwise nobody else would dare to play.",
+      "sources": ["act-1933", "act-1934", "insider"]
+    },
+    {
+      "id": "try-insider",
+      "type": "check",
+      "title": "Is it allowed?",
+      "item": {
+        "id": "insider-or-not",
+        "type": "match",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "Allowed, or insider trading? Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "A cleaner finds a secret plan for a sale of the firm, and buys its stock.",
+            "right": "insider trading"
+          },
+          {
+            "id": "b",
+            "left": "You read a report on the firm’s website, and buy its stock.",
+            "right": "allowed"
+          },
+          {
+            "id": "c",
+            "left": "A manager sells her stock and reports it, with no secret news.",
+            "right": "allowed if she follows the rules"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does the public know it, too?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What everybody can read is fair. A secret is not, no matter who uses it.",
+        "difficulty": 2.3,
+        "sources": ["insider"]
+      },
+      "others": [
+        {
+          "id": "sec-does",
+          "type": "choice",
+          "skills": ["social-studies.economics.investor-protection"],
+          "prompt": "What does the SEC do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "t tells people which stocks will rise next year.",
+              "feedback": "Nobody can."
+            },
+            {
+              "id": "b",
+              "text": "t pays you back when a stock falls.",
+              "feedback": "It does not."
+            },
+            {
+              "id": "c",
+              "text": "t makes firms tell the public the truth."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is it a coach or a referee?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a referee. It sets rules, checks reports, and takes cheaters to court.",
+          "difficulty": 1.8,
+          "sources": ["act-1933", "act-1934"]
+        },
+        {
+          "id": "insider-harm",
+          "type": "choice",
+          "skills": ["social-studies.economics.investor-protection"],
+          "prompt": "Whom does insider trading harm?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ll who trade without the secret"
+            },
+            {
+              "id": "b",
+              "text": "obody, because the price would have changed anyway",
+              "feedback": "The seller lost what the insider gained."
+            },
+            {
+              "id": "c",
+              "text": "nly the firm’s boss",
+              "feedback": "Other owners lose, too."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who sold the stock to the insider?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Someone sold too cheaply, because they did not know. If people think that the game is fixed, they stay away, and firms find no money.",
+          "difficulty": 2.75,
+          "sources": ["insider"]
+        }
+      ]
+    },
+    {
+      "id": "duty",
+      "type": "text",
+      "title": "What do they owe you?",
+      "body": "An *investment adviser* must be registered, and has a **fiduciary duty**: to act in *your* best interest, and to tell you about any conflict. A *broker* sells, and is often paid by commission. He has to follow rules, too, but he may earn more when you buy more.\n\nBoth should do their **due diligence**: look closely before they recommend something, and ask about your goals, income and risk.",
+      "sources": ["adviser", "fiduciary", "diligence", "feel-good"]
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "Check before you trust",
+      "body": "1. *License*: is the person registered? Look in BrokerCheck, a free tool of the industry’s own watchdog, or call your state’s securities office.\n2. *Record*: are there complaints or penalties?\n3. *Education and certificates*: a certified financial planner has studied, passed an exam and must follow rules. Some titles can be bought in a weekend.\n4. *Experience*: with people like you?\n5. *Cost*: by the hour, a percent each year, or a commission? Who else pays you?\n\nWhy hire someone at all? For time, knowledge, a calm head, or a hard case such as an inheritance.",
+      "sources": ["know", "feel-good"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What does advice cost?",
+      "problem": "Mrs. Ortiz compares for \\$60,000: 1% a year, or six hours for \\$200 each, once.",
+      "work": [
+        "1% of 60,000 = \\$600 each year. Ten years: about \\$6,000.",
+        "Six hours: 6 × 200 = \\$1,200, once."
+      ],
+      "answer": "For one clear plan, the hours are cheaper. If she wants someone to look after it for years, 1% may be fair. She should ask for less."
+    },
+    {
+      "id": "try-fee",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "adviser-cost",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "An adviser takes 0.8% a year of \\$45,000. Another one asks \\$150 an hour and needs 5 hours, once. How many dollars does the first one cost more over 4 years? Leave out any growth.",
+        "answer": 690,
+        "mistakes": [
+          {
+            "answer": 1440,
+            "feedback": "Take off the price of the second one."
+          },
+          {
+            "answer": 360,
+            "feedback": "This is one year of the first."
+          },
+          {
+            "answer": 2190,
+            "feedback": "Take the difference."
+          }
+        ],
+        "hints": [
+          {
+            "text": "0.8% of 45,000, for four years.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "360 × 4 = 1,440. 5 × 150 = 750. 1,440 − 750 = 690.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "The best question",
+      "item": {
+        "id": "best-question",
+        "type": "choice",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "Which question tells Mrs. Ortiz the most about the man in the suit?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do you have many happy customers?”",
+            "feedback": "He will say yes."
+          },
+          {
+            "id": "b",
+            "text": "How are you paid, and by whom?”"
+          },
+          {
+            "id": "c",
+            "text": "Do you invest your own money, too?”",
+            "feedback": "You can’t check the answer."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which answer shows whose side he is on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If he gets a commission from the fund that he praises, he has a conflict. And his registration she can check without him.",
+        "difficulty": 2.75,
+        "sources": ["feel-good", "know"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Too good to be true”. It paid 2% a month, until it did not."
+    }
+  ]
+}

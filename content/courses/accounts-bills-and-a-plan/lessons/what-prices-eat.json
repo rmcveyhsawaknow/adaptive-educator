@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-prices-eat",
+  "title": "What prices eat",
+  "summary": "See how inflation eats savings, and why an I bond does not lose to it.",
+  "skills": ["social-studies.economics.savings-plan"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "More money, fewer bikes",
+      "body": "Kira saved \\$1,000 for a bike. A year later she has \\$1,020. She goes to the shop and can’t buy the bike. What happened? (The numbers are made up.)"
+    },
+    {
+      "id": "real",
+      "type": "image",
+      "title": "Savings against prices",
+      "image": {
+        "src": "media/real.svg",
+        "alt": "Table. Savings and the same things both start at 1,000 dollars. A year later: savings 1,020 at 2 percent, things 1,050 at 5 percent. Missing: 30."
+      },
+      "body": "Her savings grew by 2%. Prices grew by 5%. The 2% on the paper is the **nominal** rate. What counts is the **real** rate: about 2% − 5% = −3%. Her money buys *less* than before. This is a loss of **purchasing power**."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "How much less?",
+      "problem": "What part of the old basket can she still buy?",
+      "work": ["1,020 ÷ 1,050 ≈ 0.97."],
+      "answer": "About 97% of it. Three things in each hundred are gone, although the number on the account went up."
+    },
+    {
+      "id": "try-real",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "real-loss",
+        "type": "numeric",
+        "skills": ["social-studies.economics.savings-plan"],
+        "prompt": "Jon has \\$2,000 at 1%. Prices rise by 4%. How many dollars are missing after a year to buy what \\$2,000 bought before?",
+        "answer": 60,
+        "mistakes": [
+          {
+            "answer": 80,
+            "feedback": "Count the interest, too."
+          },
+          {
+            "answer": 20,
+            "feedback": "This is his interest."
+          },
+          {
+            "answer": 100,
+            "feedback": "Take the difference, and not the sum."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the basket cost now? What does he have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The basket costs 2,080. He has 2,020. 2,080 − 2,020 = 60.",
+        "difficulty": 2.0,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "real-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.savings-plan"],
+          "prompt": "Savings pay 3%. Prices rise by 3%. What can you buy with the money after a year?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ess than before, because prices went up",
+              "feedback": "Your savings went up as well."
+            },
+            {
+              "id": "b",
+              "text": "s much as before"
+            },
+            {
+              "id": "c",
+              "text": "ore than before, because there is interest",
+              "feedback": "The prices took it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare the two percents.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both grew alike, so the real rate is zero.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "real-years",
+          "type": "numeric",
+          "skills": ["social-studies.economics.savings-plan"],
+          "prompt": "\\$5,000 lie in a drawer for 2 years. Prices rise by 6% each year. How many dollars would you need after 2 years to buy the same? Give whole dollars.",
+          "answer": 5618,
+          "mistakes": [
+            {
+              "answer": 5600,
+              "feedback": "The second 6% are taken from 5,300."
+            },
+            {
+              "answer": 5300,
+              "feedback": "This is after one year."
+            }
+          ],
+          "hints": [
+            {
+              "text": "5,000 × 1.06 × 1.06.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5,000 × 1.06 = 5,300, and 5,300 × 1.06 = 5,618. The drawer still holds 5,000.",
+          "difficulty": 2.45,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "follow",
+      "type": "text",
+      "title": "Why rates go up with prices",
+      "body": "When inflation is high, savers want more, or they would spend the money now. Lenders ask for more, too. And the central bank raises its rates to slow prices down. So nominal rates are often high when inflation is high. That does not make savers richer: 6% interest with 7% inflation is worse than 2% with 1%."
+    },
+    {
+      "id": "try-better",
+      "type": "check",
+      "title": "Which year was better?",
+      "item": {
+        "id": "better-year",
+        "type": "choice",
+        "skills": ["social-studies.economics.savings-plan"],
+        "prompt": "In which year did a saver gain the most purchasing power?",
+        "options": [
+          {
+            "id": "a",
+            "text": "nterest 8%, inflation 9%",
+            "feedback": "8 − 9 = −1."
+          },
+          {
+            "id": "b",
+            "text": "nterest 3%, inflation 1%"
+          },
+          {
+            "id": "c",
+            "text": "nterest 5%, inflation 4%",
+            "feedback": "5 − 4 = 1."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Take inflation off the interest.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 − 1 = 2 is the largest real rate. The highest number on the paper was the worst year.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "ibond",
+      "type": "text",
+      "title": "A bond that follows prices",
+      "body": "The US government sells **Series I savings bonds**. Their rate has two parts. One is fixed for the life of the bond. The other follows inflation, and changes every six months. So when prices rise faster, the bond pays more.\n\nThe catch: you can’t cash it in the first 12 months. If you cash it before five years, you lose the interest of the last three months.",
+      "sources": ["ibond", "ibond-year", "ibond-early"]
+    },
+    {
+      "id": "try-ibond",
+      "type": "check",
+      "title": "Would it fit?",
+      "item": {
+        "id": "ibond-fit",
+        "type": "choice",
+        "skills": ["social-studies.economics.savings-plan"],
+        "prompt": "For which money is an I bond a *poor* choice?",
+        "options": [
+          {
+            "id": "a",
+            "text": "oney for a car repair that may come next month"
+          },
+          {
+            "id": "b",
+            "text": "oney for a course in four years",
+            "feedback": "It can be cashed after a year, with a small loss."
+          },
+          {
+            "id": "c",
+            "text": "oney that a careful person wants to keep safe from inflation for ten years",
+            "feedback": "This is what it is made for."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens in the first 12 months?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In the first year, you can’t get at the money at all.",
+        "difficulty": 2.45,
+        "sources": ["ibond-year"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Why saving is hard”. Your own head is part of the problem."
+    }
+  ]
+}

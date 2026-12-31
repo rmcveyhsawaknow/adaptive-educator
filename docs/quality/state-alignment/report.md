@@ -5,10 +5,10 @@ Written on 2026-12-31 for the 50 states and Washington, D.C. ([#356](https://git
 ## In short
 
 - **Evaluated:** 203 courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. 203 of them are published.
-- **Mistakes:** 14 courses have a mistake that has to be fixed before the next release. In 39 at least one statement, answer or lab is still wrong. Most of these are in a lab.
+- **Mistakes:** 13 courses have a mistake that has to be fixed before the next release. In 39 at least one statement, answer or lab is still wrong. Most of these are in a lab.
 - **Checks:** In 201 courses the final check shows who has learned each skill. In 2 it does not: somebody could pass without one skill, or fail although they have it.
-- **Standards:** Of 1707 standards and parts that the courses name, 1079 are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
-- **States:** In the middle state the published courses cover 56 percent of the codes for Math in full, 2 percent with a helper and 31 percent in part; 33 percent of the codes for English in full, 12 percent with a helper and 23 percent in part; 42 percent of the codes for Science in full and 52 percent in part; 5 percent of the codes for Social studies in full and 47 percent in part. A code that is covered in part still needs other teaching.
+- **Standards:** Of 1707 standards and parts that the courses name, 1126 are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
+- **States:** In the middle state the published courses cover 62 percent of the codes for Math in full, 2 percent with a helper and 25 percent in part; 27 percent of the codes for English in full, 9 percent with a helper and 22 percent in part; 42 percent of the codes for Science in full and 52 percent in part; 5 percent of the codes for Social studies in full and 47 percent in part. A code that is covered in part still needs other teaching.
 - **What is left:** [One page](gaps.md) lists every standard of every state that is not covered in full yet, and why.
 - **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
 
@@ -25,128 +25,130 @@ Washington, D.C. counts as a state here.
 | Group                             | Courses | Published | A mistake stops release | Something is wrong | Check with a gap | Codes in full |
 | --------------------------------- | ------- | --------- | ----------------------- | ------------------ | ---------------- | ------------- |
 | [Kindergarten to grade 2](k-2.md) | 26      | 26        | 7                       | 11                 | 1                | 162 of 267    |
-| [Grades 3 to 5](3-5.md)           | 44      | 44        | 3                       | 8                  | 1                | 359 of 500    |
-| [Grades 6 to 8](6-8.md)           | 52      | 52        | 2                       | 6                  | 0                | 324 of 494    |
+| [Grades 3 to 5](3-5.md)           | 44      | 44        | 4                       | 8                  | 1                | 381 of 500    |
+| [Grades 6 to 8](6-8.md)           | 52      | 52        | 0                       | 6                  | 0                | 349 of 494    |
 | [Grades 9 to 12](9-12.md)         | 50      | 50        | 2                       | 9                  | 0                | 224 of 403    |
 | [Trades](trades.md)               | 31      | 31        | 0                       | 5                  | 0                | 10 of 43      |
 
 The pages of the groups say what was found and which issues hold the work. For the trades, most states have no academic test, so 41 career programs of four states were compared instead.
 
+These courses were changed after their result, so they are not counted for any state: `cut-and-choose-metals`, `every-word-has-a-job`, `facts-from-texts`, `find-out-and-write`, `inside-a-story`, `listen-ask-answer`, `look-closer-at-stories`, `read-with-ease`, `wire-a-light`.
+
 ## Every state
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. All grades together. **Do not rank states by these numbers.** States cut their standards into pieces of different size, and some list every elective.
 
-### With all 205 evaluated courses
+### With all 196 evaluated courses
 
-| State                                | Math                                    | English                                    | Science          | Social studies                        |
-| ------------------------------------ | --------------------------------------- | ------------------------------------------ | ---------------- | ------------------------------------- |
-| [Alabama](states/al.md)              | 433 + 347 of 928, and 11 with a helper  | 205 + 452 of 944, and 53 with a helper     | 67 + 233 of 398  | 13 + 296 of 1009                      |
-| [Alaska](states/ak.md)               | 308 + 177 of 545, and 10 with a helper  | 339 + 226 of 987, and 106 with a helper    | 93 + 111 of 208  | 145 + 542 of 991                      |
-| [Arizona](states/az.md)              | 337 + 193 of 612, and 9 with a helper   | 364 + 202 of 959, and 125 with a helper    | Not compared     | 113 + 216 of 427                      |
-| [Arkansas](states/ar.md)             | 256 + 287 of 655, and 6 with a helper   | 326 + 383 of 1037, and 68 with a helper    | 156 + 219 of 406 | 59 + 297 of 655                       |
-| [California](states/ca.md)           | 324 + 158 of 558, and 10 with a helper  | 363 + 191 of 1025, and 120 with a helper   | 96 + 108 of 208  | 6 + 173 of 501                        |
-| [Colorado](states/co.md)             | 323 + 144 of 510, and 10 with a helper  | 385 + 293 of 1187, and 170 with a helper   | 139 + 233 of 383 | 8 + 62 of 90                          |
-| [Connecticut](states/ct.md)          | 323 + 143 of 510, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 99 + 311 of 511                       |
-| [Delaware](states/de.md)             | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 8 + 56 of 85                          |
-| [District of Columbia](states/dc.md) | 329 + 149 of 589, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 17 + 268 of 798                       |
-| [Florida](states/fl.md)              | 176 + 299 of 635, and 7 with a helper   | 54 + 152 of 329, and 37 with a helper      | 22 + 207 of 498  | 26 + 341 of 1432                      |
-| [Georgia](states/ga.md)              | 267 + 351 of 1367, and 8 with a helper  | 218 + 974 of 2120, and 88 with a helper    | 41 + 305 of 598  | 34 + 292 of 1211                      |
-| [Hawaii](states/hi.md)               | 324 + 142 of 509, and 10 with a helper  | 449 + 233 of 1178, and 128 with a helper   | 96 + 108 of 208  | 28 + 162 of 289                       |
-| [Idaho](states/id.md)                | 365 + 175 of 654, and 12 with a helper  | 234 + 186 of 648, and 38 with a helper     | 86 + 107 of 198  | 27 + 133 of 434                       |
-| [Illinois](states/il.md)             | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 987, and 121 with a helper    | 196 + 391 of 754 | 58 + 144 of 265                       |
-| [Indiana](states/in.md)              | 144 + 253 of 522, and 3 with a helper   | 80 + 126 of 320, and 43 with a helper      | 104 + 146 of 337 | 52 + 297 of 1065                      |
-| [Iowa](states/ia.md)                 | 346 + 182 of 612, and 10 with a helper  | 354 + 201 of 1030, and 116 with a helper   | 102 + 122 of 228 | 23 + 258 of 489                       |
-| [Kansas](states/ks.md)               | 307 + 170 of 527, and 11 with a helper  | 400 + 201 of 1062, and 118 with a helper   | 96 + 108 of 208  | 41 + 139 of 325                       |
-| [Kentucky](states/ky.md)             | 388 + 217 of 722, and 17 with a helper  | 295 + 228 of 847, and 117 with a helper    | 96 + 108 of 208  | 40 + 287 of 454                       |
-| [Louisiana](states/la.md)            | 337 + 141 of 501, and 10 with a helper  | 368 + 177 of 988, and 120 with a helper    | 88 + 112 of 208  | 21 + 173 of 268                       |
-| [Maine](states/me.md)                | 325 + 147 of 515, and 10 with a helper  | 230 + 109 of 500, and 57 with a helper     | 96 + 108 of 208  | 3 + 37 of 164                         |
-| [Maryland](states/md.md)             | 360 + 251 of 661, and 8 with a helper   | 1135 + 1318 of 3912, and 411 with a helper | 195 + 383 of 755 | 22 + 359 of 737                       |
-| [Massachusetts](states/ma.md)        | 554 + 310 of 1001, and 16 with a helper | 330 + 223 of 1044, and 116 with a helper   | 56 + 142 of 238  | 69 + 380 of 962, and 52 with a helper |
-| [Michigan](states/mi.md)             | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 115 of 215  | 25 + 295 of 542                       |
-| [Minnesota](states/mn.md)            | 118 + 193 of 373, and 1 with a helper   | 90 + 364 of 812, and 40 with a helper      | 70 + 117 of 213  | 9 + 193 of 398                        |
-| [Mississippi](states/ms.md)          | 359 + 210 of 682, and 11 with a helper  | 428 + 286 of 1333, and 121 with a helper   | 61 + 398 of 896  | 26 + 325 of 1169                      |
-| [Missouri](states/mo.md)             | 324 + 215 of 567, and 8 with a helper   | 255 + 364 of 1033, and 121 with a helper   | 85 + 122 of 214  | 31 + 253 of 645, and 1 with a helper  |
-| [Montana](states/mt.md)              | 226 + 185 of 445, and 8 with a helper   | 323 + 226 of 989, and 113 with a helper    | 81 + 100 of 185  | 33 + 82 of 174                        |
-| [Nebraska](states/ne.md)             | 181 + 270 of 500, and 6 with a helper   | 195 + 282 of 851, and 131 with a helper    | 114 + 230 of 402 | 44 + 325 of 542                       |
-| [Nevada](states/nv.md)               | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 38 + 233 of 425                       |
-| [New Hampshire](states/nh.md)        | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 13 + 141 of 328                       |
-| [New Jersey](states/nj.md)           | 323 + 150 of 528, and 10 with a helper  | 274 + 314 of 886, and 122 with a helper    | 96 + 108 of 208  | 24 + 336 of 529                       |
-| [New Mexico](states/nm.md)           | 323 + 143 of 509, and 10 with a helper  | 369 + 207 of 1064, and 121 with a helper   | 96 + 109 of 213  | 64 + 393 of 789                       |
-| [New York](states/ny.md)             | 325 + 186 of 556, and 6 with a helper   | 188 + 197 of 677, and 101 with a helper    | 97 + 110 of 221  | 26 + 240 of 586                       |
-| [North Carolina](states/nc.md)       | 413 + 334 of 956, and 14 with a helper  | 267 + 148 of 728, and 127 with a helper    | 45 + 263 of 386  | 18 + 179 of 401                       |
-| [North Dakota](states/nd.md)         | 197 + 187 of 447, and 7 with a helper   | 143 + 282 of 637, and 73 with a helper     | 90 + 108 of 202  | 7 + 64 of 199                         |
-| [Ohio](states/oh.md)                 | 343 + 188 of 577, and 10 with a helper  | 376 + 165 of 930, and 122 with a helper    | 16 + 101 of 189  | 14 + 93 of 164                        |
-| [Oklahoma](states/ok.md)             | 161 + 381 of 625, and 8 with a helper   | 131 + 359 of 729, and 37 with a helper     | 120 + 219 of 501 | 11 + 225 of 516                       |
-| [Oregon](states/or.md)               | 159 + 108 of 284, and 8 with a helper   | 359 + 203 of 1023, and 130 with a helper   | 98 + 118 of 220  | 16 + 167 of 331                       |
-| [Pennsylvania](states/pa.md)         | 66 + 75 of 151, and 7 with a helper     | 147 + 163 of 602, and 104 with a helper    | 109 + 149 of 427 | 72 + 366 of 1125                      |
-| [Rhode Island](states/ri.md)         | 326 + 155 of 529, and 10 with a helper  | 326 + 224 of 1059, and 119 with a helper   | 96 + 108 of 208  | 1 + 178 of 327                        |
-| [South Carolina](states/sc.md)       | 160 + 262 of 645, and 6 with a helper   | 207 + 572 of 1382, and 148 with a helper   | 169 + 453 of 808 | 3 + 188 of 367                        |
-| [South Dakota](states/sd.md)         | 352 + 177 of 580, and 10 with a helper  | 369 + 322 of 1263, and 146 with a helper   | 90 + 110 of 204  | 6 + 285 of 1369                       |
-| [Tennessee](states/tn.md)            | 375 + 233 of 666, and 8 with a helper   | 312 + 210 of 914, and 127 with a helper    | 61 + 301 of 613  | 10 + 177 of 1030                      |
-| [Texas](states/tx.md)                | 310 + 417 of 1081, and 10 with a helper | 206 + 740 of 1689, and 49 with a helper    | 32 + 425 of 1096 | 48 + 448 of 1528, and 2 with a helper |
-| [Utah](states/ut.md)                 | 342 + 191 of 679, and 12 with a helper  | 89 + 196 of 456, and 56 with a helper      | 86 + 202 of 378  | 11 + 206 of 316                       |
-| [Vermont](states/vt.md)              | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 130 + 135 of 300                      |
-| [Virginia](states/va.md)             | 284 + 775 of 1654, and 5 with a helper  | 172 + 505 of 1082, and 76 with a helper    | 47 + 265 of 716  | 19 + 317 of 867                       |
-| [Washington](states/wa.md)           | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 103 + 292 of 539                      |
-| [West Virginia](states/wv.md)        | 312 + 273 of 724, and 10 with a helper  | 384 + 321 of 1281, and 123 with a helper   | 82 + 187 of 365  | 6 + 187 of 482                        |
-| [Wisconsin](states/wi.md)            | 228 + 123 of 384, and 10 with a helper  | 197 + 198 of 668, and 74 with a helper     | 26 + 155 of 337  | 30 + 158 of 254                       |
-| [Wyoming](states/wy.md)              | 243 + 99 of 358, and 10 with a helper   | 369 + 172 of 988, and 121 with a helper    | 30 + 56 of 87    | 6 + 65 of 125                         |
+| State                                | Math                                    | English                                   | Science          | Social studies                        |
+| ------------------------------------ | --------------------------------------- | ----------------------------------------- | ---------------- | ------------------------------------- |
+| [Alabama](states/al.md)              | 489 + 291 of 928, and 11 with a helper  | 143 + 416 of 944, and 44 with a helper    | 67 + 233 of 398  | 13 + 295 of 1009                      |
+| [Alaska](states/ak.md)               | 339 + 146 of 545, and 10 with a helper  | 273 + 203 of 987, and 72 with a helper    | 93 + 111 of 208  | 146 + 541 of 991                      |
+| [Arizona](states/az.md)              | 375 + 155 of 612, and 9 with a helper   | 273 + 195 of 959, and 93 with a helper    | Not compared     | 114 + 215 of 427                      |
+| [Arkansas](states/ar.md)             | 287 + 256 of 655, and 6 with a helper   | 254 + 379 of 1037, and 53 with a helper   | 156 + 219 of 406 | 60 + 296 of 655                       |
+| [California](states/ca.md)           | 359 + 123 of 558, and 10 with a helper  | 289 + 175 of 1025, and 83 with a helper   | 96 + 108 of 208  | 6 + 173 of 501                        |
+| [Colorado](states/co.md)             | 358 + 109 of 510, and 10 with a helper  | 297 + 262 of 1187, and 127 with a helper  | 139 + 233 of 383 | 8 + 62 of 90                          |
+| [Connecticut](states/ct.md)          | 358 + 108 of 510, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 101 + 309 of 511                      |
+| [Delaware](states/de.md)             | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 8 + 56 of 85                          |
+| [District of Columbia](states/dc.md) | 364 + 114 of 589, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 16 + 269 of 798                       |
+| [Florida](states/fl.md)              | 199 + 276 of 635, and 7 with a helper   | 49 + 137 of 329, and 31 with a helper     | 22 + 207 of 498  | 27 + 340 of 1432                      |
+| [Georgia](states/ga.md)              | 304 + 315 of 1367, and 8 with a helper  | 163 + 898 of 2120, and 83 with a helper   | 41 + 305 of 598  | 35 + 291 of 1211                      |
+| [Hawaii](states/hi.md)               | 359 + 107 of 509, and 10 with a helper  | 363 + 210 of 1178, and 88 with a helper   | 96 + 108 of 208  | 26 + 164 of 289                       |
+| [Idaho](states/id.md)                | 407 + 133 of 654, and 12 with a helper  | 184 + 178 of 648, and 28 with a helper    | 86 + 107 of 198  | 27 + 133 of 434                       |
+| [Illinois](states/il.md)             | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 987, and 84 with a helper    | 196 + 389 of 754 | 61 + 141 of 265                       |
+| [Indiana](states/in.md)              | 171 + 226 of 522, and 3 with a helper   | 61 + 120 of 320, and 28 with a helper     | 104 + 146 of 337 | 52 + 297 of 1065                      |
+| [Iowa](states/ia.md)                 | 383 + 145 of 612, and 10 with a helper  | 286 + 184 of 1030, and 84 with a helper   | 102 + 122 of 228 | 24 + 257 of 489                       |
+| [Kansas](states/ks.md)               | 344 + 134 of 527, and 11 with a helper  | 325 + 191 of 1062, and 80 with a helper   | 96 + 108 of 208  | 41 + 139 of 325                       |
+| [Kentucky](states/ky.md)             | 433 + 172 of 722, and 17 with a helper  | 240 + 216 of 847, and 102 with a helper   | 96 + 108 of 208  | 43 + 284 of 454                       |
+| [Louisiana](states/la.md)            | 371 + 107 of 501, and 10 with a helper  | 294 + 164 of 988, and 83 with a helper    | 88 + 112 of 208  | 21 + 173 of 268                       |
+| [Maine](states/me.md)                | 360 + 112 of 515, and 10 with a helper  | 162 + 108 of 500, and 29 with a helper    | 96 + 108 of 208  | 3 + 37 of 164                         |
+| [Maryland](states/md.md)             | 408 + 203 of 661, and 8 with a helper   | 907 + 1179 of 3912, and 255 with a helper | 195 + 380 of 755 | 22 + 359 of 737                       |
+| [Massachusetts](states/ma.md)        | 589 + 275 of 1001, and 16 with a helper | 263 + 205 of 1044, and 82 with a helper   | 56 + 142 of 238  | 61 + 344 of 962, and 24 with a helper |
+| [Michigan](states/mi.md)             | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 115 of 215  | 27 + 292 of 542                       |
+| [Minnesota](states/mn.md)            | 128 + 183 of 373, and 1 with a helper   | 75 + 314 of 812, and 34 with a helper     | 70 + 117 of 213  | 10 + 192 of 398                       |
+| [Mississippi](states/ms.md)          | 399 + 170 of 682, and 11 with a helper  | 354 + 273 of 1333, and 85 with a helper   | 61 + 398 of 896  | 26 + 325 of 1169                      |
+| [Missouri](states/mo.md)             | 376 + 163 of 567, and 8 with a helper   | 176 + 294 of 1033, and 97 with a helper   | 85 + 122 of 214  | 33 + 251 of 645                       |
+| [Montana](states/mt.md)              | 259 + 152 of 445, and 8 with a helper   | 256 + 203 of 989, and 80 with a helper    | 81 + 100 of 185  | 33 + 82 of 174                        |
+| [Nebraska](states/ne.md)             | 221 + 230 of 500, and 6 with a helper   | 165 + 248 of 851, and 98 with a helper    | 114 + 230 of 402 | 46 + 321 of 542                       |
+| [Nevada](states/nv.md)               | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 39 + 232 of 425                       |
+| [New Hampshire](states/nh.md)        | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 13 + 141 of 328                       |
+| [New Jersey](states/nj.md)           | 359 + 114 of 528, and 10 with a helper  | 204 + 292 of 886, and 82 with a helper    | 96 + 108 of 208  | 25 + 335 of 529                       |
+| [New Mexico](states/nm.md)           | 358 + 108 of 509, and 10 with a helper  | 294 + 187 of 1064, and 84 with a helper   | 96 + 109 of 213  | 64 + 393 of 789                       |
+| [New York](states/ny.md)             | 362 + 148 of 556, and 7 with a helper   | 154 + 188 of 677, and 78 with a helper    | 97 + 110 of 221  | 26 + 240 of 586                       |
+| [North Carolina](states/nc.md)       | 472 + 275 of 956, and 14 with a helper  | 219 + 132 of 728, and 89 with a helper    | 45 + 263 of 386  | 19 + 178 of 401                       |
+| [North Dakota](states/nd.md)         | 221 + 161 of 447, and 9 with a helper   | 114 + 254 of 637, and 63 with a helper    | 90 + 108 of 202  | 7 + 64 of 199                         |
+| [Ohio](states/oh.md)                 | 377 + 154 of 577, and 10 with a helper  | 299 + 151 of 930, and 85 with a helper    | 16 + 101 of 189  | 14 + 93 of 164                        |
+| [Oklahoma](states/ok.md)             | 194 + 348 of 625, and 8 with a helper   | 107 + 319 of 729, and 28 with a helper    | 120 + 217 of 501 | 11 + 225 of 516                       |
+| [Oregon](states/or.md)               | 189 + 78 of 284, and 8 with a helper    | 290 + 186 of 1023, and 100 with a helper  | 98 + 118 of 220  | 18 + 165 of 331                       |
+| [Pennsylvania](states/pa.md)         | 86 + 55 of 151, and 7 with a helper     | 113 + 156 of 602, and 79 with a helper    | 109 + 149 of 427 | 75 + 362 of 1125                      |
+| [Rhode Island](states/ri.md)         | 361 + 120 of 529, and 10 with a helper  | 261 + 205 of 1059, and 83 with a helper   | 96 + 108 of 208  | 1 + 178 of 327                        |
+| [South Carolina](states/sc.md)       | 187 + 235 of 645, and 7 with a helper   | 168 + 514 of 1382, and 121 with a helper  | 169 + 452 of 808 | 3 + 188 of 367                        |
+| [South Dakota](states/sd.md)         | 386 + 143 of 580, and 10 with a helper  | 296 + 308 of 1263, and 106 with a helper  | 90 + 110 of 204  | 6 + 282 of 1369                       |
+| [Tennessee](states/tn.md)            | 414 + 194 of 666, and 8 with a helper   | 243 + 201 of 914, and 100 with a helper   | 61 + 301 of 613  | 10 + 177 of 1030                      |
+| [Texas](states/tx.md)                | 334 + 391 of 1081, and 12 with a helper | 168 + 697 of 1689, and 46 with a helper   | 32 + 421 of 1096 | 48 + 443 of 1528                      |
+| [Utah](states/ut.md)                 | 379 + 154 of 679, and 12 with a helper  | 67 + 188 of 456, and 38 with a helper     | 86 + 202 of 378  | 11 + 205 of 316                       |
+| [Vermont](states/vt.md)              | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 131 + 134 of 300                      |
+| [Virginia](states/va.md)             | 322 + 732 of 1654, and 10 with a helper | 144 + 449 of 1082, and 48 with a helper   | 47 + 264 of 716  | 19 + 316 of 867                       |
+| [Washington](states/wa.md)           | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 104 + 289 of 539                      |
+| [West Virginia](states/wv.md)        | 338 + 247 of 724, and 10 with a helper  | 310 + 310 of 1281, and 86 with a helper   | 82 + 187 of 365  | 6 + 186 of 482                        |
+| [Wisconsin](states/wi.md)            | 257 + 94 of 384, and 10 with a helper   | 143 + 200 of 668, and 51 with a helper    | 26 + 155 of 337  | 32 + 156 of 254                       |
+| [Wyoming](states/wy.md)              | 269 + 73 of 358, and 10 with a helper   | 294 + 160 of 988, and 84 with a helper    | 30 + 56 of 87    | 6 + 65 of 125                         |
 
-### Today, with the 205 published courses
+### Today, with the 196 published courses
 
-| State                                | Math                                    | English                                    | Science          | Social studies                        |
-| ------------------------------------ | --------------------------------------- | ------------------------------------------ | ---------------- | ------------------------------------- |
-| [Alabama](states/al.md)              | 433 + 347 of 928, and 11 with a helper  | 205 + 452 of 944, and 53 with a helper     | 67 + 233 of 398  | 13 + 296 of 1009                      |
-| [Alaska](states/ak.md)               | 308 + 177 of 545, and 10 with a helper  | 339 + 226 of 987, and 106 with a helper    | 93 + 111 of 208  | 145 + 542 of 991                      |
-| [Arizona](states/az.md)              | 337 + 193 of 612, and 9 with a helper   | 364 + 202 of 959, and 125 with a helper    | Not compared     | 113 + 216 of 427                      |
-| [Arkansas](states/ar.md)             | 256 + 287 of 655, and 6 with a helper   | 326 + 383 of 1037, and 68 with a helper    | 156 + 219 of 406 | 59 + 297 of 655                       |
-| [California](states/ca.md)           | 324 + 158 of 558, and 10 with a helper  | 363 + 191 of 1025, and 120 with a helper   | 96 + 108 of 208  | 6 + 173 of 501                        |
-| [Colorado](states/co.md)             | 323 + 144 of 510, and 10 with a helper  | 385 + 293 of 1187, and 170 with a helper   | 139 + 233 of 383 | 8 + 62 of 90                          |
-| [Connecticut](states/ct.md)          | 323 + 143 of 510, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 99 + 311 of 511                       |
-| [Delaware](states/de.md)             | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 8 + 56 of 85                          |
-| [District of Columbia](states/dc.md) | 329 + 149 of 589, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 17 + 268 of 798                       |
-| [Florida](states/fl.md)              | 176 + 299 of 635, and 7 with a helper   | 54 + 152 of 329, and 37 with a helper      | 22 + 207 of 498  | 26 + 341 of 1432                      |
-| [Georgia](states/ga.md)              | 267 + 351 of 1367, and 8 with a helper  | 218 + 974 of 2120, and 88 with a helper    | 41 + 305 of 598  | 34 + 292 of 1211                      |
-| [Hawaii](states/hi.md)               | 324 + 142 of 509, and 10 with a helper  | 449 + 233 of 1178, and 128 with a helper   | 96 + 108 of 208  | 28 + 162 of 289                       |
-| [Idaho](states/id.md)                | 365 + 175 of 654, and 12 with a helper  | 234 + 186 of 648, and 38 with a helper     | 86 + 107 of 198  | 27 + 133 of 434                       |
-| [Illinois](states/il.md)             | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 987, and 121 with a helper    | 196 + 391 of 754 | 58 + 144 of 265                       |
-| [Indiana](states/in.md)              | 144 + 253 of 522, and 3 with a helper   | 80 + 126 of 320, and 43 with a helper      | 104 + 146 of 337 | 52 + 297 of 1065                      |
-| [Iowa](states/ia.md)                 | 346 + 182 of 612, and 10 with a helper  | 354 + 201 of 1030, and 116 with a helper   | 102 + 122 of 228 | 23 + 258 of 489                       |
-| [Kansas](states/ks.md)               | 307 + 170 of 527, and 11 with a helper  | 400 + 201 of 1062, and 118 with a helper   | 96 + 108 of 208  | 41 + 139 of 325                       |
-| [Kentucky](states/ky.md)             | 388 + 217 of 722, and 17 with a helper  | 295 + 228 of 847, and 117 with a helper    | 96 + 108 of 208  | 40 + 287 of 454                       |
-| [Louisiana](states/la.md)            | 337 + 141 of 501, and 10 with a helper  | 368 + 177 of 988, and 120 with a helper    | 88 + 112 of 208  | 21 + 173 of 268                       |
-| [Maine](states/me.md)                | 325 + 147 of 515, and 10 with a helper  | 230 + 109 of 500, and 57 with a helper     | 96 + 108 of 208  | 3 + 37 of 164                         |
-| [Maryland](states/md.md)             | 360 + 251 of 661, and 8 with a helper   | 1135 + 1318 of 3912, and 411 with a helper | 195 + 383 of 755 | 22 + 359 of 737                       |
-| [Massachusetts](states/ma.md)        | 554 + 310 of 1001, and 16 with a helper | 330 + 223 of 1044, and 116 with a helper   | 56 + 142 of 238  | 69 + 380 of 962, and 52 with a helper |
-| [Michigan](states/mi.md)             | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 115 of 215  | 25 + 295 of 542                       |
-| [Minnesota](states/mn.md)            | 118 + 193 of 373, and 1 with a helper   | 90 + 364 of 812, and 40 with a helper      | 70 + 117 of 213  | 9 + 193 of 398                        |
-| [Mississippi](states/ms.md)          | 359 + 210 of 682, and 11 with a helper  | 428 + 286 of 1333, and 121 with a helper   | 61 + 398 of 896  | 26 + 325 of 1169                      |
-| [Missouri](states/mo.md)             | 324 + 215 of 567, and 8 with a helper   | 255 + 364 of 1033, and 121 with a helper   | 85 + 122 of 214  | 31 + 253 of 645, and 1 with a helper  |
-| [Montana](states/mt.md)              | 226 + 185 of 445, and 8 with a helper   | 323 + 226 of 989, and 113 with a helper    | 81 + 100 of 185  | 33 + 82 of 174                        |
-| [Nebraska](states/ne.md)             | 181 + 270 of 500, and 6 with a helper   | 195 + 282 of 851, and 131 with a helper    | 114 + 230 of 402 | 44 + 325 of 542                       |
-| [Nevada](states/nv.md)               | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 38 + 233 of 425                       |
-| [New Hampshire](states/nh.md)        | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 13 + 141 of 328                       |
-| [New Jersey](states/nj.md)           | 323 + 150 of 528, and 10 with a helper  | 274 + 314 of 886, and 122 with a helper    | 96 + 108 of 208  | 24 + 336 of 529                       |
-| [New Mexico](states/nm.md)           | 323 + 143 of 509, and 10 with a helper  | 369 + 207 of 1064, and 121 with a helper   | 96 + 109 of 213  | 64 + 393 of 789                       |
-| [New York](states/ny.md)             | 325 + 186 of 556, and 6 with a helper   | 188 + 197 of 677, and 101 with a helper    | 97 + 110 of 221  | 26 + 240 of 586                       |
-| [North Carolina](states/nc.md)       | 413 + 334 of 956, and 14 with a helper  | 267 + 148 of 728, and 127 with a helper    | 45 + 263 of 386  | 18 + 179 of 401                       |
-| [North Dakota](states/nd.md)         | 197 + 187 of 447, and 7 with a helper   | 143 + 282 of 637, and 73 with a helper     | 90 + 108 of 202  | 7 + 64 of 199                         |
-| [Ohio](states/oh.md)                 | 343 + 188 of 577, and 10 with a helper  | 376 + 165 of 930, and 122 with a helper    | 16 + 101 of 189  | 14 + 93 of 164                        |
-| [Oklahoma](states/ok.md)             | 161 + 381 of 625, and 8 with a helper   | 131 + 359 of 729, and 37 with a helper     | 120 + 219 of 501 | 11 + 225 of 516                       |
-| [Oregon](states/or.md)               | 159 + 108 of 284, and 8 with a helper   | 359 + 203 of 1023, and 130 with a helper   | 98 + 118 of 220  | 16 + 167 of 331                       |
-| [Pennsylvania](states/pa.md)         | 66 + 75 of 151, and 7 with a helper     | 147 + 163 of 602, and 104 with a helper    | 109 + 149 of 427 | 72 + 366 of 1125                      |
-| [Rhode Island](states/ri.md)         | 326 + 155 of 529, and 10 with a helper  | 326 + 224 of 1059, and 119 with a helper   | 96 + 108 of 208  | 1 + 178 of 327                        |
-| [South Carolina](states/sc.md)       | 160 + 262 of 645, and 6 with a helper   | 207 + 572 of 1382, and 148 with a helper   | 169 + 453 of 808 | 3 + 188 of 367                        |
-| [South Dakota](states/sd.md)         | 352 + 177 of 580, and 10 with a helper  | 369 + 322 of 1263, and 146 with a helper   | 90 + 110 of 204  | 6 + 285 of 1369                       |
-| [Tennessee](states/tn.md)            | 375 + 233 of 666, and 8 with a helper   | 312 + 210 of 914, and 127 with a helper    | 61 + 301 of 613  | 10 + 177 of 1030                      |
-| [Texas](states/tx.md)                | 310 + 417 of 1081, and 10 with a helper | 206 + 740 of 1689, and 49 with a helper    | 32 + 425 of 1096 | 48 + 448 of 1528, and 2 with a helper |
-| [Utah](states/ut.md)                 | 342 + 191 of 679, and 12 with a helper  | 89 + 196 of 456, and 56 with a helper      | 86 + 202 of 378  | 11 + 206 of 316                       |
-| [Vermont](states/vt.md)              | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 130 + 135 of 300                      |
-| [Virginia](states/va.md)             | 284 + 775 of 1654, and 5 with a helper  | 172 + 505 of 1082, and 76 with a helper    | 47 + 265 of 716  | 19 + 317 of 867                       |
-| [Washington](states/wa.md)           | 323 + 143 of 509, and 10 with a helper  | 369 + 172 of 988, and 121 with a helper    | 96 + 108 of 208  | 103 + 292 of 539                      |
-| [West Virginia](states/wv.md)        | 312 + 273 of 724, and 10 with a helper  | 384 + 321 of 1281, and 123 with a helper   | 82 + 187 of 365  | 6 + 187 of 482                        |
-| [Wisconsin](states/wi.md)            | 228 + 123 of 384, and 10 with a helper  | 197 + 198 of 668, and 74 with a helper     | 26 + 155 of 337  | 30 + 158 of 254                       |
-| [Wyoming](states/wy.md)              | 243 + 99 of 358, and 10 with a helper   | 369 + 172 of 988, and 121 with a helper    | 30 + 56 of 87    | 6 + 65 of 125                         |
+| State                                | Math                                    | English                                   | Science          | Social studies                        |
+| ------------------------------------ | --------------------------------------- | ----------------------------------------- | ---------------- | ------------------------------------- |
+| [Alabama](states/al.md)              | 489 + 291 of 928, and 11 with a helper  | 143 + 416 of 944, and 44 with a helper    | 67 + 233 of 398  | 13 + 295 of 1009                      |
+| [Alaska](states/ak.md)               | 339 + 146 of 545, and 10 with a helper  | 273 + 203 of 987, and 72 with a helper    | 93 + 111 of 208  | 146 + 541 of 991                      |
+| [Arizona](states/az.md)              | 375 + 155 of 612, and 9 with a helper   | 273 + 195 of 959, and 93 with a helper    | Not compared     | 114 + 215 of 427                      |
+| [Arkansas](states/ar.md)             | 287 + 256 of 655, and 6 with a helper   | 254 + 379 of 1037, and 53 with a helper   | 156 + 219 of 406 | 60 + 296 of 655                       |
+| [California](states/ca.md)           | 359 + 123 of 558, and 10 with a helper  | 289 + 175 of 1025, and 83 with a helper   | 96 + 108 of 208  | 6 + 173 of 501                        |
+| [Colorado](states/co.md)             | 358 + 109 of 510, and 10 with a helper  | 297 + 262 of 1187, and 127 with a helper  | 139 + 233 of 383 | 8 + 62 of 90                          |
+| [Connecticut](states/ct.md)          | 358 + 108 of 510, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 101 + 309 of 511                      |
+| [Delaware](states/de.md)             | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 8 + 56 of 85                          |
+| [District of Columbia](states/dc.md) | 364 + 114 of 589, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 16 + 269 of 798                       |
+| [Florida](states/fl.md)              | 199 + 276 of 635, and 7 with a helper   | 49 + 137 of 329, and 31 with a helper     | 22 + 207 of 498  | 27 + 340 of 1432                      |
+| [Georgia](states/ga.md)              | 304 + 315 of 1367, and 8 with a helper  | 163 + 898 of 2120, and 83 with a helper   | 41 + 305 of 598  | 35 + 291 of 1211                      |
+| [Hawaii](states/hi.md)               | 359 + 107 of 509, and 10 with a helper  | 363 + 210 of 1178, and 88 with a helper   | 96 + 108 of 208  | 26 + 164 of 289                       |
+| [Idaho](states/id.md)                | 407 + 133 of 654, and 12 with a helper  | 184 + 178 of 648, and 28 with a helper    | 86 + 107 of 198  | 27 + 133 of 434                       |
+| [Illinois](states/il.md)             | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 987, and 84 with a helper    | 196 + 389 of 754 | 61 + 141 of 265                       |
+| [Indiana](states/in.md)              | 171 + 226 of 522, and 3 with a helper   | 61 + 120 of 320, and 28 with a helper     | 104 + 146 of 337 | 52 + 297 of 1065                      |
+| [Iowa](states/ia.md)                 | 383 + 145 of 612, and 10 with a helper  | 286 + 184 of 1030, and 84 with a helper   | 102 + 122 of 228 | 24 + 257 of 489                       |
+| [Kansas](states/ks.md)               | 344 + 134 of 527, and 11 with a helper  | 325 + 191 of 1062, and 80 with a helper   | 96 + 108 of 208  | 41 + 139 of 325                       |
+| [Kentucky](states/ky.md)             | 433 + 172 of 722, and 17 with a helper  | 240 + 216 of 847, and 102 with a helper   | 96 + 108 of 208  | 43 + 284 of 454                       |
+| [Louisiana](states/la.md)            | 371 + 107 of 501, and 10 with a helper  | 294 + 164 of 988, and 83 with a helper    | 88 + 112 of 208  | 21 + 173 of 268                       |
+| [Maine](states/me.md)                | 360 + 112 of 515, and 10 with a helper  | 162 + 108 of 500, and 29 with a helper    | 96 + 108 of 208  | 3 + 37 of 164                         |
+| [Maryland](states/md.md)             | 408 + 203 of 661, and 8 with a helper   | 907 + 1179 of 3912, and 255 with a helper | 195 + 380 of 755 | 22 + 359 of 737                       |
+| [Massachusetts](states/ma.md)        | 589 + 275 of 1001, and 16 with a helper | 263 + 205 of 1044, and 82 with a helper   | 56 + 142 of 238  | 61 + 344 of 962, and 24 with a helper |
+| [Michigan](states/mi.md)             | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 115 of 215  | 27 + 292 of 542                       |
+| [Minnesota](states/mn.md)            | 128 + 183 of 373, and 1 with a helper   | 75 + 314 of 812, and 34 with a helper     | 70 + 117 of 213  | 10 + 192 of 398                       |
+| [Mississippi](states/ms.md)          | 399 + 170 of 682, and 11 with a helper  | 354 + 273 of 1333, and 85 with a helper   | 61 + 398 of 896  | 26 + 325 of 1169                      |
+| [Missouri](states/mo.md)             | 376 + 163 of 567, and 8 with a helper   | 176 + 294 of 1033, and 97 with a helper   | 85 + 122 of 214  | 33 + 251 of 645                       |
+| [Montana](states/mt.md)              | 259 + 152 of 445, and 8 with a helper   | 256 + 203 of 989, and 80 with a helper    | 81 + 100 of 185  | 33 + 82 of 174                        |
+| [Nebraska](states/ne.md)             | 221 + 230 of 500, and 6 with a helper   | 165 + 248 of 851, and 98 with a helper    | 114 + 230 of 402 | 46 + 321 of 542                       |
+| [Nevada](states/nv.md)               | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 39 + 232 of 425                       |
+| [New Hampshire](states/nh.md)        | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 13 + 141 of 328                       |
+| [New Jersey](states/nj.md)           | 359 + 114 of 528, and 10 with a helper  | 204 + 292 of 886, and 82 with a helper    | 96 + 108 of 208  | 25 + 335 of 529                       |
+| [New Mexico](states/nm.md)           | 358 + 108 of 509, and 10 with a helper  | 294 + 187 of 1064, and 84 with a helper   | 96 + 109 of 213  | 64 + 393 of 789                       |
+| [New York](states/ny.md)             | 362 + 148 of 556, and 7 with a helper   | 154 + 188 of 677, and 78 with a helper    | 97 + 110 of 221  | 26 + 240 of 586                       |
+| [North Carolina](states/nc.md)       | 472 + 275 of 956, and 14 with a helper  | 219 + 132 of 728, and 89 with a helper    | 45 + 263 of 386  | 19 + 178 of 401                       |
+| [North Dakota](states/nd.md)         | 221 + 161 of 447, and 9 with a helper   | 114 + 254 of 637, and 63 with a helper    | 90 + 108 of 202  | 7 + 64 of 199                         |
+| [Ohio](states/oh.md)                 | 377 + 154 of 577, and 10 with a helper  | 299 + 151 of 930, and 85 with a helper    | 16 + 101 of 189  | 14 + 93 of 164                        |
+| [Oklahoma](states/ok.md)             | 194 + 348 of 625, and 8 with a helper   | 107 + 319 of 729, and 28 with a helper    | 120 + 217 of 501 | 11 + 225 of 516                       |
+| [Oregon](states/or.md)               | 189 + 78 of 284, and 8 with a helper    | 290 + 186 of 1023, and 100 with a helper  | 98 + 118 of 220  | 18 + 165 of 331                       |
+| [Pennsylvania](states/pa.md)         | 86 + 55 of 151, and 7 with a helper     | 113 + 156 of 602, and 79 with a helper    | 109 + 149 of 427 | 75 + 362 of 1125                      |
+| [Rhode Island](states/ri.md)         | 361 + 120 of 529, and 10 with a helper  | 261 + 205 of 1059, and 83 with a helper   | 96 + 108 of 208  | 1 + 178 of 327                        |
+| [South Carolina](states/sc.md)       | 187 + 235 of 645, and 7 with a helper   | 168 + 514 of 1382, and 121 with a helper  | 169 + 452 of 808 | 3 + 188 of 367                        |
+| [South Dakota](states/sd.md)         | 386 + 143 of 580, and 10 with a helper  | 296 + 308 of 1263, and 106 with a helper  | 90 + 110 of 204  | 6 + 282 of 1369                       |
+| [Tennessee](states/tn.md)            | 414 + 194 of 666, and 8 with a helper   | 243 + 201 of 914, and 100 with a helper   | 61 + 301 of 613  | 10 + 177 of 1030                      |
+| [Texas](states/tx.md)                | 334 + 391 of 1081, and 12 with a helper | 168 + 697 of 1689, and 46 with a helper   | 32 + 421 of 1096 | 48 + 443 of 1528                      |
+| [Utah](states/ut.md)                 | 379 + 154 of 679, and 12 with a helper  | 67 + 188 of 456, and 38 with a helper     | 86 + 202 of 378  | 11 + 205 of 316                       |
+| [Vermont](states/vt.md)              | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 131 + 134 of 300                      |
+| [Virginia](states/va.md)             | 322 + 732 of 1654, and 10 with a helper | 144 + 449 of 1082, and 48 with a helper   | 47 + 264 of 716  | 19 + 316 of 867                       |
+| [Washington](states/wa.md)           | 358 + 108 of 509, and 10 with a helper  | 294 + 160 of 988, and 84 with a helper    | 96 + 108 of 208  | 104 + 289 of 539                      |
+| [West Virginia](states/wv.md)        | 338 + 247 of 724, and 10 with a helper  | 310 + 310 of 1281, and 86 with a helper   | 82 + 187 of 365  | 6 + 186 of 482                        |
+| [Wisconsin](states/wi.md)            | 257 + 94 of 384, and 10 with a helper   | 143 + 200 of 668, and 51 with a helper    | 26 + 155 of 337  | 32 + 156 of 254                       |
+| [Wyoming](states/wy.md)              | 269 + 73 of 358, and 10 with a helper   | 294 + 160 of 988, and 84 with a helper    | 30 + 56 of 87    | 6 + 65 of 125                         |
 
 ### Subjects that joined later
 
@@ -154,7 +156,7 @@ Computing ([#1639](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1
 
 | State                          | Computing, all evaluated courses     | Today, with the published courses    |
 | ------------------------------ | ------------------------------------ | ------------------------------------ |
-| [Alabama](states/al.md)        | 29 + 124 of 244, and 1 with a helper | 29 + 124 of 244, and 1 with a helper |
+| [Alabama](states/al.md)        | 29 + 122 of 244, and 1 with a helper | 29 + 122 of 244, and 1 with a helper |
 | [Alaska](states/ak.md)         | 41 + 104 of 183                      | 41 + 104 of 183                      |
 | [California](states/ca.md)     | 27 + 69 of 127                       | 27 + 69 of 127                       |
 | [Connecticut](states/ct.md)    | 29 + 45 of 92                        | 29 + 45 of 92                        |
@@ -166,7 +168,7 @@ Computing ([#1639](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1
 | [Kansas](states/ks.md)         | 32 + 118 of 223                      | 32 + 118 of 223                      |
 | [Louisiana](states/la.md)      | 13 + 75 of 120                       | 13 + 75 of 120                       |
 | [Maryland](states/md.md)       | 43 + 145 of 249                      | 43 + 145 of 249                      |
-| [Massachusetts](states/ma.md)  | 18 + 104 of 247, and 1 with a helper | 18 + 104 of 247, and 1 with a helper |
+| [Massachusetts](states/ma.md)  | 18 + 101 of 247                      | 18 + 101 of 247                      |
 | [Michigan](states/mi.md)       | 32 + 60 of 120                       | 32 + 60 of 120                       |
 | [Montana](states/mt.md)        | 37 + 85 of 156                       | 37 + 85 of 156                       |
 | [Nebraska](states/ne.md)       | 2 + 20 of 31                         | 2 + 20 of 31                         |
@@ -175,7 +177,7 @@ Computing ([#1639](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1
 | [Ohio](states/oh.md)           | 56 + 196 of 424                      | 56 + 196 of 424                      |
 | [Oklahoma](states/ok.md)       | 48 + 134 of 243                      | 48 + 134 of 243                      |
 | [Pennsylvania](states/pa.md)   | 32 + 60 of 120                       | 32 + 60 of 120                       |
-| [South Carolina](states/sc.md) | 47 + 193 of 423                      | 47 + 193 of 423                      |
+| [South Carolina](states/sc.md) | 47 + 192 of 423                      | 47 + 192 of 423                      |
 | [South Dakota](states/sd.md)   | 17 + 28 of 53                        | 17 + 28 of 53                        |
 | [Texas](states/tx.md)          | 16 + 122 of 259                      | 16 + 122 of 259                      |
 | [Utah](states/ut.md)           | 27 + 69 of 119                       | 27 + 69 of 119                       |
@@ -223,6 +225,8 @@ Standards covered in full, of all standards in math, English, science and social
 | 2026-12-31 | 36,888     | 32.5%               | 8.8%   | 46.0%   | Changed and waiting for a new evaluation: advanced-functions, circles-and-coordinates, functions-and-sequences, functions-that-model, move-match-construct, polynomials-and-quadratics, proof-and-triangles, roots-fractions-powers, systems-and-regions        |
 | 2026-12-31 | 39,080     | 33.9%               | 10.5%  | 47.9%   | Changed and waiting for a new evaluation: my-first-pages, read-it-together, read-short-words, sounds-and-letters, tell-me-a-story, write-a-sentence                                                                                                             |
 | 2026-12-31 | 43,288     | 36.8%               | 11.1%  | 52.3%   |                                                                                                                                                                                                                                                                 |
+| 2026-12-31 | 39,000     | 34.1%               | 11.1%  | 47.3%   | Changed and waiting for a new evaluation: every-word-has-a-job, facts-from-texts, find-out-and-write, inside-a-story, listen-ask-answer, look-closer-at-stories, read-with-ease                                                                                 |
+| 2026-12-31 | 40,248     | 35.2%               | 11.6%  | 48.5%   |                                                                                                                                                                                                                                                                 |
 
 ## How it was done
 

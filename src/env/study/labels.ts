@@ -16,6 +16,8 @@ export interface Area {
   /** The first and last pixel for labels, from the top. */
   top: number
   bottom: number
+  /** The first pixel in the left column, when the page has words above it. */
+  topLeft?: number
   /** The last pixel in the left column, when a close-up takes some of it. */
   bottomLeft?: number
   /** The model reaches from here to there, however it is turned. */
@@ -58,7 +60,7 @@ export function layOut(
 ): Spot[] {
   const middle = (area.from + area.to) / 2
   const room = {
-    left: (area.bottomLeft ?? area.bottom) - area.top,
+    left: (area.bottomLeft ?? area.bottom) - (area.topLeft ?? area.top),
     right: area.bottom - area.top,
   }
   const columns: Record<'left' | 'right', Anchor[]> = { left: [], right: [] }
@@ -76,6 +78,7 @@ export function layOut(
   }
   return (['left', 'right'] as const).flatMap((side) => {
     const bottom = side === 'left' ? (area.bottomLeft ?? area.bottom) : area.bottom
+    const top = side === 'left' ? (area.topLeft ?? area.top) : area.top
     const list = columns[side].sort((a, b) => a.y - b.y)
     let tops = stack(list)
     const start = side === 'left' ? area.from - CLEAR : area.to + CLEAR
@@ -101,7 +104,7 @@ export function layOut(
       const tops: number[] = []
       // Down the column, each below the one before it. Then back up, so that the last one fits.
       list.forEach(({ y }, i) => {
-        const above = i ? tops[i - 1] + heights[i - 1] + GAP : area.top
+        const above = i ? tops[i - 1] + heights[i - 1] + GAP : top
         tops.push(Math.max(above, y - heights[i] / 2))
       })
       for (let i = list.length - 1, limit = bottom; i >= 0; i--) {

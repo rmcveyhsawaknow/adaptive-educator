@@ -6,17 +6,17 @@ Department of education: [Indiana Department of Education](https://www.in.gov/do
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                               | With all courses                    |
 | -------------- | ------ | ----------------------------------- | ----------------------------------- |
 | Math           | K-2    | 16 + 24 of 50, and 3 with a helper  | 16 + 24 of 50, and 3 with a helper  |
-| Math           | 3-5    | 31 + 41 of 72                       | 31 + 41 of 72                       |
-| Math           | 6-8    | 33 + 33 of 69                       | 33 + 33 of 69                       |
-| Math           | 9-12   | 64 + 155 of 331                     | 64 + 155 of 331                     |
-| English        | K-2    | 17 + 39 of 89, and 11 with a helper | 17 + 39 of 89, and 11 with a helper |
-| English        | 3-5    | 28 + 39 of 94, and 21 with a helper | 28 + 39 of 94, and 21 with a helper |
-| English        | 6-8    | 23 + 22 of 82, and 11 with a helper | 23 + 22 of 82, and 11 with a helper |
+| Math           | 3-5    | 39 + 33 of 72                       | 39 + 33 of 72                       |
+| Math           | 6-8    | 49 + 17 of 69                       | 49 + 17 of 69                       |
+| Math           | 9-12   | 67 + 152 of 331                     | 67 + 152 of 331                     |
+| English        | K-2    | 15 + 40 of 89, and 10 with a helper | 15 + 40 of 89, and 10 with a helper |
+| English        | 3-5    | 14 + 31 of 94, and 7 with a helper  | 14 + 31 of 94, and 7 with a helper  |
+| English        | 6-8    | 20 + 23 of 82, and 11 with a helper | 20 + 23 of 82, and 11 with a helper |
 | English        | 9-12   | 12 + 26 of 55                       | 12 + 26 of 55                       |
 | Science        | K-2    | 8 + 24 of 33                        | 8 + 24 of 33                        |
 | Science        | 3-5    | 25 + 20 of 45                       | 25 + 20 of 45                       |

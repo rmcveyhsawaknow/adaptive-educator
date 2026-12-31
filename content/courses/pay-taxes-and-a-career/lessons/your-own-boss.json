@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "your-own-boss",
+  "title": "Your own boss",
+  "summary": "Weigh gig work and a small business: freedom, risk, costs and taxes.",
+  "skills": ["social-studies.economics.earning-paths"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "\\$22 an hour?",
+      "body": "An ad for drivers says: “Earn \\$22 an hour! Work when you like!” Luis drives 30 hours and gets \\$660. Did he earn \\$22 an hour? (The numbers are made up.)"
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "What is left",
+      "image": {
+        "src": "media/driver.svg",
+        "alt": "Table of a week. Fares for 30 hours 660 dollars, gas minus 90, wear of the car minus 75, set aside for tax minus 76, left 419."
+      },
+      "body": "**Gig work** is paid by the task: driving, delivering, tutoring. Luis is not an employee. So he pays for his car, his insurance and *both* halves of the Social Security and Medicare tax. That is about 15.3% of most of his profit.",
+      "sources": ["self", "selftax"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The real pay",
+      "problem": "What does Luis earn in an hour?",
+      "work": [
+        "Costs: 90 + 75 = \\$165. Profit: 660 − 165 = \\$495.",
+        "He sets aside about 15.3% for tax: \\$76.",
+        "495 − 76 = \\$419 for 30 hours.",
+        "419 ÷ 30 is about \\$14."
+      ],
+      "answer": "About \\$14 an hour, and not \\$22. Income tax may still come on top."
+    },
+    {
+      "id": "try-gig",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "gig-hour",
+        "type": "numeric",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "Mina delivers food for 20 hours and gets \\$400. She pays \\$60 for gas and \\$40 for repairs, and sets aside \\$45 for tax. How many dollars are left for each hour? Round to the cent.",
+        "answer": 12.75,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "This is before all costs."
+          },
+          {
+            "answer": 15,
+            "feedback": "Take off the tax as well."
+          },
+          {
+            "answer": 255,
+            "feedback": "This is for the whole week. Divide by the hours."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Take off all three sums. Then divide by 20.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "400 − 60 − 40 − 45 = 255, and 255 ÷ 20 = 12.75.",
+        "difficulty": 2.0,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "gig-what",
+          "type": "choice",
+          "skills": ["social-studies.economics.earning-paths"],
+          "prompt": "Which of these is gig work?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ashier at a store with fixed shifts",
+              "feedback": "This is a job with an employer."
+            },
+            {
+              "id": "b",
+              "text": "alking dogs for people who book you by app"
+            },
+            {
+              "id": "c",
+              "text": "lerk at the city hall",
+              "feedback": "This is a job with an employer."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who is paid for each single task?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A gig worker is paid by the task, and has no fixed hours and no employer.",
+          "difficulty": 1.55,
+          "sources": ["self"]
+        },
+        {
+          "id": "gig-benefit",
+          "type": "choice",
+          "skills": ["social-studies.economics.earning-paths"],
+          "prompt": "A gig pays \\$18 an hour after all costs. A job pays \\$16 with a health plan and paid sick days. Which question decides?",
+          "options": [
+            {
+              "id": "a",
+              "text": "hich one has the nicer name and the nicer boss?",
+              "feedback": "The name does not pay a bill."
+            },
+            {
+              "id": "b",
+              "text": "hat are the benefits worth to me?"
+            },
+            {
+              "id": "c",
+              "text": "hich one pays more an hour?",
+              "feedback": "You know this already, and it leaves out the benefits."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the job give that the gig does not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A health plan alone can cost far more than \\$2 an hour. Someone who has a plan through a parent may choose otherwise.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "pros",
+      "type": "text",
+      "title": "For and against",
+      "body": "*For*: you choose your hours, your prices and your customers. You can start small beside a job. If a **small business** grows, the profit is yours.\n\n*Against*: no pay when you are ill, no benefits, and income that jumps up and down. You carry the risk. A loss is yours as well. Many new businesses close within a few years. You also need to keep books, get permits and find customers.\n\nStreet food in Mexico City, tailors in Lagos, web designers in Ohio: all over the world, many people earn their living this way, some by choice and some because there are no other jobs.",
+      "sources": ["self"]
+    },
+    {
+      "id": "try-sort",
+      "type": "check",
+      "title": "For or against?",
+      "item": {
+        "id": "own-business",
+        "type": "multi",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "Tara wants to live from her own bike shop. Which points speak *against* it as her only income? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "inter months bring few customers."
+          },
+          {
+            "id": "b",
+            "text": "he decides what to sell.",
+            "feedback": "This speaks for it."
+          },
+          {
+            "id": "c",
+            "text": "he has to buy her own health insurance."
+          },
+          {
+            "id": "d",
+            "text": "f it fails, she may lose her savings."
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "Which points make her income less safe?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Uneven income, no benefits and her own money at risk are the price of being her own boss. She could begin with weekends while she keeps a job.",
+        "difficulty": 2.0,
+        "sources": ["self"]
+      }
+    },
+    {
+      "id": "try-both",
+      "type": "check",
+      "title": "Side or main?",
+      "item": {
+        "id": "side-main",
+        "type": "choice",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "Tara earns \\$600 a month with repairs on weekends, beside her job. She needs \\$2,300 a month to live. What is the most careful next step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "uit the job now, so that she has more time.",
+            "feedback": "Then \\$1,700 a month are missing."
+          },
+          {
+            "id": "b",
+            "text": "ive up the shop, because \\$600 a month is too little.",
+            "feedback": "It is a good start beside a job."
+          },
+          {
+            "id": "c",
+            "text": "row the side income and save before she quits."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What pays her rent next month?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A side income can test an idea at low risk. Savings help through the first months.",
+        "difficulty": 2.45
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Get the job”. Four papers and one plan."
+    }
+  ]
+}

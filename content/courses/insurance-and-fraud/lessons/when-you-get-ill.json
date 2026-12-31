@@ -1,0 +1,225 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-you-get-ill",
+  "title": "When you get ill",
+  "summary": "Work out your part of a medical bill, and compare plans from work with buying your own.",
+  "skills": ["social-studies.economics.insurance-cover"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "\\$8,000 for one night",
+      "body": "Jonas breaks his leg. The hospital bill is \\$8,000. He has health insurance, so he thinks that he pays nothing. Then a letter comes: “You owe \\$2,800.” Is this a mistake? (The numbers are made up.)"
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Five words on every plan",
+      "body": "- *Premium*: what you pay each month, ill or not\n- *Deductible*: what you pay yourself first in a year\n- **Copayment**: a fixed sum for a visit, such as \\$30\n- **Coinsurance**: your *percent* of the bill after the deductible\n- **Out-of-pocket maximum**: the most that you pay for covered care in a year. After that, the plan pays all of it.\n\nMost plans have to pay for certain checkups and vaccines without a copayment or deductible.",
+      "sources": ["health-words", "prevent"]
+    },
+    {
+      "id": "bill",
+      "type": "image",
+      "title": "Who pays what?",
+      "image": {
+        "src": "media/health-bill.svg",
+        "alt": "Table for a bill of 8,000 dollars. The deductible: you 1,500. Of the other 6,500: you 20 percent or 1,300, plan 5,200. All together: you 2,800, plan 5,200."
+      },
+      "body": "The letter was right. Jonas pays the deductible, and then 20% of the rest.",
+      "sources": ["health-words"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "And in a very bad year?",
+      "problem": "Jonas’s plan has an out-of-pocket maximum of \\$6,000. What if the bill is \\$90,000?",
+      "work": [
+        "Deductible: \\$1,500.",
+        "20% of the other 88,500 = \\$17,700.",
+        "1,500 + 17,700 = 19,200, but the maximum is \\$6,000."
+      ],
+      "answer": "He pays \\$6,000, and the plan pays \\$84,000. Without insurance, he would owe all \\$90,000. This is what the plan is for."
+    },
+    {
+      "id": "try-bill",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "coinsurance",
+        "type": "numeric",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Ines has a deductible of \\$2,000, coinsurance of 25%, and a maximum of \\$7,000. Her first bill of the year is \\$10,000. How many dollars does she pay?",
+        "answer": 4000,
+        "mistakes": [
+          {
+            "answer": 2500,
+            "feedback": "First comes the deductible."
+          },
+          {
+            "answer": 2000,
+            "feedback": "After the deductible, she pays 25% of the rest."
+          },
+          {
+            "answer": 4500,
+            "feedback": "The 25% are taken only from what is left after the deductible."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Deductible first. Then 25% of the rest. Is it under the maximum?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,000 + 25% of 8,000 = 2,000 + 2,000 = 4,000. This is below 7,000.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "copay-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.insurance-cover"],
+          "prompt": "Your plan has a \\$40 copayment for a doctor’s visit. The visit costs \\$180. What do you pay at the desk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$180, and you get \\$40 back later",
+              "feedback": "It is the other way around."
+            },
+            {
+              "id": "b",
+              "text": "$40"
+            },
+            {
+              "id": "c",
+              "text": "$220, because the copayment is added to the price",
+              "feedback": "It replaces the price for you."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is a copayment?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a fixed sum for each visit, whatever the visit costs.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "plan-compare",
+          "type": "numeric",
+          "skills": ["social-studies.economics.insurance-cover"],
+          "prompt": "Plan A costs \\$350 a month and has no deductible. Plan B costs \\$200 a month and has a deductible of \\$3,000. After that, both pay all. Ben expects care for \\$1,000 this year. How many dollars does he save with Plan B?",
+          "answer": 800,
+          "mistakes": [
+            {
+              "answer": 1800,
+              "feedback": "He pays the \\$1,000 himself in Plan B."
+            },
+            {
+              "answer": -1200,
+              "feedback": "He pays only as much of the deductible as he uses."
+            }
+          ],
+          "hints": [
+            {
+              "text": "A year of premiums, plus the care that he pays himself.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A: 4,200. B: 2,400 + 1,000 = 3,400. 4,200 − 3,400 = 800. In a bad year, B would cost 5,400.",
+          "difficulty": 2.75,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "type": "text",
+      "title": "Where to get a plan",
+      "body": "- *From an employer*: it often pays a large part of the premium, and the group gets a better price.\n- *From a parent’s plan*: in the US, a plan that covers children must let them stay until they turn 26.\n- *Your own plan*: you pay all of it, but people with lower incomes can get help. You choose it on the marketplace of your state.\n- *After a job*: you can often keep the plan for a time, but you pay the full price.\n- *None*: you save the premium, and carry the whole risk.",
+      "sources": ["until-26", "cobra", "handbook"]
+    },
+    {
+      "id": "try-job",
+      "type": "check",
+      "title": "Compare the offers",
+      "item": {
+        "id": "employer-plan",
+        "type": "numeric",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "A plan costs \\$600 a month. At her job, Pia’s employer pays 75% of it. The same plan without the job would cost her the full price. How many dollars a year is the job’s plan worth to her?",
+        "answer": 5400,
+        "mistakes": [
+          {
+            "answer": 1800,
+            "feedback": "This is what she pays herself."
+          },
+          {
+            "answer": 450,
+            "feedback": "This is for one month."
+          },
+          {
+            "answer": 7200,
+            "feedback": "She pays a part of it."
+          }
+        ],
+        "hints": [
+          {
+            "text": "75% of 600, for twelve months.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.75 × 600 = 450, and 450 × 12 = 5,400.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-young",
+      "type": "check",
+      "title": "“I am never ill”",
+      "item": {
+        "id": "young-health",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Leo, 23, is healthy and wants to save the \\$190 a month. What is the strongest argument against it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ne accident could cost more than ten years of premiums."
+          },
+          {
+            "id": "b",
+            "text": "oung people get ill just as often as old ones.",
+            "feedback": "They do not."
+          },
+          {
+            "id": "c",
+            "text": "e gets the premiums back if he stays healthy.",
+            "feedback": "Nobody pays them back."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which loss could he not carry?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ten years of premiums are \\$22,800. One serious accident can cost several times as much. He could ask for a cheap plan with a high deductible, or stay on a parent’s plan until 26.",
+        "difficulty": 2.75
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When the paycheck stops”. Jonas can’t work for four months."
+    }
+  ]
+}

@@ -3,9 +3,9 @@
   "id": "measure-and-mark",
   "minutes": 10,
   "title": "Measure and mark",
-  "summary": "Measure five strips. Then make a line plot with one mark for each.",
+  "summary": "Measure four strips. Then make a line plot with one mark for each.",
   "skills": ["math.data.first-line-plots"],
-  "goal": "You measure strips A, B, C, D and E with the ruler. Then you make a line plot. There is a pile for each length: 3, 4, 5 and 6 inches. Each strip gets one mark on the pile for its length.",
+  "goal": "You measure strips A, B, C and D with the ruler. Then you make a line plot. The line at the bottom has the inches. The points A, B, C and D are your marks. Point A is for strip A, point B is for strip B, and so on. Move each point above the length of its strip. Is there a point already? Then the new one goes right above it.",
   "difficulty": -2.1,
   "materials": [
     {
@@ -46,48 +46,31 @@
       }
     },
     {
-      "id": "strip-e",
-      "name": "Strip E",
-      "equipment": "paper-strip",
+      "id": "plot",
+      "name": "Line plot",
+      "equipment": "graph-board",
       "values": {
-        "length": 3
+        "x-from": 0,
+        "x-to": 8,
+        "y-from": 0,
+        "y-to": 4,
+        "points": 4,
+        "start-x1": 0,
+        "start-x2": 0,
+        "start-x3": 0,
+        "start-x4": 0,
+        "start-y1": 0,
+        "start-y2": 0,
+        "start-y3": 0,
+        "start-y4": 0
       }
-    },
-    {
-      "id": "marks",
-      "name": "Mark",
-      "equipment": "counter",
-      "quantity": 7,
-      "values": {
-        "value": 1
-      }
-    },
-    {
-      "id": "pile-3",
-      "name": "Pile for 3 inches",
-      "equipment": "tray"
-    },
-    {
-      "id": "pile-4",
-      "name": "Pile for 4 inches",
-      "equipment": "tray"
-    },
-    {
-      "id": "pile-5",
-      "name": "Pile for 5 inches",
-      "equipment": "tray"
-    },
-    {
-      "id": "pile-6",
-      "name": "Pile for 6 inches",
-      "equipment": "tray"
     }
   ],
   "stages": [
     {
       "id": "measure",
       "title": "Measure",
-      "ordered": true,
+      "ordered": false,
       "steps": [
         {
           "id": "measure-a",
@@ -152,22 +135,6 @@
           },
           "hint": "Pick up the ruler. Then use it on strip D.",
           "feedback": "Use the ruler on strip D."
-        },
-        {
-          "id": "measure-e",
-          "instruction": "Measure strip E with the ruler. Keep the number in mind, or write it down.",
-          "action": "measure",
-          "target": "strip-e",
-          "with": "ruler",
-          "check": {
-            "type": "range",
-            "property": "length",
-            "min": 2.94,
-            "max": 3.06,
-            "unit": "in"
-          },
-          "hint": "Pick up the ruler. Then use it on strip E.",
-          "feedback": "Use the ruler on strip E."
         }
       ]
     },
@@ -177,95 +144,121 @@
       "ordered": true,
       "steps": [
         {
-          "id": "mark-3",
-          "instruction": "Now make the plot. Lay marks on the pile for 3 inches: one for each strip of this length.",
-          "action": "place",
-          "target": "marks",
-          "to": "pile-3",
+          "id": "mark-a-across",
+          "instruction": "Point A is for strip A. How long was strip A? Move point A across to that number.",
+          "action": "set",
+          "target": "plot",
           "check": {
             "type": "equals",
-            "property": "placed",
+            "property": "x1",
             "value": 3
           },
-          "hint": "How many times do you see 3 in the list?",
-          "feedback": "Look at the list again. Lay one mark for each 3.",
-          "stays": true
+          "hint": "Measure strip A again if you do not know.",
+          "feedback": "Point A has to stand above the length of strip A. Measure the strip again."
         },
         {
-          "id": "mark-5",
-          "instruction": "Go on. Lay marks on the pile for 5 inches: one for each strip of this length.",
-          "action": "place",
-          "target": "marks",
-          "to": "pile-5",
+          "id": "mark-a-up",
+          "instruction": "Now move point A up to 1, just above the line.",
+          "action": "set",
+          "target": "plot",
           "check": {
             "type": "equals",
-            "property": "placed",
+            "property": "y1",
             "value": 1
           },
-          "hint": "How many times do you see 5 in the list?",
-          "feedback": "Look at the list again. Lay one mark for each 5.",
-          "stays": true
+          "hint": "The first point above a number stands at 1.",
+          "feedback": "Point A has to stand at 1."
         },
         {
-          "id": "mark-6",
-          "instruction": "One more. Lay marks on the pile for 6 inches: one for each strip of this length.",
-          "action": "place",
-          "target": "marks",
-          "to": "pile-6",
+          "id": "mark-b-across",
+          "instruction": "Point B is for strip B. How long was strip B? Move point B across to that number.",
+          "action": "set",
+          "target": "plot",
           "check": {
             "type": "equals",
-            "property": "placed",
+            "property": "x2",
+            "value": 5
+          },
+          "hint": "Measure strip B again if you do not know.",
+          "feedback": "Point B has to stand above the length of strip B. Measure the strip again."
+        },
+        {
+          "id": "mark-b-up",
+          "instruction": "Now move point B up to 1, just above the line.",
+          "action": "set",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "y2",
             "value": 1
           },
-          "hint": "How many times do you see 6 in the list?",
-          "feedback": "Look at the list again. Lay one mark for each 6.",
-          "stays": true
+          "hint": "The first point above a number stands at 1.",
+          "feedback": "Point B has to stand at 1."
+        },
+        {
+          "id": "mark-c-across",
+          "instruction": "Point C is for strip C. How long was strip C? Move point C across to that number.",
+          "action": "set",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 3
+          },
+          "hint": "Measure strip C again if you do not know.",
+          "feedback": "Point C has to stand above the length of strip C. Measure the strip again."
+        },
+        {
+          "id": "mark-c-up",
+          "instruction": "A point stands above 3 already. So move point C up to 2, right above it.",
+          "action": "set",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 2
+          },
+          "hint": "One point is at 1. The next one goes to 2.",
+          "feedback": "Point C has to stand at 2."
+        },
+        {
+          "id": "mark-d-across",
+          "instruction": "Point D is for strip D. How long was strip D? Move point D across to that number.",
+          "action": "set",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 6
+          },
+          "hint": "Measure strip D again if you do not know.",
+          "feedback": "Point D has to stand above the length of strip D. Measure the strip again."
+        },
+        {
+          "id": "mark-d-up",
+          "instruction": "Now move point D up to 1, just above the line.",
+          "action": "set",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 1
+          },
+          "hint": "The first point above a number stands at 1.",
+          "feedback": "Point D has to stand at 1."
         },
         {
           "id": "look-at-plot",
-          "instruction": "Now look at your plot. Which length comes most often? Look closely at that pile.",
+          "instruction": "Now look closely at your line plot. Which length comes most often?",
           "action": "inspect",
-          "target": "pile-3",
+          "target": "plot",
           "check": {
-            "type": "range",
-            "property": "total",
-            "min": 3,
-            "max": 3
+            "type": "equals",
+            "property": "x3",
+            "value": 3
           },
-          "hint": "Look for the pile with the most marks.",
-          "feedback": "Which pile has the most marks? Five strips give five marks in all.",
-          "given": [
-            {
-              "target": "pile-4",
-              "check": {
-                "type": "range",
-                "property": "total",
-                "min": 0,
-                "max": 0
-              },
-              "feedback": "No strip is 4 inches long. Take the marks off that pile. Then look at the pile with the most marks again."
-            },
-            {
-              "target": "pile-5",
-              "check": {
-                "type": "range",
-                "property": "total",
-                "min": 1,
-                "max": 1
-              },
-              "feedback": "Just one strip is 5 inches long. Leave one mark on that pile. Then look at the pile with the most marks again."
-            },
-            {
-              "target": "pile-6",
-              "check": {
-                "type": "range",
-                "property": "total",
-                "min": 1,
-                "max": 1
-              },
-              "feedback": "Just one strip is 6 inches long. Leave one mark on that pile. Then look at the pile with the most marks again."
-            }
-          ]
+          "hint": "Look for the number with the most points above it.",
+          "feedback": "Two points have to stand above 3."
         }
       ]
     }

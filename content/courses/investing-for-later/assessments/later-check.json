@@ -1,0 +1,583 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "later-check",
+  "minutes": 34,
+  "title": "Show what you know: later and safely",
+  "summary": "Fifteen questions and one task about taxes, plans, old age, advisers and fraud.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "u-accounts",
+      "type": "match",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Match each account with its tax rule.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "traditional IRA",
+          "right": "tax when you take it out"
+        },
+        {
+          "id": "b",
+          "left": "Roth IRA",
+          "right": "tax before you put it in"
+        },
+        {
+          "id": "c",
+          "left": "normal account",
+          "right": "tax on interest every year"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Now, later, or each year?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both IRAs let the money grow without a yearly tax.",
+      "difficulty": 2.1,
+      "sources": ["ira", "roth"]
+    },
+    {
+      "id": "u-roth",
+      "type": "numeric",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "\\$3,000 of pay grows to five times as much. The tax rate is 10% now and 20% later. How many dollars more does a Roth account leave than a traditional one?",
+      "answer": 1500,
+      "mistakes": [
+        {
+          "answer": 13500,
+          "feedback": "This is the Roth account."
+        },
+        {
+          "answer": 12000,
+          "feedback": "This is the traditional account."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Roth: 10% off, then × 5. Traditional: × 5, then 20% off.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Roth: 2,700 × 5 = 13,500. Traditional: 15,000 − 3,000 = 12,000. The difference is 1,500.",
+      "difficulty": 3.1,
+      "unit": "dollars",
+      "sources": ["roth"]
+    },
+    {
+      "id": "u-hsa",
+      "type": "choice",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Who can put money into a health savings account?",
+      "options": [
+        {
+          "id": "a",
+          "text": "veryone who has any health plan",
+          "feedback": "The plan must be of one kind."
+        },
+        {
+          "id": "b",
+          "text": "eople with a high deductible"
+        },
+        {
+          "id": "c",
+          "text": "nly people over 65",
+          "feedback": "They may use it, but this is not the rule."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the account made for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a partner of a plan with a high deductible, to pay the first bills.",
+      "difficulty": 2.6,
+      "sources": ["hsa"]
+    },
+    {
+      "id": "u-school",
+      "type": "match",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Match each saving goal with the account.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "\\$300 a month for a child’s college",
+          "right": "529 plan"
+        },
+        {
+          "id": "b",
+          "left": "at most \\$2,000 a year for a child’s school",
+          "right": "Coverdell account"
+        },
+        {
+          "id": "c",
+          "left": "a bill from the dentist next month",
+          "right": "health savings account"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which has a low limit? Which is for health?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A 529 plan takes large sums. A Coverdell account stops at \\$2,000 a year.",
+      "difficulty": 2.1,
+      "sources": ["college", "coverdell", "hsa"]
+    },
+    {
+      "id": "u-match",
+      "type": "numeric",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Pay \\$36,000. The employer adds 50% of what you save, up to 6% of pay. You save 4%. How many dollars of the match do you miss each year?",
+      "answer": 360,
+      "mistakes": [
+        {
+          "answer": 720,
+          "feedback": "This is what you get."
+        },
+        {
+          "answer": 1080,
+          "feedback": "This is the full match."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is the full match? What do you get at 4%?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Full: half of 2,160 = 1,080. At 4%: half of 1,440 = 720. 1,080 − 720 = 360.",
+      "difficulty": 2.6,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-pension",
+      "type": "choice",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "What is the main *disadvantage* of a pension for someone who changes jobs often?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t takes many years in one job to be worth much."
+        },
+        {
+          "id": "b",
+          "text": "he person carries the risk of falling prices.",
+          "feedback": "In a pension, the employer does."
+        },
+        {
+          "id": "c",
+          "text": "he payments end after ten years.",
+          "feedback": "They go on for life."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is the promise built on?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It grows with years and pay in one place. A 401(k) can be taken along.",
+      "difficulty": 2.6,
+      "sources": ["pension", "vesting"]
+    },
+    {
+      "id": "u-social",
+      "type": "numeric",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Ed will need \\$3,000 a month. Social Security will pay \\$1,800, and a pension \\$500. He takes 4% of his savings each year. How many dollars of savings does he need?",
+      "answer": 210000,
+      "mistakes": [
+        {
+          "answer": 8400,
+          "feedback": "This is the gap of a year."
+        },
+        {
+          "answer": 17500,
+          "feedback": "The 4% are for a whole year."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The gap in a month, then in a year. Then divide by 4%.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "700 × 12 = 8,400, and 8,400 ÷ 0.04 = 210,000.",
+      "difficulty": 3.1,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-zero",
+      "type": "choice",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Lin worked for 28 years. How are the missing 7 years counted for her Social Security?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hey are left out, and the average is of 28 years.",
+          "feedback": "The average is still of 35."
+        },
+        {
+          "id": "b",
+          "text": "hey are counted with her best pay.",
+          "feedback": "There was no pay."
+        },
+        {
+          "id": "c",
+          "text": "s years with zero pay"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many years go into the average?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The average is made of 35 years. Each zero pulls it down, so a few more years of work help twice.",
+      "difficulty": 2.1,
+      "sources": ["best-years"]
+    },
+    {
+      "id": "u-self",
+      "type": "choice",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Which plan is made for people who work for themselves?",
+      "options": [
+        {
+          "id": "a",
+          "text": "he plan of the largest firm in town",
+          "feedback": "It is for its own workers."
+        },
+        {
+          "id": "b",
+          "text": " SEP IRA"
+        },
+        {
+          "id": "c",
+          "text": " pension from the state for all bakers",
+          "feedback": "There is none."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one can a person open alone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A SEP IRA is easy to open, and has a higher limit than a normal IRA.",
+      "difficulty": 2.6,
+      "sources": ["sep"]
+    },
+    {
+      "id": "u-disclosure",
+      "type": "choice",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "Why must companies publish their numbers and risks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "o that investors can judge for themselves"
+        },
+        {
+          "id": "b",
+          "text": "o that the state can choose the best company",
+          "feedback": "It does not choose."
+        },
+        {
+          "id": "c",
+          "text": "o that rivals can copy their products",
+          "feedback": "This is not the aim."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who has to decide with this information?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without true numbers, buying stock would be like buying a car with the hood locked.",
+      "difficulty": 1.8,
+      "sources": ["act-1933", "act-1934"]
+    },
+    {
+      "id": "u-duty",
+      "type": "match",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "fiduciary duty",
+          "right": "act in the best interest of the client"
+        },
+        {
+          "id": "b",
+          "left": "due diligence",
+          "right": "look closely before you recommend"
+        },
+        {
+          "id": "c",
+          "left": "commission",
+          "right": "pay for each sale"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which is a promise, which is work, and which is pay?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An adviser with a fiduciary duty must put you first, and must tell you about conflicts.",
+      "difficulty": 2.3,
+      "sources": ["fiduciary", "diligence", "feel-good"]
+    },
+    {
+      "id": "u-hire",
+      "type": "order",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "You look for an adviser. Put the steps in a sensible order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Write down your goals and questions."
+        },
+        {
+          "id": "b",
+          "text": "Find some names, for example from people who have no profit from it."
+        },
+        {
+          "id": "c",
+          "text": "Check registration and record."
+        },
+        {
+          "id": "d",
+          "text": "Meet, ask about pay, and compare."
+        },
+        {
+          "id": "e",
+          "text": "Sign a contract that you have read."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you need before you can compare?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First know what you want. Check before you meet, and read before you sign.",
+      "difficulty": 2.3,
+      "sources": ["know"]
+    },
+    {
+      "id": "u-ponzi",
+      "type": "choice",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "Which fact shows best that a fund may be a Ponzi scheme?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t lost 12% in a year when all stocks lost 15%.",
+          "feedback": "This is normal."
+        },
+        {
+          "id": "b",
+          "text": "t costs 0.9% a year, and says so.",
+          "feedback": "This is a high but open cost."
+        },
+        {
+          "id": "c",
+          "text": "t paid exactly 1% each month, even in a crash."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do real prices do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Real investments swing. A smooth line in wild times is often painted.",
+      "difficulty": 2.75,
+      "sources": ["ponzi", "flags"]
+    },
+    {
+      "id": "u-bet",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "You risk \\$110 to win \\$100. You win 55 of 100 bets, which very few people can do. How many dollars do you gain in 100 bets?",
+      "answer": 550,
+      "mistakes": [
+        {
+          "answer": 5500,
+          "feedback": "Take off the lost bets."
+        },
+        {
+          "answer": 1000,
+          "feedback": "A lost bet costs 110."
+        }
+      ],
+      "hints": [
+        {
+          "text": "55 × 100, minus 45 × 110.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5,500 − 4,950 = 550. At 52 wins, you would already lose.",
+      "difficulty": 2.75,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-gamble",
+      "type": "multi",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "Which are costs of problem gambling for *others*? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ebts that the family has to pay"
+        },
+        {
+          "id": "b",
+          "text": "issed work"
+        },
+        {
+          "id": "c",
+          "text": " lower chance to win the lottery",
+          "feedback": "The odds do not change."
+        },
+        {
+          "id": "d",
+          "text": "heft to pay for more bets"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "Who else is touched?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Families, employers and victims of theft pay a part of the price.",
+      "difficulty": 1.8,
+      "sources": ["impact", "teens"]
+    },
+    {
+      "id": "u-task",
+      "type": "task",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Help Finn on his first day at work.",
+      "explanation": "3% of 30,000 is 900. The match doubles it to 1,800. An automatic part of each paycheck needs one decision only.",
+      "difficulty": 2.6,
+      "points": 2,
+      "goal": "Finn earns \\$30,000. (The numbers are made up.) His employer adds 1 dollar for each dollar that he saves, up to 3% of pay.\n\n1. Set bar 1 of the chart “Finn” to what he has to save in a year to get the full match.\n2. Set bar 2 to all that goes into the plan in this year, with the match.\n3. Three things show what Finn could do. Bring the one that gets the full match without any more work to the target “Do this”.",
+      "materials": [
+        {
+          "id": "finn",
+          "name": "Chart “Finn”",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 2,
+            "most": 3000,
+            "step": 100
+          }
+        },
+        {
+          "id": "k-auto",
+          "name": "Clock “Save 3% from each paycheck by itself”",
+          "equipment": "thing-opening-hours"
+        },
+        {
+          "id": "k-wait",
+          "name": "Calendar “Start next year”",
+          "equipment": "thing-calendar"
+        },
+        {
+          "id": "k-lot",
+          "name": "Coins “Save 1%, and buy lottery tickets”",
+          "equipment": "thing-coins"
+        },
+        {
+          "id": "do",
+          "name": "Target “Do this”",
+          "equipment": "scene-target",
+          "only": true
+        }
+      ],
+      "stages": [
+        {
+          "id": "task-stage",
+          "title": "First day",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "task-own",
+              "instruction": "Set bar 1 of the chart “Finn” to what he has to save to get the full match.",
+              "action": "set",
+              "target": "finn",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 900
+              },
+              "feedback": "3% of 30,000."
+            },
+            {
+              "id": "task-all",
+              "instruction": "Set bar 2 to all that goes into the plan in this year, with the match.",
+              "action": "set",
+              "target": "finn",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 1800
+              },
+              "feedback": "His part and the match."
+            },
+            {
+              "id": "task-do",
+              "instruction": "Bring the thing that gets the full match without any more work to the target “Do this”.",
+              "action": "place",
+              "target": "k-auto",
+              "to": "do",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which one starts today and never forgets?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ],
+  "parts": [
+    {
+      "id": "plans",
+      "title": "Plans and old age",
+      "domains": ["social-studies.economics.retirement-income"],
+      "floor": 0.5
+    },
+    {
+      "id": "protection",
+      "title": "Rules, advisers and fraud",
+      "domains": ["social-studies.economics.investor-protection"],
+      "floor": 0.5
+    }
+  ]
+}
