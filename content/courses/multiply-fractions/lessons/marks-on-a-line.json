@@ -67,8 +67,8 @@
         "id": "half-in-eighths",
         "type": "numeric",
         "skills": ["math.data.line-plots"],
-        "prompt": "The line of a line plot has a mark for each eighth of an inch: 0, $\\frac{1}{8}$, $\\frac{2}{8}$ and so on. A seed is $\\frac{1}{2}$ inch long. Over which mark does its X go? Type a fraction in eighths.",
-        "answer": "4/8",
+        "prompt": "The line of a line plot has a mark for each eighth of an inch, from 0 to 1. A seed is $\\frac{1}{2}$ inch long. Its X goes over one of these marks. Is it the first mark after 0, the second, or a later one? Type its number.",
+        "answer": 4,
         "hints": [
           {
             "text": "How many eighths are as long as one half?",
@@ -79,12 +79,16 @@
         "difficulty": -0.5,
         "mistakes": [
           {
-            "answer": "2/8",
-            "feedback": "2 eighths are as long as $\\frac{1}{4}$. How many make a half?"
+            "answer": 2,
+            "feedback": "The second mark stands at 2 eighths. That is as long as $\\frac{1}{4}$. How many eighths make a half?"
           },
           {
-            "answer": "1/8",
-            "feedback": "That is the first mark after 0. It is much shorter than a half."
+            "answer": 1,
+            "feedback": "The first mark after 0 stands at $\\frac{1}{8}$. It is much shorter than a half."
+          },
+          {
+            "answer": 5,
+            "feedback": "Do not count the mark at 0. The mark after it is the first one."
           }
         ]
       }
