@@ -1,8 +1,8 @@
 # Review of Write for a reader, then revise
 
 - Verdict: passed
-- Fingerprint: f28a213619fbdf8c
-- Reviewed: 2026-12-30
+- Fingerprint: b8b3591b10d2c507
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -18,7 +18,7 @@
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
-- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own. The sentence from *Walden* is in the public domain
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own. The sentence from _Walden_ is in the public domain
 
 ## Found and fixed
 
@@ -35,3 +35,4 @@ In the lab, a clock that was changed at the end still passed, and one question w
 ## Later changes
 
 - 2026-12-30, the corrections of [#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360). The guide now gives figures for all dates. The changed lesson were played again in 3D and in flat view.
+- 2026-12-31, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. New: lessons and a test on order, links, facts and exact words, and a helper task. The changed lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. The review found that the helper tasks at the end gave far too little time for writing a whole text. They give the real time now. After this change, only the new texts were read. Can wait: in 12 of 24 new questions the right option is the longest one. Every change was read, and every answer and reply to a wrong answer was checked.

@@ -5,7 +5,7 @@
   "summary": "Judge a speaker’s view, reasons, evidence and choice of words.",
   "skills": ["ela.speaking.evaluate-speaker"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -278,6 +278,78 @@
           "difficulty": 2.15
         }
       ]
+    },
+    {
+      "id": "try-view",
+      "type": "check",
+      "title": "Where does the speaker stand?",
+      "item": {
+        "id": "view-and-gain",
+        "type": "choice",
+        "skills": ["ela.speaking.evaluate-speaker"],
+        "prompt": "At a town meeting, a man speaks for a new parking garage: “Everyone knows that shops die without parking. My own lot next door is full each day.” What is his point of view, and what should you ask?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He is neutral, so his facts need no check.",
+            "feedback": "He speaks *for* the garage. And what does he own?"
+          },
+          {
+            "id": "b",
+            "text": "He owns a lot, so ask what he gains from a garage."
+          },
+          {
+            "id": "c",
+            "text": "He is against cars, so ask why he drives.",
+            "feedback": "Read his first sentence again."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does he tell about himself, almost by the way?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He earns money with parking. Maybe he would run the garage, or sell his land for it. His view may still be right. But now you know what to ask.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "try-bent",
+      "type": "check",
+      "title": "True, but bent",
+      "item": {
+        "id": "bent-average",
+        "type": "choice",
+        "skills": ["ela.speaking.evaluate-speaker"],
+        "prompt": "“On our street, people earn \\$90,000 on average. So nobody here needs help with the rent!” Nine families earn \\$40,000 each, and one earns \\$540,000. What is wrong with the speech?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The average is wrong.",
+            "feedback": "Add up: 9 × 40,000 + 540,000 = 900,000. Divide it by 10."
+          },
+          {
+            "id": "b",
+            "text": "The average is right, but it hides nine families."
+          },
+          {
+            "id": "c",
+            "text": "Nothing is wrong, since numbers do not lie.",
+            "feedback": "Look at what nine of ten families earn."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Work out the average. Then ask whom it describes.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The number is true, but it is bent: one very rich family pulls it up. Nine of ten families earn less than half of it.",
+        "difficulty": 1.7
+      }
     },
     {
       "id": "why",

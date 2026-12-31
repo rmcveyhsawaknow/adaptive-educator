@@ -5,7 +5,7 @@
   "summary": "Weigh accounts that clash, and say what the evidence allows.",
   "skills": ["ela.informational.accounts-that-clash"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -88,6 +88,42 @@
       "title": "Then and now",
       "body": "Now read what the National Park Service writes today. Its page tells how the witnesses contradicted each other, and that this “helped to sow seeds of doubt in the jury.” Its authors were not there. But their notes name a history book and the papers of John Adams, who defended Preston.\n\nA **primary** source is from the time itself. A **secondary** source looks back. The first is closer, and the second can compare more sources. Read closely here, too. The page also says that there was “not sufficient evidence to prove that Preston had given the fatal order.” But this is what “the defense argued.” The authors pass it on, and do not say it themselves. The town’s report and this page do not say the same. So ask what each one is based on.",
       "sources": ["nps-trial", "rug-narrative", "mhs-massacre"]
+    },
+    {
+      "id": "try-then-now",
+      "type": "check",
+      "title": "Then and now",
+      "item": {
+        "id": "primary-secondary",
+        "type": "choice",
+        "skills": ["ela.informational.accounts-that-clash"],
+        "prompt": "The town’s report of 1770 says that Preston “is said to have ordered them to fire”. A page of the National Park Service of today says that the witnesses contradicted each other. How do the two treat the same question?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both say that he gave the order.",
+            "feedback": "Read the second one again."
+          },
+          {
+            "id": "b",
+            "text": "The report passes on the charge, and the page weighs the witnesses."
+          },
+          {
+            "id": "c",
+            "text": "The page of today must be wrong, since its authors were not there.",
+            "feedback": "What can they compare that nobody could in March 1770?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who wants to win a case? Who looks back at the whole trial?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The primary source shows what the town wanted people to believe. The secondary source had the trial and all its witnesses in front of it. Neither one replaces the other.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "worked",

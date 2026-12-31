@@ -5,7 +5,7 @@
   "summary": "Judge how the order of sentences and parts carries an argument.",
   "skills": ["ela.informational.words-and-build"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -236,6 +236,42 @@
           }
         ],
         "explanation": "The other steps are facts. This one is a rule, and the whole chain hangs on it. You can doubt it: somebody may have lost the bike and want it back.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-enough",
+      "type": "check",
+      "title": "Is it true, and is it enough?",
+      "item": {
+        "id": "enough-true",
+        "type": "choice",
+        "skills": ["ela.informational.words-and-build"],
+        "prompt": "A made-up speech: “(1) Our town should stop using salt on the roads. (2) Salt harms trees. (3) On Oak Street, two trees died last year. (4) And salt has never helped anybody.” Which judgment is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All of it is true, and it is enough.",
+            "feedback": "Look at the word “never”."
+          },
+          {
+            "id": "b",
+            "text": "Two trees are little evidence, and sentence 4 is false."
+          },
+          {
+            "id": "c",
+            "text": "Sentence 2 is the claim.",
+            "feedback": "Which sentence says what should happen?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Check two things: is each sentence true, and is there enough of it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two trees may have died of something else. And salt does melt ice, so “never” is false. The claim may still be right, but it needs better support.",
         "difficulty": 2.0
       }
     },
