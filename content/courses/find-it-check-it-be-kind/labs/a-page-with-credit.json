@@ -1,0 +1,293 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-page-with-credit",
+  "minutes": 12,
+  "title": "A page with credit",
+  "summary": "Sort works by what you may do, lay a credit line, and let three people try the page.",
+  "skills": ["computing.design.use-with-credit", "computing.design.many-views"],
+  "difficulty": -0.6,
+  "goal": "Each work is on the tray that fits its license. The credit line on the rack goes: title, maker, site, license, day. The three notes from people who tried the page lead to three changes on the notice board.",
+  "materials": [
+    {
+      "id": "ask-tray",
+      "name": "Tray “Ask first”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "name-tray",
+      "name": "Tray “Use it, name the maker”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "free-tray",
+      "name": "Tray “Belongs to all”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "newsphoto",
+      "name": "Photo from a newspaper, “all rights”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "ccbee",
+      "name": "Photo “Bee on clover,” CC BY",
+      "equipment": "word-card"
+    },
+    {
+      "id": "oldmap",
+      "name": "Map from the year 1790, public domain",
+      "equipment": "word-card"
+    },
+    {
+      "id": "nolicense",
+      "name": "Drawing with no license",
+      "equipment": "word-card"
+    },
+    {
+      "id": "ccsong",
+      "name": "Song “Buzz,” CC BY",
+      "equipment": "word-card"
+    },
+    {
+      "id": "credit-rack",
+      "name": "Rack “Credit”",
+      "equipment": "row"
+    },
+    {
+      "id": "day",
+      "name": "Card “May 4”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "lic",
+      "name": "Card “CC BY”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "maker",
+      "name": "Card “by Ana Ruiz”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "site",
+      "name": "Card “openpics.example”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "ttl",
+      "name": "Card “Bee on clover”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "nice",
+      "name": "Card “very nice!”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "changes",
+      "name": "Notice board “Changes”",
+      "equipment": "place-notice",
+      "only": true
+    },
+    {
+      "id": "larger",
+      "name": "Change “larger letters”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "explain",
+      "name": "Change “explain the word with a picture”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "alttext",
+      "name": "Change “a text for each photo”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "glitter",
+      "name": "Change “more glitter”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "sort",
+      "title": "What may you do?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-newsphoto",
+          "instruction": "A photo from a newspaper: “all rights.” Put it on the tray “Ask first,” “Use it, name the maker” or “Belongs to all.”",
+          "action": "place",
+          "target": "newsphoto",
+          "to": "ask-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Read the license. No license means all rights.",
+          "feedback": "The newspaper has all rights. You have to ask.",
+          "stays": true
+        },
+        {
+          "id": "put-ccbee",
+          "instruction": "The photo “Bee on clover” with CC BY. Put it on the tray “Ask first,” “Use it, name the maker” or “Belongs to all.”",
+          "action": "place",
+          "target": "ccbee",
+          "to": "name-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Read the license. No license means all rights.",
+          "feedback": "CC BY says yes, if you name the maker.",
+          "stays": true
+        },
+        {
+          "id": "put-oldmap",
+          "instruction": "A map from 1790, in the public domain. Put it on the tray “Ask first,” “Use it, name the maker” or “Belongs to all.”",
+          "action": "place",
+          "target": "oldmap",
+          "to": "free-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Read the license. No license means all rights.",
+          "feedback": "Works in the public domain belong to all.",
+          "stays": true
+        },
+        {
+          "id": "put-nolicense",
+          "instruction": "A drawing with no license at all. Put it on the tray “Ask first,” “Use it, name the maker” or “Belongs to all.”",
+          "action": "place",
+          "target": "nolicense",
+          "to": "ask-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Read the license. No license means all rights.",
+          "feedback": "No license means that all rights are with the maker.",
+          "stays": true
+        },
+        {
+          "id": "put-ccsong",
+          "instruction": "The song “Buzz” with CC BY. Put it on the tray “Ask first,” “Use it, name the maker” or “Belongs to all.”",
+          "action": "place",
+          "target": "ccsong",
+          "to": "name-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Read the license. No license means all rights.",
+          "feedback": "CC BY says yes, if you name the maker.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "credit",
+      "title": "Give credit",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-credit",
+          "instruction": "Now the credit for the bee photo. Lay it on the rack “Credit”: title, maker, site, license, and the day you looked at it. One card does not belong there.",
+          "action": "set",
+          "target": "credit-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "ttl-maker-site-lic-day"
+          },
+          "hint": "Start with the name of the photo, then who made it.",
+          "feedback": "Go through it: title, maker, site, license, day. Which card is not in its place?"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "title": "Who tried it?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-larger",
+          "instruction": "Theo’s grandpa says: “I cannot read this. It is so tiny.” Which change helps? Hang it on the notice board “Changes.”",
+          "action": "place",
+          "target": "larger",
+          "to": "changes",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What is too small?",
+          "feedback": "He sees it if the letters are larger.",
+          "stays": true
+        },
+        {
+          "id": "put-explain",
+          "instruction": "Lin is learning English. She says: “What is a *pollinator*?” Which change helps? Hang it on the notice board “Changes.”",
+          "action": "place",
+          "target": "explain",
+          "to": "changes",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What would help you with a word you do not know?",
+          "feedback": "Lin needs to know what the word means.",
+          "stays": true
+        },
+        {
+          "id": "put-alttext",
+          "instruction": "Kai cannot see. Kai says: “My device reads the page to me, but it says nothing about the pictures.” Which change helps? Hang it on the notice board “Changes.”",
+          "action": "place",
+          "target": "alttext",
+          "to": "changes",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What can the device read out loud?",
+          "feedback": "The device can read a text about the photo to Kai.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 12
+  },
+  "guidance": ["guided", "hinted"],
+  "sources": ["cc", "cite"]
+}

@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-file-for-each-kind",
+  "title": "A file for each kind",
+  "summary": "Tell kinds of files apart, and find the program for each.",
+  "skills": ["computing.data.kinds-and-sizes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-byte",
+        "type": "choice",
+        "skills": ["computing.data.on-and-off"],
+        "prompt": "A is 65, B is 66, C is 67. What do the codes 66, 65, 68 say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "BAD"
+          },
+          {
+            "id": "b",
+            "text": "BAT",
+            "feedback": "What comes three after A?"
+          },
+          {
+            "id": "c",
+            "text": "DAB",
+            "feedback": "Read them from left to right."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Go letter by letter. What comes after C?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "66 is B, 65 is A, and 68 is one more than 67, so it is D.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Strange signs",
+      "body": "Omar sends Nadia four files. One of them opens as a page full of strange signs. Is it broken? No. The wrong program tried to read it."
+    },
+    {
+      "id": "data",
+      "type": "text",
+      "title": "Kinds of data",
+      "body": "All of these are **data**: numbers, words, signs, pictures, sounds, even the color of each pixel. They are all kept in bits. But each kind has its own way of putting the bits in order. That way is called a **file format**.",
+      "sources": ["uri-bits", "um-formats"]
+    },
+    {
+      "id": "kinds",
+      "type": "image",
+      "title": "Read the ending",
+      "image": {
+        "src": "media/kinds.svg",
+        "alt": "Four files: .txt words, text editor. .jpg a picture, photo program. .mp3 sound, music player. .mp4 video, video player."
+      },
+      "body": "The end of the name tells you the format. *.txt* is plain words. *.docx* is a page with fonts and pictures. *.jpg* and *.png* are pictures. *.mp3* and *.wav* are sound. *.mp4* is video. *.xlsx* is a table. *.pdf* is a finished page that looks the same everywhere.",
+      "sources": ["um-formats"]
+    },
+    {
+      "id": "match",
+      "type": "text",
+      "title": "The right program",
+      "body": "Each format has programs that can read it. A computer looks at the ending and picks one. If you change *heron.jpg* to *heron.mp3*, the bits stay the same. It is still a picture, but now the music player tries to play it."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Omar has *creek.wav, creek.docx* and *creek.png*. He wants to hear the water. Which one does he open, and with what?",
+      "work": ["*.docx* is a page, and *.png* is a picture.", "*.wav* is sound."],
+      "answer": "He opens *creek.wav* with a music player."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ending-kind",
+        "type": "match",
+        "skills": ["computing.data.kinds-and-sizes"],
+        "prompt": "Match each file with what is in it.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "frog.mp3",
+            "right": "a sound"
+          },
+          {
+            "id": "p2",
+            "left": "frog.jpg",
+            "right": "a photo"
+          },
+          {
+            "id": "p3",
+            "left": "frog.docx",
+            "right": "a page with words"
+          },
+          {
+            "id": "p4",
+            "left": "frog.xlsx",
+            "right": "a table"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look only at the ending.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The ending tells the format: mp3 is sound, jpg is a picture, docx is a page, xlsx is a table.",
+        "difficulty": -0.6,
+        "sources": ["um-formats"]
+      },
+      "others": [
+        {
+          "id": "video-ending",
+          "type": "choice",
+          "skills": ["computing.data.kinds-and-sizes"],
+          "prompt": "You want to watch a video of a duck. Which file do you open?",
+          "options": [
+            {
+              "id": "a",
+              "text": "duck.mp4"
+            },
+            {
+              "id": "b",
+              "text": "duck.txt",
+              "feedback": "That holds plain words."
+            },
+            {
+              "id": "c",
+              "text": "duck.jpg",
+              "feedback": "That is a picture that does not move."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which ending stands for video?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "mp4 is a video format.",
+          "difficulty": -1.1,
+          "sources": ["um-formats"]
+        },
+        {
+          "id": "rename",
+          "type": "choice",
+          "skills": ["computing.data.kinds-and-sizes"],
+          "prompt": "Lea changes the name *song.mp3* to *song.jpg*. What does she have now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a picture of the song",
+              "feedback": "No one drew a picture."
+            },
+            {
+              "id": "b",
+              "text": "nothing, the file is empty",
+              "feedback": "The bits are still there."
+            },
+            {
+              "id": "c",
+              "text": "a sound with the wrong ending"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Did the bits change, or only the name?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the name changed. The bits are still sound, and the photo program cannot read them.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Page or poster?",
+      "problem": "You want to send a finished poster. The other person should not change it by accident. Would you send .docx or .pdf?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["A docx is made to be changed.", "A pdf is made to look the same everywhere."],
+      "answer": "I would send a pdf, because the poster is done, and it will look the same on their computer."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you compare how much room files need."
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "search-for-real",
+  "title": "Search and make rules for real",
+  "summary": "Search with a helper, give credit, and write a code of conduct.",
+  "skills": [
+    "computing.data.search",
+    "computing.data.judge-sources",
+    "computing.design.use-with-credit",
+    "computing.design.stand-up-online"
+  ],
+  "modalities": ["read", "hands-on"],
+  "minutes": 15,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ask",
+        "type": "choice",
+        "skills": ["computing.design.many-views"],
+        "prompt": "Why does a good team ask people who are not like them?",
+        "options": [
+          {
+            "id": "a",
+            "text": "to have more people to pay",
+            "feedback": "It is not about that."
+          },
+          {
+            "id": "b",
+            "text": "They notice what the team does not see."
+          },
+          {
+            "id": "c",
+            "text": "to find out who is right",
+            "feedback": "It is not a contest."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the man with the peeler not know at first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each person notices something else.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A real question",
+      "body": "You can now search, check and give credit. Try it with a real question, together with a trusted adult."
+    },
+    {
+      "id": "show",
+      "type": "example",
+      "problem": "Amira’s question: “How do owls hear so well?” What does she show her helper?",
+      "work": [
+        "Search 1: *owls hear*. There were too many results, and some were songs. Search 2: *owl AND hearing NOT song*.",
+        "She picked a page by a bird museum. Who: a bird expert. When: this year. Why: to teach. A second page says the same.",
+        "“How owls hear,” by J. Marsh, birdmuseum.example. I looked at it on May 9.",
+        "Her rules for the family chat: “1. We write kindly. 2. We ask before we post a photo. 3. If something is mean, we stop, save and tell.”"
+      ],
+      "answer": "She has an answer, two sources, a citation and three rules."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "amira-second",
+        "type": "choice",
+        "skills": ["computing.data.search"],
+        "prompt": "Why did Amira search a second time?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The first search brought songs, too."
+          },
+          {
+            "id": "b",
+            "text": "A second search is always better.",
+            "feedback": "Only if you change something."
+          },
+          {
+            "id": "c",
+            "text": "The first page was too old.",
+            "feedback": "She did not say that."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What was wrong with the first results?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She looked at the results and changed her search.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "amira-who",
+          "type": "choice",
+          "skills": ["computing.data.search"],
+          "prompt": "Which word did Amira take out of her results?",
+          "options": [
+            {
+              "id": "a",
+              "text": "owl",
+              "feedback": "She needs it."
+            },
+            {
+              "id": "b",
+              "text": "hearing",
+              "feedback": "She needs it."
+            },
+            {
+              "id": "c",
+              "text": "song"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which word stands after NOT?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "NOT song takes out the pages with songs.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "amira-better",
+          "type": "choice",
+          "skills": ["computing.data.search"],
+          "prompt": "Amira now gets only two results. How can she get more?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add NOT museum",
+              "feedback": "That takes even more away."
+            },
+            {
+              "id": "b",
+              "text": "Type *owl AND (hearing OR ears)*"
+            },
+            {
+              "id": "c",
+              "text": "Add AND feathers",
+              "feedback": "Then a page must have one more word."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which small word gives more results?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With OR, pages with “ears” count, too.",
+          "difficulty": -0.1,
+          "sources": ["boolean"]
+        }
+      ]
+    },
+    {
+      "id": "search-and-rules",
+      "title": "Search, cite and write your rules",
+      "type": "helper",
+      "skills": [
+        "computing.data.search",
+        "computing.data.judge-sources",
+        "computing.design.use-with-credit",
+        "computing.design.stand-up-online"
+      ],
+      "difficulty": -0.1,
+      "body": "1. Write down a question that you really have. Underline two or three keywords.\n2. Sit down with your helper at a search page for kids or for your library. Search. Look at the results, change your search and search again. Use AND, OR, NOT, quotation marks or a limiter.\n3. Pick a page. Tell your helper who made it, when, why, and where the proof is. Find the fact in a second source.\n4. Write a citation: title, maker, site and the day you looked at it. Use the form your school uses, if it has one.\n5. Write three rules for a chat or a game with your family or friends. One rule says what to do if someone is mean.",
+      "minutes": 30,
+      "things": [
+        "a computer or a tablet",
+        "a search page that your helper picks",
+        "paper and a pencil",
+        "a helper"
+      ],
+      "lookFor": [
+        {
+          "id": "two-keywords",
+          "text": "Used two or more keywords",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "changed-search",
+          "text": "Changed the search after a look at the results",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "told-who",
+          "text": "Told who made the page, when and why, and found the fact in a second source",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "wrote-citation",
+          "text": "Wrote a citation with title, maker, site and day",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "three-rules",
+          "text": "Wrote three rules, and one says what to do if someone is mean",
+          "must": true,
+          "back": "show"
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}

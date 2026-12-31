@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "can-you-trust-it",
+  "title": "Can you trust it?",
+  "summary": "Ask four questions about a page before you use it.",
+  "skills": ["computing.data.judge-sources"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-not",
+        "type": "choice",
+        "skills": ["computing.data.search"],
+        "prompt": "You want pages on *seals*, the animals, but you get rubber seals for doors. What do you type?",
+        "options": [
+          {
+            "id": "a",
+            "text": "seals OR rubber",
+            "feedback": "Then you get even more rubber."
+          },
+          {
+            "id": "b",
+            "text": "seals NOT rubber"
+          },
+          {
+            "id": "c",
+            "text": "“rubber seals”",
+            "feedback": "That is what you do not want."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which word must go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "NOT takes out the pages with rubber.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Top is not best",
+      "image": {
+        "src": "media/results.svg",
+        "alt": "Three results. An ad for Bee-Gone spray. Plants that bees like, by a state park, updated last month. My cat and a bee, very funny."
+      },
+      "body": "Room 5 searches for *plants bees garden*. (We made these results up.) The first one stands at the top. Is it the best? Look at the small word *Ad*: someone paid to be there."
+    },
+    {
+      "id": "ask",
+      "type": "image",
+      "title": "Four questions",
+      "image": {
+        "src": "media/questions.svg",
+        "alt": "Four questions: Who wrote it? When was it updated? Proof: can I find it twice? Why: to sell, or to teach?"
+      },
+      "body": "Ask four questions. **Who** wrote it, and do they know a lot about it? **When** was it written or updated? **Proof**: does it say where the facts come from? Can you find the same in another place? **Why** is it there: to teach, to sell or to make you laugh?",
+      "sources": ["psu-criteria"]
+    },
+    {
+      "id": "leave",
+      "type": "text",
+      "title": "Look somewhere else",
+      "body": "Here is what fact checkers do. They do not stay on the page. They open a second page and look up who made the first one. A page can say nice things about itself. What do others say about it?",
+      "sources": ["psu-criteria"]
+    },
+    {
+      "id": "fit",
+      "type": "text",
+      "title": "Does it fit?",
+      "body": "A page can be true and still not fit. A book for scientists may be too hard. A page on bees in Japan may not help with a garden in Ohio. So ask one more thing: *does it answer my question?*",
+      "sources": ["psu-criteria"]
+    },
+    {
+      "id": "ai",
+      "type": "text",
+      "title": "When AI answers",
+      "body": "Some search pages show an answer that AI wrote. It can sound sure and be wrong. Ask the same four questions. Open the pages it names. If it names none, look for the fact on your own.",
+      "sources": ["psu-criteria"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A page says: “Bees never sleep! Buy our bee pillow.” Can Theo use it?",
+      "work": [
+        "Who? A shop.",
+        "Why? To sell pillows.",
+        "Proof? It names none, and a page of a zoo says something else."
+      ],
+      "answer": "No. He uses the page of the zoo and looks for one more."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-page",
+        "type": "choice",
+        "skills": ["computing.data.judge-sources"],
+        "prompt": "You need to know which plants help bees. Which page do you use?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a page by the state park, updated last month"
+          },
+          {
+            "id": "b",
+            "text": "the ad for a bee spray, because it is at the top",
+            "feedback": "Someone paid for that place."
+          },
+          {
+            "id": "c",
+            "text": "a page by “beefan7” that names no source",
+            "feedback": "Who is that? Where do the facts come from?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who wrote it, when, and why?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The park knows nature, and the page is new.",
+        "difficulty": -0.6,
+        "sources": ["psu-criteria"]
+      },
+      "others": [
+        {
+          "id": "four-match",
+          "type": "match",
+          "skills": ["computing.data.judge-sources"],
+          "prompt": "Which question does each clue answer?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "Who?",
+              "right": "“by Dr. Lee, who studies insects”"
+            },
+            {
+              "id": "p2",
+              "left": "When?",
+              "right": "“updated in May this year”"
+            },
+            {
+              "id": "p3",
+              "left": "Why?",
+              "right": "“Buy it today!”"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Look for a name, a date and a goal.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A name tells who, a date tells when, and “Buy it” tells why the page is there.",
+          "difficulty": -1.1,
+          "sources": ["psu-criteria"]
+        },
+        {
+          "id": "two-say-different",
+          "type": "choice",
+          "skills": ["computing.data.judge-sources"],
+          "prompt": "Page A says the bridge is 90 years old. Page B says 120. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take the larger number.",
+              "feedback": "Large does not mean right."
+            },
+            {
+              "id": "b",
+              "text": "Take the number in the middle.",
+              "feedback": "Then you have a number that no one gave."
+            },
+            {
+              "id": "c",
+              "text": "Look for a third source that knows the town."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would help you to find out who is right?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If two sources do not agree, you need more proof.",
+          "difficulty": -0.1,
+          "sources": ["psu-criteria"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Nice, but true?",
+      "problem": "A page has great photos and no mistakes in spelling. Does that make it true?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Anyone can make a nice page.", "Who wrote it? Is there proof?"],
+      "answer": "No. It looks good, but I still have to ask who, when, proof and why."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: may you use what you found?"
+    }
+  ]
+}

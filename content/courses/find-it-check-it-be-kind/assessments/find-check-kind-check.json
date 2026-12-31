@@ -1,0 +1,844 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "find-check-kind-check",
+  "minutes": 28,
+  "title": "Show what you can do",
+  "summary": "Twenty-three questions and tasks about searching, sources, credit, private information, footprints and kind words.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "search",
+      "title": "Search",
+      "domains": ["computing.data.search"],
+      "floor": 0.25
+    },
+    {
+      "id": "sources",
+      "title": "Judge sources",
+      "domains": ["computing.data.judge-sources"],
+      "floor": 0.25
+    },
+    {
+      "id": "credit",
+      "title": "Use with credit",
+      "domains": ["computing.design.use-with-credit"],
+      "floor": 0.25
+    },
+    {
+      "id": "protect",
+      "title": "Protect information",
+      "domains": ["computing.systems.protect-information"],
+      "floor": 0.25
+    },
+    {
+      "id": "footprint",
+      "title": "Footprints and ads",
+      "domains": ["computing.design.footprint"],
+      "floor": 0.25
+    },
+    {
+      "id": "kind",
+      "title": "Kind online",
+      "domains": ["computing.design.stand-up-online"],
+      "floor": 0.25
+    },
+    {
+      "id": "views",
+      "title": "Many views",
+      "domains": ["computing.design.many-views"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-keywords",
+      "type": "choice",
+      "skills": ["computing.data.search"],
+      "prompt": "“How long do sea turtles live?” Which keywords do you type?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how long do",
+          "feedback": "These words are on nearly every page."
+        },
+        {
+          "id": "b",
+          "text": "sea turtles age"
+        },
+        {
+          "id": "c",
+          "text": "animals",
+          "feedback": "That is far too wide."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which words must be on the page?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They are the words that matter.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "t-build-search",
+      "type": "task",
+      "skills": ["computing.data.search"],
+      "prompt": "Build a search.",
+      "goal": "You look for pages about penguins that live in zoos. Ice hockey pages about a team with that name must stay out. On the rack “Search,” lay: penguins, a small word, zoo, a small word, hockey. Then take a close look at the rack.",
+      "difficulty": -0.6,
+      "explanation": "penguins AND zoo NOT hockey: the first two words must be there, and the last one must not.",
+      "points": 2,
+      "materials": [
+        {
+          "id": "q-rack",
+          "name": "Rack “Search”",
+          "equipment": "row"
+        },
+        {
+          "id": "penguins",
+          "name": "Word “penguins”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "zoo",
+          "name": "Word “zoo”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "hockey",
+          "name": "Word “hockey”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "and",
+          "name": "Small word “AND”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "or",
+          "name": "Small word “OR”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "not",
+          "name": "Small word “NOT”",
+          "equipment": "word-card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "build",
+          "title": "Build it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "see-search",
+              "instruction": "Lay the search on the rack. Then take a close look at it.",
+              "action": "inspect",
+              "target": "q-rack",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "penguins-and-zoo-not-hockey"
+              },
+              "feedback": "Zoo must be there, so AND goes before it. Hockey must not be there, so NOT goes before it.",
+              "stays": true,
+              "until": ["q-rack", "penguins", "zoo", "hockey", "and", "or", "not"]
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-refine",
+      "type": "choice",
+      "skills": ["computing.data.search"],
+      "prompt": "You search for *“blue whale song at night”* with the quotation marks and get no result. What do you change first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add NOT whale.",
+          "feedback": "You want whales."
+        },
+        {
+          "id": "b",
+          "text": "Search for the same again.",
+          "feedback": "You will get the same: nothing."
+        },
+        {
+          "id": "c",
+          "text": "Take the marks away."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do the marks ask for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The marks ask for just these words in this order. Hardly any page has that.",
+      "difficulty": -0.1,
+      "sources": ["boolean"]
+    },
+    {
+      "id": "t-trust",
+      "type": "choice",
+      "skills": ["computing.data.judge-sources"],
+      "prompt": "Look at the results. You want to know what owls eat. Which one do you open?",
+      "image": {
+        "src": "media/t-results.svg",
+        "alt": "Three results. A: Buy the best owl lamp, a shop. B: What barn owls eat, a bird museum, by an expert. C: Owls eat only pizza, a joke page."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "It wants to sell a lamp."
+        },
+        {
+          "id": "b",
+          "text": "B"
+        },
+        {
+          "id": "c",
+          "text": "C",
+          "feedback": "It is a joke page."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who knows a lot about owls?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "B is by a bird expert at a museum, and it answers your question.",
+      "difficulty": -0.6,
+      "sources": ["psu-criteria"]
+    },
+    {
+      "id": "t-when",
+      "type": "choice",
+      "skills": ["computing.data.judge-sources"],
+      "prompt": "You need to know who is the mayor **now**. Which clue on a page matters the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the day it was updated"
+        },
+        {
+          "id": "b",
+          "text": "the number of photos",
+          "feedback": "Photos do not tell if it is still true."
+        },
+        {
+          "id": "c",
+          "text": "the color of the title",
+          "feedback": "That tells you nothing."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which clue tells you if it is still true?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An old page may name the mayor of ten years ago.",
+      "difficulty": -1.1,
+      "sources": ["psu-criteria"]
+    },
+    {
+      "id": "t-ai-answer",
+      "type": "choice",
+      "skills": ["computing.data.judge-sources"],
+      "prompt": "An AI answer says that your town was founded in 1820. It names no source. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use it. A computer does not make mistakes.",
+          "feedback": "AI can sound sure and be wrong."
+        },
+        {
+          "id": "b",
+          "text": "Ask it again, and use the second answer.",
+          "feedback": "It can be wrong two times."
+        },
+        {
+          "id": "c",
+          "text": "Look for the year on the page of the town museum."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where could the proof be?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You need a source that knows the town and that you can check.",
+      "difficulty": -0.1,
+      "sources": ["psu-criteria"]
+    },
+    {
+      "id": "t-license",
+      "type": "choice",
+      "skills": ["computing.design.use-with-credit"],
+      "prompt": "Your class makes a film and needs music. No one has time to ask. Which song do you take?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the newest hit, just the best part",
+          "feedback": "All rights are with the makers."
+        },
+        {
+          "id": "b",
+          "text": "a song in the public domain"
+        },
+        {
+          "id": "c",
+          "text": "a song from a page that does not say who made it",
+          "feedback": "Then you do not know if you may."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "For which one do you not have to ask?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It belongs to all, so you do not have to ask.",
+      "difficulty": -0.6,
+      "sources": ["cc"]
+    },
+    {
+      "id": "t-purpose",
+      "type": "choice",
+      "skills": ["computing.design.use-with-credit"],
+      "prompt": "What is copyright for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "so that people can decide about the work they made"
+        },
+        {
+          "id": "b",
+          "text": "so that no one can ever hear a song",
+          "feedback": "You can hear it. You may not just copy it."
+        },
+        {
+          "id": "c",
+          "text": "so that all pictures look the same",
+          "feedback": "It has nothing to do with that."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Whom does it help?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The makers decide, and they can earn money with their work.",
+      "difficulty": -1.1,
+      "sources": ["law-rights"]
+    },
+    {
+      "id": "t-cite",
+      "type": "order",
+      "skills": ["computing.design.use-with-credit"],
+      "prompt": "Make a credit line for a sound. Order: title, maker, site, day.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "“Frogs at night”"
+        },
+        {
+          "id": "b",
+          "text": "by Lee Ward"
+        },
+        {
+          "id": "c",
+          "text": "soundpond.example"
+        },
+        {
+          "id": "d",
+          "text": "I listened to it on June 2."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is it called? Who made it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Title, maker, site, day. Now all can find the sound.",
+      "difficulty": -0.1,
+      "sources": ["cite"]
+    },
+    {
+      "id": "t-mail-sign",
+      "type": "choice",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "Look at the message. What is the best thing to do?",
+      "image": {
+        "src": "media/t-mail.svg",
+        "alt": "A message from helpdesk@libary-free.example: Your card is blocked! Answer today. Send us your name and birth date."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Answer today, so that the card works again.",
+          "feedback": "That is what the trick wants."
+        },
+        {
+          "id": "b",
+          "text": "Send only your birth date, not your name.",
+          "feedback": "A birth date is private, too."
+        },
+        {
+          "id": "c",
+          "text": "Show it to an adult, and ask at the library."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does it want, and how fast?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It wants private information, it wants it fast, and the address is odd. At the library, you can find out if it is true.",
+      "difficulty": -0.6,
+      "sources": ["arizona"]
+    },
+    {
+      "id": "t-threats",
+      "type": "match",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "Which way to protect yourself fits which problem?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "an update",
+          "right": "A hole was found in a program."
+        },
+        {
+          "id": "p2",
+          "left": "a code on a second device",
+          "right": "Someone found out your password."
+        },
+        {
+          "id": "p3",
+          "left": "a made-up user name",
+          "right": "A game shows your name to all."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What closes a hole?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An update closes holes, a second way keeps thieves out, and a made-up name does not tell who you are.",
+      "difficulty": -1.1,
+      "sources": ["arizona"]
+    },
+    {
+      "id": "t-real-problem",
+      "type": "choice",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "Thieves lock all computers of a hospital. What is the worst part of it for the sick?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The doctors cannot see what each person needs."
+        },
+        {
+          "id": "b",
+          "text": "The hospital has to buy new pens.",
+          "feedback": "That is not so bad."
+        },
+        {
+          "id": "c",
+          "text": "The TV in the rooms is off.",
+          "feedback": "That is not the worst part."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is in the files?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without the files, help comes later, and mistakes can happen. That is why cybersecurity matters.",
+      "difficulty": -0.1,
+      "sources": ["hospital"]
+    },
+    {
+      "id": "t-pieces",
+      "type": "choice",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "Which post tells a stranger the most about where to find Eli?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“I love soccer!”",
+          "feedback": "Many kids love soccer."
+        },
+        {
+          "id": "b",
+          "text": "“Game at Pine Field, each Friday at 4!”"
+        },
+        {
+          "id": "c",
+          "text": "“My cat is so funny.”",
+          "feedback": "That does not tell a place."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one has a place and a time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It tells the place, the day and the time.",
+      "difficulty": -0.6,
+      "sources": ["iu-pii"]
+    },
+    {
+      "id": "t-footprint",
+      "type": "choice",
+      "skills": ["computing.design.footprint"],
+      "prompt": "What is a digital footprint?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a photo of a foot",
+          "feedback": "It is about all you do online."
+        },
+        {
+          "id": "b",
+          "text": "the size of a file",
+          "feedback": "That is something else."
+        },
+        {
+          "id": "c",
+          "text": "the marks you leave with all you do online"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you leave in wet sand?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Searches, games, likes, photos and chats all leave marks.",
+      "difficulty": -1.1,
+      "sources": ["nsw-footprint"]
+    },
+    {
+      "id": "t-tracking",
+      "type": "choice",
+      "skills": ["computing.design.footprint"],
+      "prompt": "A page asks: “May we use cookies for ads?” You say no. What changes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ad firms learn less about you."
+        },
+        {
+          "id": "b",
+          "text": "You will never see an ad again.",
+          "feedback": "You still see ads. They just know less about you."
+        },
+        {
+          "id": "c",
+          "text": "The page has to close.",
+          "feedback": "The page can go on without them."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do ad firms do with a cookie?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without these cookies, it is harder for ad firms to follow you from page to page.",
+      "difficulty": -0.6,
+      "sources": ["ny-tracking"]
+    },
+    {
+      "id": "t-care-trail",
+      "type": "choice",
+      "skills": ["computing.design.footprint"],
+      "prompt": "Which one takes care of your footprint **and** of that of others?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Post a photo of the team, and delete it if someone is mad.",
+          "feedback": "Someone may have saved it by then."
+        },
+        {
+          "id": "b",
+          "text": "Ask the team first, and turn off “where I am.”"
+        },
+        {
+          "id": "c",
+          "text": "Use the name of a friend for your posts.",
+          "feedback": "Then it goes on the trail of your friend."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you do before you post?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You ask first, and the photo does not tell where you are.",
+      "difficulty": -0.1,
+      "sources": ["nsw-footprint"]
+    },
+    {
+      "id": "t-forms",
+      "type": "match",
+      "skills": ["computing.design.stand-up-online"],
+      "prompt": "Which form of cyberbullying is it?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "flaming",
+          "right": "Two kids fight in the game chat with bad words."
+        },
+        {
+          "id": "p2",
+          "left": "exclusion",
+          "right": "The group blocks Ann, so that she sees nothing."
+        },
+        {
+          "id": "p3",
+          "left": "outing",
+          "right": "Jo posts what Max told her in secret."
+        },
+        {
+          "id": "p4",
+          "left": "impersonation",
+          "right": "A fake page has Leo’s name and photo."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who is left out? Whose secret, whose name is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An angry fight, left out, a secret told, a name used.",
+      "difficulty": -0.6,
+      "sources": ["ucla-cyberbullying"]
+    },
+    {
+      "id": "t-grow",
+      "type": "choice",
+      "skills": ["computing.design.stand-up-online"],
+      "prompt": "Two kids fight in a chat. More and more join in. What helps to end it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write who is right.",
+          "feedback": "Then one side gets even angrier."
+        },
+        {
+          "id": "b",
+          "text": "Post it on a second page, so that more people see it.",
+          "feedback": "That makes it grow."
+        },
+        {
+          "id": "c",
+          "text": "Do not join in, save it, and tell an adult."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What makes a fight grow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each answer makes it grow. An adult can end it.",
+      "difficulty": -0.1,
+      "sources": ["ucla-cyberbullying"]
+    },
+    {
+      "id": "t-polite",
+      "type": "choice",
+      "skills": ["computing.design.stand-up-online"],
+      "prompt": "You write to a museum that you do not know. How do you start?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Dear museum team,”"
+        },
+        {
+          "id": "b",
+          "text": "“HEY YOU!!!”",
+          "feedback": "That looks like shouting."
+        },
+        {
+          "id": "c",
+          "text": "“sup”",
+          "feedback": "That is for a friend."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who will read it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You do not know them, so you are polite.",
+      "difficulty": -1.1,
+      "sources": ["uw-netiquette"]
+    },
+    {
+      "id": "t-policy",
+      "type": "choice",
+      "skills": ["computing.design.stand-up-online"],
+      "prompt": "Your school has an acceptable use policy. Jon puts a game on the school tablet, though the policy says no. What can happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. Rules are just for grown-ups.",
+          "feedback": "They are for all who use the devices."
+        },
+        {
+          "id": "b",
+          "text": "He may lose the right to use the tablet."
+        },
+        {
+          "id": "c",
+          "text": "The policy goes away.",
+          "feedback": "The rules are still there."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do the rules say about breaking them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All agreed to the rules, and they say what happens if you do not keep to them.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-views",
+      "type": "choice",
+      "skills": ["computing.design.many-views"],
+      "prompt": "A team makes an app for bus times. All in the team are 25 and see well. Whom should they ask to try it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "friends from the team",
+          "feedback": "They are like the team."
+        },
+        {
+          "id": "b",
+          "text": "people who never take the bus",
+          "feedback": "They do not need it."
+        },
+        {
+          "id": "c",
+          "text": "an old man, a kid, and a woman who cannot see"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who uses the bus, but is not like the team?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They take the bus and need other things than the team.",
+      "difficulty": -0.6,
+      "sources": ["csta"]
+    },
+    {
+      "id": "t-views-change",
+      "type": "choice",
+      "skills": ["computing.design.many-views"],
+      "prompt": "Three people say: “I cannot find the back button.” What does a good team do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes the button easier to find."
+        },
+        {
+          "id": "b",
+          "text": "It tells them to look harder.",
+          "feedback": "Then the next one has the same problem."
+        },
+        {
+          "id": "c",
+          "text": "It takes their names off the list.",
+          "feedback": "Then it learns nothing."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did the people help the team to see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What is hard for three is hard for many.",
+      "difficulty": -1.1,
+      "sources": ["csta"]
+    },
+    {
+      "id": "t-views-why",
+      "type": "choice",
+      "skills": ["computing.design.many-views"],
+      "prompt": "The wide, soft handle was made for people with sore hands. Why did so many others buy it, too?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It was the only peeler in the store.",
+          "feedback": "There were many others."
+        },
+        {
+          "id": "b",
+          "text": "A thing that is easy for them is easy for all."
+        },
+        {
+          "id": "c",
+          "text": "They wanted to have sore hands.",
+          "feedback": "No one wants that."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How does a wide, soft handle feel to you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Asking people who have it hard can make a product better for everyone.",
+      "difficulty": -0.1,
+      "sources": ["cooper-hewitt"]
+    }
+  ]
+}

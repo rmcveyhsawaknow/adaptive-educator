@@ -1,0 +1,214 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "say-it-well",
+  "title": "Say it well",
+  "summary": "Choose the way to write, and fit your words to the reader.",
+  "skills": ["computing.design.stand-up-online"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 8,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-footprint",
+        "type": "choice",
+        "skills": ["computing.design.footprint"],
+        "prompt": "You want to post a photo with two friends in it. What do you do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ask both of them."
+          },
+          {
+            "id": "b",
+            "text": "Post it, and ask later.",
+            "feedback": "Then it is a part of their trail already."
+          },
+          {
+            "id": "c",
+            "text": "Cut them out and say nothing.",
+            "feedback": "You can just ask."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Whose trail is it, too?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is a part of their footprint, too.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "A or B?",
+      "image": {
+        "src": "media/two-messages.svg",
+        "alt": "A: WHERE IS YOUR PART??? B: Hi Theo, is your part done? Thanks! Amira."
+      },
+      "body": "Both messages ask the same. How does Theo feel when he reads A? And B? On a screen, no one sees your face or hears your voice. So your words have to do all the work.",
+      "sources": ["uw-netiquette"]
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "Good manners",
+      "body": "Good manners online are called **digital etiquette**. All capitals look like shouting. A joke may be read as mean, so say that it is one. Read your message once more before you send it. Are you angry? Wait until tomorrow.",
+      "sources": ["uw-netiquette"]
+    },
+    {
+      "id": "fit",
+      "type": "text",
+      "title": "Who will read it?",
+      "body": "Then think of the reader. To a friend: “hey, u coming?” To your teacher: “Dear Mr. Ortiz, I am sick today. Could you send me the homework? Thank you, Theo Lang.” An email has a subject, a greeting and your name at the end.",
+      "sources": ["uw-netiquette"]
+    },
+    {
+      "id": "way",
+      "type": "text",
+      "title": "Which way?",
+      "body": "Each way is good for something. An *email* is good for a longer text that can wait. A *chat* is good for a quick question. In a *shared document*, you add a comment and do not delete the work of others. In a *video call*, turn off your microphone when you do not talk. Bad news is best told face to face.",
+      "sources": ["uw-netiquette"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Room 5 wants to ask the mayor for flower beds. Which way, and how do they start?",
+      "work": [
+        "It is a longer text, and the mayor may need time: an email.",
+        "They do not know the mayor well, so they are polite."
+      ],
+      "answer": "Subject: *Flower beds for bees on Main Street*. “Dear Mayor Wells, we are the students of Room 5 …”"
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "to-teacher",
+        "type": "choice",
+        "skills": ["computing.design.stand-up-online"],
+        "prompt": "You want to tell your teacher that you need one more day. Which message fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“NEED MORE TIME!!!”",
+            "feedback": "All capitals look like shouting."
+          },
+          {
+            "id": "b",
+            "text": "“Dear Ms. Bell, may I have one more day? Thank you, Lou”"
+          },
+          {
+            "id": "c",
+            "text": "“yo, cant do it, c u”",
+            "feedback": "That is fine for a friend, not for a teacher."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who will read it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is polite, it asks, and it says who writes.",
+        "difficulty": -0.6,
+        "sources": ["uw-netiquette"]
+      },
+      "others": [
+        {
+          "id": "way-match",
+          "type": "match",
+          "skills": ["computing.design.stand-up-online"],
+          "prompt": "Which way fits best?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "chat",
+              "right": "“Did you bring the glue?”"
+            },
+            {
+              "id": "p2",
+              "left": "email",
+              "right": "a long letter to a museum"
+            },
+            {
+              "id": "p3",
+              "left": "video call",
+              "right": "to show Grandpa your new trick, live"
+            },
+            {
+              "id": "p4",
+              "left": "face to face",
+              "right": "to say sorry after a fight"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one must be live? Which one is long?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Think of how long it is, how fast it must be, and how the other one will feel.",
+          "difficulty": -1.1,
+          "sources": ["uw-netiquette"]
+        },
+        {
+          "id": "shared-doc",
+          "type": "choice",
+          "skills": ["computing.design.stand-up-online"],
+          "prompt": "In the shared document, Theo finds a part by Amira that he thinks is wrong. What does he do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "He deletes it, because it is wrong.",
+              "feedback": "It is her work, and he could be wrong."
+            },
+            {
+              "id": "b",
+              "text": "He writes “lol, wrong” in the chat for all to see.",
+              "feedback": "That hurts, and it does not help."
+            },
+            {
+              "id": "c",
+              "text": "He adds a comment with his reason and a source."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What helps Amira the most?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "He is kind, he gives a reason, and Amira can decide.",
+          "difficulty": -0.1,
+          "sources": ["uw-netiquette"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "To their face",
+      "problem": "Read the last message you wrote. Would you say it the same way to the face of the other person?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["If not, what would you change?"],
+      "answer": "“I wrote ‘hurry up.’ I would say: ‘Are you nearly done? We want to start.’”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: what if someone is mean?"
+    }
+  ]
+}

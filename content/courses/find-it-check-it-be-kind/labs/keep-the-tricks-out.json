@@ -1,0 +1,273 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "keep-the-tricks-out",
+  "minutes": 12,
+  "title": "Keep the tricks out",
+  "summary": "Sort messages, protect an account in two ways, and lock private things away.",
+  "skills": ["computing.systems.protect-information", "computing.design.footprint"],
+  "difficulty": -0.6,
+  "goal": "Each message is where it belongs: a trick goes to the trusted adult, a fine one on the tray “Fine.” Private things are in the safe, and the rest is on the class page. The rack “Log in” has two different ways to show who you are.",
+  "materials": [
+    {
+      "id": "adult",
+      "name": "Desk of a trusted adult",
+      "equipment": "place-inspector",
+      "only": true
+    },
+    {
+      "id": "fine-tray",
+      "name": "Tray “Fine”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "safe",
+      "name": "Safe",
+      "equipment": "place-safe",
+      "only": true
+    },
+    {
+      "id": "class-page",
+      "name": "Class page",
+      "equipment": "place-notice",
+      "only": true
+    },
+    {
+      "id": "prize",
+      "name": "Message “You won! Type your password, quick!”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "due",
+      "name": "Message “Your book is due Friday. The library”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "update",
+      "name": "Pop-up “Computer sick! Click for an update!”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "coach",
+      "name": "Message “Practice is at five. Coach Kim”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "birthdate",
+      "name": "Card “my birth date”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "booktip",
+      "name": "Card “a book tip”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "homeaddress",
+      "name": "Card “my address”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "owldrawing",
+      "name": "Card “my drawing of an owl”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "login-rack",
+      "name": "Rack “Log in”",
+      "equipment": "row"
+    },
+    {
+      "id": "password",
+      "name": "Something you know: a password",
+      "equipment": "word-card"
+    },
+    {
+      "id": "pin",
+      "name": "Something you know: a PIN",
+      "equipment": "word-card"
+    },
+    {
+      "id": "code",
+      "name": "Something you have: a phone with a code",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "messages",
+      "title": "Trick or fine?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-prize",
+          "instruction": "“You won! Type your password, quick!” Is it a trick? Then show it to the trusted adult. If not, put it on the tray “Fine.”",
+          "action": "place",
+          "target": "prize",
+          "to": "adult",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Does it want you to hurry? Does it want something private, or a click?",
+          "feedback": "It wants your password, and it wants it fast. That is phishing.",
+          "stays": true
+        },
+        {
+          "id": "put-due",
+          "instruction": "“Your book is due Friday. The library.” Is it a trick? Then show it to the trusted adult. If not, put it on the tray “Fine.”",
+          "action": "place",
+          "target": "due",
+          "to": "fine-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Does it want you to hurry? Does it want something private, or a click?",
+          "feedback": "It asks for nothing private, and it does not make you hurry.",
+          "stays": true
+        },
+        {
+          "id": "put-update",
+          "instruction": "“Computer sick! Click for an update!” Is it a trick? Then show it to the trusted adult. If not, put it on the tray “Fine.”",
+          "action": "place",
+          "target": "update",
+          "to": "adult",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Does it want you to hurry? Does it want something private, or a click?",
+          "feedback": "Real updates do not come from a pop-up on a web page.",
+          "stays": true
+        },
+        {
+          "id": "put-coach",
+          "instruction": "“Practice is at five. Coach Kim.” Is it a trick? Then show it to the trusted adult. If not, put it on the tray “Fine.”",
+          "action": "place",
+          "target": "coach",
+          "to": "fine-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Does it want you to hurry? Does it want something private, or a click?",
+          "feedback": "You know the coach, and it asks for nothing.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "private",
+      "title": "Private or not?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-birthdate",
+          "instruction": "Your birth date. Lock it in the safe, or put it on the class page?",
+          "action": "place",
+          "target": "birthdate",
+          "to": "safe",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Could a stranger use it to find you, or to act as if they were you?",
+          "feedback": "A thief could use it to act as if they were you.",
+          "stays": true
+        },
+        {
+          "id": "put-booktip",
+          "instruction": "A tip for a good book. Lock it in the safe, or put it on the class page?",
+          "action": "place",
+          "target": "booktip",
+          "to": "class-page",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Could a stranger use it to find you, or to act as if they were you?",
+          "feedback": "It tells no one who you are, and it helps others.",
+          "stays": true
+        },
+        {
+          "id": "put-homeaddress",
+          "instruction": "Your address. Lock it in the safe, or put it on the class page?",
+          "action": "place",
+          "target": "homeaddress",
+          "to": "safe",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Could a stranger use it to find you, or to act as if they were you?",
+          "feedback": "It tells where to find you.",
+          "stays": true
+        },
+        {
+          "id": "put-owldrawing",
+          "instruction": "Your drawing of an owl. Lock it in the safe, or put it on the class page?",
+          "action": "place",
+          "target": "owldrawing",
+          "to": "class-page",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Could a stranger use it to find you, or to act as if they were you?",
+          "feedback": "It is a good mark on your trail.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "login",
+      "title": "Two ways",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-login",
+          "instruction": "Lay two cards on the rack “Log in,” so that a thief who finds out one of your secrets still stays out. Start with the password.",
+          "action": "set",
+          "target": "login-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "password-code"
+          },
+          "hint": "A password and a PIN are both things you know. Which card is of another kind?",
+          "feedback": "You need two different kinds: first the password, then something that a thief does not have."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 12
+  },
+  "guidance": ["guided", "hinted"],
+  "sources": ["arizona", "lamar", "iu-pii"]
+}

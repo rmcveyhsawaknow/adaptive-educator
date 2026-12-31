@@ -1,0 +1,203 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "one-letter-all-the-way",
+  "minutes": 14,
+  "title": "One letter, all the way",
+  "summary": "Follow a letter through a laptop, put hardware and software in order, and write a word in bits.",
+  "skills": ["computing.systems.key-to-storage", "computing.data.on-and-off"],
+  "difficulty": 0,
+  "goal": "First the laptop: you find the part that works out the letter, and the part that still has it when the power is off. Then the rack “The way” shows the way of a letter from the key to the storage. At last, the letter B stands on the rack “Letter in bits.”",
+  "materials": [
+    {
+      "id": "open-laptop",
+      "name": "Laptop",
+      "equipment": "study-model",
+      "model": "laptop"
+    },
+    {
+      "id": "way-rack",
+      "name": "Rack “The way”",
+      "equipment": "row"
+    },
+    {
+      "id": "system",
+      "name": "Software “operating system”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "store",
+      "name": "Hardware “storage”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "key",
+      "name": "Hardware “key”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "writer",
+      "name": "Software “writing program”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "songs",
+      "name": "Software “music player”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "bit-rack",
+      "name": "Rack “Letter in bits”",
+      "equipment": "row"
+    },
+    {
+      "id": "zero",
+      "name": "Bit “0”",
+      "equipment": "word-card",
+      "quantity": 7
+    },
+    {
+      "id": "one",
+      "name": "Bit “1”",
+      "equipment": "word-card",
+      "quantity": 3
+    }
+  ],
+  "stages": [
+    {
+      "id": "inside",
+      "title": "Inside the laptop",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-in",
+          "instruction": "Set the view of the laptop so that it is cut open.",
+          "action": "set",
+          "target": "open-laptop",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of the settings of the laptop.",
+          "feedback": "It is still closed. Choose the view that is cut open."
+        },
+        {
+          "id": "to-work",
+          "instruction": "Go to the step in which the laptop finds out which letter it is.",
+          "action": "set",
+          "target": "open-laptop",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "It comes right after the key is tapped.",
+          "feedback": "Read what this step does. Does the laptop find out here which letter it is?"
+        },
+        {
+          "id": "find-worker",
+          "instruction": "Which part does this work? Find it, and take a close look.",
+          "action": "inspect",
+          "target": "open-laptop-processor",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The signals run from the key to this part.",
+          "feedback": "That part does not work out the letter. Follow the signals from the key.",
+          "find": true
+        },
+        {
+          "id": "to-off",
+          "instruction": "Go to the step in which the power is off.",
+          "action": "set",
+          "target": "open-laptop",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "It is the last step.",
+          "feedback": "The power is still on in this step."
+        },
+        {
+          "id": "find-keeper",
+          "instruction": "Which part still has the letter now? Find it, and take a close look.",
+          "action": "inspect",
+          "target": "open-laptop-storage",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The letter was saved there before the power went off.",
+          "feedback": "That part does not have the letter any more, or never had it.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "way",
+      "title": "Hardware and software",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-way",
+          "instruction": "On the rack “The way,” show how a letter gets saved: from the key to the software that runs all the parts, to the program Nadia writes with, to the place where it stays. One card is not needed.",
+          "action": "set",
+          "target": "way-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "key-system-writer-store"
+          },
+          "hint": "Hardware comes first and last. In between are two kinds of software.",
+          "feedback": "Read your rack from the left. The operating system hands the letter to the program, and the program saves it."
+        }
+      ]
+    },
+    {
+      "id": "bits",
+      "title": "Write a B",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-b",
+          "instruction": "The code for B is 66. The lamps have the values 128, 64, 32, 16, 8, 4, 2, 1. Lay eight bits on the rack “Letter in bits”: 1 for each value you need, and 0 for the others.",
+          "action": "set",
+          "target": "bit-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "zero-one-zero-zero-zero-zero-one-zero"
+          },
+          "hint": "$66 = 64 + 2$. The first card stands for 128, and you do not need it.",
+          "feedback": "Add up the values of your ones. Do they make 66? You need eight cards."
+        },
+        {
+          "id": "lay-c",
+          "instruction": "Now turn it into a C. Its code is 67. Change only what you have to.",
+          "action": "set",
+          "target": "bit-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "zero-one-zero-zero-zero-zero-one-one"
+          },
+          "hint": "67 is one more than 66. Which card stands for 1?",
+          "feedback": "Add up the values of your ones. Do they make 67?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 14
+  },
+  "sources": ["csta", "uri-bits"]
+}
