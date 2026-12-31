@@ -155,6 +155,7 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
             minutes,
             skills,
             ...(passScore !== undefined && { passScore }),
+            ...('steps' in part && part.steps.at(-1)?.type === 'helper' && { helper: true as const }),
           }
         }),
       )

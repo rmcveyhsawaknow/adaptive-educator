@@ -732,7 +732,12 @@ describe('safety', () => {
 })
 
 describe('paths the learner follows', () => {
-  const welding = { id: 'welding', title: 'Welding', family: 'trade' as const, skills: grades.map((grade) => `metal.weld.g${grade}`) }
+  const welding = {
+    id: 'welding',
+    title: 'Welding',
+    family: 'trade' as const,
+    skills: grades.map((grade) => `metal.weld.g${grade}`),
+  }
   const planner = new Planner(graph, { ...catalog, pathways: [welding] })
   const start = { grade: 5 }
   const reasons = (records: EngineState['records']) =>
@@ -768,4 +773,30 @@ describe('paths the learner follows', () => {
     expect(planner.towards(state, ['metal.weld.g7', 'wood.saw.g3'], noon(0), 1)).toHaveLength(1)
     expect(planner.towards(state, ['not.in.graph'], noon(0), 3)).toEqual([])
   })
+})
+
+it('plans a task for a helper only when nothing else teaches the skill', () => {
+  const withHelper = (ids: string[]) =>
+    new Planner(graph, {
+      ...catalog,
+      courses: catalog.courses.map((entry) => ({
+        ...entry,
+        activities: entry.activities.map((activity) => ({
+          ...activity,
+          helper: ids.includes(activity.id.slice(-1)),
+        })),
+      })),
+    })
+  const state = placedAt(GRADE_LEVEL[4]!)
+  const lessons = (made: Planner) => made.plan(state, noon(1)).items.map(({ activity }) => activity)
+  expect(lessons(planner).some((id) => id.endsWith('a'))).toBe(true)
+  // The first lesson of each skill waits for a helper, so the second comes first.
+  expect(lessons(withHelper(['a']))[0]).toMatch(/b$/)
+  expect(lessons(withHelper(['a', 'b'])).length).toBeGreaterThan(0)
+  // Exploring a new subject never starts with one.
+  const explored = withHelper(['a'])
+    .plan(state, noon(1), { days: 5 })
+    .items.filter(({ kind }) => kind === 'exploration')
+  expect(explored.length).toBeGreaterThan(0)
+  expect(explored.filter(({ activity }) => activity.endsWith('a'))).toEqual([])
 })

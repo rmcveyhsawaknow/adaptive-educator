@@ -24,7 +24,7 @@ Make a table with one row for each open line: status, what is missing, course, p
 
 Set these aside, each with its reason:
 
-- it needs a person to judge it (#1558), or a supplement for one state (#1560)
+- it needs a supplement for one state (#1560)
 - it touches a safety text, a hazard or a safe setting
 - it needs equipment that no lab has (file an issue for Environments)
 - the course would grow past its time (then plan a new course, and file its issue by the course template)

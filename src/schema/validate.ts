@@ -677,6 +677,16 @@ function checkCourse(
     checkSkills(file, [], lesson.skills, new Set(course.skills))
     lesson.skills.forEach((skill) => taught.add(skill))
     lesson.steps.forEach((step, s) => {
+      if (step.type === 'helper') {
+        checkSkills(file, ['steps', s], step.skills, known)
+        step.skills.forEach((skill) => assessed.add(skill))
+        if (s < lesson.steps.length - 1)
+          report(file, ['steps', s], 'A task for a helper is the last step of its lesson')
+        step.lookFor.forEach(({ back }, i) => {
+          if (!lesson.steps.slice(0, s).some(({ id }) => id === back))
+            report(file, ['steps', s, 'lookFor', i, 'back'], `No earlier step has the id "${back}"`)
+        })
+      }
       if (step.type !== 'check') return
       courseItem(step.item, file, ['steps', s, 'item'])
       checkCritical(step.item, file, ['steps', s, 'item'], report)
@@ -748,7 +758,8 @@ function checkCourse(
   }
   course.skills.forEach((skill, i) => {
     if (!taught.has(skill)) report(courseFile, ['skills', i], `No lesson or lab teaches "${skill}"`)
-    if (!assessed.has(skill)) report(courseFile, ['skills', i], `No assessment item covers "${skill}"`)
+    if (!assessed.has(skill))
+      report(courseFile, ['skills', i], `No assessment item or task for a helper covers "${skill}"`)
   })
 }
 

@@ -111,9 +111,9 @@ The reviewer of curriculum records such a standard as `full` with `"helper": tru
 Two examples:
 
 - **Speaking, `SL.4.4`** (telling about a topic in an order that makes sense, with facts and details that fit, clearly and at a pace others can follow). The lesson shows two talks and asks which order works. The learner puts cards for their own talk in order, and the app checks that each fact belongs to the topic. Then the helper task: give the talk in two minutes. The helper ticks: said what the talk is about at the start; gave at least three facts; every fact was about the topic; the helper could follow every sentence without asking to repeat. Three of four, with the last one among them, is done. An app question alone, such as "Which talk is in a good order?", would be `part`.
-- **Writing, `W.4.1`** (an opinion with reasons, grouped and linked, and an ending). The app tests what can be chosen: which reason supports the opinion, which linking word fits, which ending belongs. The learner then writes a text on paper or in the app, where it stays on the device. The helper ticks: the first sentences say the opinion; there are at least two reasons; each reason has a fact or an example; a word such as "because" or "for example" links them; the ending comes back to the opinion. All five are needed, because each is named in the standard.
+- **Writing, `W.4.1`** (an opinion with reasons, grouped and linked, and an ending). The app tests what can be chosen: which reason supports the opinion, which linking word fits, which ending belongs. The learner then writes a text on paper. The helper ticks: the first sentences say the opinion; there are at least two reasons; each reason has a fact or an example; a word such as "because" or "for example" links them; the ending comes back to the opinion. All five are needed, because each is named in the standard.
 
-The app cannot yet show such a task ([#1558](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1558)). Until it can, a course that lacks only this stays `part`.
+In a course, such a task is a [`helper` step](../content/schema.md#lesson) at the end of a lesson.
 
 ## From a course to a state
 

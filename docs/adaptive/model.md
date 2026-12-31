@@ -58,6 +58,7 @@ This is an Elo-style update in which the step size comes from the uncertainty: l
 | "I have not learned this yet" | `s = 0` with `c = 0`, because it is not a guess |
 | An item with several skills | Each skill gets an equal share of the pull and the information, because we cannot tell which one decided it |
 | Lab step | One item with `c = 0`, `s` from the rubric |
+| A task that a helper checked | `s = 1` when it is done, or else the share of points the helper ticked but at most 0.6, with `c = 0`. The pull and the information are halved (*assumed*), because the helper knows the learner and is not trained to judge. It is no behavior signal |
 | Skipped or timed out | Not scored and not used by any model |
 | Text that was not read aloud, for a skill with a verbal weight under 0.3 | The pull and the information are multiplied by `R`, the chance that the learner could read it. Under 0.5 the answer changes nothing. See below and section 10 |
 
@@ -166,7 +167,7 @@ These describe how the learner works. They are never mixed into a strength score
 
 | Signal | Measure | Used for |
 | --- | --- | --- |
-| Persistence | Misses tried again plus activities finished, as a share of misses plus activities finished or left. Assessments offer no second try, so misses there do not count | How soon a scaffold is offered |
+| Persistence | Misses tried again plus activities finished, as a share of misses plus activities finished or left. Assessments offer no second try, so misses there do not count. Leaving a lesson that only waits for a helper does not count either | How soon a scaffold is offered |
 | Pace | Typical seconds for a right answer: the mean of the logarithm, so a few slow answers change little. Over 10 minutes counts as a break | How many items fit in a session |
 | Hint use | Hints per item, and success after a hint | Scaffold choice |
 | Modality | Success minus predicted success for each form, on first tries without hints. Each form's average is drawn toward zero as if forms differ by about 0.1. A form is named only when there is a 90 percent chance that it is ahead of the next one. With two equal forms, that names one for about 1 learner in 10 | Which form is offered first |
@@ -239,7 +240,7 @@ For each activity, every track earns its current share as credit. The track with
 
 **Safety first (#122).** An activity is planned only when the learner has shown every `practical.safety` skill beneath each of its skills, however far down, in at least 4 answers of their own. The skill must be secure, and the estimate from those answers alone (`Σ (I × θ + pull) / Σ I`, as in section 5) must be at the proficient bar or above. A placement or a high grade cannot make up for wrong answers, because knowing math or tools says nothing about safe habits. The forecast does not count either. Where an activity is held back, the plan offers its first missing safety skill in the same track. When no activity teaches that, the activity stays out of the plan, and what builds on it is not blocked. After "Reset my strengths" the learner shows safety again, because the answers behind it are gone. The course itself stays open, as section 10 asks.
 
-**Activities.** A skill is practiced through its next new activity in course order, or else the one finished longest ago. An activity that is mainly about another skill comes last, and only when the learner is ready for that skill too. Each skill comes up at most once a day, so practice is spread out, and each activity once per plan.
+**Activities.** A skill is practiced through its next new activity in course order, or else the one finished longest ago. An activity that is mainly about another skill comes last, and only when the learner is ready for that skill too. A lesson that ends with a task for a helper comes after every other activity of the skill, because it waits for somebody. Each skill comes up at most once a day, so practice is spread out, and each activity once per plan.
 
 **Today and the week.** On the same day, a new plan keeps what is done and every open item that still makes sense, and fills the time that is left. When all of it is done, the day is over, unless the learner asks for more. An activity may run over the time by half its length. When the next one is too long, another track takes the turn. The six days after are a forecast. It takes a skill as learned after two activities.
 

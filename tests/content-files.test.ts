@@ -18,7 +18,10 @@ it('gives each activity its title, length and skills, in order', () => {
     'lesson/one-part',
     'lab/fraction-strips',
     'assessment/unit-check',
+    'lesson/tell-a-helper',
   ])
+  // The page of the course says so before anyone opens it.
+  expect(card.activities.map(({ helper }) => helper)).toEqual([undefined, undefined, undefined, true])
   for (const { title, minutes, skills } of card.activities) {
     expect(skills).not.toHaveLength(0)
     expect(title).not.toBe('')

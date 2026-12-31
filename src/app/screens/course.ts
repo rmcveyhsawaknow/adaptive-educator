@@ -79,6 +79,7 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async (co
         ),
       ),
     )
+  const waiting = await helperTasks(context, card)
   const narrator = new Narrator(people.length ? await findSpeaker() : undefined)
   const listen = narrator.can()
     ? narrator.button(() => ({ words: people.map(({ who, does }) => `${who}. ${does}`).join(' ') }))
@@ -108,15 +109,21 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async (co
       el(
         'ol',
         { class: 'link-list' },
-        ...card.activities.map(({ type, id, title, minutes }) =>
+        ...card.activities.map(({ type, id, title, minutes, helper }) =>
           row(
             { name: type, course: card.id, id },
             ICONS[type],
             title,
-            `${type[0].toUpperCase()}${type.slice(1)}, ${minutes} min`,
+            `${type[0].toUpperCase()}${type.slice(1)}, ${minutes} min${helper ? '. You need a helper' : ''}`,
           ),
         ),
       ),
+      waiting.size > 0 &&
+        el(
+          'p',
+          {},
+          `Someone beside you checks ${waiting.size === 1 ? 'one task' : `${waiting.size} tasks`} of this course. The course is not finished before that. You can do everything else first.`,
+        ),
       el('p', {}, 'Already know this? Take the assessment first.'),
       atWork && el('h2', {}, 'Where people use this'),
       listen && el('div', {}, listen.element),
@@ -133,6 +140,19 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async (co
       narrator.stop()
       listen?.release()
     },
+  }
+}
+
+/** Lessons that end with a task for a helper and are not finished yet. */
+async function helperTasks({ store, learner }: AppContext, { id: course, activities }: CourseCard) {
+  const tasks = activities.filter(({ helper }) => helper).map(({ id }) => id)
+  if (!tasks.length || !learner) return new Set(tasks)
+  try {
+    const { finished = {} } = await store.records(learner.profile.id)
+    return new Set(tasks.filter((id) => !finished[`${course}.${id}`]))
+  } catch (error) {
+    console.warn('What is finished did not load, so every task for a helper is named.', error)
+    return new Set(tasks)
   }
 }
 

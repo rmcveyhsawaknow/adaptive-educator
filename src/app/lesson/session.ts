@@ -27,10 +27,24 @@ export interface Check {
   readAloud?: boolean
 }
 
+/** How a task for a helper stands. It holds ids and numbers only: nobody's name, and nothing the learner said or wrote. */
+export interface HelperCheck {
+  step: string
+  /** Ids of what the helper saw or heard. */
+  seen: string[]
+  tries: number
+  /** Time on the open try, also from an earlier sitting. */
+  seconds: number
+}
+export type HelperStep = Extract<LessonStep, { type: 'helper' }>
+export type LookFor = HelperStep['lookFor'][number]
+
 export interface LessonState {
   kind: 'lesson'
   step: string
   checks: Record<string, Check>
+  /** The task for a helper, once the learner has opened it. */
+  helper?: HelperCheck
   /** The learner does not want to be asked about hearing the questions. */
   noOffers?: boolean
   /** The last answers, for the coach. */
@@ -69,6 +83,7 @@ export class LessonSession {
   readonly #now: () => number
   readonly #checks: Map<string, Check>
   #position: number
+  #helper: HelperCheck | undefined
   #sitting = 0
   #since: number | undefined
   #begun = false
@@ -96,6 +111,11 @@ export class LessonSession {
       const item = itemsOf(step).find(({ id }) => id === (rest.item ?? step.item.id))
       // A question that is gone is replaced by another one, which starts afresh.
       if (item && (!response || fits(item, response))) this.#checks.set(step.id, { ...rest, response })
+    }
+    const helper = lesson.steps.find((step) => step.type === 'helper')
+    if (helper && state?.helper?.step === helper.id) {
+      const known = (id: string) => helper.lookFor.some((one) => one.id === id)
+      this.#helper = { ...state.helper, seen: state.helper.seen.filter(known) }
     }
     this.#prepare()
   }
@@ -152,6 +172,56 @@ export class LessonSession {
     return this.#checks.get(this.step.id) ?? newCheck()
   }
 
+  /** The open step waits for a helper, whose check finishes the lesson. */
+  get waiting(): boolean {
+    return this.step.type === 'helper' && !this.#over
+  }
+
+  /** How the task for a helper stands. */
+  get helper(): Readonly<HelperCheck> | undefined {
+    return this.#helper
+  }
+
+  /** The helper ticks what they saw or heard. */
+  tick(seen: readonly string[]): void {
+    if (this.#helper && this.waiting) this.#helper = { ...this.#helper, seen: [...seen] }
+  }
+
+  /**
+   * The helper is through with the list. Returns what is missing. When that is enough, the lesson is done. Undefined
+   * when nothing was ticked, because that is no try yet.
+   */
+  checkHelper(): { done: boolean; missing: LookFor[] } | undefined {
+    const { step } = this
+    if (step.type !== 'helper' || !this.waiting || !this.#helper?.seen.length) return undefined
+    this.#tick()
+    const { seen, tries, seconds } = this.#helper
+    const { lookFor, enough = lookFor.length, skills, difficulty } = step
+    const missing = lookFor.filter(({ id }) => !seen.includes(id))
+    const done = seen.length >= enough && !missing.some(({ must }) => must)
+    this.#record({
+      verb: 'answered',
+      ...this.#place,
+      object: step.id,
+      skills,
+      difficulty,
+      guess: 0,
+      // Below what the engine counts as right, however few are missing.
+      score: done ? 1 : Math.min(0.6, seen.length / lookFor.length),
+      hints: 0,
+      attempt: tries + 1,
+      seconds: round(seconds),
+      // The helper sees the task done, so no text stood between the learner and the result.
+      readAloud: true,
+      modality: 'hands-on',
+      helper: true,
+    })
+    // The next try starts with an empty list, or old ticks would pass for new ones.
+    this.#helper = { step: step.id, seen: [], tries: tries + 1, seconds: 0 }
+    if (done) this.#finish()
+    return { done, missing }
+  }
+
   /** Starts, or carries on. The clock runs from here. */
   begin(): void {
     if (this.#begun) return
@@ -181,6 +251,7 @@ export class LessonSession {
   /** Goes on. Passing a check without trying it is recorded, and never counts against the learner. */
   next(): void {
     const { step } = this
+    if (this.#over || this.waiting) return
     this.#tick()
     if (step.type === 'check' && !this.check.settled && this.check.misses === 0) {
       if (!this.#passed.has(step.id))
@@ -244,7 +315,12 @@ export class LessonSession {
     if (this.#over || !this.#begun) return
     this.pause()
     this.#begun = false
-    this.#record({ verb: 'left', ...this.#place, seconds: round(this.#sitting) })
+    this.#record({
+      verb: 'left',
+      ...this.#place,
+      seconds: round(this.#sitting),
+      ...(this.waiting && { waiting: true as const }),
+    })
     this.#sitting = 0
   }
 
@@ -256,6 +332,7 @@ export class LessonSession {
       kind: 'lesson',
       step: this.step.id,
       checks: Object.fromEntries(this.#checks),
+      ...(this.#helper && { helper: this.#helper }),
       ...(this.noOffers && { noOffers: true }),
       ...(this.#options.coach && { run: this.#options.coach.run }),
     })
@@ -269,6 +346,7 @@ export class LessonSession {
   #prepare() {
     const { step } = this
     const { coach } = this.#options
+    if (step.type === 'helper') this.#helper ??= { step: step.id, seen: [], tries: 0, seconds: 0 }
     if (step.type !== 'check' || !coach || step.item.type === 'task' || this.#checks.has(step.id)) return
     const { item, change, hint } = coach.choose(step.item, step.others ?? [])
     this.#change({ item: item.id, ...(hint && { hints: 1, given: 1 }) })
@@ -325,6 +403,8 @@ export class LessonSession {
     this.#sitting += seconds
     if (this.step.type === 'check' && !this.check.settled)
       this.#change({ seconds: this.check.seconds + seconds })
+    if (this.#helper && this.waiting)
+      this.#helper = { ...this.#helper, seconds: this.#helper.seconds + seconds }
     this.#since = now
   }
 

@@ -89,6 +89,17 @@ Why this order: the US Department of Education's practice guide [Organizing Inst
 - Teach each new skill in at least two forms, such as `read` and `interact`, and list in `modalities` only the forms the lesson really offers. The engine switches form when a learner is stuck, so there must be another one.
 - A stretch lesson goes deeper into the same idea. It is not more of the same exercises.
 
+### A task for a helper
+
+Some things need a person to judge: giving a talk, taking part in a discussion, reading aloud, a long text, a thing built by hand. Put them in a `helper` step at the end of a lesson of their own, at the end of the course ([fields](schema.md#lesson)). [The rule](../quality/state-alignment.md#standards-that-need-another-person) says which standards may use one.
+
+- Teach and practice it first in the app. The helper only checks.
+- Write points that anyone can see or hear, with yes or no: "Gave at least three facts", not "Spoke well". The helper is no teacher.
+- Begin each point with what the learner did, in the past: "Said that the parts are equal".
+- Lead each point back to the step that teaches it.
+- Never ask for a stranger, a recording, a message or a name.
+- The course is not finished before the helper has checked it, so give it a lesson of its own. The plan of the day prefers other lessons on the same skill. A learner without a helper can do everything else first.
+
 ## Labs
 
 A lab is done, not read about. It must give the learner something to decide, measure or make.

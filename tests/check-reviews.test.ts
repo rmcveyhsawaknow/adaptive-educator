@@ -79,7 +79,7 @@ describe('the fingerprint', () => {
   it('changes with any other edit, and with a new file', () => {
     const edits = [
       change('courses/sample-fractions/course.json', (text) =>
-        text.replace('"minutes": 25', '"minutes": 26'),
+        text.replace('"minutes": 32', '"minutes": 33'),
       ),
       change(
         'courses/sample-fractions/lessons/one-part.json',

@@ -89,7 +89,7 @@ The gaps found in December 2026 were nearly all of these kinds:
 - A change never makes a course easier to pass. Added test items are counted in the pass rule.
 - Sources, reuse and reading level follow [the authoring guide](../content/authoring.md). OpenStax and other pages that bar AI use are never opened.
 - Any change to a safety text, a hazard or a safe setting of a trades course needs the owner's sign-off again. Leave such a line open and list it, rather than wait with the others.
-- What needs another person to judge is a [helper task](state-alignment.md#standards-that-need-another-person). The app cannot show one yet ([#1558](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1558)), so such lines stay open.
+- What needs another person to judge is a [helper task](state-alignment.md#standards-that-need-another-person). [Authoring](../content/authoring.md#a-task-for-a-helper) says how to write one.
 - What needs equipment that no lab has is an issue for Environments. Go on with the other lines.
 - A line that cannot be closed gets a reason on the issue. No line disappears.
 

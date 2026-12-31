@@ -9,6 +9,8 @@ export interface CatalogActivity {
   /** What it teaches, the main skill first. */
   skills: readonly string[]
   minutes: number
+  /** It ends with a task that a person beside the learner checks. */
+  helper?: boolean
 }
 
 export interface CatalogCourse {
