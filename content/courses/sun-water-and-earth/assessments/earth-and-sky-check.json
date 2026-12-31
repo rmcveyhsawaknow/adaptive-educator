@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "earth-and-sky-check",
-  "minutes": 22,
+  "minutes": 26,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about plants, food, stars, water and the people who protect it.",
+  "summary": "Twenty-four questions and two tasks about plants, food, stars, water and the people who protect it.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -608,6 +608,108 @@
       "sources": ["nasa-spheres"]
     },
     {
+      "id": "check-build-model",
+      "type": "task",
+      "skills": ["science.earth.four-spheres"],
+      "prompt": "Build a model with arrows.",
+      "explanation": "The land acts on the air, the air acts on the water, and the water acts on living things. One change leads to the next.",
+      "difficulty": 0.2,
+      "points": 1,
+      "goal": "A volcano erupts beside a lake. Build a model of what happens. Four cards tell what one part of the Earth does to another. Put the card for the **first** thing that happens on the chart “First”, the next one on “Second”, and the last one on “Third”. One card has its arrow the wrong way. Leave it out.",
+      "materials": [
+        {
+          "id": "t-first",
+          "name": "First",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-second",
+          "name": "Second",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-third",
+          "name": "Third",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-land-air",
+          "name": "Land → air: the volcano throws ash up high",
+          "equipment": "card"
+        },
+        {
+          "id": "t-air-water",
+          "name": "Air → water: the wind drops the ash into the lake",
+          "equipment": "card"
+        },
+        {
+          "id": "t-water-life",
+          "name": "Water → living things: the dirty lake harms the fish",
+          "equipment": "card"
+        },
+        {
+          "id": "t-water-air",
+          "name": "Water → air: the wind drops the ash into the lake",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-model-stage",
+          "title": "Build the model",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-put-first",
+              "instruction": "Put the card for the first thing on “First”.",
+              "action": "place",
+              "target": "t-land-air",
+              "to": "t-first",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The ash has to get into the air first. A volcano belongs to the land.",
+              "find": true
+            },
+            {
+              "id": "t-put-second",
+              "instruction": "Put the card for the next thing on “Second”.",
+              "action": "place",
+              "target": "t-air-water",
+              "to": "t-second",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The wind is air, and it acts on the lake. So the arrow goes from the air to the water.",
+              "find": true
+            },
+            {
+              "id": "t-put-third",
+              "instruction": "Put the card for the last thing on “Third”.",
+              "action": "place",
+              "target": "t-water-life",
+              "to": "t-third",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The fish are harmed only after the ash is in the lake.",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
       "id": "check-glass",
       "type": "choice",
       "skills": ["science.earth.where-water-is"],
@@ -855,6 +957,31 @@
       "explanation": "A fair comparison shows if the trees make the difference.",
       "difficulty": 0.5,
       "sources": ["usgs-niger"]
+    },
+    {
+      "id": "check-both-sources",
+      "type": "choice",
+      "skills": ["science.earth.protect-resources"],
+      "prompt": "Here are two made-up sources about a beach.\n\n**Beach log:** “The sand gets thinner each winter.”\n\n**Old photo:** “Ten years ago, tall grass grew on the sand hills. Now people walk there, and the grass is gone.”\n\nWhich plan uses **both** sources?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fence off the sand hills and plant grass, so that its roots hold the sand."
+        },
+        {
+          "id": "b",
+          "text": "Take a new photo of the beach each summer.",
+          "feedback": "That shows the change, but it does not stop it."
+        },
+        {
+          "id": "c",
+          "text": "Let more people walk on the hills in winter.",
+          "feedback": "What happened to the grass when people walked there?"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The log tells what is wrong: the sand goes away. The photo tells the likely reason: no roots hold it any more. The plan brings the roots back.",
+      "difficulty": 0.2
     }
   ]
 }

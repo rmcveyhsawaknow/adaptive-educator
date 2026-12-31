@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "circuits-check",
-  "minutes": 22,
+  "minutes": 26,
   "title": "Show what you can do",
-  "summary": "Fifteen questions and a task about circuits, energy, materials and fair tests.",
+  "summary": "Eighteen questions and a task about circuits, energy, materials and fair tests.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -267,6 +267,89 @@
         }
       ],
       "explanation": "With its own loop, each bulb gets as much current as one bulb alone. Then test again.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "check-lamp-lizard",
+      "type": "choice",
+      "skills": ["science.electricity.simple-circuit"],
+      "prompt": "A lizard in a glass tank lies under a lamp. The lamp does not touch it. Its back gets warm. How did the energy get from the lamp to the lizard?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Light carried it."
+        },
+        {
+          "id": "b",
+          "text": "Sound carried it.",
+          "feedback": "The lamp shines. It does not make a loud noise."
+        },
+        {
+          "id": "c",
+          "text": "It did not move. The energy stayed in the lamp.",
+          "feedback": "Then the back of the lizard would stay cool."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Light carries energy from place to place. On the back of the lizard, it changes into heat.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-warm-pack",
+      "type": "choice",
+      "skills": ["science.electricity.simple-circuit"],
+      "prompt": "Yan holds a warm bag of rice in cold hands. The hands get warmer, and the bag gets cooler. What happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hands got cold from the bag.",
+          "feedback": "The hands got warmer."
+        },
+        {
+          "id": "b",
+          "text": "A current went from the bag to the hands.",
+          "feedback": "There is no battery and no loop."
+        },
+        {
+          "id": "c",
+          "text": "Heat carried energy from the bag to the hands."
+        }
+      ],
+      "answer": "c",
+      "explanation": "The bag lost energy, and the hands got it. Heat moves from the warm thing to the cold one.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-design-box",
+      "type": "multi",
+      "skills": ["science.electricity.simple-circuit"],
+      "prompt": "Design a lamp for a toy box. It must shine only while the lid is **open**, and it runs on one battery. What belongs in your plan? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a loop of wire from the battery, through a bulb, and back"
+        },
+        {
+          "id": "b",
+          "text": "a loop with no bulb in it, only a wire",
+          "feedback": "That is a short circuit. The wire and the battery can get very hot."
+        },
+        {
+          "id": "c",
+          "text": "a switch that closes the loop when the lid goes up"
+        },
+        {
+          "id": "d",
+          "text": "a switch that closes the loop when the lid goes down",
+          "feedback": "Then the lamp would shine in the closed box."
+        },
+        {
+          "id": "e",
+          "text": "a test: open and close the lid many times"
+        }
+      ],
+      "answers": ["a", "c", "e"],
+      "explanation": "The loop needs a battery and a bulb. The switch has to close the loop when the lid goes up. A test shows if the plan works each time.",
       "difficulty": -0.2
     },
     {

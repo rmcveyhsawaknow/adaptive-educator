@@ -5,7 +5,7 @@
   "summary": "Use tests to find out what something is made of.",
   "skills": ["science.matter.identify-materials"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 14,
   "steps": [
     {
       "id": "hook",
@@ -90,6 +90,13 @@
       "type": "text",
       "title": "What does not help",
       "body": "Some things do not tell you what a material is. A big spoon and a small spoon can both be steel. They have different sizes and weights. Size and weight tell how much there is. They do not tell what it is."
+    },
+    {
+      "id": "number",
+      "type": "text",
+      "title": "A property with a number",
+      "body": "Some properties can be **measured**. Here is one: how much of a powder dissolves in 100 grams of water?\n\nStir in a little at a time. At some point, no more dissolves, and the rest stays at the bottom. For salt, about 36 grams dissolve in cool water. For sugar it is about 204 grams! So a scale can tell salt from sugar, and nobody has to taste.\n\nThis number is not the weight of the jar. It is the same for a small jar and a large one, as long as you use 100 grams of water of the same warmth.",
+      "sources": ["acs-dissolve"]
     },
     {
       "id": "fair",
@@ -219,6 +226,73 @@
           "difficulty": 0.5
         }
       ]
+    },
+    {
+      "id": "try-measure",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "grams-dissolved",
+        "type": "numeric",
+        "skills": ["science.matter.identify-materials"],
+        "prompt": "Kim has a white powder. She weighs out 60 g of it. She stirs it into 100 g of cool water, a little at a time, until no more dissolves. 24 g are left over. How many grams of the powder dissolved?",
+        "answer": 36,
+        "unit": "g",
+        "mistakes": [
+          {
+            "answer": 24,
+            "feedback": "That is what was left over. How much went into the water?"
+          },
+          {
+            "answer": 84,
+            "feedback": "You added. Take what is left over away from what Kim had."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Start with what Kim had, and take away what is left.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60 − 24 = 36. So 36 g dissolved. Now Kim can look this number up: it fits salt, and not sugar.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "try-number",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "salt-or-sugar",
+        "type": "choice",
+        "skills": ["science.matter.identify-materials"],
+        "prompt": "Two jars hold white grains. You stir each one into 100 g of cool water until no more dissolves. From jar A, 203 g dissolved. From jar B, 36 g dissolved. For salt the number is about 36, and for sugar it is about 204. What is in the jars?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both jars hold sugar, because both powders are white.",
+            "feedback": "Color does not help here. Compare the two numbers."
+          },
+          {
+            "id": "b",
+            "text": "Jar A holds salt, and jar B holds sugar.",
+            "feedback": "Look at the numbers again. Which one is close to 36?"
+          },
+          {
+            "id": "c",
+            "text": "Jar A holds sugar, and jar B holds salt."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which number belongs to which powder?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "203 is very close to 204, and 36 fits salt. A real measurement is often a tiny bit off.",
+        "difficulty": 0.1
+      }
     },
     {
       "id": "look-back",
