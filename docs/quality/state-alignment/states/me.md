@@ -22,7 +22,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | 6-8    | 0 + 4 of 4      | 0 + 4 of 4       |
+| Social studies | K-2    | 2 + 12 of 36    | 2 + 12 of 36     |
+| Social studies | 3-5    | 0 + 10 of 39    | 0 + 10 of 39     |
+| Social studies | 6-8    | 0 + 10 of 43    | 0 + 10 of 43     |
+| Social studies | 9-12   | 1 + 4 of 46     | 1 + 4 of 46      |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Maine itself.
 

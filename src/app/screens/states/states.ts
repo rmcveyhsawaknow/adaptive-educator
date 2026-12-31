@@ -477,6 +477,11 @@ const factsOf = (
   ...STATE_SUBJECTS.map((subject) => subjectCard(facts.name, subject, facts, grades, facts.coverage)),
   !!facts.coverage && whatIsLeft(facts, grades, content),
   !!facts.coverage && whatWordsMean(),
+  !!facts.coverage?.unproven &&
+    note(
+      'info',
+      `Our list of the standards of ${facts.name} comes from a public data set. We could not open the state’s own documents to check it, so something may be missing.`,
+    ),
   !!facts.coverage &&
     small(
       `The oldest of these comparisons is from ${dayInWords(facts.coverage.compared)}.${isOld(facts.coverage.compared) ? ' Standards or courses may have changed since.' : ''}`,

@@ -23,10 +23,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5                | 25 + 24 of 49   | 25 + 24 of 49    |
 | Science        | 6-8                | 30 + 30 of 60   | 30 + 30 of 60    |
 | Science        | 9-12               | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2                | 18 + 63 of 105  | 18 + 63 of 105   |
+| Social studies | K-2                | 18 + 64 of 106  | 18 + 64 of 106   |
 | Social studies | 3-5                | 3 + 78 of 139   | 3 + 78 of 139    |
 | Social studies | 6-8                | 1 + 87 of 154   | 1 + 87 of 154    |
-| Social studies | 9-12               | 3 + 61 of 138   | 3 + 61 of 138    |
+| Social studies | 9-12               | 3 + 63 of 143   | 3 + 63 of 143    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Michigan itself.
 

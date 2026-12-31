@@ -6,7 +6,8 @@
     "$schema": { "$ref": "#/definitions/__schema0" },
     "id": { "$ref": "#/definitions/__schema1" },
     "compared": { "$ref": "#/definitions/__schema2" },
-    "subjects": { "$ref": "#/definitions/__schema3" }
+    "unproven": { "$ref": "#/definitions/__schema3" },
+    "subjects": { "$ref": "#/definitions/__schema5" }
   },
   "required": ["id", "compared", "subjects"],
   "additionalProperties": false,
@@ -76,86 +77,91 @@
       "description": "The day of the oldest course evaluation behind these counts"
     },
     "__schema3": {
+      "description": "The list of standards comes from open data, and nobody could compare it with the state’s own documents",
+      "allOf": [{ "$ref": "#/definitions/__schema4" }]
+    },
+    "__schema4": { "type": "boolean", "const": true },
+    "__schema5": {
       "type": "object",
-      "propertyNames": { "$ref": "#/definitions/__schema4" },
-      "additionalProperties": { "$ref": "#/definitions/__schema5" },
+      "propertyNames": { "$ref": "#/definitions/__schema6" },
+      "additionalProperties": { "$ref": "#/definitions/__schema7" },
       "description": "A subject that is not here was not compared"
     },
-    "__schema4": {
+    "__schema6": {
       "type": "string",
       "enum": ["math", "ela", "science", "social-studies", "arts", "computing", "practical"]
     },
-    "__schema5": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema6" } },
-    "__schema6": {
+    "__schema7": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema8" } },
+    "__schema8": {
       "type": "object",
       "properties": {
-        "grades": { "$ref": "#/definitions/__schema7" },
-        "document": { "$ref": "#/definitions/__schema9" },
-        "older": { "$ref": "#/definitions/__schema12" },
-        "total": { "$ref": "#/definitions/__schema14" },
-        "covered": { "$ref": "#/definitions/__schema15" },
-        "helper": { "$ref": "#/definitions/__schema18" },
-        "part": { "$ref": "#/definitions/__schema19" },
-        "missing": { "$ref": "#/definitions/__schema20" },
-        "untaught": { "$ref": "#/definitions/__schema21" },
-        "courses": { "$ref": "#/definitions/__schema23" },
-        "note": { "$ref": "#/definitions/__schema26" }
+        "grades": { "$ref": "#/definitions/__schema9" },
+        "document": { "$ref": "#/definitions/__schema11" },
+        "older": { "$ref": "#/definitions/__schema14" },
+        "total": { "$ref": "#/definitions/__schema16" },
+        "covered": { "$ref": "#/definitions/__schema17" },
+        "helper": { "$ref": "#/definitions/__schema20" },
+        "part": { "$ref": "#/definitions/__schema21" },
+        "missing": { "$ref": "#/definitions/__schema22" },
+        "untaught": { "$ref": "#/definitions/__schema23" },
+        "courses": { "$ref": "#/definitions/__schema25" },
+        "note": { "$ref": "#/definitions/__schema28" }
       },
       "required": ["grades", "document", "total", "covered", "part", "missing"],
       "additionalProperties": false
     },
-    "__schema7": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema8" } },
-    "__schema8": { "type": "integer", "minimum": 0, "maximum": 12 },
-    "__schema9": {
+    "__schema9": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema10" } },
+    "__schema10": { "type": "integer", "minimum": 0, "maximum": 12 },
+    "__schema11": {
       "type": "object",
       "properties": {
-        "title": { "$ref": "#/definitions/__schema10" },
-        "link": { "$ref": "#/definitions/__schema11" }
+        "title": { "$ref": "#/definitions/__schema12" },
+        "link": { "$ref": "#/definitions/__schema13" }
       },
       "required": ["title"],
       "additionalProperties": false,
       "description": "The state document that was compared"
     },
-    "__schema10": { "type": "string", "maxLength": 200, "pattern": "^[^\\r\\n]*$" },
-    "__schema11": { "type": "string", "maxLength": 500, "format": "uri", "pattern": "^https://" },
-    "__schema12": {
-      "description": "The state has a newer version than this document",
-      "allOf": [{ "$ref": "#/definitions/__schema13" }]
-    },
-    "__schema13": { "type": "boolean", "const": true },
+    "__schema12": { "type": "string", "maxLength": 200, "pattern": "^[^\\r\\n]*$" },
+    "__schema13": { "type": "string", "maxLength": 500, "format": "uri", "pattern": "^https://" },
     "__schema14": {
+      "description": "The state has a newer version than this document",
+      "allOf": [{ "$ref": "#/definitions/__schema15" }]
+    },
+    "__schema15": { "type": "boolean", "const": true },
+    "__schema16": {
       "type": "integer",
       "exclusiveMinimum": 0,
       "maximum": 5000,
       "description": "Different codes in the document for these grades"
     },
-    "__schema15": {
+    "__schema17": {
       "description": "Taught, practiced and tested by published courses",
-      "allOf": [{ "$ref": "#/definitions/__schema17" }]
+      "allOf": [{ "$ref": "#/definitions/__schema19" }]
     },
-    "__schema16": { "type": "string", "maxLength": 80, "pattern": "^[^\\r\\n]*$" },
-    "__schema17": { "type": "array", "items": { "$ref": "#/definitions/__schema16" } },
-    "__schema18": {
-      "description": "Taught and practiced by published courses, and shown to a helper who checks a list",
-      "allOf": [{ "$ref": "#/definitions/__schema17" }]
-    },
-    "__schema19": { "description": "Covered in part", "allOf": [{ "$ref": "#/definitions/__schema17" }] },
+    "__schema18": { "type": "string", "maxLength": 80, "pattern": "^[^\\r\\n]*$" },
+    "__schema19": { "type": "array", "items": { "$ref": "#/definitions/__schema18" } },
     "__schema20": {
+      "description": "Taught and practiced by published courses, and shown to a helper who checks a list",
+      "allOf": [{ "$ref": "#/definitions/__schema19" }]
+    },
+    "__schema21": { "description": "Covered in part", "allOf": [{ "$ref": "#/definitions/__schema19" }] },
+    "__schema22": {
       "description": "Compared, and no published course teaches it",
-      "allOf": [{ "$ref": "#/definitions/__schema17" }]
+      "allOf": [{ "$ref": "#/definitions/__schema19" }]
     },
-    "__schema21": {
-      "description": "How many more were read and linked, and no published course names. The ledger lists them",
-      "allOf": [{ "$ref": "#/definitions/__schema22" }]
-    },
-    "__schema22": { "type": "integer", "exclusiveMinimum": 0, "maximum": 9007199254740991 },
     "__schema23": {
-      "description": "Published courses behind `covered` and `part`",
+      "description": "How many more were read and linked, and no published course names. The ledger lists them",
       "allOf": [{ "$ref": "#/definitions/__schema24" }]
     },
-    "__schema24": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema25" } },
-    "__schema25": { "type": "string" },
-    "__schema26": {
+    "__schema24": { "type": "integer", "exclusiveMinimum": 0, "maximum": 9007199254740991 },
+    "__schema25": {
+      "description": "Published courses behind `covered` and `part`",
+      "allOf": [{ "$ref": "#/definitions/__schema26" }]
+    },
+    "__schema26": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema27" } },
+    "__schema27": { "type": "string" },
+    "__schema28": {
       "type": "string",
       "maxLength": 400,
       "pattern": "^[^\\r\\n]*$",

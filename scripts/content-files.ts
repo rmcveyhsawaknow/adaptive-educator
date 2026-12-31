@@ -97,8 +97,12 @@ const fieldsOf = ({ fields }: ContentLibrary, kind: 'courses' | 'pathways', id: 
   return list.length > 0 && { fields: list }
 }
 
-const countCoverage = ({ courses }: ContentLibrary, { compared, subjects }: Coverage): StateCoverage => ({
+const countCoverage = (
+  { courses }: ContentLibrary,
+  { compared, unproven, subjects }: Coverage,
+): StateCoverage => ({
   compared,
+  ...(unproven && { unproven }),
   subjects: Object.fromEntries(
     Object.entries(subjects).map(([subject, entries]) => [
       subject,

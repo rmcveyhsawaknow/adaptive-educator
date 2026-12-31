@@ -145,15 +145,31 @@ A practical course often names few coded standards. Compare it with the state's 
 - Every link rests on the document named under `documents` and on that rule. Learning Commons lists skills for math in 48 places and for English in kindergarten to grade 2 in 12 places. All other links rest on the wording alone.
 - Many English, science and social studies standards of states with their own wording are still "not checked". The reviewer of curriculum reads those that a course names, together with the course.
 - Computer science, arts and practical skills have no open data, so they are "not checked" everywhere until a reviewer reads them.
-- `standards` counts what the state asks for in each grade. `total` is higher than the number of codes where a state uses one code for several standards, as Maine does in social studies. `repeated` lists those codes.
+- `standards` counts what the state asks for in each grade. `total` is higher than the number of codes where a state uses one code for several standards. `repeated` lists those codes.
+- The open data marks some standards as headings, gives some no code, or uses one code again below every heading. `NOT_HEADINGS` and `codeOf` in the script put that right for California, Georgia, Maine, Michigan, Mississippi, North Dakota and Texas. A code of Maine such as `6-8 Geography 1 F2` is made of the state's own headings and numbers, so a person finds it in the document.
+- Practices that a state lists once for all grades, such as "make sense of problems", are not counted, in any state. The indicators of West Virginia for social studies are practices of this kind.
+- Wyoming science has 87 standards. That is the whole list: we compared it with the state's document in December 2026.
 - Two reviewers who did not write the script judged 566 links from all 51 places in December 2026. 12 claimed too much and 158 claimed too little. The script was corrected for the patterns they found, and links after the correction have not been judged again. The five that were left are corrected in the readings for the ledger.
-- They found 84 of 88 standards in the official documents of 40 places. Arizona, Kentucky, Maine, Michigan, New York, Virginia and Nevada could not be compared, because their sites could not be read.
+- The reviewers found 84 of 88 standards in the official documents of 40 places. Arizona, Kentucky, Maine, Michigan, New York, Virginia and Nevada could not be compared, because their sites could not be read. Their pages in the app say so (`UNPROVEN` in `scripts/build-coverage.ts`). The science document of Arizona was not found on a page we may read, so the page counts none, while the ledger holds the 173 standards of the open data.
 
-For some subjects the linked document is not the newest one in our [state facts](../content/states.md), because a new one has been adopted since or takes effect later: Idaho and Indiana social studies, Indiana, Louisiana, North Carolina, South Dakota and Utah math, Louisiana, Montana, North Carolina, Ohio, Oregon and Tennessee English, Oklahoma, Ohio and Tennessee social studies, and Florida, Virginia and Washington science. Washington math and English still link to the Common Core. In the other direction, Maryland and Minnesota math, Kentucky English and Oklahoma science already link to the new document. Say in the report which document was used.
+#### Documents that start later
+
+The count uses the document that a state teaches from this school year. In four subjects the state has moved on and the open data has not: Idaho, Indiana and Oklahoma social studies, and the added science courses of Virginia. Their pages say so (`OLDER` in `scripts/build-coverage.ts`, with the reason).
+
+These start later. Whoever writes for one of these states works from the new document, because the old one will be gone when the course is done. [#1637](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1637) changes the count over.
+
+| Starts in | Already in the open data (1.18.0) | Not there yet |
+| --- | --- | --- |
+| 2027-28 | Louisiana math and English, Montana English, North Carolina English, Ohio English and social studies to grade 8, South Dakota math, Washington math and English | Indiana math, Tennessee social studies |
+| 2028-29 | Oregon English | North Carolina math, Washington science |
+| 2029-30 | | Florida science, Tennessee English |
+| Not set | | Utah math |
+
+Maryland and Minnesota math and Kentucky English already link to the document that starts later, because the open data has made the change.
 
 ### What a reviewer reads
 
-For the standards that a group of courses names, a reviewer reads the links the script left open. The results are in `docs/quality/state-alignment/read/<group>.json`: for each state, set and code a level and the state's codes. Here `none` is allowed, because somebody read the state's list and found nothing that fits. A pair that is in neither place is "not checked", for example where the open data has only headings (Kansas and Maine social studies, Wisconsin science). For math and English the reader got the likeliest standards and not the whole list, so a `none` there is weaker. The script wins where both have a link.
+For the standards that a group of courses names, a reviewer reads the links the script left open. The results are in `docs/quality/state-alignment/read/<group>.json`: for each state, set and code a level and the state's codes. Here `none` is allowed, because somebody read the state's list and found nothing that fits. A pair that is in neither place is "not checked". For math and English the reader got the likeliest standards and not the whole list, so a `none` there is weaker. The script wins where both have a link.
 
 ### Reading for the ledger
 
@@ -175,7 +191,7 @@ How a round of reading goes:
 2. Where they disagree about the level, a lead who has read neither decides. When the lead cannot tell, the weaker answer stands. Where both see the same level but name other codes, all codes of both count for `same`, and the shorter list for `part`.
 3. [The sample](#the-sample-of-each-round) is judged before the answers are merged.
 
-In December 2026 the two readers disagreed about the level in 7 of 100 cases in math, 10 in English, 12 in science and 13 in social studies. The sample held 4,901 links. By at least one of the two reviewers, 93 claimed too much (1.9 in 100). All readers were AI agents. No teacher has checked the answers yet ([#359](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/359)).
+In December 2026 the two readers disagreed about the level in 7 of 100 cases in math, 10 in English, 12 in science and 13 in social studies. The sample held 4,901 links. By at least one of the two reviewers, 93 claimed too much (1.9 in 100). A second round read 947 texts: standards of seven states that had never been counted, and Wisconsin science, which had been read by its headings only. Of a first sample of 164 links, 5 claimed too much, so two reviewers judged all 773 of them: 14 did (1.8 in 100), and they are corrected. All readers were AI agents. No teacher has checked the answers yet ([#359](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/359)).
 
 ### The sample of each round
 
@@ -302,8 +318,8 @@ States change standards, tests and rules for graduation every year, most of them
 1. Run `npm run content:old -- --links`. It lists the facts that are older than a year or will be in two months, and opens every link once. That takes a few minutes. Without `-- --links` it only looks at the dates.
 2. Links it calls **gone** need a new address. Links it **could not check** answered with an error or refused a script. Open them by hand.
 3. Read the official page of each old fact again, by the rules in [Facts about each state](../content/states.md). Correct what changed, and set `checked` to the day you read it, also when nothing changed. Never change a date without reading the page.
-4. When a state has new standards, list both versions, with `until` on the old one. The courses are still compared with the old one until step 5 is done. Add the state and subject to `OLDER` in `scripts/build-coverage.ts`, so that the page says so, and take them out after step 5.
-5. For new standards of a state, get the new version of the open data and run `node scripts/build-crosswalk.ts <folder>` ([where the links come from](#where-the-links-come-from)).
+4. When a state has new standards, list both versions, with `until` on the old one. The courses are still compared with the old one until step 5 is done. When its school year has begun and step 5 cannot be done yet, add the state and subject with the reason to `OLDER` in `scripts/build-coverage.ts`, so that the page says so.
+5. In the summer before a new document starts ([list](#documents-that-start-later)), get the new version of the open data and run `node scripts/build-crosswalk.ts <folder>` ([where the links come from](#where-the-links-come-from)).
 6. Run `node scripts/build-coverage.ts` and `node scripts/build-state-report.ts`, also when only dates changed. Then run `npm run content:check` and `npm test`, and open State standards for one state that changed.
 
 State standards shows a notice for each state with facts older than a year. It goes away when they have been read again.

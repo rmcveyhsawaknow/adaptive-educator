@@ -23,10 +23,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5                | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8                | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12               | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2                | 4 + 15 of 40    | 4 + 15 of 40     |
-| Social studies | 3-5                | 2 + 27 of 94    | 2 + 27 of 94     |
+| Social studies | K-2                | 4 + 15 of 44    | 4 + 15 of 44     |
+| Social studies | 3-5                | 2 + 27 of 95    | 2 + 27 of 95     |
 | Social studies | 6-8                | 0 + 40 of 179   | 0 + 40 of 179    |
-| Social studies | 9-12               | 0 + 83 of 176   | 0 + 83 of 176    |
+| Social studies | 9-12               | 0 + 83 of 178   | 0 + 83 of 178    |
 | Social studies | More than one band | 0 + 5 of 5      | 0 + 5 of 5       |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 42 of our courses with tests or program standards of California. What they found stands in the result of each course.
