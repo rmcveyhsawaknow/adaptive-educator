@@ -2694,7 +2694,7 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
     cable('north-east', 'whole')
     attempt('look-net')
     expect(session.isDone('look-net')).toBe(true)
-    for (const id of ['time-two', 'cut-two', 'time-three', 'lock-it']) attempt(id)
+    for (const id of ['time-two', 'cut-two', 'time-three', 'lock-it', 'see-locked']) attempt(id)
     cable('to', 'shop')
     world.set('net', 'hop', 5)
     session.check()

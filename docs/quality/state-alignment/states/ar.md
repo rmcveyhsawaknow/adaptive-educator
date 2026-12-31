@@ -1,6 +1,6 @@
 # Arkansas
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Arkansas. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Arkansas. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Arkansas Department of Education, Division of Elementary and Secondary Education](https://dese.ade.arkansas.gov/), checked 2026-12-28.
 
@@ -10,16 +10,16 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 14 + 50 of 77   | 14 + 50 of 77    |
-| Math           | 3-5    | 24 + 64 of 97   | 24 + 64 of 97    |
+| Math           | K-2    | 13 + 51 of 77   | 13 + 51 of 77    |
+| Math           | 3-5    | 25 + 63 of 97   | 25 + 63 of 97    |
 | Math           | 6-8    | 28 + 71 of 116  | 28 + 71 of 116   |
 | Math           | 9-12   | 18 + 101 of 264 | 18 + 101 of 264  |
 | English        | K-2    | 5 + 57 of 221   | 5 + 57 of 221    |
-| English        | 3-5    | 29 + 101 of 206 | 29 + 101 of 206  |
+| English        | 3-5    | 33 + 97 of 206  | 33 + 97 of 206   |
 | English        | 6-8    | 49 + 98 of 279  | 49 + 98 of 279   |
 | English        | 9-12   | 42 + 94 of 331  | 42 + 94 of 331   |
 | Science        | K-2    | 7 + 25 of 36    | 7 + 25 of 36     |
-| Science        | 3-5    | 23 + 22 of 45   | 23 + 22 of 45    |
+| Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
 | Science        | 6-8    | 34 + 33 of 67   | 34 + 33 of 67    |
 | Science        | 9-12   | 83 + 103 of 258 | 83 + 103 of 258  |
 | Social studies | K-2    | 19 + 36 of 109  | 19 + 36 of 109   |

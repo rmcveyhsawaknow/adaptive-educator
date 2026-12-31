@@ -1,6 +1,6 @@
 # Ohio
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Ohio. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Ohio. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Ohio Department of Education and Workforce](https://education.ohio.gov/), checked 2026-12-28.
 
@@ -10,13 +10,13 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 21 + 54 of 79   | 21 + 54 of 79    |
-| Math           | 3-5    | 56 + 57 of 121  | 56 + 57 of 121   |
+| Math           | K-2    | 20 + 55 of 79   | 20 + 55 of 79    |
+| Math           | 3-5    | 59 + 54 of 121  | 59 + 54 of 121   |
 | Math           | 6-8    | 72 + 55 of 143  | 72 + 55 of 143   |
 | Math           | 9-12   | 49 + 118 of 234 | 49 + 118 of 234  |
-| English        | K-2    | 39 + 91 of 232  | 39 + 91 of 232   |
-| English        | 3-5    | 52 + 168 of 272 | 52 + 168 of 272  |
-| English        | 6-8    | 78 + 120 of 299 | 78 + 120 of 299  |
+| English        | K-2    | 42 + 89 of 232  | 42 + 89 of 232   |
+| English        | 3-5    | 62 + 160 of 272 | 62 + 160 of 272  |
+| English        | 6-8    | 78 + 121 of 299 | 78 + 121 of 299  |
 | English        | 9-12   | 21 + 65 of 126  | 21 + 65 of 126   |
 | Science        | K-2    | 0 + 9 of 18     | 0 + 9 of 18      |
 | Science        | 3-5    | 3 + 10 of 23    | 3 + 10 of 23     |

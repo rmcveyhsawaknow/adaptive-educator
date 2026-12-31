@@ -1,6 +1,6 @@
 # Michigan
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Michigan. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Michigan. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Michigan Department of Education](https://www.michigan.gov/mde), checked 2026-12-28.
 
@@ -10,16 +10,16 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 25 + 51 of 77   | 25 + 51 of 77    |
-| Math           | 3-5    | 61 + 53 of 114  | 61 + 53 of 114   |
+| Math           | K-2    | 24 + 52 of 77   | 24 + 52 of 77    |
+| Math           | 3-5    | 64 + 50 of 114  | 64 + 50 of 114   |
 | Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
 | Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2    | 43 + 90 of 224  | 43 + 90 of 224   |
-| English        | 3-5    | 60 + 164 of 262 | 60 + 164 of 262  |
-| English        | 6-8    | 81 + 93 of 273  | 81 + 93 of 273   |
+| English        | K-2    | 46 + 88 of 224  | 46 + 88 of 224   |
+| English        | 3-5    | 70 + 156 of 262 | 70 + 156 of 262  |
+| English        | 6-8    | 81 + 94 of 273  | 81 + 94 of 273   |
 | English        | 9-12   | 53 + 65 of 228  | 53 + 65 of 228   |
 | Science        | K-2    | 6 + 26 of 35    | 6 + 26 of 35     |
-| Science        | 3-5    | 22 + 24 of 49   | 22 + 24 of 49    |
+| Science        | 3-5    | 23 + 23 of 49   | 23 + 23 of 49    |
 | Science        | 6-8    | 30 + 29 of 60   | 30 + 29 of 60    |
 | Science        | 9-12   | 31 + 37 of 71   | 31 + 37 of 71    |
 | Social studies | K-2    | 14 + 39 of 105  | 14 + 39 of 105   |

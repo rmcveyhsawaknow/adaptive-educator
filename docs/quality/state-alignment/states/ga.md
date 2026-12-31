@@ -1,6 +1,6 @@
 # Georgia
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Georgia. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Georgia. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Georgia Department of Education](https://gadoe.org/), checked 2026-12-28.
 
@@ -11,11 +11,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 11 + 53 of 114  | 11 + 53 of 114   |
-| Math           | 3-5    | 18 + 67 of 135  | 18 + 67 of 135   |
+| Math           | 3-5    | 21 + 64 of 135  | 21 + 64 of 135   |
 | Math           | 6-8    | 37 + 70 of 164  | 37 + 70 of 164   |
 | Math           | 9-12   | 12 + 170 of 954 | 12 + 170 of 954  |
 | English        | K-2    | 7 + 54 of 584   | 7 + 54 of 584    |
-| English        | 3-5    | 16 + 117 of 501 | 16 + 117 of 501  |
+| English        | 3-5    | 17 + 116 of 501 | 17 + 116 of 501  |
 | English        | 6-8    | 6 + 94 of 431   | 6 + 94 of 431    |
 | English        | 9-12   | 11 + 96 of 604  | 11 + 96 of 604   |
 | Science        | K-2    | 2 + 17 of 47    | 2 + 17 of 47     |

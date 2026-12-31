@@ -1,6 +1,6 @@
 # West Virginia
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of West Virginia. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of West Virginia. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [West Virginia Department of Education](https://wvde.us/), checked 2026-12-28.
 
@@ -11,12 +11,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 19 + 49 of 75   | 19 + 49 of 75    |
-| Math           | 3-5    | 33 + 46 of 81   | 33 + 46 of 81    |
+| Math           | 3-5    | 36 + 43 of 81   | 36 + 43 of 81    |
 | Math           | 6-8    | 49 + 33 of 86   | 49 + 33 of 86    |
 | Math           | 9-12   | 64 + 154 of 482 | 64 + 154 of 482  |
-| English        | K-2    | 28 + 105 of 236 | 28 + 105 of 236  |
-| English        | 3-5    | 42 + 177 of 262 | 42 + 177 of 262  |
-| English        | 6-8    | 57 + 98 of 246  | 57 + 98 of 246   |
+| English        | K-2    | 31 + 103 of 236 | 31 + 103 of 236  |
+| English        | 3-5    | 51 + 170 of 262 | 51 + 170 of 262  |
+| English        | 6-8    | 57 + 99 of 246  | 57 + 99 of 246   |
 | English        | 9-12   | 58 + 193 of 537 | 58 + 193 of 537  |
 | Science        | K-2    | 7 + 29 of 37    | 7 + 29 of 37     |
 | Science        | 3-5    | 15 + 21 of 38   | 15 + 21 of 38    |

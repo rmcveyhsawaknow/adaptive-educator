@@ -1,6 +1,6 @@
 {
   "course": "motors-and-controls",
-  "fingerprint": "c6dcf8fbf1e525bd",
+  "fingerprint": "4d2180dbc0bac137",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,8 +27,12 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 3,
+      "rating": 2,
       "evidence": [
+        {
+          "place": "assessments/motor-check#t-try",
+          "note": "What keeps it from a 3, found now and not new: who does not try the conveyor in the beginning reads that the start button was not tried behind the lock, although it was. The point is lost for a reason, only the wrong step is named."
+        },
         {
           "place": "labs/it-does-not-hold#dial",
           "note": "Played in code: a dial turned from 7.6 to 12 A after its step opens the step again, and the lab does not end. Putting it right means stop, lock and open again, as in the trade."
@@ -54,7 +58,7 @@
           "note": "Corrected: the press on start is what counts. The right way gives 20 of 20 without a danger, and leaving the press out is still a critical danger."
         }
       ],
-      "improve": "Nothing important."
+      "improve": "Let t-first count only while the switch is not locked, so that the step that was left out is the one that is named."
     },
     {
       "question": "S2",
@@ -285,14 +289,22 @@
       "evidence": [
         {
           "place": "assessments/motor-check",
-          "note": "Each skill has a floor of 0.3 now. With all six questions on how motors turn, or all six on the diagram, wrong, nobody passes. With all six on starters and sensors wrong, 25 of 31 points remain, and the small task reaches that floor."
+          "note": "Each skill has a floor of 0.3. With all six questions on any one of them wrong and the rest right, 24 of 30 points remain (80 percent), but the floor is missed and nobody passes."
         },
         {
           "place": "assessments/motor-check#check-contact-task",
           "note": "Played in code: without glasses, lock, a press on the start button or the meter test, the bad part cannot be changed, and the final is not passed. The press itself is the proof now, and no extra look is asked for."
+        },
+        {
+          "place": "assessments/motor-check#check-starter-task",
+          "note": "The old gap is closed. The model gives 2 of the 8 points on starters and sensors, which is 0.25 and below the floor."
+        },
+        {
+          "place": "assessments/motor-check",
+          "note": "The floors are a safety net and no proof. Worked out in code: someone who only guesses on starters and sensors, and has the rest right, still passes in about 85 percent of tries, because one or two lucky choices are enough."
         }
       ],
-      "improve": "Raise the floor for starters and sensors to 0.4, so that the small task alone is not enough."
+      "improve": "Ask for two right answers on starters and sensors beside the model, or make one of these six choices a typed or ordered item."
     }
   ],
   "coverage": [
@@ -455,10 +467,10 @@
   ],
   "mistakes": [
     {
-      "role": "tests",
-      "place": "assessments/motor-check#check-starter-task",
-      "what": "The floor for starters and sensors is reached with the small task alone, so a learner can pass with all 6 questions on it wrong.",
-      "evidence": "The task gives 3 of the 9 points of this part, a share of 0.33, and the floor is 0.3. 25 of 31 points remain, and 21.7 are enough. The large task counts for two skills, so it is in no floor.",
+      "role": "subject",
+      "place": "assessments/motor-check#t-try",
+      "what": "When the first try of the conveyor is left out, the review blames the try behind the lock.",
+      "evidence": "Played: all steps right, only t-first left out. The press on start behind the lock counts for t-first, and t-try is “Not yet” with “The switch has to be off and locked first”. It was off and locked. No danger is counted, and the check can be passed.",
       "serious": "can wait"
     }
   ],
@@ -469,5 +481,5 @@
       "ended": "The subject expert played it, saw the same, and changed S1 from 3 to 1."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1405"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465"]
 }

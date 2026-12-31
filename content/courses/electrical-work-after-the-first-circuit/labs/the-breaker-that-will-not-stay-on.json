@@ -163,8 +163,15 @@
             "unit": "V"
           },
           "hint": "Hot to neutral, hot to ground, neutral to ground.",
+          "given": [
+            {
+              "target": "panel",
+              "check": { "type": "equals", "property": "locked", "value": true },
+              "feedback": "A zero counts only while the breaker is locked. Without your lock, someone can switch it on right after your test. Lock it first, and then test."
+            }
+          ],
           "feedback": "There is still voltage on the board. Check the breaker.",
-          "until": ["panel"]
+          "until": ["panel", "lock"]
         },
         {
           "id": "first-again",
@@ -320,6 +327,13 @@
             "unit": "V"
           },
           "hint": "Hot to neutral, hot to ground, neutral to ground.",
+          "given": [
+            {
+              "target": "panel",
+              "check": { "type": "equals", "property": "locked", "value": true },
+              "feedback": "A zero counts only while the breaker is locked. Without your lock, someone can switch it on right after your test. Lock it first, and then test."
+            }
+          ],
           "feedback": "There is still voltage on the board. Check the breaker."
         },
         {
@@ -484,6 +498,13 @@
             "unit": "V"
           },
           "hint": "Hot to neutral, hot to ground, neutral to ground.",
+          "given": [
+            {
+              "target": "panel",
+              "check": { "type": "equals", "property": "locked", "value": true },
+              "feedback": "A zero counts only while the breaker is locked. Without your lock, someone can switch it on right after your test. Lock it first, and then test."
+            }
+          ],
           "feedback": "There is still voltage on the board. Check the breaker."
         },
         {

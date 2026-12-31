@@ -1,6 +1,6 @@
 # Missouri
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Missouri. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Missouri. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Missouri Department of Elementary and Secondary Education](https://dese.mo.gov/), checked 2026-12-28.
 
@@ -11,12 +11,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 11 + 65 of 96   | 11 + 65 of 96    |
-| Math           | 3-5    | 17 + 91 of 136  | 17 + 91 of 136   |
+| Math           | 3-5    | 19 + 89 of 136  | 19 + 89 of 136   |
 | Math           | 6-8    | 23 + 125 of 193 | 23 + 125 of 193  |
 | Math           | 9-12   | 13 + 112 of 142 | 13 + 112 of 142  |
 | English        | K-2    | 15 + 74 of 404  | 15 + 74 of 404   |
-| English        | 3-5    | 23 + 154 of 430 | 23 + 154 of 430  |
-| English        | 6-8    | 19 + 68 of 123  | 19 + 68 of 123   |
+| English        | 3-5    | 26 + 151 of 430 | 26 + 151 of 430  |
+| English        | 6-8    | 19 + 69 of 123  | 19 + 69 of 123   |
 | English        | 9-12   | 4 + 46 of 76    | 4 + 46 of 76     |
 | Science        | K-2    | 3 + 28 of 38    | 3 + 28 of 38     |
 | Science        | 3-5    | 14 + 31 of 51   | 14 + 31 of 51    |

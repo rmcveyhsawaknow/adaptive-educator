@@ -1,6 +1,6 @@
 # Kansas
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Kansas. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Kansas. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Kansas State Department of Education](https://www.ksde.gov/home), checked 2026-12-28.
 
@@ -10,16 +10,16 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 25 + 54 of 84   | 25 + 54 of 84    |
-| Math           | 3-5    | 57 + 52 of 109  | 57 + 52 of 109   |
+| Math           | K-2    | 24 + 55 of 84   | 24 + 55 of 84    |
+| Math           | 3-5    | 59 + 50 of 109  | 59 + 50 of 109   |
 | Math           | 6-8    | 60 + 55 of 133  | 60 + 55 of 133   |
 | Math           | 9-12   | 42 + 118 of 201 | 42 + 118 of 201  |
-| English        | K-2    | 35 + 113 of 293 | 35 + 113 of 293  |
-| English        | 3-5    | 59 + 188 of 321 | 59 + 188 of 321  |
-| English        | 6-8    | 70 + 105 of 276 | 70 + 105 of 276  |
+| English        | K-2    | 38 + 110 of 293 | 38 + 110 of 293  |
+| English        | 3-5    | 70 + 179 of 321 | 70 + 179 of 321  |
+| English        | 6-8    | 70 + 106 of 276 | 70 + 106 of 276  |
 | English        | 9-12   | 37 + 72 of 172  | 37 + 72 of 172   |
 | Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
+| Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
 | Social studies | K-2    | 0 + 3 of 15     | 0 + 3 of 15      |

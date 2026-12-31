@@ -1,6 +1,6 @@
 # Oklahoma
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Oklahoma. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Oklahoma. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Oklahoma State Department of Education](https://oklahoma.gov/education.html), checked 2026-12-28.
 
@@ -11,14 +11,14 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
 | Math           | K-2    | 4 + 52 of 123  | 4 + 52 of 123    |
-| Math           | 3-5    | 7 + 67 of 137  | 7 + 67 of 137    |
+| Math           | 3-5    | 8 + 66 of 137  | 8 + 66 of 137    |
 | Math           | 6-8    | 4 + 55 of 97   | 4 + 55 of 97     |
 | English        | K-2    | 6 + 44 of 182  | 6 + 44 of 182    |
-| English        | 3-5    | 14 + 97 of 175 | 14 + 97 of 175   |
+| English        | 3-5    | 15 + 96 of 175 | 15 + 96 of 175   |
 | English        | 6-8    | 5 + 60 of 162  | 5 + 60 of 162    |
 | English        | 9-12   | 6 + 86 of 210  | 6 + 86 of 210    |
 | Science        | K-2    | 7 + 25 of 69   | 7 + 25 of 69     |
-| Science        | 3-5    | 18 + 27 of 99  | 18 + 27 of 99    |
+| Science        | 3-5    | 19 + 26 of 99  | 19 + 26 of 99    |
 | Science        | 6-8    | 23 + 36 of 133 | 23 + 36 of 133   |
 | Science        | 9-12   | 31 + 71 of 200 | 31 + 71 of 200   |
 | Social studies | K-2    | 7 + 20 of 55   | 7 + 20 of 55     |

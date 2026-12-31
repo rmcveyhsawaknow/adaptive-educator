@@ -39,4 +39,13 @@ describe('the courses for grades 9 to 12 after the state evaluation', () => {
       expect(read, task).not.toContain(property)
     }
   })
+
+  it('do not send a wrong card to the place where it lies', () => {
+    const steps = library.courses
+      .get('functions-and-sequences')!
+      .labs.get('stories-rules-graphs')!
+      .stages.flatMap(({ steps }) => steps)
+    for (const id of ['taxi-domain', 'hall-domain'])
+      expect(steps.find((step) => step.id === id)?.feedback, id).not.toMatch(/this card belongs/i)
+  })
 })

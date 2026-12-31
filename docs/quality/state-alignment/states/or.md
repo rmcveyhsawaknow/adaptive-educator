@@ -1,6 +1,6 @@
 # Oregon
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Oregon. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Oregon. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Oregon Department of Education](https://www.oregon.gov/ode/Pages/default.aspx), checked 2026-12-28.
 
@@ -10,16 +10,16 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 18 + 50 of 71   | 18 + 50 of 71    |
-| Math           | 3-5    | 17 + 60 of 80   | 17 + 60 of 80    |
+| Math           | K-2    | 17 + 51 of 71   | 17 + 51 of 71    |
+| Math           | 3-5    | 20 + 57 of 80   | 20 + 57 of 80    |
 | Math           | 6-8    | 32 + 44 of 78   | 32 + 44 of 78    |
 | Math           | 9-12   | 7 + 44 of 55    | 7 + 44 of 55     |
-| English        | K-2    | 38 + 95 of 255  | 38 + 95 of 255   |
-| English        | 3-5    | 57 + 161 of 267 | 57 + 161 of 267  |
-| English        | 6-8    | 61 + 121 of 271 | 61 + 121 of 271  |
+| English        | K-2    | 41 + 93 of 255  | 41 + 93 of 255   |
+| English        | 3-5    | 67 + 153 of 267 | 67 + 153 of 267  |
+| English        | 6-8    | 61 + 122 of 271 | 61 + 122 of 271  |
 | English        | 9-12   | 38 + 92 of 229  | 38 + 92 of 229   |
 | Science        | K-2    | 8 + 27 of 39    | 8 + 27 of 39     |
-| Science        | 3-5    | 24 + 26 of 50   | 24 + 26 of 50    |
+| Science        | 3-5    | 25 + 25 of 50   | 25 + 25 of 50    |
 | Science        | 6-8    | 25 + 34 of 60   | 25 + 34 of 60    |
 | Science        | 9-12   | 29 + 35 of 71   | 29 + 35 of 71    |
 | Social studies | K-2    | 5 + 26 of 70    | 5 + 26 of 70     |

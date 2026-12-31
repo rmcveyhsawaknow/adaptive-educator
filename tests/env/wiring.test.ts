@@ -227,6 +227,24 @@ describe('proving a board dead', () => {
     )
   })
 
+  it.each([
+    ['panel', 'lock'],
+    ['kitchen-breaker', 'my-padlock'],
+  ])('says whether the lock is on: %s, %s', (breaker, lock) => {
+    const world = bench([
+      material('board', 'practice-board'),
+      material(breaker, 'breaker'),
+      material(lock, 'breaker-lock'),
+    ])
+    expect(world.value(breaker, 'locked')).toBe(false)
+    world.perform(`pick-up:${lock}`)
+    expect(world.value(breaker, 'locked')).toBe(false)
+    expect(world.perform(`receive:${breaker}`).done).toBe(true)
+    expect(world.value(breaker, 'locked')).toBe(true)
+    world.perform(`pick-up:${lock}`)
+    expect(world.value(breaker, 'locked')).toBe(false)
+  })
+
   it('keeps the breaker off while the lock is on it', () => {
     const world = bench()
     flip(world)

@@ -1,6 +1,6 @@
 # New Jersey
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Jersey. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Jersey. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [New Jersey Department of Education](https://www.nj.gov/education/), checked 2026-12-28.
 
@@ -10,16 +10,16 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 25 + 51 of 82   | 25 + 51 of 82    |
-| Math           | 3-5    | 58 + 56 of 124  | 58 + 56 of 124   |
+| Math           | K-2    | 24 + 52 of 82   | 24 + 52 of 82    |
+| Math           | 3-5    | 61 + 53 of 124  | 61 + 53 of 124   |
 | Math           | 6-8    | 77 + 50 of 129  | 77 + 50 of 129   |
 | Math           | 9-12   | 52 + 106 of 193 | 52 + 106 of 193  |
-| English        | K-2    | 18 + 97 of 287  | 18 + 97 of 287   |
-| English        | 3-5    | 28 + 160 of 253 | 28 + 160 of 253  |
-| English        | 6-8    | 33 + 118 of 211 | 33 + 118 of 211  |
+| English        | K-2    | 19 + 96 of 287  | 19 + 96 of 287   |
+| English        | 3-5    | 34 + 156 of 253 | 34 + 156 of 253  |
+| English        | 6-8    | 33 + 119 of 211 | 33 + 119 of 211  |
 | English        | 9-12   | 20 + 67 of 135  | 20 + 67 of 135   |
 | Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
+| Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
 | Social studies | K-2    | 7 + 30 of 54    | 7 + 30 of 54     |

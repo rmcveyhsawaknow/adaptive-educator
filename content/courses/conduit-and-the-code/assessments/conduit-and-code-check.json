@@ -787,7 +787,7 @@
                 "unit": "V"
               },
               "feedback": "The box was not tested, or it is live.",
-              "until": ["panel"]
+              "until": ["panel", "lock"]
             },
             {
               "id": "t-meter-again",
@@ -924,19 +924,6 @@
           "critical": true
         },
         {
-          "id": "t-live-pull-box",
-          "name": "Wires in a box that is not proven dead",
-          "severity": "danger",
-          "teaching": "The old wires in the box could be live. Lock the breaker, and prove the box dead first.",
-          "rule": {
-            "type": "require-before",
-            "step": "t-dead",
-            "before": "t-wires"
-          },
-          "sources": ["cfr-333", "pull"],
-          "critical": true
-        },
-        {
           "id": "t-no-lock-wires",
           "name": "Wires in while the breaker has no lock",
           "severity": "danger",
@@ -947,6 +934,19 @@
             "before": "t-wires"
           },
           "sources": ["cfr-333"],
+          "critical": true
+        },
+        {
+          "id": "t-live-pull-box",
+          "name": "Wires in a box that is not proven dead",
+          "severity": "danger",
+          "teaching": "The old wires in the box could be live. Lock the breaker, and prove the box dead first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-dead",
+            "before": "t-wires"
+          },
+          "sources": ["cfr-333", "pull"],
           "critical": true
         }
       ]

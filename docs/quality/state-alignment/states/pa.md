@@ -1,6 +1,6 @@
 # Pennsylvania
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Pennsylvania. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Pennsylvania. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Pennsylvania Department of Education](https://www.pa.gov/agencies/education), checked 2026-12-28.
 
@@ -11,15 +11,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 1 + 31 of 32    | 1 + 31 of 32     |
-| Math           | 3-5    | 1 + 37 of 41    | 1 + 37 of 41     |
+| Math           | 3-5    | 2 + 36 of 41    | 2 + 36 of 41     |
 | Math           | 6-8    | 2 + 29 of 31    | 2 + 29 of 31     |
 | Math           | 9-12   | 2 + 45 of 47    | 2 + 45 of 47     |
 | English        | K-2    | 9 + 58 of 164   | 9 + 58 of 164    |
-| English        | 3-5    | 18 + 117 of 168 | 18 + 117 of 168  |
-| English        | 6-8    | 23 + 84 of 162  | 23 + 84 of 162   |
+| English        | 3-5    | 22 + 115 of 168 | 22 + 115 of 168  |
+| English        | 6-8    | 23 + 85 of 162  | 23 + 85 of 162   |
 | English        | 9-12   | 12 + 50 of 108  | 12 + 50 of 108   |
 | Science        | K-2    | 7 + 24 of 65    | 7 + 24 of 65     |
-| Science        | 3-5    | 18 + 27 of 84   | 18 + 27 of 84    |
+| Science        | 3-5    | 19 + 26 of 84   | 19 + 26 of 84    |
 | Science        | 6-8    | 28 + 31 of 121  | 28 + 31 of 121   |
 | Science        | 9-12   | 30 + 38 of 157  | 30 + 38 of 157   |
 | Social studies | K-2    | 10 + 25 of 222  | 10 + 25 of 222   |

@@ -5,10 +5,12 @@ The 31 trades and workshop courses that had passed the content review, evaluated
 ## In short
 
 - The courses explain well. In 28 of 31 the subject expert found no gap in how they explain why something works.
-- **No course has a mistake that stops a release any more.** In "Cut and choose metals" the lab and the final check still take off points or stop a learner who worked rightly, for example one who lets go of the lever before looking at the cut ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)).
-- In the other 22 courses no statement, answer or lab is known to be wrong. In the first round something was wrong in all of the first 16. The final check of "Measure, mark and build" now stops a hammer that nobody checked. The safety gaps of the earlier rounds, such as changing wires without a new test or switching a line on before the crew is clear, are closed.
+- **No course has a mistake that stops a release.** In the four electrical courses, "Wire a light", "Plan and wire a room", "Electrical work after the first circuit" and "Conduit and the code", a dead test now counts only while the lock stays on. Whoever takes the lock off has to test again.
+- In the same four courses something smaller is wrong ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)). After such a new test, the last two do not ask the learner to try the meter once more, although their goals say so. In the first three, the review of the final task can give an untrue reason for a missed step.
+- In "Sinks, toilets and water heaters" the lab and the check accept a sink that is left to fill up ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)).
+- In the other 26 courses no statement, answer or lab is known to be wrong. In the first round something was wrong in all of the first 16. The final check of "Measure, mark and build" now stops a hammer that nobody checked. The safety gaps of the earlier rounds, such as changing wires without a new test or switching a line on before the crew is clear, are closed.
 - **The key safety steps count in the final checks.** Without the helmet or the glasses nobody passes any more, and nobody connects a wire without the lock. In the three electrical courses where a wire or an outlet could still come off without the lock, this is stopped now, too.
-- In at least ten courses a learner can still pass the final check with every question on one skill wrong, because the practical task counts for that skill, too. "Motors and controls" and "Heat the house" are two of them.
+- In a few of the older courses, such as "Cut, drill and join" and "Gears and machines", a learner can still pass the final check with every question on one skill wrong, because a practical task counts for that skill, too. In the newer ones this is closed.
 - The courses name few coded standards, 10 of 43 lines of coverage are full. They teach more than they name: the reviewers found 145 further links to shared standards.
 - Next to the career and technical programs of four states the courses are introductions. Of 498 topics they cover 81 in full, 348 in part and 69 not at all. What no course teaches is listed in [#1071](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071).
 
@@ -30,27 +32,27 @@ What is left to fix is in [#1465](https://github.com/rmcveyhsawaknow/adaptive-ed
 | [find-the-fault](courses/find-the-fault.json)                                                   | 3   | 2   | 2   | 2   | 3   | 3   | 3   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 1 of 1        |
 | [first-weld](courses/first-weld.json)                                                           | 3   | 2   | 2   | 2   | 3   | 2   | 2   | 2   | 2   | 2   | 3   | 2   | 2   | 2   | 0 of 1        |
 | [weld-a-square-frame](courses/weld-a-square-frame.json)                                         | 3   | 3   | 2   | 3   | 2   | 2   | 2   | 2   | 2   | 2   | 3   | 2   | 2   | 2   | 0 of 1        |
-| [wire-a-light](courses/wire-a-light.json)                                                       | 2   | 3   | 3   | 3   | 3   | 2   | 2   | 2   | 2   | 3   | 3   | 2   | 2   | 2   | 1 of 1        |
-| [plan-and-wire-a-room](courses/plan-and-wire-a-room.json)                                       | 2   | 3   | 2   | 3   | 2   | 3   | 2   | 2   | 2   | 3   | 2   | 2   | 3   | 2   | 2 of 2        |
+| [wire-a-light](courses/wire-a-light.json)                                                       | 1   | 3   | 3   | 3   | 3   | 2   | 2   | 2   | 2   | 3   | 3   | 2   | 2   | 2   | 1 of 1        |
+| [plan-and-wire-a-room](courses/plan-and-wire-a-room.json)                                       | 1   | 3   | 2   | 3   | 2   | 3   | 2   | 2   | 2   | 3   | 2   | 2   | 3   | 2   | 2 of 2        |
 | [frame-a-wall](courses/frame-a-wall.json)                                                       | 3   | 3   | 2   | 2   | 3   | 2   | 2   | 2   | 3   | 1   | 2   | 2   | 2   | 2   | 2 of 5        |
 | [pipes-that-hold](courses/pipes-that-hold.json)                                                 | 3   | 3   | 2   | 2   | 3   | 2   | 3   | 2   | 3   | 2   | 2   | 2   | 3   | 2   | 0 of 2        |
 | [heat-and-cool-a-room](courses/heat-and-cool-a-room.json)                                       | 3   | 3   | 2   | 2   | 3   | 2   | 3   | 2   | 3   | 1   | 2   | 2   | 2   | 2   | 0 of 1        |
 | [heating-and-cooling-systems](courses/heating-and-cooling-systems.json)                         | 3   | 3   | 2   | 1   | 2   | 2   | 2   | 2   | 2   | 1   | 3   | 2   | 3   | 2   | 0 of 1        |
-| [electrical-work-after-the-first-circuit](courses/electrical-work-after-the-first-circuit.json) | 2   | 3   | 2   | 3   | 2   | 2   | 3   | 3   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
-| [motors-and-controls](courses/motors-and-controls.json)                                         | 3   | 3   | 2   | 2   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 2        |
-| [pipes-and-water-systems](courses/pipes-and-water-systems.json)                                 | 2   | 3   | 2   | 2   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
-| [maintenance-step-by-step](courses/maintenance-step-by-step.json)                               | 3   | 3   | 2   | 3   | 3   | 2   | 3   | 2   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 2        |
+| [electrical-work-after-the-first-circuit](courses/electrical-work-after-the-first-circuit.json) | 1   | 3   | 2   | 3   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
+| [motors-and-controls](courses/motors-and-controls.json)                                         | 2   | 3   | 2   | 2   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 2        |
+| [pipes-and-water-systems](courses/pipes-and-water-systems.json)                                 | 2   | 3   | 2   | 3   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
+| [maintenance-step-by-step](courses/maintenance-step-by-step.json)                               | 2   | 3   | 2   | 3   | 3   | 2   | 3   | 2   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 2        |
 | [line-work-and-substations](courses/line-work-and-substations.json)                             | 3   | 3   | 2   | 3   | 2   | 2   | 3   | 3   | 2   | 1   | 3   | 2   | 1   | 3   | 0 of 1        |
 | [run-a-job](courses/run-a-job.json)                                                             | 2   | 3   | 2   | 3   | 2   | 2   | 2   | 1   | 2   | 1   | 3   | 3   | 1   | 2   | 0 of 2        |
-| [safe-on-the-site](courses/safe-on-the-site.json)                                               | 3   | 3   | 2   | 3   | 3   | 2   | 3   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
+| [safe-on-the-site](courses/safe-on-the-site.json)                                               | 2   | 3   | 2   | 3   | 3   | 2   | 3   | 2   | 2   | 2   | 2   | 2   | 1   | 2   | 0 of 1        |
 | [concrete-windows-and-doors](courses/concrete-windows-and-doors.json)                           | 3   | 3   | 2   | 2   | 3   | 2   | 2   | 2   | 2   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
 | [floors-roofs-and-stairs](courses/floors-roofs-and-stairs.json)                                 | 3   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 2   | 1   | 2   | 3   | 1   | 2   | 0 of 2        |
 | [shape-metal](courses/shape-metal.json)                                                         | 2   | 3   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 3   | 3   | 1   | 2   | 0 of 1        |
 | [under-the-car](courses/under-the-car.json)                                                     | 3   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 2        |
-| [conduit-and-the-code](courses/conduit-and-the-code.json)                                       | 2   | 3   | 2   | 3   | 3   | 2   | 3   | 2   | 3   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
-| [cut-and-choose-metals](courses/cut-and-choose-metals.json)                                     | 1   | 3   | 2   | 2   | 2   | 2   | 2   | 1   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
+| [conduit-and-the-code](courses/conduit-and-the-code.json)                                       | 1   | 3   | 2   | 3   | 3   | 2   | 3   | 2   | 3   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
+| [cut-and-choose-metals](courses/cut-and-choose-metals.json)                                     | 2   | 3   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
 | [heat-the-house](courses/heat-the-house.json)                                                   | 2   | 3   | 2   | 2   | 3   | 2   | 3   | 2   | 3   | 1   | 1   | 2   | 1   | 2   | 0 of 1        |
-| [sinks-toilets-water-heaters](courses/sinks-toilets-water-heaters.json)                         | 2   | 3   | 2   | 2   | 3   | 2   | 2   | 2   | 3   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
+| [sinks-toilets-water-heaters](courses/sinks-toilets-water-heaters.json)                         | 1   | 3   | 2   | 2   | 3   | 2   | 2   | 1   | 3   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
 
 A 1 for `S1` means that at least one statement, answer or lab is wrong. It does not mean that most of the course is.
 

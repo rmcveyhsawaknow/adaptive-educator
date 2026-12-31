@@ -1,6 +1,6 @@
 # Utah
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Utah. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Utah. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Utah State Board of Education](https://schools.utah.gov/), checked 2026-12-28.
 
@@ -10,12 +10,12 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 55 of 108  | 24 + 55 of 108   |
-| Math           | 3-5    | 58 + 64 of 155  | 58 + 64 of 155   |
+| Math           | K-2    | 23 + 56 of 108  | 23 + 56 of 108   |
+| Math           | 3-5    | 61 + 61 of 155  | 61 + 61 of 155   |
 | Math           | 6-8    | 73 + 55 of 157  | 73 + 55 of 157   |
 | Math           | 9-12   | 53 + 126 of 259 | 53 + 126 of 259  |
 | English        | K-2    | 4 + 45 of 139   | 4 + 45 of 139    |
-| English        | 3-5    | 7 + 88 of 137   | 7 + 88 of 137    |
+| English        | 3-5    | 7 + 90 of 137   | 7 + 90 of 137    |
 | English        | 6-8    | 4 + 59 of 88    | 4 + 59 of 88     |
 | English        | 9-12   | 1 + 52 of 92    | 1 + 52 of 92     |
 | Science        | K-2    | 5 + 23 of 32    | 5 + 23 of 32     |

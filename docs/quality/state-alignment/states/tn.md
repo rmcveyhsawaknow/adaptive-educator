@@ -1,6 +1,6 @@
 # Tennessee
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Tennessee. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Tennessee. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Tennessee Department of Education](https://www.tn.gov/education.html), checked 2026-12-28.
 
@@ -11,12 +11,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 18 + 53 of 76   | 18 + 53 of 76    |
-| Math           | 3-5    | 49 + 62 of 117  | 49 + 62 of 117   |
+| Math           | 3-5    | 52 + 59 of 117  | 52 + 59 of 117   |
 | Math           | 6-8    | 63 + 59 of 129  | 63 + 59 of 129   |
 | Math           | 9-12   | 40 + 212 of 344 | 40 + 212 of 344  |
-| English        | K-2    | 27 + 108 of 286 | 27 + 108 of 286  |
-| English        | 3-5    | 36 + 157 of 260 | 36 + 157 of 260  |
-| English        | 6-8    | 42 + 100 of 233 | 42 + 100 of 233  |
+| English        | K-2    | 29 + 107 of 286 | 29 + 107 of 286  |
+| English        | 3-5    | 41 + 152 of 260 | 41 + 152 of 260  |
+| English        | 6-8    | 42 + 101 of 233 | 42 + 101 of 233  |
 | English        | 9-12   | 12 + 64 of 135  | 12 + 64 of 135   |
 | Science        | K-2    | 3 + 23 of 55    | 3 + 23 of 55     |
 | Science        | 3-5    | 4 + 34 of 59    | 4 + 34 of 59     |

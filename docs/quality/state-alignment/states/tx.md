@@ -1,6 +1,6 @@
 # Texas
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Texas. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Texas. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Texas Education Agency](https://tea.texas.gov/), checked 2026-12-27.
 
@@ -10,7 +10,7 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 3 + 55 of 134   | 3 + 55 of 134    |
+| Math           | K-2    | 2 + 56 of 134   | 2 + 56 of 134    |
 | Math           | 3-5    | 15 + 73 of 150  | 15 + 73 of 150   |
 | Math           | 6-8    | 12 + 119 of 353 | 12 + 119 of 353  |
 | Math           | 9-12   | 16 + 103 of 444 | 16 + 103 of 444  |

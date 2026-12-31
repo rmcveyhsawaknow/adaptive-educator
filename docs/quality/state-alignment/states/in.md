@@ -1,6 +1,6 @@
 # Indiana
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Indiana. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Indiana. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Indiana Department of Education](https://www.in.gov/doe/), checked 2026-12-28.
 
@@ -10,8 +10,8 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 7 + 30 of 50    | 7 + 30 of 50     |
-| Math           | 3-5    | 8 + 54 of 72    | 8 + 54 of 72     |
+| Math           | K-2    | 6 + 31 of 50    | 6 + 31 of 50     |
+| Math           | 3-5    | 9 + 53 of 72    | 9 + 53 of 72     |
 | Math           | 6-8    | 17 + 44 of 69   | 17 + 44 of 69    |
 | Math           | 9-12   | 16 + 122 of 331 | 16 + 122 of 331  |
 | English        | K-2    | 4 + 47 of 89    | 4 + 47 of 89     |
@@ -19,7 +19,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 6-8    | 9 + 51 of 82    | 9 + 51 of 82     |
 | English        | 9-12   | 8 + 29 of 55    | 8 + 29 of 55     |
 | Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
+| Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 31 + 33 of 200  | 31 + 33 of 200   |
 | Social studies | K-2    | 10 + 25 of 73   | 10 + 25 of 73    |

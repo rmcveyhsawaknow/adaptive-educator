@@ -1,6 +1,6 @@
 # Alabama
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Alabama. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Alabama. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Alabama State Department of Education](https://www.alabamaachieves.org/), checked 2026-12-28.
 
@@ -10,16 +10,16 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 18 + 74 of 123  | 18 + 74 of 123   |
-| Math           | 3-5    | 30 + 89 of 139  | 30 + 89 of 139   |
+| Math           | K-2    | 17 + 75 of 123  | 17 + 75 of 123   |
+| Math           | 3-5    | 32 + 87 of 139  | 32 + 87 of 139   |
 | Math           | 6-8    | 36 + 143 of 314 | 36 + 143 of 314  |
 | Math           | 9-12   | 22 + 132 of 352 | 22 + 132 of 352  |
 | English        | K-2    | 9 + 64 of 356   | 9 + 64 of 356    |
-| English        | 3-5    | 27 + 120 of 279 | 27 + 120 of 279  |
+| English        | 3-5    | 28 + 119 of 279 | 28 + 119 of 279  |
 | English        | 6-8    | 1 + 66 of 148   | 1 + 66 of 148    |
 | English        | 9-12   | 8 + 56 of 161   | 8 + 56 of 161    |
 | Science        | K-2    | 6 + 22 of 31    | 6 + 22 of 31     |
-| Science        | 3-5    | 12 + 29 of 47   | 12 + 29 of 47    |
+| Science        | 3-5    | 13 + 28 of 47   | 13 + 28 of 47    |
 | Science        | 6-8    | 12 + 37 of 78   | 12 + 37 of 78    |
 | Science        | 9-12   | 10 + 57 of 242  | 10 + 57 of 242   |
 | Social studies | K-2    | 5 + 27 of 67    | 5 + 27 of 67     |

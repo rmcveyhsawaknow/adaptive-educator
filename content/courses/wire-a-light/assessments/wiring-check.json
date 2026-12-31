@@ -476,7 +476,7 @@
       "explanation": "The breaker is locked. The meter is checked on a live outlet before and after the board is proved dead. Only then do wires go in. The switch cuts the hot wire. Before the power comes on, all screws are tight, the tools are away, and everyone knows. The lock comes off last. With the light off and the breaker on, the lamp holder shows 0 volts to ground. At the end the board is dead again, and the meter shows it.",
       "difficulty": 2.4,
       "points": 6,
-      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it. To pass, connect the lamp and the switch, with the switch in the right wire. Keep your safety glasses on. Work on the board only when you have proved it dead and your lock is on. Tighten every screw. Cut the power at the end, and prove that the board is dead.",
+      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it. To pass, connect the lamp and the switch, with the switch in the right wire. Keep your safety glasses on. Put your lock on, prove the board dead, and only then work on it. Tighten every screw. Cut the power at the end, and prove that the board is dead.",
       "materials": [
         {
           "id": "board",
@@ -587,7 +587,18 @@
               },
               "feedback": "There is still voltage on the board. Check the breaker.",
               "hint": "Hot to neutral, and hot to ground.",
-              "until": ["panel"]
+              "until": ["panel", "lock"],
+              "given": [
+                {
+                  "target": "panel",
+                  "check": {
+                    "type": "equals",
+                    "property": "locked",
+                    "value": true
+                  },
+                  "feedback": "A zero counts only while the breaker is locked. Without your lock, someone can switch it on right after your test. Lock it first, and then test."
+                }
+              ]
             },
             {
               "id": "meter-again",
@@ -904,19 +915,6 @@
           }
         },
         {
-          "id": "not-proved-dead-connect-lamp",
-          "name": "Work on a board that nobody tested",
-          "severity": "danger",
-          "critical": true,
-          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
-          "sources": ["cfr-333"],
-          "rule": {
-            "type": "require-before",
-            "step": "prove-dead",
-            "before": "connect-lamp"
-          }
-        },
-        {
           "id": "no-lock-connect-lamp",
           "name": "Work without your lock on the breaker",
           "severity": "danger",
@@ -931,16 +929,16 @@
           }
         },
         {
-          "id": "not-proved-dead-connect-switch",
+          "id": "not-proved-dead-connect-lamp",
           "name": "Work on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
+          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box. The test counts only when your lock was on the breaker first.",
           "sources": ["cfr-333"],
           "rule": {
             "type": "require-before",
             "step": "prove-dead",
-            "before": "connect-switch"
+            "before": "connect-lamp"
           }
         },
         {
@@ -958,16 +956,16 @@
           }
         },
         {
-          "id": "not-proved-dead-choose-wire",
+          "id": "not-proved-dead-connect-switch",
           "name": "Work on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
+          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box. The test counts only when your lock was on the breaker first.",
           "sources": ["cfr-333"],
           "rule": {
             "type": "require-before",
             "step": "prove-dead",
-            "before": "choose-wire"
+            "before": "connect-switch"
           }
         },
         {
@@ -984,16 +982,16 @@
           }
         },
         {
-          "id": "not-proved-dead-tighten",
+          "id": "not-proved-dead-choose-wire",
           "name": "Work on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
+          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box. The test counts only when your lock was on the breaker first.",
           "sources": ["cfr-333"],
           "rule": {
             "type": "require-before",
             "step": "prove-dead",
-            "before": "tighten"
+            "before": "choose-wire"
           }
         },
         {
@@ -1006,6 +1004,19 @@
           "rule": {
             "type": "require-before",
             "step": "lock-off",
+            "before": "tighten"
+          }
+        },
+        {
+          "id": "not-proved-dead-tighten",
+          "name": "Work on a board that nobody tested",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box. The test counts only when your lock was on the breaker first.",
+          "sources": ["cfr-333"],
+          "rule": {
+            "type": "require-before",
+            "step": "prove-dead",
             "before": "tighten"
           }
         }

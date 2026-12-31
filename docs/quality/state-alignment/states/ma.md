@@ -1,6 +1,6 @@
 # Massachusetts
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Massachusetts. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Massachusetts. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Massachusetts Department of Elementary and Secondary Education](https://www.doe.mass.edu/), checked 2026-12-28.
 
@@ -10,13 +10,13 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today            | With all courses |
 | -------------- | ------ | ---------------- | ---------------- |
-| Math           | K-2    | 25 + 51 of 79    | 25 + 51 of 79    |
-| Math           | 3-5    | 61 + 53 of 115   | 61 + 53 of 115   |
+| Math           | K-2    | 24 + 52 of 79    | 24 + 52 of 79    |
+| Math           | 3-5    | 63 + 51 of 115   | 63 + 51 of 115   |
 | Math           | 6-8    | 75 + 54 of 135   | 75 + 54 of 135   |
 | Math           | 9-12   | 164 + 357 of 672 | 164 + 357 of 672 |
-| English        | K-2    | 38 + 85 of 235   | 38 + 85 of 235   |
-| English        | 3-5    | 50 + 165 of 275  | 50 + 165 of 275  |
-| English        | 6-8    | 51 + 116 of 282  | 51 + 116 of 282  |
+| English        | K-2    | 40 + 83 of 235   | 40 + 83 of 235   |
+| English        | 3-5    | 60 + 157 of 275  | 60 + 157 of 275  |
+| English        | 6-8    | 51 + 117 of 282  | 51 + 117 of 282  |
 | English        | 9-12   | 45 + 74 of 252   | 45 + 74 of 252   |
 | Science        | K-2    | 4 + 20 of 32     | 4 + 20 of 32     |
 | Science        | 3-5    | 13 + 28 of 49    | 13 + 28 of 49    |

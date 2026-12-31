@@ -87,7 +87,7 @@ Every wire starts loose, so the wiring is the learner's own work. Wires can only
 | Wire an outlet | `set` on the `outlet` | `hot-to`, `neutral-to` and `ground-to`: `none`, `brass`, `silver` or `green` |
 | Wire a switch | `set` on the `light-switch` | `wire`: `none`, `hot`, `neutral`, or `across` for one black and one white wire |
 | Tighten | `use` the `screwdriver` on the `practice-board` | `tight`. Moving a wire or a part makes it loose again |
-| Lock | `place` the `breaker-lock` on the `breaker`, which must be off | `done`. The breaker stays off until the lock is picked up |
+| Lock | `place` the `breaker-lock` on the `breaker`, which must be off | `done`. The breaker stays off until the lock is picked up. Until then, `locked` on the `breaker` is true, so a zero test can ask for it in [`given`](labs.md#what-must-be-true-first) |
 | Test | `measure` the `practice-board`, an `outlet` or the `test-point` with the `multimeter` | `voltage` (hot to neutral), `voltage-to-ground`, `voltage-neutral-to-ground` and, except at the `test-point`, `voltage-at-feed`. Each is 0 or 120 |
 | Light the lamp | `switch-on` the `light-switch` or the `breaker` | `lit` |
 

@@ -1,8 +1,8 @@
 # Review of A closer look at facts
 
 - Verdict: passed
-- Fingerprint: db7c154eff347d31
-- Reviewed: 2026-12-30
+- Fingerprint: b57204f0e51e4a7e
+- Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -35,3 +35,4 @@ Nothing had to be fixed before release. The point that can wait is in the [comme
 - 2026-12-29: Rechecked after [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161) by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not a person and not the author. The changed lab was finished in 3D, and in flat view with the keyboard. The other changes are quotation marks and one sentence on the lighthouse. That a steel tower took over the light in 1935 is right. The cited page gives 1936 for it, but two other pages of the National Park Service give 1935. The comment names one to cite. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/944#issuecomment-8187644146).
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `plan-a-crab-chart`, cards go to scenes such as a beach and dominoes. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Commas and periods stand inside the quotation marks. The lesson on causes begins with another question, which it answers, and has the text on the move again. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. One closing mark in a sample answer. The lesson was played in 3D and in flat view with the keyboard on a desktop.

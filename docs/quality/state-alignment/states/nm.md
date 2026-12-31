@@ -1,6 +1,6 @@
 # New Mexico
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Mexico. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Mexico. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [New Mexico Public Education Department](https://web.ped.nm.gov/), checked 2026-12-28.
 
@@ -10,16 +10,16 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 25 + 51 of 77   | 25 + 51 of 77    |
-| Math           | 3-5    | 61 + 53 of 114  | 61 + 53 of 114   |
+| Math           | K-2    | 24 + 52 of 77   | 24 + 52 of 77    |
+| Math           | 3-5    | 64 + 50 of 114  | 64 + 50 of 114   |
 | Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
 | Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2    | 43 + 90 of 240  | 43 + 90 of 240   |
-| English        | 3-5    | 60 + 164 of 289 | 60 + 164 of 289  |
-| English        | 6-8    | 81 + 93 of 298  | 81 + 93 of 298   |
+| English        | K-2    | 46 + 88 of 240  | 46 + 88 of 240   |
+| English        | 3-5    | 70 + 156 of 289 | 70 + 156 of 289  |
+| English        | 6-8    | 81 + 94 of 298  | 81 + 94 of 298   |
 | English        | 9-12   | 53 + 65 of 236  | 53 + 65 of 236   |
 | Science        | K-2    | 8 + 24 of 34    | 8 + 24 of 34     |
-| Science        | 3-5    | 24 + 21 of 46   | 24 + 21 of 46    |
+| Science        | 3-5    | 25 + 20 of 46   | 25 + 20 of 46    |
 | Science        | 6-8    | 30 + 29 of 60   | 30 + 29 of 60    |
 | Science        | 9-12   | 33 + 35 of 73   | 33 + 35 of 73    |
 | Social studies | K-2    | 7 + 33 of 81    | 7 + 33 of 81     |

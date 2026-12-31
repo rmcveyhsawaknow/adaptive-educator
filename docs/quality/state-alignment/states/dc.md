@@ -1,6 +1,6 @@
 # District of Columbia
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of District of Columbia. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of District of Columbia. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Office of the State Superintendent of Education](https://osse.dc.gov/), checked 2026-12-28.
 
@@ -10,16 +10,16 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 25 + 51 of 101  | 25 + 51 of 101   |
-| Math           | 3-5    | 61 + 53 of 138  | 61 + 53 of 138   |
+| Math           | K-2    | 24 + 52 of 101  | 24 + 52 of 101   |
+| Math           | 3-5    | 64 + 50 of 138  | 64 + 50 of 138   |
 | Math           | 6-8    | 77 + 49 of 150  | 77 + 49 of 150   |
 | Math           | 9-12   | 52 + 107 of 200 | 52 + 107 of 200  |
-| English        | K-2    | 43 + 90 of 224  | 43 + 90 of 224   |
-| English        | 3-5    | 60 + 164 of 262 | 60 + 164 of 262  |
-| English        | 6-8    | 81 + 93 of 273  | 81 + 93 of 273   |
+| English        | K-2    | 46 + 88 of 224  | 46 + 88 of 224   |
+| English        | 3-5    | 70 + 156 of 262 | 70 + 156 of 262  |
+| English        | 6-8    | 81 + 94 of 273  | 81 + 94 of 273   |
 | English        | 9-12   | 53 + 65 of 228  | 53 + 65 of 228   |
 | Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
+| Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
 | Social studies | K-2    | 10 + 34 of 94   | 10 + 34 of 94    |

@@ -1,6 +1,6 @@
 # South Dakota
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of South Dakota. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of South Dakota. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [South Dakota Department of Education](https://doe.sd.gov/), checked 2026-12-28.
 
@@ -10,16 +10,16 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 23 + 58 of 92   | 23 + 58 of 92    |
-| Math           | 3-5    | 60 + 55 of 132  | 60 + 55 of 132   |
+| Math           | K-2    | 22 + 59 of 92   | 22 + 59 of 92    |
+| Math           | 3-5    | 63 + 52 of 132  | 63 + 52 of 132   |
 | Math           | 6-8    | 77 + 51 of 129  | 77 + 51 of 129   |
 | Math           | 9-12   | 49 + 110 of 227 | 49 + 110 of 227  |
-| English        | K-2    | 10 + 94 of 305  | 10 + 94 of 305   |
-| English        | 3-5    | 35 + 177 of 309 | 35 + 177 of 309  |
+| English        | K-2    | 11 + 94 of 305  | 11 + 94 of 305   |
+| English        | 3-5    | 42 + 172 of 309 | 42 + 172 of 309  |
 | English        | 6-8    | 66 + 113 of 369 | 66 + 113 of 369  |
 | English        | 9-12   | 31 + 92 of 280  | 31 + 92 of 280   |
 | Science        | K-2    | 3 + 29 of 33    | 3 + 29 of 33     |
-| Science        | 3-5    | 15 + 30 of 45   | 15 + 30 of 45    |
+| Science        | 3-5    | 16 + 29 of 45   | 16 + 29 of 45    |
 | Science        | 6-8    | 21 + 36 of 57   | 21 + 36 of 57    |
 | Science        | 9-12   | 25 + 41 of 69   | 25 + 41 of 69    |
 | Social studies | K-2    | 1 + 26 of 183   | 1 + 26 of 183    |

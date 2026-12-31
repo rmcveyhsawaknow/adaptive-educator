@@ -1,6 +1,6 @@
 # Mississippi
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Mississippi. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Mississippi. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Mississippi Department of Education](https://mdek12.org/), checked 2026-12-28.
 
@@ -11,12 +11,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 20 + 56 of 86   | 20 + 56 of 86    |
-| Math           | 3-5    | 51 + 61 of 113  | 51 + 61 of 113   |
+| Math           | 3-5    | 54 + 58 of 113  | 54 + 58 of 113   |
 | Math           | 6-8    | 88 + 93 of 193  | 88 + 93 of 193   |
 | Math           | 9-12   | 32 + 75 of 290  | 32 + 75 of 290   |
-| English        | K-2    | 37 + 85 of 220  | 37 + 85 of 220   |
-| English        | 3-5    | 59 + 165 of 272 | 59 + 165 of 272  |
-| English        | 6-8    | 70 + 103 of 276 | 70 + 103 of 276  |
+| English        | K-2    | 40 + 82 of 220  | 40 + 82 of 220   |
+| English        | 3-5    | 69 + 157 of 272 | 69 + 157 of 272  |
+| English        | 6-8    | 70 + 104 of 276 | 70 + 104 of 276  |
 | English        | 9-12   | 65 + 88 of 548  | 65 + 88 of 548   |
 | Science        | K-2    | 2 + 24 of 81    | 2 + 24 of 81     |
 | Science        | 3-5    | 6 + 33 of 98    | 6 + 33 of 98     |

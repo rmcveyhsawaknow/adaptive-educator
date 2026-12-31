@@ -1,6 +1,6 @@
 # Illinois
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Illinois. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Illinois. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Illinois State Board of Education](https://www.isbe.net/), checked 2026-12-28.
 
@@ -10,16 +10,16 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 25 + 51 of 77   | 25 + 51 of 77    |
-| Math           | 3-5    | 61 + 53 of 114  | 61 + 53 of 114   |
+| Math           | K-2    | 24 + 52 of 77   | 24 + 52 of 77    |
+| Math           | 3-5    | 64 + 50 of 114  | 64 + 50 of 114   |
 | Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
 | Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2    | 43 + 90 of 224  | 43 + 90 of 224   |
-| English        | 3-5    | 60 + 164 of 262 | 60 + 164 of 262  |
-| English        | 6-8    | 81 + 93 of 273  | 81 + 93 of 273   |
+| English        | K-2    | 46 + 88 of 224  | 46 + 88 of 224   |
+| English        | 3-5    | 70 + 156 of 262 | 70 + 156 of 262  |
+| English        | 6-8    | 81 + 94 of 273  | 81 + 94 of 273   |
 | English        | 9-12   | 53 + 65 of 228  | 53 + 65 of 228   |
 | Science        | K-2    | 8 + 24 of 118   | 8 + 24 of 118    |
-| Science        | 3-5    | 24 + 21 of 161  | 24 + 21 of 161   |
+| Science        | 3-5    | 25 + 20 of 161  | 25 + 20 of 161   |
 | Science        | 6-8    | 30 + 29 of 226  | 30 + 29 of 226   |
 | Science        | 9-12   | 33 + 35 of 249  | 33 + 35 of 249   |
 | Social studies | K-2    | 9 + 21 of 37    | 9 + 21 of 37     |

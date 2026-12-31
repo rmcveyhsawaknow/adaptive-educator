@@ -122,6 +122,9 @@ describe('the lock on the breaker', () => {
       expect(session.result).toBeFalsy()
       expect(session.isDone('lock-off')).toBe(false)
       attempt('lock-off')
+      // The zero from before the lock came off says nothing now.
+      expect(session.result).toBeFalsy()
+      for (const id of ['see-dead', 'meter-still-works', 'last-look']) attempt(id)
       expect(session.result?.passed).toBe(true)
     },
   )
@@ -779,12 +782,15 @@ describe('what the second look at the courses found (#1165)', () => {
     if (task) {
       attempt(last)
       redo(course === 'wire-a-light' ? 'lock-off' : 'lock-on')
+      // The zero from before the lock does not count for new work.
+      redo('prove-dead')
       act(piece, 'disconnect')
       expect(task.alarm).toBeFalsy()
       for (const step of again) expect(task.passed).not.toContain(step)
       return
     }
     redo('lock-off')
+    redo('prove-dead')
     act(piece, 'disconnect')
     attempt(last)
     expect(session.result).toBeFalsy()
@@ -805,8 +811,9 @@ describe('what the second look at the courses found (#1165)', () => {
     const { session, to, act, attempt, redo, last } = await start(course, id)
     to(last)
     redo(id === 'switch-a-light' ? 'lock-off' : 'lock-on')
+    redo('prove-dead')
     act('switch', 'disconnect')
-    session.goOn?.()
+    expect(session.alarm).toBeFalsy()
     attempt('connect-switch')
     attempt('choose-wire')
     attempt(last)
@@ -1731,6 +1738,87 @@ describe('what was still untrue or unnoticed (#1294)', () => {
     expect(second.task!.alarm?.name).toBe('Testing the board without your lock on the breaker')
   })
 
+  it.each([
+    [...BREAKER, 'lock-on', 'first-meter', 'first-dead'],
+    [...BREAKER, 'lock-two', 'second-meter', 'second-dead'],
+    [...BREAKER, 'lock-three', 'third-meter', 'third-dead'],
+  ])('counts no zero without the lock in the lab: %s, %s, %s', async (course, id, lock, meter, dead) => {
+    const { session, to, attempt, last } = await start(course, id)
+    to(lock)
+    attempt(meter)
+    attempt(dead)
+    attempt(lock)
+    expect(session.isDone(meter)).toBe(false)
+    expect(session.isDone(dead)).toBe(false)
+    to(last)
+    attempt(last)
+    expect(session.isDone(last)).toBe(true)
+  })
+
+  it.each([
+    ['plan-and-wire-a-room', 'check-outlets-task', 'lock-on', 'connect-left'],
+    ['wire-a-light', 'wire-to-plan', 'lock-off', 'connect-lamp'],
+  ])('does not count a zero from before the lock: %s, %s', async (course, id, lock, work) => {
+    const { session, task, to, attempt } = await start(course, id)
+    to(lock)
+    session.leave()
+    for (const step of ['check-meter', 'prove-dead', 'meter-again', lock]) attempt(step)
+    expect(task!.alarm).toBeUndefined()
+    attempt(work)
+    expect(task!.alarm?.name).toMatch(/on a board that nobody tested/)
+    expect(task!.alarm?.teaching).toMatch(/your lock was on the breaker first/)
+    expect(task!.dangers).not.toEqual([])
+    task!.goOn()
+    for (const step of ['check-meter', 'prove-dead', 'meter-again', work]) attempt(step)
+    expect(task!.alarm).toBeUndefined()
+  })
+
+  it.each([
+    ['wire-a-light', 'switch-a-light', 'lock-off', 'prove-dead', 'connect-lamp'],
+    ['wire-a-light', 'wire-an-outlet', 'lock-off', 'prove-dead', 'connect-outlet'],
+    ['wire-a-light', 'wire-to-plan', 'lock-off', 'prove-dead', 'connect-lamp'],
+    ['plan-and-wire-a-room', 'power-for-a-room', 'lock-on', 'prove-dead', 'connect-lamp'],
+    ['plan-and-wire-a-room', 'check-outlets-task', 'lock-on', 'prove-dead', 'connect-left'],
+    [...BREAKER, 'lock-on', 'first-dead', 'connect-kitchen'],
+    [...PANEL, 't-lock', 't-dead', 't-connect'],
+    ['conduit-and-the-code', 'bend-prove-and-pull', 'lock-on', 'dead', 'wires'],
+    ['conduit-and-the-code', 'check-conduit-task', 't-lock-on', 't-dead', 't-wires'],
+  ])('asks for a new zero after the lock came off: %s, %s', async (course, id, lock, dead, work) => {
+    const { session, task, steps, to, act, redo, attempt } = await start(course, id)
+    const place = task ?? session
+    to(work)
+    if (task) session.leave()
+    act('lock', 'pick-up')
+    redo(lock)
+    attempt(work)
+    expect(place.alarm?.name).toMatch(/nobody tested|without|not tested|dead/i)
+    expect(place.alarm?.rule).toMatchObject({ step: dead, before: work })
+    place.goOn()
+    redo(dead)
+    // The rest can be done without another stop.
+    for (const step of steps.slice(steps.findIndex((step) => step.id === work))) {
+      attempt(step.id)
+      expect(place.alarm, step.id).toBeFalsy()
+    }
+    if (!task) expect(session.isDone(steps.at(-1)!.id)).toBe(true)
+  })
+
+  it.each([
+    ['wire-a-light', 'switch-a-light', 'lock-off', 'lamp-cable'],
+    ['wire-a-light', 'wire-an-outlet', 'lock-off', 'socket'],
+    ['plan-and-wire-a-room', 'power-for-a-room', 'lock-on', 'lamp-cable'],
+  ])('asks for a new zero before a repair at the end: %s, %s', async (course, id, lock, piece) => {
+    const { session, to, act, redo, last } = await start(course, id)
+    to(last)
+    redo(lock)
+    act(piece, 'disconnect')
+    expect(session.alarm?.name).toMatch(/on a board that nobody tested/)
+    session.goOn()
+    redo('prove-dead')
+    act(piece, 'disconnect')
+    expect(session.alarm).toBeFalsy()
+  })
+
   it('asks for a new pressure test after a change', async () => {
     const cut = await start('pipes-and-water-systems', 'a-line-for-the-preventer')
     cut.to('found-fall')
@@ -2046,7 +2134,9 @@ describe('the last points of the trades courses (#1416)', () => {
     if (task) session.leave()
     act(piece, 'disconnect')
     expect((task ?? session).alarm?.name).toMatch(/^Work(ing)? without your lock on the breaker$/)
-    if (task) expect(task.dangers).toHaveLength(1)
+    // The learner reads about the lock. Without it, the zero does not count any more either.
+    if (task)
+      expect(task.dangers).toEqual([expect.stringMatching(/no-lock/), expect.stringMatching(/dead/)])
   })
 
   it.each([

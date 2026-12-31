@@ -1,6 +1,6 @@
 {
   "course": "maintenance-step-by-step",
-  "fingerprint": "d68e00c75352c8c6",
+  "fingerprint": "638526847dcd668e",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,8 +27,12 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 3,
+      "rating": 2,
       "evidence": [
+        {
+          "place": "assessments/maintenance-check#t-full",
+          "note": "What keeps it from a 3, found now and not new: who leaves out the look at the speed in the beginning reads at the end that the speed after the repair is wrong. The point is lost for a reason, only the wrong look is named."
+        },
         {
           "place": "labs/conveyor-four#tension",
           "note": "Played in code: a belt left slack or too tight does not pass, because speed and heat are measured again and the setting has to stay."
@@ -58,7 +62,7 @@
           "note": "0.13 for 1/8 inch is now taken as right. This is fair for a rounded answer, and the two wrong numbers still get true feedback."
         }
       ],
-      "improve": "Nothing important."
+      "improve": "Let t-full count only after the repair, so that the look that was left out is the one that is named."
     },
     {
       "question": "S2",
@@ -289,14 +293,26 @@
       "evidence": [
         {
           "place": "assessments/maintenance-check",
-          "note": "Each skill has a floor of 0.3 now. With all six questions on the method, or all six on plan and record, wrong, nobody passes. With all six on bearings, belts and seals wrong, 25 of 31 points remain, and the small task reaches that floor."
+          "note": "Each skill has a floor of 0.3. With all six questions on any one of them wrong and the rest right, 24 of 30 points remain (80 percent), but the floor is missed and nobody passes."
         },
         {
           "place": "assessments/maintenance-check#check-bearing-task",
           "note": "Played in code: without glasses, lock, a press on the start button or the meter test, the bearing cannot be changed, and the final is not passed. The press itself is the proof now, and no extra look is asked for. A test before the lock ends the same way."
+        },
+        {
+          "place": "assessments/maintenance-check#check-model-task",
+          "note": "The old gap is closed. The model gives 2 of the 8 points on bearings, belts and seals, which is 0.25 and below the floor."
+        },
+        {
+          "place": "assessments/maintenance-check#check-bearing-task",
+          "note": "Played in code: someone who changes the bearing and then stops, with the guard open and no proof of the repair, keeps 14 of 20 steps. With the questions right this is 90 percent and a pass."
+        },
+        {
+          "place": "assessments/maintenance-check",
+          "note": "The floors are a safety net and no proof. Worked out in code: someone who only guesses on bearings, belts and seals, and has the rest right, still passes in about 80 percent of tries, because one or two lucky choices are enough."
         }
       ],
-      "improve": "Raise the floor for bearings, belts and seals to 0.4, so that the small task alone is not enough."
+      "improve": "Make the closed guard and the last measurement critical steps, because the goal asks for a proof of the repair. Ask for two right answers on bearings, belts and seals."
     }
   ],
   "coverage": [
@@ -446,10 +462,10 @@
   ],
   "mistakes": [
     {
-      "role": "tests",
-      "place": "assessments/maintenance-check#check-model-task",
-      "what": "The floor for bearings, belts and seals is reached with the small task alone, so a learner can pass with all 6 questions on it wrong.",
-      "evidence": "The task gives 3 of the 9 points of this part, a share of 0.33, and the floor is 0.3. 25 of 31 points remain, and 21.7 are enough. The large task counts for two skills, so it is in no floor.",
+      "role": "subject",
+      "place": "assessments/maintenance-check#t-full",
+      "what": "When the first look at the speed is left out, the review blames the last one.",
+      "evidence": "Played: all steps right, only t-speed left out. The look after the repair counts for t-speed, and t-full is “Not yet” with “It should run at 100 feet a minute. Look at the belt.” The belt was right, and the learner had looked.",
       "serious": "can wait"
     }
   ],
@@ -460,5 +476,5 @@
       "ended": "The subject expert played it, saw the same, and changed S1 from 3 to 1."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1405"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465"]
 }

@@ -1,6 +1,6 @@
 # Rhode Island
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Rhode Island. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Rhode Island. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Rhode Island Department of Elementary and Secondary Education](https://ride.ri.gov/), checked 2026-12-28.
 
@@ -10,16 +10,16 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 25 + 51 of 79   | 25 + 51 of 79    |
-| Math           | 3-5    | 61 + 53 of 115  | 61 + 53 of 115   |
+| Math           | K-2    | 24 + 52 of 79   | 24 + 52 of 79    |
+| Math           | 3-5    | 64 + 50 of 115  | 64 + 50 of 115   |
 | Math           | 6-8    | 75 + 51 of 135  | 75 + 51 of 135   |
 | Math           | 9-12   | 51 + 109 of 200 | 51 + 109 of 200  |
-| English        | K-2    | 37 + 84 of 241  | 37 + 84 of 241   |
-| English        | 3-5    | 48 + 165 of 279 | 48 + 165 of 279  |
-| English        | 6-8    | 52 + 112 of 285 | 52 + 112 of 285  |
+| English        | K-2    | 39 + 82 of 241  | 39 + 82 of 241   |
+| English        | 3-5    | 58 + 157 of 279 | 58 + 157 of 279  |
+| English        | 6-8    | 52 + 113 of 285 | 52 + 113 of 285  |
 | English        | 9-12   | 49 + 70 of 254  | 49 + 70 of 254   |
 | Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
+| Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
 | Social studies | K-2    | 0 + 28 of 46    | 0 + 28 of 46     |

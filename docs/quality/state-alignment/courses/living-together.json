@@ -1,6 +1,6 @@
 {
   "course": "living-together",
-  "fingerprint": "bb0b08424b4d89f9",
+  "fingerprint": "b33796fc6d9826a3",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,7 +27,7 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 2,
+      "rating": 3,
       "evidence": [
         {
           "place": "lessons/decide-fairly#vote",
@@ -47,18 +47,22 @@
         },
         {
           "place": "labs/earn-and-save#week-four",
-          "note": "Played in the code: a quarter or a penny gets a fitting reply, the wrong coin has to come off, and 30 cents are reached with two dimes and two nickels. The new picture shows the right sizes and values of both coins."
+          "note": "Played again: a quarter or a penny gets a fitting reply, the wrong coin has to come off, and 30 cents are reached with two dimes and two nickels. The room no longer points at the coin that is asked for."
         },
         {
           "place": "lessons/ways-to-earn#home",
-          "note": "Misleading: still asks whether people make things or help people, as if a baker did not help."
+          "note": "Corrected: it asks whom the work helps, which holds for a baker as well as for a nurse."
         },
         {
           "place": "labs/a-park-for-all",
           "note": "Played with the park, the shut gate and the meadow: a rule moved to the wrong place, or a swing or garden left on the meadow, keeps the lab open with true feedback. The votes 4, 7 and 5 and the winner are right."
+        },
+        {
+          "place": "assessments/living-together-check",
+          "note": "The changed picture shows a pot of soup, two people with a book and a yellow bus. It fits the three options, and the bus driver is the only answer."
         }
       ],
-      "improve": "Use the words of the lab in the home task: do they make or grow a thing, or do a thing for people?"
+      "improve": "Nothing that has to change."
     },
     {
       "question": "S2",
@@ -147,11 +151,15 @@
         },
         {
           "place": "assessments/living-together-check#a-help-job",
-          "note": "\"Doing a thing for people\" against making \"a thing\" uses one word for both kinds of work. Young children will mix them up."
+          "note": "\"Doing a thing for people\" against making \"a thing\" uses one word for both kinds of work. Young children will mix them up. The task for home now asks \"Who does it help?\", which is easier."
         },
         {
           "place": "labs/a-park-for-all#put-push-first",
           "note": "A playground for good rules and a shut gate for the others can be told apart without reading the signs. The rules themselves are written, and each step says its rule aloud."
+        },
+        {
+          "place": "assessments/living-together-check#a-soup-kitchen",
+          "note": "The three pictures have no words any more. A pot, a grown-up who reads with a child, and a yellow bus can be told apart by a child who does not read."
         }
       ],
       "improve": "Give the coins a question of their own before the lab. Say \"helps people\" in place of \"does a thing for people\"."
@@ -200,7 +208,7 @@
       "evidence": [
         {
           "place": "labs/earn-and-save#week-one",
-          "note": "Coins add up week by week until they are enough. Doing this shows saving better than a text can."
+          "note": "Coins add up week by week until they are enough. In week 4 the lab no longer points at the coin, so the child has to find the one that is 5 cents. Played: a penny and a quarter are refused with the right words."
         },
         {
           "place": "labs/a-park-for-all#bar-of-pond",
@@ -337,10 +345,14 @@
         },
         {
           "place": "assessments/living-together-check#a-soup-kitchen",
-          "note": "The caption under the third picture says what that person drives, and only one option has the same word. The picture answers the question, and one right answer is enough for the floor of this skill."
+          "note": "The captions are gone from the picture. The child now has to know what the driver of a bus does for others."
+        },
+        {
+          "place": "assessments/living-together-check#a-two-parties",
+          "note": "Some wrong options cannot be true, such as buying a new clock here or a rule that makes cars red in a-red-light. That makes it easier to reach a floor of one right answer in three."
         }
       ],
-      "improve": "Take the captions out of the picture for the item on helpers. Add a case where spending now is the better choice."
+      "improve": "Replace the wrong options that cannot be true. Add a case where spending now is the better choice."
     }
   ],
   "coverage": [
@@ -489,27 +501,13 @@
   "notCompared": [],
   "mistakes": [
     {
-      "role": "subject",
-      "place": "lessons/ways-to-earn#home",
-      "what": "The home task sets making things against helping people.",
-      "evidence": "It asks “Do they make things or help people?”. The lab was corrected, this sentence was not. In the check, a-no-farmers teaches that farmers help all of us.",
-      "serious": "can wait"
-    },
-    {
-      "role": "standards",
-      "place": "labs/earn-and-save#week-four",
-      "what": "The guided lab can point out the coin that the learner should work out.",
-      "evidence": "The step asks which coin is still needed, and the table now has four kinds. But it has no \"find\": true, as the next step has. In src/env/procedure/session.ts a guided step without it highlights its target, here the nickel. docs/environments/labs.md asks for \"find\" when the instruction does not name the thing.",
-      "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/living-together-check#a-soup-kitchen",
-      "what": "The caption in the picture gives the answer away.",
-      "evidence": "media/soup-help.svg has words under each picture. The words under the third one name the bus, and so does the right option.",
-      "serious": "can wait"
+      "role": "teacher",
+      "place": "labs/earn-and-save#put-bakes-bread",
+      "what": "A child who cannot read cannot tell the trays apart (#1471).",
+      "evidence": "The trays “Makes or grows a thing” and “Does a thing for people”, and the five job cards, show only words. src/app/lab/view.ts reads the goal, steps, hints and feedback aloud, but no names of trays. The step says the job and both choices aloud, but not which tray or card is which.",
+      "serious": "fix first"
     }
   ],
   "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465"]
 }

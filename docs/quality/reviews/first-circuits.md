@@ -1,8 +1,8 @@
 # Review of First circuits
 
 - Verdict: passed
-- Fingerprint: effc0e0ed6a342bd
-- Reviewed: 2026-12-30
+- Fingerprint: 31c70ba42cc04cb4
+- Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - 2026-12-29: The test now needs at least one right answer in each skill. New: model answers. The lab no longer says that both bulbs are dim. It says that each one is dimmer than one bulb alone, which is what the lab shows. Every new number and answer was worked out again. Every lesson, the lab and the test were played to the end in 3D, and in flat view with the keyboard. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/252#issuecomment-8173204897).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A new required question says that a wire alone between the ends of a battery is a short circuit. The lab with the flashlight takes each step in which the current goes around. The task `check-flashlight` no longer gives a point for cutting the model open. The goal still asks for it. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The reply at `go-around` in the lab `inside-a-flashlight` is true for each wrong step. The lab was played in 3D and in flat view with the keyboard on a desktop.

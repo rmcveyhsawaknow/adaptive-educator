@@ -1,6 +1,6 @@
 # Iowa
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Iowa. Part of [the report on all states](../report.md), written on 2026-12-30 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Iowa. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Iowa Department of Education](https://educate.iowa.gov/), checked 2026-12-28.
 
@@ -10,16 +10,16 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 23 + 55 of 91   | 23 + 55 of 91    |
-| Math           | 3-5    | 58 + 56 of 114  | 58 + 56 of 114   |
+| Math           | K-2    | 22 + 56 of 91   | 22 + 56 of 91    |
+| Math           | 3-5    | 61 + 53 of 114  | 61 + 53 of 114   |
 | Math           | 6-8    | 68 + 53 of 123  | 68 + 53 of 123   |
 | Math           | 9-12   | 65 + 117 of 284 | 65 + 117 of 284  |
-| English        | K-2    | 31 + 87 of 242  | 31 + 87 of 242   |
-| English        | 3-5    | 55 + 161 of 267 | 55 + 161 of 267  |
-| English        | 6-8    | 70 + 102 of 289 | 70 + 102 of 289  |
+| English        | K-2    | 32 + 87 of 242  | 32 + 87 of 242   |
+| English        | 3-5    | 65 + 153 of 267 | 65 + 153 of 267  |
+| English        | 6-8    | 70 + 103 of 289 | 70 + 103 of 289  |
 | English        | 9-12   | 49 + 71 of 232  | 49 + 71 of 232   |
 | Science        | K-2    | 8 + 30 of 39    | 8 + 30 of 39     |
-| Science        | 3-5    | 25 + 26 of 51   | 25 + 26 of 51    |
+| Science        | 3-5    | 26 + 25 of 51   | 26 + 25 of 51    |
 | Science        | 6-8    | 33 + 34 of 67   | 33 + 34 of 67    |
 | Science        | 9-12   | 26 + 42 of 71   | 26 + 42 of 71    |
 | Social studies | K-2    | 8 + 31 of 64    | 8 + 31 of 64     |

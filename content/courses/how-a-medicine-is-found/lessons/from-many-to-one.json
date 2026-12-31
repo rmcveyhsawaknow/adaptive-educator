@@ -1,0 +1,194 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-many-to-one",
+  "title": "From many molecules to one",
+  "summary": "Read screening data, compare candidates, and say which one goes on.",
+  "skills": ["science.pharma.lead-optimization"],
+  "modalities": ["read", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "screen",
+      "type": "text",
+      "title": "The wide first pass",
+      "body": "Nobody can look at a pocket and name the molecule that fits it. So the first pass is a wide one. A machine tests thousands of molecules against the target, a tiny amount of each, and reports which ones slow the protein down. The few that do anything are called hits. Almost all of them are weak, and most turn out to be useless on a second look."
+    },
+    {
+      "id": "ic50",
+      "type": "text",
+      "title": "The number that says how strong",
+      "body": "A hit is described by one number: the amount of it that cuts the protein’s work in half. It is written as a concentration, such as 420 nanomoles in a liter. A smaller number means a stronger molecule, because less of it does the same job. The number depends on how the test was run, so two labs compare their molecules, not their numbers.",
+      "sources": ["tonge"]
+    },
+    {
+      "id": "powers",
+      "type": "math",
+      "title": "Why powers of ten",
+      "tex": "10^{-9}\\ \\text{mol/L} = 1\\ \\text{nmol/L}",
+      "spoken": "Ten to the minus nine moles in a liter is one nanomole in a liter.",
+      "body": "These numbers run over a huge range, from millionths to billionths. Written out, they are hard to compare. So they are often written as the power of ten instead. A molecule that works at 1 nanomole in a liter has a thousand times less of it in the dish than one that needs 1 micromole."
+    },
+    {
+      "id": "five",
+      "type": "image",
+      "title": "Three molecules, three columns",
+      "image": {
+        "src": "media/five.svg",
+        "alt": "Made-up numbers. P blocks half at 420 nmol/L, dissolves to 180 µmol/L, 40 times weaker on the look-alike. Q: 35, 95, 12 times. R: 9, 4, 3 times."
+      },
+      "body": "Here are three of the molecules that came out of one search. R is the strongest by a wide margin. It also dissolves the least, and it is the least choosy: it blocks the look-alike protein nearly as well as the target. Q is about four times weaker than R, dissolves much better, and leaves the look-alike alone."
+    },
+    {
+      "id": "tradeoff",
+      "type": "text",
+      "title": "Why the strongest is not always chosen",
+      "body": "This is the shape of the work. A stronger molecule is often greasier, and a greasier molecule dissolves less. A molecule that does not dissolve never reaches the target, however well it would fit. So no single column decides. The one that goes on is the one with no fault bad enough to stop it."
+    },
+    {
+      "id": "what-else",
+      "type": "text",
+      "body": "Four questions follow a candidate from here. Does it dissolve? Does it get into the body, and reach the tissue where the target is? How long does the body take to clear it? And does it leave the look-alike proteins alone? A candidate is a molecule with a fair answer to all four, not the best answer to one."
+    },
+    {
+      "id": "work-q",
+      "type": "example",
+      "title": "Powers of ten, side by side",
+      "problem": "Molecule Q blocks the target at 35 nanomoles in a liter. Write that as a power of ten, and say how it compares with R at 9 nanomoles in a liter. (The numbers in this course are made up.)",
+      "work": [
+        "35 nanomoles in a liter is 35 × 10⁻⁹ mol/L, which is 3.5 × 10⁻⁸ mol/L.",
+        "R needs 9 × 10⁻⁹ mol/L, which is 0.9 × 10⁻⁸ mol/L.",
+        "3.5 ÷ 0.9 is about 3.9."
+      ],
+      "answer": "Q is about four times weaker than R. Both are strong enough to work with; what separates them is how they dissolve and how choosy they are."
+    },
+    {
+      "id": "recall-stronger",
+      "type": "check",
+      "item": {
+        "id": "which-stronger",
+        "type": "choice",
+        "skills": ["science.pharma.lead-optimization"],
+        "prompt": "Two molecules are tested the same way. One halves the protein’s work at 9 nanomoles in a liter, the other at 420. Which is stronger?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the one that works at 9, because less of it does the same job"
+          },
+          {
+            "id": "b",
+            "text": "the one that works at 420, because a bigger number must mean a bigger effect",
+            "feedback": "A larger number means more of it is needed, not that it is stronger."
+          },
+          {
+            "id": "c",
+            "text": "neither, the numbers say nothing about strength",
+            "feedback": "That number is exactly how strength is written in this work."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one needs less of itself?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A smaller number means less of the molecule is needed for the same effect.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "item": {
+        "id": "choose-one",
+        "type": "choice",
+        "skills": ["science.pharma.lead-optimization"],
+        "prompt": "A candidate blocks the target at 2 nanomoles in a liter, dissolves at 0.5 micromoles in a liter, and blocks a look-alike protein just as well. What is the sensible next step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "throw it away, because a molecule that dissolves this badly can never be useful",
+            "feedback": "A starting point is allowed to have faults. Chemists change molecules for a living."
+          },
+          {
+            "id": "b",
+            "text": "keep it as a starting point and change it, because as it stands it would not reach the target"
+          },
+          {
+            "id": "c",
+            "text": "take it forward as the candidate now, because it is the strongest molecule in the set and strength decides",
+            "feedback": "Strength alone does not make a candidate, and this one fails twice over."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What has to be true before a molecule can reach its target at all?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is a good starting point and a poor candidate: too little dissolves, and it does not tell the two proteins apart.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "how-many-times",
+          "type": "numeric",
+          "skills": ["science.pharma.lead-optimization"],
+          "prompt": "One molecule halves the work at 500 nanomoles in a liter, another at 25. How many times stronger is the second one?",
+          "answer": 20,
+          "unit": "times",
+          "hints": [
+            {
+              "text": "Divide the larger number by the smaller one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "500 ÷ 25 = 20, so the second needs twenty times less of itself.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 475,
+              "feedback": "That is the difference between the two numbers, not how many times."
+            },
+            {
+              "answer": 0.05,
+              "feedback": "That is the smaller number divided by the larger one."
+            }
+          ]
+        },
+        {
+          "id": "why-dissolve",
+          "type": "choice",
+          "skills": ["science.pharma.lead-optimization"],
+          "prompt": "Why does a molecule that hardly dissolves usually fail, even when it fits the pocket well?",
+          "options": [
+            {
+              "id": "a",
+              "text": "it falls apart in water before it can bind",
+              "feedback": "Dissolving badly is not the same as falling apart."
+            },
+            {
+              "id": "b",
+              "text": "it binds to the look-alike proteins of the body instead of the target it was made for",
+              "feedback": "That is a different fault, and the two do not have to go together."
+            },
+            {
+              "id": "c",
+              "text": "it never reaches the target, because what is not dissolved is not carried there"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How does a molecule get from the stomach to the target?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A molecule has to be dissolved to travel in blood and reach the tissue where its target is.",
+          "difficulty": 3.4
+        }
+      ]
+    }
+  ]
+}
