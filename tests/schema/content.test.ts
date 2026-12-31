@@ -840,6 +840,28 @@ describe('rules across files', () => {
     expect(found(true)).not.toContainEqual(told)
     expect(found(false)).toContainEqual(told)
   })
+
+  it.each(['set', 'switch-on'])('lets a %s step ask for several results of one simulation', (action) => {
+    const found = (about: string) =>
+      problemsAfter({
+        [labFile]: (l) => {
+          const values = { start: 40, limit: 1, 'open-lose': 1, 'cost-lose': 10 }
+          l.materials.push({ id: 'valley', name: 'Valley', equipment: 'simulation-board', values })
+          l.stages[0].steps.push({
+            id: 'plan',
+            instruction: 'Find a plan.',
+            action,
+            target: 'valley',
+            check: { type: 'range', property: 'failed', min: 0, max: 5 },
+            given: [
+              { target: about, check: { type: 'range', property: 'cost', min: 0, max: 40 }, feedback: 'F' },
+            ],
+          })
+        },
+      })
+    expect(found('valley')).toEqual([])
+    expect(found('whole')).toEqual([expect.stringContaining('of the same simulation board')])
+  })
 })
 
 describe('museum wings', () => {

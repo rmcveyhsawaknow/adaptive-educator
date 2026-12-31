@@ -1320,6 +1320,9 @@ function checkProcedure(
 ) {
   const materials = new Set(procedure.materials.map((material) => material.id))
   const studied = procedure.materials.find(({ equipment }) => equipment === STUDY_MODEL)?.id
+  const simulations = new Set(
+    procedure.materials.filter(({ equipment }) => equipment === SIMULATION).map(({ id }) => id),
+  )
   const steps = new Set(procedure.stages.flatMap((stage) => stage.steps.map((step) => step.id)))
   const material = (id: string | undefined, at: Path) => {
     if (id === undefined || materials.has(id)) return
@@ -1380,11 +1383,16 @@ function checkProcedure(
             '"placed" needs a step of its own, because it is about two things',
           )
       })
-      if (entry.given && !['use', 'mark', 'measure', 'inspect'].includes(entry.action))
+      // One plan for a simulation can have several rules, such as what it costs and how often it fails.
+      const isPlan =
+        ['set', 'switch-on'].includes(entry.action) &&
+        simulations.has(entry.target) &&
+        entry.given?.every(({ target }) => target === entry.target)
+      if (entry.given && !isPlan && !['use', 'mark', 'measure', 'inspect'].includes(entry.action))
         report(
           file,
           [...path, 'stages', s, 'steps', i, 'given'],
-          'Only use, mark, measure and inspect steps can have it. Ask for the state in a step of its own',
+          'Only use, mark, measure and inspect steps can have it, and set and switch-on steps for other results of the same simulation board. Ask for the state in a step of its own',
         )
       if (entry.until) {
         const here = [...path, 'stages', s, 'steps', i, 'until']
