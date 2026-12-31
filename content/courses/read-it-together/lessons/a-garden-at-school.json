@@ -5,7 +5,7 @@
   "summary": "Ask who, where, when, why and how. Tell what the whole text is about.",
   "skills": ["ela.informational.parts-and-reasons"],
   "modalities": ["listen", "watch", "interact"],
-  "minutes": 5,
+  "minutes": 6,
   "steps": [
     {
       "id": "recall",
@@ -155,37 +155,78 @@
           "difficulty": -2.6
         },
         {
-          "id": "garden-ask-more",
-          "type": "choice",
+          "id": "garden-ask-words",
+          "type": "match",
           "skills": ["ela.informational.parts-and-reasons"],
-          "prompt": "Which question does this text **not** answer?",
-          "options": [
+          "prompt": "You make the question. Which question word goes with each answer?",
+          "pairs": [
             {
-              "id": "a",
-              "text": "How tall did the beans get?"
+              "id": "p1",
+              "left": "___ helped with the water? Two children.",
+              "right": "Who"
             },
             {
-              "id": "b",
-              "text": "What did they do first?",
-              "feedback": "Look in “Hard Work”."
+              "id": "p2",
+              "left": "___ was the food ready? In June.",
+              "right": "When"
             },
             {
-              "id": "c",
-              "text": "What did they make with the food?",
-              "feedback": "Look in “Time to Eat”."
+              "id": "p3",
+              "left": "___ did they dig? Behind the school.",
+              "right": "Where"
+            },
+            {
+              "id": "p4",
+              "left": "___ did they make? Soup.",
+              "right": "What"
             }
           ],
-          "answer": "a",
           "hints": [
             {
-              "text": "Look for each answer in the text.",
+              "text": "Look at the answer first.",
               "cost": 0.25
             }
           ],
-          "explanation": "The text says nothing about how tall they were. You can ask the class!",
+          "explanation": "“Who” asks for a person, “when” for a time, “where” for a place, “what” for a thing.",
           "difficulty": -1.6
         }
       ]
+    },
+    {
+      "id": "try-own",
+      "type": "check",
+      "title": "Ask for more",
+      "item": {
+        "id": "garden-ask-more",
+        "type": "choice",
+        "skills": ["ela.informational.parts-and-reasons"],
+        "prompt": "Which question does this text **not** answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "How tall did the beans get?"
+          },
+          {
+            "id": "b",
+            "text": "What did they do first?",
+            "feedback": "Look in “Hard Work”."
+          },
+          {
+            "id": "c",
+            "text": "What did they make with the food?",
+            "feedback": "Look in “Time to Eat”."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look for each answer in the text.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The text says nothing about how tall they were. You can ask the class!",
+        "difficulty": -2.1
+      }
     },
     {
       "id": "parts",

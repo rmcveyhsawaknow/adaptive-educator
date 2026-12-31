@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "hear-and-find-check",
-  "minutes": 14,
+  "minutes": 17,
   "title": "Hear it and find it",
-  "summary": "Twenty-one questions. In one of them, you build words on a train.",
+  "summary": "Twenty-four questions. In one of them, you spell two words on a train.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -245,6 +245,88 @@
         }
       ],
       "explanation": "G g, E e, Q q, N n, A a.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-cskxp",
+      "type": "match",
+      "skills": ["ela.foundations.print-concepts"],
+      "prompt": "Which small letter goes with the big letter?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "P",
+          "right": "p"
+        },
+        {
+          "id": "p2",
+          "left": "S",
+          "right": "s"
+        },
+        {
+          "id": "p3",
+          "left": "C",
+          "right": "c"
+        },
+        {
+          "id": "p4",
+          "left": "X",
+          "right": "x"
+        },
+        {
+          "id": "p5",
+          "left": "K",
+          "right": "k"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say the name of the big letter. Then look for the small one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A big letter and a small letter have the same name.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-iuovz",
+      "type": "match",
+      "skills": ["ela.foundations.print-concepts"],
+      "prompt": "Which small letter goes with the big letter?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Z",
+          "right": "z"
+        },
+        {
+          "id": "p2",
+          "left": "I",
+          "right": "i"
+        },
+        {
+          "id": "p3",
+          "left": "U",
+          "right": "u"
+        },
+        {
+          "id": "p4",
+          "left": "V",
+          "right": "v"
+        },
+        {
+          "id": "p5",
+          "left": "O",
+          "right": "o"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say the name of the big letter. Then look for the small one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A big letter and a small letter have the same name.",
       "difficulty": -3.8
     },
     {
@@ -555,6 +637,47 @@
       "difficulty": -3.8
     },
     {
+      "id": "b-letter-says",
+      "type": "match",
+      "skills": ["ela.foundations.letter-sounds"],
+      "prompt": "Look at each letter and say its sound. Which word has that sound in it?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "c",
+          "right": "can"
+        },
+        {
+          "id": "p2",
+          "left": "j",
+          "right": "jug"
+        },
+        {
+          "id": "p3",
+          "left": "l",
+          "right": "lid"
+        },
+        {
+          "id": "p4",
+          "left": "t",
+          "right": "tub"
+        },
+        {
+          "id": "p5",
+          "left": "x",
+          "right": "wax"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say the sound of the letter first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You see the letter, and you say its sound. Then you listen for it in the word.",
+      "difficulty": -3.8
+    },
+    {
       "id": "b-long-vowels",
       "type": "match",
       "skills": ["ela.foundations.letter-sounds"],
@@ -630,11 +753,11 @@
       "id": "b-build-words",
       "type": "task",
       "skills": ["ela.foundations.letter-sounds"],
-      "prompt": "Now build two words.",
-      "explanation": "Run, fun. Just the first sound is new.",
+      "prompt": "Now spell two words that you do not see.",
+      "explanation": "Hug is h, u, g. Change the first letter, and you get mug: m, u, g.",
       "difficulty": -3.8,
       "points": 1,
-      "goal": "Build “run” on the letter train. Look closely at the train. Then change one letter, so that the train says “fun”. Look closely at the train again.",
+      "goal": "Spell two words on the letter train. The first one is what you do with your arms when you love someone. It has three letters. Look closely at the train. Then change just one letter, so that you get a cup with a handle for hot milk. Look closely at the train again.",
       "materials": [
         {
           "id": "rack",
@@ -645,11 +768,19 @@
           }
         },
         {
-          "id": "letter-n",
-          "name": "Letter n",
+          "id": "letter-g",
+          "name": "Letter g",
           "equipment": "letter-tile",
           "values": {
-            "letter": 14
+            "letter": 7
+          }
+        },
+        {
+          "id": "letter-a",
+          "name": "Letter a",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 1
           }
         },
         {
@@ -661,52 +792,62 @@
           }
         },
         {
-          "id": "letter-r",
-          "name": "Letter r",
+          "id": "letter-h",
+          "name": "Letter h",
           "equipment": "letter-tile",
           "values": {
-            "letter": 18
+            "letter": 8
           }
         },
         {
-          "id": "letter-f",
-          "name": "Letter f",
+          "id": "letter-m",
+          "name": "Letter m",
           "equipment": "letter-tile",
           "values": {
-            "letter": 6
+            "letter": 13
+          }
+        },
+        {
+          "id": "letter-p",
+          "name": "Letter p",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 16
           }
         }
       ],
       "stages": [
         {
-          "id": "w",
-          "title": "Build",
+          "id": "t-words",
+          "title": "Spell",
           "ordered": true,
           "steps": [
             {
-              "id": "t-run",
-              "instruction": "Say “run” slowly. Put a letter on the train for each sound. Then look closely at the letter train.",
+              "id": "t-hug",
+              "instruction": "What do you do with your arms when you love someone? Say the word slowly. Put a letter on the train for each sound. Then look closely at the letter train.",
               "action": "inspect",
               "target": "rack",
               "check": {
                 "type": "equals",
                 "property": "spells",
-                "value": "run"
+                "value": "hug"
               },
-              "feedback": "Listen: run. First r, then u, then n."
+              "hint": "It rhymes with “bug”.",
+              "feedback": "H, u, g: hug."
             },
             {
-              "id": "t-fun",
-              "instruction": "Now change the first letter. Make “fun”. Then look closely at the letter train.",
+              "id": "t-mug",
+              "instruction": "Now change the first letter. It is a cup with a handle for hot milk. Then look closely at the letter train.",
               "action": "inspect",
               "target": "rack",
               "check": {
                 "type": "equals",
                 "property": "spells",
-                "value": "fun"
+                "value": "mug"
               },
-              "feedback": "“Fun” starts like “fish”. The rest stays the same.",
-              "until": ["letter-n", "letter-u", "letter-r", "letter-f"],
+              "hint": "It rhymes with the first word.",
+              "feedback": "M, u, g: mug.",
+              "until": ["letter-g", "letter-a", "letter-u", "letter-h", "letter-m", "letter-p"],
               "stays": true
             }
           ]
@@ -782,34 +923,35 @@
       "difficulty": -3.8
     },
     {
-      "id": "b-more-than-big",
-      "type": "choice",
+      "id": "b-strong-order",
+      "type": "order",
       "skills": ["ela.vocabulary.sort-words"],
-      "prompt": "An ant is not just small. It is …",
-      "options": [
+      "prompt": "Put the words in order. Start with the one that is least hot.",
+      "entries": [
         {
           "id": "a",
-          "text": "big",
-          "feedback": "That is the opposite."
+          "text": "cool"
         },
         {
           "id": "b",
-          "text": "tiny"
+          "text": "warm"
         },
         {
           "id": "c",
-          "text": "red",
-          "feedback": "That is a color."
+          "text": "hot"
+        },
+        {
+          "id": "d",
+          "text": "boiling"
         }
       ],
-      "answer": "b",
       "hints": [
         {
-          "text": "Which word tells about very small things?",
+          "text": "Which one is almost cold?",
           "cost": 0.25
         }
       ],
-      "explanation": "“Tiny” is more than “small”: very, very small.",
+      "explanation": "Cool, warm, hot, boiling. Each one is hotter than the one before.",
       "difficulty": -3.8
     }
   ]
