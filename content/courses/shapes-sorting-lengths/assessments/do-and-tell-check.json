@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "do-and-tell-check",
-  "minutes": 15,
+  "minutes": 18,
   "title": "Do it and tell about it",
-  "summary": "Eighteen questions. In two of them, you write or make a plot.",
+  "summary": "Twenty-one questions. In three of them, you write, or make a plot or bars.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -457,6 +457,131 @@
       "difficulty": -3.3
     },
     {
+      "id": "b-fewer-birds",
+      "type": "choice",
+      "skills": ["math.measurement.compare-and-sort"],
+      "prompt": "How many fewer birds than cats are there?",
+      "image": {
+        "src": "media/b-pet-bars.svg",
+        "alt": "Bars for pets. Birds: 3. Cats: 7. Fish: 4."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "10",
+          "feedback": "You added. Look at the gap."
+        },
+        {
+          "id": "b",
+          "text": "3",
+          "feedback": "3 is the number of birds."
+        },
+        {
+          "id": "c",
+          "text": "4"
+        }
+      ],
+      "answer": "c",
+      "explanation": "7 take away 3 is 4.",
+      "difficulty": -3.3
+    },
+    {
+      "id": "b-ask-bars",
+      "type": "choice",
+      "skills": ["math.measurement.compare-and-sort"],
+      "prompt": "You want to ask a question about these bars. Which one can they answer?",
+      "image": {
+        "src": "media/b-pet-bars.svg",
+        "alt": "Bars for pets. Birds: 3. Cats: 7. Fish: 4."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "How many pets are there in all?"
+        },
+        {
+          "id": "b",
+          "text": "Which cat is the oldest?",
+          "feedback": "The bars count the cats. They do not show how old they are."
+        },
+        {
+          "id": "c",
+          "text": "What do the fish eat?",
+          "feedback": "The bars just count the fish."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Add the bars: 3 and 7 and 4 is 14.",
+      "difficulty": -3.3
+    },
+    {
+      "id": "b-show-bars",
+      "type": "task",
+      "skills": ["math.measurement.compare-and-sort"],
+      "prompt": "Now show it with bars.",
+      "explanation": "Ball: 4. Tag: 2. Chess: 1. That is 7 answers in all.",
+      "difficulty": -3.3,
+      "points": 1,
+      "goal": "You asked your friends what they like to play. The answers are: ball, tag, ball, chess, tag, ball, ball. Make the bars. Bar 1 is for ball, bar 2 is for tag, and bar 3 is for chess.",
+      "materials": [
+        {
+          "id": "bars",
+          "name": "Bars for games",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 3,
+            "most": 8
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "b",
+          "title": "Make the bars",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-ball",
+              "instruction": "Count the answers for ball. Set bar 1 to that number.",
+              "action": "set",
+              "target": "bars",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 4
+              },
+              "feedback": "Four friends said ball."
+            },
+            {
+              "id": "t-tag",
+              "instruction": "Count the answers for tag. Set bar 2 to that number.",
+              "action": "set",
+              "target": "bars",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 2
+              },
+              "feedback": "Two friends said tag."
+            },
+            {
+              "id": "t-chess",
+              "instruction": "Count the answers for chess. Set bar 3 to that number.",
+              "action": "set",
+              "target": "bars",
+              "check": {
+                "type": "equals",
+                "property": "bar-3",
+                "value": 1
+              },
+              "feedback": "One friend said chess."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
       "id": "b-story-box",
       "type": "choice",
       "skills": ["math.measurement.length-stories"],
@@ -495,7 +620,7 @@
       "explanation": "$60 - 18 = 42$. The piece is 18 inches long.",
       "difficulty": -2.1,
       "points": 1,
-      "goal": "A board is 60 inches long. You cut off a piece. Now it is 42 inches long. Write it in the order of the story, with the card that shows a box for the number you do not know. Then set the number line to the number that goes in the box.",
+      "goal": "A board is 60 inches long. You cut off a piece. Now it is 42 inches long. Write the story in the row, in this order: how long it was, minus or plus, a box for the piece, the equal sign, how long it is now. Look closely at the row. Then set the number line to the number that goes in the box.",
       "materials": [
         {
           "id": "row",
@@ -566,7 +691,9 @@
                 "property": "order",
                 "value": "sixty-minus-box-equals-fortytwo"
               },
-              "feedback": "First came 60. Something went away. 42 is left. The box is for the piece that went away."
+              "feedback": "First came 60. Something went away. 42 is left. The box is for the piece that went away.",
+              "until": ["sixty", "fortytwo", "minus", "plus", "equals", "box"],
+              "stays": true
             },
             {
               "id": "t-solve",
@@ -621,113 +748,133 @@
       "type": "task",
       "skills": ["math.data.first-line-plots"],
       "prompt": "Now make a line plot.",
-      "explanation": "Two worms are 2 inches, one is 3 inches, and two are 4 inches long. No worm is 5 inches long.",
+      "explanation": "Two points stand above 2, one above 3, and one above 4. So you see each worm.",
       "difficulty": -2.1,
       "points": 1,
-      "goal": "Five worms are 2, 4, 2, 3 and 4 inches long. There is a pile for each length: 2, 3, 4 and 5 inches. Lay one mark for each worm on the pile for its length.",
+      "goal": "Four worms are 2, 4, 2 and 3 inches long. Make a line plot. The line at the bottom has the inches. Your marks are the points A, B, C and D. Point A is for the first worm, point B for the next one, then point C and point D. Move each point across to the length of its worm. The first point above a number goes up to 1. When a number has a point already, the next one goes up to 2.",
       "materials": [
         {
-          "id": "marks",
-          "name": "Mark",
-          "equipment": "counter",
-          "quantity": 7,
+          "id": "plot",
+          "name": "Line plot",
+          "equipment": "graph-board",
           "values": {
-            "value": 1
+            "x-from": 0,
+            "x-to": 8,
+            "y-from": 0,
+            "y-to": 4,
+            "points": 4,
+            "start-x1": 0,
+            "start-x2": 0,
+            "start-x3": 0,
+            "start-x4": 0,
+            "start-y1": 0,
+            "start-y2": 0,
+            "start-y3": 0,
+            "start-y4": 0
           }
-        },
-        {
-          "id": "pile-2",
-          "name": "Pile for 2 inches",
-          "equipment": "tray"
-        },
-        {
-          "id": "pile-3",
-          "name": "Pile for 3 inches",
-          "equipment": "tray"
-        },
-        {
-          "id": "pile-4",
-          "name": "Pile for 4 inches",
-          "equipment": "tray"
-        },
-        {
-          "id": "pile-5",
-          "name": "Pile for 5 inches",
-          "equipment": "tray"
         }
       ],
       "stages": [
         {
           "id": "p",
           "title": "Make the plot",
-          "ordered": true,
+          "ordered": false,
           "steps": [
             {
-              "id": "t-pile-2",
-              "instruction": "Lay marks on the pile for 2 inches: one for each worm of this length.",
-              "action": "place",
-              "target": "marks",
-              "to": "pile-2",
+              "id": "t-a-across",
+              "instruction": "Point A is for the first worm. It is 2 inches long. Move the point across to 2.",
+              "action": "set",
+              "target": "plot",
               "check": {
                 "type": "equals",
-                "property": "placed",
+                "property": "x1",
                 "value": 2
               },
-              "feedback": "The worms are 2, 4, 2, 3 and 4 inches long. How many are 2 inches long?",
-              "stays": true
+              "feedback": "The first worm is 2 inches long. So point A stands above 2."
             },
             {
-              "id": "t-pile-3",
-              "instruction": "Lay marks on the pile for 3 inches: one for each worm of this length.",
-              "action": "place",
-              "target": "marks",
-              "to": "pile-3",
+              "id": "t-a-up",
+              "instruction": "Move point A up to 1.",
+              "action": "set",
+              "target": "plot",
               "check": {
                 "type": "equals",
-                "property": "placed",
+                "property": "y1",
                 "value": 1
               },
-              "feedback": "The worms are 2, 4, 2, 3 and 4 inches long. How many are 3 inches long?",
-              "stays": true
+              "feedback": "Point A stands at 1."
             },
             {
-              "id": "t-pile-4",
-              "instruction": "Lay marks on the pile for 4 inches: one for each worm of this length.",
-              "action": "place",
-              "target": "marks",
-              "to": "pile-4",
+              "id": "t-b-across",
+              "instruction": "Point B is for the next worm. It is 4 inches long. Move the point across to 4.",
+              "action": "set",
+              "target": "plot",
               "check": {
                 "type": "equals",
-                "property": "placed",
-                "value": 2
+                "property": "x2",
+                "value": 4
               },
-              "feedback": "The worms are 2, 4, 2, 3 and 4 inches long. How many are 4 inches long?",
-              "stays": true
+              "feedback": "The next worm is 4 inches long. So point B stands above 4."
             },
             {
-              "id": "t-look",
-              "instruction": "Count your marks. Are there as many as worms? Then look closely at the pile that has just one mark.",
-              "action": "inspect",
-              "target": "pile-3",
+              "id": "t-b-up",
+              "instruction": "Move point B up to 1.",
+              "action": "set",
+              "target": "plot",
               "check": {
-                "type": "range",
-                "property": "total",
-                "min": 1,
-                "max": 1
+                "type": "equals",
+                "property": "y2",
+                "value": 1
               },
-              "feedback": "One worm is 3 inches long.",
-              "given": [
-                {
-                  "target": "pile-5",
-                  "check": {
-                    "type": "range",
-                    "property": "total",
-                    "min": 0,
-                    "max": 0
-                  },
-                  "feedback": "No worm is 5 inches long. Take the marks off that pile. Then look again."
-                }
-              ]
+              "feedback": "Point B stands at 1."
+            },
+            {
+              "id": "t-c-across",
+              "instruction": "Point C is for the third worm. It is 2 inches long. Move the point across to 2.",
+              "action": "set",
+              "target": "plot",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 2
+              },
+              "feedback": "The third worm is 2 inches long. So point C stands above 2."
+            },
+            {
+              "id": "t-c-up",
+              "instruction": "Move point C up to 2.",
+              "action": "set",
+              "target": "plot",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 2
+              },
+              "feedback": "Point A stands above 2 already. So point C goes right above it, to 2."
+            },
+            {
+              "id": "t-d-across",
+              "instruction": "Point D is for the last worm. It is 3 inches long. Move the point across to 3.",
+              "action": "set",
+              "target": "plot",
+              "check": {
+                "type": "equals",
+                "property": "x4",
+                "value": 3
+              },
+              "feedback": "The last worm is 3 inches long. So point D stands above 3."
+            },
+            {
+              "id": "t-d-up",
+              "instruction": "Move point D up to 1.",
+              "action": "set",
+              "target": "plot",
+              "check": {
+                "type": "equals",
+                "property": "y4",
+                "value": 1
+              },
+              "feedback": "Point D stands at 1."
             }
           ]
         }

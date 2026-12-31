@@ -1,0 +1,284 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-home-in-the-cold",
+  "title": "A home in the cold",
+  "summary": "Tell why people live as they do, and give the reason.",
+  "skills": ["geography.environment.place-weather"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-graph-bar",
+        "type": "choice",
+        "skills": ["geography.environment.place-weather"],
+        "prompt": "What does a tall bar on a rain graph tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The town has tall homes.",
+            "feedback": "What does the graph count?"
+          },
+          {
+            "id": "b",
+            "text": "There are many days with rain."
+          },
+          {
+            "id": "c",
+            "text": "It never rains.",
+            "feedback": "Then the bar would be low."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the graph count?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bar counts the days with rain.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Brrr!",
+      "transcript": "Snow, wind and ice! Long ago, families came to a cold land full of trees. They had no home. What could they build it from?"
+    },
+    {
+      "id": "cabin",
+      "type": "image",
+      "title": "A home made of logs",
+      "image": {
+        "src": "media/log-cabin.svg",
+        "alt": "A small home made of logs in the snow. It has a roof with snow on it, and smoke from a chimney. Tall trees stand next to it."
+      },
+      "body": "They used what was there: trees! They cut logs and put them up, one on top of the other. They filled the gaps. So wind, rain and snow stayed out. A fire kept them warm. This is a **log cabin**.",
+      "sources": ["nps-cabins"]
+    },
+    {
+      "id": "reason",
+      "type": "text",
+      "title": "Say why",
+      "body": "Do you know why? Say it with **because**. “They used logs because many trees grew there.” “They filled the gaps because the wind was cold.” Now you do not just say what. You say why.",
+      "sources": ["nps-cabins"]
+    },
+    {
+      "id": "do",
+      "type": "text",
+      "title": "What do people do?",
+      "body": "A cold place changes more than the home. People wear thick coats. They clear the snow. Kids go down a hill on a sled. In a hot place, people look for shade and swim."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Why did families in the dry desert build with mud, and not with logs?",
+      "work": ["What is there a lot of in the desert? Mud and straw.", "What is there not much of? Trees."],
+      "answer": "Because there were few trees, but a lot of mud.",
+      "sources": ["nps-adobe"]
+    },
+    {
+      "id": "try-because",
+      "type": "check",
+      "title": "Say why",
+      "item": {
+        "id": "logs-because",
+        "type": "choice",
+        "skills": ["geography.environment.place-weather"],
+        "prompt": "“They built with logs because …” What fits?",
+        "image": {
+          "src": "media/log-cabin.svg",
+          "alt": "A small home made of logs in the snow. It has a roof with snow on it, and smoke from a chimney. Tall trees stand next to it."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "… many trees grew there."
+          },
+          {
+            "id": "b",
+            "text": "… logs are brown.",
+            "feedback": "Is that why they took them?"
+          },
+          {
+            "id": "c",
+            "text": "… it was a Sunday.",
+            "feedback": "Does a day tell why?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look at the picture. What is next to the home?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People use what they find near by.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "fill-gaps",
+          "type": "choice",
+          "skills": ["geography.environment.place-weather"],
+          "prompt": "Why did they fill the gaps between the logs?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to see out",
+              "feedback": "Can you see out if it is filled?"
+            },
+            {
+              "id": "b",
+              "text": "to let in the birds",
+              "feedback": "Do you want birds in your bed?"
+            },
+            {
+              "id": "c",
+              "text": "to keep the cold wind out"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What comes in through a gap?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With no gaps, the wind and the snow stay out.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "new-cold-land",
+          "type": "choice",
+          "skills": ["geography.environment.place-weather"],
+          "prompt": "You come to a cold land with no trees. There is grass, and there are a lot of stones. What do you build with, and why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "With logs, because they are warm.",
+              "feedback": "Are there trees?"
+            },
+            {
+              "id": "b",
+              "text": "With stones, because there are a lot of them."
+            },
+            {
+              "id": "c",
+              "text": "With ice cream, because it is cold.",
+              "feedback": "Would that hold up a roof?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is there a lot of?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You use what is there. And stones keep the wind out.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-reasons",
+      "type": "check",
+      "title": "Find the reason",
+      "item": {
+        "id": "place-and-reason",
+        "type": "match",
+        "skills": ["geography.environment.place-weather"],
+        "prompt": "Find the reason.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "They put up the home on poles",
+            "right": "because water can come up."
+          },
+          {
+            "id": "p2",
+            "left": "They have a very steep roof",
+            "right": "because snow must slide off."
+          },
+          {
+            "id": "p3",
+            "left": "They rest at noon",
+            "right": "because it is so hot then."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is the problem in each place?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each thing that people do has a reason. The reason is in the place.",
+        "difficulty": -1.9
+      }
+    },
+    {
+      "id": "try-kids",
+      "type": "check",
+      "title": "Two ways to school",
+      "item": {
+        "id": "two-kids-play",
+        "type": "choice",
+        "skills": ["geography.environment.place-weather"],
+        "prompt": "Ole skates to school on the ice. Rio walks in flip-flops. Why do they not do the same?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ole is older than Rio.",
+            "feedback": "Does that make ice?"
+          },
+          {
+            "id": "b",
+            "text": "Rio has no feet.",
+            "feedback": "He walks to school."
+          },
+          {
+            "id": "c",
+            "text": "Ole’s place is cold, and Rio’s place is hot."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do you need for skating?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There is no ice in a hot place. The weather changes what people do.",
+        "difficulty": -1.9
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Now many homes in cold places are not made of logs. Why? Say your own answer first. Then read on.",
+      "work": [
+        "Trucks and trains can bring brick, glass and stone from far away.",
+        "So people do not have to use just what is near by."
+      ],
+      "answer": "They can pick from many more things now."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look at your home. What keeps out the rain? What keeps you warm or cool? Say why with “because”."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you compare two places."
+    }
+  ]
+}
