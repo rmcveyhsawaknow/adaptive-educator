@@ -1321,7 +1321,9 @@ function checkProcedure(
   const materials = new Set(procedure.materials.map((material) => material.id))
   const studied = procedure.materials.find(({ equipment }) => equipment === STUDY_MODEL)?.id
   const simulations = new Set(
-    procedure.materials.filter(({ equipment }) => equipment === SIMULATION).map(({ id }) => id),
+    procedure.materials
+      .filter(({ equipment, quantity = 1 }) => equipment === SIMULATION && quantity === 1)
+      .map(({ id }) => id),
   )
   const steps = new Set(procedure.stages.flatMap((stage) => stage.steps.map((step) => step.id)))
   const material = (id: string | undefined, at: Path) => {
@@ -1385,14 +1387,15 @@ function checkProcedure(
       })
       // One plan for a simulation can have several rules, such as what it costs and how often it fails.
       const isPlan =
-        ['set', 'switch-on'].includes(entry.action) &&
+        // The review of a task tells what was missing only for a run.
+        (entry.action === 'switch-on' || (entry.action === 'set' && !path.length)) &&
         simulations.has(entry.target) &&
         entry.given?.every(({ target }) => target === entry.target)
       if (entry.given && !isPlan && !['use', 'mark', 'measure', 'inspect'].includes(entry.action))
         report(
           file,
           [...path, 'stages', s, 'steps', i, 'given'],
-          'Only use, mark, measure and inspect steps can have it, and set and switch-on steps for other results of the same simulation board. Ask for the state in a step of its own',
+          'Only use, mark, measure and inspect steps can have it, and switch-on steps for other results of the same single simulation board, in a lab also set steps. Ask for the state in a step of its own',
         )
       if (entry.until) {
         const here = [...path, 'stages', s, 'steps', i, 'until']

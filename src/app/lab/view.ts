@@ -325,11 +325,13 @@ export function createLabView(options: LabViewOptions): LabView {
     else drawStep()
     onStep?.(sceneStep())
     shown = state
+    // Someone who reads the goal stays there.
+    const isReading = !changed && active instanceof HTMLElement && goal.contains(active)
     // A stop and the end take the learner to the words, wherever they were working.
     if (move || (changed && !state.startsWith('step') && state !== 'intro')) {
       element.scrollIntoView({ block: 'start' })
       title.focus()
-    } else if (!changed && active instanceof HTMLElement && goal.contains(active)) {
+    } else if (isReading) {
       active.focus()
     } else if (wasHere) {
       const same = [...page.querySelectorAll('button')].find(({ textContent }) => textContent === pressed)
@@ -347,7 +349,7 @@ export function createLabView(options: LabViewOptions): LabView {
         // With step by step words, the next step says that the last one was right.
         ((alone || !changed) && feedback?.kind === 'good') ||
         // After Show me where, the focus goes to these words.
-        (!wasHere && feedback?.kind === 'find')
+        ((!wasHere || isReading) && feedback?.kind === 'find')
       const miss = said ? speakable(feedback.text) : ''
       const next = changed && !alone && step ? `Next: ${speakable(step.instruction)}` : ''
       // What was said about the last try must not stay when that is over.

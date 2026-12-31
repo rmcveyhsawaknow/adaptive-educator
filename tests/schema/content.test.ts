@@ -842,11 +842,17 @@ describe('rules across files', () => {
   })
 
   it.each(['set', 'switch-on'])('lets a %s step ask for several results of one simulation', (action) => {
-    const found = (about: string) =>
+    const found = (about: string, quantity = 1) =>
       problemsAfter({
         [labFile]: (l) => {
-          const values = { start: 40, limit: 1, 'open-lose': 1, 'cost-lose': 10 }
-          l.materials.push({ id: 'valley', name: 'Valley', equipment: 'simulation-board', values })
+          const values = { start: 40, limit: 1, lose: 10, 'open-lose': 1, 'cost-lose': 10 }
+          l.materials.push({
+            id: 'valley',
+            name: 'Valley',
+            equipment: 'simulation-board',
+            quantity,
+            values,
+          })
           l.stages[0].steps.push({
             id: 'plan',
             instruction: 'Find a plan.',
@@ -860,7 +866,9 @@ describe('rules across files', () => {
         },
       })
     expect(found('valley')).toEqual([])
-    expect(found('whole')).toEqual([expect.stringContaining('of the same simulation board')])
+    expect(found('whole')).toEqual([expect.stringContaining('of the same single simulation board')])
+    // Two boards could each meet one of the rules.
+    expect(found('valley', 2)).toEqual([expect.stringContaining('of the same single simulation board')])
   })
 })
 

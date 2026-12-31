@@ -250,7 +250,7 @@ const procedureStepSchema = z.strictObject({
     .min(1)
     .optional()
     .describe(
-      'What must be true of other things for the step to count, such as a breaker that is on. For use, mark, measure and inspect',
+      'What must be true of other things for the step to count, such as a breaker that is on. For use, mark, measure and inspect, and for several results of one simulation',
     ),
   hint: markdown.optional(),
   feedback: markdown.optional().describe('Shown when the check fails. Explain, do not only say wrong'),
