@@ -83,6 +83,8 @@ export type CoverageCount = Omit<CoverageEntry, 'covered' | 'helper' | 'part' | 
 }
 export interface StateCoverage {
   compared: string
+  /** The state's own documents could not be read, so its list may have mistakes. */
+  unproven?: true
   subjects: Partial<Record<StateSubject, CoverageCount[]>>
 }
 

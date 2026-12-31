@@ -22,7 +22,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5                | 22 + 20 of 42   | 22 + 20 of 42    |
 | Science        | 6-8                | 29 + 29 of 58   | 29 + 29 of 58    |
 | Science        | 9-12               | 31 + 35 of 69   | 31 + 35 of 69    |
-| Social studies | More than one band | 5 + 44 of 146   | 5 + 44 of 146    |
+| Social studies | K-2                | 1 + 3 of 19     | 1 + 3 of 19      |
+| Social studies | 3-5                | 1 + 15 of 33    | 1 + 15 of 33     |
+| Social studies | More than one band | 5 + 45 of 147   | 5 + 45 of 147    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of North Dakota itself.
 

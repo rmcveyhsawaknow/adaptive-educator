@@ -150,6 +150,7 @@ interface Item {
   statementCode?: string
   description?: string
   gradeLevel?: string
+  statementType?: string
   normalizedStatementType?: string
 }
 interface Framework {
@@ -157,6 +158,55 @@ interface Framework {
   jurisdiction: string
   academicSubject: string
   isCurrent: string
+}
+
+/**
+ * Standards that the graph marks as headings, by place and subject. Everything here was looked at: these entries say
+ * what a learner does and have nothing below them.
+ */
+const NOT_HEADINGS: Record<string, string[]> = {
+  'North Dakota|Social Studies': ['Standard'],
+  'Maine|Social Studies': ['Performance Expectation', 'Developmental Expectation'],
+  'Georgia|Social Studies': ['Content Standard'],
+  // Its course on the United States since 1877 has no kind and its codes in the text.
+  'Texas|Social Studies': ['Knowledge and Skills', ''],
+  'California|Social Studies': ['Standard'],
+  'Michigan|Social Studies': ['Standard'],
+  'Mississippi|English Language Arts': ['Sub Strand'],
+}
+export const isStandard = (item: Item, place: string, subject: string, hasChildren: boolean) =>
+  item.normalizedStatementType === 'Standard' ||
+  (!hasChildren && !!NOT_HEADINGS[`${place}|${subject}`]?.includes(item.statementType ?? ''))
+
+/** A heading of Wisconsin with no text below it for a grade. The state asks for nothing there. */
+const isEmpty = (item: Item, place: string, hasChildren: boolean) =>
+  place === 'Wisconsin' && item.statementType === 'Learning Priority' && !hasChildren
+
+/**
+ * The code of a standard whose place gives it none, or one that starts again under every heading. `above` holds what it
+ * stands below, the nearest first. Made of the state's own headings and numbers, so a person finds it in the document.
+ */
+export function codeOf(item: Item, above: Item[], place: string, subject: string): string | undefined {
+  const text = item.description ?? ''
+  if (subject !== 'Social Studies') return item.statementCode
+  if (place === 'Maine' && !item.statementCode?.startsWith('Era')) {
+    // Such as "6-8 Geography 1 F2", for the second expectation below "Geography 1".
+    const title = [item, ...above]
+      .map(({ description }) => /^\*\*([^*]+)\*\*/.exec(description ?? '')?.[1]?.trim())
+      .find(Boolean)
+    const grades = JSON.parse(item.gradeLevel ?? '[]') as string[]
+    if (!title || grades.length === 0 || grades.length > 4) return undefined
+    const span = grades.length > 1 ? `${grades[0]}-${grades.at(-1)}` : grades[0]
+    return [span, title, item.statementCode].filter(Boolean).join(' ')
+  }
+  if (item.statementCode) return item.statementCode
+  if (place === 'Texas') return /^(113\.\d+\.[a-z]\.[\w.]*\w)\s/.exec(text)?.[1]
+  if (place === 'Georgia' && item.statementType === 'Standard') {
+    const course = above.find(({ statementCode }) => /^45\.\d+$/.test(statementCode ?? ''))?.statementCode
+    const number = /^(\d+)\.\s/.exec(text)?.[1]
+    return course && number && `${course}.${number}`
+  }
+  return undefined
 }
 
 async function eachLine(path: string, use: (line: string) => void) {
@@ -211,6 +261,29 @@ async function build(folder: string) {
       .set(from, { skills: Number(properties.jaccard), count: Number(properties.ccssLCCount) })
   })
 
+  // Standards without a code of their own get one before anything asks for it.
+  const hasChildren = new Set(parents.values())
+  const placeOf = (id: string) => {
+    let at = id
+    while (parents.has(at)) at = parents.get(at)!
+    return frameworks.get(at)
+  }
+  const named = [...items.values()].flatMap((item) => {
+    const framework = placeOf(item.identifier)
+    if (framework?.isCurrent !== 'true' || hasChildren.has(item.identifier)) return []
+    const { jurisdiction, academicSubject } = framework
+    if (!isStandard(item, jurisdiction, academicSubject, false)) return []
+    const above: Item[] = []
+    let at = parents.get(item.identifier)
+    while (at && items.has(at)) {
+      above.push(items.get(at)!)
+      at = parents.get(at)
+    }
+    const code = codeOf(item, above, jurisdiction, academicSubject)
+    return code && code !== item.statementCode ? [[item, code] as const] : []
+  })
+  for (const [item, code] of named) item.statementCode = code
+
   /** Everything that has a standard with a code below it. */
   const withParts = new Set<string>()
   for (const item of items.values()) {
@@ -222,16 +295,11 @@ async function build(folder: string) {
     }
   }
 
-  const frameworkOf = (id: string) => {
-    let at = id
-    while (parents.has(at)) at = parents.get(at)!
-    return frameworks.get(at)
-  }
   /** Items with a code by subject and place. Headings are left out of what a state asks for, but may be linked. */
   const groups = new Map<string, { titles: Set<string>; items: Item[] }>()
   for (const item of items.values()) {
     if (!item.statementCode) continue
-    const framework = frameworkOf(item.identifier)
+    const framework = placeOf(item.identifier)
     if (framework?.isCurrent !== 'true') continue
     const key = `${framework.academicSubject}|${framework.jurisdiction}`
     if (!groups.has(key)) groups.set(key, { titles: new Set(), items: [] })
@@ -256,8 +324,8 @@ async function build(folder: string) {
       // Learning Commons also links some headings, so they are compared too.
       const own = group.items.map((item) => ({
         id: item.identifier,
-        standard: item.normalizedStatementType === 'Standard',
-        whole: !withParts.has(item.identifier),
+        standard: isStandard(item, place, graph, hasChildren.has(item.identifier)),
+        whole: !withParts.has(item.identifier) && !isEmpty(item, place, hasChildren.has(item.identifier)),
         ...prepare(standardOf(item, place)),
       }))
       const alone = new Set(own.filter((other) => other.whole).map((other) => other.code))

@@ -215,14 +215,13 @@ test('every round of reading has a sample, and at most 2 in 100 links claimed to
   }
   for (const file of files) {
     const { id, read: date, subjects } = readingSchema.parse(stateReadings()[file.slice(0, 2) as 'tx'])
-    const round = rounds.find((one) => one.date === date)
+    const mine = rounds.filter((one) => one.date === date)
     for (const [subject, entries] of Object.entries(subjects)) {
       const links = Object.values(entries).filter((entry) => !('only' in entry)).length
       // A handful of links was corrected by hand and is not a round.
       if (links <= 3) continue
-      expect(round?.states[id]?.[subject]?.links ?? 0, `${id} ${subject}`).toBeGreaterThanOrEqual(
-        Math.min(30, links - 3),
-      )
+      const judged = mine.reduce((sum, { states }) => sum + (states[id]?.[subject]?.links ?? 0), 0)
+      expect(judged, `${id} ${subject}`).toBeGreaterThanOrEqual(Math.min(30, links - 3))
     }
   }
 })

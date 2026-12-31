@@ -14,7 +14,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 62 + 51 of 113   | 62 + 51 of 113   |
 | Math           | 6-8    | 98 + 89 of 193   | 98 + 89 of 193   |
 | Math           | 9-12   | 50 + 143 of 290  | 50 + 143 of 290  |
-| English        | K-2    | 43 + 79 of 220   | 43 + 79 of 220   |
+| English        | K-2    | 47 + 86 of 237   | 47 + 86 of 237   |
 | English        | 3-5    | 70 + 156 of 272  | 70 + 156 of 272  |
 | English        | 6-8    | 85 + 91 of 276   | 85 + 91 of 276   |
 | English        | 9-12   | 111 + 180 of 548 | 111 + 180 of 548 |

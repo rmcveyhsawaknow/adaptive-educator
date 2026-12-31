@@ -52,6 +52,12 @@ export const coverageSchema = z
     $schema: z.string().optional(),
     id: z.enum(Object.keys(STATES) as [StateCode, ...StateCode[]]),
     compared: checked.describe('The day of the oldest course evaluation behind these counts'),
+    unproven: z
+      .literal(true)
+      .optional()
+      .describe(
+        'The list of standards comes from open data, and nobody could compare it with the state’s own documents',
+      ),
     subjects: z
       .partialRecord(
         z.enum(STATE_SUBJECTS),

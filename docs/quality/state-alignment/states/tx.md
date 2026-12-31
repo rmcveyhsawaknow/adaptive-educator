@@ -22,10 +22,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 4 + 87 of 169   | 4 + 87 of 169    |
 | Science        | 6-8    | 9 + 79 of 193   | 9 + 79 of 193    |
 | Science        | 9-12   | 16 + 190 of 568 | 16 + 190 of 568  |
-| Social studies | K-2    | 19 + 46 of 130  | 19 + 46 of 130   |
-| Social studies | 3-5    | 16 + 84 of 195  | 16 + 84 of 195   |
+| Social studies | K-2    | 19 + 46 of 133  | 19 + 46 of 133   |
+| Social studies | 3-5    | 16 + 84 of 198  | 16 + 84 of 198   |
 | Social studies | 6-8    | 11 + 121 of 240 | 11 + 121 of 240  |
-| Social studies | 9-12   | 2 + 183 of 808  | 2 + 183 of 808   |
+| Social studies | 9-12   | 2 + 192 of 957  | 2 + 192 of 957   |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 114 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
 

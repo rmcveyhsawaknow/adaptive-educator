@@ -669,6 +669,64 @@ describe('the end of the work', () => {
   })
 })
 
+describe('the clamps of the mill', () => {
+  // #1624
+  const task = () => start('shape-metal', 'check-plate-task')
+
+  it('have served once the cut is done', async () => {
+    const { session, task: work, steps, to, act, attempt } = await task()
+    to('t-pass')
+    session.leave()
+    attempt('t-pass')
+    act('mill', 'set', 'table', 'at-the-start')
+    act('mill', 'switch-off')
+    act('mill', 'set', 'clamped', 'no')
+    for (const { id } of steps.slice(steps.findIndex(({ id }) => id === 't-thin'))) attempt(id)
+    expect(work!.passed).toEqual(steps.map(({ id }) => id))
+  })
+
+  it('are like the bit of the drill press, which has served once the hole is there', async () => {
+    const { session, task: work, steps, to, act, attempt } = await task()
+    to('t-a-look')
+    session.leave()
+    act('press', 'set', 'bit')
+    for (const { id } of steps.slice(steps.findIndex(({ id }) => id === 't-a-look'))) attempt(id)
+    expect(work!.passed).toEqual(steps.map(({ id }) => id))
+  })
+
+  it('are unlike a bit that was changed for a wrong hole', async () => {
+    const { session, task: work, to, act } = await task()
+    to('t-a-look')
+    session.leave()
+    expect(work!.passed).toContain('t-bit')
+    act('press', 'set', 'bit', 'quarter-inch')
+    act('press', 'switch-on')
+    act('press', 'set', 'lever', 'down')
+    act('press', 'set', 'lever', 'up')
+    act('press', 'switch-off')
+    expect(work!.passed).not.toContain('t-bit')
+  })
+
+  it('are unlike a bit that drilled nothing', async () => {
+    const { task: work, to, act } = await task()
+    to('t-back-x')
+    act('press', 'set', 'bit')
+    act('press', 'inspect')
+    expect(work!.passed).not.toContain('t-bit')
+  })
+
+  it('do not count when they are loosened before the cut', async () => {
+    const { task: work, to, act, attempt } = await task()
+    to('t-mill-on')
+    act('mill', 'set', 'clamped', 'no')
+    act('mill', 'set', 'speed')
+    expect(work!.passed).not.toContain('t-clamp')
+    act('mill', 'set', 'clamped', 'yes')
+    attempt('t-mill-speed')
+    expect(work!.passed).toContain('t-clamp')
+  })
+})
+
 // #1619
 describe('the review of a task tells the true reason', () => {
   const why = async (
@@ -716,6 +774,40 @@ describe('the review of a task tells the true reason', () => {
       't-closed',
     )
     expect(reason).toMatch(/^Nobody has looked since/)
+  })
+
+  it.each([
+    ['measured with the breaker on', true, /^There is still voltage from hot to ground/],
+    ['only tested with the breaker off', false, /^The breaker is off, so 0 volts says nothing/],
+  ])('for a switch in the white wire that was %s', async (_, isMeasured, expected) => {
+    const reason = await why(
+      'wire-a-light',
+      'wire-to-plan',
+      ({ steps, attempt, act }) => {
+        for (const { id } of steps) {
+          if (id === 'choose-wire') act('switch', 'set', 'wire', 'neutral')
+          else if (id !== 'holder-dead' || isMeasured) attempt(id)
+        }
+      },
+      'holder-dead',
+    )
+    expect(reason).toMatch(expected)
+  })
+
+  it('for a repaired switch that was tested with the breaker off', async () => {
+    const reason = await why(
+      'wire-a-light',
+      'wire-to-plan',
+      ({ steps, attempt, act }) => {
+        for (const { id } of steps) {
+          if (id === 'choose-wire') act('switch', 'set', 'wire', 'neutral')
+          else attempt(id)
+        }
+        for (const id of ['lock-off', 'prove-dead', 'choose-wire', 'tighten', 'leave-dead']) attempt(id)
+      },
+      'holder-dead',
+    )
+    expect(reason).toMatch(/^The breaker is off, so 0 volts says nothing/)
   })
 
   it('with the danger that the learner read about', async () => {

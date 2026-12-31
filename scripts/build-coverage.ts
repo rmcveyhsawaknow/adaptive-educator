@@ -26,13 +26,20 @@ import {
 const ROOT = join(import.meta.dirname, '..')
 const FOLDER = join(ROOT, 'docs/quality/state-alignment')
 const OUT = join(ROOT, 'content/standards/coverage')
-/** Subjects where the state facts name a newer document than the one the crosswalk compares. */
-export const OLDER: Partial<Record<Subject, StateCode[]>> = {
-  math: ['in', 'la', 'nc', 'sd', 'ut', 'wa'],
-  ela: ['la', 'mt', 'nc', 'oh', 'or', 'tn', 'wa'],
-  science: ['fl', 'va', 'wa'],
-  'social-studies': ['id', 'in', 'ok', 'oh', 'tn'],
+/**
+ * Subjects where a state already uses a newer document than the one we compare, and why we do not have it. A document
+ * that starts in a later school year is not here: until then the older one counts (docs/quality/state-alignment.md).
+ */
+export const OLDER: Partial<Record<Subject, Partial<Record<StateCode, string>>>> = {
+  science: { va: 'The open data lacks the courses for high school that the state added in 2025' },
+  'social-studies': {
+    id: 'The open data has the version of 2022, and the state uses the one of 2025',
+    in: 'The open data has the version of 2023, and the state approved a new one in 2026',
+    ok: 'The open data has the version of 2019, and the state approved a new one in 2026',
+  },
 }
+/** Places whose own documents our tools could not open. Their lists come from the open data alone. */
+export const UNPROVEN: readonly StateCode[] = ['az', 'ky', 'me', 'mi', 'ny', 'va', 'nv']
 
 const plain = (title: string) =>
   title
@@ -103,7 +110,7 @@ export function coverageOfState(
         {
           grades,
           document: { title: title.slice(0, 200), ...(link && { link }) },
-          ...(OLDER[subject]?.includes(crosswalk.id) && { older: true as const }),
+          ...(OLDER[subject]?.[crosswalk.id] && { older: true as const }),
           total: own.length,
           covered: list('covered'),
           ...(list('helper').length > 0 && { helper: list('helper') }),
@@ -121,7 +128,12 @@ export function coverageOfState(
   }
   if (used.size === 0) return undefined
   const compared = [...used].map(({ date }) => date).sort()[0]!
-  return { id: crosswalk.id, compared, subjects }
+  return {
+    id: crosswalk.id,
+    compared,
+    ...(UNPROVEN.includes(crosswalk.id) && { unproven: true as const }),
+    subjects,
+  }
 }
 
 const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'))

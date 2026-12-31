@@ -22,10 +22,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 3 + 29 of 58    | 3 + 29 of 58     |
 | Science        | 6-8    | 12 + 40 of 66   | 12 + 40 of 66    |
 | Science        | 9-12   | 23 + 206 of 427 | 23 + 206 of 427  |
-| Social studies | K-2    | 2 + 12 of 57    | 2 + 12 of 57     |
-| Social studies | 3-5    | 3 + 48 of 107   | 3 + 48 of 107    |
-| Social studies | 6-8    | 7 + 59 of 254   | 7 + 59 of 254    |
-| Social studies | 9-12   | 3 + 143 of 623  | 3 + 143 of 623   |
+| Social studies | K-2    | 4 + 16 of 80    | 4 + 16 of 80     |
+| Social studies | 3-5    | 3 + 49 of 113   | 3 + 49 of 113    |
+| Social studies | 6-8    | 13 + 75 of 299  | 13 + 75 of 299   |
+| Social studies | 9-12   | 12 + 148 of 719 | 12 + 148 of 719  |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
 
