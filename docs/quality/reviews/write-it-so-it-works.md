@@ -1,7 +1,7 @@
 # Review of Write it so it works
 
 - Verdict: passed
-- Fingerprint: 66affa2420c75c23
+- Fingerprint: 76c9f66356d2c8a1
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -41,3 +41,4 @@ One point can wait. In the flat view of the lab `the-last-page`, the rack "Lette
 
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `the-last-page`, blocks go into a printing press, and cards go to scenes such as a toolbox and a mailbox. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A new required question on verbals, one voice explained in the text, and time to write in three lessons. The four parts of the lab can be done in any order. Each piece was put on every wrong place in code, and the replies fit. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1656](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1656), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. Six new lessons on arguments, explanations and stories. Three of them end with a text that a helper checks. New steps in other lessons and new questions in the check. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The lessons, the check and the labs were played with the keyboard in 3D and in flat view, and the new and changed lessons also on a screen 390 pixels wide. Corrected before the merge: the facts on the octopus had no source, right answers were often the longest, and one reply no longer fitted. The page of Smithsonian Magazine was opened. It says that two hearts move blood past the gills and the third one sends it to the organs and muscles. No fault is left.

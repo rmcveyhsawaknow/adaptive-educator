@@ -1,7 +1,7 @@
 # Review of Weigh the claims
 
 - Verdict: passed
-- Fingerprint: fefb8c153c7ed049
+- Fingerprint: 6a3d72f9071e1973
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -35,3 +35,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full. The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The lessons and the check were played in 3D and flat.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `weigh-the-path`, cards go to scenes such as two balances, a basket and a writer. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. In the lab `weigh-the-path`, the feedback on the judgment is now true wherever the card lies. The change was read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1656](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1656), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. New lessons "From the first minute to the last" and "A real discussion". The second one ends with a talk that a helper checks. A new step on tracing an argument and new questions in the check. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The lessons, the check and the labs were played with the keyboard in 3D and in flat view, and the new and changed lessons also on a screen 390 pixels wide. Corrected before the merge: right answers were often the longest. No fault is left.
