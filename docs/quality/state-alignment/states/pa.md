@@ -6,12 +6,12 @@ Department of education: [Pennsylvania Department of Education](https://www.pa.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 4 + 28 of 32    | 4 + 28 of 32     |
-| Math           | 3-5    | 15 + 25 of 41   | 15 + 25 of 41    |
+| Math           | K-2    | 4 + 24 of 32    | 4 + 24 of 32     |
+| Math           | 3-5    | 15 + 24 of 41   | 15 + 24 of 41    |
 | Math           | 6-8    | 10 + 21 of 31   | 10 + 21 of 31    |
 | Math           | 9-12   | 9 + 36 of 47    | 9 + 36 of 47     |
 | English        | K-2    | 17 + 75 of 164  | 17 + 75 of 164   |

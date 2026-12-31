@@ -6,11 +6,11 @@ Department of education: [Nebraska Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 19 + 90 of 118  | 19 + 90 of 118   |
+| Math           | K-2    | 16 + 79 of 118  | 16 + 79 of 118   |
 | Math           | 3-5    | 55 + 56 of 115  | 55 + 56 of 115   |
 | Math           | 6-8    | 48 + 72 of 126  | 48 + 72 of 126   |
 | Math           | 9-12   | 11 + 101 of 141 | 11 + 101 of 141  |

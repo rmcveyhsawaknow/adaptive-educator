@@ -6,12 +6,12 @@ Department of education: [South Dakota Department of Education](https://doe.sd.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 28 + 63 of 92   | 28 + 63 of 92    |
-| Math           | 3-5    | 89 + 43 of 132  | 89 + 43 of 132   |
+| Math           | K-2    | 23 + 57 of 92   | 23 + 57 of 92    |
+| Math           | 3-5    | 89 + 42 of 132  | 89 + 42 of 132   |
 | Math           | 6-8    | 78 + 51 of 129  | 78 + 51 of 129   |
 | Math           | 9-12   | 56 + 130 of 227 | 56 + 130 of 227  |
 | English        | K-2    | 40 + 143 of 305 | 40 + 143 of 305  |

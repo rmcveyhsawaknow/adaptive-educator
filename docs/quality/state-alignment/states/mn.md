@@ -6,12 +6,12 @@ Department of education: [Minnesota Department of Education](https://education.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 12 + 53 of 79   | 12 + 53 of 79    |
-| Math           | 3-5    | 23 + 62 of 109  | 23 + 62 of 109   |
+| Math           | K-2    | 10 + 50 of 79   | 10 + 50 of 79    |
+| Math           | 3-5    | 23 + 61 of 109  | 23 + 61 of 109   |
 | Math           | 6-8    | 26 + 67 of 107  | 26 + 67 of 107   |
 | Math           | 9-12   | 13 + 54 of 78   | 13 + 54 of 78    |
 | English        | K-2    | 7 + 79 of 224   | 7 + 79 of 224    |

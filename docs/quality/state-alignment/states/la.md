@@ -6,12 +6,12 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 25 + 60 of 87   | 25 + 60 of 87    |
-| Math           | 3-5                | 88 + 41 of 129  | 88 + 41 of 129   |
+| Math           | K-2                | 21 + 55 of 87   | 21 + 55 of 87    |
+| Math           | 3-5                | 87 + 41 of 129  | 87 + 41 of 129   |
 | Math           | 6-8                | 76 + 50 of 126  | 76 + 50 of 126   |
 | Math           | 9-12               | 54 + 92 of 159  | 54 + 92 of 159   |
 | English        | K-2                | 46 + 90 of 225  | 46 + 90 of 225   |
