@@ -36,16 +36,17 @@ export class Proofs {
     readings?: Outcome['readings'],
   ): void {
     const changed = changedBy(deed, from).map((id) => checks.material(id))
+    const end = (ids: readonly string[]) => {
+      for (const { id, until } of steps)
+        if (until?.some((one) => one !== id && ids.includes(one))) this.#lapsed.add(id)
+    }
+    end(changed)
     const shown = steps.filter(
       (step) => checks.matches(step, deed) && checks.passes(step, readings, deed.target),
     )
-    // Showing a proof once more, only to be sure, is not news. It is after the proof had ended.
-    const anew = shown.filter(({ id }) => !this.#shown.has(id) || this.#lapsed.has(id)).map(({ id }) => id)
-    for (const step of steps) {
-      // An earlier proof that is shown anew ends this one, such as a zero before the last test of the meter.
-      if (step.until?.some((id) => changed.includes(id) || (id !== step.id && anew.includes(id))))
-        this.#lapsed.add(step.id)
-    }
+    // An earlier proof that is shown anew ends a later one, such as a zero before the last test of the meter.
+    // Showing it once more while it still counts, only to be sure, is nothing new.
+    end(shown.filter(({ id }) => !this.#shown.has(id) || this.#lapsed.has(id)).map(({ id }) => id))
     // Showing it once more makes it count again.
     for (const { id } of shown) {
       this.#shown.add(id)

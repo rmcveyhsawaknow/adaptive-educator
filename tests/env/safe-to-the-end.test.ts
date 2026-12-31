@@ -1,7 +1,8 @@
 // What makes work safe has to be so to the end, and a proof counts only until something was changed (#1076).
 import { describe, expect, it } from 'vitest'
 import type { World } from '../../src/env/interaction/world'
-import type { Procedure, Step } from '../../src/env/procedure/checks'
+import { StepChecks, type Procedure, type Step } from '../../src/env/procedure/checks'
+import { Proofs } from '../../src/env/procedure/proofs'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { TaskSession } from '../../src/env/procedure/task'
 import { createWorld as science } from '../../src/env/rooms/science-lab.world'
@@ -306,6 +307,21 @@ describe('a proof that another one ends', () => {
     // Measuring once more does not mend it either.
     measure(world)
     expect(session.passed).toEqual(['dead'])
+  })
+
+  it('has to be shown again when one deed changes a thing and shows the other one anew', () => {
+    const works = [
+      step('tight', 'use', 'board', { until: ['board'] }),
+      step('meter-works', 'inspect', 'meter', { until: ['tight'] }),
+    ]
+    const proofs = new Proofs()
+    const checks = new StepChecks(bench(), works)
+    const tighten = () => proofs.follow(checks, works, { action: 'use', target: 'board' })
+    tighten()
+    proofs.follow(checks, works, { action: 'inspect', target: 'meter' })
+    expect([...proofs.lapsed]).toEqual([])
+    tighten()
+    expect([...proofs.lapsed]).toEqual(['meter-works'])
   })
 
   it('has to be shown again after a new zero, in a lab', () => {

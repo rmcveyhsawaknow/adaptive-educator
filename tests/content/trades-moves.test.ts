@@ -2251,6 +2251,20 @@ describe('the last points of the trades courses (#1416)', () => {
     if (task) expect(task.dangers).toHaveLength(end === 'stops' ? 1 : 0)
   })
 
+  it.each(CONDUIT)(
+    'asks in conduit-and-the-code, %s for the meter after the first zero',
+    async (id, _lock, zero, meter, work) => {
+      const { session, task, to, attempt } = await start('conduit-and-the-code', id)
+      // Tried before the zero, the meter shows nothing about the time after it.
+      to(meter)
+      expect((task ?? session).alarm).toBeFalsy()
+      expect(session.isDone(zero)).toBe(true)
+      if (task) session.leave()
+      attempt(work)
+      expect((task ?? session).alarm?.rule).toMatchObject({ step: meter, before: work })
+    },
+  )
+
   it('stops a hand at the filter while the fan runs in the test, too', async () => {
     const { session, task, to, act } = await start('heating-and-cooling-systems', 'check-hidden-task')
     to('t-last')
