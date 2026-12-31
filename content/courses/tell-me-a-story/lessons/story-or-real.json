@@ -1,0 +1,255 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "story-or-real",
+  "title": "A story or a real thing?",
+  "summary": "Tell a book with a story from a book that tells about real things.",
+  "skills": ["ela.informational.ask-answer"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ask-bread",
+        "type": "choice",
+        "skills": ["ela.informational.ask-answer"],
+        "prompt": "“Mina put the bread in the oven.” Which question has the answer “in the oven”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Who put it in?",
+            "feedback": "That is Mina."
+          },
+          {
+            "id": "b",
+            "text": "Where is the bread?"
+          },
+          {
+            "id": "c",
+            "text": "Why is it in there?",
+            "feedback": "“Why” asks for a reason."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is “in the oven” a person or a place?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“In the oven” is a place. “Where” asks for a place.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Two books about ducks",
+      "transcript": "In one book, a duck has a hat and can talk. In the other book, a duck lays eggs. Which one is real?"
+    },
+    {
+      "id": "books",
+      "type": "image",
+      "title": "Two kinds of books",
+      "image": {
+        "src": "media/two-books.svg",
+        "alt": "Two books. On one, a duck with a hat, and the title Duck Can Fix It. On the other, a duck, and the title All About Ducks."
+      },
+      "body": "“Duck Can Fix It” is a **story**. Someone made it up. “All About Ducks” tells you about real ducks.",
+      "sources": ["ccss-rl1"]
+    },
+    {
+      "id": "signs",
+      "type": "text",
+      "title": "How can you tell?",
+      "body": "A story has people or animals who do things. It has a start, a middle and an end. A book about real things gives you facts. You can look things up in it.",
+      "sources": ["ccss-rl1"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“Once, a fish had a bike.” Is that a story or a real thing?",
+      "work": ["Can a fish have a bike? No.", "“Once” is how a lot of stories start."],
+      "answer": "It is a story."
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Which kind?",
+      "item": {
+        "id": "story-or-fact",
+        "type": "match",
+        "skills": ["ela.informational.ask-answer"],
+        "prompt": "What kind of book is it from?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“Good day!” said the bear.",
+            "right": "a story"
+          },
+          {
+            "id": "p2",
+            "left": "A bear has thick fur.",
+            "right": "a book about real bears"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Can it be real?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Real bears do not say “Good day!”. That a bear has thick fur is a fact.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "moon-cheese-kind",
+          "type": "choice",
+          "skills": ["ela.informational.ask-answer"],
+          "prompt": "“The moon said good night to the stars.” Is it real or made up?",
+          "options": [
+            {
+              "id": "a",
+              "text": "made up"
+            },
+            {
+              "id": "b",
+              "text": "real",
+              "feedback": "Can the moon talk?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Can the moon talk?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The moon can not talk. It is from a story.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "kind-to-learn",
+          "type": "choice",
+          "skills": ["ela.informational.ask-answer"],
+          "prompt": "You want to know what frogs eat. Which book do you take?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Frog and the King”",
+              "feedback": "That one sounds like a story."
+            },
+            {
+              "id": "b",
+              "text": "“Good Night, Little Frog”",
+              "feedback": "That one sounds like a story."
+            },
+            {
+              "id": "c",
+              "text": "“How Frogs Live”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which book tells about real frogs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This book tells about real frogs.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-for",
+      "type": "check",
+      "title": "What is in it?",
+      "item": {
+        "id": "why-read-story",
+        "type": "choice",
+        "skills": ["ela.informational.ask-answer"],
+        "prompt": "What does a book about real trains give you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a train that can cry",
+            "feedback": "That is for a story."
+          },
+          {
+            "id": "b",
+            "text": "facts about trains"
+          },
+          {
+            "id": "c",
+            "text": "a start, a middle and an end",
+            "feedback": "That is how a story goes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you want from such a book?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It tells you what is true about trains.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "try-hard",
+      "type": "check",
+      "title": "A hard one",
+      "item": {
+        "id": "real-looking-story",
+        "type": "choice",
+        "skills": ["ela.informational.ask-answer"],
+        "prompt": "“Ben woke up. He could not find his shoe. He looked and looked. It was in the bath!” All of it can be real. What kind is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a story"
+          },
+          {
+            "id": "b",
+            "text": "a book of facts",
+            "feedback": "Does it tell you facts about shoes?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Does it teach about shoes, or tell what happens to Ben?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It tells what happens to Ben, from start to end. So it is a story, even if it can be real.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Can you learn something from a story, too? Say your own answer first. Then read on.",
+      "work": ["Think of Bo and his ball.", "He learned to share."],
+      "answer": "Yes! A story shows you how people feel and what they learn."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Take two books. Say for each one: is it a story, or does it tell about real things? How do you know?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out what a text is about."
+    }
+  ]
+}

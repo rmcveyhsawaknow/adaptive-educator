@@ -1,0 +1,320 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "look-up-a-word",
+  "title": "Look up a word",
+  "summary": "Find what a word means in a book or on a screen.",
+  "skills": ["ela.vocabulary.context-clues"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-root-rainy",
+        "type": "choice",
+        "skills": ["ela.vocabulary.context-clues"],
+        "prompt": "“The baker opens at six.” What does a baker do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He wakes people up.",
+            "feedback": "Which word do you know in it?"
+          },
+          {
+            "id": "b",
+            "text": "He bakes bread and cakes."
+          },
+          {
+            "id": "c",
+            "text": "He sells beds.",
+            "feedback": "Which word do you know in it?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which word do you know in it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The root is “bake”.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "What is a dune?",
+      "transcript": "“The kids ran down the dune.” There is no clue, and no root that you know. So look it up!"
+    },
+    {
+      "id": "page",
+      "type": "image",
+      "title": "In a book",
+      "image": {
+        "src": "media/dictionary-page.svg",
+        "alt": "A page of a dictionary with the words den, dig, dock and dune, and what they mean."
+      },
+      "body": "In a dictionary, the words are in ABC order. All of these start with d. So look at the next letter: e, i, o, u.",
+      "sources": ["ccss-l2"]
+    },
+    {
+      "id": "screen",
+      "type": "image",
+      "title": "On a screen",
+      "image": {
+        "src": "media/search-box.svg",
+        "alt": "A screen. The word dune is in a box, with a button that says Go. Below: a hill made of sand. Tap to hear the word."
+      },
+      "body": "On a screen, you type the word. Spell it with care! You can often hear it, too. Ask a grown-up which page is good.",
+      "sources": ["ccss-l2"]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "ABC order",
+      "item": {
+        "id": "abc-order-words",
+        "type": "order",
+        "skills": ["ela.vocabulary.context-clues"],
+        "prompt": "Put the words in ABC order, as in a dictionary.",
+        "entries": [
+          {
+            "id": "b",
+            "text": "bridge"
+          },
+          {
+            "id": "c",
+            "text": "castle"
+          },
+          {
+            "id": "f",
+            "text": "forest"
+          },
+          {
+            "id": "m",
+            "text": "meadow"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look at the first letter of each word.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "B, c, f, m.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "abc-between",
+          "type": "choice",
+          "skills": ["ela.vocabulary.context-clues"],
+          "prompt": "You look for the word “goat”. You see words with e. Where do you look now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "further on, after e and f"
+            },
+            {
+              "id": "b",
+              "text": "before e",
+              "feedback": "G comes after e."
+            },
+            {
+              "id": "c",
+              "text": "at the very start",
+              "feedback": "A is at the start."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Say the ABC. Where is g?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "E, f, g: go on a bit.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "abc-second-letter",
+          "type": "order",
+          "skills": ["ela.vocabulary.context-clues"],
+          "prompt": "All of these start with s. Put them in ABC order.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "sail"
+            },
+            {
+              "id": "e",
+              "text": "seed"
+            },
+            {
+              "id": "n",
+              "text": "snow"
+            },
+            {
+              "id": "u",
+              "text": "sun"
+            }
+          ],
+          "hints": [
+            {
+              "text": "The first letter is the same. Look at the next one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Look at the second letter: a, e, n, u.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-look",
+      "type": "check",
+      "title": "Look it up",
+      "item": {
+        "id": "look-up-dune",
+        "type": "choice",
+        "skills": ["ela.vocabulary.context-clues"],
+        "prompt": "“The kids ran down the dune.” Look it up. What did they run down?",
+        "image": {
+          "src": "media/dictionary-page.svg",
+          "alt": "A page of a dictionary. Den: the home of a wild animal. Dig: to make a hole in the ground. Dock: two meanings. Dune: a hill made of sand."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "a set of stairs",
+            "feedback": "Find “dune” on the page."
+          },
+          {
+            "id": "b",
+            "text": "a hole in the ground",
+            "feedback": "That goes with “dig”."
+          },
+          {
+            "id": "c",
+            "text": "a hill made of sand"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Find the word at the bottom of the page.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The dictionary says: a hill made of sand.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“The boat came to the dock.” The dictionary gives two meanings. Which one fits?",
+      "work": ["1: a place where boats stop. 2: to bring a boat in.", "“Came to the dock”: it is a place."],
+      "answer": "Meaning 1."
+    },
+    {
+      "id": "try-two",
+      "type": "check",
+      "title": "Two meanings",
+      "item": {
+        "id": "dock-two-meanings",
+        "type": "choice",
+        "skills": ["ela.vocabulary.context-clues"],
+        "prompt": "“Can you dock the boat?” Which meaning fits here?",
+        "image": {
+          "src": "media/dictionary-page.svg",
+          "alt": "A page of a dictionary. Den: the home of a wild animal. Dig: to make a hole in the ground. Dock: two meanings. Dune: a hill made of sand."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "to bring a boat in"
+          },
+          {
+            "id": "b",
+            "text": "a place where boats stop",
+            "feedback": "“Can you …” Here it is something that you do."
+          },
+          {
+            "id": "c",
+            "text": "a hill of sand",
+            "feedback": "That is a dune."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is it a place here, or something you do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Here “dock” is a verb: something you do.",
+        "difficulty": -1.6
+      }
+    },
+    {
+      "id": "try-where",
+      "type": "check",
+      "title": "Where to look",
+      "item": {
+        "id": "where-to-look",
+        "type": "match",
+        "skills": ["ela.vocabulary.context-clues"],
+        "prompt": "Where do you look?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "You want to know what a word means.",
+            "right": "a dictionary"
+          },
+          {
+            "id": "p2",
+            "left": "You read a book on bees. A word in it is new.",
+            "right": "the glossary of this book"
+          },
+          {
+            "id": "p3",
+            "left": "You want to hear how to say a word.",
+            "right": "a dictionary on a screen"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one can talk?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A glossary has just the words of its own book. A dictionary has very many.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You typed “doon”, and the screen found no word. What now? Say your own answer first. Then read on.",
+      "work": ["Maybe the spelling is wrong.", "Try a new way to write the sound."],
+      "answer": "Try “dune”. Or ask someone to help you to spell it."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Find one new word today. Look it up, in a book or on a screen with a grown-up."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find facts in a book, and fast."
+    }
+  ]
+}

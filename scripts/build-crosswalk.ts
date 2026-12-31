@@ -22,7 +22,7 @@ export const SUBJECTS = {
  * Subjects that the graph has no lists for. Their standards were read from each state's own document
  * (docs/quality/state-alignment.md), so this script keeps them as they are.
  */
-export const READ_SUBJECTS = ['computing'] as const
+export const READ_SUBJECTS = ['computing', 'personal-finance'] as const
 type Subject = keyof typeof SUBJECTS | (typeof READ_SUBJECTS)[number]
 
 export interface Standard {

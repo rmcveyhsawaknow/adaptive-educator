@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "write-what-you-hear",
+  "title": "Write what you hear",
+  "summary": "Listen to large numbers and write them in digits. Then a helper says some to you.",
+  "skills": ["math.place-value.large-numbers"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "ready",
+      "type": "text",
+      "title": "Get ready",
+      "body": "You can read and write numbers up to a billion. Now show that you can write a number that you only hear. Get paper and a pencil. Close the transcript before you press Play. You can listen to each number two times. If you cannot hear the number, open the transcript and read the words."
+    },
+    {
+      "id": "hear-worked",
+      "type": "example",
+      "title": "Write it group by group",
+      "problem": "Someone says: “five million, sixty thousand, two hundred three.” How do you write it?",
+      "work": [
+        "Write the millions: 5.",
+        "Then comes the thousands group. Sixty has only two digits, so fill it up: 060.",
+        "Then come the ones: 203."
+      ],
+      "answer": "5,060,203. After the first group, each group has three digits."
+    },
+    {
+      "id": "write-words",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "words-9-million",
+        "type": "numeric",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "Type this number in digits: nine million, seven thousand, one hundred sixty-two.",
+        "answer": 9007162,
+        "mistakes": [
+          {
+            "answer": 97162,
+            "feedback": "The groups after the first need three digits each: 007 and 162."
+          },
+          {
+            "answer": 9700162,
+            "feedback": "It is seven thousand, not seven hundred thousand. So the group is 007."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Seven has only one digit. How do you fill the thousands group?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The groups are 9, 007 and 162. So it is 9,007,162.",
+        "difficulty": -0.5
+      },
+      "others": [
+        {
+          "id": "words-3-million",
+          "type": "numeric",
+          "skills": ["math.place-value.large-numbers"],
+          "prompt": "Type this number in digits: three million, one hundred forty thousand, two hundred five.",
+          "answer": 3140205,
+          "mistakes": [
+            {
+              "answer": 314205,
+              "feedback": "The thousands group is 140. It has three digits."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Write one group after the other.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The groups are 3, 140 and 205. So it is 3,140,205.",
+          "difficulty": -0.9
+        },
+        {
+          "id": "words-6-million",
+          "type": "numeric",
+          "skills": ["math.place-value.large-numbers"],
+          "prompt": "Type this number in digits: six hundred million, forty-one thousand, eight.",
+          "answer": 600041008,
+          "mistakes": [
+            {
+              "answer": 600418,
+              "feedback": "The groups after the first need three digits each: 041 and 008."
+            },
+            {
+              "answer": 60041008,
+              "feedback": "It is six hundred million, not sixty million."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which groups need a 0 to fill them up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The groups are 600, 041 and 008. So it is 600,041,008.",
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": "say-one",
+      "type": "narrated",
+      "title": "The first number",
+      "transcript": "The first number is: seventy-four million, two hundred six thousand, nineteen. Once more: seventy-four million, two hundred six thousand, nineteen."
+    },
+    {
+      "id": "write-one",
+      "type": "check",
+      "title": "Write it",
+      "item": {
+        "id": "heard-74-million",
+        "type": "numeric",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "Type the first number in digits.",
+        "answer": 74206019,
+        "mistakes": [
+          {
+            "answer": 74206190,
+            "feedback": "You heard nineteen at the end. So the last group is 019."
+          },
+          {
+            "answer": 7420619,
+            "feedback": "The last group needs three digits: 019."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Write the millions, the thousands and the ones as three groups.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The groups are 74, 206 and 019. So it is 74,206,019.",
+        "difficulty": -0.4
+      }
+    },
+    {
+      "id": "say-two",
+      "type": "narrated",
+      "title": "The second number",
+      "transcript": "The second number is: eight hundred million, five thousand, three hundred forty. Once more: eight hundred million, five thousand, three hundred forty."
+    },
+    {
+      "id": "write-two",
+      "type": "check",
+      "title": "Write it",
+      "item": {
+        "id": "heard-800-million",
+        "type": "numeric",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "Type the second number in digits.",
+        "answer": 800005340,
+        "mistakes": [
+          {
+            "answer": 8005340,
+            "feedback": "You heard eight hundred million, not eight million."
+          },
+          {
+            "answer": 800500340,
+            "feedback": "You heard five thousand. So the thousands group is 005."
+          }
+        ],
+        "hints": [
+          {
+            "text": "You heard five thousand. How do you fill the thousands group?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The groups are 800, 005 and 340. So it is 800,005,340.",
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "hear-and-write",
+      "title": "Your helper says the numbers",
+      "type": "helper",
+      "skills": ["math.place-value.large-numbers"],
+      "difficulty": -0.3,
+      "body": "Now your helper says three numbers. Give this screen to your helper, and do not look at the list while you write.\n\n1. Your helper reads each number aloud two times.\n2. You write it in digits, with commas.\n3. You read your number back aloud.\n4. Then compare it with the list together.",
+      "minutes": 5,
+      "things": ["paper", "a pencil"],
+      "lookFor": [
+        {
+          "id": "first",
+          "text": "Wrote “thirty-six million, four hundred thousand, fifty” as 36,400,050",
+          "back": "write-one",
+          "must": true
+        },
+        {
+          "id": "second",
+          "text": "Wrote “two hundred nine million, seventy-one thousand, six” as 209,071,006",
+          "back": "write-two",
+          "must": true
+        },
+        {
+          "id": "third",
+          "text": "Wrote “six hundred million, eight hundred twelve” as 600,000,812",
+          "back": "write-two",
+          "must": true
+        },
+        {
+          "id": "commas",
+          "text": "Put a comma after each group of three, counted from the right",
+          "back": "hear-worked"
+        },
+        {
+          "id": "read-back",
+          "text": "Read all three numbers back with their right names",
+          "back": "write-one"
+        }
+      ],
+      "enough": 4
+    }
+  ]
+}

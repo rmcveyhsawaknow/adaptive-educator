@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "graph-the-bottles",
+  "minutes": 9,
+  "title": "Graph the bottles",
+  "summary": "Work out three numbers from a story, and show them in a bar graph with a scale, a title and a message.",
+  "skills": ["math.operations.multi-step-stories"],
+  "difficulty": -0.3,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "Three classes collect bottles. Each box holds 20 bottles. Class 1 fills 13 boxes, Class 2 fills 9 boxes, and Class 3 fills 16 boxes.\n\nShow the **bottles** of each class on the bar graph. The scale goes up by 20. Bar 1 is Class 1, Bar 2 is Class 2, and Bar 3 is Class 3. Then look closely at the graph.\n\nPut the card with the best title on the chart “Title”. Put the card with a true sentence on the chart “Message”. You can do these things in any order.",
+  "materials": [
+    {
+      "id": "graph",
+      "name": "Bar graph of bottles",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 400,
+        "step": 20
+      }
+    },
+    {
+      "id": "title-chart",
+      "name": "Title",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "t-good",
+      "name": "Bottles that each class collected",
+      "equipment": "card"
+    },
+    {
+      "id": "t-boxes",
+      "name": "Boxes that each class filled",
+      "equipment": "card"
+    },
+    {
+      "id": "t-short",
+      "name": "Three classes",
+      "equipment": "card"
+    },
+    {
+      "id": "says-chart",
+      "name": "Message",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "s-good",
+      "name": "Class 3 has 140 bottles more than Class 2",
+      "equipment": "card"
+    },
+    {
+      "id": "s-half",
+      "name": "Class 2 has half as many bottles as Class 3",
+      "equipment": "card"
+    },
+    {
+      "id": "s-first",
+      "name": "Class 1 has the most bottles",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "graph-stage",
+      "title": "Make the graph",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-one",
+          "instruction": "Set Bar 1 to the bottles of Class 1. It fills 13 boxes of 20.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 260,
+            "max": 260
+          },
+          "hint": "10 × 20 is 200. What is 3 × 20?",
+          "feedback": "Bar 1 shows the bottles, not the boxes. Work out 13 × 20."
+        },
+        {
+          "id": "bar-two",
+          "instruction": "Set Bar 2 to the bottles of Class 2. It fills 9 boxes of 20.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 180,
+            "max": 180
+          },
+          "hint": "9 × 2 tens is how many tens?",
+          "feedback": "Bar 2 shows the bottles, not the boxes. Work out 9 × 20."
+        },
+        {
+          "id": "bar-three",
+          "instruction": "Set Bar 3 to the bottles of Class 3. It fills 16 boxes of 20.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "range",
+            "property": "bar-3",
+            "min": 320,
+            "max": 320
+          },
+          "hint": "10 × 20 is 200. What is 6 × 20?",
+          "feedback": "Bar 3 shows the bottles, not the boxes. Work out 16 × 20."
+        },
+        {
+          "id": "look-graph",
+          "instruction": "Look closely at the bar graph. Do the three bars show the bottles of the story?",
+          "action": "inspect",
+          "target": "graph",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Multiply the boxes of each class by 20.",
+          "feedback": "The graph does not fit the story now. Put the bars right. Then look closely again.",
+          "given": [
+            {
+              "target": "graph",
+              "check": {
+                "type": "range",
+                "property": "bar-1",
+                "min": 260,
+                "max": 260
+              },
+              "feedback": "The graph does not fit the story now. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "graph",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 180,
+                "max": 180
+              },
+              "feedback": "The graph does not fit the story now. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "graph",
+              "check": {
+                "type": "range",
+                "property": "bar-3",
+                "min": 320,
+                "max": 320
+              },
+              "feedback": "The graph does not fit the story now. Put the bars right. Then look closely again."
+            }
+          ],
+          "until": ["graph"],
+          "stays": true
+        },
+        {
+          "id": "put-title",
+          "instruction": "Which title says what the bars count? Put its card on the chart “Title”.",
+          "action": "place",
+          "target": "t-good",
+          "to": "title-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do the numbers 260, 180 and 320 count boxes or bottles?",
+          "feedback": "The bars count bottles, not boxes. A title says what is counted, and for whom.",
+          "find": true
+        },
+        {
+          "id": "put-says",
+          "instruction": "Which sentence is true? Put its card on the chart “Message”.",
+          "action": "place",
+          "target": "s-good",
+          "to": "says-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Work out the difference between Class 3 and Class 2.",
+          "feedback": "Read the bars first: how many bottles does each class have? Then compare.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 9,
+    "passScore": 0.7
+  }
+}
