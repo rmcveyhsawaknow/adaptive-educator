@@ -178,7 +178,7 @@ On the page of one course:
 
 ### 8. Lesson
 
-Route: `lesson`. The scene is on top and the reading panel below it on a phone, side by side on a wide screen. Text does not float over the scene, except for what a study model is doing while it runs ([9](#9-lab)).
+Route: `lesson`. The scene is on top and the reading panel below it on a phone, side by side on a wide screen. Text never floats over the scene.
 
 - The panel works before the scene has loaded, and after it has failed.
 - Two misses bring a different way in: build it, hear it, or see a worked example. More misses bring an easier question with a hint, then a worked example, then a lesson to go back to ([rules](../adaptive/lessons.md)).

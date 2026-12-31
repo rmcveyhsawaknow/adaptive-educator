@@ -41,8 +41,8 @@ A room of this kind is mostly data, and most of the code is shared:
 
 ## Hiding the background
 
-In a lab, and wherever a study model stands, the learner can hide the room (#1694). `src/env/interaction/backdrop.ts` then shows only the things of the station where the learner is, in front of a plain wall. Everything else moves to a layer that the camera leaves out. Nothing is removed, so the room can go on as if it were there.
+In a lab, the learner can hide the room (#1694). `src/env/interaction/backdrop.ts` then shows only the things of the station where the learner is, in front of a plain wall. Everything else moves to a layer that the camera leaves out. Nothing is removed, so the room can go on as if it were there.
 
-- What is no thing of the lab but has to stay, such as a table, sparks or foam, gets `keepWithoutRoom()`.
-- Where a bench or a tool board is one piece with the room, `insteadOfRoom()` marks a plain one that is only there while the room is hidden. The rooms built with `buildShop` have it already.
-- Look at a new room both ways.
+- What is no thing of the lab but has to stay, such as a table, sparks or foam, gets `keepWithoutRoom()`. With the name of a station, it stays only while the learner is there.
+- In rooms built with `buildShop`, that is all that `build` of the bay draws. The floor, the walls and the other bays go.
+- What a step names, such as a hedge, has to stay. Look at a new room both ways.

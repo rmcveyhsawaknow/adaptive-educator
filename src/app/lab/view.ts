@@ -356,12 +356,12 @@ export function createLabView(options: LabViewOptions): LabView {
   const sceneStep = (): SceneStep | null => {
     if (!session || broken || session.result) return null
     const { alarm, step, feedback, guidance: level, progress: how } = session
-    if (alarm) return { title: 'Stop', words: inlineMarkdown(alarm.name) }
+    if (alarm) return { title: 'Stop', isStop: true, words: inlineMarkdown(alarm.name) }
     if (!step) return null
     const alone = level === 'independent'
     return {
       title: alone ? 'Your goal' : `Step ${Math.min(how.done + 1, how.of)} of ${how.of}`,
-      words: inlineMarkdown(alone ? lab.goal : step.instruction),
+      words: inlineMarkdown(alone ? lab.goal.split('\n')[0]! : step.instruction),
       ...(feedback && { said: { kind: feedback.kind, words: inlineMarkdown(feedback.text) } }),
     }
   }

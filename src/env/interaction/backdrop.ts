@@ -6,22 +6,17 @@ import type { World } from './world'
 
 /** The layer that everything is on at first. */
 const USUAL = 0
-/** The ones after the layer of the study models. */
+/** The one after the layer of the study models. */
 const ROOM = 2
-const STAND_IN = 3
 /** Between the light and the dark materials, so that both stand out. */
 const PLAIN = new Color(0xc3d0d3)
 
-/** Marks something that is not a thing of the lab, but belongs to one, such as a table. It stays in the picture. */
-export function keepWithoutRoom<T extends Object3D>(object: T): T {
-  object.userData.keepWithoutRoom = true
-  return object
-}
-
-/** Shown only while the room is hidden, in place of furniture of a station that is one piece with the room. */
-export function insteadOfRoom<T extends Object3D>(object: T, station: string): T {
-  object.userData.insteadOfRoomAt = station
-  object.traverse(({ layers }) => layers.set(STAND_IN))
+/**
+ * Marks something that is not a thing of the lab, but belongs to one, such as a table. It stays in the picture, or only
+ * while the learner is at its station.
+ */
+export function keepWithoutRoom<T extends Object3D>(object: T, station: string | true = true): T {
+  object.userData.keepWithoutRoom = station
   return object
 }
 
@@ -57,10 +52,7 @@ export class Backdrop {
   }
 
   #look() {
-    for (const { layers } of this.#eyes) {
-      layers[this.#isShown ? 'enable' : 'disable'](ROOM)
-      layers[this.#isShown ? 'disable' : 'enable'](STAND_IN)
-    }
+    for (const { layers } of this.#eyes) layers[this.#isShown ? 'enable' : 'disable'](ROOM)
   }
 
   /** Call it for each frame, because a room can build more, and the learner can go to another station. */
@@ -80,14 +72,10 @@ export class Backdrop {
   }
 
   #sort(node: Object3D, stays: boolean) {
-    const { insteadOfRoomAt: station } = node.userData
-    if (station !== undefined) {
-      node.visible = station === this.#world.station
-      return
-    }
+    const { keepWithoutRoom: kept } = node.userData
     const id = this.#ids.get(node)
     if (id !== undefined && this.#world.things.some((thing) => thing.id === id)) stays = this.#isNear(id)
-    else if (node.userData.keepWithoutRoom) stays = true
+    else if (kept !== undefined) stays = kept === true || kept === this.#world.station
     // Lights stay where they are, or everything would go dark.
     if ('isMesh' in node || 'isLine' in node || 'isPoints' in node || 'isSprite' in node) {
       if (stays && node.layers.isEnabled(ROOM)) {

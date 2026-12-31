@@ -9,7 +9,7 @@ import {
   SphereGeometry,
   Vector3,
 } from 'three'
-import { insteadOfRoom } from '../interaction/backdrop'
+import { keepWithoutRoom } from '../interaction/backdrop'
 import type { World } from '../interaction/world'
 import { COLOR, contactShadows, Kit, lightRoom, SIZE, type Vec3 } from '../look'
 import type { ModelSet } from './models'
@@ -149,16 +149,6 @@ export interface ShopPlan {
   tableBay: string
 }
 
-/** The bench top and the tool board of a bay by themselves, for when the room is hidden. */
-function standIn({ bench, board }: Bay): Object3D {
-  const [x, y, z] = bench.at
-  const kit = new Kit().box([bench.width + 0.1, 0.04, bench.depth + 0.1], COLOR.oak, {
-    at: [x, y - 0.022, z],
-  })
-  if (board) kit.box([1.36, 0.92, 0.04], COLOR.pine, { at: [board[0], board[1], board[2] - 0.01] })
-  return kit.build()
-}
-
 export interface Shop {
   scene: Scene
   camera: PerspectiveCamera
@@ -205,11 +195,13 @@ export function buildShop(
   for (const [station, make] of Object.entries(plans)) {
     const x = bayX(station)
     const bay = make()
+    /** The floor and the wall, apart from what stands there, so that they can be hidden. */
+    const shell = new Kit()
     const kit = new Kit()
     if (!outdoors || bay.ground !== undefined)
-      kit.box([BAY_WIDTH, 0.1, 5.4], bay.ground ?? floor, { at: [0, -0.05, 0] })
+      shell.box([BAY_WIDTH, 0.1, 5.4], bay.ground ?? floor, { at: [0, -0.05, 0] })
     if (!outdoors)
-      kit
+      shell
         .box([BAY_WIDTH, SIZE.wallHeight, 0.12], bay.wall ?? ends, {
           at: [0, SIZE.wallHeight / 2, WALL - 0.06],
         })
@@ -221,8 +213,8 @@ export function buildShop(
       kit.box([1.36, 0.92, 0.04], COLOR.pine, { at: [boardX, boardY, boardZ - 0.01] })
     }
     bay.build(kit)
-    const group = new Group().add(kit.build(), contactShadows(bay.shadows))
-    group.add(insteadOfRoom(standIn(bay), station))
+    const furniture = new Group().add(kit.build(), contactShadows(bay.shadows))
+    const group = new Group().add(shell.build(), keepWithoutRoom(furniture, station))
     group.position.x = x
     scene.add(group)
 

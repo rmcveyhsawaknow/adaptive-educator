@@ -11,7 +11,7 @@ import {
   Scene,
 } from 'three'
 import { describe, expect, it } from 'vitest'
-import { Backdrop, insteadOfRoom, keepWithoutRoom } from '../../src/env/interaction/backdrop'
+import { Backdrop, keepWithoutRoom } from '../../src/env/interaction/backdrop'
 import { World } from '../../src/env/interaction/world'
 
 const box = () => new Mesh(new BoxGeometry(), new MeshBasicMaterial())
@@ -35,7 +35,7 @@ function room() {
   // The cup stands on something that is part of the room.
   wall.add(cup)
   const lamp = new PointLight()
-  scene.add(wall, saw, lamp, keepWithoutRoom(table), insteadOfRoom(slab, 'desk'))
+  scene.add(wall, saw, lamp, keepWithoutRoom(table), keepWithoutRoom(slab, 'desk'))
   const camera = new PerspectiveCamera()
   const ray = new Raycaster()
   const backdrop = new Backdrop(scene, world, { cup, saw }, camera, ray)
@@ -50,7 +50,7 @@ function room() {
 describe('hiding the background', () => {
   it('leaves the things of this station, what belongs to them and the light', () => {
     const { backdrop, seen, camera, ray, scene } = room()
-    expect(seen()).toEqual(['wall', 'handle', 'saw', 'table', 'lamp'])
+    expect(seen()).toEqual(['wall', 'handle', 'saw', 'table', 'slab', 'lamp'])
     backdrop.show(false)
     expect(seen()).toEqual(['handle', 'table', 'slab', 'lamp'])
     // What cannot be seen cannot be clicked.
@@ -65,7 +65,7 @@ describe('hiding the background', () => {
     backdrop.update()
     expect(scene.background).not.toBe(background)
     backdrop.show(true)
-    expect(seen()).toEqual(['wall', 'handle', 'saw', 'table', 'lamp'])
+    expect(seen()).toEqual(['wall', 'handle', 'saw', 'table', 'slab', 'lamp'])
     expect([scene.background, scene.fog]).toEqual([background, fog])
   })
 

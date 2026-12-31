@@ -39,6 +39,8 @@ export interface AppContext {
 export interface SceneStep {
   /** Such as "Step 2 of 7". */
   title: string
+  /** The work has stopped for safety. Nothing else counts then. */
+  isStop?: boolean
   words: Child[]
   /** What the lab says about the last try. */
   said?: { kind: Feedback['kind']; words: Child[] }

@@ -82,7 +82,7 @@ export class SceneHost {
   )
   readonly #words = new SceneWords(this.#buttons)
   #background = true
-  /** Hiding the room only helps where there is something to work with or to look at. */
+  /** In a lesson the board of the room shows cards. */
   #canHideRoom = false
   #unfollow = () => {}
   readonly #options: SceneHostOptions
@@ -188,11 +188,10 @@ export class SceneHost {
       await guide.enter(place)
       if (turn !== this.#turn) return
       if (decoration && view.state.flat) return this.#hide()
-      const { world, study } = view.shown ?? {}
+      const world = view.shown?.world
       this.#unfollow =
         world?.subscribe((outcome) => outcome && this.#words.happened(outcome.message)) ?? this.#unfollow
-      this.#words.showsMotion = !!studies
-      this.#canHideRoom = !decoration && (studies?.type === 'lab' || !!study)
+      this.#canHideRoom = studies?.type === 'lab'
       this.#backgroundSwitch.hidden = !!view.state.flat || !this.#canHideRoom
       this.#setBackground(this.#options.choice().background)
       if (studies) await this.#explain(view, studies, turn)

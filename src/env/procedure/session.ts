@@ -74,6 +74,18 @@ const COST = { danger: 0.5, caution: 0.25 }
 /** Doing these before their turn does no harm, and preparing well is good work. */
 const FREE: ReadonlySet<LabAction> = new Set(['inspect', 'pick-up', 'wear', 'measure', 'set', 'switch-off'])
 
+/** A setting that was changed, or a holder that has more or less on it now. */
+interface Touched {
+  target: string
+  property?: string
+}
+const isOf = (step: Step, touched: readonly Touched[]) =>
+  touched.some(
+    ({ target, property }) =>
+      step.target === target &&
+      (property === undefined || ('property' in step.check && step.check.property === property)),
+  )
+
 const round = (seconds: number) => Math.round(seconds * 10) / 10
 
 /** Properties that describe the result of one attempt, and not of work that grows. */
@@ -126,6 +138,9 @@ export class ProcedureSession {
   readonly #ranInto: Hazard[] = []
   /** The setting that was changed last, or the thing on which something was put or taken away. A check is about it. */
   #changedLast: { target: string; property?: string } | undefined
+  /** What was changed last, whichever step it is for, and all that was since the last check. */
+  #touchedLast: Touched[] = []
+  #touched: Touched[] = []
   /** Steps that have to stay as they are, and were right before the deed that is going on. */
   #stayed: Step[] = []
   /** What each thing was on before its last deed. Taking one thing puts another back first, which is a deed too. */
@@ -444,14 +459,40 @@ export class ProcedureSession {
     } else if (isAgain && !this.#changedLast) {
       // The step has just opened again, so this is no new try.
       this.#feedback = { kind: 'miss', text: this.#whatIsWrong(step) }
-    } else {
+    } else if (isAgain || !this.#isAboutLater(open)) {
       const { target, property } = this.#changedLast ?? {}
       const about = open.filter((one) => one.target === target && !this.#isSet(one))
       this.#miss(
         about.find(({ check }) => 'property' in check && check.property === property) ?? about[0] ?? step,
       )
     }
+    this.#touched = []
     this.#changed()
+  }
+
+  /**
+   * The learner worked on a later part and on none of the `open` ones, so the check is about that part. Goals often
+   * name several parts and no order. A right one is no miss, and words about another thing would not help.
+   */
+  #isAboutLater(open: readonly Step[]): boolean {
+    if (open.some((step) => isOf(step, this.#touched) || isOf(step, this.#touchedLast))) return false
+    const later = this.#steps.filter(
+      (step) => isSetting(step) && !this.#counted.has(step.id) && isOf(step, this.#touchedLast),
+    )
+    const first = this.step
+    if (!later.length || !first) return false
+    if (this.#guidance !== 'independent')
+      // The step on the page names the part. It says the same for a right and a wrong one, so nobody can try them out.
+      this.#feedback = { kind: 'order', text: `That comes later. First: ${first.instruction}` }
+    else if (later.some((step) => this.#isSet(step)))
+      this.#feedback = {
+        kind: 'order',
+        text: later.some(({ target }) => target === first.target)
+          ? `That fits. Another setting of the ${this.#nameOf(first.target)} comes first.`
+          : `That fits. Another part comes first: the ${this.#nameOf(first.target)}.`,
+      }
+    else this.#miss(later[0]!)
+    return true
   }
 
   /** Steps that are left and have nothing before them but settings that are right. */
@@ -579,6 +620,14 @@ export class ProcedureSession {
     for (const id of this.#proofs.lapsed) this.#early.delete(id)
     this.#checkLimits()
     const steps = this.#openSteps()
+    const touched = [...new Set([deed.to, deed.target, from])].flatMap((id): Touched[] => {
+      const target = id === undefined ? undefined : this.#checks!.material(id)
+      return target ? [{ target, property: id === deed.target ? deed.property : undefined }] : []
+    })
+    if (this.#steps.some((step) => isSetting(step) && isOf(step, touched))) {
+      this.#touchedLast = touched
+      this.#touched.push(...touched)
+    }
     for (const id of [deed.to, deed.target, from]) {
       const target = id === undefined ? undefined : this.#checks!.material(id)
       if (!target || !steps.some((step) => isSetting(step) && step.target === target)) continue

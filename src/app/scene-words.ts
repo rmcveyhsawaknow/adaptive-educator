@@ -15,8 +15,6 @@ export class SceneWords {
   #message = ''
   #motion: MotionWords | undefined
   #isWanted = false
-  /** What an assessment must not show, because it could give an answer away. */
-  showsMotion = false
   /** What the words cover in the top left corner of the picture. */
   taken: Taken = { width: 0, height: 0, strip: 0 }
 
@@ -43,6 +41,8 @@ export class SceneWords {
   }
 
   tell(step: SceneStep | null): void {
+    // What was said about the danger is over once the learner goes on.
+    if (step?.isStop !== this.#told?.isStop) this.#message = ''
     if (!step || step.title !== this.#told?.title) this.element.scrollTop = 0
     this.#told = step
     this.#draw()
@@ -69,18 +69,24 @@ export class SceneWords {
 
   #draw() {
     const told = this.#told
-    const motion = this.showsMotion ? this.#motion : undefined
-    this.element.hidden = !this.#isWanted || (!told && !motion)
+    const motion = told?.isStop ? undefined : this.#motion
+    this.element.hidden = !this.#isWanted || !told
     this.#step.replaceChildren(...(told ? [el('b', {}, `${told.title}. `), ...nodes(told.words)] : []))
     this.#news.replaceChildren(
       ...(motion
         ? [el('b', {}, motion.title), motion.body ? `. ${motion.body}` : '']
-        : [told ? this.#message : '']),
+        : [told?.isStop || this.#message === text(told?.said?.words) ? '' : this.#message]),
     )
     this.#said.className = `scene-said is-${told?.said?.kind ?? 'none'}`
     this.#said.replaceChildren(...nodes(told?.said?.words ?? []))
   }
 }
+
+/** The words without their marks. */
+const text = (words: SceneStep['words'] = []): string =>
+  nodes(words)
+    .map((node) => (typeof node === 'string' ? node : node.textContent))
+    .join('')
 
 const nodes = (children: SceneStep['words']): (Node | string)[] =>
   children.filter((child): child is Node | string => child instanceof Node || typeof child === 'string')
