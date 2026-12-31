@@ -1,0 +1,236 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-place-for-each-thing",
+  "title": "A place for each thing",
+  "summary": "Keep your things safe at home and at school.",
+  "skills": ["social-studies.economics.safe-and-private"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-goal",
+        "type": "choice",
+        "skills": ["social-studies.economics.set-a-goal"],
+        "prompt": "Why does Bea put coins in her jar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She wants to hide them from the cat.",
+            "feedback": "What costs 6 coins?"
+          },
+          {
+            "id": "b",
+            "text": "She wants to buy a kite with them."
+          },
+          {
+            "id": "c",
+            "text": "She does not like coins.",
+            "feedback": "She likes them a lot."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is her goal?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She saves for her goal.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Where is my hat?",
+      "transcript": "Lou looks for his hat. It is not on the bed. It is not in the hall. The bus comes. Oh no!"
+    },
+    {
+      "id": "places",
+      "type": "image",
+      "title": "Good places",
+      "image": {
+        "src": "media/places.svg",
+        "alt": "Four pictures: a bag on a hook, a case for glasses, a shelf with books, and a lock."
+      },
+      "body": "Give each thing a place. A bag hangs on a hook. Glasses go in a case. A bike needs a lock."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Why does it matter?",
+      "body": "A lost thing makes you sad. It costs money to buy a new one. And maybe there is just one like it: a ring from Grandma."
+    },
+    {
+      "id": "valuable",
+      "type": "text",
+      "title": "Things worth a lot",
+      "body": "Some things are **valuable**. They cost a lot, or you love them a lot. Leave them at home, in a safe place. Or give them to a grown-up to keep."
+    },
+    {
+      "id": "school",
+      "type": "text",
+      "title": "At school",
+      "body": "Put your name in your coat. Hang it on your own hook. Keep lunch money in a pocket that can shut. Is a thing lost? Ask at the lost and found.",
+      "sources": ["marks"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Lou makes a plan",
+      "problem": "How can Lou find his hat each day?",
+      "work": [
+        "He picks one place: the hook by the door.",
+        "He puts the hat there each time.",
+        "He writes his name in it."
+      ],
+      "answer": "Now he finds it at once."
+    },
+    {
+      "id": "try-keep",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ring-place",
+        "type": "choice",
+        "skills": ["social-studies.economics.safe-and-private"],
+        "prompt": "Pam has a ring from Grandma. Where is it safe?",
+        "options": [
+          {
+            "id": "a",
+            "text": "on the slide at school",
+            "feedback": "It can get lost there."
+          },
+          {
+            "id": "b",
+            "text": "in the pocket with a hole",
+            "feedback": "It will fall out."
+          },
+          {
+            "id": "c",
+            "text": "in a small box at home"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where can it not get lost?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A valuable thing stays in a safe place at home.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "coat-place",
+          "type": "choice",
+          "skills": ["social-studies.economics.safe-and-private"],
+          "prompt": "You come to school. Where does your coat go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on your hook"
+            },
+            {
+              "id": "b",
+              "text": "on the floor",
+              "feedback": "Kids will step on it."
+            },
+            {
+              "id": "c",
+              "text": "in the sink",
+              "feedback": "It will get wet."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where can you find it again?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each thing has its place.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "why-name",
+          "type": "choice",
+          "skills": ["social-studies.economics.safe-and-private"],
+          "prompt": "Why is it good to put your name in your hat?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Then the hat is warm.",
+              "feedback": "A name does not make it warm."
+            },
+            {
+              "id": "b",
+              "text": "Then people know whose it is."
+            },
+            {
+              "id": "c",
+              "text": "Then you may leave it in the rain.",
+              "feedback": "It will still get wet."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What if someone finds it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A name helps a lost thing to come back.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-places",
+      "type": "check",
+      "title": "Where does it go?",
+      "item": {
+        "id": "thing-place",
+        "type": "match",
+        "skills": ["social-studies.economics.safe-and-private"],
+        "prompt": "Where is each thing safe?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a bike at school",
+            "right": "at the bike rack, with a lock"
+          },
+          {
+            "id": "b",
+            "left": "your glasses",
+            "right": "in their case"
+          },
+          {
+            "id": "c",
+            "left": "lunch money",
+            "right": "in a pocket that shuts"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Think of a good place for each one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Now they can not get lost or break so soon.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Tell it or keep it?” Some facts need a safe place, too."
+    }
+  ]
+}

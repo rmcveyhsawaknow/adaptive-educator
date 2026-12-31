@@ -5,7 +5,7 @@
   "summary": "Multiply two matrices, and see when it is possible.",
   "skills": ["math.numbers.matrices"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 18,
   "steps": [
     {
       "id": "recall",
@@ -73,6 +73,88 @@
         "5 × 2 + 2 × 0 = 10, and 5 × 1 + 2 × 3 = 11."
       ],
       "answer": "$AB = \\begin{bmatrix} 13 & 0 \\\\ 15 & 6 \\end{bmatrix}$ and $BA = \\begin{bmatrix} 8 & 1 \\\\ 10 & 11 \\end{bmatrix}$. The order matters!"
+    },
+    {
+      "id": "try-whole",
+      "type": "check",
+      "title": "A whole product",
+      "item": {
+        "id": "whole-product",
+        "type": "choice",
+        "skills": ["math.numbers.matrices"],
+        "prompt": "What is $\\begin{bmatrix} 3 & 1 \\\\ -2 & 4 \\end{bmatrix} \\times \\begin{bmatrix} 2 & 0 \\\\ 5 & -1 \\end{bmatrix}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\begin{bmatrix} 6 & 0 \\\\ -10 & -4 \\end{bmatrix}$",
+            "feedback": "You multiplied place by place. Take row times column."
+          },
+          {
+            "id": "b",
+            "text": "$\\begin{bmatrix} 11 & -1 \\\\ 16 & -4 \\end{bmatrix}$"
+          },
+          {
+            "id": "c",
+            "text": "$\\begin{bmatrix} 6 & 2 \\\\ 17 & 1 \\end{bmatrix}$",
+            "feedback": "That is the product in the other order."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Row 1 with column 1: 3 × 2 + 1 × 5.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Row 1 gives 6 + 5 = 11 and 0 − 1 = −1. Row 2 gives −4 + 20 = 16 and 0 − 4 = −4.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "laws",
+      "type": "text",
+      "title": "What still holds",
+      "body": "You may not change the **order**: AB and BA are usually different. But two rules from numbers still hold, when the sizes fit:\n\n- $(AB)C = A(BC)$. You may choose which product to work out first.\n\n- $A(B + C) = AB + AC$, and $(B + C)A = BA + CA$."
+    },
+    {
+      "id": "try-laws",
+      "type": "check",
+      "title": "Which rules hold?",
+      "item": {
+        "id": "matrix-laws",
+        "type": "multi",
+        "skills": ["math.numbers.matrices"],
+        "prompt": "A, B and C are square matrices of the same size. Which rules **always** hold? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$A(B + C) = AB + AC$"
+          },
+          {
+            "id": "b",
+            "text": "$AB = BA$",
+            "feedback": "The worked example shows two different results."
+          },
+          {
+            "id": "c",
+            "text": "$(AB)C = A(BC)$"
+          },
+          {
+            "id": "d",
+            "text": "$(A + B)^2 = A^2 + 2AB + B^2$",
+            "feedback": "You get AB + BA in the middle, and these can differ."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Which rule changes the order of two matrices?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You may choose which product to work out first, and you may multiply out a sum. You may not change the order.",
+        "difficulty": 2.6
+      }
     },
     {
       "id": "try-product",

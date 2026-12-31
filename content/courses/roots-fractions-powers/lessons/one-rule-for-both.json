@@ -5,7 +5,7 @@
   "summary": "Prove the rule for the squares, and use it.",
   "skills": ["math.functions.unit-circle"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 15,
+  "minutes": 19,
   "place": {
     "bay": "desk"
   },
@@ -75,11 +75,11 @@
           },
           {
             "id": "b",
-            "text": "Each point of the unit circle has $x^2 + y^2 = 1$."
+            "text": "This point lies on the circle, so it fits the equation $x^2 + y^2 = 1$."
           },
           {
             "id": "c",
-            "text": "So you may put cos θ in for x and sin θ in for y."
+            "text": "Put cos θ in for x and sin θ in for y."
           },
           {
             "id": "d",
@@ -139,6 +139,54 @@
           }
         ],
         "explanation": "$\\cos^2\\theta = 1 - 0.36 = 0.64$. The point is on the left, so the cosine is −0.8. And −0.6 ÷ (−0.8) = 0.75.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "from-the-tangent",
+      "type": "example",
+      "title": "Start from the tangent",
+      "problem": "$\\tan\\theta = 0.75$, and θ is between 180° and 270°. Find the cosine and the sine.",
+      "work": [
+        "The tangent is sine divided by cosine. So $\\sin\\theta = 0.75\\cos\\theta$.",
+        "Put this into the identity: $\\cos^2\\theta + 0.5625\\cos^2\\theta = 1$, so $1.5625\\cos^2\\theta = 1$.",
+        "$\\cos^2\\theta = 1 \\div 1.5625 = 0.64$. So the cosine is 0.8 or −0.8.",
+        "Between 180° and 270°, the point is on the left. So it is −0.8, and $\\sin\\theta = 0.75 \\cdot (-0.8) = -0.6$."
+      ],
+      "answer": "cos θ = −0.8 and sin θ = −0.6. Test: 0.64 + 0.36 = 1.",
+      "sources": ["im-a2-6-5"]
+    },
+    {
+      "id": "try-from-tangent",
+      "type": "check",
+      "title": "From the tangent to the cosine",
+      "item": {
+        "id": "cos-from-tan",
+        "type": "numeric",
+        "skills": ["math.functions.unit-circle"],
+        "prompt": "$\\tan\\theta = -\\frac{4}{3}$, and θ is between 90° and 180°. What is cos θ?",
+        "answer": -0.6,
+        "mistakes": [
+          {
+            "answer": 0.6,
+            "feedback": "Between 90° and 180°, the point is on the left. So the cosine is negative."
+          },
+          {
+            "answer": 0.8,
+            "feedback": "That is the sine."
+          },
+          {
+            "answer": -0.8,
+            "feedback": "Test it: the sine would be $-\\frac{4}{3}$ times this, and that is more than 1."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Write $\\sin\\theta = -\\frac{4}{3}\\cos\\theta$, and put it into the identity.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\cos^2\\theta \\cdot (1 + \\frac{16}{9}) = 1$, so $\\cos^2\\theta = \\frac{9}{25}$. The point is on the left, so it is −0.6.",
         "difficulty": 2.3
       }
     },

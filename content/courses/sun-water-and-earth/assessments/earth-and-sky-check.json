@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "earth-and-sky-check",
-  "minutes": 26,
+  "minutes": 30,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions and two tasks about plants, food, stars, water and the people who protect it.",
+  "summary": "Twenty-five questions and three tasks about plants, food, stars, water and the people who protect it.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -342,6 +342,38 @@
       "explanation": "Plants can’t store energy without light. So plant eaters go hungry, and then those that eat them.",
       "difficulty": 0.5,
       "sources": ["doe-food"]
+    },
+    {
+      "id": "check-calf",
+      "type": "choice",
+      "skills": ["science.life.food-energy"],
+      "prompt": "A calf drinks only milk from its mother. It runs around, and each week it gets bigger. Where does the energy for this come from?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It runs with energy from the milk. It needs no energy to grow.",
+          "feedback": "A body uses energy to build new parts, too."
+        },
+        {
+          "id": "b",
+          "text": "It gets the energy for both straight from the sun, when the light warms its fur.",
+          "feedback": "The sun warms its fur. But can an animal catch light for its energy, as a plant does?"
+        },
+        {
+          "id": "c",
+          "text": "It gets the energy for both from the milk. The cow ate grass, and the grass caught sunlight."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Go back step by step: what did the cow eat?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The grass caught the light of the sun. The cow ate the grass and made milk. The calf uses the energy of the milk to move and to grow.",
+      "sources": ["doe-food"],
+      "difficulty": 0
     },
     {
       "id": "check-flash",
@@ -829,6 +861,191 @@
       "explanation": "Most of the ice is far away from people, such as in Antarctica. Rivers, lakes and wells are close.",
       "difficulty": 0.5,
       "sources": ["usgs-where"]
+    },
+    {
+      "id": "check-water-graphs",
+      "type": "task",
+      "skills": ["science.earth.where-water-is"],
+      "prompt": "Show in two graphs where the water of the Earth is.",
+      "explanation": "Only 3 of 100 cups are fresh. Of the fresh water, more than two thirds are ice. So lakes and rivers are a very small part.",
+      "difficulty": 0.2,
+      "points": 1,
+      "goal": "Two bar graphs show the water of the Earth. Each one has 100 cups in all.\n\n- **All water**: bar 1 is salty water, and bar 2 is fresh water. 97 of the 100 cups are salty.\n- **Fresh water**: bar 1 is ice and snow, 69 cups. Bar 2 is water in the ground, 30 cups. Bar 3 is all the rest.\n\nFind the numbers that are missing, and set all five bars. Look closely at each graph when it is right.",
+      "materials": [
+        {
+          "id": "t-all",
+          "name": "All water",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 2,
+            "most": 100,
+            "step": 1
+          }
+        },
+        {
+          "id": "t-fresh",
+          "name": "Fresh water",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 3,
+            "most": 100,
+            "step": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-water-stage",
+          "title": "Make the graphs",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-salty",
+              "instruction": "In the graph All water, set bar 1 to the salty water.",
+              "action": "set",
+              "target": "t-all",
+              "check": {
+                "type": "range",
+                "property": "bar-1",
+                "min": 97,
+                "max": 97
+              },
+              "feedback": "97 of the 100 cups are salty."
+            },
+            {
+              "id": "t-freshwater",
+              "instruction": "In the graph All water, set bar 2 to the fresh water.",
+              "action": "set",
+              "target": "t-all",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "All 100 cups are either salty or fresh. 97 are salty."
+            },
+            {
+              "id": "t-look-all",
+              "instruction": "Look closely at the graph All water when it is right.",
+              "action": "inspect",
+              "target": "t-all",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Both bars have to fit the numbers when you look.",
+              "given": [
+                {
+                  "target": "t-all",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-1",
+                    "min": 97,
+                    "max": 97
+                  },
+                  "feedback": "Both bars have to fit the numbers when you look."
+                },
+                {
+                  "target": "t-all",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-2",
+                    "min": 3,
+                    "max": 3
+                  },
+                  "feedback": "Both bars have to fit the numbers when you look."
+                }
+              ],
+              "until": ["t-all"],
+              "stays": true
+            },
+            {
+              "id": "t-ice",
+              "instruction": "In the graph Fresh water, set bar 1 to the ice and snow.",
+              "action": "set",
+              "target": "t-fresh",
+              "check": {
+                "type": "range",
+                "property": "bar-1",
+                "min": 69,
+                "max": 69
+              },
+              "feedback": "69 of the 100 cups of fresh water are ice and snow."
+            },
+            {
+              "id": "t-ground",
+              "instruction": "In the graph Fresh water, set bar 2 to the water in the ground.",
+              "action": "set",
+              "target": "t-fresh",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 30,
+                "max": 30
+              },
+              "feedback": "30 of the 100 cups of fresh water are in the ground."
+            },
+            {
+              "id": "t-rest",
+              "instruction": "In the graph Fresh water, set bar 3 to all the rest.",
+              "action": "set",
+              "target": "t-fresh",
+              "check": {
+                "type": "range",
+                "property": "bar-3",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "The three bars make 100 cups together. 69 and 30 are taken."
+            },
+            {
+              "id": "t-look-fresh",
+              "instruction": "Look closely at the graph Fresh water when it is right.",
+              "action": "inspect",
+              "target": "t-fresh",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All three bars have to fit the numbers when you look.",
+              "given": [
+                {
+                  "target": "t-fresh",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-1",
+                    "min": 69,
+                    "max": 69
+                  },
+                  "feedback": "All three bars have to fit the numbers when you look."
+                },
+                {
+                  "target": "t-fresh",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-2",
+                    "min": 30,
+                    "max": 30
+                  },
+                  "feedback": "All three bars have to fit the numbers when you look."
+                },
+                {
+                  "target": "t-fresh",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-3",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "All three bars have to fit the numbers when you look."
+                }
+              ],
+              "until": ["t-fresh"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-source",

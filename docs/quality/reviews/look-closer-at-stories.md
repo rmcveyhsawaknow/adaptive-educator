@@ -1,7 +1,7 @@
 # Review of A closer look at stories
 
 - Verdict: passed
-- Fingerprint: 65f0f038d32042b5
+- Fingerprint: d2ac21fb4c0df4f8
 - Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@ The first version let the lab end while a wrong line was still marked. That is f
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. Three closing marks in a sample answer. The lesson was played in 3D and in flat view with the keyboard on a desktop.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: the lesson “Part by part”, and questions on two stories with one hero, on plays, poems and tellers. Taught, practiced by every learner and tested: RL.5.1, RL.3.2, RL.5.2, RL.4.4, RL.3.5, RL.4.5, RL.3.6, RL.4.6, RL.3.9. The review asked for wrong options that are as long as the right one. Every new and changed step was read and answered, and new sources and pictures were opened. The changed lessons and the test were played in flat view with the keyboard on a desktop, the new lessons in 3D, too. Can wait: one reply on the poem “The Tooth” says “both” of three stanzas.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. One reply in “Part by part” speaks of all three stanzas, as the option does. One in “Say it and prove it” names the two words that differ from the story as two, not one. Both lessons were played in 3D and in flat view with the keyboard on a desktop. Each changed line was compared with the question, story or text that it belongs to.
+- 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: the lesson “Old tales with a lesson”, questions that a reader asks about a story, words that a picture follows, and a first test, so that the last test is shorter. The tales were compared with Stickney’s Aesop and with Bulfinch, and they fit. They are told in our own words. The five sentences on Midas have one right order. The review had no points. The lessons and the tests were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "draw-and-say-why",
-  "minutes": 16,
+  "minutes": 25,
   "title": "Draw it and say why",
-  "summary": "Nine tasks: draw two graphs, write rules and find the reasons.",
+  "summary": "Fourteen tasks: draw five graphs, write rules and find the reasons.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -232,6 +232,72 @@
       ],
       "explanation": "The new output splits into the old one times $3^2$. When you divide, only 9 is left, whatever x is.",
       "difficulty": 2.2
+    },
+    {
+      "id": "write-geo-steps",
+      "type": "multi",
+      "skills": ["math.functions.sequences"],
+      "prompt": "On day 1, 6 people know a rumor. Each day, 3 times as many people know it as the day before. Write the step-by-step rule for day n: pick the start **and** the step.",
+      "options": [
+        {
+          "id": "a",
+          "text": "r(1) = 6"
+        },
+        {
+          "id": "b",
+          "text": "$r(n) = r(n - 1) + 3$",
+          "feedback": "It is 3 times as many, not 3 more."
+        },
+        {
+          "id": "c",
+          "text": "r(1) = 18",
+          "feedback": "That is day 2."
+        },
+        {
+          "id": "d",
+          "text": "$r(n) = 3 \\cdot r(n - 1)$"
+        }
+      ],
+      "answers": ["a", "d"],
+      "hints": [
+        {
+          "text": "What is there first? What does each day do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Day 1 has 6 people. Each next day has 3 times the number of the day before.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "write-line-once",
+      "type": "choice",
+      "skills": ["math.functions.sequences"],
+      "prompt": "A sequence has h(1) = 12, and $h(n) = h(n - 1) + 5$. Which rule gives h(n) at once?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$h(n) = 12 + 5(n - 1)$"
+        },
+        {
+          "id": "b",
+          "text": "$h(n) = 12 \\cdot 5^{n - 1}$",
+          "feedback": "Each step adds 5. It does not multiply by 5."
+        },
+        {
+          "id": "c",
+          "text": "$h(n) = 5 + 12(n - 1)$",
+          "feedback": "For n = 1 this gives 5. It must give 12."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Test n = 1 and n = 2.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "h(1) = 12 and h(2) = 17. The 5 is added n − 1 times.",
+      "difficulty": 2.0
     },
     {
       "id": "make-corner",
@@ -550,6 +616,598 @@
                 }
               ],
               "until": ["sheet-two"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "make-steps",
+      "type": "task",
+      "skills": ["math.functions.pieces"],
+      "prompt": "Draw a step graph.",
+      "explanation": "The first piece goes from (0, 6) to (2, 6), and the second from (2, 12) to (4, 12). The left ends are open and the right ends are full: at exactly 2 hours, you still pay \\$6.",
+      "difficulty": 2.2,
+      "points": 1,
+      "goal": "A boat costs \\$6 for each 2 hours that you **start**. Hours go across, and dollars go up. Draw the first two level pieces on the graph by their ends: A and B are the left and the right end of the first piece, and C and D those of the second. Look closely at the graph when it is right. Then bring one card to the chart “Left ends” and one to the chart “Right ends”.",
+      "materials": [
+        {
+          "id": "boat",
+          "name": "Graph of the boat",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 8,
+            "y-from": 0,
+            "y-to": 20,
+            "points": 4,
+            "start-x1": 5,
+            "start-y1": 3,
+            "start-x2": 6,
+            "start-y2": 3,
+            "start-x3": 7,
+            "start-y3": 3,
+            "start-x4": 8,
+            "start-y4": 3
+          }
+        },
+        {
+          "id": "t-left-ends",
+          "name": "Chart “Left ends”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-right-ends",
+          "name": "Chart “Right ends”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-open",
+          "name": "Card: open dots",
+          "equipment": "card"
+        },
+        {
+          "id": "t-full",
+          "name": "Card: full dots",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "make-steps-stage",
+          "title": "Draw the steps",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-boat-a-x",
+              "instruction": "Point A is the left end of the first level piece. The piece begins at 0 hours. Move point A across to it.",
+              "action": "set",
+              "target": "boat",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 0
+              },
+              "feedback": "Point A is the left end of the first level piece. The piece begins at 0 hours."
+            },
+            {
+              "id": "t-boat-a-y",
+              "instruction": "Move point A to the price of this piece.",
+              "action": "set",
+              "target": "boat",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 6
+              },
+              "feedback": "Each 2 hours that you start cost \\$6. The first piece belongs to one start."
+            },
+            {
+              "id": "t-boat-b-x",
+              "instruction": "Point B is the right end of the first piece. The piece ends at 2 hours. Move point B across to it.",
+              "action": "set",
+              "target": "boat",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 2
+              },
+              "feedback": "Point B is the right end of the first piece. The piece ends at 2 hours."
+            },
+            {
+              "id": "t-boat-b-y",
+              "instruction": "Move point B to the price of this piece.",
+              "action": "set",
+              "target": "boat",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 6
+              },
+              "feedback": "Each 2 hours that you start cost \\$6. The first piece belongs to one start."
+            },
+            {
+              "id": "t-boat-c-x",
+              "instruction": "Point C is the left end of the second piece. It begins at 2 hours. Move point C across to it.",
+              "action": "set",
+              "target": "boat",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 2
+              },
+              "feedback": "Point C is the left end of the second piece. It begins at 2 hours."
+            },
+            {
+              "id": "t-boat-c-y",
+              "instruction": "Move point C to the price of this piece.",
+              "action": "set",
+              "target": "boat",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 12
+              },
+              "feedback": "Each 2 hours that you start cost \\$6. The second piece belongs to two starts."
+            },
+            {
+              "id": "t-boat-d-x",
+              "instruction": "Point D is the right end of the second piece. It ends at 4 hours. Move point D across to it.",
+              "action": "set",
+              "target": "boat",
+              "check": {
+                "type": "equals",
+                "property": "x4",
+                "value": 4
+              },
+              "feedback": "Point D is the right end of the second piece. It ends at 4 hours."
+            },
+            {
+              "id": "t-boat-d-y",
+              "instruction": "Move point D to the price of this piece.",
+              "action": "set",
+              "target": "boat",
+              "check": {
+                "type": "equals",
+                "property": "y4",
+                "value": 12
+              },
+              "feedback": "Each 2 hours that you start cost \\$6. The second piece belongs to two starts."
+            },
+            {
+              "id": "t-boat-look",
+              "instruction": "Look closely at the graph. It is level from A to B. Then it jumps to C, and it is level again to D.",
+              "action": "inspect",
+              "target": "boat",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Look when A, B, C and D are at their places.",
+              "given": [
+                {
+                  "target": "boat",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "boat",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "boat",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "boat",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "boat",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "boat",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 12,
+                    "max": 12
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "boat",
+                  "check": {
+                    "type": "range",
+                    "property": "x4",
+                    "min": 4,
+                    "max": 4
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "boat",
+                  "check": {
+                    "type": "range",
+                    "property": "y4",
+                    "min": 12,
+                    "max": 12
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                }
+              ],
+              "until": ["boat"],
+              "stays": true
+            },
+            {
+              "id": "t-ends-left",
+              "instruction": "Bring the card for the left ends to the chart “Left ends”.",
+              "action": "place",
+              "target": "t-open",
+              "to": "t-left-ends",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "At exactly 2 hours, only the first 2 hours have started. So the lower price counts."
+            },
+            {
+              "id": "t-ends-right",
+              "instruction": "Bring the card for the right ends to the chart “Right ends”.",
+              "action": "place",
+              "target": "t-full",
+              "to": "t-right-ends",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "At exactly 2 hours, only the first 2 hours have started. So the lower price counts."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "make-cube-root",
+      "type": "task",
+      "skills": ["math.functions.pieces"],
+      "prompt": "Draw a cube root graph.",
+      "explanation": "The cube roots are −2, 0 and 2. Add 1: the heights are −1, 1 and 3. The graph goes on to the left of 0.",
+      "difficulty": 2.2,
+      "points": 1,
+      "goal": "On the graph, draw the cube root of x, moved up by 1. Point A stands at −8 across, B at 0 and C at 8. Leave them there, and move each one to the height that the rule gives. Look closely at the graph when it is right.",
+      "materials": [
+        {
+          "id": "cube-board",
+          "name": "Graph of the cube root",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -10,
+            "x-to": 10,
+            "y-from": -4,
+            "y-to": 6,
+            "points": 3,
+            "start-x1": -8,
+            "start-y1": 4,
+            "start-x2": 0,
+            "start-y2": 4,
+            "start-x3": 8,
+            "start-y3": -2
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "make-cube-root-stage",
+          "title": "Draw the graph",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-make-cube-root-a-y",
+              "instruction": "Move point A to its height.",
+              "action": "set",
+              "target": "cube-board",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": -1
+              },
+              "feedback": "The cube root of −8 is −2. Then add 1."
+            },
+            {
+              "id": "t-make-cube-root-b-y",
+              "instruction": "Move point B to its height.",
+              "action": "set",
+              "target": "cube-board",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 1
+              },
+              "feedback": "The cube root of 0 is 0. Then add 1."
+            },
+            {
+              "id": "t-make-cube-root-c-y",
+              "instruction": "Move point C to its height.",
+              "action": "set",
+              "target": "cube-board",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 3
+              },
+              "feedback": "The cube root of 8 is 2. Then add 1."
+            },
+            {
+              "id": "t-make-cube-root-look",
+              "instruction": "Look closely at the graph when it is right.",
+              "action": "inspect",
+              "target": "cube-board",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All points have to be right when you look.",
+              "given": [
+                {
+                  "target": "cube-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": -8,
+                    "max": -8
+                  },
+                  "feedback": "All points have to be right when you look."
+                },
+                {
+                  "target": "cube-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": -1,
+                    "max": -1
+                  },
+                  "feedback": "All points have to be right when you look."
+                },
+                {
+                  "target": "cube-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "All points have to be right when you look."
+                },
+                {
+                  "target": "cube-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "All points have to be right when you look."
+                },
+                {
+                  "target": "cube-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 8,
+                    "max": 8
+                  },
+                  "feedback": "All points have to be right when you look."
+                },
+                {
+                  "target": "cube-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 3,
+                    "max": 3
+                  },
+                  "feedback": "All points have to be right when you look."
+                }
+              ],
+              "until": ["cube-board"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "make-two-rules",
+      "type": "task",
+      "skills": ["math.functions.pieces"],
+      "prompt": "Draw a graph with two rules.",
+      "explanation": "The two pieces meet at (2, 4). At −1 the first rule gives −2, and at 5 the second one gives 1.",
+      "difficulty": 2.2,
+      "points": 1,
+      "goal": "A function has two rules: $f(x) = 2x$ for x up to 2, and $f(x) = 6 - x$ for x greater than 2. Move point A to the place where the rule changes. Point B stands at −1 across, and point C stands at 5 across. Leave B and C there, and move both to the height that the right rule gives. Look closely at the graph when it is right.",
+      "materials": [
+        {
+          "id": "two-board",
+          "name": "Graph with two rules",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -3,
+            "x-to": 8,
+            "y-from": -5,
+            "y-to": 6,
+            "points": 3,
+            "start-x1": 0,
+            "start-y1": 5,
+            "start-x2": -1,
+            "start-y2": 3,
+            "start-x3": 5,
+            "start-y3": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "make-two-rules-stage",
+          "title": "Draw the graph",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-make-two-rules-a-x",
+              "instruction": "Move point A across to its place.",
+              "action": "set",
+              "target": "two-board",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 2
+              },
+              "feedback": "The rule changes at x = 2. There, both rules give 4."
+            },
+            {
+              "id": "t-make-two-rules-a-y",
+              "instruction": "Move point A to its height.",
+              "action": "set",
+              "target": "two-board",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 4
+              },
+              "feedback": "The rule changes at x = 2. There, both rules give 4."
+            },
+            {
+              "id": "t-make-two-rules-b-y",
+              "instruction": "Move point B to its height.",
+              "action": "set",
+              "target": "two-board",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": -2
+              },
+              "feedback": "−1 is below 2. So use 2x."
+            },
+            {
+              "id": "t-make-two-rules-c-y",
+              "instruction": "Move point C to its height.",
+              "action": "set",
+              "target": "two-board",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 1
+              },
+              "feedback": "5 is above 2. So use 6 − x."
+            },
+            {
+              "id": "t-make-two-rules-look",
+              "instruction": "Look closely at the graph when it is right.",
+              "action": "inspect",
+              "target": "two-board",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All points have to be right when you look.",
+              "given": [
+                {
+                  "target": "two-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "All points have to be right when you look."
+                },
+                {
+                  "target": "two-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 4,
+                    "max": 4
+                  },
+                  "feedback": "All points have to be right when you look."
+                },
+                {
+                  "target": "two-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": -1,
+                    "max": -1
+                  },
+                  "feedback": "All points have to be right when you look."
+                },
+                {
+                  "target": "two-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": -2,
+                    "max": -2
+                  },
+                  "feedback": "All points have to be right when you look."
+                },
+                {
+                  "target": "two-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 5,
+                    "max": 5
+                  },
+                  "feedback": "All points have to be right when you look."
+                },
+                {
+                  "target": "two-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "All points have to be right when you look."
+                }
+              ],
+              "until": ["two-board"],
               "stays": true
             }
           ]

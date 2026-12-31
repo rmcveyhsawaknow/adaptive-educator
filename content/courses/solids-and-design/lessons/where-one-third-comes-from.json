@@ -5,7 +5,7 @@
   "summary": "Show why a pyramid and a cone hold one third.",
   "skills": ["math.geometry.why-volumes"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -60,6 +60,79 @@
       "body": "So this pyramid has one third of the cube. What about a pyramid with another base or height, or a cone? Compare two of them with the same base area and the same height. At half the height, each cut is half as wide in both directions. So its area is one fourth of the base, in both. It works like this at each height. By Cavalieri, both have the same volume."
     },
     {
+      "id": "try-third",
+      "type": "check",
+      "title": "Build the reason",
+      "item": {
+        "id": "third-steps",
+        "type": "order",
+        "skills": ["math.geometry.why-volumes"],
+        "prompt": "A cone has the base area G and the height h. Put the steps in order. They show that its volume is one third of G · h.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "A cube comes apart into three equal pyramids. So such a pyramid has one third of base times height."
+          },
+          {
+            "id": "b",
+            "text": "Stretch this pyramid until it has the height h and the base area G. It still has one third of base times height."
+          },
+          {
+            "id": "c",
+            "text": "At each height, a level cut through this pyramid and one through the cone have the same area."
+          },
+          {
+            "id": "d",
+            "text": "By Cavalieri, the cone has the same volume as this pyramid: one third of G · h."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Start with the solid that you can take apart.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the cube shows the one third directly. The stretch and Cavalieri’s principle carry it over to all pyramids and cones.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-cuts",
+      "type": "check",
+      "title": "Halfway up",
+      "item": {
+        "id": "half-cut",
+        "type": "choice",
+        "skills": ["math.geometry.why-volumes"],
+        "prompt": "A cone and a pyramid both have the base area 36 and the height 10. Why are the level cuts at half the height equally large?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both shapes are round, so both cuts are circles.",
+            "feedback": "The pyramid is not round."
+          },
+          {
+            "id": "b",
+            "text": "Both cuts are half as long and half as wide."
+          },
+          {
+            "id": "c",
+            "text": "Both cuts have half of the base area.",
+            "feedback": "Half as long and half as wide makes one fourth."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How do the length and the width of the cut compare with the base?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4}$. So both cuts have the area 9. It works like this at each height.",
+        "difficulty": 2.0
+      }
+    },
+    {
       "id": "formula",
       "type": "example",
       "title": "One third of base times height",
@@ -69,6 +142,36 @@
         "One third of base times height: $\\frac{1}{3} \\cdot  9\\pi  \\cdot  10$."
       ],
       "answer": "30π, or about 94.2. The formula is $V = \\frac{1}{3}\\pi r^2h$."
+    },
+    {
+      "id": "try-pyramid",
+      "type": "check",
+      "title": "A pyramid",
+      "item": {
+        "id": "pyramid-rectangle",
+        "type": "numeric",
+        "skills": ["math.geometry.why-volumes"],
+        "prompt": "A pyramid is 7 high. Its base is a rectangle, 9 long and 4 wide. What is its volume?",
+        "answer": 84,
+        "mistakes": [
+          {
+            "answer": 252,
+            "feedback": "That is a box. Take one third."
+          },
+          {
+            "answer": 126,
+            "feedback": "Take one third, not one half."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First find the area of the base.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The base has the area 36. $\\frac{1}{3} \\cdot 36 \\cdot 7 = 84$.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "half",

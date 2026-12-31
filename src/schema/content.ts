@@ -72,7 +72,10 @@ export const modalitySchema = z.enum(['read', 'watch', 'listen', 'interact', 'ha
 /** The own standards of one state, such as "state.tx.math". */
 const stateFramework = z
   .string()
-  .regex(/^state\.[a-z]{2}\.(math|ela|science|social-studies|computing|personal-finance)$/, 'Write it like "state.tx.math"')
+  .regex(
+    /^state\.[a-z]{2}\.(math|ela|science|social-studies|computing|personal-finance)$/,
+    'Write it like "state.tx.math"',
+  )
 
 export const standardSchema = z.strictObject({
   framework: z
@@ -182,6 +185,12 @@ const materialSchema = z.strictObject({
     .optional()
     .describe(
       'What each piece measures, such as its length. docs/environments/ says which values each kind has',
+    ),
+  names: z
+    .record(id, label)
+    .optional()
+    .describe(
+      'What the settings of a simulation board are called, such as "deer that die on the road". Only for the equipment "simulation-board", see docs/environments/labs.md',
     ),
   only: z
     .boolean()

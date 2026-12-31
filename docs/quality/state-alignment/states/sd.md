@@ -6,27 +6,27 @@ Department of education: [South Dakota Department of Education](https://doe.sd.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                 | With all courses                      |
 | ---------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2    | 69 + 14 of 92, and 9 with a helper    | 69 + 14 of 92, and 9 with a helper    |
-| Math             | 3-5    | 113 + 19 of 132                       | 113 + 19 of 132                       |
+| Math             | 3-5    | 109 + 15 of 132                       | 109 + 15 of 132                       |
 | Math             | 6-8    | 116 + 11 of 129                       | 116 + 11 of 129                       |
-| Math             | 9-12   | 101 + 82 of 227, and 3 with a helper  | 101 + 82 of 227, and 3 with a helper  |
-| English          | K-2    | 55 + 67 of 305, and 39 with a helper  | 55 + 67 of 305, and 39 with a helper  |
-| English          | 3-5    | 62 + 39 of 309, and 28 with a helper  | 62 + 39 of 309, and 28 with a helper  |
+| Math             | 9-12   | 148 + 39 of 227, and 3 with a helper  | 148 + 39 of 227, and 3 with a helper  |
+| English          | K-2    | 79 + 43 of 305, and 58 with a helper  | 79 + 43 of 305, and 58 with a helper  |
+| English          | 3-5    | 62 + 44 of 309, and 28 with a helper  | 62 + 44 of 309, and 28 with a helper  |
 | English          | 6-8    | 118 + 73 of 369, and 39 with a helper | 118 + 73 of 369, and 39 with a helper |
 | English          | 9-12   | 51 + 116 of 280                       | 51 + 116 of 280                       |
 | Science          | K-2    | 18 + 9 of 33, and 5 with a helper     | 18 + 9 of 33, and 5 with a helper     |
-| Science          | 3-5    | 37 + 7 of 45, and 1 with a helper     | 37 + 7 of 45, and 1 with a helper     |
-| Science          | 6-8    | 28 + 29 of 57                         | 28 + 29 of 57                         |
+| Science          | 3-5    | 40 + 4 of 45, and 1 with a helper     | 40 + 4 of 45, and 1 with a helper     |
+| Science          | 6-8    | 48 + 9 of 57                          | 48 + 9 of 57                          |
 | Science          | 9-12   | 31 + 35 of 69                         | 31 + 35 of 69                         |
 | Social studies   | K-2    | 2 + 26 of 183                         | 2 + 26 of 183                         |
 | Social studies   | 3-5    | 1 + 44 of 229                         | 1 + 44 of 229                         |
-| Social studies   | 6-8    | 2 + 65 of 304                         | 2 + 65 of 304                         |
-| Social studies   | 9-12   | 2 + 148 of 653                        | 2 + 148 of 653                        |
-| Computing        | K-2    | 1 + 6 of 11                           | 1 + 6 of 11                           |
+| Social studies   | 6-8    | 4 + 64 of 304                         | 4 + 64 of 304                         |
+| Social studies   | 9-12   | 3 + 147 of 653                        | 3 + 147 of 653                        |
+| Computing        | K-2    | 1 + 6 of 11                           | 2 + 9 of 11                           |
 | Computing        | 3-5    | 6 + 13 of 19                          | 6 + 13 of 19                          |
 | Computing        | 6-8    | 10 + 9 of 23                          | 10 + 9 of 23                          |
 | Personal finance | 9-12   | 0 + 3 of 11                           | 0 + 3 of 11                           |

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-your-fractions",
-  "minutes": 19,
+  "minutes": 30,
   "title": "Show your fractions",
-  "summary": "Eighteen questions on parts, number lines, equal amounts, rulers and line plots.",
+  "summary": "Twenty-three questions and two tasks on parts, number lines, equal amounts, rulers and line plots.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -187,6 +187,127 @@
       ]
     },
     {
+      "id": "check-cut-place",
+      "type": "choice",
+      "skills": ["math.fractions.unit-fractions"],
+      "prompt": "A rectangle is **10 squares** wide. You want **2 equal parts** and cut it once, from top to bottom. After how many squares do you cut, and what part of the area is one part?",
+      "options": [
+        {
+          "id": "a",
+          "text": "after 2 squares, $\\frac{1}{2}$",
+          "feedback": "Then one part is 2 squares wide, and the other one 8."
+        },
+        {
+          "id": "b",
+          "text": "after 5 squares, $\\frac{1}{2}$"
+        },
+        {
+          "id": "c",
+          "text": "after 5 squares, $\\frac{1}{5}$",
+          "feedback": "The place is right. But how many parts are there?"
+        }
+      ],
+      "answer": "b",
+      "explanation": "10 ÷ 2 = 5. There are 2 equal parts, so each one is $\\frac{1}{2}$ of the area.",
+      "difficulty": -0.9
+    },
+    {
+      "id": "check-cut-thirds",
+      "type": "task",
+      "skills": ["math.fractions.unit-fractions"],
+      "prompt": "Cut a rectangle into equal parts.",
+      "explanation": "Each part is 3 squares wide: 9 ÷ 3 = 3. So the cuts are after 3 and after 6 squares.",
+      "difficulty": -0.9,
+      "points": 1,
+      "goal": "The rectangle is **9 squares** wide. Cut it into **3 equal parts** with two straight cuts from top to bottom. The first cut goes from A to B, and the second one from C to D. Points A and C stay on the bottom edge, and B and D stay on the top edge.",
+      "materials": [
+        {
+          "id": "t-sheet",
+          "name": "Rectangle",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 9,
+            "y-from": 0,
+            "y-to": 5,
+            "points": 4,
+            "join": 4,
+            "start-x1": 0,
+            "start-y1": 0,
+            "start-x2": 0,
+            "start-y2": 5,
+            "join-2": 4,
+            "start-x3": 9,
+            "start-y3": 0,
+            "start-x4": 9,
+            "start-y4": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-cuts",
+          "title": "Make the cuts",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-a",
+              "instruction": "Set point A for the first cut.",
+              "action": "set",
+              "target": "t-sheet",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "9 ÷ 3 = 3. The first cut is after 3 squares."
+            },
+            {
+              "id": "t-b",
+              "instruction": "Set point B for the first cut.",
+              "action": "set",
+              "target": "t-sheet",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "The first cut is straight, so B is right above A."
+            },
+            {
+              "id": "t-c",
+              "instruction": "Set point C for the second cut.",
+              "action": "set",
+              "target": "t-sheet",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "The second part ends after 6 squares."
+            },
+            {
+              "id": "t-d",
+              "instruction": "Set point D for the second cut.",
+              "action": "set",
+              "target": "t-sheet",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "The second cut is straight, so D is right above C."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
       "id": "read-eighths",
       "type": "numeric",
       "skills": ["math.fractions.number-line"],
@@ -284,6 +405,109 @@
       ],
       "explanation": "$\\frac{3}{3}$ is 1, and $\\frac{6}{3}$ is 2. So $\\frac{5}{3}$ lies between 1 and 2.",
       "difficulty": -0.8
+    },
+    {
+      "id": "check-divide-line",
+      "type": "task",
+      "skills": ["math.fractions.number-line"],
+      "prompt": "Divide a line into equal parts.",
+      "explanation": "8 squares in 4 equal parts are 2 squares each, so the marks are at 2, 4 and 6. One sixth is one step after 0.",
+      "difficulty": -0.9,
+      "points": 1,
+      "goal": "On the sheet, the space from 0 to 1 is **8 squares** long. So square 8 is the number 1. Divide it into **fourths**: put point A on the mark for 1/4, B on the mark for 2/4, and C on the mark for 3/4. The points stay on the line at the bottom. Then set the number line “Sixths” to 1/6.",
+      "materials": [
+        {
+          "id": "t-line",
+          "name": "Line from 0 to 1",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 8,
+            "y-from": 0,
+            "y-to": 3,
+            "points": 3,
+            "start-x1": 0,
+            "start-y1": 0,
+            "start-x2": 0,
+            "start-y2": 0,
+            "start-x3": 0,
+            "start-y3": 0
+          }
+        },
+        {
+          "id": "t-sixths",
+          "name": "Number line “Sixths”",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 1,
+            "parts": 6,
+            "start": 0
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-marks",
+          "title": "Divide and find",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-p1",
+              "instruction": "Put point A on the mark for 1/4.",
+              "action": "set",
+              "target": "t-line",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "8 ÷ 4 = 2. Each fourth is 2 squares long."
+            },
+            {
+              "id": "t-p2",
+              "instruction": "Put point B on the mark for 2/4.",
+              "action": "set",
+              "target": "t-line",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "Two fourths are 4 squares."
+            },
+            {
+              "id": "t-p3",
+              "instruction": "Put point C on the mark for 3/4.",
+              "action": "set",
+              "target": "t-line",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "Three fourths are 6 squares."
+            },
+            {
+              "id": "t-p4",
+              "instruction": "Set the number line “Sixths” to 1/6.",
+              "action": "set",
+              "target": "t-sixths",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 0.16,
+                "max": 0.17
+              },
+              "feedback": "One sixth is one step from 0."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "thirds-to-sixths",
@@ -414,6 +638,85 @@
         }
       ],
       "explanation": "All have 3 parts. Eighths are smallest, then sixths, then fourths.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-why-equal",
+      "type": "choice",
+      "skills": ["math.fractions.equivalence"],
+      "prompt": "**Why** is $\\frac{3}{4}$ the same amount as $\\frac{6}{8}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each fourth is 2 eighths, so 3 fourths are 6 eighths."
+        },
+        {
+          "id": "b",
+          "text": "The top number is even in both.",
+          "feedback": "3 is odd. And what do the parts look like?"
+        },
+        {
+          "id": "c",
+          "text": "8 is 4 more than 4, and 6 is 3 more than 3.",
+          "feedback": "Adding does not show it. How many eighths fit into one fourth?"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Cut each fourth in two. Then there are twice as many parts, and you have twice as many of them.",
+      "difficulty": -0.9
+    },
+    {
+      "id": "check-signs",
+      "type": "multi",
+      "skills": ["math.fractions.equivalence"],
+      "prompt": "Which lines are true? The whole is always the same. Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{5}{8}$ > $\\frac{2}{8}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{1}{2}$ < $\\frac{1}{6}$",
+          "feedback": "Halves are larger than sixths, so one half is more."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{3}{8}$ < $\\frac{3}{4}$"
+        },
+        {
+          "id": "d",
+          "text": "$\\frac{2}{3}$ > $\\frac{3}{3}$",
+          "feedback": "Both have thirds. 2 parts are less than 3 parts."
+        }
+      ],
+      "answers": ["a", "c"],
+      "explanation": "Same bottom number: more parts are more, so $\\frac{5}{8}$ is more than $\\frac{2}{8}$. Same top number: smaller parts are less, so $\\frac{3}{8}$ is less than $\\frac{3}{4}$.",
+      "difficulty": -0.9
+    },
+    {
+      "id": "check-same-whole",
+      "type": "choice",
+      "skills": ["math.fractions.equivalence"],
+      "prompt": "Zoe drank $\\frac{1}{3}$ of a small bottle. Amir drank $\\frac{1}{3}$ of a large bottle. Who drank more, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both the same, because both drank $\\frac{1}{3}$.",
+          "feedback": "One third of what? Look at the bottles."
+        },
+        {
+          "id": "b",
+          "text": "Amir, because a third of a larger bottle is more."
+        },
+        {
+          "id": "c",
+          "text": "Zoe, because a small bottle is easier to empty.",
+          "feedback": "The question is how much each one drank."
+        }
+      ],
+      "answer": "b",
+      "explanation": "The fractions are the same, but the wholes are not. So the amounts are different.",
       "difficulty": -0.8
     },
     {
@@ -598,6 +901,32 @@
           "feedback": "That is the last whole inch. Count the fourths after it."
         }
       ]
+    },
+    {
+      "id": "check-line-marks",
+      "type": "order",
+      "skills": ["math.measurement.fraction-ruler"],
+      "prompt": "You measure ropes of 3, $3\\frac{3}{4}$, $3\\frac{1}{4}$ and $3\\frac{3}{4}$ inches. Draw the line for the line plot: put its marks in order, from left to right.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "$3\\frac{1}{4}$"
+        },
+        {
+          "id": "c",
+          "text": "$3\\frac{1}{2}$"
+        },
+        {
+          "id": "d",
+          "text": "$3\\frac{3}{4}$"
+        }
+      ],
+      "explanation": "The line goes from the shortest rope to the longest, and all marks are one fourth apart. So $3\\frac{1}{2}$ is there, too.",
+      "difficulty": -0.9
     }
   ]
 }

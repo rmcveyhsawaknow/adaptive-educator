@@ -5,7 +5,7 @@
   "summary": "Find a probability when you already know something.",
   "skills": ["math.data.conditional-probability"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -83,6 +83,41 @@
         "0.3 ÷ 0.5 = 0.6."
       ],
       "answer": "P(before 7 | subway) = 0.6, or 60%."
+    },
+    {
+      "id": "try-product",
+      "type": "check",
+      "title": "Use it as a product",
+      "item": {
+        "id": "product-given",
+        "type": "numeric",
+        "skills": ["math.data.conditional-probability"],
+        "prompt": "30% of the letters in an office come from abroad. Of these letters, 20% are packages. What percent of **all** letters are packages from abroad?",
+        "answer": 6,
+        "mistakes": [
+          {
+            "answer": 50,
+            "feedback": "“Of these” tells you to multiply."
+          },
+          {
+            "answer": 67,
+            "feedback": "Do not divide here. You know P(package | abroad), and you look for “and”."
+          },
+          {
+            "answer": 10,
+            "feedback": "20% is a part of the 30%. Do not subtract."
+          }
+        ],
+        "hints": [
+          {
+            "text": "P(A and B) = P(A | B) × P(B). Which one is the condition?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.2 × 0.3 = 0.06, or 6%. Of 100 letters, 30 come from abroad, and 20% of 30 are 6.",
+        "difficulty": 2.3,
+        "unit": "%"
+      }
     },
     {
       "id": "try-table",

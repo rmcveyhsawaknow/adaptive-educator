@@ -1,8 +1,8 @@
 # Review of Complex numbers, vectors and matrices
 
 - Verdict: passed
-- Fingerprint: 063877cac51cca75
-- Reviewed: 2026-12-30
+- Fingerprint: f5d1130da8391a2c
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -37,3 +37,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: the point of #1226. The change was read, wrong moves were tried in code, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/293#issuecomment-8190358104).
 - 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), the points of [#1105](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105). Every change was read, every new number was worked out again, and every new source was opened. The changed lessons and the test were played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105#issuecomment-8201747725).
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `move-a-figure-with-a-matrix`, cards go to a lighthouse or a reef. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. New: length and angle of a complex number, zeros for every polynomial, matrices that turn and stretch a figure, and a second test. Every number was worked out again. The review asked for an answer that fits its button, and for right options that do not stand out by their length. Both are done. The changed lessons, labs and tests were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.

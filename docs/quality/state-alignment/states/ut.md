@@ -6,27 +6,27 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2                | 62 + 14 of 108, and 11 with a helper | 62 + 14 of 108, and 11 with a helper |
-| Math             | 3-5                | 118 + 22 of 155                      | 118 + 22 of 155                      |
+| Math             | 3-5                | 113 + 17 of 155                      | 113 + 17 of 155                      |
 | Math             | 6-8                | 116 + 14 of 157                      | 116 + 14 of 157                      |
-| Math             | 9-12               | 96 + 87 of 259, and 3 with a helper  | 96 + 87 of 259, and 3 with a helper  |
-| English          | K-2                | 14 + 51 of 139, and 12 with a helper | 14 + 51 of 139, and 12 with a helper |
+| Math             | 9-12               | 136 + 54 of 259, and 3 with a helper | 136 + 54 of 259, and 3 with a helper |
+| English          | K-2                | 40 + 33 of 139, and 26 with a helper | 40 + 33 of 139, and 26 with a helper |
 | English          | 3-5                | 17 + 39 of 137, and 11 with a helper | 17 + 39 of 137, and 11 with a helper |
 | English          | 6-8                | 19 + 33 of 88, and 15 with a helper  | 19 + 33 of 88, and 15 with a helper  |
 | English          | 9-12               | 6 + 56 of 92                         | 6 + 56 of 92                         |
 | Science          | K-2                | 17 + 12 of 32, and 3 with a helper   | 17 + 12 of 32, and 3 with a helper   |
-| Science          | 3-5                | 22 + 17 of 40, and 1 with a helper   | 22 + 17 of 40, and 1 with a helper   |
-| Science          | 6-8                | 32 + 35 of 89                        | 32 + 35 of 89                        |
+| Science          | 3-5                | 25 + 14 of 40, and 1 with a helper   | 25 + 14 of 40, and 1 with a helper   |
+| Science          | 6-8                | 44 + 23 of 89                        | 44 + 23 of 89                        |
 | Science          | 9-12               | 32 + 117 of 217                      | 32 + 117 of 217                      |
 | Social studies   | K-2                | 10 + 21 of 53                        | 10 + 21 of 53                        |
-| Social studies   | 3-5                | 2 + 54 of 77                         | 2 + 54 of 77                         |
+| Social studies   | 3-5                | 3 + 53 of 77                         | 3 + 53 of 77                         |
 | Social studies   | 6-8                | 0 + 8 of 21                          | 0 + 8 of 21                          |
-| Social studies   | More than one band | 2 + 119 of 165                       | 2 + 119 of 165                       |
-| Computing        | K-2                | 6 + 10 of 28                         | 6 + 10 of 28                         |
+| Social studies   | More than one band | 3 + 118 of 165                       | 3 + 118 of 165                       |
+| Computing        | K-2                | 6 + 10 of 28                         | 9 + 14 of 28, and 3 with a helper    |
 | Computing        | 3-5                | 13 + 24 of 40                        | 13 + 24 of 40                        |
 | Computing        | 6-8                | 6 + 12 of 21                         | 6 + 12 of 21                         |
 | Computing        | 9-12               | 2 + 23 of 30                         | 2 + 23 of 30                         |

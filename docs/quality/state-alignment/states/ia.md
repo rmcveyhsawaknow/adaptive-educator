@@ -6,27 +6,27 @@ Department of education: [Iowa Department of Education](https://educate.iowa.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 62 + 15 of 91, and 9 with a helper    | 62 + 15 of 91, and 9 with a helper    |
-| Math           | 3-5    | 98 + 16 of 114                        | 98 + 16 of 114                        |
+| Math           | 3-5    | 94 + 12 of 114                        | 94 + 12 of 114                        |
 | Math           | 6-8    | 111 + 10 of 123                       | 111 + 10 of 123                       |
-| Math           | 9-12   | 123 + 89 of 284, and 3 with a helper  | 123 + 89 of 284, and 3 with a helper  |
-| English        | K-2    | 57 + 42 of 242, and 17 with a helper  | 57 + 42 of 242, and 17 with a helper  |
-| English        | 3-5    | 61 + 23 of 267, and 28 with a helper  | 61 + 23 of 267, and 28 with a helper  |
+| Math           | 9-12   | 168 + 45 of 284, and 3 with a helper  | 168 + 45 of 284, and 3 with a helper  |
+| English        | K-2    | 77 + 24 of 242, and 32 with a helper  | 77 + 24 of 242, and 32 with a helper  |
+| English        | 3-5    | 61 + 25 of 267, and 28 with a helper  | 61 + 25 of 267, and 28 with a helper  |
 | English        | 6-8    | 105 + 42 of 289, and 39 with a helper | 105 + 42 of 289, and 39 with a helper |
 | English        | 9-12   | 53 + 69 of 232                        | 53 + 69 of 232                        |
 | Science        | K-2    | 24 + 7 of 39, and 7 with a helper     | 24 + 7 of 39, and 7 with a helper     |
-| Science        | 3-5    | 44 + 6 of 51, and 1 with a helper     | 44 + 6 of 51, and 1 with a helper     |
-| Science        | 6-8    | 34 + 33 of 67                         | 34 + 33 of 67                         |
+| Science        | 3-5    | 47 + 3 of 51, and 1 with a helper     | 47 + 3 of 51, and 1 with a helper     |
+| Science        | 6-8    | 57 + 10 of 67                         | 57 + 10 of 67                         |
 | Science        | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies | K-2    | 12 + 36 of 64                         | 12 + 36 of 64                         |
-| Social studies | 3-5    | 2 + 47 of 71                          | 2 + 47 of 71                          |
-| Social studies | 6-8    | 9 + 66 of 142                         | 9 + 66 of 142                         |
-| Social studies | 9-12   | 5 + 104 of 212                        | 5 + 104 of 212                        |
-| Computing      | K-2    | 4 + 6 of 18                           | 4 + 6 of 18                           |
+| Social studies | K-2    | 12 + 35 of 64, and 1 with a helper    | 12 + 35 of 64, and 1 with a helper    |
+| Social studies | 3-5    | 7 + 39 of 71, and 3 with a helper     | 7 + 39 of 71, and 3 with a helper     |
+| Social studies | 6-8    | 14 + 61 of 142                        | 14 + 61 of 142                        |
+| Social studies | 9-12   | 6 + 103 of 212                        | 6 + 103 of 212                        |
+| Computing      | K-2    | 4 + 6 of 18                           | 9 + 5 of 18, and 4 with a helper      |
 | Computing      | 3-5    | 9 + 12 of 21                          | 9 + 12 of 21                          |
 | Computing      | 6-8    | 10 + 9 of 23                          | 10 + 9 of 23                          |
 | Computing      | 9-12   | 9 + 33 of 58                          | 9 + 33 of 58                          |

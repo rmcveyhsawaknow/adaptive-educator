@@ -1,4 +1,5 @@
 // Test page that shows one real room: room.html?room=study-nook&bay=chair
+import '../../src/env/equipment/simulation'
 import type { EnvironmentId } from '../../src/engine/environment'
 import { Stage } from '../../src/env/core/stage'
 import { interactive, type InteractiveEnvironment } from '../../src/env/interaction/interactive'
@@ -8,6 +9,7 @@ import type { GradeBand } from '../../src/schema/content'
 import { JOURNEY } from './journey'
 import {
   BOARDS,
+  MODELS,
   QUBITS,
   FINDINGS,
   GLOBE,
@@ -41,6 +43,7 @@ const request = {
       math: MATH,
       graphs: GRAPHS,
       boards: BOARDS,
+      models: MODELS,
       qubits: QUBITS,
       network: NETWORK,
       pictures: PICTURES,

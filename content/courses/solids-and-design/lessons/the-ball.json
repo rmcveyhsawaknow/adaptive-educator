@@ -5,7 +5,7 @@
   "summary": "See why a ball has its formula, and use all four formulas.",
   "skills": ["math.geometry.why-volumes"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -66,6 +66,73 @@
         "Cylinder without the cone: the ring lies between a circle with the radius r and one with the radius h. Its area is $\\pi r^2 - \\pi h^2$."
       ],
       "answer": "Both are the same, at each height. So the volumes are the same."
+    },
+    {
+      "id": "try-ball-cuts",
+      "type": "check",
+      "title": "At one height",
+      "item": {
+        "id": "ring-at-height",
+        "type": "numeric",
+        "skills": ["math.geometry.why-volumes"],
+        "prompt": "Half of a ball and the cylinder without the cone both have the radius 10. Cut both at the height 6. The cut through the half ball has the area n · π, and so has the ring. What is n?",
+        "answer": 64,
+        "mistakes": [
+          {
+            "answer": 16,
+            "feedback": "Square first: 100 − 36. Do not square the difference."
+          },
+          {
+            "answer": 100,
+            "feedback": "That is the cut at the bottom."
+          },
+          {
+            "answer": 36,
+            "feedback": "That is the hole in the ring."
+          }
+        ],
+        "hints": [
+          {
+            "text": "For the ring: a circle with the radius 10, without one with the radius 6.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The ring: 100π − 36π = 64π. The half ball: the radius of the cut squared is $10^2 - 6^2 = 64$. It is the same.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-ball-why",
+      "type": "check",
+      "title": "Build the reason",
+      "item": {
+        "id": "ball-steps",
+        "type": "order",
+        "skills": ["math.geometry.why-volumes"],
+        "prompt": "Put the steps in order. They show why half of a ball with the radius r has the volume $\\frac{2}{3}\\pi r^3$.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "At each height, the cut through the half ball is as large as the ring in the cylinder without the cone."
+          },
+          {
+            "id": "b",
+            "text": "By Cavalieri, both solids have the same volume."
+          },
+          {
+            "id": "c",
+            "text": "The cylinder has the volume $\\pi r^3$, and the cone takes away one third. So two thirds are left for both."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Compare the cuts first. Only then you know something about the volumes.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The cuts are equal, so the volumes are equal. The cylinder without the cone is easy to calculate.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "formula",

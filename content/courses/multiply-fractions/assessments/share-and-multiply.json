@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "share-and-multiply",
-  "minutes": 22,
+  "minutes": 25,
   "title": "Show what you can do",
-  "summary": "Fifteen questions about sharing, multiplying and dividing fractions.",
+  "summary": "Seventeen questions about sharing, multiplying and dividing fractions.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -343,6 +343,58 @@
       ],
       "answer": "c",
       "explanation": "5 fifths make one whole. So you multiply by 1, and only the name of the fraction changes.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-count-tiles",
+      "type": "numeric",
+      "skills": ["math.fractions.multiply"],
+      "prompt": "The heavy line shows 1 square yard. A rug covers the orange tiles. It is longer than 1 yard. What is its area, in square yards? **Count the tiles.** Type a fraction.",
+      "image": {
+        "src": "media/tiles-long-rug.svg",
+        "alt": "Tiles in 6 columns and 3 rows. A heavy line marks 1 square yard: 4 columns and 3 rows. The tiles in 5 columns and 2 rows are orange."
+      },
+      "answer": "10/12",
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "10 is the number of orange tiles. What part of a square yard is one tile?"
+        },
+        {
+          "answer": "10/18",
+          "feedback": "18 is the number of all the tiles in the picture. How many are inside the heavy line?"
+        },
+        {
+          "answer": "8/12",
+          "feedback": "Count all orange tiles, also the ones outside the heavy line."
+        }
+      ],
+      "explanation": "12 tiles fill the square yard, so each one is $\\frac{1}{12}$ of it. The rug covers 10 tiles: $\\frac{10}{12}$. Its sides give the same: $\\frac{5}{4}$ × $\\frac{2}{3}$ = $\\frac{10}{12}$. That is $\\frac{5}{6}$ of a square yard.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-why-more",
+      "type": "choice",
+      "skills": ["math.fractions.multiply"],
+      "prompt": "Do **not** work it out. $\\frac{9}{8}$ × 72 is more than 72. **Why?**",
+      "options": [
+        {
+          "id": "a",
+          "text": "A product is always more than the numbers that you multiply.",
+          "feedback": "$\\frac{1}{2}$ × 72 is only 36."
+        },
+        {
+          "id": "b",
+          "text": "9 and 8 are both whole numbers.",
+          "feedback": "7 and 8 are whole numbers, too, and $\\frac{7}{8}$ × 72 is less than 72."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{9}{8}$ is more than 1, so you get all of 72 and a part more."
+        }
+      ],
+      "answer": "c",
+      "explanation": "1 × 72 is 72. $\\frac{9}{8}$ is $\\frac{1}{8}$ more than 1, so another part of 72 comes on top.",
       "difficulty": 0.1
     },
     {

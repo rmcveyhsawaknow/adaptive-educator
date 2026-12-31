@@ -86,6 +86,8 @@ export interface Thing {
    * name of a number control is where that control starts, if the control can be set to it.
    */
   values?: Record<string, number>
+  /** What the lab calls its settings, for a simulation that can stand for many things. */
+  names?: Record<string, string>
   /** What the learner reads when inspecting it. */
   about: string
   movable?: boolean

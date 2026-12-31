@@ -44,6 +44,7 @@ import {
   needRecords,
 } from './fields.ts'
 import { stateSchema, type StateFacts, type StateSubject } from './states.ts'
+import { problemsOf, SIMULATION } from '../env/equipment/simulation-names.ts'
 import { partOf, pointsNeeded } from '../engine/parts.ts'
 import { checkSkills } from '../engine/skill-graph.ts'
 
@@ -328,6 +329,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     bank.items.forEach((item, i) => {
       checkItem(item, file, ['items', i], report)
       checkCritical(item, file, ['items', i], report)
+      if (item.type === 'task') checkSimulations(item, file, ['items', i], report)
       if (item.type === 'task' && item.materials.some(({ equipment }) => equipment === STUDY_MODEL))
         report(file, ['items', i, 'materials'], 'A study model belongs to a course, not to an item bank')
     })
@@ -907,6 +909,33 @@ const findModel =
     return models.get(id)
   }
 
+/** What a course says about a simulation board, in a lab or a task. */
+function checkSimulations(
+  { materials, stages }: Pick<Lab, 'materials' | 'stages'>,
+  file: string,
+  path: Path,
+  report: Report,
+) {
+  materials.forEach((material, i) => {
+    const at = [...path, 'materials', i]
+    if (material.equipment !== SIMULATION) {
+      if (material.names !== undefined)
+        report(file, [...at, 'names'], `Only the equipment "${SIMULATION}" has settings with names`)
+      return
+    }
+    for (const problem of problemsOf(material.values, material.names))
+      report(file, [...at, ...problem.at], problem.message)
+    const failure = stages
+      .flatMap(({ steps }) => steps.flatMap((step) => [step, ...(step.given ?? [])]))
+      .some(
+        ({ target, check }) =>
+          target === material.id && check.type !== 'done' && check.property === 'failed',
+      )
+    if (failure && material.values?.limit === undefined)
+      report(file, [...at, 'values'], 'A step asks for "failed", and without a "limit" no run can fail')
+  })
+}
+
 /** The study model among the materials of a lab or a task, and the steps that use it or its parts. */
 function checkStudyMaterials(
   { materials, stages, hazards }: Pick<Lab, 'materials' | 'stages' | 'hazards'>,
@@ -1092,6 +1121,7 @@ function checkModels(
     file: string,
     path: Path,
   ) => {
+    checkSimulations(procedure, file, path, report)
     checkStudyMaterials(procedure, file, path, find, report)
     for (const { model } of procedure.materials) if (model !== undefined) used.add(model)
   }
