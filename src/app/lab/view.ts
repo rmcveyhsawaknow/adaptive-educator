@@ -87,6 +87,23 @@ export function createLabView(options: LabViewOptions): LabView {
     return el('div', { class: 'lesson-title' }, listen?.element, title)
   }
 
+  // With steps, the goal can be opened again, because it often holds numbers that the steps need. It is the same
+  // element for the whole lab, so it stays open from step to step.
+  const listenToGoal = narrator.can({ words: lab.goal })
+    ? narrator.button(
+        () => ({ words: speakable(lab.goal) }),
+        () => session?.markReadAloud(),
+        'Read the goal aloud',
+      )
+    : undefined
+  const goal = el(
+    'details',
+    { class: 'lab-goal' },
+    el('summary', {}, 'Your goal'),
+    listenToGoal?.element,
+    ...markdown(lab.goal),
+  )
+
   const cited = (ids: readonly string[] = []) => {
     const used = sources.filter(({ id }) => ids.includes(id))
     return (
@@ -198,6 +215,7 @@ export function createLabView(options: LabViewOptions): LabView {
           needsCheck &&
             button(alone ? 'Check my work' : 'Check', { kind: 'main', onPress: () => session!.check() }),
         ),
+        !alone && goal,
       ),
     )
   }
@@ -296,8 +314,9 @@ export function createLabView(options: LabViewOptions): LabView {
             ? 'alarm'
             : `step ${session.guidance === 'independent' ? '' : session.step?.id}`
     const changed = state !== shown
-    const wasHere = page.contains(document.activeElement)
-    const pressed = document.activeElement?.textContent
+    const active = document.activeElement
+    const wasHere = page.contains(active)
+    const pressed = active?.textContent
     if (changed) narrator.stop()
     if (broken) drawBroken()
     else if (!session) drawIntro()
@@ -310,6 +329,8 @@ export function createLabView(options: LabViewOptions): LabView {
     if (move || (changed && !state.startsWith('step') && state !== 'intro')) {
       element.scrollIntoView({ block: 'start' })
       title.focus()
+    } else if (!changed && active instanceof HTMLElement && goal.contains(active)) {
+      active.focus()
     } else if (wasHere) {
       const same = [...page.querySelectorAll('button')].find(({ textContent }) => textContent === pressed)
       const said = page.querySelector<HTMLElement>(pressed === 'Hint' ? '.lab-hint' : '.note')
@@ -392,6 +413,7 @@ export function createLabView(options: LabViewOptions): LabView {
     destroy() {
       document.removeEventListener('visibilitychange', onVisibility)
       release()
+      listenToGoal?.release()
       narrator.stop()
       session?.leave()
     },
