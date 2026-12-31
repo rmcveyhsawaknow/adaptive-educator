@@ -6,25 +6,25 @@ Department of education: [Arkansas Department of Education, Division of Elementa
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 213 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 43 + 23 of 77, and 7 with a helper    | 43 + 23 of 77, and 7 with a helper    |
+| Math           | K-2                | 7 + 25 of 77                          | 7 + 25 of 77                          |
 | Math           | 3-5                | 81 + 15 of 97                         | 81 + 15 of 97                         |
 | Math           | 6-8                | 98 + 15 of 116                        | 98 + 15 of 116                        |
 | Math           | 9-12               | 96 + 77 of 264                        | 96 + 77 of 264                        |
 | Math           | More than one band | 64 + 34 of 101, and 1 with a helper   | 64 + 34 of 101, and 1 with a helper   |
-| English        | K-2                | 87 + 38 of 221, and 30 with a helper  | 87 + 38 of 221, and 30 with a helper  |
-| English        | 3-5                | 114 + 45 of 206, and 30 with a helper | 114 + 45 of 206, and 30 with a helper |
-| English        | 6-8                | 114 + 42 of 279, and 38 with a helper | 114 + 42 of 279, and 38 with a helper |
-| English        | 9-12               | 64 + 178 of 331                       | 64 + 178 of 331                       |
-| Science        | K-2                | 23 + 6 of 36, and 6 with a helper     | 23 + 6 of 36, and 6 with a helper     |
-| Science        | 3-5                | 41 + 3 of 45, and 1 with a helper     | 41 + 3 of 45, and 1 with a helper     |
+| English        | K-2                | 24 + 18 of 221, and 2 with a helper   | 24 + 18 of 221, and 2 with a helper   |
+| English        | 3-5                | 110 + 45 of 206, and 30 with a helper | 110 + 45 of 206, and 30 with a helper |
+| English        | 6-8                | 114 + 44 of 279, and 38 with a helper | 114 + 44 of 279, and 38 with a helper |
+| English        | 9-12               | 73 + 114 of 331, and 82 with a helper | 73 + 114 of 331, and 82 with a helper |
+| Science        | K-2                | 2 + 4 of 36                           | 2 + 4 of 36                           |
+| Science        | 3-5                | 26 + 9 of 45, and 2 with a helper     | 26 + 9 of 45, and 2 with a helper     |
 | Science        | 6-8                | 62 + 5 of 67                          | 62 + 5 of 67                          |
 | Science        | 9-12               | 91 + 137 of 258                       | 91 + 137 of 258                       |
-| Social studies | K-2                | 41 + 50 of 109                        | 41 + 50 of 109                        |
-| Social studies | 3-5                | 24 + 63 of 104, and 3 with a helper   | 24 + 63 of 104, and 3 with a helper   |
+| Social studies | K-2                | 23 + 33 of 109                        | 23 + 33 of 109                        |
+| Social studies | 3-5                | 23 + 62 of 104, and 3 with a helper   | 23 + 62 of 104, and 3 with a helper   |
 | Social studies | 6-8                | 5 + 65 of 144                         | 5 + 65 of 144                         |
 | Social studies | 9-12               | 11 + 94 of 298                        | 11 + 94 of 298                        |
 

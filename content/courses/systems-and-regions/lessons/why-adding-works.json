@@ -5,7 +5,7 @@
   "summary": "Say why the new equation goes through the same crossing point.",
   "skills": ["math.algebra.solve-by-adding"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -86,6 +86,43 @@
       "type": "text",
       "title": "Keep one of them",
       "body": "You must keep one of the old equations. The new one alone is a whole line, with many points. Only together with an old one does it fix the crossing point."
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "Say why it works",
+      "item": {
+        "id": "order-reasons",
+        "type": "order",
+        "skills": ["math.algebra.solve-by-adding"],
+        "prompt": "Let (x, y) solve A: $x + 2y = 9$ and B: $3x - 2y = 3$. Show that it also solves the sum of A and B, and that nothing was added. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "The pair solves both, so $x + 2y$ is 9 and $3x - 2y$ is 3."
+          },
+          {
+            "id": "b",
+            "text": "Add $3x - 2y$ on the left and 3 on the right. That is the same number."
+          },
+          {
+            "id": "c",
+            "text": "So the pair also solves the sum, $4x = 12$."
+          },
+          {
+            "id": "d",
+            "text": "Take B away from the sum, and A is back. So the new pair of equations has no extra solution."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First forward, then back.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Forward: a common solution also solves the sum. Back: the step can be undone. So both systems have the same solutions.",
+        "difficulty": 2.2
+      }
     },
     {
       "id": "try-why",

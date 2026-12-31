@@ -6,27 +6,27 @@ Department of education: [Texas Education Agency](https://tea.texas.gov/), check
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 213 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 28 + 62 of 134, and 7 with a helper   | 28 + 62 of 134, and 7 with a helper   |
-| Math           | 3-5    | 103 + 24 of 150, and 6 with a helper  | 103 + 24 of 150, and 6 with a helper  |
+| Math           | K-2    | 3 + 40 of 134                         | 3 + 40 of 134                         |
+| Math           | 3-5    | 103 + 24 of 150, and 5 with a helper  | 103 + 24 of 150, and 5 with a helper  |
 | Math           | 6-8    | 175 + 91 of 353                       | 175 + 91 of 353                       |
 | Math           | 9-12   | 104 + 142 of 444, and 1 with a helper | 104 + 142 of 444, and 1 with a helper |
-| English        | K-2    | 52 + 96 of 274, and 26 with a helper  | 52 + 96 of 274, and 26 with a helper  |
-| English        | 3-5    | 57 + 148 of 279, and 25 with a helper | 57 + 148 of 279, and 25 with a helper |
-| English        | 6-8    | 40 + 134 of 325, and 23 with a helper | 40 + 134 of 325, and 23 with a helper |
-| English        | 9-12   | 64 + 338 of 811                       | 64 + 338 of 811                       |
-| Science        | K-2    | 20 + 53 of 166, and 5 with a helper   | 20 + 53 of 166, and 5 with a helper   |
-| Science        | 3-5    | 14 + 80 of 169, and 1 with a helper   | 14 + 80 of 169, and 1 with a helper   |
-| Science        | 6-8    | 25 + 66 of 193                        | 25 + 66 of 193                        |
+| English        | K-2    | 16 + 44 of 274, and 3 with a helper   | 16 + 44 of 274, and 3 with a helper   |
+| English        | 3-5    | 56 + 147 of 279, and 25 with a helper | 56 + 147 of 279, and 25 with a helper |
+| English        | 6-8    | 40 + 135 of 325, and 23 with a helper | 40 + 135 of 325, and 23 with a helper |
+| English        | 9-12   | 65 + 301 of 811, and 73 with a helper | 65 + 301 of 811, and 73 with a helper |
+| Science        | K-2    | 6 + 20 of 166                         | 6 + 20 of 166                         |
+| Science        | 3-5    | 10 + 64 of 169, and 3 with a helper   | 10 + 64 of 169, and 3 with a helper   |
+| Science        | 6-8    | 25 + 65 of 193                        | 25 + 65 of 193                        |
 | Science        | 9-12   | 16 + 190 of 568                       | 16 + 190 of 568                       |
-| Social studies | K-2    | 20 + 45 of 133                        | 20 + 45 of 133                        |
-| Social studies | 3-5    | 18 + 75 of 198, and 7 with a helper   | 18 + 75 of 198, and 7 with a helper   |
+| Social studies | K-2    | 11 + 32 of 133                        | 11 + 32 of 133                        |
+| Social studies | 3-5    | 18 + 74 of 198, and 7 with a helper   | 18 + 74 of 198, and 7 with a helper   |
 | Social studies | 6-8    | 15 + 117 of 240                       | 15 + 117 of 240                       |
-| Social studies | 9-12   | 2 + 199 of 957                        | 2 + 199 of 957                        |
-| Computing      | K-2    | 4 + 26 of 61                          | 14 + 35 of 61, and 7 with a helper    |
+| Social studies | 9-12   | 2 + 202 of 957, and 2 with a helper   | 2 + 202 of 957, and 2 with a helper   |
+| Computing      | K-2    | 4 + 23 of 61                          | 14 + 33 of 61, and 7 with a helper    |
 | Computing      | 3-5    | 3 + 48 of 88                          | 3 + 54 of 88, and 1 with a helper     |
 | Computing      | 6-8    | 9 + 48 of 110                         | 9 + 48 of 110                         |
 
