@@ -1,0 +1,177 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-do-you-give-up",
+  "title": "What do you give up?",
+  "summary": "Rank what you want, and name what you give up.",
+  "skills": ["social-studies.economics.choose-and-save"],
+  "modalities": ["read", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One bill, three wishes",
+      "body": "Pia has \\$12. She wants a book, a movie and a ball. Each one costs \\$12. She buys the movie ticket. What did it really cost her?"
+    },
+    {
+      "id": "cost",
+      "type": "text",
+      "title": "The one you give up",
+      "body": "The movie cost her the book *or* the ball. The best thing you give up is called the **opportunity cost**. Each dollar can be used only once.",
+      "sources": ["words"]
+    },
+    {
+      "id": "differ",
+      "type": "text",
+      "title": "We are not the same",
+      "body": "Pia loves movies. Her brother would take the ball. Some people like to give more than to get. Some have a lot of money, and some have little. So they choose in different ways."
+    },
+    {
+      "id": "list",
+      "type": "text",
+      "title": "Make a list",
+      "body": "Write down what you want. Put the most important thing on top. Now look at your money. Go down the list until the money is gone."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Omar’s list",
+      "problem": "Omar has \\$25. His list: 1. a gift for Mom, \\$10. 2. swim goggles, \\$12. 3. a comic, \\$6.",
+      "work": ["Gift: 25 − 10 = 15.", "Goggles: 15 − 12 = 3.", "Comic: \\$3 is not enough."],
+      "answer": "He gets the gift and the goggles. He gives up the comic, for now."
+    },
+    {
+      "id": "try-give-up",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "give-up",
+        "type": "choice",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "Lin has \\$8. She likes the puzzle best, then the paint, then the pen. Each costs \\$8. She buys the puzzle. What is the opportunity cost?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the pen",
+            "feedback": "It is her last wish."
+          },
+          {
+            "id": "b",
+            "text": "the paint"
+          },
+          {
+            "id": "c",
+            "text": "the puzzle",
+            "feedback": "She has it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would she buy if there were no puzzle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The next best thing is what she gives up.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "dollar-twice",
+          "type": "choice",
+          "skills": ["social-studies.economics.choose-and-save"],
+          "prompt": "You buy a \\$5 snack with your last \\$5. What is true now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You can still buy a \\$5 toy.",
+              "feedback": "The money is gone."
+            },
+            {
+              "id": "b",
+              "text": "The snack was free.",
+              "feedback": "You paid \\$5."
+            },
+            {
+              "id": "c",
+              "text": "You can’t buy a toy."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How often can you use one dollar?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You gave up the toy to get the snack.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "go-down",
+          "type": "numeric",
+          "skills": ["social-studies.economics.choose-and-save"],
+          "prompt": "You have \\$30. Your list: 1. shoes, \\$18. 2. a cap, \\$9. 3. a yo-yo, \\$5. You buy from the top as long as you can. How many dollars are left?",
+          "answer": 3,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "Can you buy the cap, too?"
+            }
+          ],
+          "hints": [
+            {
+              "text": "30 − 18. Then go on.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 − 18 − 9 = 3. The yo-yo must wait.",
+          "difficulty": -0.1,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "try-values",
+      "type": "check",
+      "title": "What matters to them?",
+      "item": {
+        "id": "values-spend",
+        "type": "match",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "Match each person with what matters most to them.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Eva gives half of her money to a dog home.",
+            "right": "helping"
+          },
+          {
+            "id": "b",
+            "left": "Ben buys a ticket to see his cousin.",
+            "right": "family"
+          },
+          {
+            "id": "c",
+            "left": "Cy buys paint and paper.",
+            "right": "making art"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look at what they do with the money.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Money shows what people care about.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Good for Ada, bad for Ed”. The same bike can be both."
+    }
+  ]
+}

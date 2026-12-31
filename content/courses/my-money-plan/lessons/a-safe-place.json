@@ -1,0 +1,204 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-safe-place",
+  "title": "A safe place",
+  "summary": "Compare banks near you, and see how to open an account.",
+  "skills": ["social-studies.economics.choose-and-save"],
+  "modalities": ["read", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The jar and the flood",
+      "body": "Ruby kept \\$85 in a jar under her bed. Then a pipe broke. The room was full of water. The coins are fine. The bills are not. Where should she keep her money?"
+    },
+    {
+      "id": "safe",
+      "type": "text",
+      "title": "Why a bank is safer",
+      "body": "A **bank** keeps money for people. Water, fire and thieves can’t get at it. If the bank itself fails, the US government pays you back, up to \\$250,000. You can get your money when you need it.",
+      "sources": ["insured"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Who can keep it?",
+      "body": "- A bank: a firm that keeps and lends money.\n- A **credit union**: it belongs to the people who save there.\n\nIn some towns, there is no bank. In some countries, people save with a phone or in a group.\n\nLook on a map: which ones are near you?",
+      "sources": ["bank-on-it"]
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Look at two",
+      "image": {
+        "src": "media/banks.svg",
+        "alt": "Table. Oak Bank: 25 dollars to start, 1 dollar interest a year, 2 streets away. Lake Credit Union: 5 dollars to start, 2 dollars interest, a bus ride."
+      },
+      "body": "Why does a bank *pay you*? It lends your money to others, and they pay for it. It gives you a part, so that you come to *this* bank. The part is called **interest**. (We made up the numbers.)"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Where does Ruby go?",
+      "problem": "Ruby has \\$85. She wants to put in \\$5 a week.",
+      "work": [
+        "Both take children. Both have no fee.",
+        "The credit union pays \\$1 more a year.",
+        "The bus costs \\$2 each way."
+      ],
+      "answer": "Oak Bank. The bus would cost more than the extra dollar."
+    },
+    {
+      "id": "open",
+      "type": "text",
+      "title": "Open an account",
+      "body": "A child goes with an adult. The bank asks for your name, birthday, address and a number, such as a Social Security number. You both show a paper, sign, and put in the first money. Then you get a card or a book with your balance.",
+      "sources": ["know-you", "bank-on-it"]
+    },
+    {
+      "id": "try-open",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "open-steps",
+        "type": "order",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "Put the steps to open an account in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Compare the banks near you."
+          },
+          {
+            "id": "b",
+            "text": "Go there with an adult and your papers."
+          },
+          {
+            "id": "c",
+            "text": "Fill in the form and sign it."
+          },
+          {
+            "id": "d",
+            "text": "Put in the first money."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you do before you go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Now each week, some money can go in.",
+        "difficulty": -0.6,
+        "sources": ["bank-on-it"]
+      },
+      "others": [
+        {
+          "id": "why-bank",
+          "type": "choice",
+          "skills": ["social-studies.economics.choose-and-save"],
+          "prompt": "Why is a bank safer than a jar at home?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The bank is always open at night.",
+              "feedback": "Most are shut."
+            },
+            {
+              "id": "b",
+              "text": "A fire at home can’t burn it."
+            },
+            {
+              "id": "c",
+              "text": "The jar costs a fee.",
+              "feedback": "A jar is free."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What can happen in a house?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "And if the bank fails, the government pays you back.",
+          "difficulty": -1.1,
+          "sources": ["insured"]
+        },
+        {
+          "id": "two-rates",
+          "type": "numeric",
+          "skills": ["social-studies.economics.choose-and-save"],
+          "prompt": "Bank A pays \\$1 a year for each \\$100. Bank B pays \\$3 for each \\$100. You have \\$400. How many dollars more does bank B pay in a year?",
+          "answer": 8,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "You have four hundreds."
+            },
+            {
+              "answer": 12,
+              "feedback": "This is what bank B pays in all."
+            }
+          ],
+          "hints": [
+            {
+              "text": "4 × 3, and 4 × 1.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 − 4 = 8.",
+          "difficulty": -0.1,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "try-need",
+      "type": "check",
+      "title": "What must you tell them?",
+      "item": {
+        "id": "open-info",
+        "type": "multi",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "What does a bank need to know when you open an account? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "your name"
+          },
+          {
+            "id": "b",
+            "text": "your address"
+          },
+          {
+            "id": "c",
+            "text": "your best friend’s name",
+            "feedback": "It does not need this."
+          },
+          {
+            "id": "d",
+            "text": "your birthday"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What tells you apart from others?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "By law, the bank must check who you are.",
+        "difficulty": -0.6,
+        "sources": ["know-you"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A tree or a jar?” Some money can wait for 20 years."
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "ten-more-years",
+  "minutes": 16,
+  "title": "Ten more years",
+  "summary": "Let a sum double on a chart, work out what a bond pays, order four choices by risk, and tell bets from investments.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.first-investments"],
+  "difficulty": 1.4,
+  "goal": "All numbers are made up. Do parts 1 and 2 in order.\n\n1. *Double.* \\$1,000 grows by 6% a year. With the Rule of 72, it doubles every 12 years. On the chart “Dollars”, set bars 1 to 3 to what is there after 12, 24 and 36 years.\n2. *A bond.* You buy a bond of a firm for \\$2,000 with a coupon of 7%. Set the line “Interest a year” to the dollars that it pays in one year.\n3. *Bet or invest?* Bring a thing to “Investing” if you own or lend something that can earn. Bring it to “Gambling” if you own nothing after it.",
+  "materials": [
+    {
+      "id": "dollars",
+      "name": "Chart “Dollars”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 10000,
+        "step": 500
+      }
+    },
+    {
+      "id": "coupon",
+      "name": "Line “Interest a year”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 10,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "inv",
+      "name": "Factory “Investing”",
+      "equipment": "place-factory",
+      "only": true
+    },
+    {
+      "id": "bet",
+      "name": "Drum “Gambling”",
+      "equipment": "place-lots",
+      "only": true
+    },
+    {
+      "id": "i-fund",
+      "name": "Boxes “A fund with 500 stocks”",
+      "equipment": "thing-boxes"
+    },
+    {
+      "id": "i-bond",
+      "name": "Bridge “A bond that pays for a bridge”",
+      "equipment": "thing-arch-bridge"
+    },
+    {
+      "id": "i-bakery",
+      "name": "Bread “A part of a bakery”",
+      "equipment": "thing-bread"
+    },
+    {
+      "id": "b-ticket",
+      "name": "Label “A lottery ticket”",
+      "equipment": "thing-label"
+    },
+    {
+      "id": "b-sport",
+      "name": "Clip “Ten dollars on tonight’s game”",
+      "equipment": "thing-clipboard"
+    },
+    {
+      "id": "b-box",
+      "name": "Phone “A surprise box in a phone game”",
+      "equipment": "thing-phone"
+    }
+  ],
+  "stages": [
+    {
+      "id": "double-stage",
+      "title": "Double",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-12",
+          "instruction": "Set bar 1 to what \\$1,000 is after 12 years.",
+          "action": "set",
+          "target": "dollars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 2000
+          },
+          "hint": "It doubles once.",
+          "feedback": "2 × 1,000."
+        },
+        {
+          "id": "set-24",
+          "instruction": "Set bar 2 to what is there after 24 years.",
+          "action": "set",
+          "target": "dollars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 4000
+          },
+          "hint": "It doubles again.",
+          "feedback": "2 × 2,000."
+        },
+        {
+          "id": "set-36",
+          "instruction": "Set bar 3 to what is there after 36 years.",
+          "action": "set",
+          "target": "dollars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 8000
+          },
+          "hint": "It doubles again.",
+          "feedback": "2 × 4,000. The last 12 years bring as much as all the years before."
+        }
+      ]
+    },
+    {
+      "id": "bond-stage",
+      "title": "A bond",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-coupon",
+          "instruction": "The bond costs \\$2,000, and the coupon is 7%. Set the line “Interest a year”, in dollars.",
+          "action": "set",
+          "target": "coupon",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 140
+          },
+          "hint": "1% of 2,000 is 20.",
+          "feedback": "7 × 20.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "bet-stage",
+      "title": "Bet or invest?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-fund",
+          "instruction": "“A fund with 500 stocks”. Bring it to “Investing” or “Gambling”.",
+          "action": "place",
+          "target": "i-fund",
+          "to": "inv",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you own?",
+          "feedback": "You own small parts of 500 firms."
+        },
+        {
+          "id": "put-bond",
+          "instruction": "“A bond that pays for a bridge”. Bring it to “Investing” or “Gambling”.",
+          "action": "place",
+          "target": "i-bond",
+          "to": "inv",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do you lend something?",
+          "feedback": "You lend money, and get interest."
+        },
+        {
+          "id": "put-bakery",
+          "instruction": "“A part of a bakery”. Bring it to “Investing” or “Gambling”.",
+          "action": "place",
+          "target": "i-bakery",
+          "to": "inv",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you own?",
+          "feedback": "The bakery can earn, and you own a part."
+        },
+        {
+          "id": "put-ticket",
+          "instruction": "“A lottery ticket”. Bring it to “Investing” or “Gambling”.",
+          "action": "place",
+          "target": "b-ticket",
+          "to": "bet",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you own after it?",
+          "feedback": "After the draw, it is only paper."
+        },
+        {
+          "id": "put-sport",
+          "instruction": "“Ten dollars on tonight’s game”. Bring it to “Investing” or “Gambling”.",
+          "action": "place",
+          "target": "b-sport",
+          "to": "bet",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you own after it?",
+          "feedback": "At ten o’clock, it is over."
+        },
+        {
+          "id": "put-box",
+          "instruction": "“A surprise box in a phone game”. Bring it to “Investing” or “Gambling”.",
+          "action": "place",
+          "target": "b-box",
+          "to": "bet",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do you know what is in it?",
+          "feedback": "You pay, and hope. It works like a bet."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 16,
+    "passScore": 0.7
+  },
+  "sources": ["first", "teens"]
+}
