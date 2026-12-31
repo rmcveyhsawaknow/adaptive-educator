@@ -25,6 +25,46 @@
       "sources": ["property", "handbook"]
     },
     {
+      "id": "try-owner",
+      "type": "check",
+      "title": "The owner’s policy",
+      "item": {
+        "id": "owner-pays",
+        "type": "multi",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Ana owns a house and has homeowner’s insurance. What does a normal policy pay for? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "A fire burns the kitchen."
+          },
+          {
+            "id": "b",
+            "text": "Her dog bites the mail carrier."
+          },
+          {
+            "id": "c",
+            "text": "A flood fills the cellar.",
+            "feedback": "A flood needs a policy of its own."
+          },
+          {
+            "id": "d",
+            "text": "A thief takes her television."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "It covers the house, her things, and harm to others. What is left out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A homeowner’s policy has three parts: the building, the things in it, and liability. In all of them, the deductible and the limits count.",
+        "difficulty": 2.3,
+        "sources": ["property"]
+      }
+    },
+    {
       "id": "try-home",
       "type": "check",
       "title": "Is it covered?",
@@ -106,7 +146,7 @@
             },
             {
               "answer": 580,
-              "feedback": "Work out four years: 40% of 800."
+              "feedback": "You took off what the bed has *lost*. What is it still worth?"
             },
             {
               "answer": 100,
@@ -134,6 +174,43 @@
       "sources": ["home-premium", "handbook"]
     },
     {
+      "id": "try-home-price",
+      "type": "check",
+      "title": "Up or down?",
+      "item": {
+        "id": "home-levers",
+        "type": "match",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "What does each change do to the price of the policy? Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Ravi puts in an alarm and better locks.",
+            "right": "down: a theft is less likely"
+          },
+          {
+            "id": "b",
+            "left": "Ana builds a second bathroom.",
+            "right": "up: it costs more to rebuild"
+          },
+          {
+            "id": "c",
+            "left": "Ana takes a deductible of \\$2,500.",
+            "right": "down: she carries more herself"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is a loss now more likely, larger, or shared in another way?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Chance, size and your own part of the loss: these three move the price of every policy.",
+        "difficulty": 2.3,
+        "sources": ["home-premium"]
+      }
+    },
+    {
       "id": "extra",
       "type": "text",
       "title": "Extra policies",
@@ -141,12 +218,44 @@
       "sources": ["handbook", "pmi", "lender"]
     },
     {
+      "id": "try-compare",
+      "type": "check",
+      "title": "With or without a rider",
+      "item": {
+        "id": "rider",
+        "type": "numeric",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Lea’s cello is worth \\$6,000. Policy 1 costs \\$180 a year and pays at most \\$1,500 for an instrument. Policy 2 has a rider for the cello and costs \\$240. The cello is stolen. How many dollars better off is she with policy 2, after its higher premium for one year? (Leave out the deductible.)",
+        "answer": 4440,
+        "mistakes": [
+          {
+            "answer": 4500,
+            "feedback": "Take off what policy 2 costs more."
+          },
+          {
+            "answer": 6000,
+            "feedback": "Policy 1 pays something, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each policy pay? What is the gap in the premium?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6,000 − 1,500 = 4,500, minus 60 = 4,440. If you own nothing of this value, the rider only costs money.",
+        "difficulty": 2.3,
+        "unit": "dollars",
+        "sources": ["handbook"]
+      }
+    },
+    {
       "id": "worked",
       "type": "example",
       "title": "How the umbrella opens",
       "problem": "A guest falls through Mia’s old porch and sues for \\$700,000. Her home policy has \\$300,000 of liability. Her umbrella policy has \\$1,000,000.",
       "work": ["The home policy pays its limit: \\$300,000.", "The umbrella pays the rest: \\$400,000."],
-      "answer": "Mia pays nothing above her deductible. Without the umbrella, she would owe \\$400,000."
+      "answer": "Both together cover all of it. Without the umbrella, she would owe \\$400,000."
     },
     {
       "id": "try-extra",

@@ -25,6 +25,43 @@
       "sources": ["auto", "oregon"]
     },
     {
+      "id": "try-state-why",
+      "type": "check",
+      "title": "Why does the state care?",
+      "item": {
+        "id": "state-why",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "You may drive without collision cover, but not without liability cover. Why does the state make this difference?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Collision cover costs too much for most people.",
+            "feedback": "The price is not the reason."
+          },
+          {
+            "id": "b",
+            "text": "Liability cover protects others, who did not choose the risk."
+          },
+          {
+            "id": "c",
+            "text": "The state earns money with liability cover.",
+            "feedback": "Private companies sell it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who has the loss in each case?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If you wreck your own car, it is your loss. If you hurt somebody, they need money that you may not have.",
+        "difficulty": 2.3,
+        "sources": ["auto", "oregon"]
+      }
+    },
+    {
       "id": "limits",
       "type": "text",
       "title": "What do “25/50/20” mean?",
@@ -42,6 +79,38 @@
         "Van: it pays 20,000. Missing: \\$12,000."
       ],
       "answer": "Dee owes 23,000 + 12,000 = \\$35,000, more than a year’s pay. The minimum is what the law asks for. It is not what a bad crash costs."
+    },
+    {
+      "id": "try-own-state",
+      "type": "check",
+      "title": "Your state’s three numbers",
+      "item": {
+        "id": "state-numbers",
+        "type": "numeric",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Look up the minimum of your state later. For now, take 30/60/15. A driver with this policy hits a new car that costs \\$48,000, and nobody is hurt. How many dollars does the driver have to pay?",
+        "answer": 33000,
+        "mistakes": [
+          {
+            "answer": 0,
+            "feedback": "The third number is the limit for things."
+          },
+          {
+            "answer": 18000,
+            "feedback": "The first number is for people."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which of the three numbers is for things?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "48,000 − 15,000 = 33,000. Now look up your own state, and work this out with its third number. Is it enough?",
+        "difficulty": 2.3,
+        "unit": "dollars",
+        "sources": ["oregon"]
+      }
     },
     {
       "id": "try-limits",
@@ -161,11 +230,11 @@
         "entries": [
           {
             "id": "a",
-            "text": "Take photos and write down names."
+            "text": "At the scene: take photos and write down names."
           },
           {
             "id": "b",
-            "text": "Call the company and get a claim number."
+            "text": "At home: call the company and get a claim number."
           },
           {
             "id": "c",
@@ -193,7 +262,7 @@
     {
       "id": "try-why",
       "type": "check",
-      "title": "Why does the state care?",
+      "title": "Which cover could go?",
       "item": {
         "id": "mandatory-auto",
         "type": "choice",
