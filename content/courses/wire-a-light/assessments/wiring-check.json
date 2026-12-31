@@ -587,7 +587,14 @@
               },
               "feedback": "There is still voltage on the board. Check the breaker.",
               "hint": "Hot to neutral, and hot to ground.",
-              "until": ["panel"]
+              "until": ["panel"],
+              "given": [
+                {
+                  "target": "panel",
+                  "check": { "type": "equals", "property": "locked", "value": true },
+                  "feedback": "A zero counts only while the breaker is locked. Without your lock, someone can switch it on right after your test. Lock it first, and then test."
+                }
+              ]
             },
             {
               "id": "meter-again",
@@ -908,7 +915,7 @@
           "name": "Work on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
+          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box. The test counts only when your lock was on the breaker first.",
           "sources": ["cfr-333"],
           "rule": {
             "type": "require-before",
@@ -935,7 +942,7 @@
           "name": "Work on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
+          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box. The test counts only when your lock was on the breaker first.",
           "sources": ["cfr-333"],
           "rule": {
             "type": "require-before",
@@ -962,7 +969,7 @@
           "name": "Work on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
+          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box. The test counts only when your lock was on the breaker first.",
           "sources": ["cfr-333"],
           "rule": {
             "type": "require-before",
@@ -988,7 +995,7 @@
           "name": "Work on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
+          "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box. The test counts only when your lock was on the breaker first.",
           "sources": ["cfr-333"],
           "rule": {
             "type": "require-before",
