@@ -551,7 +551,7 @@ A `graph-board` is a sheet with two axes. What the learner can move on it comes 
 | `join`: 2                                           | With 3 or 4 points, a shape. It gives `area` and `perimeter`. When two sides cross, `area` is `none` and no check on it passes                                                                                              |
 | `join`: 3                                           | With 2 points, a ray from A through B and on to the edge of the grid, with an arrow. It gives `join-slope` and `join-start`                                                                                                 |
 | `join`: 4                                           | With 2 points, a line segment from A to B. It gives `join-slope`, `join-start` and `length`                                                                                                                                 |
-| `join-2`: 1, 3 or 4                                 | With 4 points, the same for C and D, also beside a `join` of A and B. It gives `join-slope-2`, `join-start-2` and `length-2`                                                                                                |
+| `join-2`: 1, 3 or 4                                 | With 4 points, the same for C and D, also beside a `join` of A and B. It gives `join-slope-2` and `join-start-2`, and `length-2` unless it is a ray                                                                                                |
 | `lines`: 1 or 2                                     | `slope` and `start`, and `slope-2` and `start-2`. Two lines give `cross-x` and `cross-y`. `slope-step` is 0.5 unless set. Slopes go from -10 to 10, and further when the axes need it, such as 0 to 600 miles over 10 hours |
 | `curve`: 1                                          | A parabola: `vertex-x`, `vertex-y` and `stretch`, from -5 to 5. `stretch-step` is 0.25 unless set                                                                                                                           |
 | `curve`: 2                                          | Growth or decay: `first`, the height at 0, and `factor`, which it is multiplied by for each 1 across, up to 4. `factor-step` is 0.1 unless set. Growth of 5% needs 0.05. Count years from 0, not from 1900                  |
@@ -583,12 +583,18 @@ A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` f
 
 ### Draw an angle
 
-A `protractor-board` is a sheet with a protractor on a corner point. A green ray lies on a zero of the protractor. The learner turns the red ray by single degrees and reads the scale.
+A `protractor-board` is a sheet with a protractor on a corner point. A green ray lies on a zero of the protractor and stays there. The learner turns the red ray by single degrees and reads the scale. A step asks for `angle`, the size of the angle between the rays, from 0 to 180.
 
-| Property | Values                                                                                                                 |
-| -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `angle`  | The size of the angle between the rays, from 0 to 180. It starts at 90, or at `start-angle` in its `values`            |
-| `opens`  | `right` or `left`, the side to which the green ray points. It starts on the right, or on the left with `opens-left`: 1 |
+| `values`      | What it does                                                                    |
+| ------------- | ------------------------------------------------------------------------------- |
+| `opens-left`  | 1 when the green ray points to the left. Then the outer scale counts            |
+| `start-angle` | The angle at the start, 90 unless set. Choose one that is not right for the step |
+
+```json
+"materials": [
+  { "id": "protractor", "name": "Protractor", "equipment": "protractor-board", "values": { "opens-left": 1 } }
+]
+```
 
 ```json
 {
@@ -602,8 +608,7 @@ A `protractor-board` is a sheet with a protractor on a corner point. A green ray
 ```
 
 - The board never says how large the angle is, not even at a close look. The learner reads where the red ray crosses both scales, such as "8 marks past 40 on the inner scale, 2 marks past 130 on the outer scale". Which scale counts is for them to find out. Tell the size in the step that comes after.
-- With the green ray on the right, the inner scale counts, and on the left the outer one. Ask for both, on two boards or one after the other.
-- When the learner turns the green ray to the other side, the red one stays, so 48 becomes 132. Ask for `opens` first and then for `angle`.
+- With the green ray on the right, the inner scale counts. For practice with both scales, set out two boards, one for each side.
 - A range of one or two degrees on each side is fair, because the marks are close. A round picture in a corner of the sheet shows them larger.
 
 ### Pictures, letters and words

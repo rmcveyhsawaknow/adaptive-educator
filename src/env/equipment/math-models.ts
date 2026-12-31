@@ -467,7 +467,7 @@ export function buildMath(equipment: string, values?: Values): MathModel {
       case 'number-line':
         return numberLine(values)
       case PROTRACTOR:
-        return buildProtractor()
+        return buildProtractor(values)
       case 'clock':
         return clock()
       default:

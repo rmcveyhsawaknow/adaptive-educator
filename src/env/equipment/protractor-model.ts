@@ -3,7 +3,8 @@ import { COLOR, Kit } from '../look'
 import { arrow } from './graph-models'
 import type { Read } from './graph'
 import { hex, plate, type MathModel } from './plate'
-import { scalesAt } from './protractor'
+import type { Values } from './outfit'
+import { isLeft, scalesAt } from './protractor'
 
 // The sheet with the protractor, on a sloping board like the graphs.
 
@@ -15,7 +16,7 @@ const RADIUS = 0.36
 /** The round picture in an upper corner, which shows the marks beside the red ray larger. */
 const LENS = { radius: 0.1, times: 1.9 }
 
-function drawSheet(context: CanvasRenderingContext2D, scale: number, read: Read) {
+function drawSheet(context: CanvasRenderingContext2D, scale: number, read: Read, left: boolean) {
   const at = (degrees: number, radius: number): [number, number] => [
     Math.cos((degrees * PI) / 180) * radius * scale,
     (CORNER - Math.sin((degrees * PI) / 180) * radius) * scale,
@@ -44,10 +45,9 @@ function drawSheet(context: CanvasRenderingContext2D, scale: number, read: Read)
     line(at(degrees, RADIUS), at(degrees, RADIUS - (degrees % 10 ? (degrees % 5 ? 0.012 : 0.019) : 0.024)))
   }
 
-  const first = read('first-ray')
-  const { inner } = scalesAt(read('angle'), first ? 'left' : 'right')
+  const { inner } = scalesAt(read('angle'), left)
   for (const [degrees, color] of [
-    [first, COLOR.teal],
+    [left ? 180 : 0, COLOR.teal],
     [inner, COLOR.coral],
   ] as const) {
     context.strokeStyle = context.fillStyle = hex(color)
@@ -77,9 +77,9 @@ function drawSheet(context: CanvasRenderingContext2D, scale: number, read: Read)
     }
 }
 
-function draw(context: CanvasRenderingContext2D, scale: number, read: Read) {
-  drawSheet(context, scale, read)
-  const { inner } = scalesAt(read('angle'), read('first-ray') ? 'left' : 'right')
+function draw(context: CanvasRenderingContext2D, scale: number, read: Read, left: boolean) {
+  drawSheet(context, scale, read, left)
+  const { inner } = scalesAt(read('angle'), left)
   // Away from the red ray
   const side = inner > 90 ? 1 : -1
   const { radius, times } = LENS
@@ -98,7 +98,7 @@ function draw(context: CanvasRenderingContext2D, scale: number, read: Read) {
   context.translate(x, y)
   context.scale(times, times)
   context.translate(-lookX!, -(lookY! + CORNER * scale))
-  drawSheet(context, scale, read)
+  drawSheet(context, scale, read, left)
   context.restore()
   circle()
   context.strokeStyle = hex(COLOR.brass)
@@ -106,9 +106,10 @@ function draw(context: CanvasRenderingContext2D, scale: number, read: Read) {
   context.stroke()
 }
 
-export function buildProtractor(): MathModel {
+export function buildProtractor(values?: Values): MathModel {
+  const left = isLeft(values)
   let read: Read = () => 0
-  const paper = plate(WIDTH, DEPTH, 2048, (context, scale) => draw(context, scale, read))
+  const paper = plate(WIDTH, DEPTH, 2048, (context, scale) => draw(context, scale, read, left))
   paper.position.y = 0.0085
   const board = new Group().add(
     new Kit().box([WIDTH + 0.03, 0.016, DEPTH + 0.03], COLOR.walnut, { at: [0, 0, 0] }).build(),

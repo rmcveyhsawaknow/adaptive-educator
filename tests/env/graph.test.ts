@@ -162,6 +162,17 @@ describe('the graph board', () => {
     expect(world.noteOf('graph')).toBe(
       'both points are in the same place, points C and D are in the same place',
     )
+    // The second pair alone, as a line
+    const alone = graph({
+      points: 4,
+      'join-2': 1,
+      'start-x3': 0,
+      'start-y3': 0,
+      'start-x4': 2,
+      'start-y4': 4,
+    })
+    expect(read(alone, 'join-slope', 'join-slope-2')).toEqual([undefined, 2])
+    expect(alone.noteOf('graph')).toBe('a line through points C and D goes up to the right')
     // Without the points for it there is nothing to join.
     expect(graph({ points: 3, join: 1, 'join-2': 3 }).thing('graph').about).not.toContain('ray')
     expect(graph({ points: 4, join: 2, 'join-2': 3 }).thing('graph').about).not.toContain('ray')
