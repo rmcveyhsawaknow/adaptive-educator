@@ -1,0 +1,655 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "work-and-save-check",
+  "minutes": 32,
+  "title": "Show what you know: earn and save",
+  "summary": "Twenty questions about work, pay, taxes, help and savings.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-career",
+      "type": "choice",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "What is one good side of many years in one career?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You never have to learn again.",
+          "feedback": "Every field changes."
+        },
+        {
+          "id": "b",
+          "text": "You get better at it."
+        },
+        {
+          "id": "c",
+          "text": "Your pay can never fall.",
+          "feedback": "It can, if the field shrinks."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens when you do a thing for years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Skill and good contacts grow with time.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "t-train",
+      "type": "match",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Match each job with the training that comes first in the US.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "nursing assistant",
+          "right": "some weeks"
+        },
+        {
+          "id": "b",
+          "left": "practical nurse",
+          "right": "about one year"
+        },
+        {
+          "id": "c",
+          "left": "electrician",
+          "right": "four or five paid years"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one is an apprenticeship?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More training often means more pay, but also more time.",
+      "difficulty": 0.95,
+      "sources": ["ooh-assistants", "ooh-lpn", "ooh-electricians"]
+    },
+    {
+      "id": "t-decide",
+      "type": "multi",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Which decisions can change what you earn later in life? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "which classes you take"
+        },
+        {
+          "id": "b",
+          "text": "to learn a new skill at 40"
+        },
+        {
+          "id": "c",
+          "text": "the color of your bag",
+          "feedback": "This does not matter."
+        },
+        {
+          "id": "d",
+          "text": "to move to a town with more jobs"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What opens or shuts a door?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are many such choices, at every age.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-capital",
+      "type": "choice",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Ina learns to weld. Why can she earn more now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The course was dear.",
+          "feedback": "A boss does not pay for that."
+        },
+        {
+          "id": "b",
+          "text": "She is one year older.",
+          "feedback": "Age alone does not do it."
+        },
+        {
+          "id": "c",
+          "text": "She can do work that few others can."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What has the boss to gain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Her human capital has grown.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-training-cost",
+      "type": "numeric",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "A course costs \\$350 and takes 30 hours. Ben would earn \\$11 an hour in that time. After it, he earns \\$4 more an hour. After how many hours of work is the cost back?",
+      "answer": 170,
+      "mistakes": [
+        {
+          "answer": 680,
+          "feedback": "This is the full cost. Divide it by the gain."
+        },
+        {
+          "answer": 87.5,
+          "feedback": "Count the lost pay, too."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Fee plus lost pay, divided by 4.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "350 + 330 = 680, and 680 ÷ 4 = 170.",
+      "difficulty": 1.45,
+      "unit": "hours"
+    },
+    {
+      "id": "t-net",
+      "type": "numeric",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Gross pay \\$900. Off go: Social Security \\$56, Medicare \\$13, income tax \\$51, retirement \\$30. What is the net pay in dollars?",
+      "answer": 750,
+      "mistakes": [
+        {
+          "answer": 150,
+          "feedback": "This is what goes off."
+        },
+        {
+          "answer": 780,
+          "feedback": "Take off the retirement money, too."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Add the four, and subtract.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "900 − 150 = 750.",
+      "difficulty": 0.95,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-must",
+      "type": "match",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Match each deduction with its kind.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Medicare",
+          "right": "a tax that you must pay"
+        },
+        {
+          "id": "b",
+          "left": "money for retirement",
+          "right": "a choice of the worker"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Can the worker say no?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Taxes are a must.",
+      "difficulty": 0.95,
+      "sources": ["ss-worker"]
+    },
+    {
+      "id": "t-ss",
+      "type": "numeric",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Li earns \\$800 in a store. How many dollars go to Social Security in all, from Li *and* the boss?",
+      "answer": 99.2,
+      "mistakes": [
+        {
+          "answer": 49.6,
+          "feedback": "This is only Li’s part."
+        }
+      ],
+      "hints": [
+        {
+          "text": "12.4% of 800.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "49.60 + 49.60 = 99.20.",
+      "difficulty": 1.45,
+      "unit": "dollars",
+      "sources": ["ss-worker"]
+    },
+    {
+      "id": "t-survivor",
+      "type": "choice",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "A worker dies. His son is six. From which program can the son get money?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Social Security"
+        },
+        {
+          "id": "b",
+          "text": "SNAP, but only for school books",
+          "feedback": "SNAP is for food."
+        },
+        {
+          "id": "c",
+          "text": "none, because he never worked",
+          "feedback": "His father paid in."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who are “survivors”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Children of a worker who died can get monthly money.",
+      "difficulty": 0.5,
+      "sources": ["oasdi"]
+    },
+    {
+      "id": "t-low-high",
+      "type": "choice",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Ed earned little all his life, and Flo earned a lot. What is true of their Social Security at old age?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both get the same sum.",
+          "feedback": "Flo paid in more, and gets more."
+        },
+        {
+          "id": "b",
+          "text": "For Ed, it covers a larger part of his old pay."
+        },
+        {
+          "id": "c",
+          "text": "Ed gets more dollars than Flo.",
+          "feedback": "Flo gets more dollars."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of dollars, and then of the part.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More pay brings more dollars, but not in the same step.",
+      "difficulty": 1.45,
+      "sources": ["ss-share"]
+    },
+    {
+      "id": "t-taxed",
+      "type": "multi",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Which income counts for income tax? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "wages"
+        },
+        {
+          "id": "b",
+          "text": "interest from a bank"
+        },
+        {
+          "id": "c",
+          "text": "profit of your own shop"
+        },
+        {
+          "id": "d",
+          "text": "a hug from your aunt",
+          "feedback": "This is no income."
+        }
+      ],
+      "answers": ["a", "b", "c"],
+      "hints": [
+        {
+          "text": "Nearly all money that you earn counts.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Work, savings and business: all three count.",
+      "difficulty": 0.95,
+      "sources": ["gross"]
+    },
+    {
+      "id": "t-tips",
+      "type": "choice",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "A waiter gets \\$700 in tips in March. What must happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because tips are gifts.",
+          "feedback": "The law counts them as income."
+        },
+        {
+          "id": "b",
+          "text": "The guests must pay the tax.",
+          "feedback": "The waiter got the money."
+        },
+        {
+          "id": "c",
+          "text": "The waiter tells the boss."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How does the tax office learn of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The waiter reports the tips, and Social Security is taken from them, too. Who hides them can get a bill with a penalty.",
+      "difficulty": 1.45,
+      "sources": ["tips"]
+    },
+    {
+      "id": "t-help",
+      "type": "match",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Match each case with the help.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Mom earns little, and the baby needs shots.",
+          "right": "Medicaid"
+        },
+        {
+          "id": "b",
+          "left": "Grandpa’s pay is too low to buy enough food.",
+          "right": "SNAP"
+        },
+        {
+          "id": "c",
+          "left": "Dad’s plant shut down on Friday.",
+          "right": "unemployment insurance"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Doctor, food or lost pay?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each state has an office that says who can get it.",
+      "difficulty": 0.95,
+      "sources": ["medicaid", "snap"]
+    },
+    {
+      "id": "t-own-boss",
+      "type": "choice",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Why do people start a business, even if it is risky?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They never have to pay taxes.",
+          "feedback": "They pay more of them by themselves."
+        },
+        {
+          "id": "b",
+          "text": "They are sure to earn more.",
+          "feedback": "Many earn less at first."
+        },
+        {
+          "id": "c",
+          "text": "They want to decide for themselves."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a boss of your own not give you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Freedom and pride count. The price is a pay that is not sure.",
+      "difficulty": 0.95,
+      "sources": ["self"]
+    },
+    {
+      "id": "t-goal-five",
+      "type": "numeric",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "A family wants \\$7,200 for a used car in 5 years. How many dollars a month must it save?",
+      "answer": 120,
+      "mistakes": [
+        {
+          "answer": 1440,
+          "feedback": "This is for one year."
+        },
+        {
+          "answer": 600,
+          "feedback": "This would be right for one year. The family has five."
+        }
+      ],
+      "hints": [
+        {
+          "text": "5 years are 60 months.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7,200 ÷ 60 = 120.",
+      "difficulty": 0.95,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-hard",
+      "type": "multi",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "What can make it hard to save? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "low pay"
+        },
+        {
+          "id": "b",
+          "text": "a sick child"
+        },
+        {
+          "id": "c",
+          "text": "to like today more than later"
+        },
+        {
+          "id": "d",
+          "text": "an account with no fee",
+          "feedback": "This makes it easier."
+        }
+      ],
+      "answers": ["a", "b", "c"],
+      "hints": [
+        {
+          "text": "Think of life, and of character.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both play a part. Low pay is no fault of character.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "t-first",
+      "type": "choice",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "Which of these should have \\$600 ready *before* buying a fund?",
+      "options": [
+        {
+          "id": "a",
+          "text": "all of them"
+        },
+        {
+          "id": "b",
+          "text": "only a person with an old car",
+          "feedback": "Bad luck can hit anybody."
+        },
+        {
+          "id": "c",
+          "text": "only a person with children",
+          "feedback": "Bad luck can hit anybody."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Whom can bad luck hit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A small pot for bad luck comes first. Then nobody has to sell on a bad day.",
+      "difficulty": 1.45,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-gap",
+      "type": "numeric",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "A bank pays 2% on savings, and asks 10% for loans. What is left for the bank in a year for \\$3,000 saved and lent, in dollars?",
+      "answer": 240,
+      "mistakes": [
+        {
+          "answer": 300,
+          "feedback": "It pays the saver, too."
+        },
+        {
+          "answer": 60,
+          "feedback": "This is what the saver gets."
+        }
+      ],
+      "hints": [
+        {
+          "text": "8% of 3,000.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "300 − 60 = 240.",
+      "difficulty": 0.95,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-insured",
+      "type": "choice",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "An account at an insured credit union: up to which sum is it safe for one person?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\$25,000",
+          "feedback": "It is ten times as much."
+        },
+        {
+          "id": "b",
+          "text": "\\$250,000"
+        },
+        {
+          "id": "c",
+          "text": "There is no limit.",
+          "feedback": "There is one."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "It is the same as for a bank.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "NCUA and FDIC have the same limit. Stocks and funds are not insured by either.",
+      "difficulty": 0.95,
+      "sources": ["cu-insured"]
+    },
+    {
+      "id": "t-compound",
+      "type": "numeric",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "\\$2,000 at 5%, and the interest stays in. How many dollars are there after two years?",
+      "answer": 2205,
+      "mistakes": [
+        {
+          "answer": 2200,
+          "feedback": "In year 2, the interest counts, too."
+        },
+        {
+          "answer": 2100,
+          "feedback": "This is after one year."
+        }
+      ],
+      "hints": [
+        {
+          "text": "First 2,100. Then 5% of that.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,100 + 105 = 2,205.",
+      "difficulty": 1.45,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-72",
+      "type": "numeric",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "At 3% a year, in about how many years does money double?",
+      "answer": 24,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "This is the rate."
+        },
+        {
+          "answer": 33,
+          "feedback": "Use 72, and not 100."
+        }
+      ],
+      "hints": [
+        {
+          "text": "72 ÷ 3.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "72 ÷ 3 = 24.",
+      "difficulty": 0.95,
+      "unit": "years",
+      "sources": ["first"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "earn",
+      "title": "Work and pay",
+      "domains": ["social-studies.economics.work-and-take-home"],
+      "floor": 0.5
+    },
+    {
+      "id": "save",
+      "title": "Savings",
+      "domains": ["social-studies.economics.save-and-grow"],
+      "floor": 0.5
+    }
+  ]
+}

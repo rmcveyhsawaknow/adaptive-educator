@@ -1,0 +1,206 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-best-friend-is-time",
+  "title": "The best friend is time",
+  "summary": "Estimate what one sum and a yearly sum become, and see what ten years are worth.",
+  "skills": ["social-studies.economics.first-investments"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Only ten years later",
+      "body": "Ines and Joel do the same: \\$1,200 a year, at 6%, until they are 65. Ines starts at 30, and Joel at 40. He puts in \\$12,000 less. How much less does he get? (The numbers are made up.)"
+    },
+    {
+      "id": "ten",
+      "type": "image",
+      "title": "What ten years are worth",
+      "image": {
+        "src": "media/time.svg",
+        "alt": "Table. Start at 30: 1,200 dollars a year for 35 years, 42,000 put in, 133,700 at 65. Start at 40: 25 years, 30,000 put in, 65,800 at 65."
+      },
+      "body": "Joel gets about half. Ines’s first dollars had 35 years to earn, and their earnings earned, too. This is **compounding**. A real fund does not grow by the same rate each year.",
+      "sources": ["smart"]
+    },
+    {
+      "id": "lump",
+      "type": "text",
+      "title": "One sum: count the doublings",
+      "body": "How much is a single sum worth later? Use the Rule of 72. At 6%, money doubles every 12 years.\n\n\\$500 → 12 years → \\$1,000 → 12 years → \\$2,000 → 12 years → \\$4,000.\n\nSo \\$500 at age 14 can be about \\$4,000 at age 50.",
+      "sources": ["first"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A sum each year",
+      "problem": "You put in \\$100 at the end of each year, at 10%.",
+      "work": [
+        "After year 1: \\$100.",
+        "After year 2: 100 + 10% + 100 = \\$210.",
+        "After year 3: 210 + 21 + 100 = \\$331."
+      ],
+      "answer": "You put in \\$300, and have \\$331. Go on for 20 years, and it is about \\$5,700 for \\$2,000 put in."
+    },
+    {
+      "id": "try-series",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "series",
+        "type": "numeric",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "You put in \\$200 at the end of each year, at 5%. How many dollars do you have after the *second* payment?",
+        "answer": 410,
+        "mistakes": [
+          {
+            "answer": 400,
+            "feedback": "The first \\$200 earned something."
+          },
+          {
+            "answer": 420,
+            "feedback": "Only the first \\$200 earned."
+          }
+        ],
+        "hints": [
+          {
+            "text": "200 plus 5%, plus 200.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "200 + 10 + 200 = 410.",
+        "difficulty": 1.35,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "compounding-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.first-investments"],
+          "prompt": "What does *compounding* mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Your bank adds a fee each month.",
+              "feedback": "A fee makes it smaller."
+            },
+            {
+              "id": "b",
+              "text": "You put in more each year.",
+              "feedback": "It grows even without this."
+            },
+            {
+              "id": "c",
+              "text": "Gains bring new gains."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of the snowball.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What you earned starts to earn, too.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "three-doublings",
+          "type": "numeric",
+          "skills": ["social-studies.economics.first-investments"],
+          "prompt": "\\$800 grows by 9% a year. About how many dollars is it after 24 years?",
+          "answer": 6400,
+          "mistakes": [
+            {
+              "answer": 1600,
+              "feedback": "This is after 8 years."
+            },
+            {
+              "answer": 2528,
+              "feedback": "This is simple interest."
+            }
+          ],
+          "hints": [
+            {
+              "text": "72 ÷ 9 = 8 years for one doubling.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "24 years are three doublings: 1,600, 3,200, 6,400.",
+          "difficulty": 1.85,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "try-lump",
+      "type": "check",
+      "title": "One sum",
+      "item": {
+        "id": "lump-sum",
+        "type": "numeric",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "\\$1,500 grows by 4% a year. About how many dollars is it after 36 years?",
+        "answer": 6000,
+        "mistakes": [
+          {
+            "answer": 3000,
+            "feedback": "It doubles twice."
+          },
+          {
+            "answer": 1500,
+            "feedback": "This is what you put in."
+          }
+        ],
+        "hints": [
+          {
+            "text": "72 ÷ 4 = 18.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "36 years are two doublings: 3,000, and then 6,000.",
+        "difficulty": 1.35,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-start",
+      "type": "check",
+      "title": "Early or more?",
+      "item": {
+        "id": "late-start",
+        "type": "numeric",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "Look at Ines and Joel. For each dollar that Joel put in, how many dollars does he have at 65? Round to one place.",
+        "answer": 2.2,
+        "mistakes": [
+          {
+            "answer": 3.2,
+            "feedback": "This is for Ines."
+          }
+        ],
+        "hints": [
+          {
+            "text": "65,800 ÷ 30,000.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "65,800 ÷ 30,000 ≈ 2.2. For Ines, it is 133,700 ÷ 42,000 ≈ 3.2. Still, starting at 40 is far better than never.",
+        "difficulty": 1.85
+      }
+    },
+    {
+      "id": "low",
+      "type": "text",
+      "title": "If you can’t start yet",
+      "body": "Many families have nothing left to invest. The lesson is not “hurry, or you are lost”. It is: when you have something to spare, even \\$10 a month, start then. Time does a part of the work."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A bet is no plan”. Why not just buy a lottery ticket?"
+    }
+  ]
+}
