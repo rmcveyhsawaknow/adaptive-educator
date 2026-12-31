@@ -6,17 +6,17 @@ Department of education: [Colorado Department of Education](https://ed.cde.state
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
-| Math           | 3-5                | 84 + 30 of 114                        | 84 + 30 of 114                        |
+| Math           | 3-5                | 99 + 15 of 114                        | 99 + 15 of 114                        |
 | Math           | 6-8                | 99 + 27 of 126                        | 99 + 27 of 126                        |
 | Math           | 9-12               | 96 + 61 of 193, and 3 with a helper   | 96 + 61 of 193, and 3 with a helper   |
-| English        | K-2                | 91 + 86 of 347, and 48 with a helper  | 91 + 86 of 347, and 48 with a helper  |
-| English        | 3-5                | 155 + 66 of 352, and 82 with a helper | 155 + 66 of 352, and 82 with a helper |
-| English        | 6-8                | 104 + 58 of 290, and 40 with a helper | 104 + 58 of 290, and 40 with a helper |
+| English        | K-2                | 84 + 84 of 347, and 45 with a helper  | 84 + 84 of 347, and 45 with a helper  |
+| English        | 3-5                | 73 + 46 of 352, and 36 with a helper  | 73 + 46 of 352, and 36 with a helper  |
+| English        | 6-8                | 103 + 53 of 290, and 40 with a helper | 103 + 53 of 290, and 40 with a helper |
 | English        | 9-12               | 35 + 83 of 198                        | 35 + 83 of 198                        |
 | Science        | K-2                | 10 + 61 of 73                         | 10 + 61 of 73                         |
 | Science        | 3-5                | 38 + 46 of 86                         | 38 + 46 of 86                         |
