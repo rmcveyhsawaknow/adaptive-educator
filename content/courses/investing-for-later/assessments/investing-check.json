@@ -1,0 +1,538 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "investing-check",
+  "minutes": 34,
+  "title": "Show what you know: investing",
+  "summary": "Seventeen questions about return, risk, prices, costs, mixes and habits.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-return",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "You buy a fund for \\$400. After a year it is worth \\$412, and it paid you \\$8. What is the rate of return, in percent?",
+      "answer": 5,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "Count the payment."
+        },
+        {
+          "answer": 20,
+          "feedback": "This is in dollars. Divide by 400."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Change in price plus payment, divided by 400.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 ÷ 400 = 5%.",
+      "difficulty": 1.8,
+      "unit": "percent"
+    },
+    {
+      "id": "t-speculative",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Which of these is most speculative?",
+      "options": [
+        {
+          "id": "a",
+          "text": " government bond that pays interest twice a year",
+          "feedback": "It pays, and the risk is small."
+        },
+        {
+          "id": "b",
+          "text": " digital picture that pays nothing"
+        },
+        {
+          "id": "c",
+          "text": "n apartment that is rented out for many years",
+          "feedback": "It brings rent each month."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one brings no money while you own it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If it pays nothing, all depends on the next buyer.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-order",
+      "type": "order",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Put these in order from the lowest expected long-run return to the highest.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Treasury bonds"
+        },
+        {
+          "id": "b",
+          "text": "corporate bonds"
+        },
+        {
+          "id": "c",
+          "text": "stocks of large companies"
+        },
+        {
+          "id": "d",
+          "text": "stocks of small companies"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where are the swings largest?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More risk has to offer more expected return. Companies are less safe than the government, and small firms less safe than large ones.",
+      "difficulty": 2.3,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-young-old",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Why can the same person have a high risk tolerance at 25 and a low one at 63?",
+      "options": [
+        {
+          "id": "a",
+          "text": "lder people are not allowed to own stocks.",
+          "feedback": "They are."
+        },
+        {
+          "id": "b",
+          "text": "tocks swing more when their owner is older.",
+          "feedback": "They do not know their owner."
+        },
+        {
+          "id": "c",
+          "text": "here is less time to wait after a fall."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do 40 years give you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Age, income, savings and experience change. So the mix should be looked at again every few years.",
+      "difficulty": 2.3,
+      "sources": ["know"]
+    },
+    {
+      "id": "t-prices",
+      "type": "match",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Match each event with its most likely effect.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Interest rates fall from 6% to 4%.",
+          "right": "old bonds and homes rise in price"
+        },
+        {
+          "id": "b",
+          "left": "An airline earns less than everybody expected.",
+          "right": "its stock falls"
+        },
+        {
+          "id": "c",
+          "left": "A firm reports just what was expected.",
+          "right": "the stock hardly moves"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it new? Is it good or bad for the owner?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Old bonds with high interest become more valuable. Surprises move stocks.",
+      "difficulty": 2.75,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-costs",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "You have \\$20,000 in a fund that costs 1.2%. An index fund costs 0.05%. How many dollars more does the first one take this year?",
+      "answer": 230,
+      "mistakes": [
+        {
+          "answer": 240,
+          "feedback": "The index fund takes a little, too."
+        },
+        {
+          "answer": 10,
+          "feedback": "This is what the index fund takes."
+        }
+      ],
+      "hints": [
+        {
+          "text": "1.15% of 20,000.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "240 − 10 = 230.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-real",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "An investment made 5.6% before inflation. Prices rose by 3.4%. What was the real return, in percent?",
+      "answer": 2.2,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "Take inflation off."
+        },
+        {
+          "answer": 5.6,
+          "feedback": "This is the nominal return."
+        }
+      ],
+      "hints": [
+        {
+          "text": "5.6 − 3.4.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5.6 − 3.4 = 2.2.",
+      "difficulty": 1.8,
+      "unit": "percent"
+    },
+    {
+      "id": "t-tax",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Two people each gain \\$1,000. Kay sold her stock after 7 months. Lou got interest on a CD. Who pays the lower long-term rate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "either of them"
+        },
+        {
+          "id": "b",
+          "text": "ay, because stock always has the lower rate",
+          "feedback": "She held it for less than a year."
+        },
+        {
+          "id": "c",
+          "text": "ou, because a CD is safer",
+          "feedback": "Interest is taxed like wages."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "For how long must you own it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only gains on things owned for more than one year get the long-term rate.",
+      "difficulty": 2.75,
+      "sources": ["one-year"]
+    },
+    {
+      "id": "t-spread",
+      "type": "match",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "asset allocation",
+          "right": "how much goes into stocks, bonds and cash"
+        },
+        {
+          "id": "b",
+          "left": "diversification",
+          "right": "many different firms within one kind"
+        },
+        {
+          "id": "c",
+          "left": "liquidity",
+          "right": "how fast you can turn it into cash"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Kinds, number or speed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You need all three to build a plan.",
+      "difficulty": 1.8,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-target",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "What does a target date fund for 2070 do as the years pass?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t buys more and more stocks to catch up.",
+          "feedback": "It is the other way around."
+        },
+        {
+          "id": "b",
+          "text": "t moves from stocks to bonds and cash."
+        },
+        {
+          "id": "c",
+          "text": "t pays out all the money in 2070 by law.",
+          "feedback": "You decide when to take it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a person near the goal need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The closer the date, the less it may swing.",
+      "difficulty": 2.3,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-mix",
+      "type": "match",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Match each goal with a mix that fits.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "college in 1 year",
+          "right": "100% cash and short bonds"
+        },
+        {
+          "id": "b",
+          "left": "a home in 7 years",
+          "right": "30% stocks, 70% bonds and cash"
+        },
+        {
+          "id": "c",
+          "left": "old age in 41 years",
+          "right": "90% stocks, 10% bonds"
+        }
+      ],
+      "hints": [
+        {
+          "text": "How long can the money wait?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Time decides how many bad years you can sit out.",
+      "difficulty": 2.75
+    },
+    {
+      "id": "t-benchmark",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Your fund made 7.2%. Its benchmark made 8.0%. The fund costs 0.9% and the return is after costs. What did the fund make *before* costs, in percent?",
+      "answer": 8.1,
+      "mistakes": [
+        {
+          "answer": 8.9,
+          "feedback": "Add the costs to the return of the fund."
+        },
+        {
+          "answer": 6.3,
+          "feedback": "The costs are already taken off."
+        }
+      ],
+      "hints": [
+        {
+          "text": "7.2 is what was left.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7.2 + 0.9 = 8.1. The manager did beat the market a little, but the costs took more than that.",
+      "difficulty": 1.8,
+      "unit": "percent"
+    },
+    {
+      "id": "t-etf",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Which is an advantage of an ETF on a broad index over five single stocks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t can never lose value.",
+          "feedback": "If the market falls, it falls."
+        },
+        {
+          "id": "b",
+          "text": "t always beats the best of the five stocks.",
+          "feedback": "The best one will do better."
+        },
+        {
+          "id": "c",
+          "text": "ne failed firm hardly matters."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many firms are in it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One purchase spreads the money over hundreds of firms, at a low cost.",
+      "difficulty": 2.3,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-bias",
+      "type": "match",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Match each habit with a rule that helps.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "selling in panic when prices fall",
+          "right": "invest the same sum each month by itself"
+        },
+        {
+          "id": "b",
+          "left": "too much stock of the own employer",
+          "right": "not more than a tenth in one firm"
+        },
+        {
+          "id": "c",
+          "left": "only firms from the home country",
+          "right": "add a fund with firms from all over the world"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What makes the mistake harder?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A rule made in calm times protects you in wild ones.",
+      "difficulty": 2.75
+    },
+    {
+      "id": "t-robo",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "How can automatic investing help against feelings?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t buys without asking how you feel."
+        },
+        {
+          "id": "b",
+          "text": "t knows tomorrow’s prices in advance.",
+          "feedback": "Nobody does."
+        },
+        {
+          "id": "c",
+          "text": "t stops all losses on the first bad day.",
+          "feedback": "No tool can do this."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "When do people make mistakes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Most mistakes happen in fear or greed. A program has neither.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-net",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Savings \\$1,500, funds \\$4,000, car \\$5,000, student loan \\$8,200, card \\$700. What is the net worth, in dollars?",
+      "answer": 1600,
+      "mistakes": [
+        {
+          "answer": 10500,
+          "feedback": "Take off what is owed."
+        },
+        {
+          "answer": 2300,
+          "feedback": "Take off the card balance, too."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is owned minus what is owed.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10,500 − 8,900 = 1,600.",
+      "difficulty": 1.8,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-door",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Rosa’s employer adds 50 cents to each dollar that she saves in its plan, up to 6% of pay. The plan has only eight funds. She also likes an app with 5,000 funds. What should she do *first*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ut all in the app, because it has more choice",
+          "feedback": "She would miss the money from her employer."
+        },
+        {
+          "id": "b",
+          "text": "ait until the plan has more funds",
+          "feedback": "Each month without the match is lost."
+        },
+        {
+          "id": "c",
+          "text": "ave in the plan until she has the full match"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which door adds 50% at once?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "No fund can promise 50%. After she has the full match, she can use other doors.",
+      "difficulty": 2.75,
+      "sources": ["k401"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "return",
+      "title": "Return, risk, prices and costs",
+      "domains": ["social-studies.economics.investment-return-and-risk"],
+      "floor": 0.5
+    },
+    {
+      "id": "choices",
+      "title": "Mix, yardstick and habits",
+      "domains": ["social-studies.economics.investment-choices"],
+      "floor": 0.5
+    }
+  ]
+}

@@ -6,19 +6,19 @@ Department of education: [Kansas State Department of Education](https://www.ksde
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
-| Math             | K-2                | 46 + 30 of 84, and 8 with a helper   | 46 + 30 of 84, and 8 with a helper   |
+| Math             | K-2                | 60 + 14 of 84, and 10 with a helper  | 60 + 14 of 84, and 10 with a helper  |
 | Math             | 3-5                | 93 + 16 of 109                       | 93 + 16 of 109                       |
-| Math             | 6-8                | 111 + 18 of 133                      | 111 + 18 of 133                      |
+| Math             | 6-8                | 107 + 20 of 133                      | 107 + 20 of 133                      |
 | Math             | 9-12               | 94 + 70 of 201, and 3 with a helper  | 94 + 70 of 201, and 3 with a helper  |
-| English          | K-2                | 90 + 58 of 293, and 16 with a helper | 90 + 58 of 293, and 16 with a helper |
-| English          | 3-5                | 90 + 31 of 321, and 29 with a helper | 90 + 31 of 321, and 29 with a helper |
+| English          | K-2                | 71 + 58 of 293, and 16 with a helper | 71 + 58 of 293, and 16 with a helper |
+| English          | 3-5                | 90 + 29 of 321, and 29 with a helper | 90 + 29 of 321, and 29 with a helper |
 | English          | 6-8                | 99 + 42 of 276, and 35 with a helper | 99 + 42 of 276, and 35 with a helper |
 | English          | 9-12               | 46 + 60 of 172                       | 46 + 60 of 172                       |
-| Science          | K-2                | 8 + 24 of 33                         | 8 + 24 of 33                         |
+| Science          | K-2                | 22 + 5 of 33, and 5 with a helper    | 22 + 5 of 33, and 5 with a helper    |
 | Science          | 3-5                | 38 + 6 of 45, and 1 with a helper    | 38 + 6 of 45, and 1 with a helper    |
 | Science          | 6-8                | 30 + 29 of 59                        | 30 + 29 of 59                        |
 | Science          | 9-12               | 33 + 35 of 71                        | 33 + 35 of 71                        |
@@ -32,7 +32,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Personal finance | 9-12               | 0 + 19 of 68                         | 0 + 19 of 68                         |
 | Personal finance | More than one band | 1 + 45 of 66                         | 1 + 45 of 66                         |
 
-Not compared: Arts and Career and technical education. The reviewers compared 6 of our courses with tests or program standards of Kansas. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 7 of our courses with tests or program standards of Kansas. What they found stands in the result of each course.
 
 ## Standards
 

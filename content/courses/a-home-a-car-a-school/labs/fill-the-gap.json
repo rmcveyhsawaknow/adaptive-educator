@@ -1,0 +1,241 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "fill-the-gap",
+  "minutes": 18,
+  "title": "Fill the gap",
+  "summary": "Find what is left to pay for a year, compare the debt of two paths, and sort the sources of money.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.pay-for-training"],
+  "difficulty": 2.65,
+  "goal": "All numbers are made up. Do parts 1 and 2 in order.\n\n1. *The gap.* A year at a school costs \\$18,000. A grant pays \\$5,000, a scholarship \\$3,000, a work-study job \\$2,500, and savings \\$1,500. Set the line “Gap” to what is still missing, in dollars.\n2. *Two paths.* At a university, a student has to borrow \\$9,000 a year. At a community college, \\$2,000 a year. On the chart “Debt after 4 years”, set bar 1 to the debt after four years at the university. Set bar 2 to the debt after two years at the community college and two at the university. Leave out the interest.\n3. *Six sources.* Bring money that you never pay back or work for to “A gift”. Bring a debt to “Pay it back”. Bring money that you get for work to “Earn it”.",
+  "materials": [
+    {
+      "id": "gap",
+      "name": "Line “Gap”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10000,
+        "step": 500,
+        "start": 0
+      }
+    },
+    {
+      "id": "debt",
+      "name": "Chart “Debt after 4 years”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 40000,
+        "step": 1000
+      }
+    },
+    {
+      "id": "gift",
+      "name": "Basket “A gift”",
+      "equipment": "place-basket",
+      "only": true
+    },
+    {
+      "id": "back",
+      "name": "Bank “Pay it back”",
+      "equipment": "place-bank",
+      "only": true
+    },
+    {
+      "id": "earn",
+      "name": "Counter “Earn it”",
+      "equipment": "place-counter",
+      "only": true
+    },
+    {
+      "id": "g-pell",
+      "name": "Invoice “Pell Grant”",
+      "equipment": "thing-invoice"
+    },
+    {
+      "id": "g-club",
+      "name": "Newspaper “Scholarship of a sports club”",
+      "equipment": "thing-newspaper"
+    },
+    {
+      "id": "g-sub",
+      "name": "Building “Subsidized federal loan”",
+      "equipment": "thing-building"
+    },
+    {
+      "id": "g-bank",
+      "name": "Phone “Loan from an app: approved in 3 minutes”",
+      "equipment": "thing-phone"
+    },
+    {
+      "id": "g-lib",
+      "name": "Book “Work-study job in the library”",
+      "equipment": "thing-law-book"
+    },
+    {
+      "id": "g-summer",
+      "name": "Ladder “Summer job as a painter”",
+      "equipment": "thing-ladder"
+    }
+  ],
+  "stages": [
+    {
+      "id": "gap-stage",
+      "title": "The gap",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-gap",
+          "instruction": "Set the line “Gap” to what is still missing for the year, in dollars.",
+          "action": "set",
+          "target": "gap",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 6000
+          },
+          "hint": "Add all that is there. Then take it from 18,000.",
+          "feedback": "18,000 − 12,000.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "debt-stage",
+      "title": "Two paths",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-uni",
+          "instruction": "Set bar 1 to the debt after four years at the university.",
+          "action": "set",
+          "target": "debt",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 36000
+          },
+          "hint": "\\$9,000 for each year.",
+          "feedback": "4 × 9,000."
+        },
+        {
+          "id": "set-two",
+          "instruction": "Set bar 2 to the debt after two years at the community college and two at the university.",
+          "action": "set",
+          "target": "debt",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 22000
+          },
+          "hint": "Two years at 2,000, and two at 9,000.",
+          "feedback": "4,000 + 18,000. This is 14,000 less."
+        }
+      ]
+    },
+    {
+      "id": "sort-stage",
+      "title": "Six sources",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-pell",
+          "instruction": "“Pell Grant”. Bring it to “A gift”, “Pay it back” or “Earn it”.",
+          "action": "place",
+          "target": "g-pell",
+          "to": "gift",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do you pay it back? Do you work for it?",
+          "feedback": "A grant is a gift, if you stay in school."
+        },
+        {
+          "id": "put-club",
+          "instruction": "“Scholarship of a sports club”. Bring it to “A gift”, “Pay it back” or “Earn it”.",
+          "action": "place",
+          "target": "g-club",
+          "to": "gift",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do you pay it back? Do you work for it?",
+          "feedback": "A scholarship is a gift."
+        },
+        {
+          "id": "put-sub",
+          "instruction": "“Subsidized federal loan”. Bring it to “A gift”, “Pay it back” or “Earn it”.",
+          "action": "place",
+          "target": "g-sub",
+          "to": "back",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do you pay it back?",
+          "feedback": "The government pays the interest while you learn. The loan itself is yours to pay."
+        },
+        {
+          "id": "put-bank",
+          "instruction": "“Loan from an app: approved in 3 minutes”. Bring it to “A gift”, “Pay it back” or “Earn it”.",
+          "action": "place",
+          "target": "g-bank",
+          "to": "back",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do you pay it back?",
+          "feedback": "It is a private loan. Look at federal loans first."
+        },
+        {
+          "id": "put-lib",
+          "instruction": "“Work-study job in the library”. Bring it to “A gift”, “Pay it back” or “Earn it”.",
+          "action": "place",
+          "target": "g-lib",
+          "to": "earn",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you give for it?",
+          "feedback": "You work some hours a week, and get paid."
+        },
+        {
+          "id": "put-summer",
+          "instruction": "“Summer job as a painter”. Bring it to “A gift”, “Pay it back” or “Earn it”.",
+          "action": "place",
+          "target": "g-summer",
+          "to": "earn",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you give for it?",
+          "feedback": "You work, and save the pay for the school year."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 18,
+    "passScore": 0.7
+  },
+  "sources": ["aid"]
+}

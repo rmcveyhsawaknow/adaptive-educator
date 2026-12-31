@@ -27,7 +27,7 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "lessons/who-eats-what#eats",
@@ -60,6 +60,10 @@
         {
           "place": "lessons/young-plants-too#grow",
           "note": "Right: seed leaves are round and plain, the real leaves come after them and have the shape of the kind. The picture shows both."
+        },
+        {
+          "place": "labs/light-and-needs#put-egg",
+          "note": "Played again after PR 1707, which changed how the app answers work on a later part. The listed order mistake now costs only a little of the order score. Still bound to 1 by the other listed lab mistake, labs/light-and-needs#sort [fix first]; seen there: the pig on its right tray before the plant steps still counts as a miss with \"The box is dark. Set the light to 0.\""
         }
       ],
       "improve": "Put the egg and the seed into one stage with the other six pictures, so that any order is right. The cited page on seedlings could not be opened here, so that point rests on known plant facts."
@@ -212,7 +216,7 @@
     },
     {
       "question": "T4",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/inside-the-bean-plant#water-in-leaves",
@@ -233,6 +237,10 @@
         {
           "place": "labs/light-and-needs#put-egg",
           "note": "Played: after the plant, the egg on “Will be a bird” is refused with \"That comes later. First: A pig: must it eat …\". The goal only says that all eight pictures lie on the right trays, so this is a right move."
+        },
+        {
+          "place": "labs/light-and-needs#put-egg",
+          "note": "Played again after PR 1707, which changed how the app answers work on a later part. The listed order mistake now costs only a little of the order score. Still bound to 1 by the other listed lab mistake, labs/light-and-needs#sort [fix first]; seen there: the pig on its right tray before the plant steps still counts as a miss with \"The box is dark. Set the light to 0.\""
         }
       ],
       "improve": "Put the egg and the seed into the same stage as the other six pictures, or say in the goal that they come last. Let the child say before the 14 days what will happen."
@@ -524,39 +532,28 @@
       "framework": "target",
       "code": "science/animals-get-food-from-living-things",
       "coverage": "part",
-      "where": [
-        "lessons/who-eats-what#eats",
-        "lessons/who-eats-what#try-eat"
-      ],
+      "where": ["lessons/who-eats-what#eats", "lessons/who-eats-what#try-eat"],
       "note": "Taught and practiced with every learner. No item of the check asks where animals get their food from."
     },
     {
       "framework": "target",
       "code": "science/variation-within-a-kind",
       "coverage": "part",
-      "where": [
-        "lessons/alike-but-not-the-same#leaves"
-      ],
+      "where": ["lessons/alike-but-not-the-same#leaves"],
       "note": "Leaves of one kind of tree differ in size. Single plants or animals beyond parents and young are not compared in practice or test."
     },
     {
       "framework": "target",
       "code": "science/living-things-need-air-and-space",
       "coverage": "part",
-      "where": [
-        "lessons/what-animals-need#needs",
-        "lessons/the-big-pattern#chart"
-      ],
+      "where": ["lessons/what-animals-need#needs", "lessons/the-big-pattern#chart"],
       "note": "Air for all and a safe place for animals are taught. Space is not, and neither air nor shelter is tested as the right answer."
     },
     {
       "framework": "target",
       "code": "science/identify-plant-parts",
       "coverage": "part",
-      "where": [
-        "lessons/inside-a-plant#roots",
-        "lessons/inside-a-plant#try-inside"
-      ],
+      "where": ["lessons/inside-a-plant#roots", "lessons/inside-a-plant#try-inside"],
       "note": "Roots, stem and leaves are shown and used. Flowers and fruits are not, and the check asks only for the tubes."
     }
   ],
@@ -567,8 +564,8 @@
       "role": "subject",
       "place": "labs/light-and-needs#put-egg",
       "what": "A right picture is refused, although the goal names no order for the eight pictures.",
-      "evidence": "Played in code: after the plant part, the egg goes on the tray “Will be a bird” first. The lab answers “That comes later. First: A pig: must it eat, or does it make its own food?” The seed on its tray gets the same. Each costs a step in order.",
-      "serious": "fix first"
+      "evidence": "Played in code: after the plant part, the egg goes on the tray “Will be a bird” first. The lab answers “That comes later. First: A pig: must it eat, or does it make its own food?” The seed on its tray gets the same. Each costs a step in order. Played again after PR 1707: After the plant part, egg and seed on their right trays were refused without a miss: \"That comes later. First: A pig: must it eat, or does it make its own food?\" The lab passes with 0.96; only order falls. At independent it says only \"Something else has to be done before that.\"",
+      "serious": "can wait"
     },
     {
       "role": "subject",
@@ -588,12 +585,10 @@
       "role": "teacher",
       "place": "labs/light-and-needs#put-egg",
       "what": "A right move is refused, although the goal names no order for the pictures.",
-      "evidence": "Goal: \"Then all eight pictures lie on the right trays.\" Played after the plant steps: egg on “Will be a bird” and seed on “Will be a tree” are both refused with \"That comes later. First: A pig: must it eat, or does it make its own food?\" They only count after the other six.",
-      "serious": "fix first"
+      "evidence": "Goal: \"Then all eight pictures lie on the right trays.\" Played after the plant steps: egg on “Will be a bird” and seed on “Will be a tree” are both refused with \"That comes later. First: A pig: must it eat, or does it make its own food?\" They only count after the other six. Played again after PR 1707: Same play: egg and seed are refused until the six other pictures lie right, no miss is counted, the first step is named, and the lab passes with 0.96. At independent it says only \"Something else has to be done before that.\"",
+      "serious": "can wait"
     }
   ],
   "disagreements": [],
-  "issues": [
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1544"
-  ]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1544"]
 }

@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "carry-it-or-pass-it-on",
+  "minutes": 18,
+  "title": "Carry it or pass it on?",
+  "summary": "Compare two policies in numbers, then decide what to do with six risks.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.insurance-choices"],
+  "difficulty": 2.05,
+  "goal": "Omar has \\$1,200 in savings. All numbers are made up. Do parts 1 and 2 in order.\n\n1. *Two policies.* Policy A costs \\$100 a month and has a deductible of \\$500. Policy B costs \\$950 a year and has a deductible of \\$1,500. On the chart “One year”, set bar 1 to what A costs in a year without a crash, and bar 2 to what A costs with one crash of \\$5,000. Set bars 3 and 4 in the same way for B.\n2. *When does B win?* Set the line “Years” to the number of years without a crash after which B has saved its higher deductible.\n3. *Six risks.* Bring a loss that could ruin him to “Insure it”. Bring a small loss that he can pay from his savings to “Keep it”. Bring a risk that he can make smaller with a simple habit to “Lower it”.",
+  "materials": [
+    {
+      "id": "year",
+      "name": "Chart “One year”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 3000,
+        "step": 50
+      }
+    },
+    {
+      "id": "years",
+      "name": "Line “Years”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1,
+        "start": 0
+      }
+    },
+    {
+      "id": "insure",
+      "name": "Bank “Insure it”",
+      "equipment": "place-bank",
+      "only": true
+    },
+    {
+      "id": "keep",
+      "name": "Coins “Keep it”",
+      "equipment": "place-coins",
+      "only": true
+    },
+    {
+      "id": "lower",
+      "name": "Barrier “Lower it”",
+      "equipment": "place-stop",
+      "only": true
+    },
+    {
+      "id": "r-crash",
+      "name": "Car “He hurts someone in a crash”",
+      "equipment": "thing-car"
+    },
+    {
+      "id": "r-cup",
+      "name": "Cup “His cup breaks”",
+      "equipment": "thing-cup"
+    },
+    {
+      "id": "r-pass",
+      "name": "Padlock “A thief guesses his password, 1234”",
+      "equipment": "thing-padlock"
+    },
+    {
+      "id": "r-ill",
+      "name": "Nurse “A long stay in the hospital”",
+      "equipment": "thing-nurse"
+    },
+    {
+      "id": "r-boots",
+      "name": "Coats “His $60 coat wears out”",
+      "equipment": "thing-coats"
+    },
+    {
+      "id": "r-key",
+      "name": "Key “He loses his key, because it is always loose in his pocket”",
+      "equipment": "thing-key"
+    }
+  ],
+  "stages": [
+    {
+      "id": "year-stage",
+      "title": "Two policies",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-a",
+          "instruction": "Policy A costs \\$100 a month. Set bar 1 to its cost in a year without a crash.",
+          "action": "set",
+          "target": "year",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 1200
+          },
+          "hint": "A year has twelve months.",
+          "feedback": "12 × 100."
+        },
+        {
+          "id": "set-a-crash",
+          "instruction": "Policy A has a deductible of \\$500. Set bar 2 to its cost in a year with one crash of \\$5,000.",
+          "action": "set",
+          "target": "year",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 1700
+          },
+          "hint": "What does he pay himself?",
+          "feedback": "1,200 + 500."
+        },
+        {
+          "id": "set-b",
+          "instruction": "Policy B costs \\$950 a year. Set bar 3 to its cost in a year without a crash.",
+          "action": "set",
+          "target": "year",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 950
+          },
+          "hint": "The price is for a year already.",
+          "feedback": "950."
+        },
+        {
+          "id": "set-b-crash",
+          "instruction": "Policy B has a deductible of \\$1,500. Set bar 4 to its cost in a year with one crash of \\$5,000.",
+          "action": "set",
+          "target": "year",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 2450
+          },
+          "hint": "What does he pay himself?",
+          "feedback": "950 + 1,500."
+        }
+      ]
+    },
+    {
+      "id": "win-stage",
+      "title": "When does B win?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-years",
+          "instruction": "Set the line “Years” to the number of years without a crash after which B has saved its higher deductible.",
+          "action": "set",
+          "target": "years",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 4
+          },
+          "hint": "What does B save each year? How much higher is its deductible?",
+          "feedback": "B saves 250 each year, and its deductible is 1,000 higher.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "risk-stage",
+      "title": "Six risks",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-crash",
+          "instruction": "“He hurts someone in a crash”. Bring it to “Insure it”, “Keep it” or “Lower it”.",
+          "action": "place",
+          "target": "r-crash",
+          "to": "insure",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could it ruin him?",
+          "feedback": "It could cost far more than he will ever have."
+        },
+        {
+          "id": "put-cup",
+          "instruction": "“His cup breaks”. Bring it to “Insure it”, “Keep it” or “Lower it”.",
+          "action": "place",
+          "target": "r-cup",
+          "to": "keep",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could it ruin him?",
+          "feedback": "A new cup costs a few dollars."
+        },
+        {
+          "id": "put-pass",
+          "instruction": "“A thief guesses his password, 1234”. Bring it to “Insure it”, “Keep it” or “Lower it”.",
+          "action": "place",
+          "target": "r-pass",
+          "to": "lower",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which simple habit would help?",
+          "feedback": "A long password makes it far less likely, and costs nothing."
+        },
+        {
+          "id": "put-ill",
+          "instruction": "“A long stay in the hospital”. Bring it to “Insure it”, “Keep it” or “Lower it”.",
+          "action": "place",
+          "target": "r-ill",
+          "to": "insure",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could it ruin him?",
+          "feedback": "A long stay can cost more than he earns in years."
+        },
+        {
+          "id": "put-boots",
+          "instruction": "“His \\$60 coat wears out”. Bring it to “Insure it”, “Keep it” or “Lower it”.",
+          "action": "place",
+          "target": "r-boots",
+          "to": "keep",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could it ruin him?",
+          "feedback": "It will happen for sure, and he can plan for it."
+        },
+        {
+          "id": "put-key",
+          "instruction": "“He loses his key, because it is always loose in his pocket”. Bring it to “Insure it”, “Keep it” or “Lower it”.",
+          "action": "place",
+          "target": "r-key",
+          "to": "lower",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which simple habit would help?",
+          "feedback": "A hook by the door and a ring on his belt make it less likely."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 18,
+    "passScore": 0.7
+  },
+  "sources": ["deductible"]
+}

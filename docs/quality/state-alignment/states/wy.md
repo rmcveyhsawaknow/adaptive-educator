@@ -6,20 +6,20 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 42 + 25 of 78, and 10 with a helper   | 42 + 25 of 78, and 10 with a helper   |
+| Math           | K-2                | 51 + 9 of 78, and 17 with a helper    | 51 + 9 of 78, and 17 with a helper    |
 | Math           | 3-5                | 79 + 9 of 88                          | 79 + 9 of 88                          |
-| Math           | 6-8                | 107 + 25 of 132                       | 107 + 25 of 132                       |
+| Math           | 6-8                | 100 + 31 of 132                       | 100 + 31 of 132                       |
 | Math           | 9-12               | 41 + 14 of 60                         | 41 + 14 of 60                         |
-| English        | K-2                | 79 + 37 of 224, and 17 with a helper  | 79 + 37 of 224, and 17 with a helper  |
-| English        | 3-5                | 60 + 22 of 262, and 31 with a helper  | 60 + 22 of 262, and 31 with a helper  |
+| English        | K-2                | 60 + 39 of 224, and 17 with a helper  | 60 + 39 of 224, and 17 with a helper  |
+| English        | 3-5                | 60 + 21 of 262, and 31 with a helper  | 60 + 21 of 262, and 31 with a helper  |
 | English        | 6-8                | 102 + 36 of 273, and 36 with a helper | 102 + 36 of 273, and 36 with a helper |
 | English        | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| Science        | K-2                | 1 + 11 of 13                          | 1 + 11 of 13                          |
+| Science        | K-2                | 7 + 2 of 13, and 3 with a helper      | 7 + 2 of 13, and 3 with a helper      |
 | Science        | 3-5                | 14 + 2 of 17, and 1 with a helper     | 14 + 2 of 17, and 1 with a helper     |
 | Science        | 6-8                | 11 + 17 of 28                         | 11 + 17 of 28                         |
 | Science        | 9-12               | 10 + 19 of 29                         | 10 + 19 of 29                         |

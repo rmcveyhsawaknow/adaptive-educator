@@ -1,0 +1,225 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "taxes-that-help-you-save",
+  "title": "Taxes that help you save",
+  "summary": "Compare accounts for old age, school and health that lower your taxes.",
+  "skills": ["social-studies.economics.retirement-income"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The state wants you to save",
+      "body": "Omar and Pia both save \\$200 a month in the same fund. After 40 years, Pia has far more. She did not choose better stocks. She chose another *kind of account*. What is so special about it?"
+    },
+    {
+      "id": "ira",
+      "type": "text",
+      "title": "Accounts with a tax advantage",
+      "body": "In a normal account, you pay tax each year on interest and dividends. In a **tax-deferred** account, you pay later, so more money can grow.\n\nAn *IRA* (individual retirement account) is one that you open yourself. A *401(k)* is one through your employer. Both come in two forms: **traditional** and **Roth**.",
+      "sources": ["ira", "k401", "roth"]
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Pay now, or pay later",
+      "image": {
+        "src": "media/ira.svg",
+        "alt": "Table. Traditional: no tax now, tax when you take it out. Better if your tax rate will be lower. Roth: tax now, none later. Better if it will be higher."
+      },
+      "body": "The law sets a limit for what you may put in each year. For IRAs, one limit covers *both* kinds together. It rises with prices, so look up this year’s number on the site of the tax office. People from 50 on may add more. With a high income, the Roth IRA is closed. If you take money out before 59½, you often pay a 10% penalty.",
+      "sources": ["ira-limit", "roth", "k401"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Which one is better?",
+      "problem": "Pia puts in \\$1,000 of pay. It grows to seven times as much. Her tax rate is 12% now, and will be 22% later.",
+      "work": [
+        "Traditional: 1,000 × 7 = 7,000. Then 22% tax: \\$5,460 left.",
+        "Roth: first 12% tax, so \\$880 goes in. 880 × 7 = \\$6,160, and no tax."
+      ],
+      "answer": "For Pia, Roth is better, because she pays the lower rate now. If both rates were the same, both accounts would give the same."
+    },
+    {
+      "id": "try-ira",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ira-compare",
+        "type": "numeric",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "You put in \\$2,000 of pay, and it grows to four times as much. Your tax rate is 24% now and 12% later. How many dollars more does the traditional account leave you than the Roth?",
+        "answer": 960,
+        "mistakes": [
+          {
+            "answer": 7040,
+            "feedback": "This is the traditional account. Compare it with the Roth."
+          },
+          {
+            "answer": 6080,
+            "feedback": "This is the Roth account."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Traditional: 2,000 × 4, then 12% off. Roth: first 24% off, then × 4.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Traditional: 8,000 − 960 = 7,040. Roth: 1,520 × 4 = 6,080. 7,040 − 6,080 = 960.",
+        "difficulty": 2.6,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "roth-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.retirement-income"],
+          "prompt": "When do you pay tax with a Roth IRA?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ow, on what you put in"
+            },
+            {
+              "id": "b",
+              "text": "ach year, on the interest and dividends",
+              "feedback": "This is a normal account."
+            },
+            {
+              "id": "c",
+              "text": "nly when you take the money out",
+              "feedback": "This is the traditional kind."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Before or after?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You put in money that is taxed already. Later, you can take it out without tax if you follow the rules.",
+          "difficulty": 2.1,
+          "sources": ["roth"]
+        },
+        {
+          "id": "roth-young",
+          "type": "choice",
+          "skills": ["social-studies.economics.retirement-income"],
+          "prompt": "Why do many young workers with a small income choose the Roth form?",
+          "options": [
+            {
+              "id": "a",
+              "text": "t has a higher limit than the traditional one.",
+              "feedback": "Both share one limit."
+            },
+            {
+              "id": "b",
+              "text": "mployers must add more to a Roth account.",
+              "feedback": "There is no such rule."
+            },
+            {
+              "id": "c",
+              "text": "heir tax rate is probably lowest today."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "When is it cheapest to pay?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They pay a low rate now, and nothing on forty years of growth.",
+          "difficulty": 3.1,
+          "sources": ["roth", "ira-limit"]
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "type": "text",
+      "title": "For school, and for health",
+      "body": "*Education.* In a **529 plan**, which states run, growth is not taxed if the money pays for school, college or some training. Some states also lower their own tax for what you put in. A *Coverdell account* works in a similar way, but takes only up to \\$2,000 a year for each child, with income limits.\n\n*Health.* A **health savings account**, or HSA, is only for people whose health plan has a high deductible. It helps three times: no tax when you put it in, none while it grows, and none when it pays a medical bill. What you do not use stays yours. It covers the large deductible when you need it.",
+      "sources": ["college", "coverdell", "hsa"]
+    },
+    {
+      "id": "try-account",
+      "type": "check",
+      "title": "Which account?",
+      "item": {
+        "id": "tax-accounts",
+        "type": "match",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Match each goal with the account that fits best.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a grandchild’s college",
+            "right": "529 plan"
+          },
+          {
+            "id": "b",
+            "left": "doctor’s bills, with a high-deductible plan",
+            "right": "health savings account"
+          },
+          {
+            "id": "c",
+            "left": "old age, with no plan at work",
+            "right": "IRA"
+          }
+        ],
+        "hints": [
+          {
+            "text": "School, health or old age?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each account has a purpose. If you use the money for something else, you pay tax and often a penalty.",
+        "difficulty": 2.6,
+        "sources": ["college", "hsa", "ira"]
+      }
+    },
+    {
+      "id": "try-hsa",
+      "type": "check",
+      "title": "What does it save?",
+      "item": {
+        "id": "hsa-save",
+        "type": "numeric",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Ty has a high-deductible plan. He pays \\$1,500 of medical bills this year. If he pays through an HSA, he owes no tax on this money. His tax rate is 22%. How many dollars does he save?",
+        "answer": 330,
+        "mistakes": [
+          {
+            "answer": 1170,
+            "feedback": "This is what is left after the tax."
+          },
+          {
+            "answer": 1500,
+            "feedback": "Only the tax is saved."
+          }
+        ],
+        "hints": [
+          {
+            "text": "22% of 1,500.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.22 × 1,500 = 330.",
+        "difficulty": 2.6,
+        "unit": "dollars",
+        "sources": ["hsa"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Money from your boss”. Many people leave it on the table."
+    }
+  ]
+}

@@ -1,0 +1,535 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "plan-check",
+  "minutes": 32,
+  "title": "Show what you know: the plan",
+  "summary": "Fourteen questions and one task about goals, budgets, inflation, saving and sharing.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "u-goal",
+      "type": "numeric",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "Rosa wants \\$2,400 for a move in 10 months. She has \\$600. How many dollars does she have to save each month?",
+      "answer": 180,
+      "mistakes": [
+        {
+          "answer": 240,
+          "feedback": "Use the \\$600 that she has."
+        },
+        {
+          "answer": 1800,
+          "feedback": "Divide it by the months."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is missing? Divide by 10.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,400 − 600 = 1,800, and 1,800 ÷ 10 = 180.",
+      "difficulty": 1.55,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-kinds",
+      "type": "match",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "Match each line of a budget with its kind.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "rent",
+          "right": "fixed cost"
+        },
+        {
+          "id": "b",
+          "left": "food",
+          "right": "variable cost"
+        },
+        {
+          "id": "c",
+          "left": "\\$50 a month for a trip next year",
+          "right": "saving for a goal"
+        },
+        {
+          "id": "d",
+          "left": "\\$20 a month for an animal shelter",
+          "right": "giving"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it the same each month? Is it for later, or for others?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A full budget holds all four kinds.",
+      "difficulty": 1.55,
+      "sources": ["matters"]
+    },
+    {
+      "id": "u-budget",
+      "type": "numeric",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "Kay takes home \\$2,200. Fixed costs are \\$1,150. Food was \\$350, \\$410 and \\$380. She plans \\$200 for other things and \\$220 for savings. How many dollars are not planned?",
+      "answer": 250,
+      "mistakes": [
+        {
+          "answer": 280,
+          "feedback": "Take the average of the three months."
+        },
+        {
+          "answer": 470,
+          "feedback": "Take off the savings."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The average for food is needed first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Food: 1,140 ÷ 3 = 380. 1,150 + 380 + 200 + 220 = 1,950, and 2,200 − 1,950 = 250.",
+      "difficulty": 2.0,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-cut",
+      "type": "order",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "Income falls. In which order would you look for savings, so that it hurts least?",
+      "entries": [
+        {
+          "id": "a",
+          "text": "money that has no job yet"
+        },
+        {
+          "id": "b",
+          "text": "wants, such as meals out"
+        },
+        {
+          "id": "c",
+          "text": "needs that can be cheaper, such as food brands"
+        },
+        {
+          "id": "d",
+          "text": "the monthly amount for savings"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What can go without harm? What protects you next time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Free money and wants come first. Savings come last, because they are the cushion for the next surprise.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "u-prices",
+      "type": "numeric",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "Tariq plans \\$300 a month for food and \\$80 for power. Food rises by 5%, and power by 15%. How many dollars a month does he need for both now?",
+      "answer": 407,
+      "mistakes": [
+        {
+          "answer": 27,
+          "feedback": "This is only the increase."
+        },
+        {
+          "answer": 399,
+          "feedback": "The two rates belong to different sums."
+        },
+        {
+          "answer": 380,
+          "feedback": "This is the old plan."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Work out each part with its own percent.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "315 + 92 = 407.",
+      "difficulty": 2.0,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-tool",
+      "type": "choice",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "Which reason *against* a budgeting app is the strongest for a person with a very low income?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t costs \\$8 a month."
+        },
+        {
+          "id": "b",
+          "text": "t shows spending in many colors and charts.",
+          "feedback": "This does no harm."
+        },
+        {
+          "id": "c",
+          "text": "t adds up faster than a person can with a pencil.",
+          "feedback": "This speaks for it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does it take away each month?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "\\$96 a year is a lot for someone with little. A free spreadsheet or a notebook can do the job.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "u-tradeoff",
+      "type": "choice",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "Dee puts \\$200 a month into a fund for a car. What is the opportunity cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "he \\$200, because it is gone",
+          "feedback": "She still has it, in the fund."
+        },
+        {
+          "id": "b",
+          "text": "he best other thing she could do with it"
+        },
+        {
+          "id": "c",
+          "text": "he interest that the bank keeps for itself",
+          "feedback": "This is not what she gives up."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can’t she do now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each choice closes another door. If the next best use was a debt at 25%, the cost is high.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "u-real",
+      "type": "numeric",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "\\$3,000 lie in savings at 2%. Prices rise by 6%. How many dollars are missing after a year to buy the same as before?",
+      "answer": 120,
+      "mistakes": [
+        {
+          "answer": 180,
+          "feedback": "Count the interest."
+        },
+        {
+          "answer": 60,
+          "feedback": "This is the interest."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Compare what it costs now with what is there.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3,180 − 3,060 = 120.",
+      "difficulty": 2.0,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-nominal",
+      "type": "choice",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "“In 1980 my savings account paid 10%. Those were good times!” Prices rose by more than 13% that year. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ight, 10% is always better than 3%.",
+          "feedback": "It depends on the prices."
+        },
+        {
+          "id": "b",
+          "text": "anks paid too much, and lost money each year.",
+          "feedback": "They asked even more for loans."
+        },
+        {
+          "id": "c",
+          "text": "he money still bought less at the end of the year."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Take inflation off the interest.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 − 13 = −3. High interest came with high inflation, and savers lost purchasing power.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "u-ibond",
+      "type": "choice",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "What makes a Series I bond special?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t can be cashed on any day without a loss.",
+          "feedback": "Not in the first 12 months."
+        },
+        {
+          "id": "b",
+          "text": " part of its rate follows inflation."
+        },
+        {
+          "id": "c",
+          "text": "t pays the same rate for as long as you hold it.",
+          "feedback": "One part changes every six months."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the “I” stand for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When prices rise faster, the bond pays more.",
+      "difficulty": 2.0,
+      "sources": ["ibond"]
+    },
+    {
+      "id": "u-obstacle",
+      "type": "match",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "Match each obstacle with a strategy that fits.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "I forget to save.",
+          "right": "automatic transfer on payday"
+        },
+        {
+          "id": "b",
+          "left": "The goal is so far away.",
+          "right": "small steps with a date for each"
+        },
+        {
+          "id": "c",
+          "left": "My friends always want to go out.",
+          "right": "suggest something free"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What gets in the way: memory, distance or people?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A strategy works when it fits the obstacle.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "u-first",
+      "type": "choice",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "What does “pay yourself first” mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "uy yourself something nice on payday.",
+          "feedback": "This is spending."
+        },
+        {
+          "id": "b",
+          "text": "ay your own bills before you help others.",
+          "feedback": "This is about bills."
+        },
+        {
+          "id": "c",
+          "text": "ove savings away before you spend."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What leaves the account first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Savings go out on payday, and the rest is for spending.",
+      "difficulty": 1.55,
+      "sources": ["first"]
+    },
+    {
+      "id": "u-partner",
+      "type": "choice",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "Kim and Lou want to open a joint account. Kim says: “I will not talk about my debts. That is private.” Which answer is both kind and wise?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Then I will look into your phone tonight.”",
+          "feedback": "This breaks trust."
+        },
+        {
+          "id": "b",
+          "text": "You need not. But then let us keep separate accounts for now.”"
+        },
+        {
+          "id": "c",
+          "text": "Fine, love is all that counts. Let us open it.”",
+          "feedback": "Lou would share a risk without knowing it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a joint account share?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Privacy is a right. But sharing money without sharing the facts is risky for the other person.",
+      "difficulty": 2.45,
+      "sources": ["newlyweds"]
+    },
+    {
+      "id": "u-influence",
+      "type": "multi",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "Which outside influences can make saving harder? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "riends who shop as a hobby"
+        },
+        {
+          "id": "b",
+          "text": "ds that follow you from page to page"
+        },
+        {
+          "id": "c",
+          "text": "n automatic transfer on payday",
+          "feedback": "This makes it easier."
+        },
+        {
+          "id": "d",
+          "text": " feed full of new things"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What pushes you to spend?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People, ads and feeds push toward spending. An automatic transfer pulls the other way.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "u-task",
+      "type": "task",
+      "skills": ["social-studies.economics.savings-plan"],
+      "prompt": "Help Femi to make a plan.",
+      "explanation": "10% of 1,800 is 180. 1,800 − 180 − 1,000 − 350 = 270. The savings go out first.",
+      "difficulty": 2.0,
+      "points": 2,
+      "goal": "Femi takes home \\$1,800 a month. (The numbers are made up.)\n\n1. He wants to pay himself first: 10% of his pay. Set bar 1 of the chart “Femi” to this sum.\n2. Fixed costs are \\$1,000 and food is \\$350. Set bar 2 to what is left after savings, fixed costs and food.\n3. Three things show what he could do first on payday. Bring the one that means “pay yourself first” to the target “First”.",
+      "materials": [
+        {
+          "id": "femi",
+          "name": "Chart “Femi”",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 2,
+            "most": 500,
+            "step": 10
+          }
+        },
+        {
+          "id": "w-save",
+          "name": "Coins “Send savings to another account”",
+          "equipment": "thing-coins"
+        },
+        {
+          "id": "w-shop",
+          "name": "Speaker “Buy a speaker”",
+          "equipment": "thing-speaker"
+        },
+        {
+          "id": "w-wait",
+          "name": "Calendar “Wait and see what is left”",
+          "equipment": "thing-calendar"
+        },
+        {
+          "id": "first",
+          "name": "Target “First”",
+          "equipment": "scene-target",
+          "only": true
+        }
+      ],
+      "stages": [
+        {
+          "id": "task-stage",
+          "title": "Payday",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "task-save",
+              "instruction": "Set bar 1 of the chart “Femi” to 10% of his pay.",
+              "action": "set",
+              "target": "femi",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 180
+              },
+              "feedback": "A tenth of 1,800."
+            },
+            {
+              "id": "task-left",
+              "instruction": "Set bar 2 to what is left after savings, fixed costs and food.",
+              "action": "set",
+              "target": "femi",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 270
+              },
+              "feedback": "Take all three off 1,800."
+            },
+            {
+              "id": "task-first",
+              "instruction": "Bring the thing that means “pay yourself first” to the target “First”.",
+              "action": "place",
+              "target": "w-save",
+              "to": "first",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What leaves the account before all spending?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-the-paycheck-stops",
+  "title": "When the paycheck stops",
+  "summary": "Compare the programs that replace income when a person is ill, hurt or out of work.",
+  "skills": ["social-studies.economics.insurance-cover"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Four months in a cast",
+      "body": "Jonas’s plan pays the hospital. But he lays tiles, and he can’t kneel for four months. Rent is \\$900. Who pays *that*?"
+    },
+    {
+      "id": "disability",
+      "type": "text",
+      "title": "Insurance for your pay",
+      "body": "**Disability insurance** pays a part of your income, often about 60%, when you are too ill or hurt to work. *Short-term* plans pay for some months up to two years. *Long-term* plans can pay until you retire. Three questions matter:\n\n- When does it start? There is usually a waiting time.\n- What counts as disabled: you can’t do *your* job, or you can’t do *any* job?\n- How long does it pay?\n\nFor most young people, the ability to earn is worth more than all they own.",
+      "sources": ["handbook"]
+    },
+    {
+      "id": "programs",
+      "type": "image",
+      "title": "Who pays when?",
+      "image": {
+        "src": "media/who-pays.svg",
+        "alt": "Table. Workers’ comp: hurt at work. Plan from the job: ill, some months. State program: some states. Social Security: a year or more. Unemployment: laid off."
+      },
+      "body": "**Workers’ compensation** pays doctors and a part of the wage after an injury *at work*, whoever was at fault. *Social Security* pays only if a person can’t do any real work for at least a year. Some states, such as California, have their own program for shorter times.",
+      "sources": ["at-work", "disabled", "no-job"]
+    },
+    {
+      "id": "try-program",
+      "type": "check",
+      "title": "Which program?",
+      "item": {
+        "id": "income-program",
+        "type": "match",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Match each case with the program that fits best.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Kai falls from a ladder at work.",
+            "right": "workers’ compensation"
+          },
+          {
+            "id": "b",
+            "left": "Mo’s factory closes.",
+            "right": "unemployment insurance"
+          },
+          {
+            "id": "c",
+            "left": "Liv will not be able to work for many years.",
+            "right": "Social Security disability"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Was it at work? Is the person able to work? How long will it last?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each program has its own door. If two could fit, ask both.",
+        "difficulty": 2.3,
+        "sources": ["at-work", "no-job", "disabled"]
+      },
+      "others": [
+        {
+          "id": "disability-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.insurance-cover"],
+          "prompt": "What does disability insurance replace?",
+          "options": [
+            {
+              "id": "a",
+              "text": "he car that was damaged in the crash",
+              "feedback": "This is car insurance."
+            },
+            {
+              "id": "b",
+              "text": "he hospital bill",
+              "feedback": "This is health insurance."
+            },
+            {
+              "id": "c",
+              "text": " part of the lost pay"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What stops when you can’t work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It pays a part of the income, so that rent and food can still be paid.",
+          "difficulty": 1.8,
+          "sources": ["handbook"]
+        },
+        {
+          "id": "ski-accident",
+          "type": "choice",
+          "skills": ["social-studies.economics.insurance-cover"],
+          "prompt": "Ana breaks her arm while skiing on Sunday, and can’t work for three months. She has no plan of her own and lives in a state without a program. What will most likely pay her wage?",
+          "options": [
+            {
+              "id": "a",
+              "text": "orkers’ compensation, because she has a job",
+              "feedback": "It covers injuries at work."
+            },
+            {
+              "id": "b",
+              "text": "ocial Security, because she is disabled for now",
+              "feedback": "It asks for a year or more."
+            },
+            {
+              "id": "c",
+              "text": "othing but her own savings"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Go through the table line by line.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It was not at work, and it does not last a year. This is the gap that a policy or an emergency fund has to fill.",
+          "difficulty": 2.75
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "How large is the gap?",
+      "problem": "Jonas takes home \\$2,600 a month and needs \\$2,100 for his costs. His plan at work pays 60% after a waiting time of one month.",
+      "work": [
+        "Month 1: nothing. Gap: \\$2,100.",
+        "Months 2 to 4: 60% of 2,600 = \\$1,560. Gap: 2,100 − 1,560 = \\$540 each.",
+        "2,100 + 3 × 540 = \\$3,720."
+      ],
+      "answer": "He needs \\$3,720 from savings. Without the plan, it would be 4 × 2,100 = \\$8,400."
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "gap",
+        "type": "numeric",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Rae takes home \\$3,000 and needs \\$2,500 a month. A plan pays 60% after one month of waiting. She can’t work for 3 months. How many dollars does she need from savings?",
+        "answer": 3900,
+        "mistakes": [
+          {
+            "answer": 2100,
+            "feedback": "In the first month, the plan pays nothing."
+          },
+          {
+            "answer": 7500,
+            "feedback": "The plan pays in months 2 and 3."
+          },
+          {
+            "answer": 1400,
+            "feedback": "Count the first month, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Month 1 without the plan. Months 2 and 3 with it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60% of 3,000 is 1,800. 2,500 + 2 × (2,500 − 1,800) = 2,500 + 1,400 = 3,900.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "public",
+      "type": "text",
+      "title": "Help from public programs",
+      "body": "**Unemployment insurance** is run by each state. Employers pay for it through a tax. It pays a part of the wage for some months to people who lost a job through no fault of their own. In a recession or a pandemic, millions lose work at once. The payments keep rent and food paid, and shops keep their customers.\n\n**Medicare** is federal health insurance for people from 65, and for some younger people with disabilities. Income does not matter. It is paid mostly from payroll taxes, premiums and general taxes.\n\n**Medicaid** is health cover for people with *low incomes*. Federal and state governments pay for it together, and each state sets rules.",
+      "sources": ["no-job", "medicare", "medicaid", "handbook"]
+    },
+    {
+      "id": "try-medi",
+      "type": "check",
+      "title": "Medicare or Medicaid?",
+      "item": {
+        "id": "medicare-medicaid",
+        "type": "match",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Match each person with the program or programs.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Grandpa is 71 and has a good pension.",
+            "right": "Medicare"
+          },
+          {
+            "id": "b",
+            "left": "A mother of 30 has a very low income.",
+            "right": "Medicaid"
+          },
+          {
+            "id": "c",
+            "left": "Aunt Rose is 80 and has almost no money.",
+            "right": "both of them"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Age 65, or low income?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Medicare goes by age or disability, and Medicaid by income. Some people have both.",
+        "difficulty": 2.3,
+        "sources": ["medicare", "medicaid"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Who depends on you?” Some people need life insurance, and many do not."
+    }
+  ]
+}
