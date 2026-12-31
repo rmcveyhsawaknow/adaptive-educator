@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-job-or-a-career",
+  "title": "A job or a career?",
+  "summary": "Compare two jobs by training, tasks and pay, and match them with what you like and do well.",
+  "skills": ["social-studies.economics.work-and-take-home"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Forty years at one stove",
+      "body": "Mr. Haddad has cooked for 40 years. His sister has had nine kinds of work. He says: “I know my trade.” She says: “I was never bored.” Who chose better?"
+    },
+    {
+      "id": "career",
+      "type": "text",
+      "title": "What a career is",
+      "body": "A *job* is work that you do for pay. A **career** is many years of work in one field. The jobs in it build on each other.\n\nMr. Haddad washed dishes at 16, went to cooking school at 19, and ran a kitchen at 30. That is a career."
+    },
+    {
+      "id": "stay",
+      "type": "text",
+      "title": "Stay or change?",
+      "body": "Staying in one field has good sides: you get better, people know you, and pay often goes up. It has bad sides, too. You may get bored. And if the field shrinks, your skill is worth less.\n\nPeople make such choices all their lives: which class, which training, which town, stay or go. Each one changes what they can earn and do later."
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Two jobs in one house",
+      "image": {
+        "src": "media/paths.svg",
+        "alt": "Table of two US jobs. Nursing assistant: some weeks of training, 42,260 dollars a year. Practical nurse: about one year of training, 64,400 dollars."
+      },
+      "body": "An assistant washes, feeds and lifts patients. A practical nurse also gives medicine and checks wounds. The pay is for the US in 2025. Half earn less, and half earn more.",
+      "sources": ["ooh-assistants", "ooh-lpn"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Which fits Rosa?",
+      "problem": "Rosa is 17. She likes people, hates math and needs money soon. What would you tell her?",
+      "work": [
+        "Likes people: both jobs fit.",
+        "Needs money soon: some weeks beat a year.",
+        "Later: she can train as a nurse. Many start that way."
+      ],
+      "answer": "Start as an assistant, and look at the next step in a year or two. The nurse’s program has some math, so she should try it first."
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "pay-gap",
+        "type": "numeric",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Look at the table. How many dollars a year does a practical nurse earn more than an assistant, in the middle?",
+        "answer": 22140,
+        "mistakes": [
+          {
+            "answer": 106660,
+            "feedback": "Subtract. Don’t add."
+          }
+        ],
+        "hints": [
+          {
+            "text": "64,400 minus 42,260.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "64,400 − 42,260 = 22,140.",
+        "difficulty": 0.95,
+        "unit": "dollars",
+        "sources": ["ooh-assistants", "ooh-lpn"]
+      },
+      "others": [
+        {
+          "id": "career-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.work-and-take-home"],
+          "prompt": "Which one is a *career*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "thirty years of work with trees"
+            },
+            {
+              "id": "b",
+              "text": "one summer at an ice cream stand",
+              "feedback": "This is a job."
+            },
+            {
+              "id": "c",
+              "text": "a class in school",
+              "feedback": "This may prepare you for one."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one takes many years?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A career is long, and its jobs build on each other.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "career-shrinks",
+          "type": "choice",
+          "skills": ["social-studies.economics.work-and-take-home"],
+          "prompt": "Bo has repaired one kind of machine for 25 years. Now nobody buys it. Which cost of a long career does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Bo did not get better at the work.",
+              "feedback": "Bo surely did."
+            },
+            {
+              "id": "b",
+              "text": "Bo changed jobs too often.",
+              "feedback": "Bo stayed all the time."
+            },
+            {
+              "id": "c",
+              "text": "The skill may lose its worth."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens if a field shrinks?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A person with one deep skill earns well while people need it. So keep learning.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "title": "Match the person",
+      "item": {
+        "id": "fit-career",
+        "type": "match",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Match each person with a career that fits.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "likes tools and works well with the hands",
+            "right": "electrician"
+          },
+          {
+            "id": "b",
+            "left": "likes numbers and finds small mistakes",
+            "right": "bookkeeper"
+          },
+          {
+            "id": "c",
+            "left": "explains things well and has patience",
+            "right": "teacher"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each job do all day?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What you like and what you do well are good clues. Pay is one more.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "talk",
+      "type": "text",
+      "title": "Ask somebody who does it",
+      "body": "Find a grown-up whose work looks interesting. Ask: What did you learn first? Which jobs came next? What would you do in another way?\n\nDraw a line with years on it, and write school, training and jobs along it. You will see that few lines are straight."
+    },
+    {
+      "id": "try-line",
+      "type": "check",
+      "title": "A line of years",
+      "item": {
+        "id": "timeline-order",
+        "type": "order",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "An electrician tells you about her life. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "She finishes high school."
+          },
+          {
+            "id": "b",
+            "text": "She works as a paid apprentice for four years."
+          },
+          {
+            "id": "c",
+            "text": "She passes the test for a license."
+          },
+          {
+            "id": "d",
+            "text": "She opens her own firm and trains others."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must come before what?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each step opened the next one. In many states, no license means no work on your own.",
+        "difficulty": 1.45,
+        "sources": ["ooh-electricians"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The skill in your pocket”. Is a free course really free?"
+    }
+  ]
+}

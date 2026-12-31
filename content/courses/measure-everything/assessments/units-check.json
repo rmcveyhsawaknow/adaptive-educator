@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "units-check",
-  "minutes": 22,
+  "minutes": 23,
   "title": "Show what you know about time and units",
-  "summary": "Twenty questions and a task about clocks, tables of units, and going to a smaller or a larger unit.",
+  "summary": "Twenty-one questions and a task about clocks, tables of units, and going to a smaller or a larger unit.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -48,6 +48,33 @@
           "feedback": "That is when lunch ends. It starts at 10 minutes after 12."
         }
       ]
+    },
+    {
+      "id": "check-write-time",
+      "type": "numeric",
+      "skills": ["math.measurement.elapsed-time"],
+      "prompt": "What time does the clock show? Type it without the two dots.",
+      "image": {
+        "src": "media/clock-1156.svg",
+        "alt": "A clock face with 60 small marks. The short hand is a little before the 12. The long hand is 1 small mark past the 11."
+      },
+      "answer": 1156,
+      "mistakes": [
+        {
+          "answer": 1256,
+          "feedback": "The short hand is just before the 12. It has not reached it yet."
+        },
+        {
+          "answer": 1155,
+          "feedback": "That is where the 11 is. Is there a small mark more?"
+        },
+        {
+          "answer": 1111,
+          "feedback": "The long hand counts minutes: 5 for each number."
+        }
+      ],
+      "explanation": "The short hand is just before the 12, so the hour is still 11. The long hand is 1 small mark past the 11: 55 + 1 = 56. It is 11:56.",
+      "difficulty": -1.2
     },
     {
       "id": "hours-to-minutes",

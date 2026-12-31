@@ -6,26 +6,26 @@ Department of education: [Mississippi Department of Education](https://mdek12.or
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 195 published courses. "With all courses" counts the 199 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 58 + 16 of 86, and 9 with a helper    | 58 + 16 of 86, and 9 with a helper    |
-| Math           | 3-5    | 97 + 16 of 113                        | 97 + 16 of 113                        |
-| Math           | 6-8    | 158 + 27 of 193                       | 158 + 27 of 193                       |
-| Math           | 9-12   | 97 + 96 of 290, and 4 with a helper   | 97 + 96 of 290, and 4 with a helper   |
-| English        | K-2    | 60 + 39 of 237, and 17 with a helper  | 60 + 39 of 237, and 17 with a helper  |
-| English        | 3-5    | 60 + 21 of 272, and 31 with a helper  | 60 + 21 of 272, and 31 with a helper  |
+| Math           | 3-5    | 94 + 12 of 113                        | 94 + 12 of 113                        |
+| Math           | 6-8    | 169 + 16 of 193                       | 169 + 16 of 193                       |
+| Math           | 9-12   | 127 + 69 of 290, and 4 with a helper  | 127 + 69 of 290, and 4 with a helper  |
+| English        | K-2    | 92 + 8 of 237, and 34 with a helper   | 92 + 8 of 237, and 34 with a helper   |
+| English        | 3-5    | 60 + 22 of 272, and 31 with a helper  | 60 + 22 of 272, and 31 with a helper  |
 | English        | 6-8    | 104 + 34 of 276, and 37 with a helper | 104 + 34 of 276, and 37 with a helper |
 | English        | 9-12   | 111 + 180 of 548                      | 111 + 180 of 548                      |
 | Science        | K-2    | 10 + 45 of 81, and 2 with a helper    | 10 + 45 of 81, and 2 with a helper    |
-| Science        | 3-5    | 22 + 53 of 98                         | 22 + 53 of 98                         |
-| Science        | 6-8    | 15 + 55 of 109                        | 15 + 55 of 109                        |
-| Science        | 9-12   | 25 + 207 of 608                       | 25 + 207 of 608                       |
+| Science        | 3-5    | 24 + 53 of 98                         | 24 + 53 of 98                         |
+| Science        | 6-8    | 23 + 65 of 109                        | 23 + 65 of 109                        |
+| Science        | 9-12   | 32 + 211 of 608                       | 32 + 211 of 608                       |
 | Social studies | K-2    | 11 + 42 of 133                        | 11 + 42 of 133                        |
 | Social studies | 3-5    | 5 + 40 of 122                         | 5 + 40 of 122                         |
-| Social studies | 6-8    | 6 + 68 of 245                         | 6 + 68 of 245                         |
-| Social studies | 9-12   | 8 + 153 of 669                        | 8 + 153 of 669                        |
+| Social studies | 6-8    | 10 + 75 of 245                        | 10 + 75 of 245                        |
+| Social studies | 9-12   | 8 + 162 of 669                        | 8 + 162 of 669                        |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Mississippi itself.
 

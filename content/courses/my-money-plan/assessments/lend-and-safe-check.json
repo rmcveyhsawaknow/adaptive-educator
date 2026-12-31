@@ -1,0 +1,562 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "lend-and-safe-check",
+  "minutes": 22,
+  "title": "Show what you know: lend and stay safe",
+  "summary": "Eighteen questions about loans, deals, risks, secrets and tricks.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-more-back",
+      "type": "numeric",
+      "skills": ["social-studies.economics.lend-and-borrow"],
+      "prompt": "Ron borrows \\$80, and pays back \\$87. How many dollars of interest is this?",
+      "answer": 7,
+      "mistakes": [
+        {
+          "answer": 167,
+          "feedback": "Subtract. Do not add."
+        }
+      ],
+      "hints": [
+        {
+          "text": "87 − 80.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "87 − 80 = 7.",
+      "difficulty": -0.6,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-two-sides",
+      "type": "choice",
+      "skills": ["social-studies.economics.lend-and-borrow"],
+      "prompt": "Eli pays \\$5 of interest to a bank. What is it for each side?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a price for both",
+          "feedback": "The bank *gets* the money."
+        },
+        {
+          "id": "b",
+          "text": "Eli’s cost, the bank’s income"
+        },
+        {
+          "id": "c",
+          "text": "a gift for both, once a year",
+          "feedback": "Nobody gives it for free."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who pays, and who gets?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same \\$5 has two names.",
+      "difficulty": -0.1,
+      "sources": ["basics"]
+    },
+    {
+      "id": "t-why-more",
+      "type": "choice",
+      "skills": ["social-studies.economics.lend-and-borrow"],
+      "prompt": "Why do you pay back *more* than you borrow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bank can’t count.",
+          "feedback": "It can."
+        },
+        {
+          "id": "b",
+          "text": "Money gets heavier with time.",
+          "feedback": "It does not."
+        },
+        {
+          "id": "c",
+          "text": "You pay for the use of the money."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did you get to use?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Interest is the price of a loan.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "t-credit-buy",
+      "type": "multi",
+      "skills": ["social-studies.economics.lend-and-borrow"],
+      "prompt": "Why do some people buy a car on credit? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "They need it now."
+        },
+        {
+          "id": "b",
+          "text": "They can pay bit by bit."
+        },
+        {
+          "id": "c",
+          "text": "It is cheaper than with cash.",
+          "feedback": "With interest, it costs more."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What is good, and what is bad about it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They pay more in all, but they do not have to wait.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-record",
+      "type": "choice",
+      "skills": ["social-studies.economics.lend-and-borrow"],
+      "prompt": "Two men ask a bank for a loan. Al paid back three loans on time. Bill did not pay his last one. What will the bank most likely do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It lends to Al."
+        },
+        {
+          "id": "b",
+          "text": "It lends to Bill, so that he can pay the old one.",
+          "feedback": "He may not pay the new one, too."
+        },
+        {
+          "id": "c",
+          "text": "It lends to the taller one.",
+          "feedback": "This does not matter."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did each one do before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lenders look at how you paid in the past.",
+      "difficulty": -0.6,
+      "sources": ["credit-guide"]
+    },
+    {
+      "id": "t-owes",
+      "type": "choice",
+      "skills": ["social-studies.economics.lend-and-borrow"],
+      "prompt": "Why does a bank not like to lend to a person who owes a lot already?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The person must be bad.",
+          "feedback": "Debt does not make a person bad."
+        },
+        {
+          "id": "b",
+          "text": "Banks want people to have no debt.",
+          "feedback": "Banks live from loans."
+        },
+        {
+          "id": "c",
+          "text": "The pay may not be enough for all the loans."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What must the person pay each month?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each loan takes a part of the pay.",
+      "difficulty": -0.1,
+      "sources": ["credit-guide"]
+    },
+    {
+      "id": "t-deal",
+      "type": "match",
+      "skills": ["social-studies.economics.lend-and-borrow"],
+      "prompt": "Match each question with the line of a deal that answers it.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Until when?",
+          "right": "“You bring it on Tuesday.”"
+        },
+        {
+          "id": "b",
+          "left": "What if it breaks?",
+          "right": "“You pay to fix it.”"
+        },
+        {
+          "id": "c",
+          "left": "How do you treat it?",
+          "right": "“Do not leave it in the rain.”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Time, trouble or care?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Write it down, and sign it both.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-fair",
+      "type": "choice",
+      "skills": ["social-studies.economics.lend-and-borrow"],
+      "prompt": "Zoe lends you a \\$12 game. Which rule is fair if you bring it one day late?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You owe her \\$500.",
+          "feedback": "This is far too much."
+        },
+        {
+          "id": "b",
+          "text": "You say sorry, and wait a week for the next one."
+        },
+        {
+          "id": "c",
+          "text": "She may take your dog for as long as she wants.",
+          "feedback": "This is far too much."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Does it fit what went wrong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A small mistake needs a small rule.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-risk",
+      "type": "choice",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "What is a risk of leaving a bike without a lock?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Somebody may take it."
+        },
+        {
+          "id": "b",
+          "text": "It gets faster.",
+          "feedback": "A lock does not change this."
+        },
+        {
+          "id": "c",
+          "text": "The bike turns blue.",
+          "feedback": "This will not happen."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What bad thing can happen?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A lock makes the risk smaller.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "t-reduce",
+      "type": "match",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "Match each risk with what makes it smaller.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "to fall off a bike",
+          "right": "a helmet"
+        },
+        {
+          "id": "b",
+          "left": "to lose your lunch money",
+          "right": "a pocket with a zip"
+        },
+        {
+          "id": "c",
+          "left": "a fire in the kitchen",
+          "right": "a smoke alarm"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What would you do *before* it happens?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The risk is still there. But it is smaller, or the harm is.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-cant-stop",
+      "type": "choice",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "Which risk can nobody stop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to spill milk on a laptop",
+          "feedback": "Keep the milk away from it."
+        },
+        {
+          "id": "b",
+          "text": "to miss the bus",
+          "feedback": "Leave the house earlier."
+        },
+        {
+          "id": "c",
+          "text": "a big storm"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is not up to people?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For a storm, you can only get ready.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-loss",
+      "type": "numeric",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "A \\$75 watch falls in the lake. A better strap would have cost \\$8. How many dollars could have been saved?",
+      "answer": 67,
+      "mistakes": [
+        {
+          "answer": 83,
+          "feedback": "Subtract. Do not add."
+        }
+      ],
+      "hints": [
+        {
+          "text": "75 − 8.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "75 − 8 = 67.",
+      "difficulty": -0.6,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-fund",
+      "type": "choice",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "Dad’s work stops for a month. What helps the family to buy food?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a new TV that they buy on credit",
+          "feedback": "Now they owe money, too."
+        },
+        {
+          "id": "b",
+          "text": "money that they saved for bad days"
+        },
+        {
+          "id": "c",
+          "text": "a lucky penny",
+          "feedback": "It buys nothing."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did they put aside before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An emergency fund is for days like this.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-insure",
+      "type": "match",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "Match each loss with what helps to pay for it.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "A flood ruins the house.",
+          "right": "insurance"
+        },
+        {
+          "id": "b",
+          "left": "A \\$3 cup breaks.",
+          "right": "your own savings"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it huge or small?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People buy insurance for losses that they can’t pay alone.",
+      "difficulty": -0.6,
+      "sources": ["glossary"]
+    },
+    {
+      "id": "t-track",
+      "type": "numeric",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "You had \\$40. You got \\$12. You spent \\$9, \\$14 and \\$6. You count \\$21. How many dollars are missing?",
+      "answer": 2,
+      "mistakes": [
+        {
+          "answer": 23,
+          "feedback": "This is what should be there. Compare it with 21."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What should be there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 + 12 − 29 = 23, and 23 − 21 = 2.",
+      "difficulty": -0.1,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-private",
+      "type": "multi",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "Which facts are private? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "your phone number"
+        },
+        {
+          "id": "b",
+          "text": "the team that you like",
+          "feedback": "Nobody can find you with it."
+        },
+        {
+          "id": "c",
+          "text": "your birthday"
+        },
+        {
+          "id": "d",
+          "text": "the number of a bank card"
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Could a thief use it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With such facts, a thief can shop or borrow in your name.",
+      "difficulty": -0.6,
+      "sources": ["stolen"]
+    },
+    {
+      "id": "t-password",
+      "type": "choice",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "Why is “sofia2015” a weak password for Sofia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Her name and birth year are easy to guess."
+        },
+        {
+          "id": "b",
+          "text": "It has too many letters.",
+          "feedback": "Longer is better."
+        },
+        {
+          "id": "c",
+          "text": "It is hard to read.",
+          "feedback": "This does not make it weak."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do others know about her?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Use four odd words that have nothing to do with you.",
+      "difficulty": -0.6,
+      "sources": ["passwords"]
+    },
+    {
+      "id": "t-fraud",
+      "type": "match",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "Match each case with the right step.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "A caller wants a gift card number.",
+          "right": "hang up, and tell an adult"
+        },
+        {
+          "id": "b",
+          "left": "A shop on the web never sent the toy.",
+          "right": "write to the office for buyers of the state"
+        },
+        {
+          "id": "c",
+          "left": "A thief has a debit card.",
+          "right": "call the bank at once"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who can stop it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Tell somebody fast. It helps you, and the next person.",
+      "difficulty": -0.1,
+      "sources": ["handbook"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "lend",
+      "title": "Lend and borrow",
+      "domains": ["social-studies.economics.lend-and-borrow"],
+      "floor": 0.5
+    },
+    {
+      "id": "safe",
+      "title": "Keep it safe",
+      "domains": ["social-studies.economics.keep-it-safe"],
+      "floor": 0.5
+    }
+  ]
+}

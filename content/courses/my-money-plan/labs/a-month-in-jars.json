@@ -1,0 +1,261 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-month-in-jars",
+  "minutes": 14,
+  "title": "A month in jars",
+  "summary": "Fill four jars for a month, work out what is left, and sort needs from wants.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.earn-and-share-costs", "social-studies.economics.choose-and-save"],
+  "difficulty": -0.6,
+  "goal": "You plan a month for Tia. The numbers are made up. Do parts 1 and 2 in order.\n\n1. *Fill the jars.* Tia earns \\$40 a month. On the chart “Jars”, set jar 1 (save) to \\$15. Set jar 2 (lunch) to \\$10. Set jar 3 (gifts) to \\$5. All that is left goes in jar 4 (fun).\n2. *The kite.* It costs \\$20. The tax is 5 cents for each dollar. Set the line “Pay” to the price with tax.\n3. *Needs and wants.* Bring each thing to “Need” or “Want”.",
+  "materials": [
+    {
+      "id": "jars",
+      "name": "Chart “Jars”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 20,
+        "step": 1
+      }
+    },
+    {
+      "id": "pay",
+      "name": "Line “Pay”",
+      "equipment": "number-line",
+      "values": {
+        "from": 15,
+        "to": 25,
+        "step": 1,
+        "start": 15
+      }
+    },
+    {
+      "id": "need",
+      "name": "House “Need”",
+      "equipment": "place-locked-house",
+      "only": true
+    },
+    {
+      "id": "want",
+      "name": "Fireworks “Want”",
+      "equipment": "place-fireworks",
+      "only": true
+    },
+    {
+      "id": "t-bread",
+      "name": "Bread “Bread and milk”",
+      "equipment": "thing-bread"
+    },
+    {
+      "id": "t-coat",
+      "name": "Coats “A warm coat”",
+      "equipment": "thing-coats"
+    },
+    {
+      "id": "t-pill",
+      "name": "Pill bottle “Medicine”",
+      "equipment": "thing-pill-bottle"
+    },
+    {
+      "id": "t-snack",
+      "name": "Snacks “Chips and candy”",
+      "equipment": "thing-snacks"
+    },
+    {
+      "id": "t-music",
+      "name": "Speaker “A new speaker”",
+      "equipment": "thing-speaker"
+    },
+    {
+      "id": "t-poster",
+      "name": "Picture “A picture for the wall”",
+      "equipment": "thing-picture"
+    }
+  ],
+  "stages": [
+    {
+      "id": "jar-stage",
+      "title": "Fill the jars",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-save",
+          "instruction": "Set jar 1 (save) to 15 dollars.",
+          "action": "set",
+          "target": "jars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 15
+          },
+          "hint": "Move bar 1 up to 15.",
+          "feedback": "This jar comes first. So she pays herself first."
+        },
+        {
+          "id": "set-lunch",
+          "instruction": "Set jar 2 (lunch) to 10 dollars.",
+          "action": "set",
+          "target": "jars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 10
+          },
+          "hint": "Move bar 2 up to 10.",
+          "feedback": "Lunch is a need."
+        },
+        {
+          "id": "set-gifts",
+          "instruction": "Set jar 3 (gifts) to 5 dollars.",
+          "action": "set",
+          "target": "jars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 5
+          },
+          "hint": "Move bar 3 up to 5.",
+          "feedback": "Her mom has a birthday."
+        },
+        {
+          "id": "set-fun",
+          "instruction": "Tia has \\$40. Set jar 4 (fun) to what is left.",
+          "action": "set",
+          "target": "jars",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 10
+          },
+          "hint": "15 + 10 + 5 = 30.",
+          "feedback": "40 − 30."
+        }
+      ]
+    },
+    {
+      "id": "kite-stage",
+      "title": "The kite",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-pay",
+          "instruction": "The kite is \\$20. The tax is 5 cents for each dollar. Set the line “Pay” to the price with tax.",
+          "action": "set",
+          "target": "pay",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 21
+          },
+          "hint": "20 × 5 cents is 100 cents.",
+          "feedback": "20 + 1.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "need-stage",
+      "title": "Needs and wants",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-bread",
+          "instruction": "“Bread and milk”. Bring it to “Need” or “Want”.",
+          "action": "place",
+          "target": "t-bread",
+          "to": "need",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Must you have it to be well?",
+          "feedback": "All people need food."
+        },
+        {
+          "id": "put-coat",
+          "instruction": "“A warm coat”. Bring it to “Need” or “Want”.",
+          "action": "place",
+          "target": "t-coat",
+          "to": "need",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Must you have it to be well?",
+          "feedback": "In winter, you need one."
+        },
+        {
+          "id": "put-pill",
+          "instruction": "“Medicine”. Bring it to “Need” or “Want”.",
+          "action": "place",
+          "target": "t-pill",
+          "to": "need",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Must you have it to be well?",
+          "feedback": "Ill people need it."
+        },
+        {
+          "id": "put-snack",
+          "instruction": "“Chips and candy”. Bring it to “Need” or “Want”.",
+          "action": "place",
+          "target": "t-snack",
+          "to": "want",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Must you have it to be well?",
+          "feedback": "Food is a need. Candy is a want."
+        },
+        {
+          "id": "put-music",
+          "instruction": "“A new speaker”. Bring it to “Need” or “Want”.",
+          "action": "place",
+          "target": "t-music",
+          "to": "want",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Must you have it to be well?",
+          "feedback": "It is fun, but you can live without it."
+        },
+        {
+          "id": "put-poster",
+          "instruction": "“A picture for the wall”. Bring it to “Need” or “Want”.",
+          "action": "place",
+          "target": "t-poster",
+          "to": "want",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Must you have it to be well?",
+          "feedback": "It is nice to have."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "sources": ["first"]
+}

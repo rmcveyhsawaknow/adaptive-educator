@@ -1,0 +1,326 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "sort-coins-and-gifts",
+  "minutes": 9,
+  "title": "Sort coins and gifts",
+  "summary": "Name coins and bills. Tell needs from wants. Pick gifts.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.coins-and-jobs", "social-studies.economics.needs-and-giving"],
+  "difficulty": -3.1,
+  "goal": "Coins lie on the tray “Coins”, and bills on the tray “Bills”. The dime lies on the blue mat. Needs stand at the house, and wants at the playground. The coats and the potatoes are in the box to give.",
+  "materials": [
+    {
+      "id": "coins",
+      "name": "Tray “Coins”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "bills",
+      "name": "Tray “Bills”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "mat",
+      "name": "Blue mat “The dime”",
+      "equipment": "mat",
+      "only": true
+    },
+    {
+      "id": "c1",
+      "name": "Brown coin “ONE CENT”",
+      "equipment": "coin",
+      "values": {
+        "cents": 1
+      }
+    },
+    {
+      "id": "c5",
+      "name": "Gray coin “FIVE CENTS”",
+      "equipment": "coin",
+      "values": {
+        "cents": 5
+      }
+    },
+    {
+      "id": "c25",
+      "name": "Big coin “QUARTER DOLLAR”",
+      "equipment": "coin",
+      "values": {
+        "cents": 25
+      }
+    },
+    {
+      "id": "c10",
+      "name": "Smallest coin",
+      "equipment": "coin",
+      "values": {
+        "cents": 10
+      }
+    },
+    {
+      "id": "b5",
+      "name": "Paper with a 5",
+      "equipment": "bill",
+      "values": {
+        "cents": 500
+      }
+    },
+    {
+      "id": "b20",
+      "name": "Paper with a 20",
+      "equipment": "bill",
+      "values": {
+        "cents": 2000
+      }
+    },
+    {
+      "id": "need",
+      "name": "House “I need it”",
+      "equipment": "place-white-house",
+      "only": true
+    },
+    {
+      "id": "want",
+      "name": "Playground “I want it”",
+      "equipment": "place-playground",
+      "only": true
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "equipment": "thing-water-glass"
+    },
+    {
+      "id": "bread",
+      "name": "Bread",
+      "equipment": "thing-bread"
+    },
+    {
+      "id": "swing",
+      "name": "Swing",
+      "equipment": "thing-swing"
+    },
+    {
+      "id": "box",
+      "name": "Box “To give”",
+      "equipment": "place-crate",
+      "only": true
+    },
+    {
+      "id": "coats",
+      "name": "My coats: warm, but too small",
+      "equipment": "thing-coats"
+    },
+    {
+      "id": "libbook",
+      "name": "A book from the library",
+      "equipment": "thing-law-book"
+    },
+    {
+      "id": "potatoes",
+      "name": "Potatoes from my garden",
+      "equipment": "thing-potatoes"
+    }
+  ],
+  "stages": [
+    {
+      "id": "sort-money",
+      "title": "Coin or bill?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-c1",
+          "instruction": "It is brown and round. Does it go to the coins or to the bills?",
+          "action": "place",
+          "target": "c1",
+          "to": "coins",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it hard metal or paper?",
+          "feedback": "A penny is round and hard."
+        },
+        {
+          "id": "put-b5",
+          "instruction": "It is made of paper. It has a 5. Does it go to the coins or to the bills?",
+          "action": "place",
+          "target": "b5",
+          "to": "bills",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it hard metal or paper?",
+          "feedback": "This is a five-dollar bill."
+        },
+        {
+          "id": "put-c25",
+          "instruction": "It is big, gray and round. Does it go to the coins or to the bills?",
+          "action": "place",
+          "target": "c25",
+          "to": "coins",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it hard metal or paper?",
+          "feedback": "A quarter is round and hard."
+        },
+        {
+          "id": "put-b20",
+          "instruction": "It is made of paper. It has a 20. Does it go to the coins or to the bills?",
+          "action": "place",
+          "target": "b20",
+          "to": "bills",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it hard metal or paper?",
+          "feedback": "This is a twenty-dollar bill."
+        },
+        {
+          "id": "put-c5",
+          "instruction": "It is gray, and says FIVE CENTS. Does it go to the coins or to the bills?",
+          "action": "place",
+          "target": "c5",
+          "to": "coins",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it hard metal or paper?",
+          "feedback": "A nickel is round and hard."
+        }
+      ]
+    },
+    {
+      "id": "find-dime",
+      "title": "Find the dime",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "find-c10",
+          "instruction": "Which coin is the dime? Put it on the blue mat.",
+          "action": "place",
+          "target": "c10",
+          "to": "mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "What color is a dime? Is it big or small?",
+          "hint": "The dime is the smallest coin.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "need-want",
+      "title": "Need or want?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-water",
+          "instruction": "Water to drink. Is it a need or a want?",
+          "action": "place",
+          "target": "water",
+          "to": "need",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you live without it?",
+          "feedback": "No one can live without water."
+        },
+        {
+          "id": "put-swing",
+          "instruction": "A swing. Is it a need or a want?",
+          "action": "place",
+          "target": "swing",
+          "to": "want",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you live without it?",
+          "feedback": "A swing is fun, but you can live without it."
+        },
+        {
+          "id": "put-bread",
+          "instruction": "Bread to eat. Is it a need or a want?",
+          "action": "place",
+          "target": "bread",
+          "to": "need",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you live without it?",
+          "feedback": "Each person must eat."
+        }
+      ]
+    },
+    {
+      "id": "give",
+      "title": "What can you give?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-coats",
+          "instruction": "Which clothes to keep warm can you give away? Put them in the box.",
+          "action": "place",
+          "target": "coats",
+          "to": "box",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Is it yours? Is it still good?",
+          "hint": "They are warm, but too small for you.",
+          "find": true
+        },
+        {
+          "id": "put-potatoes",
+          "instruction": "Which food can you give away? Put it in the box, too.",
+          "action": "place",
+          "target": "potatoes",
+          "to": "box",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Can people eat it? Is it yours?",
+          "hint": "It comes from your garden.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 9,
+    "passScore": 0.7
+  },
+  "sources": ["coins"]
+}
