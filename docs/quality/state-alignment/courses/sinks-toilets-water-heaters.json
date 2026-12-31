@@ -27,7 +27,7 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/drawing-to-dry-floor#test-sink",
@@ -39,7 +39,7 @@
         },
         {
           "place": "assessments/bathroom-check#t-look-sink",
-          "note": "What makes it a 1: this look ends now when something at the sink is changed, but its words do not say so. Someone who looked after the test and then moved the stopper or opened the valves reads “Nobody looked after a test with much water, or the trap keeps no water”. Neither is true."
+          "note": "Corrected and played: a stopper or valve that is moved after the look costs the step, and the review says “This was right, but something you did later undid it.” This is true. Only when the drawing was never opened as well do the old words come back, and they do not fit. That keeps it at 2."
         },
         {
           "place": "labs/drawing-to-dry-floor#water-on",
@@ -68,9 +68,13 @@
         {
           "place": "labs/drawing-to-dry-floor#on",
           "note": "Corrected: the goal now says that the tank has to be full again before the power comes on. This is right, because an element without water burns out."
+        },
+        {
+          "place": "assessments/bathroom-check#t-water-on",
+          "note": "Corrected and played: someone who opened the valves too early, was stopped and then did all right reads the danger, “Opening the valves before the trap is tight”. This is true."
         }
       ],
-      "improve": "Let the feedback of the look at the sink also name a change after it, as the feedback of the look at the heater does."
+      "improve": "Let the feedback of the look at the sink also name a change after it, as the feedback of the look at the heater does. Let the sheet count once it was opened."
     },
     {
       "question": "S2",
@@ -213,10 +217,10 @@
         },
         {
           "place": "assessments/bathroom-check#t-look-sink",
-          "note": "Played: in the test, the same learner reads “Nobody looked after a test with much water, or the trap keeps no water”. Neither is so."
+          "note": "Played again: in the test, the same learner now reads “This was right, but something you did later undid it.” That is true. Who never looked, or looked at a thin stream or a full sink, reads that nobody looked after a test with much water, and that is true as well."
         }
       ],
-      "improve": "In the lab, say by name that the sink was not full yet, or that the water has not run out yet. In the check, also name the answer 40 for the pipe between two fittings, where both ends were forgotten. Give the look at the sink in the check the words of the heater, “since the last change”."
+      "improve": "In the lab, say by name that the sink was not full yet, or that the water has not run out yet. In the check, also name the answer 40 for the pipe between two fittings, where both ends were forgotten."
     },
     {
       "question": "T4",
@@ -378,6 +382,10 @@
         {
           "place": "assessments/bathroom-check#check-bath-task",
           "note": "Played in code in seven right orders, such as filling before or after a first look, water off and on again, or the sink last: each gives 14 of 14 steps."
+        },
+        {
+          "place": "assessments/bathroom-check#t-look-sink",
+          "note": "The old mistake is gone for a stopper that is closed, or closed and opened, after a right look: the review now says that it was right until something undid it. Played in code, one untrue reply is left, after a look with the stopper still closed."
         }
       ],
       "improve": "Make the test of the sink a critical step, and ask for two right answers on fixtures."
@@ -513,37 +521,30 @@
     {
       "role": "subject",
       "place": "assessments/bathroom-check#t-look-sink",
-      "what": "The review can say that nobody looked after a test with much water, or that the trap keeps no water, when both are untrue.",
-      "evidence": "New with this change. Played: right trap, tested with much water, looked at with the stopper open, then the stopper closed, or closed and opened again, and all the rest right: 13 of 14. The same when the valves were closed for the look and opened after it. The step is “Not yet” with “Nobody looked after a test with much water, or the trap keeps no water.” It is lost because something was changed after the look (`until`), and the review does not say so. The lab does say it.",
-      "serious": "fix first"
+      "what": "In a rare case, the review still says that nobody looked after a test with much water, when somebody did.",
+      "evidence": "Played: the drawing never opened, then trap, nuts, water, test and look all right, and the stopper closed after the look: 12 of 14. The step reads “Nobody looked after a test with much water, or the trap keeps no water.” Both are untrue. The app says that something undid a step only when each earlier step was tried. With the drawing opened, the words are true. Level: it takes two separate slips.",
+      "serious": "can wait"
     },
     {
       "role": "subject",
-      "place": "assessments/bathroom-check#t-water-on",
-      "what": "The review can say that the supply valves are closed when they are open.",
-      "evidence": "Not new. Played: water switched on while the nuts were still loose, stopped, then nuts, water, test and look right: 13 of 14, with “The supply valves are closed.”, although the water runs. The step earns nothing after the warning, and the review does not name it. The warning itself gives the true reason.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/bathroom-check#t-look-sink",
-      "what": "A learner who tested, looked, and then changed the stopper or a valve reads a reason that is not true.",
-      "evidence": "Played: close the stopper, fill the sink, close the valves, let the water out, look, then open the valves. The result is 13 of 14, and the review says “Nobody looked after a test with much water, or the trap keeps no water.” The learner did look after such a test, and the trap is right. The same stands there when the stopper is closed after the look. Since this round the look ends with each change, but its reply does not say so. The heater’s reply does: “Nobody has looked since the last change”. The goal names the order, so the lost point is fair.",
-      "serious": "fix first"
+      "place": "assessments/bathroom-check#t-sheet",
+      "what": "A learner who opened the right sheet loses the step by looking at another sheet later.",
+      "evidence": "Played: the sheet with the vent first, then the sheet with the heights before the trap is set, and all else right: 13 of 14, with “Think about which view shows this.” The goal only says to open the right sheet first, and that was done. A plumber looks at both. No danger, and one step of 14.",
+      "serious": "can wait"
     },
     {
       "role": "teacher",
       "place": "labs/drawing-to-dry-floor#look-sink",
       "what": "Who looks at the sink before opening its valves again falls behind without a word.",
-      "evidence": "Played with only the goal: fill, close the valves, let the water out, look, open the valves, then the toilet and the heater. Nothing is refused, but the lab does not end and says nothing. After another look at the sink the toilet counts, but the heater has to be switched off, on and looked at again, although it is right. The goal asks for the look last, and with the steps shown the next one is named.",
+      "evidence": "Played again with only the goal: fill, close the valves, let the water out, look, open the valves, then the toilet and the heater. Nothing is refused, but the lab does not end and says nothing. After another look at the sink and the toilet, the heater has to be switched off, on and looked at again, although it is right. Pressing Check then says “The power of the heater was not switched off”, although it was. The goal asks for the look last, and with the steps shown the next one is named.",
       "serious": "can wait"
     },
     {
       "role": "tests",
       "place": "assessments/bathroom-check#t-look-sink",
-      "what": "The result can say that nobody looked at the sink after a test, although the learner did.",
-      "evidence": "Played in code: test with much water, stopper open, a right look, and then the stopper is closed, or closed and opened again. The step is lost, which fits the goal, but the result says “Nobody looked after a test with much water, or the trap keeps no water.” Neither is true. The reply at the heater names the last change, and this one should too.",
-      "serious": "fix first"
+      "what": "The review can still say that nobody looked at the sink after the test, although the learner did.",
+      "evidence": "Played in code: test with much water, stopper closed, a look, and then the stopper opened without a new look. The step is lost, which fits the goal, but the review says “Nobody looked after a test with much water, or the trap keeps no water.” Neither is true. The better reply about the closed stopper is shown only while it stays closed. The learner passes with 13 of 14 steps.",
+      "serious": "can wait"
     }
   ],
   "disagreements": [
