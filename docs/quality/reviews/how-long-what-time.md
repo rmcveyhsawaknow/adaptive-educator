@@ -1,8 +1,8 @@
 # Review of How long, what time, how much
 
 - Verdict: passed
-- Fingerprint: 0d8804a740a12042
-- Reviewed: 2026-12-30
+- Fingerprint: 900087e138ba2e06
+- Reviewed: 2026-12-31
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -36,3 +36,4 @@ Nothing had to be fixed before release.
 - 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The two tests now have a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. Both tests were played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time.
 - 2026-12-29: changed in [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161) for [#1148](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148). In the lab `measure-and-pay`, a clock or a number line that is moved after its step is now noticed. With the clock at 8:40 or on hour 3, or the line at 7, the lab does not end until they are right again. This was the open point of the last recheck. The wrong moves were played in flat view, and the right way in 3D.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lesson says what an inch is. The lesson on graphs and the test each have a new question with a picture graph. The task on the clock counts 1 point. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
+- 2026-12-31, [#1513](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1513), rechecked by the Quality team, not the author. Every change was read. Only the test task with the wind-up clock changed. It asks for half past four, and the control of the clock shows numbers in place of the times, so the learner has to read the hands. The words about each step still say where the hands point, so the task also works without the picture. It was played in 3D and in flat view with the keyboard on a desktop: the right way, and with the clock left at half past three. That counts as not right yet, and the reply fits.
