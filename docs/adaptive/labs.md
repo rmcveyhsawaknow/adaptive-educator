@@ -10,7 +10,7 @@ const guide = new LabGuide(graph, catalog, planner, state, Date.now(), tries)
 
 | Call | Answer |
 | --- | --- |
-| `guide.start()` | Labs to open now, for the Labs page |
+| `guide.start()` | Labs to open now, for the Labs page, and `guide.start(count)` for Today |
 | `guide.next(key)` | Labs after one that was passed |
 | `guide.wayBack(key)` | `steps` before the next try, in order, and how many are `done`. No steps means: try again |
 | `guide.unfinished()` | Labs that were tried and never passed, the latest first |

@@ -127,6 +127,8 @@ const saved = (page: Page) =>
   })
 
 test('a learner can learn toward a field, sees it in the plan and can stop', async ({ page }) => {
+  // A dialog that is still fading in has too little contrast.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await createLearner(page, '6-8', 6)
   await serveFields(page)
   await open(page, '#fields=building-trades')
@@ -135,7 +137,7 @@ test('a learner can learn toward a field, sees it in the plan and can stop', asy
   await choose.click()
   await expect(dialog.getByText('You start with work at your level:')).toBeVisible()
   await expect(dialog.getByRole('listitem').first()).toHaveText(/, \d+ min$/)
-  await expect(dialog.getByText('Your basics stay in the plan.')).toBeVisible()
+  await expect(dialog.getByText('Your basics stay in your plan,')).toBeVisible()
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   // Looking changes nothing.
   await dialog.getByRole('button', { name: 'Not now' }).click()
@@ -190,7 +192,7 @@ test('with a plan for today it says when the plan changes, and a younger look ca
   await open(page, '#fields=building-trades')
   await page.getByRole('button', { name: 'Learn toward this', exact: true }).click()
   await expect(
-    page.getByRole('dialog').getByText(/basics stay in the plan\. (Some of today|Today stays|This week)/),
+    page.getByRole('dialog').getByText(/^(Some of the work that is still open today|Today stays)/),
   ).toBeVisible()
   await page.getByRole('button', { name: 'Add it' }).click()
   await expect(page.getByText('You learn toward this.')).toBeVisible()

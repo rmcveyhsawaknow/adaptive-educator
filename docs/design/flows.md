@@ -150,6 +150,7 @@ Route: `plan`. The home of a returning learner. It shows a small number of items
 - Adults say how long they have. From grade 6 up, any item can be swapped, and the rest of the week is one tap away.
 - Before there is a plan, Today leads to the placement check, or makes a plan from the grade.
 - When the plan changes by itself, it says so and offers to put it back. A baseline item that is put back returns later.
+- Below the plan stand up to six labs to try, three for K-2, each with its picture and reason (#1512). They are never labs of the plan that is on the page. They arrive a moment later, a lab opened from there leads back to Today, and "See all labs" opens the Labs page. They are there too before the first plan and after the last activity.
 
 ![Plan wireframes by age band](wireframes/06-plan.png)
 
@@ -232,9 +233,13 @@ Route: `strengths`. Ranks strengths and shows how sure the app is. The evidence 
 
 Route: `pathway`. Recommendations toward a trade, a technical field or advanced study. They start in grade 6. Younger learners get try-outs with no matching.
 
+- **Lab paths come first (#1515).** Up to six themes, each with a picture, how many labs are done and what the learner answered. Guests see them too, for grade 8.
+- A lab path has a page of its own: a trade lab, a technical lab and a study lab about one thing. Each has the lesson and the course to go deeper, and safety work stands ahead of the lab that needs it. A lab leads back here.
+- Once a lab is done, the page asks which kind the learner wants more of: like the trade lab, the technical lab, the study lab, or all the same. The answer can be changed or taken back. Up to grade 5 there are labs and no question.
+- **Every choice of a path says what it means before it counts:** an answer here, Follow, Not for me, and Learn toward this. The dialog has four parts: now, the next ten activities, further on, and what stays. It is worked out from the learner's own plan. How it is worked out, and how choices add up, is in the [model](../adaptive/model.md#17-lab-paths-and-what-a-choice-means-1514).
 - The first suggestions always include all three kinds, so a trade sits next to advanced study.
 - Each path shows why it fits, what is still to build, a ten minute taster and real next steps.
-- Not for me takes effect at once and can be undone.
+- Not for me asks first, with room for a reason, and can be taken back on the page of the path.
 - A path can have a project: a bigger job in several labs, one for each sitting. Each part shows its best result, the next one is suggested and all are open.
 - Before there is enough evidence, the page leads to the interest questions and three tasters, one of each kind. The questions come one at a time and can be skipped or stopped.
 
@@ -352,12 +357,13 @@ The figures for civil engineers come from the [US Bureau of Labor Statistics](ht
 
 Route: `labs`, a tab of its own in every band (#1400). It lets a learner go straight to hands-on work and find out what they like and do well.
 
-- **The order** is the way back to a lab that was hard, then "Labs for you", then all labs, sorted and searched like the courses.
-- **Each lab is a card** with a picture of its room, its title, minutes, grades and what it is about (#1429). The groups are open. Each shows six labs, from every grade in turn, and a button shows the rest. The whole card can be pressed, and a screen reader hears the title as the link. `npm run labs:pictures` takes the pictures from the running app, so what is seen is what opens.
+- **The order** is the way back to a lab that was hard, then "Labs for you", then all labs.
+- **Interests come first** (#1511). The list starts sorted by interest, with one tile for each, its picture and its number of labs. A tile, or the filter "Filter by interest", shows the labs of that interest only. The filter works together with the grades, the sorting and the search, and "All interests" leads back. A lab can belong to several interests.
+- **Each lab is a card** with a picture of its room, its title, minutes, grades and what it is about (#1429). Sorted by subject or industry, the groups are open. Each shows six labs, from every grade in turn, and a button shows the rest. The whole card can be pressed, and a screen reader hears the title as the link. `npm run labs:pictures` takes the pictures from the running app, so what is seen is what opens.
 - **Labs for you** has three labs, each with its reason. A guest sees all labs and a link to set up.
 - **The way back** has up to three steps with reasons. It gets shorter as they are done, and then says that the learner is ready to try again. "Try the lab again" is there from the start, because nothing is locked.
 - **At the end of a lab** the result page shows labs to try next, or the way back. They stand below the buttons, because they arrive a moment later and must not move them. A status line tells screen readers. A lab opened from here leads back here.
-- **Kindergarten to grade 2** see their three labs and the groups of their own grades. "Show more" brings the switches and the search. The listen button reads the suggestions aloud.
+- **Kindergarten to grade 2** see their three labs and the tiles of their own grades. "Show more" brings the switches and the search. The listen button reads the suggestions aloud.
 - **Words to keep:** "not there yet" and "a way to get there". Never "failed" or "weak".
 
 ### 17. Standards and alignment
@@ -546,6 +552,16 @@ The owner asked for a specific view of the labs (#1400).
 1. **Grade first, then subject, industry or interest, in closed groups, with a search.** Each choice is one tap, and the page stays short however many courses there are.
 2. One list with many filters at once. It is exact, but it is hard to use on a phone and easy to filter down to nothing.
 3. A page for each grade. It is simple, but industries and interests cross the grades.
+
+The owner later asked for less at once on the Labs page (#1511). It starts with a tile for each interest and has a filter for one interest. Courses keep choice 1.
+
+### 24. How a choice of a path is confirmed
+
+The owner asked that each choice says in plain words what it means later (#1515).
+
+1. **One dialog for every choice, in four parts, with the learner's own next ten activities.** It is the same each time, so it is learned once. Nothing is saved before the learner agrees.
+2. A line of text beside each button. It needs no extra press, but it is easy to miss and has no room for what comes later.
+3. Save at once and offer Undo, as Follow and Not for me did before. It is quicker, but the learner finds out afterwards what the choice did.
 
 ## Notes for other teams
 

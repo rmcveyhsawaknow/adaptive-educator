@@ -1,12 +1,16 @@
 // Turns the part of the address after # into a screen and back. Pure, so it runs in tests.
 // A route is one name, or a name with an id, such as #plan, #settings=look or #course=fractions&lesson=parts.
 
+/** The page about labs, Today, or one lab path by the id that its page has. */
+export type From = 'labs' | 'plan' | LabPathId
+export type LabPathId = `path.${string}`
+
 export type ActivityRoute = {
   name: 'lesson' | 'lab' | 'assessment'
   course: string
   id: string
-  /** Opened from the page about labs, so the way back leads there and not to the course. */
-  from?: 'labs'
+  /** Opened from another page than the course, so the way back leads there. `plan` is Today. */
+  from?: From
 }
 /** A question from an industry. It is not an activity, because it never counts toward progress. */
 export type ExampleRoute = { name: 'example'; course: string; id: string }
@@ -46,6 +50,17 @@ const NAMES = [
 const IN_COURSE = ['lesson', 'lab', 'assessment', 'example'] as const
 const ID = /^[a-zA-Z0-9]+([-._][a-zA-Z0-9]+)*$/
 
+const isFrom = (value: string | null): value is From =>
+  value === 'labs' || value === 'plan' || !!value?.startsWith('path.')
+
+/** Where an activity leads back to, and what the button at its end says when that is not the course. */
+export function wayBack(course: string, from: From | undefined): { back: Route; exit?: string } {
+  if (!from) return { back: { name: 'course', course } }
+  if (from === 'labs') return { back: { name: from }, exit: 'Back to the labs' }
+  if (from === 'plan') return { back: { name: from }, exit: 'Back to Today' }
+  return { back: { name: 'pathway', id: from }, exit: 'Back to the lab path' }
+}
+
 const isOneOf = <T extends string>(list: readonly T[], value: string): value is T =>
   (list as readonly string[]).includes(value)
 
@@ -64,8 +79,9 @@ export function parseRoute(hash: string): Route | undefined {
     if (!activity) return { name, course: id }
     const activityId = parts.get(activity)
     if (!activityId) return undefined
-    const from = activity !== 'example' && parts.get('from') === 'labs' && ({ from: 'labs' } as const)
-    return { name: activity, course: id, id: activityId, ...from }
+    const from = parts.get('from')
+    if (activity === 'example' || !isFrom(from)) return { name: activity, course: id, id: activityId }
+    return { name: activity, course: id, id: activityId, from }
   }
   return isOneOf(NAMES, name) ? { name, ...(id && { id }) } : undefined
 }

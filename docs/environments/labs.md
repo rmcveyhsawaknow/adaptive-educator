@@ -853,7 +853,7 @@ It is for `measure`, `inspect` and `use` steps, and it needs at least one of the
 
 What ends a proof is a deed on one of the things: it is set, switched, used on, marked, put on something or taken off it. Connecting something to it counts, and so does taking that off. Looking at it, measuring it, or laying a lock on it does not. Switching off, on and off again ends it, although all looks the same.
 
-`until` can also name an earlier step that has `until` itself. When the learner shows that one anew, this one ends. So the last test of a meter counts only for the zero before it. After a new zero, the learner has to test the meter again:
+`until` can also name an earlier step that has `until` itself. This one ends when the learner shows that one for the first time, or again after it had ended itself. So the last test of a meter counts only for the zero before it. After the breaker was on, the learner needs a new zero, and then has to test the meter again:
 
 ```json
 {
@@ -868,7 +868,7 @@ What ends a proof is a deed on one of the things: it is set, switched, used on, 
 }
 ```
 
-A second zero ends it even when nothing was changed in between. Switching the breaker on does not end it. So let the hazard before the work name the zero, and not only the test of the meter.
+Measuring the board once more, only to be sure, ends nothing while the first zero still counts. Switching the breaker on ends the zero, and not yet the test of the meter. So let the hazard before the work name the zero, and not only the test of the meter.
 
 A step of the lab may end the proof, such as switching on to test the lamp. Nothing opens then, as long as the proof has no `stays`. When work that needs the proof comes after such a step, let the learner show it again before that work, with a step that has the same check. `npm run content:check` tells you.
 
@@ -894,9 +894,23 @@ A check looks at one thing. When a step only means something while another thing
 }
 ```
 
-In a lab, a try without it is a wrong try, and the learner reads the `feedback` of the first thing that is missing. In a practical task the step does not pass. When the check itself was right, the review shows the `feedback` of what was missing, as long as it is still missing. Otherwise it shows that of the step.
+In a lab, a try without it is a wrong try, and the learner reads the `feedback` of the first thing that is missing. In a practical task the step does not pass. See [what the review of a task says](#what-the-review-of-a-task-says).
 
 Use a property that the thing keeps, such as `on`, and not one that only a meter shows. With a `quantity`, one piece in that state is enough, unless the step works on that piece itself. `placed` needs a step of its own. To ask for a loaded cart, use the `load` of the `ramp`: `{ "target": "ramp", "check": { "type": "range", "property": "load", "min": 1, "max": 1 } }`.
+
+## What the review of a task says
+
+After an assessment, the learner can look over a practical task. Each step that did not count has one reason, the first that fits:
+
+| What happened | What the review says |
+| --- | --- |
+| A hazard stopped the learner at this step | "This does not count because of a danger", with the `name` and `teaching` of the hazard. A critical one comes first |
+| A safety rule of the room did | "This does not count, because something here was not safe." |
+| The step has `stays`, was right at its turn, and is not so at the end | "This was right, but something you did later undid it." For a setting, the `feedback` follows, because it says which value is right |
+| Only something in `given` was missing, and still is | The `feedback` of that |
+| Anything else | The `feedback` of the step |
+
+So the `feedback` of a step does not have to cover dangers and later changes. It has to be true when nobody did the step, and when somebody did it wrong.
 
 ## Levers and triggers
 

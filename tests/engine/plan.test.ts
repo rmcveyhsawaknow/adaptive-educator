@@ -732,7 +732,7 @@ describe('safety', () => {
 })
 
 describe('paths the learner follows', () => {
-  const welding = { id: 'welding', title: 'Welding', skills: grades.map((grade) => `metal.weld.g${grade}`) }
+  const welding = { id: 'welding', title: 'Welding', family: 'trade' as const, skills: grades.map((grade) => `metal.weld.g${grade}`) }
   const planner = new Planner(graph, { ...catalog, pathways: [welding] })
   const start = { grade: 5 }
   const reasons = (records: EngineState['records']) =>

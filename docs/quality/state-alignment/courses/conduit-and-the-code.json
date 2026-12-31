@@ -1,6 +1,6 @@
 {
   "course": "conduit-and-the-code",
-  "fingerprint": "999fd7b2555b3134",
+  "fingerprint": "891905e50f4277f1",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -30,12 +30,16 @@
       "rating": 1,
       "evidence": [
         {
+          "place": "assessments/conduit-and-code-check#t-dead",
+          "note": "What makes it a 1 is one line of the review: someone who once tested the box before the lock, was stopped, and then did all right reads “The box was not tested, or it is live”. Neither is true."
+        },
+        {
           "place": "assessments/conduit-and-code-check#t-meter-again",
-          "note": "What makes it a 1: after the lock was off and on again, or the breaker was switched, the task gives 16 of 16 for wires put in without a test of the meter after the new zero. Its own goal says that this does not pass. The text is right, the task is wrong."
+          "note": "Corrected for a relock and a switched breaker: the wires are then a critical danger until all three tests are done again. But the change goes too far, and this makes it a 1 as well: with the lock on all the time and all three tests done, one more zero at the box right before the wires is a critical danger, too, and the learner cannot pass any more."
         },
         {
           "place": "labs/bend-prove-and-pull#meter-again",
-          "note": "The same in the lab, guided and independent. At the first try, a missing second test of the meter is stopped as a danger, as it should be."
+          "note": "Corrected for a relock, guided and independent. But one more test of the box after all three tests, with the lock still on, also stops the wires as a danger. After another try of the meter the lab still passes."
         },
         {
           "place": "labs/bend-prove-and-pull#lock-on",
@@ -62,7 +66,7 @@
           "note": "The order and the double test of the meter agree with 29 CFR 1910.333 (b)(2), including the limit of 600 volts."
         }
       ],
-      "improve": "Let the second test of the meter end with a new zero: `until` with the step of the box test in place of “panel”. Tried in code, in the lab and the task: the missing test is then stopped, and the right order still gives full marks."
+      "improve": "Let the feedback of the box test state the rule, such as: glasses and lock on first, then the box has to show 0 volts. Let a new zero end the last try of the meter only when the lock or the breaker was touched since."
     },
     {
       "question": "S2",
@@ -173,7 +177,7 @@
     },
     {
       "question": "T3",
-      "rating": 3,
+      "rating": 2,
       "evidence": [
         {
           "place": "lessons/a-long-way#try-drop",
@@ -198,13 +202,21 @@
         {
           "place": "assessments/conduit-and-code-check#check-fix-drop",
           "note": "The choice of a larger breaker against a voltage drop is now answered with the danger, that it lets more current through than the wire is made for. This stops a habit that starts fires."
+        },
+        {
+          "place": "assessments/conduit-and-code-check#t-live-pull",
+          "note": "Played: who leaves out the last try of the meter, or has only a new zero after the lock was off, is stopped and reads that the meter has to be tried before and after the test. That is the point that was missed. But who proved the box dead and then only measured it once more reads the same, and there it is not true."
+        },
+        {
+          "place": "assessments/conduit-and-code-check#t-dead",
+          "note": "Played: who tests without glasses or lock is stopped with the true reason. But after a right second test, the review says “The box was not tested, or it is live”, and neither is so."
         }
       ],
       "improve": "In the lab, name the missing green wire when the learner puts in 10 wires."
     },
     {
       "question": "T4",
-      "rating": 2,
+      "rating": 1,
       "evidence": [
         {
           "place": "labs/bend-prove-and-pull#lock-on",
@@ -216,14 +228,18 @@
         },
         {
           "place": "labs/bend-prove-and-pull#meter-again",
-          "note": "Played, guided and independent: when the lock is off, when it was off and on again after the test, or when the breaker was on, the wires are refused until the box is measured again. So is one more wire after a new lock. With the new tests, the lab and the task end with full points."
+          "note": "Played: when the lock is off, when it was off and on again after the test, or when the breaker was on, the wires are refused until the box is measured again. Now the meter also has to be tried once more after the new zero, and the stop says what “proved dead” means. After all three tests, the lab and the task end with full points."
         },
         {
           "place": "labs/bend-prove-and-pull#lock-on",
           "note": "Played: a lock taken off after the wires are in is noticed at the end, and the step opens again."
+        },
+        {
+          "place": "labs/bend-prove-and-pull#meter-again",
+          "note": "Played, guided and independent, with the lock on all the time: meter, box, meter, box once more, then the wires. The lab stops this learner and takes half of the safety score, although the box was fully proved dead and the extra test is good practice. The lab refuses a right move, so by the rule of the guide this is a 1."
         }
       ],
-      "improve": "Name the glasses in part 4 of the goal. Today a learner who works alone finds out only when the alarm stops the meter. After the lock was off, ask for the meter once more after the new zero."
+      "improve": "Name the glasses in part 4 of the goal. Today a learner who works alone finds out only when the alarm stops the meter. Let a second zero under the same lock leave a finished proof as it is."
     },
     {
       "question": "T5",
@@ -361,10 +377,18 @@
         },
         {
           "place": "assessments/conduit-and-code-check#t-dead",
-          "note": "New: the zero ends when the lock comes off. Played in code, lock off and on before the wires, without a new test, is stopped and nobody passes. With the three tests again it is 16 of 16 steps."
+          "note": "The zero ends when the lock comes off. Played in code, lock off and on before the wires, without a new test, is stopped and nobody passes. With the three tests again it is 16 of 16 steps."
+        },
+        {
+          "place": "assessments/conduit-and-code-check#t-meter-again",
+          "note": "The old gap is closed. Played in code, someone who measures only the box after a relock is stopped at the wires and does not pass. Box and then meter, or all three tests, gives 16 of 16 steps."
+        },
+        {
+          "place": "assessments/conduit-and-code-check#t-meter-again",
+          "note": "The new rule is strict. Played in code, a learner who has done all three tests and then measures the box once more is stopped at the wires too, and does not pass unless the meter is tried again first."
         }
       ],
-      "improve": "Turn one choice on wires in a tube and one on the rules into a typed answer or one with several right answers, so that a guess does not reach the floor."
+      "improve": "Turn one choice on wires in a tube and one on the rules into a typed answer or one with several right answers, so that a guess does not reach the floor. Say in the goal that each new test of the box needs another try of the meter."
     }
   ],
   "coverage": [
@@ -525,37 +549,51 @@
   "mistakes": [
     {
       "role": "subject",
+      "place": "assessments/conduit-and-code-check#t-dead",
+      "what": "The review of the task can say that the box was not tested or is live, when it was tested under the lock and showed 0.",
+      "evidence": "Not new, but missed before. Played: glasses, meter, box measured before the lock is on. The work stops. Then lock, all three tests and all the rest right: 15 of 16. The step is “Not yet” with “The box was not tested, or it is live.” The step earns nothing after the danger (`unsafe` in src/env/procedure/task.ts), and the review shows its usual feedback without naming the danger. The danger gave the true reason, so nobody is led into unsafe work.",
+      "serious": "fix first"
+    },
+    {
+      "role": "subject",
       "place": "assessments/conduit-and-code-check#t-meter-again",
-      "what": "The task passes when the meter was not tried after the new test of the box.",
-      "evidence": "Played: all three tests done, lock off, lock on, only the box tested, wires in, last look: 16 of 16 and no danger. The same after the breaker was switched on and off, with meter, box and no test of the meter after it. The goal says that proved dead means the meter was tried before and after the test, and that nobody passes without it. The test of the meter ends only with the breaker (`until` names “panel”), so the old one still counts. Level: the lock is on and the box is at 0, so this is no work on a live box, and 1910.333 (b)(2)(iv)(B) demands the second try only above 600 volts.",
+      "what": "The task fails a careful learner for good who tests the box once more before the wires.",
+      "evidence": "Played: lock on, meter, box at 0, meter, box at 0 once more, then the wires. The lock never came off. The wires set off the critical danger “Putting wires into a box that nobody has proved dead”. With the meter tried again and all the rest right it is 15 of 16, and the danger still rules out a pass. The goal says that proved dead means a locked breaker and a meter tried before and after the test, and the lesson “Wires that fit” lists the same four steps. All of that was done, and nothing was changed since. Neither says that an extra zero cancels it. New with this change (`until` names “t-dead”).",
       "serious": "fix first"
     },
     {
       "role": "subject",
       "place": "labs/bend-prove-and-pull#meter-again",
-      "what": "The lab lets the wires in when the meter was not tried after the new test of the box.",
-      "evidence": "Played: all three tests done, lock off, lock on, only the box tested, wires in, last look: full marks, guided and independent. The same after the breaker was switched on and off, with meter, box and no test of the meter after it. The lesson “Wires that fit” asks for this try after every zero. The test of the meter ends only with the breaker (`until` names “panel”), so the old one still counts. Level: the lock is on and the box is at 0, so this is no work on a live box, and 1910.333 (b)(2)(iv)(B) demands the second try only above 600 volts.",
+      "what": "The lab stops a careful learner who tests the box once more before the wires.",
+      "evidence": "Played: lock on, meter, box at 0, meter, box at 0 once more, then the wires. The lock never came off. The wires are stopped as a danger, guided and independent. After another try of the meter the lab passes, with half of the safety points lost (score 0.825). The goal says that proved dead means a locked breaker and a meter tried before and after the test, and the lesson “Wires that fit” lists the same four steps. All of that was done, and nothing was changed since. Neither says that an extra zero cancels it. New with this change (`until` names “dead”).",
       "serious": "fix first"
     },
     {
       "role": "teacher",
       "place": "assessments/conduit-and-code-check#t-meter-again",
-      "what": "After the lock was off and on again, the wires go in after one zero, without the last try of the meter that the goal asks for.",
-      "evidence": "Played: lock, three tests, lock off, lock on, only the box, then the wires. 16 of 16 and no stop, and the lab does the same. The goal says that proved dead means a locked breaker and a meter that was tried before and after the test. When the breaker was on in between, the last try is asked for, because only “panel” and not “lock” ends that step. The box is really measured again, so this is a small gap.",
+      "what": "A learner who proved the box dead and measures it once more before the wires is stopped, and cannot pass this try any more.",
+      "evidence": "Played: lock on, meter, box, meter, box again, then the wires. The lock never came off. The stop “t-live-pull” is critical: 15 of 16, and measuring again afterwards does not take the danger away. In the lab, the same moves cost half of the safety score. The goal says that proved dead means a locked breaker and a meter that was tried before and after the test, and the lesson “Wires that fit” lists the same steps. All of that was done, so the words “a box that nobody has proved dead” are not true. Nothing says that a further test ends the proof. The cause is “t-dead” in the `until` of this step. After a lock that was off, asking for a new zero and a new try of the meter stays right.",
       "serious": "fix first"
     },
     {
-      "role": "standards",
-      "place": "assessments/conduit-and-code-check#check-conduit-task",
-      "what": "After a relock, a new test of the box is enough. The meter does not have to be tried again after it, although the goal says that this belongs to proving the box dead.",
-      "evidence": "Played in code: all tests, lock off, lock on, only the box measured again, then the wires. The task gives 16 of 16 steps and no danger. `until` of t-meter-again names only the breaker, not the new zero (t-dead). Without any new test the task now stops the learner, as it should.",
-      "serious": "can wait"
+      "role": "teacher",
+      "place": "assessments/conduit-and-code-check#t-dead",
+      "what": "After an unsafe first try that was then done right, the review gives a reason that is not true.",
+      "evidence": "Played: glasses, meter, box without the lock, stop, then the lock and all three tests, and all else right. The result is 15 of 16, and beside “Prove that the old box is dead” stands “The box was not tested, or it is live.” The box was tested under the lock and showed 0 volts. The same happens after a first try without glasses, and “t-meter-first” then says that the meter was not tried on something that has power. The point is lost rightly, and the stop itself gives the true reason. The text was so before this round. Words that fit each way would name what the step needs: glasses on, lock on, then 0 volts.",
+      "serious": "fix first"
     },
     {
       "role": "tests",
       "place": "assessments/conduit-and-code-check#t-meter-again",
-      "what": "After a relock, the test passes without the meter being tried again, although the goal says that this does not pass.",
-      "evidence": "The goal says that proved dead means locked, with the meter tried before and after the test. Played in code: three tests, lock off, lock on, only the box measured, then the wires give 16 of 16 steps and a pass. The last test of the meter ends only when the breaker is moved, not when the lock comes off or the box is measured anew. The box is dead and locked, so nobody works on a live wire.",
+      "what": "A careful extra look at the dead box makes the learner fail, and the goal does not warn of it.",
+      "evidence": "Played in code: lock on, meter, box, meter, and then the box once more right before the wires. The lock never came off, and the first zero had a test of the meter before and after it. The wires are stopped as a critical danger and nobody passes. The lab stops the same move. One sentence in the goal would help: after each new test of the box, try the meter again.",
+      "serious": "fix first"
+    },
+    {
+      "role": "tests",
+      "place": "assessments/conduit-and-code-check#t-dead",
+      "what": "The result can say that the box was not tested or is live, although the learner tested it rightly in the end.",
+      "evidence": "Played in code: all three tests before the lock (stopped), then the lock and all three tests again. The learner passes with 15 of 16 steps, but the result says “The box was not tested, or it is live.” The real reason is the first test without the lock.",
       "serious": "fix first"
     }
   ],
@@ -572,6 +610,11 @@
         "teacher and tests: it can wait, because the board is locked and really at 0"
       ],
       "ended": "The subject expert looked again and kept the level. The stricter level stands. T4 stays 2, because the board is safe at the end."
+    },
+    {
+      "about": "assessments/conduit-and-code-check#t-meter-again, last evaluation after the corrections of #1465: does the lab refuse right work after one more test of the box?",
+      "views": ["tests: yes, and it can wait", "subject and teacher: first counted as right"],
+      "ended": "Both played it again: the learner did all that the goal asks. It has to be fixed first. T4 is 1."
     }
   ],
   "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465"]
