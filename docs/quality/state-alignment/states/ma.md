@@ -13,7 +13,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | K-2    | 57 + 12 of 79, and 9 with a helper    | 57 + 12 of 79, and 9 with a helper    |
 | Math           | 3-5    | 107 + 8 of 115                        | 107 + 8 of 115                        |
 | Math           | 6-8    | 132 + 1 of 135                        | 132 + 1 of 135                        |
-| Math           | 9-12   | 459 + 99 of 672, and 9 with a helper  | 459 + 99 of 672, and 9 with a helper  |
+| Math           | 9-12   | 501 + 57 of 672, and 9 with a helper  | 501 + 57 of 672, and 9 with a helper  |
 | English        | K-2    | 90 + 13 of 235, and 34 with a helper  | 90 + 13 of 235, and 34 with a helper  |
 | English        | 3-5    | 126 + 24 of 275, and 74 with a helper | 126 + 24 of 275, and 74 with a helper |
 | English        | 6-8    | 105 + 38 of 282, and 37 with a helper | 105 + 38 of 282, and 37 with a helper |

@@ -1,6 +1,6 @@
 {
   "course": "advanced-functions",
-  "fingerprint": "fd435bd8239dfeab",
+  "fingerprint": "057451dd84597209",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,11 +27,11 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/sketch-three-curves#look-log",
-          "note": "The words of the lab are wrong here, not the math. A look while a point is still wrong is answered with “A point has moved away. Put it back at its place, and look again.”, although it was never at its place."
+          "note": "Fixed. Played at guided, hinted and independent, with no point set and with each single value left out: the look now says that not every point is at its place yet, which is true. What keeps this from a 3 is small: a tolerance that takes a wrongly rounded answer, and a guitar string that swings 5 times in a second."
         },
         {
           "place": "labs/sketch-three-curves",
@@ -74,7 +74,7 @@
           "note": "All 22 answers and the numbers behind the wrong answers were worked out again and are right. Here −sin(x − 180°) is the same as sin(x)."
         }
       ],
-      "improve": "Let a look that comes before the points are right say what the step itself says: look when all three points are at their places."
+      "improve": "In try-calculator, make the tolerance 0.006, so that 3.86 does not count. In try-frequency, take a slow wave, such as a swing or a buoy, and not a guitar string."
     },
     {
       "question": "S2",
@@ -316,10 +316,10 @@
         },
         {
           "place": "labs/sketch-three-curves#look-log",
-          "note": "Played at guided and independent: a close look while one point was never right gets “A point has moved away. Put it back at its place” and a miss. Nothing moved, so the learner searches for a slip and not for their mistake. No right work is refused, so this alone does not set the rating."
+          "note": "Played at guided and independent: a look with no point set, or with C at (9, 3), now gets “Not every point is at its place yet. Check them”, which is true. With C right, the look counts and the lab goes on to the wave."
         }
       ],
-      "improve": "First, make the answer to a look true for a point that was never right. Draw the curve of the logarithm through the three points once they are right. Show the growth of the algae as a curve that the learner can follow up to 640, in place of a number line."
+      "improve": "Draw the curve of the logarithm through the three points once they are right. Show the growth of the algae as a curve that the learner can follow up to 640, in place of a number line."
     },
     {
       "question": "T5",
@@ -835,13 +835,6 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/sketch-three-curves#look-log",
-      "what": "A look at the graph while a point is still wrong gets the untrue reply that a point has moved away.",
-      "evidence": "Played at guided and independent: point B up set to 3 and A to 1, then the look at “Logarithm”. The reply is “A point has moved away. Put it back at its place, and look again.” Nothing moved, because these points were never right. It counts as a miss. Since the points may be set in any order, the look is open before they are right.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
       "place": "lessons/how-long-will-it-take#try-calculator",
       "what": "The item asks to round to two decimal places, but takes a wrongly rounded answer.",
       "evidence": "The value is 3.867. With the tolerance 0.011, 3.86 counts as right, which is what a learner gets who cuts off the digits. 3.88 counts, too. A tolerance of 0.006 would refuse both and still take 3.867.",
@@ -856,16 +849,23 @@
     },
     {
       "role": "teacher",
-      "place": "labs/sketch-three-curves#look-log",
-      "what": "A look with a point that was never at its place is answered with untrue words, and it counts as a miss.",
-      "evidence": "Played: C at (9, 3) in place of (9, 2), then the look: “A point has moved away. Put it back at its place, and look again.” The look can now come before the points are right, because the part has no fixed order. Without a press of Check, this is the only answer the learner gets. “Not every point is at its place yet” would be true in both cases.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
       "place": "labs/sketch-three-curves#left-end",
       "what": "A card on the wrong chart is answered with the reason for the other chart.",
       "evidence": "Played: “up without end” on “Power, far right” gives “To the left it doubles with each step”, and “closer to 0” on “Power, far left” gives “Each step halves it”. Both are true, but they do not say what is wrong at the chart in front of the learner.",
+      "serious": "can wait"
+    },
+    {
+      "role": "teacher",
+      "place": "labs/sketch-three-curves#right-end",
+      "what": "The goal leaves the order inside a part open, but the cards of the power are refused until the curve is set.",
+      "evidence": "Played at independent: a right card on “Power, far right” before the two settings gets “Something else has to be done before that.” and does not say what. No try is lost, the numbered list says “Then say what it does”, and with steps shown the reply names the setting. In the wave part, the card may come first.",
+      "serious": "can wait"
+    },
+    {
+      "role": "tests",
+      "place": "assessments/sketch-and-reason",
+      "what": "The second test can be passed with every question on moved graphs, on waves or on rational expressions wrong.",
+      "evidence": "15 points, pass at 70 percent, no `parts`. Without moved graphs or without rational expressions 12 are left, 80 percent, and without waves 11, 73 percent. The first test has floors, so nobody finishes both that way.",
       "serious": "can wait"
     }
   ],
