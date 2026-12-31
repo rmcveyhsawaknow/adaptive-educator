@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "places-check",
-  "minutes": 23,
+  "minutes": 30,
   "title": "Show what you can do",
-  "summary": "Sixteen questions and a task about continents, homes, changes and towns.",
+  "summary": "Twenty-two questions and a task about continents, homes, changes and towns.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -168,6 +168,64 @@
       "difficulty": 0
     },
     {
+      "id": "check-towns-where",
+      "type": "choice",
+      "skills": ["geography.regions.continents-oceans"],
+      "prompt": "Look at the two maps. You want to tell **where most towns of this land are**. Which map helps, and what does it show?",
+      "image": {
+        "src": "media/land-and-town.svg",
+        "alt": "Two maps. Map 1: a river from north to south with five towns along it, such as Lum, and mountains in the east. Map 2: the town of Lum with streets."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Map 2: most towns are next to the park.",
+          "feedback": "Map 2 shows only one town, with its streets."
+        },
+        {
+          "id": "b",
+          "text": "Map 1: most towns are in the mountains.",
+          "feedback": "Look for the dots. What do they follow?"
+        },
+        {
+          "id": "c",
+          "text": "Map 1: the towns lie along the river."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Map 1 shows the whole land. The five dots follow the river, and none is in the mountains.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "check-find-school",
+      "type": "choice",
+      "skills": ["geography.regions.continents-oceans"],
+      "prompt": "Look at the two maps. You want to walk from the market of Lum to the school. Which map helps, and which way do you go?",
+      "image": {
+        "src": "media/land-and-town.svg",
+        "alt": "Two maps. Map 1: a river from north to south with five towns along it, such as Lum, and mountains in the east. Map 2: the town of Lum with streets."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Map 2: north"
+        },
+        {
+          "id": "b",
+          "text": "Map 2: south",
+          "feedback": "North is at the top of the map. Is the school above or below the market?"
+        },
+        {
+          "id": "c",
+          "text": "Map 1: along the river to the next town",
+          "feedback": "The school is in Lum. Which map shows its streets?"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Map 2 shows the streets of the town. The school is above the market, so you go north.",
+      "difficulty": -0.1
+    },
+    {
       "id": "check-alike-different",
       "type": "choice",
       "skills": ["geography.regions.compare-places"],
@@ -324,6 +382,56 @@
       ],
       "explanation": "Both get about the same sunlight. Rain makes the difference: in a desert, it hardly ever rains.",
       "difficulty": -0.7
+    },
+    {
+      "id": "check-slant",
+      "type": "choice",
+      "skills": ["geography.regions.compare-places"],
+      "prompt": "Port A is on the equator. Port B is in the far north. Both are by the sea. Why is it warmer in Port A?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Port A is closer to the sea.",
+          "feedback": "Both are by the sea."
+        },
+        {
+          "id": "b",
+          "text": "Port A has a different Sun.",
+          "feedback": "There is only one Sun for both."
+        },
+        {
+          "id": "c",
+          "text": "The sunlight comes in almost straight down there, and not at a slant."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Straight light warms a small spot well. In the far north, the same light comes in at a slant and spreads over more ground.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "check-sea-height",
+      "type": "match",
+      "skills": ["geography.regions.compare-places"],
+      "prompt": "Why is it like this? Match each place with the reason.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "A town far inland has colder winters than a town on the coast.",
+          "right": "the sea keeps the coast from getting very cold"
+        },
+        {
+          "id": "b",
+          "left": "Snow lies on a high peak on the equator.",
+          "right": "it is colder high up"
+        },
+        {
+          "id": "c",
+          "left": "Two flat places are equally warm, but one of them is a desert.",
+          "right": "it hardly ever rains there"
+        }
+      ],
+      "explanation": "The sea, the height and the rain all change what a place is like, and not only the way to the equator.",
+      "difficulty": -0.5
     },
     {
       "id": "check-adapt",
@@ -611,6 +719,56 @@
       ],
       "explanation": "The hills are made of rock. People often settle close to the resource that they need.",
       "difficulty": -0.6
+    },
+    {
+      "id": "check-idea-travels",
+      "type": "choice",
+      "skills": ["geography.movement.settlement"],
+      "prompt": "A traveler learns in one land how to make glass. At home, the traveler shows it to others. Soon both lands make glass. What has traveled here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an idea"
+        },
+        {
+          "id": "b",
+          "text": "goods",
+          "feedback": "What did the traveler bring home: glasses, or how to make them?"
+        },
+        {
+          "id": "c",
+          "text": "a resource that is now used up in the first land",
+          "feedback": "The people there still make glass."
+        }
+      ],
+      "answer": "a",
+      "explanation": "How to make glass is an idea. It can be in two places at once. Goods can’t.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-culture-draws",
+      "type": "choice",
+      "skills": ["geography.movement.settlement"],
+      "prompt": "Two made-up towns have the same weather, the same soil and the same kind of work. Many families from Somalia move to the first one, and few to the second one. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first town has a longer river.",
+          "feedback": "What do you know about nature in the two towns?"
+        },
+        {
+          "id": "b",
+          "text": "People who speak their language already live in the first town."
+        },
+        {
+          "id": "c",
+          "text": "The second town is too far south.",
+          "feedback": "The weather is the same in both."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Nature and work are the same. So another reason counts: culture. Friends, a language and a place to pray draw people.",
+      "difficulty": 0.2
     }
   ]
 }

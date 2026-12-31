@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "maps-check",
-  "minutes": 25,
+  "minutes": 30,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about maps, photos from above, and why places change.",
+  "summary": "Nineteen questions and a task about maps, photos from above, and why places change.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -153,6 +153,193 @@
       ],
       "explanation": "A good map shows what its readers need.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-scale",
+      "type": "numeric",
+      "skills": ["geography.maps.make-a-map"],
+      "prompt": "On the map of a farm, one square is **20 meters**. From the barn to the well there are 7 squares. How many meters is that?",
+      "answer": 140,
+      "unit": "meters",
+      "mistakes": [
+        {
+          "answer": 27,
+          "feedback": "You added. Each of the 7 squares stands for 20 meters."
+        },
+        {
+          "answer": 7,
+          "feedback": "That is the number of squares. How many meters is each one?"
+        }
+      ],
+      "explanation": "7 × 20 = 140. Each square on the map stands for 20 meters on the farm.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-key-side",
+      "type": "task",
+      "skills": ["geography.maps.make-a-map"],
+      "prompt": "Make a key and a side view, with no hints.",
+      "explanation": "The key tells what each sign means. The side view shows a beach, a high mountain, a village lower down, and a beach again.",
+      "difficulty": -0.2,
+      "points": 1,
+      "goal": "A map of a made-up island needs a key and a side view. For the key, put the card with the right meaning on the sign with an anchor, and on the sign with three trees. For the side view, set the four bars to the height of the land in meters: Bar 1 is the west beach, 0. Bar 2 is the mountain, 90. Bar 3 is the village, 30. Bar 4 is the east beach, 0. Look closely at the side view when it is right.",
+      "materials": [
+        {
+          "id": "t-anchor",
+          "name": "Sign: anchor",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-trees",
+          "name": "Sign: three trees",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-harbor",
+          "name": "A harbor for ships",
+          "equipment": "card"
+        },
+        {
+          "id": "t-forest",
+          "name": "A forest",
+          "equipment": "card"
+        },
+        {
+          "id": "t-library",
+          "name": "A library",
+          "equipment": "card"
+        },
+        {
+          "id": "t-side",
+          "name": "Height of the land, in meters",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 4,
+            "most": 100,
+            "step": 10
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-key-stage",
+          "title": "Key and side view",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-put-harbor",
+              "instruction": "Put the meaning on the anchor.",
+              "action": "place",
+              "target": "t-harbor",
+              "to": "t-anchor",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Who needs an anchor, and where?",
+              "find": true
+            },
+            {
+              "id": "t-put-forest",
+              "instruction": "Put the meaning on the three trees.",
+              "action": "place",
+              "target": "t-forest",
+              "to": "t-trees",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What do many trees together make?",
+              "find": true
+            },
+            {
+              "id": "t-mountain",
+              "instruction": "Set Bar 2 to the mountain.",
+              "action": "set",
+              "target": "t-side",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 90,
+                "max": 90
+              },
+              "feedback": "The mountain is 90 meters high."
+            },
+            {
+              "id": "t-village",
+              "instruction": "Set Bar 3 to the village.",
+              "action": "set",
+              "target": "t-side",
+              "check": {
+                "type": "range",
+                "property": "bar-3",
+                "min": 30,
+                "max": 30
+              },
+              "feedback": "The village is 30 meters high."
+            },
+            {
+              "id": "t-look-side",
+              "instruction": "Look closely at the side view when it is right.",
+              "action": "inspect",
+              "target": "t-side",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All four bars have to fit the island when you look.",
+              "given": [
+                {
+                  "target": "t-side",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-1",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "All four bars have to fit the island when you look."
+                },
+                {
+                  "target": "t-side",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-2",
+                    "min": 90,
+                    "max": 90
+                  },
+                  "feedback": "All four bars have to fit the island when you look."
+                },
+                {
+                  "target": "t-side",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-3",
+                    "min": 30,
+                    "max": 30
+                  },
+                  "feedback": "All four bars have to fit the island when you look."
+                },
+                {
+                  "target": "t-side",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-4",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "All four bars have to fit the island when you look."
+                }
+              ],
+              "until": ["t-side"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-green",

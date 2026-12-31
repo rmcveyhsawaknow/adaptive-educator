@@ -5,7 +5,7 @@
   "summary": "Draw a map that someone else can read.",
   "skills": ["geography.maps.make-a-map"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 14,
   "steps": [
     {
       "id": "hook",
@@ -37,6 +37,12 @@
       "title": "What to leave out",
       "body": "A map leaves things out. Dev did not draw each tree or each car. He chose what Ama needs. A map for a firefighter would show other things, such as where to get water.",
       "sources": ["c3"]
+    },
+    {
+      "id": "side-view",
+      "type": "text",
+      "title": "A picture from the side",
+      "body": "A map shows a place from above. You can also show it **from the side**. Walk across a valley, and measure how high you are at each stop. Then draw a bar for each stop. High bars are hills, and low bars are the valley. This picture tells you something that a flat map hides: where you have to climb."
     },
     {
       "id": "worked",
@@ -160,6 +166,78 @@
       ]
     },
     {
+      "id": "try-scale",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "school-to-pool",
+        "type": "numeric",
+        "skills": ["geography.maps.make-a-map"],
+        "prompt": "On a map, the line of the scale says: one square is **50 steps**. From the school to the pool there are 6 squares. How many steps is that in the real town?",
+        "answer": 300,
+        "unit": "steps",
+        "mistakes": [
+          {
+            "answer": 56,
+            "feedback": "You added. Each of the 6 squares stands for 50 steps."
+          },
+          {
+            "answer": 6,
+            "feedback": "That is the number of squares on the map. How many steps is each one?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many steps does one square stand for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 × 50 = 300. The scale turns squares on paper into steps in the town.",
+        "difficulty": -0.4
+      }
+    },
+    {
+      "id": "try-key",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "own-key",
+        "type": "match",
+        "skills": ["geography.maps.make-a-map"],
+        "prompt": "You draw a map of a park for visitors. You need signs that people understand at once. Which sign fits which thing in your **key**?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a small blue drop",
+            "right": "a place to drink water"
+          },
+          {
+            "id": "b",
+            "left": "a tent",
+            "right": "a place to camp"
+          },
+          {
+            "id": "c",
+            "left": "a red cross",
+            "right": "help if someone is hurt"
+          },
+          {
+            "id": "d",
+            "left": "a dotted line",
+            "right": "a path to walk on"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which thing does each sign make you think of?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A good sign looks like the thing or makes people think of it. The key then says what each one means.",
+        "difficulty": -0.5
+      }
+    },
+    {
       "id": "why",
       "type": "example",
       "title": "Your own map",
@@ -171,7 +249,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, you look at real places from high above."
+      "body": "Next, in the lab, you make a key and a picture from the side. After that, you look at real places from high above."
     }
   ]
 }

@@ -5,7 +5,7 @@
   "summary": "Choose an action that fits, predict what it does, and decide in a fair way.",
   "skills": ["social-studies.inquiry.plan-action"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -67,11 +67,23 @@
       "sources": ["c3"]
     },
     {
+      "id": "alone-together",
+      "type": "text",
+      "title": "Alone or together?",
+      "body": "Some things you can do **alone**, and today: pick up trash, or turn off the light. For others you need a **group**: 300 names on a petition, or a new roof. For a global problem, such as trash in the oceans, no one can do it all. But one person can use a bottle again and again, a class can clean a beach, and countries can agree on a rule. Many small parts add up."
+    },
+    {
       "id": "fair",
       "type": "text",
       "title": "Decide in a fair way",
       "body": "How do you decide in a fair way? Hear all sides. Let everyone vote. And look after the few who lose the vote: maybe a part of their idea fits in.",
       "sources": ["c3"]
+    },
+    {
+      "id": "ways",
+      "type": "text",
+      "title": "More than one way to decide",
+      "body": "A vote is not the only fair way.\n\n- **Vote**: quick, and each person counts. But some lose.\n- **Talk until all can live with it**: it takes long, but no one is left out.\n- **Take turns**: today your idea, next week mine.\n- **Draw lots**: good if all ideas are equally good.\n\nWhich one fits? That depends on how much time you have, and on how much it matters to each person."
     },
     {
       "id": "worked",
@@ -192,6 +204,114 @@
           "difficulty": 0.5
         }
       ]
+    },
+    {
+      "id": "try-predict",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "free-bus-day",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.plan-action"],
+        "prompt": "A town has too many cars in the center. It makes the bus free on Saturdays, but the bus still stops running at 2 p.m. What is most likely to happen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nobody will ever drive a car again.",
+            "feedback": "Many people need a car at other times, too."
+          },
+          {
+            "id": "b",
+            "text": "Some take the bus in the morning. Those who stay longer still come by car."
+          },
+          {
+            "id": "c",
+            "text": "The bus will get to every house.",
+            "feedback": "The plan does not change where the bus goes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who could use the free bus? Who could not get home?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The plan helps a little. The early last bus is its weak spot. If the town finds this out before, it can let the bus run until evening.",
+        "difficulty": 0.1
+      }
+    },
+    {
+      "id": "try-alone-group",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "who-can-do-it",
+        "type": "match",
+        "skills": ["social-studies.inquiry.plan-action"],
+        "prompt": "Trash in the oceans is a **global** problem. Who can do which part?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "one child",
+            "right": "use the same bottle each day"
+          },
+          {
+            "id": "b",
+            "left": "a school of 400 children",
+            "right": "clean a beach on one morning"
+          },
+          {
+            "id": "c",
+            "left": "the governments of many countries",
+            "right": "agree on a rule for all ships"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many people does each part need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each part helps, but none is enough alone. A child cannot make a rule for ships. A rule for ships does not clean the beach of today.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "try-decide-way",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "garden-choice",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.plan-action"],
+        "prompt": "Five children share a small garden bed for the whole summer. Three want carrots. Two want flowers, and one of them is very sad about the vote. There is a lot of time. What is a fair way that **looks after the two**, too?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The three win, and the two get nothing.",
+            "feedback": "That is quick. But do you look after the two?"
+          },
+          {
+            "id": "b",
+            "text": "Talk until all can live with it, such as carrots in one half and flowers in the other."
+          },
+          {
+            "id": "c",
+            "text": "Ask a stranger to choose.",
+            "feedback": "A stranger does not know what matters to them."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How much time do they have? Could both sides get something?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They have time, and they share the bed for the whole summer. So it is worth talking. Half and half gives each side a part of its wish.",
+        "difficulty": 0.2
+      }
     },
     {
       "id": "why",

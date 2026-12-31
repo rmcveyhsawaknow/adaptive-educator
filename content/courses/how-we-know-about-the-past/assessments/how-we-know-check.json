@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "how-we-know-check",
-  "minutes": 22,
+  "minutes": 28,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about sources, their makers, order, causes and claims.",
+  "summary": "Twenty-six questions and two tasks about sources, their makers, order, causes and claims.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -398,6 +398,31 @@
       "difficulty": 0.5
     },
     {
+      "id": "check-inside-words",
+      "type": "choice",
+      "skills": ["social-studies.history.maker-and-purpose"],
+      "prompt": "An old sheet has large letters and a picture of a train. It says: “Sunny farms in the West! Come at once! Cheap tickets every Monday!” For whom was it made, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "for many people, to get them to buy tickets and move"
+        },
+        {
+          "id": "b",
+          "text": "for one farmer, to thank him",
+          "feedback": "Does it talk to one person?"
+        },
+        {
+          "id": "c",
+          "text": "for children, to teach them about trains",
+          "feedback": "Read what the sheet asks people to do."
+        }
+      ],
+      "answer": "a",
+      "explanation": "“Come at once” and “cheap tickets” show what it wants. Large letters and a picture are made for many readers.",
+      "difficulty": 0.1
+    },
+    {
       "id": "check-mill-agree",
       "type": "choice",
       "skills": ["social-studies.history.compare-accounts"],
@@ -559,6 +584,31 @@
       ],
       "explanation": "Lee wrote it down at once. A third source, such as a photo, can help to check.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-kinds-together",
+      "type": "choice",
+      "skills": ["social-studies.history.compare-accounts"],
+      "prompt": "In a made-up town, people left a street around 1650. A **well** there is full of sand. A **list** says: “No rain for three years.” An old **song** tells of a street that “walked to the river”. How do these explain it **together**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The song is enough, because it is the oldest.",
+          "feedback": "Do we know that it is the oldest? And does it tell why?"
+        },
+        {
+          "id": "b",
+          "text": "Only the list counts, because it is written down.",
+          "feedback": "The well and the song add something. What?"
+        },
+        {
+          "id": "c",
+          "text": "It did not rain, the well went dry, and the people moved to the river."
+        }
+      ],
+      "answer": "c",
+      "explanation": "The list tells about the weather, the well shows what it did to the water, and the song tells where the people went. Each one adds a part.",
+      "difficulty": 0.2
     },
     {
       "id": "check-fire-order",
@@ -848,6 +898,162 @@
       ],
       "explanation": "The new source changes the claim. The word “may” shows that one pot is not much.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-from-evidence",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.claims-from-sources"],
+      "prompt": "You find three things about a made-up island: old **pots** from a land far away, a **song** about “ships from the east”, and a **harbor wall** from the same time. Which claim do they allow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each family on the island had a ship.",
+          "feedback": "Do the pots, the song or the wall tell how many families had ships?"
+        },
+        {
+          "id": "b",
+          "text": "People on this island traded with a land far away."
+        },
+        {
+          "id": "c",
+          "text": "The island was the richest place on Earth.",
+          "feedback": "Nothing here compares it with other places."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Pots from far away, ships from the east and a harbor all fit trade. They do not tell how rich the people were.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-build-argument",
+      "type": "task",
+      "skills": ["social-studies.inquiry.claims-from-sources"],
+      "prompt": "Build an argument, with no hints.",
+      "explanation": "The marks on the floor and the town book are two kinds of evidence. The reason ties them to the claim: pupils need desks, and a school pays a teacher.",
+      "difficulty": 0.2,
+      "points": 1,
+      "goal": "Things tell about an old, made-up house. Build an argument. Put the claim that the evidence allows on the chart “Claim”. Put the **two** cards with evidence that back it up on the chart “Evidence”. Put the reason that ties them together on the chart “Reason”.",
+      "materials": [
+        {
+          "id": "t-claim",
+          "name": "Claim",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-evidence",
+          "name": "Evidence",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-reason",
+          "name": "Reason",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-school-claim",
+          "name": "This house was once a school",
+          "equipment": "card"
+        },
+        {
+          "id": "t-castle-claim",
+          "name": "This house was once a castle",
+          "equipment": "card"
+        },
+        {
+          "id": "t-desks",
+          "name": "Marks of 20 small desks are on the floor",
+          "equipment": "card"
+        },
+        {
+          "id": "t-book",
+          "name": "A town book from 1870 says “12 dollars for the teacher”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-tree",
+          "name": "A tall tree stands in the yard",
+          "equipment": "card"
+        },
+        {
+          "id": "t-good-reason",
+          "name": "Pupils sit at desks, and a school pays a teacher",
+          "equipment": "card"
+        },
+        {
+          "id": "t-bad-reason",
+          "name": "Old houses are always schools",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-argument-stage",
+          "title": "Build the argument",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-put-claim",
+              "instruction": "Put the claim on the chart “Claim”.",
+              "action": "place",
+              "target": "t-school-claim",
+              "to": "t-claim",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look at the evidence. Which claim fits the small desks and the pay for a teacher?",
+              "find": true
+            },
+            {
+              "id": "t-put-desks",
+              "instruction": "Put the first evidence on the chart “Evidence”.",
+              "action": "place",
+              "target": "t-desks",
+              "to": "t-evidence",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which marks in the house have to do with the claim?",
+              "find": true
+            },
+            {
+              "id": "t-put-book",
+              "instruction": "Put the second evidence on the chart “Evidence”.",
+              "action": "place",
+              "target": "t-book",
+              "to": "t-evidence",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which written source has to do with the claim?",
+              "find": true
+            },
+            {
+              "id": "t-put-reason",
+              "instruction": "Put the reason on the chart “Reason”.",
+              "action": "place",
+              "target": "t-good-reason",
+              "to": "t-reason",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The reason has to tell how the evidence belongs to the claim.",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }
