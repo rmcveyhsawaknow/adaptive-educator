@@ -30,3 +30,5 @@ A stop is the lab of one route: whether it was `tried` and `passed`, the `pathwa
 | `added` | The activities that are only there with the choice. Those it brings in itself come first |
 
 Every choice of a path needs this confirmation before it is saved. It takes two plans, which is about a tenth of a second on a computer, so work it out when the learner presses a choice and not for each choice on the page.
+
+Screens do not write this text themselves. `confirmChoice` in `src/app/screens/paths/meaning.ts` shows the confirmation for a change of the records, and `lab-paths.ts` beside it has the pages of the lab paths.

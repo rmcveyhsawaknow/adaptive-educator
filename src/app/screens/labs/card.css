@@ -90,6 +90,34 @@
   gap: var(--gap-small);
   margin: 0;
 }
+/* These stay above the link that covers the card. */
+.lab-above,
+.lab-below {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--gap-small);
+}
+.lab-above > p,
+.lab-below > p {
+  margin: 0;
+}
+.lab-above a,
+.lab-below a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  font-size: inherit;
+  text-decoration: underline;
+}
+.lab-above a::after,
+.lab-below a::after {
+  content: none;
+}
+.lab-above a:focus-visible,
+.lab-below a:focus-visible {
+  outline: 3px solid var(--focus);
+}
 .place-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
@@ -123,4 +151,8 @@
   gap: 0.2em;
   padding: var(--gap-small);
   overflow-wrap: anywhere;
+}
+.lab-below {
+  padding-block-start: var(--gap-small);
+  border-block-start: 2px solid var(--hairline);
 }

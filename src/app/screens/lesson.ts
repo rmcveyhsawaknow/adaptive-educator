@@ -4,7 +4,7 @@ import { createLessonView } from '../lesson/view.ts'
 import { modelOf, settingOf, studyOf } from '../place.ts'
 import { Narrator } from '../narrator.ts'
 import { readingOffer } from '../reading-offer.ts'
-import { EXITS, hrefTo, type ActivityRoute, type Route } from '../router.ts'
+import { hrefTo, wayBack, type ActivityRoute } from '../router.ts'
 import type { AppContext, ScreenScene, ShowScreen } from '../screen.ts'
 import { findSpeaker } from '../speech.ts'
 
@@ -30,7 +30,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
       return undefined
     })
   const session = new LessonSession({ lesson, course: courseId, state, coach, record })
-  const back: Route = from ? { name: from } : { name: 'course', course: courseId }
+  const { back, exit } = wayBack(courseId, from)
   const band = learner?.preferences.look ?? learner?.profile.ageBand
   let scene: ScreenScene | undefined
   const view = createLessonView({
@@ -40,7 +40,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
     narrate: learner?.preferences.narration ?? band === 'k-2',
     readingOffer: readingOffer(context, coach && ((skills) => coach.offersReading(skills))),
     findReview: (skills) => findLesson(context, skills, place),
-    ...(from && { exit: EXITS[from] }),
+    ...(exit && { exit }),
     nextUp: !from &&
       following && {
         title: following.title,
