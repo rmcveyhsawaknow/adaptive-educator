@@ -121,15 +121,17 @@ describe('a trigger that is let go before the look', () => {
     expect(session.passed).not.toContain('look')
     expect(session.missing).toEqual({ look: 0 })
     toggle(world)
+    // It is on again, so that is not what is missing now.
+    expect(session.missing).toEqual({})
     see(world)
     expect(session.passed).toContain('look')
     expect(session.missing).toEqual({})
   })
 
-  const lab = (guidance: 'guided' | 'independent') => {
+  const lab = (guidance: 'guided' | 'independent', steps = all) => {
     const world = bay()
     const session = new ProcedureSession({
-      procedure: procedure(all),
+      procedure: procedure(steps),
       place: { type: 'lab', activity: 'lab' },
       skills: [],
       difficulty: 0,
@@ -159,6 +161,20 @@ describe('a trigger that is let go before the look', () => {
     trigger(world, 'released')
     session.check()
     expect(session.isDone('pull')).toBe(true)
+  })
+
+  it('does not count in a lab when a setting before it was not right yet', () => {
+    const speed = step('speed', 'set', 'travel-speed')
+    speed.check = { type: 'range', property: 'travel-speed', min: 40, max: 45 }
+    const { world, session } = lab('independent', [on, speed, pull, look])
+    toggle(world)
+    trigger(world, 'pressed')
+    trigger(world, 'released')
+    world.set('plasma', 'travel-speed', 45)
+    session.check()
+    session.check()
+    expect(session.isDone('speed')).toBe(true)
+    expect(session.isDone('pull')).toBe(false)
   })
 
   it('does not count as let go while it is pressed again', () => {

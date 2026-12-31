@@ -138,7 +138,13 @@ export class TaskSession {
    */
   get missing(): Record<string, number> {
     const passed = new Set(this.passed)
-    return Object.fromEntries([...this.#missing].filter(([id]) => !passed.has(id)))
+    return Object.fromEntries(
+      [...this.#missing].filter(([id, place]) => {
+        const step = this.#steps.find((one) => one.id === id)!
+        // What has been put right since says nothing any more.
+        return !passed.has(id) && this.#checks.missing({ ...step, given: [step.given![place]!] })
+      }),
+    )
   }
 
   /** Ids of the steps that were dangerous. */
@@ -276,7 +282,11 @@ export class TaskSession {
       const right = open.find(passes)
       for (const step of open) {
         const missing = this.#checks.missing(step, deed.target)
-        const isNear = missing && this.#checks.passes({ ...step, given: [] }, readings, deed.target)
+        // Without a check of its own, any look at the thing would seem to be this step.
+        const isNear =
+          missing &&
+          step.check.type !== 'done' &&
+          this.#checks.passes({ ...step, given: [] }, readings, deed.target)
         if (isNear) this.#missing.set(step.id, step.given!.indexOf(missing))
         else this.#missing.delete(step.id)
       }

@@ -454,6 +454,23 @@ export class ProcedureSession {
     this.#changed()
   }
 
+  /** Steps that are left and have nothing before them but settings that are right. */
+  #withinReach(): Step[] {
+    const reach: Step[] = []
+    for (const { steps, ordered } of this.procedure.stages) {
+      let isBlocked = false
+      for (const step of steps) {
+        if (this.#counted.has(step.id) || (isSetting(step) && this.#presses.has(step))) continue
+        reach.push(step)
+        if (isSetting(step) ? this.#isSet(step) : this.#early.has(step.id)) continue
+        isBlocked = true
+        if (ordered) break
+      }
+      if (isBlocked) break
+    }
+    return reach
+  }
+
   /** The setting is right, or it was and has done its work. */
   #isSet(step: Step): boolean {
     return this.#checks!.passes(step) || (!this.#counted.has(step.id) && this.#presses.has(step))
@@ -558,8 +575,7 @@ export class ProcedureSession {
     this.#feedback = undefined
     const from = this.#from.get(deed.target)
     this.#proofs.follow(this.#checks!, this.#steps, deed, from, readings)
-    const left = this.#steps.filter(({ id }) => !this.#counted.has(id))
-    this.#presses.follow(this.#world!, this.#checks!, left, outcome)
+    this.#presses.follow(this.#world!, this.#checks!, this.#withinReach(), outcome)
     for (const id of this.#proofs.lapsed) this.#early.delete(id)
     this.#checkLimits()
     const steps = this.#openSteps()
