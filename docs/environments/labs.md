@@ -907,7 +907,7 @@ After an assessment, the learner can look over a practical task. Each step that 
 | A hazard stopped the learner at this step | "This does not count because of a danger", with the `name` and `teaching` of the hazard. A critical one comes first |
 | A safety rule of the room did | "This does not count, because something here was not safe." |
 | The step has `stays`, was right at its turn, and is not so at the end | "This was right, but something you did later undid it." For a setting, the `feedback` follows, because it says which value is right |
-| Only something in `given` was missing, and still is | The `feedback` of that |
+| Only something in `given` was missing, and still is | The `feedback` of that. A test for a later step does not count as a try of one that went wrong before |
 | Anything else | The `feedback` of the step |
 
 So the `feedback` of a step does not have to cover dangers and later changes. It has to be true when nobody did the step, and when somebody did it wrong.

@@ -48,6 +48,8 @@ export class TaskSession {
   readonly #served = new Set<string>()
   /** Steps that were right but for something else, and which of their `given` that was. */
   readonly #missing = new Map<string, number>()
+  /** When a try of a step showed something wrong. */
+  readonly #failed = new Map<string, number>()
   /** What each thing was on before its last deed. Taking one thing puts another back first, which is a deed too. */
   readonly #from = new Map<string, string | undefined>()
   readonly #world: World
@@ -321,10 +323,9 @@ export class TaskSession {
       for (const step of open) {
         const missing = this.#checks.missing(step, deed.target)
         // Without a check of its own, any look at the thing would seem to be this step.
-        const isNear =
-          missing &&
-          step.check.type !== 'done' &&
-          this.#checks.passes({ ...step, given: [] }, readings, deed.target)
+        const isRight = this.#checks.passes({ ...step, given: [] }, readings, deed.target)
+        if (!isRight && !right) this.#failed.set(step.id, this.#deeds)
+        const isNear = missing && step.check.type !== 'done' && isRight && !this.#isBehind(step)
         if (isNear) this.#missing.set(step.id, step.given!.indexOf(missing))
         else this.#missing.delete(step.id)
       }
@@ -367,6 +368,23 @@ export class TaskSession {
       this.#steps
         .slice(0, this.#steps.indexOf(step))
         .every(({ id }) => this.#tried.has(id) || this.#passed.has(id) || this.#unsafe.has(id))
+    )
+  }
+
+  /**
+   * The learner tried this step, it was wrong, and they went on with the work after it. What they measure now is for a
+   * later step, such as the last test of a board, and says nothing about this one.
+   */
+  #isBehind(step: Step): boolean {
+    const failed = this.#failed.get(step.id)
+    return (
+      failed !== undefined &&
+      this.#steps
+        .slice(this.#steps.indexOf(step) + 1)
+        .some(
+          ({ id, action }) =>
+            action !== 'measure' && action !== 'inspect' && (this.#tried.get(id) ?? 0) > failed,
+        )
     )
   }
 
