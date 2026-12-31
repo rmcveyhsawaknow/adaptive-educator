@@ -1,0 +1,962 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "reasons-and-moves",
+  "minutes": 34,
+  "title": "Reasons and moves",
+  "summary": "Twenty tasks: say what the words mean, draw moves, find reasons, and put constructions in order.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-words",
+      "type": "multi",
+      "skills": ["math.geometry.rigid-motions"],
+      "prompt": "Which sentences are right? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "An angle has two rays with one starting point."
+        },
+        {
+          "id": "b",
+          "text": "A segment goes on forever one way.",
+          "feedback": "That is a ray."
+        },
+        {
+          "id": "c",
+          "text": "Perpendicular lines make four angles of 90°."
+        },
+        {
+          "id": "d",
+          "text": "Lines are parallel when they do not meet on the paper.",
+          "feedback": "They may meet outside the paper."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Test each sentence with the exact words.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A segment has two ends. Parallel lines never meet, however far they go.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-turn-words",
+      "type": "choice",
+      "skills": ["math.geometry.rigid-motions"],
+      "prompt": "Which sentence says exactly what a turn around M is?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each point moves by the same distance along a circle.",
+          "feedback": "Points far from M move farther."
+        },
+        {
+          "id": "b",
+          "text": "Each point keeps its distance from M, and all turn by the same angle."
+        },
+        {
+          "id": "c",
+          "text": "Each point lands on the opposite side of M.",
+          "feedback": "That is only the half turn."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the same for a point near M and one far away?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The angle is the same for all points, and the distance from M stays.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-slide-words",
+      "type": "choice",
+      "skills": ["math.geometry.rigid-motions"],
+      "prompt": "A move takes A to A′ and B to B′. The segments AA′ and BB′ are parallel, point the same way, and are equally long. This is true for all points. Which move is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a flip",
+          "feedback": "There, points far from the mirror line move farther."
+        },
+        {
+          "id": "b",
+          "text": "a turn",
+          "feedback": "There, points far from the center move farther."
+        },
+        {
+          "id": "c",
+          "text": "a slide"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do all points have in common?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same distance in the same direction: that is a slide.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-symmetry",
+      "type": "choice",
+      "skills": ["math.geometry.rigid-motions"],
+      "prompt": "Which shape fits on itself after a half turn, but has **no** mirror line?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a leaning parallelogram with unequal sides"
+        },
+        {
+          "id": "b",
+          "text": "a rectangle that is not a square",
+          "feedback": "It has two mirror lines."
+        },
+        {
+          "id": "c",
+          "text": "a trapezoid with equal slanted sides",
+          "feedback": "It has a mirror line and no half turn."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Fold each one. Then turn it upside down.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Half a turn takes each corner of a parallelogram to the opposite one. No fold makes the halves match.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-draw-slide",
+      "type": "task",
+      "skills": ["math.geometry.rigid-motions"],
+      "prompt": "Draw a slid tile.",
+      "explanation": "Each corner moves 4 to the right and 5 up: (−1, −1), (3, −1) and (−1, 3).",
+      "difficulty": 2.5,
+      "points": 1,
+      "goal": "On the graph, dots show the corners (−5, −6), (−1, −6) and (−5, −2) of a tile. Slide the tile 4 to the right and 5 up. Set points A, B and C to the new places of the three corners, in this order. Look closely at the graph when all three are right.",
+      "materials": [
+        {
+          "id": "t-slide",
+          "name": "Graph of the slide",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -8,
+            "x-to": 8,
+            "y-from": -8,
+            "y-to": 8,
+            "points": 3,
+            "join": 2,
+            "dot-1-x": -5,
+            "dot-1-y": -6,
+            "dot-2-x": -1,
+            "dot-2-y": -6,
+            "dot-3-x": -5,
+            "dot-3-y": -2,
+            "start-x1": 2,
+            "start-y1": 5,
+            "start-x2": 4,
+            "start-y2": 6,
+            "start-x3": -3,
+            "start-y3": 7
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-slide-stage",
+          "title": "Slide it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-s-a-x",
+              "instruction": "Point A is the new place of (−5, −6). Set it across.",
+              "action": "set",
+              "target": "t-slide",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": -1
+              },
+              "feedback": "Add 4 to the first number, and 5 to the second one."
+            },
+            {
+              "id": "t-s-a-y",
+              "instruction": "Set point A up.",
+              "action": "set",
+              "target": "t-slide",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": -1
+              },
+              "feedback": "Add 4 to the first number, and 5 to the second one."
+            },
+            {
+              "id": "t-s-b-x",
+              "instruction": "Point B is the new place of (−1, −6). Set it across.",
+              "action": "set",
+              "target": "t-slide",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 3
+              },
+              "feedback": "Add 4 to the first number, and 5 to the second one."
+            },
+            {
+              "id": "t-s-b-y",
+              "instruction": "Set point B up.",
+              "action": "set",
+              "target": "t-slide",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": -1
+              },
+              "feedback": "Add 4 to the first number, and 5 to the second one."
+            },
+            {
+              "id": "t-s-c-x",
+              "instruction": "Point C is the new place of (−5, −2). Set it across.",
+              "action": "set",
+              "target": "t-slide",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": -1
+              },
+              "feedback": "Add 4 to the first number, and 5 to the second one."
+            },
+            {
+              "id": "t-s-c-y",
+              "instruction": "Set point C up.",
+              "action": "set",
+              "target": "t-slide",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 3
+              },
+              "feedback": "Add 4 to the first number, and 5 to the second one."
+            },
+            {
+              "id": "t-look-slide",
+              "instruction": "Look closely at the graph when the corners are right.",
+              "action": "inspect",
+              "target": "t-slide",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All three corners have to be right when you look.",
+              "given": [
+                {
+                  "target": "t-slide",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": -1,
+                    "max": -1
+                  },
+                  "feedback": "All three corners have to be right when you look."
+                },
+                {
+                  "target": "t-slide",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": -1,
+                    "max": -1
+                  },
+                  "feedback": "All three corners have to be right when you look."
+                },
+                {
+                  "target": "t-slide",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 3,
+                    "max": 3
+                  },
+                  "feedback": "All three corners have to be right when you look."
+                },
+                {
+                  "target": "t-slide",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": -1,
+                    "max": -1
+                  },
+                  "feedback": "All three corners have to be right when you look."
+                },
+                {
+                  "target": "t-slide",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": -1,
+                    "max": -1
+                  },
+                  "feedback": "All three corners have to be right when you look."
+                },
+                {
+                  "target": "t-slide",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 3,
+                    "max": 3
+                  },
+                  "feedback": "All three corners have to be right when you look."
+                }
+              ],
+              "until": ["t-slide"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-draw-flip",
+      "type": "task",
+      "skills": ["math.geometry.rigid-motions"],
+      "prompt": "Draw a flipped tile.",
+      "explanation": "A flip across the y-axis changes the sign of the first number: (7, 1), (3, 1) and (6, 4).",
+      "difficulty": 2.5,
+      "points": 1,
+      "goal": "On the graph, dots show the corners (−7, 1), (−3, 1) and (−6, 4) of a tile. Flip the tile across the y-axis. Set points A, B and C to the new places of the three corners, in this order. Look closely at the graph when all three are right.",
+      "materials": [
+        {
+          "id": "t-flip",
+          "name": "Graph of the flip",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -8,
+            "x-to": 8,
+            "y-from": -8,
+            "y-to": 8,
+            "points": 3,
+            "join": 2,
+            "dot-1-x": -7,
+            "dot-1-y": 1,
+            "dot-2-x": -3,
+            "dot-2-y": 1,
+            "dot-3-x": -6,
+            "dot-3-y": 4,
+            "start-x1": 1,
+            "start-y1": -2,
+            "start-x2": 2,
+            "start-y2": -4,
+            "start-x3": 4,
+            "start-y3": -5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-flip-stage",
+          "title": "Flip it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-f-a-x",
+              "instruction": "Point A is the new place of (−7, 1). Set it across.",
+              "action": "set",
+              "target": "t-flip",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 7
+              },
+              "feedback": "The y-axis is the mirror. The height stays, and the first number changes its sign."
+            },
+            {
+              "id": "t-f-a-y",
+              "instruction": "Set point A up.",
+              "action": "set",
+              "target": "t-flip",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 1
+              },
+              "feedback": "The y-axis is the mirror. The height stays, and the first number changes its sign."
+            },
+            {
+              "id": "t-f-b-x",
+              "instruction": "Point B is the new place of (−3, 1). Set it across.",
+              "action": "set",
+              "target": "t-flip",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 3
+              },
+              "feedback": "The y-axis is the mirror. The height stays, and the first number changes its sign."
+            },
+            {
+              "id": "t-f-b-y",
+              "instruction": "Set point B up.",
+              "action": "set",
+              "target": "t-flip",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 1
+              },
+              "feedback": "The y-axis is the mirror. The height stays, and the first number changes its sign."
+            },
+            {
+              "id": "t-f-c-x",
+              "instruction": "Point C is the new place of (−6, 4). Set it across.",
+              "action": "set",
+              "target": "t-flip",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 6
+              },
+              "feedback": "The y-axis is the mirror. The height stays, and the first number changes its sign."
+            },
+            {
+              "id": "t-f-c-y",
+              "instruction": "Set point C up.",
+              "action": "set",
+              "target": "t-flip",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 4
+              },
+              "feedback": "The y-axis is the mirror. The height stays, and the first number changes its sign."
+            },
+            {
+              "id": "t-look-flip",
+              "instruction": "Look closely at the graph when the corners are right.",
+              "action": "inspect",
+              "target": "t-flip",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All three corners have to be right when you look.",
+              "given": [
+                {
+                  "target": "t-flip",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 7,
+                    "max": 7
+                  },
+                  "feedback": "All three corners have to be right when you look."
+                },
+                {
+                  "target": "t-flip",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "All three corners have to be right when you look."
+                },
+                {
+                  "target": "t-flip",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 3,
+                    "max": 3
+                  },
+                  "feedback": "All three corners have to be right when you look."
+                },
+                {
+                  "target": "t-flip",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "All three corners have to be right when you look."
+                },
+                {
+                  "target": "t-flip",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "All three corners have to be right when you look."
+                },
+                {
+                  "target": "t-flip",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 4,
+                    "max": 4
+                  },
+                  "feedback": "All three corners have to be right when you look."
+                }
+              ],
+              "until": ["t-flip"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-two-moves",
+      "type": "choice",
+      "skills": ["math.geometry.congruence"],
+      "prompt": "Triangle S has the corners (1, 0), (5, 0), (1, 3). Triangle T has (0, 3), (0, 7), (−3, 3), in the same order. What carries S onto T?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a flip across the y-axis, then a slide 1 to the right and 3 up",
+          "feedback": "Then (5, 0) would land on (−4, 3)."
+        },
+        {
+          "id": "b",
+          "text": "a quarter turn counterclockwise around (0, 0), then 2 up"
+        },
+        {
+          "id": "c",
+          "text": "a slide 1 to the left and 3 up",
+          "feedback": "Then (5, 0) would land on (4, 3)."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "The level side has become upright.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The turn gives (0, 1), (0, 5), (−3, 1). Then 2 up gives (0, 3), (0, 7), (−3, 3).",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-equal-parts",
+      "type": "choice",
+      "skills": ["math.geometry.congruence"],
+      "prompt": "All matching sides and angles of two triangles are equal. A lies on D, and AB lies along DE. Which fact puts B exactly on E?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AB = DE"
+        },
+        {
+          "id": "b",
+          "text": "the angles at B and E are equal",
+          "feedback": "That fixes a direction, not a place."
+        },
+        {
+          "id": "c",
+          "text": "AC = DF",
+          "feedback": "That is about C and F."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "B is already on the right line. What is still open?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "B lies on the line DE, on the right side of D. The equal length fixes the place.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-asa-reason",
+      "type": "choice",
+      "skills": ["math.geometry.congruence"],
+      "prompt": "In the proof for ASA, AB already lies on DE. Why does C land on F?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AC = DF and BC = EF put it there.",
+          "feedback": "In ASA, you do not know these sides."
+        },
+        {
+          "id": "b",
+          "text": "C is as far from D and E as F is.",
+          "feedback": "That is the reason for SSS."
+        },
+        {
+          "id": "c",
+          "text": "AC lies on DF, and BC lies on EF."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "You know two angles and one side. What do angles fix?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The equal angles fix both directions. The lines DF and EF cross only once, and that is F.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-opposite",
+      "type": "order",
+      "skills": ["math.geometry.parallelograms"],
+      "prompt": "In the shape PQRS, PQ = RS and QR = SP. Prove that it is a parallelogram. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Draw the diagonal PR. It is in both triangles, PQR and RSP."
+        },
+        {
+          "id": "b",
+          "text": "All three pairs of sides are equal. So the triangles are congruent, by SSS."
+        },
+        {
+          "id": "c",
+          "text": "So the angles between the diagonal and the opposite sides are equal."
+        },
+        {
+          "id": "d",
+          "text": "Equal angles at these places show that opposite sides are parallel."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Sides are given. Which rule uses only sides?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From equal sides to equal angles, and from equal angles to parallel lines.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-halves",
+      "type": "choice",
+      "skills": ["math.geometry.parallelograms"],
+      "prompt": "The diagonals of the parallelogram ABCD cross at E. Which facts show that ABE and CDE are congruent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AE = CE and BE = DE",
+          "feedback": "That is what you want to prove."
+        },
+        {
+          "id": "b",
+          "text": "AB = CD, and equal angles at both ends"
+        },
+        {
+          "id": "c",
+          "text": "All angles at E are right angles, and AE = CE.",
+          "feedback": "That is only so in special parallelograms."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "AB and CD are parallel and equally long. What do the diagonals do with them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The diagonals cross parallel lines, so the angles at A and C, and at B and D, are equal. With AB = CD, this is ASA.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-through-point",
+      "type": "order",
+      "skills": ["math.geometry.constructions"],
+      "prompt": "Construct a line through P at a right angle to the line g. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Draw an arc around P that cuts g at two points."
+        },
+        {
+          "id": "b",
+          "text": "Draw an arc around the first of these points, on the other side of g."
+        },
+        {
+          "id": "c",
+          "text": "Keep the opening, and draw an arc around the second point. It crosses the last one."
+        },
+        {
+          "id": "d",
+          "text": "Draw the line through P and this crossing."
+        }
+      ],
+      "hints": [
+        {
+          "text": "You need two points on g that are equally far from P.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "P and the crossing are both equally far from the two points on g. So the line is their perpendicular bisector.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-parallel",
+      "type": "choice",
+      "skills": ["math.geometry.constructions"],
+      "prompt": "You copied the angle at the crossing X to the point P. Why is the new line parallel to g?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The matching angles are equal."
+        },
+        {
+          "id": "b",
+          "text": "The two lines are equally long.",
+          "feedback": "Lines have no length."
+        },
+        {
+          "id": "c",
+          "text": "P and X are equally far from g.",
+          "feedback": "X lies on g."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did you copy?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Equal angles at the same places of a crossing line mean that the lines are parallel.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-square",
+      "type": "order",
+      "skills": ["math.geometry.constructions"],
+      "prompt": "Construct a square in a circle with the center M. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Draw a line through M. It cuts the circle at P and Q."
+        },
+        {
+          "id": "b",
+          "text": "Draw equal arcs around P and around Q, wide enough to cross."
+        },
+        {
+          "id": "c",
+          "text": "Join the crossings. This line cuts the circle at R and S."
+        },
+        {
+          "id": "d",
+          "text": "Join P, R, Q and S."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The diagonals of a square come first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "PQ and RS are both diameters and meet at a right angle. So the shape is a square.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-line",
+      "type": "choice",
+      "skills": ["math.geometry.similar-figures"],
+      "prompt": "A dilation from (0, 0) has the factor 5. What happens to the line $y = -3x$ and to the line $y = -3x + 2$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both stay where they are.",
+          "feedback": "(0, 2) goes to (0, 10)."
+        },
+        {
+          "id": "b",
+          "text": "Both become parallel lines in a new place.",
+          "feedback": "One of them goes through the center."
+        },
+        {
+          "id": "c",
+          "text": "The first one stays, and the second one becomes $y = -3x + 10$."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one goes through the center?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A line through the center stays. The other one becomes a parallel line: (0, 2) goes to (0, 10).",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-length",
+      "type": "numeric",
+      "skills": ["math.geometry.similar-figures"],
+      "prompt": "A(0, 6) and B(8, 0) move in a dilation from (0, 0) with the factor $\\frac{1}{2}$. How long is A′B′?",
+      "answer": 5,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "That is AB. The factor is one half."
+        },
+        {
+          "answer": 7,
+          "feedback": "You added across and up. Use Pythagoras."
+        },
+        {
+          "answer": 9.5,
+          "feedback": "Multiply by one half. Do not subtract it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How long is AB?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\sqrt{36 + 64} = 10$, and half of it is 5. Check: from (0, 3) to (4, 0) it is $\\sqrt{9 + 16}$.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-name-dilation",
+      "type": "choice",
+      "skills": ["math.geometry.similar-figures"],
+      "prompt": "Triangle S has the corners (2, 0), (4, 0), (2, 1). Triangle T has (6, 1), (12, 1), (6, 4), in the same order. What carries S onto T?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a dilation from (0, 0) with the factor 2, then 2 to the right and 1 up",
+          "feedback": "Then (4, 0) would land on (10, 1)."
+        },
+        {
+          "id": "b",
+          "text": "a dilation from (0, 0) with the factor 3, then 1 up"
+        },
+        {
+          "id": "c",
+          "text": "a slide 4 to the right and 1 up",
+          "feedback": "T is larger than S."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "The level side was 2 long. How long is it now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 ÷ 2 = 3. The dilation gives (6, 0), (12, 0), (6, 3). Then 1 up.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-not-similar",
+      "type": "choice",
+      "skills": ["math.geometry.similar-figures"],
+      "prompt": "Triangle 1 has the sides 4, 6 and 7. Triangle 2 has 10, 15 and 17. Are they similar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, each side is longer by the same amount.",
+          "feedback": "The differences are 6, 9 and 10. And only the factor counts."
+        },
+        {
+          "id": "b",
+          "text": "Yes, the factor is 2.5.",
+          "feedback": "Check the longest sides, too."
+        },
+        {
+          "id": "c",
+          "text": "No, 17 ÷ 7 is not 2.5."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Divide all three pairs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 ÷ 4 = 2.5 and 15 ÷ 6 = 2.5, but 17 ÷ 7 is about 2.43.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-aa-reason",
+      "type": "choice",
+      "skills": ["math.geometry.similar-figures"],
+      "prompt": "Two triangles agree in two angles. You enlarge the small one until one side matches. Why is it now **congruent** to the large one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "by AA, because the angles are equal",
+          "feedback": "Equal angles alone do not fix the size."
+        },
+        {
+          "id": "b",
+          "text": "by SSS, because all three sides grew by the same factor",
+          "feedback": "You know only one pair of equal sides."
+        },
+        {
+          "id": "c",
+          "text": "by ASA, because the dilation kept the angles"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you know now: which sides, which angles?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One side and the angles at both of its ends agree. That is ASA. So a dilation and moves carry one onto the other: they are similar.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-copy",
+      "type": "choice",
+      "skills": ["math.geometry.constructions"],
+      "prompt": "You copied a segment AB with a compass: CD. Why is CD exactly as long as AB?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The opening of the compass did not change."
+        },
+        {
+          "id": "b",
+          "text": "You measured both with a ruler.",
+          "feedback": "A construction uses no numbers."
+        },
+        {
+          "id": "c",
+          "text": "Both lie on parallel lines.",
+          "feedback": "That says nothing about their length."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did you carry from A and B to C?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The compass holds the distance from A to B. The arc around C marks exactly this distance.",
+      "difficulty": 2.0
+    }
+  ]
+}

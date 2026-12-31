@@ -5,7 +5,7 @@
   "summary": "Use right angles at tangents and chords to find lengths.",
   "skills": ["math.geometry.circle-angles"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "place": {
     "bay": "desk"
   },
@@ -170,6 +170,71 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-chord",
+      "type": "check",
+      "title": "A chord",
+      "item": {
+        "id": "chord-length",
+        "type": "numeric",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "A circle has the radius 25. A chord is 7 from the center. How long is the chord?",
+        "answer": 48,
+        "mistakes": [
+          {
+            "answer": 24,
+            "feedback": "That is half of the chord."
+          },
+          {
+            "answer": 18,
+            "feedback": "You subtracted. Use the theorem of Pythagoras."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Draw a radius to one end of the chord. Where is the right angle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$25^2 - 7^2 = 576$, and the root is 24. That is half of the chord.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-two-tangents",
+      "type": "check",
+      "title": "Between two tangents",
+      "item": {
+        "id": "tangent-angle",
+        "type": "numeric",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "Two tangents from P touch a circle at S and T. The angle at P is 48°. How large is the central angle between the radii to S and T?",
+        "answer": 132,
+        "mistakes": [
+          {
+            "answer": 96,
+            "feedback": "P does not lie on the circle, so “twice as large” is not the rule here."
+          },
+          {
+            "answer": 48,
+            "feedback": "Only if both are 90°."
+          },
+          {
+            "answer": 312,
+            "feedback": "The two right angles at S and T count, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which angles do the tangents make with the radii?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The shape M, S, P, T has 360°. Two angles are 90°. So the other two make 180°: 180° − 48° = 132°.",
+        "difficulty": 2.0,
+        "unit": "°"
+      }
     },
     {
       "id": "why",

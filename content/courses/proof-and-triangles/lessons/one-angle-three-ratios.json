@@ -5,7 +5,7 @@
   "summary": "Learn what sine, cosine and tangent are, and why they work.",
   "skills": ["math.geometry.right-triangle-trig"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -76,7 +76,74 @@
       "type": "text",
       "title": "Two angles, one ratio",
       "body": "Look at the other small angle, B. The side that is opposite A is adjacent to B. So $\\sin A = \\cos B$. And A and B make 90° together. So $\\sin 20° = \\cos 70°$. The *co* in cosine comes from this: it is the sine of the *complementary* angle.",
-      "sources": ["im-geo", "im-geo-n"]
+      "sources": ["im-geo", "im-geo-n", "im-g-4-8"]
+    },
+    {
+      "id": "try-co",
+      "type": "check",
+      "title": "Two names for one ratio",
+      "item": {
+        "id": "co-number",
+        "type": "numeric",
+        "skills": ["math.geometry.right-triangle-trig"],
+        "prompt": "In a right triangle, $\\sin A = \\cos B$ for the two small angles A and B. Which angle x between 0° and 90° solves $\\cos x = \\sin 62°$?",
+        "answer": 28,
+        "mistakes": [
+          {
+            "answer": 62,
+            "feedback": "That works only for 45°."
+          },
+          {
+            "answer": 118,
+            "feedback": "The two angles make 90° together, not 180°."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How large are the two small angles together?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "90 − 62 = 28. So $\\cos 28° = \\sin 62°$.",
+        "difficulty": 2,
+        "unit": "°"
+      }
+    },
+    {
+      "id": "try-co-why",
+      "type": "check",
+      "title": "Say why",
+      "item": {
+        "id": "co-reason",
+        "type": "choice",
+        "skills": ["math.geometry.right-triangle-trig"],
+        "prompt": "Why is the sine of A the same as the cosine of the other small angle B?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because the two small angles of a right triangle are equal",
+            "feedback": "Only in one special triangle."
+          },
+          {
+            "id": "b",
+            "text": "Because the side opposite A is the side adjacent to B"
+          },
+          {
+            "id": "c",
+            "text": "Because sine and cosine are always equal",
+            "feedback": "Compare them for 10°."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Stand at A, and then at B. What do you call the same side?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both ratios use the same two sides: this side over the hypotenuse.",
+        "difficulty": 2.05
+      }
     },
     {
       "id": "worked",

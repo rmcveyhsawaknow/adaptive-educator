@@ -5,7 +5,7 @@
   "summary": "Find sides and angles of right triangles in real problems.",
   "skills": ["math.geometry.right-triangle-trig"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -76,6 +76,38 @@
       "type": "text",
       "title": "When you need no angle",
       "body": "Do you know two sides and want the third one? Then you need no angle at all. Use the Pythagorean theorem. The top of the ladder is at $\\sqrt{20^2 - 5^2} = \\sqrt{375} \\approx 19.4$ feet."
+    },
+    {
+      "id": "try-angle",
+      "type": "check",
+      "title": "From two sides to the angle",
+      "item": {
+        "id": "roof-angle",
+        "type": "numeric",
+        "skills": ["math.geometry.right-triangle-trig"],
+        "prompt": "A roof rises 3 meters over 4 meters of level ground. How many degrees does it make with the ground? You may use $\\tan^{-1} 0.75 \\approx 36.9°$, $\\sin^{-1} 0.75 \\approx 48.6°$ and $\\tan^{-1} 1.333 \\approx 53.1°$.",
+        "answer": 36.9,
+        "mistakes": [
+          {
+            "answer": 48.6,
+            "feedback": "The sine needs the hypotenuse. You know the two legs."
+          },
+          {
+            "answer": 53.1,
+            "feedback": "You turned the ratio around. That is the angle at the top."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which two sides do you know, seen from the angle at the ground?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 is opposite and 4 is adjacent, so it is the tangent: 3 ÷ 4 = 0.75. The angle with this tangent is about 36.9°.",
+        "difficulty": 2,
+        "unit": "°",
+        "tolerance": 0.15
+      }
     },
     {
       "id": "worked",
