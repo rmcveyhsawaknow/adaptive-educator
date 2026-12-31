@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "beyond-the-real",
-  "minutes": 18,
+  "minutes": 21,
   "title": "Draw it and solve them all",
-  "summary": "Ten tasks: solve equations with every kind of solution, complete squares and draw two graphs.",
+  "summary": "Twelve tasks: solve equations with every kind of solution, complete squares and draw two graphs.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -263,6 +263,54 @@
       ],
       "explanation": "$(x - 7)^2 - 49 + 40 = (x - 7)^2 - 9$. The square is at least 0.",
       "difficulty": 1.7
+    },
+    {
+      "id": "t-front-solve",
+      "type": "numeric",
+      "skills": ["math.algebra.quadratics"],
+      "prompt": "Solve $3x^2 - 30x + 48 = 0$ by completing the square. What is the *smaller* solution?",
+      "answer": 2,
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "This is the larger one."
+        },
+        {
+          "answer": -3,
+          "feedback": "This is x − 5. What is x?"
+        },
+        {
+          "answer": 5,
+          "feedback": "This is the middle between the two solutions."
+        }
+      ],
+      "explanation": "Divide by 3: $x^2 - 10x = -16$. Add 25: $(x - 5)^2 = 9$. So x is 8 or 2.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-front-line",
+      "type": "choice",
+      "skills": ["math.algebra.quadratics"],
+      "prompt": "You complete the square for $5x^2 + 20x - 15 = 0$. Which line is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$(5x + 10)^2 = 115$",
+          "feedback": "Divide by 5 before you look for the square."
+        },
+        {
+          "id": "b",
+          "text": "$(x + 2)^2 = 7$"
+        },
+        {
+          "id": "c",
+          "text": "$(x + 2)^2 = 3$",
+          "feedback": "What you add on the left, you add on the right, too."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Divide by 5: $x^2 + 4x = 3$. Add 4 on both sides: $(x + 2)^2 = 7$.",
+      "difficulty": 2.5
     },
     {
       "id": "draw-line",

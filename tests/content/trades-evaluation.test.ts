@@ -554,7 +554,9 @@ describe('the test of a sink', () => {
     session.check()
     expect(session.isDone(`${p}test-sink`)).toBe(false)
     const { feedback } = steps.find((step) => step.id === `${p}test-sink`)!
-    expect(session.feedback?.text).toBe(feedback)
+    expect(session.feedback?.text).toBe(
+      p ? 'There is nothing new to check yet. Work on the sink next.' : feedback,
+    )
   })
   it.each(PLACES)('has to be done again after the trap was off in %s', async (id, p) => {
     const { world, session, task, to, act, finish } = await start('sinks-toilets-water-heaters', id)

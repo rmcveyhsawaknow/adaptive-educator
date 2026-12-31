@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-and-guess-check",
-  "minutes": 19,
+  "minutes": 22,
   "title": "Show what you know",
-  "summary": "Eighteen questions and tasks about data, graphs, patterns and machines that guess.",
+  "summary": "Twenty-two questions and tasks about data, graphs, patterns and machines that guess.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -42,34 +42,65 @@
   ],
   "items": [
     {
-      "id": "t-collect-way",
+      "id": "t-ways",
+      "type": "match",
+      "skills": ["computing.data.collect-sort"],
+      "prompt": "What do you use to find out each thing?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "a ruler",
+          "right": "how long a leaf is"
+        },
+        {
+          "id": "p2",
+          "left": "marks on paper",
+          "right": "how many dogs go by"
+        },
+        {
+          "id": "p3",
+          "left": "a camera",
+          "right": "what a nest looks like"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one has numbers on it to measure with?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You measure with a ruler, you count with marks, and you take a photo with a camera.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "t-store",
       "type": "choice",
       "skills": ["computing.data.collect-sort"],
-      "prompt": "You want to know how many birds come to your window. What do you do?",
+      "prompt": "You have a long list of how much rain fell. You want to look at it next year. What do you do?",
       "options": [
         {
           "id": "a",
-          "text": "Watch, and make a mark for each bird."
+          "text": "Save it in a file."
         },
         {
           "id": "b",
-          "text": "Ask your friend how many birds there are in the sky.",
-          "feedback": "Your friend does not see your window."
+          "text": "Tell it to a cat.",
+          "feedback": "A cat cannot keep a list for you."
         },
         {
           "id": "c",
-          "text": "Draw one nice bird.",
-          "feedback": "That does not tell how many come."
+          "text": "Write it in the sand.",
+          "feedback": "It will be gone soon."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "How can you find out how many?",
+          "text": "Where will the list still be next year?",
           "cost": 0.25
         }
       ],
-      "explanation": "One mark for each bird. Then you count the marks.",
+      "explanation": "A file on a computer keeps it until next year.",
       "difficulty": -4.8
     },
     {
@@ -79,7 +110,7 @@
       "prompt": "Look at the picture. Sort by kind. How many are in the group “banana”?",
       "image": {
         "src": "media/t-fruit.svg",
-        "alt": "Ten foods: apples, bananas and carrots, mixed up."
+        "alt": "Ten foods. In the top row: apple, banana, apple, apple, banana. In the next row: carrot, apple, banana, carrot, apple."
       },
       "options": [
         {
@@ -108,34 +139,39 @@
       "difficulty": -4.3
     },
     {
-      "id": "t-data-day",
-      "type": "choice",
+      "id": "t-data-kinds",
+      "type": "match",
       "skills": ["computing.data.collect-sort"],
-      "prompt": "You go to a store. Which one is data?",
-      "options": [
+      "prompt": "All of these are data. What kind is each one?",
+      "pairs": [
         {
-          "id": "a",
-          "text": "the smell of the bread",
-          "feedback": "You did not write it down or count it."
+          "id": "p1",
+          "left": "a number",
+          "right": "the price of the milk"
         },
         {
-          "id": "b",
-          "text": "the door",
-          "feedback": "A door is a thing."
+          "id": "p2",
+          "left": "words",
+          "right": "the title of a book"
         },
         {
-          "id": "c",
-          "text": "the price on the milk"
+          "id": "p3",
+          "left": "a picture",
+          "right": "a drawing of the zoo"
+        },
+        {
+          "id": "p4",
+          "left": "a sound",
+          "right": "Dad’s voice on the phone"
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "Which one can you write in a list?",
+          "text": "Do you count it, read it, look at it or hear it?",
           "cost": 0.25
         }
       ],
-      "explanation": "A price is a number that tells you something. It is data.",
+      "explanation": "Data can be numbers, words, pictures or sounds.",
       "difficulty": -4.3
     },
     {
@@ -317,7 +353,7 @@
       "prompt": "Red: 2 hats. Blue: 4 hats. Green: 1 hat. Which picture tells the same?",
       "image": {
         "src": "media/t-hats-pictures.svg",
-        "alt": "Three boxes A, B and C with red, blue and green hats in rows."
+        "alt": "Three boxes with hats. A: 4 red, 2 blue, 1 green. B: 2 red, 4 blue, 1 green. C: 2 red, 1 blue, 4 green."
       },
       "options": [
         {
@@ -447,10 +483,45 @@
       "difficulty": -2.6
     },
     {
+      "id": "t-pattern-say",
+      "type": "choice",
+      "skills": ["computing.data.guess-from-graph"],
+      "prompt": "Look at the graph. What is the pattern?",
+      "image": {
+        "src": "media/t-pages.svg",
+        "alt": "Pages left to read. Monday 8, Tuesday 6, Wednesday 4, Thursday 2."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Two pages less each day."
+        },
+        {
+          "id": "b",
+          "text": "Two pages more each day.",
+          "feedback": "Do the bars go up or down?"
+        },
+        {
+          "id": "c",
+          "text": "Four pages less each day.",
+          "feedback": "Go from bar to bar. How big is each step?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Read one bar after the other.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8, 6, 4, 2: each day there are 2 pages less.",
+      "difficulty": -2.1
+    },
+    {
       "id": "t-guess-why",
       "type": "choice",
       "skills": ["computing.data.guess-from-graph"],
-      "prompt": "Look at the graph. Why do you think they sell more soup on a cold day?",
+      "prompt": "Look at the graph. Dan says: “They sell more soup on cold days.” How does he know?",
       "image": {
         "src": "media/t-soup.svg",
         "alt": "Bowls of soup sold: 9 on each cold day, 3 on each hot day."
@@ -458,17 +529,17 @@
       "options": [
         {
           "id": "a",
-          "text": "The sign says so.",
-          "feedback": "Look at the bars: what do they show?"
+          "text": "Dan likes soup best of all.",
+          "feedback": "That is about Dan. What does the graph show?"
         },
         {
           "id": "b",
-          "text": "The bars for cold days are all taller."
+          "text": "The bars for cold days are taller."
         },
         {
           "id": "c",
-          "text": "Soup is my best food.",
-          "feedback": "That is about you. What does the graph show?"
+          "text": "Soup is hot.",
+          "feedback": "That is true. But how does he know how much they sold?"
         }
       ],
       "answer": "b",
@@ -547,6 +618,41 @@
       ],
       "explanation": "First the egg. At the end there is a new egg, and it starts again.",
       "difficulty": -3.1
+    },
+    {
+      "id": "t-model-explain",
+      "type": "match",
+      "skills": ["computing.data.pattern-model"],
+      "prompt": "Look at the picture. It is a model of a year. What does each part stand for?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "the flower",
+          "right": "spring"
+        },
+        {
+          "id": "p2",
+          "left": "the snow",
+          "right": "winter"
+        },
+        {
+          "id": "p3",
+          "left": "the ring of arrows",
+          "right": "It starts again each year."
+        }
+      ],
+      "hints": [
+        {
+          "text": "When does it snow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each picture stands for a part of the year. The arrows show that it goes around.",
+      "difficulty": -3.1,
+      "image": {
+        "src": "media/t-year.svg",
+        "alt": "Four pictures in a ring with arrows: a flower, a sun, a leaf, snow, and back to the flower."
+      }
     },
     {
       "id": "t-model-need",
@@ -670,6 +776,37 @@
         }
       ],
       "explanation": "AI can help more and more, but it can be wrong.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "t-ai-later",
+      "type": "choice",
+      "skills": ["computing.data.machines-guess"],
+      "prompt": "What may people use AI for when you are big?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to find out which plants are sick"
+        },
+        {
+          "id": "b",
+          "text": "to be right each time with no check",
+          "feedback": "AI makes guesses. A guess can be wrong."
+        },
+        {
+          "id": "c",
+          "text": "to have a machine that feels love",
+          "feedback": "A machine does not feel."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can AI learn from photos?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "AI learns from many photos of plants. So it may help a farmer to find the sick ones.",
       "difficulty": -2.1
     },
     {

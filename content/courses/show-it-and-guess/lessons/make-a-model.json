@@ -68,7 +68,47 @@
         "src": "media/cycle.svg",
         "alt": "Four pictures in a ring with arrows: seed, sprout, tree, flower, and back to seed."
       },
-      "body": "This model shows how a tree grows. A seed, a sprout, a tree, a flower. The flower makes new seeds. Then it starts all over! The arrows show it."
+      "body": "This model shows how a tree grows. A seed, a sprout, a tree, a flower. The flower is on the tree. It makes new seeds. Then it starts all over! An arrow stands for “then comes”."
+    },
+    {
+      "id": "read-arrow",
+      "type": "check",
+      "title": "What does the arrow say?",
+      "item": {
+        "id": "what-arrow",
+        "type": "choice",
+        "skills": ["computing.data.pattern-model"],
+        "prompt": "Look at the model. One arrow goes from the flower to the seed. What does it tell you?",
+        "image": {
+          "src": "media/cycle.svg",
+          "alt": "Four pictures in a ring with arrows: seed, sprout, tree, flower, and back to seed."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The flower makes a seed."
+          },
+          {
+            "id": "b",
+            "text": "The flower eats the seed.",
+            "feedback": "The arrow shows what comes next."
+          },
+          {
+            "id": "c",
+            "text": "It is the end.",
+            "feedback": "It goes on. A new tree can grow."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Say it: the flower, then comes …",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After the flower comes a seed. Then it starts again.",
+        "difficulty": -3.1
+      }
     },
     {
       "id": "day",
@@ -79,6 +119,42 @@
         "alt": "Four pictures: sun, moon, sun, moon."
       },
       "body": "This model shows days. Day, night, day, night. The same two parts come again and again. That is the pattern."
+    },
+    {
+      "id": "explain-parts",
+      "type": "check",
+      "title": "Tell what it shows",
+      "item": {
+        "id": "match-parts",
+        "type": "match",
+        "skills": ["computing.data.pattern-model"],
+        "prompt": "Tell what the model of the days shows. What does each part stand for?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "the sun",
+            "right": "a day"
+          },
+          {
+            "id": "p2",
+            "left": "the moon",
+            "right": "a night"
+          },
+          {
+            "id": "p3",
+            "left": "sun, moon, sun, moon",
+            "right": "Day and night take turns."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What comes when the day is over?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each part stands for a thing. All of them show the pattern.",
+        "difficulty": -3.1
+      }
     },
     {
       "id": "worked",

@@ -6,31 +6,31 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 213 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
 
-| Subject          | Grades             | Today                                | With all courses                     |
-| ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
-| Math             | K-2                | 30 + 66 of 123, and 9 with a helper  | 30 + 66 of 123, and 9 with a helper  |
-| Math             | 3-5                | 51 + 74 of 137                       | 51 + 74 of 137                       |
-| Math             | 6-8                | 56 + 38 of 97                        | 56 + 38 of 97                        |
-| Math             | More than one band | 112 + 115 of 268                     | 112 + 115 of 268                     |
-| English          | K-2                | 44 + 51 of 182, and 27 with a helper | 44 + 51 of 182, and 27 with a helper |
-| English          | 3-5                | 48 + 81 of 175, and 22 with a helper | 48 + 81 of 175, and 22 with a helper |
-| English          | 6-8                | 29 + 72 of 162, and 9 with a helper  | 29 + 72 of 162, and 9 with a helper  |
-| English          | 9-12               | 21 + 131 of 210                      | 21 + 131 of 210                      |
-| Science          | K-2                | 37 + 16 of 69, and 7 with a helper   | 37 + 16 of 69, and 7 with a helper   |
-| Science          | 3-5                | 47 + 13 of 99, and 1 with a helper   | 47 + 13 of 99, and 1 with a helper   |
-| Science          | 6-8                | 62 + 21 of 133                       | 62 + 21 of 133                       |
-| Science          | 9-12               | 50 + 96 of 200                       | 50 + 96 of 200                       |
-| Social studies   | K-2                | 11 + 24 of 55                        | 11 + 24 of 55                        |
-| Social studies   | 3-5                | 2 + 29 of 69                         | 2 + 29 of 69                         |
-| Social studies   | 6-8                | 1 + 52 of 127                        | 1 + 52 of 127                        |
-| Social studies   | 9-12               | 0 + 117 of 265                       | 0 + 117 of 265                       |
-| Computing        | K-2                | 13 + 22 of 57                        | 26 + 24 of 57, and 7 with a helper   |
-| Computing        | 3-5                | 13 + 41 of 66                        | 13 + 45 of 66, and 3 with a helper   |
-| Computing        | 6-8                | 16 + 34 of 66                        | 16 + 34 of 66                        |
-| Computing        | 9-12               | 6 + 37 of 54                         | 6 + 37 of 54                         |
-| Personal finance | More than one band | 0 + 20 of 39                         | 0 + 36 of 39                         |
+| Subject          | Grades             | Today                                 | With all courses                      |
+| ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
+| Math             | K-2                | 2 + 51 of 123                         | 2 + 51 of 123                         |
+| Math             | 3-5                | 51 + 72 of 137                        | 51 + 72 of 137                        |
+| Math             | 6-8                | 56 + 38 of 97                         | 56 + 38 of 97                         |
+| Math             | More than one band | 112 + 115 of 268                      | 112 + 115 of 268                      |
+| English          | K-2                | 18 + 20 of 182, and 3 with a helper   | 18 + 20 of 182, and 3 with a helper   |
+| English          | 3-5                | 48 + 81 of 175, and 22 with a helper  | 48 + 81 of 175, and 22 with a helper  |
+| English          | 6-8                | 29 + 72 of 162, and 9 with a helper   | 29 + 72 of 162, and 9 with a helper   |
+| English          | 9-12               | 15 + 132 of 210, and 25 with a helper | 15 + 132 of 210, and 25 with a helper |
+| Science          | K-2                | 5 + 9 of 69                           | 5 + 9 of 69                           |
+| Science          | 3-5                | 29 + 14 of 99, and 5 with a helper    | 29 + 14 of 99, and 5 with a helper    |
+| Science          | 6-8                | 62 + 21 of 133                        | 62 + 21 of 133                        |
+| Science          | 9-12               | 48 + 98 of 200                        | 48 + 98 of 200                        |
+| Social studies   | K-2                | 5 + 17 of 55                          | 5 + 17 of 55                          |
+| Social studies   | 3-5                | 2 + 29 of 69                          | 2 + 29 of 69                          |
+| Social studies   | 6-8                | 1 + 52 of 127                         | 1 + 52 of 127                         |
+| Social studies   | 9-12               | 0 + 117 of 265                        | 0 + 117 of 265                        |
+| Computing        | K-2                | 13 + 22 of 57                         | 26 + 24 of 57, and 7 with a helper    |
+| Computing        | 3-5                | 13 + 41 of 66                         | 13 + 45 of 66, and 3 with a helper    |
+| Computing        | 6-8                | 16 + 34 of 66                         | 16 + 34 of 66                         |
+| Computing        | 9-12               | 6 + 37 of 54                          | 6 + 37 of 54                          |
+| Personal finance | More than one band | 0 + 20 of 39                          | 1 + 35 of 39                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 23 of our courses with tests or program standards of Oklahoma. What they found stands in the result of each course.
 

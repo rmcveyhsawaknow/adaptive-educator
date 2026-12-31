@@ -2766,12 +2766,57 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
   it('refuses 48 inches for the headphone hole and says why', async () => {
     const { session, world, upTo } = await startLab('design-for-people', 'a-ticket-machine-for-everyone')
     upTo('plug-height')
+    // Leaving it where it is costs nothing. Coming back to it is an answer.
+    session.check()
+    expect(session.feedback?.kind).toBe('order')
+    world.set('high', 'at', 47)
+    world.set('high', 'at', 48)
     session.check()
     expect(session.isDone('plug-height')).toBe(false)
     expect(session.feedback?.text).toMatch(/42 inches or lower/)
     world.set('high', 'at', 18)
     session.check()
     expect(session.isDone('plug-height')).toBe(true)
+  })
+
+  it('counts no miss for a Check right after a look that was right', async () => {
+    const { session, upTo } = await startLab('sun-water-and-earth', 'over-the-mountain')
+    upTo('go-up')
+    session.check()
+    expect(session.feedback).toMatchObject({
+      kind: 'order',
+      text: expect.stringMatching(/^There is nothing new to check yet\. Next: /) as string,
+    })
+    upTo('lost-rain')
+    session.check()
+    expect(session.feedback?.kind).toBe('order')
+  })
+
+  it.each([
+    // The house on the map gives a column and a row, and nobody has set them yet.
+    ['maps-that-show-why', 'a-town-and-the-world', 'home-across'],
+    ['maps-that-show-why', 'a-town-and-the-world', 'home-down'],
+    // The misses follow from the slope.
+    ['data-and-chance', 'the-fish-count', 'trend-start'],
+    ['lift-load-and-store', 'two-crates-and-a-forklift', 'strap'],
+    ['microbes-and-the-clean-lab', 'trace-the-yellow-germ', 'set-warm'],
+  ])('counts no miss in %s, %s for %s, which only moved along', async (course, lab, step) => {
+    const { session, upTo } = await startLab(course, lab)
+    upTo(step)
+    expect(session.isDone(step)).toBe(false)
+    session.check()
+    expect(session.feedback?.kind).toBe('order')
+  })
+
+  it('counts every card in a row, also one with a hyphen in its id', async () => {
+    const { session, world, upTo } = await startLab('read-short-words', 'build-words')
+    upTo('build-rainbow')
+    const { target } = session.step!
+    world.pointAt(target)
+    world.perform('pick-up:letter-p')
+    world.perform(`receive:${target}`)
+    session.check()
+    expect(session.feedback?.text).toMatch(/^Not finished yet/)
   })
 
   it('tells a learner who skipped a Check on the globe to show the climates again', async () => {
