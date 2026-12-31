@@ -2,7 +2,7 @@
   "$schema": "../../../../src/schema/json/lesson.schema.json",
   "id": "with-your-own-hands",
   "title": "With your own hands",
-  "summary": "You constructed exact lines and shapes on paper, and a helper checked them.",
+  "summary": "Construct exact lines on paper, and let a helper check them.",
   "skills": ["math.geometry.constructions"],
   "modalities": ["read", "interact"],
   "minutes": 20,
@@ -20,13 +20,13 @@
       "problem": "What do you need for each construction?",
       "work": [
         "Copy a segment: open the compass to it, and carry it over.",
-        "Halves: equal arcs around two points. Join the crossings.",
+        "Copy an angle: draw an arc around its corner, and the same arc around the new corner. Open the compass from side to side where the arc cuts them, and mark this on the new arc.",
+        "Halves: equal arcs around two points. Join the crossings. For an angle, the two points are where an arc around its corner cuts the sides.",
         "Right angle through a point: an arc around the point cuts the line twice. Then equal arcs from there.",
-        "Parallel through a point: copy the angle at a crossing line.",
-        "Shapes in a circle: the radius fits six times. For a square, take a diameter and its perpendicular bisector."
+        "Parallel through a point: draw a line through it that crosses the first line, and copy the angle."
       ],
       "answer": "Always leave the arcs on the paper. They show how you did it.",
-      "sources": ["im-g-1-3", "im-g-1-5"]
+      "sources": ["im-g-1-3", "im-g-1-4", "im-g-1-5"]
     },
     {
       "id": "check-plan",
@@ -69,79 +69,79 @@
       },
       "others": [
         {
-          "id": "plan-easy",
+          "id": "plan-half",
           "type": "choice",
           "skills": ["math.geometry.constructions"],
-          "prompt": "You want a triangle with three equal sides in a circle. What do you join?",
+          "prompt": "You want to cut a segment AB in half. Around which points do you draw the equal arcs?",
           "options": [
             {
               "id": "a",
-              "text": "all six marks",
-              "feedback": "That is a hexagon."
+              "text": "around A only",
+              "feedback": "Then nothing crosses."
             },
             {
               "id": "b",
-              "text": "every second mark of the six"
+              "text": "around A and around B"
             },
             {
               "id": "c",
-              "text": "three neighbor marks",
-              "feedback": "Then one side is longer."
+              "text": "around the middle, by eye",
+              "feedback": "The middle is what you want to find."
             }
           ],
           "answer": "b",
           "hints": [
             {
-              "text": "Six marks, three corners.",
+              "text": "The crossings must be equally far from both ends.",
               "cost": 0.25
             }
           ],
-          "explanation": "Every second mark: the corners are 120° apart.",
+          "explanation": "Equal arcs around A and B cross at two points. The line through them cuts AB in half.",
           "difficulty": 1.5
         },
         {
-          "id": "plan-hard",
+          "id": "plan-angle",
           "type": "choice",
           "skills": ["math.geometry.constructions"],
-          "prompt": "You want a square around a given diagonal PQ. What do you construct first?",
+          "prompt": "You copy an angle. Both equal arcs are drawn. What do you carry over with the compass now?",
           "options": [
             {
               "id": "a",
-              "text": "the perpendicular bisector of PQ"
+              "text": "the length of one side of the angle",
+              "feedback": "Sides of an angle can have any length."
             },
             {
               "id": "b",
-              "text": "a circle around P through Q",
-              "feedback": "That gives points as far from P as Q. A corner of the square is closer."
+              "text": "the number of degrees between the sides",
+              "feedback": "A compass does not show degrees."
             },
             {
               "id": "c",
-              "text": "a right angle at P",
-              "feedback": "At P, the diagonal cuts the right angle in half."
+              "text": "the distance between the cuts of the first arc"
             }
           ],
-          "answer": "a",
+          "answer": "c",
           "hints": [
             {
-              "text": "How do the diagonals of a square lie?",
+              "text": "Three equal sides make congruent triangles. Which side is still missing?",
               "cost": 0.25
             }
           ],
-          "explanation": "They cut each other in half, at a right angle. The circle around the middle through P then gives the other corners.",
+          "explanation": "The arcs give two equal sides. The third side is the distance between the two points where the arc cuts the angle. Then SSS holds.",
           "difficulty": 2.5
         }
       ]
     },
     {
       "id": "draw-lines",
-      "title": "Construct on paper",
+      "title": "Construct lines and angles",
       "type": "helper",
       "skills": ["math.geometry.constructions"],
       "difficulty": 2.0,
-      "body": "Ask a grown-up you know well, a teacher or someone in your class to check your drawings at the end.\n\n1. Draw a slanted segment and an angle of any size. Copy both to another place.\n2. Cut the segment in half and the angle in half.\n3. Draw a line g and a point P beside it. Construct a line through P at a right angle to g, and a line through P parallel to g.\n4. Draw three circles. Construct a square in one, a regular hexagon in the next, and a triangle with equal sides in the last.\n\nUse no numbers, and leave all arcs on the paper.",
+      "body": "Ask a grown-up you know well, a teacher or someone in your class to check your drawings at the end.\n\n1. Draw a slanted segment and an angle of any size. Copy both to another place.\n2. Cut the segment in half and the angle in half.\n3. Draw a line g and a point P beside it. Construct a line through P at a right angle to g, and a line through P parallel to g.\n\nUse no numbers, and leave all arcs on the paper.",
       "minutes": 16,
       "things": [
-        "three sheets of paper",
+        "two sheets of paper",
         "a compass, or a string and a pencil",
         "a ruler, only as a straight edge"
       ],
@@ -167,12 +167,6 @@
         {
           "id": "lines-right",
           "text": "Drew one line through P where the corner of a sheet of paper fits, and one line through P that stays equally far from g",
-          "must": true,
-          "back": "one-by-one"
-        },
-        {
-          "id": "shapes-equal",
-          "text": "Drew the square, the hexagon and the triangle in circles, and showed with the compass that the sides of each one are equal",
           "must": true,
           "back": "one-by-one"
         }
