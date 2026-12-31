@@ -102,9 +102,10 @@ export function createTaskView({ item, before, openRoom, onChange }: TaskViewOpt
         const work = new TaskSession(world, {
           procedure: item,
           unsafe: before?.unsafe,
+          stoppedBy: before?.stoppedBy,
           dangers: before?.dangers,
           onChange() {
-            const { alarm, passed, unsafe, dangers, missing } = work
+            const { alarm, passed, unsafe, dangers, missing, stoppedBy, undone } = work
             if (work.touched)
               onChange({
                 type: 'task',
@@ -112,6 +113,8 @@ export function createTaskView({ item, before, openRoom, onChange }: TaskViewOpt
                 ...(unsafe.length && { unsafe }),
                 ...(dangers.length && { dangers }),
                 ...(Object.keys(missing).length && { missing }),
+                ...(Object.keys(stoppedBy).length && { stoppedBy }),
+                ...(undone.length && { undone }),
               })
             if (!!alarm !== alarmed) {
               alarmed = !!alarm

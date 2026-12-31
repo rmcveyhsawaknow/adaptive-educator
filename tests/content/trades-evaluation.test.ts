@@ -3,6 +3,7 @@ import type { World } from '../../src/env/interaction/world'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { TaskSession } from '../../src/env/procedure/task'
 import { openWorld, placeFor, roomFor } from '../../src/env/registry'
+import { reasonFor } from '../../src/app/assessment/task-reasons'
 import { doStep, library, piecesOf, studyIn } from './play'
 
 // What the state evaluation found in the trades courses (#1340, #1360, #1371, #1392). Each fault is played here, and has to be noticed.
@@ -665,5 +666,58 @@ describe('the end of the work', () => {
     expect(task!.passed).not.toContain('t-last')
     act('plate', 'inspect')
     expect(task!.passed).not.toContain('t-last')
+  })
+})
+
+// #1619
+describe('the review of a task tells the true reason', () => {
+  const why = async (
+    courseId: string,
+    id: string,
+    play: (work: Awaited<ReturnType<typeof start>>) => void,
+    stepId: string,
+  ) => {
+    const work = await start(courseId, id)
+    work.session.leave()
+    play(work)
+    const { passed, unsafe, missing, stoppedBy, undone } = work.task!
+    const item = [...library.courses.get(courseId)!.assessments.values()]
+      .flatMap(({ items }) => items)
+      .find((one) => one.id === id)!
+    if (item.type !== 'task') throw new Error(`${id} is no task`)
+    return reasonFor(item, stepId, { type: 'task', passed, unsafe, missing, stoppedBy, undone })
+  }
+
+  it('for a board that was measured before the meter was tried', async () => {
+    const reason = await why(
+      'wire-a-light',
+      'wire-to-plan',
+      ({ task, attempt }) => {
+        attempt('wear-glasses')
+        attempt('lock-off')
+        attempt('prove-dead')
+        expect(task!.alarm).toBeDefined()
+        task!.goOn()
+        for (const id of ['check-meter', 'prove-dead', 'meter-again']) attempt(id)
+      },
+      'prove-dead',
+    )
+    expect(reason).toMatch(/^This does not count because of a danger: Trust a meter that nobody tested\. /)
+  })
+
+  it('for a sink that was changed after a right look', async () => {
+    const play =
+      (change: boolean) =>
+      ({ steps, attempt, world, act }: Awaited<ReturnType<typeof start>>) => {
+        for (const { id } of steps) attempt(id)
+        if (!change) return
+        world.pointAt('sink')
+        act('sink', 'set', 'stopper')
+      }
+    const sink = ['sinks-toilets-water-heaters', 'check-bath-task'] as const
+    expect(await why(...sink, play(false), 't-look-sink')).toBeUndefined()
+    expect(await why(...sink, play(true), 't-look-sink')).toBe(
+      'This was right, but something was changed after it.',
+    )
   })
 })
