@@ -5,7 +5,7 @@ import { StepChecks } from '../../src/env/procedure/checks'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { TaskSession } from '../../src/env/procedure/task'
 import { openWorld, placeFor, roomFor } from '../../src/env/registry'
-import { STUDY_MODEL } from '../../src/env/study/model'
+import { shownAs, STUDY_MODEL } from '../../src/env/study/model'
 import type { StudyRequest } from '../../src/env/study/world'
 import type { Course, Lab, ProcedureStep } from '../../src/schema/content'
 import { validateContent } from '../../src/schema/validate'
@@ -516,7 +516,10 @@ export const piecesOf = (materials: Lab['materials'], target: string) =>
 export function studyIn(materials: Lab['materials']): StudyRequest | undefined {
   const shown = materials.find(({ equipment }) => equipment === STUDY_MODEL)
   const model = library.models.get(shown?.model ?? '')
-  return shown && model && { id: shown.id, name: shown.name, model, media: (file) => file }
+  return (
+    shown &&
+    model && { id: shown.id, name: shown.name, model: shownAs(model, shown), media: (file) => file }
+  )
 }
 
 /** Sets what a step has set to something wrong. Returns how to put it right again. */

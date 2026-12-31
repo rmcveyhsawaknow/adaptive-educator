@@ -1242,6 +1242,33 @@ describe('study models', () => {
     expect(shipped(false)).toEqual([])
   })
 
+  it('keeps the names of steps out of a lab only when their texts do not say them', () => {
+    const quiet = (edit: (m: any, lab: any) => void = () => {}) =>
+      validateContent(
+        study((m, lab) => {
+          lab.materials[0].stepNames = false
+          m.steps.forEach((step: any, i: number) => Object.assign(step, { name: `Name ${i}` }))
+          edit(m, lab)
+        }),
+      ).problems.map((problem) => JSON.stringify(problem))
+    expect(quiet()).toEqual([])
+    expect(quiet((m) => (m.steps[1].body = 'This is name 1.'))).toEqual([
+      expect.stringContaining('says the name'),
+    ])
+    expect(quiet((m) => (m.steps[0].body = 'Next comes name 1.'))).toHaveLength(1)
+    expect(quiet((m) => (m.steps[1].body = 'It has name 10.'))).toEqual([])
+    expect(
+      quiet((m, lab) => {
+        delete m.steps
+        delete m.speed
+        lab.stages[0].steps = [lab.stages[0].steps.find(({ action }: any) => action === 'inspect')]
+      }).join(),
+    ).toContain('This model has no steps')
+    expect(
+      quiet((_, lab) => lab.materials.push({ id: 'cup', name: 'Cup', equipment: 'cup', stepNames: false })),
+    ).toEqual([expect.stringContaining('has steps with names')])
+  })
+
   it.each<[string, (m: any) => void, string]>([
     ['no shell', (m) => m.parts.forEach((p: any) => (p.layer = 'inside')), 'parts: No part is a shell'],
     [

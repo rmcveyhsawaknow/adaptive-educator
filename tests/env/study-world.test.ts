@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { goToWork } from '../../src/app/lab/start'
+import clock from '../../content/models/wind-up-clock.json'
 import engine from '../../content/models/petrol-engine.json'
 import type { EnvironmentId } from '../../src/engine/environment'
 import { STUDY_STAND, WORK_TABLE } from '../../src/env/equipment/order'
 import { describePlace } from '../../src/env/interaction/describe'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { openWorld, ROOMS } from '../../src/env/registry'
-import { STUDY_MODEL } from '../../src/env/study/model'
+import { shownAs, STUDY_MODEL } from '../../src/env/study/model'
 import type { StudyRequest } from '../../src/env/study/world'
 import type { Lab, StudyModel } from '../../src/schema/content'
 
@@ -286,5 +287,46 @@ describe('a lab with a study model and other things', () => {
     expect(world.station).toBe(elsewhere)
     goToWork(world, { ...first({ target: 'card' }), materials: [card] }, 'guided')
     expect(world.station).toBe(elsewhere)
+  })
+})
+
+describe('a clock that the learner has to read', () => {
+  const time = /o'clock|half past|\d:\d\d/i
+  const show = async (stepNames?: false) => {
+    const model = shownAs(clock as StudyModel, { stepNames })
+    const world = await openWorld(ROOMS.classroom!, {
+      materials: [{ id: 'clock', name: 'Clock', equipment: STUDY_MODEL, model: clock.id }],
+      study: { id: 'clock', name: 'Clock', model, media: (file) => file },
+      modelFirst: true,
+    })
+    world.pointAt('clock')
+    return world
+  }
+  const words = (world: Awaited<ReturnType<typeof show>>) =>
+    [describePlace(world), ...world.actions.map(({ label }) => label)].join('\n')
+
+  it('says the time in the name of a step, unless the activity keeps the names to itself', async () => {
+    const [named, unnamed] = [await show(), await show(false)]
+    for (const world of [named, unnamed]) world.set('clock', 'step', 6)
+    expect(words(named)).toContain('step 6, Half past four')
+    expect(words(unnamed)).toContain('step 6')
+  })
+
+  it('never says the time at any step, and describes the hands', async () => {
+    const world = await show(false)
+    for (let step = 0; step <= clock.steps.length; step++) {
+      const outcome = world.set('clock', 'step', step)
+      expect(`${words(world)} ${outcome.message}`, `step ${step}`).not.toMatch(time)
+      // The words stay in the description, for a learner who comes back to it.
+      if (step) expect(describePlace(world)).toContain(clock.steps[step - 1]!.body.replace(/\.$/, ''))
+    }
+    world.perform('switch.running:clock')
+    expect(describePlace(world)).not.toContain('points to')
+  })
+
+  it('leaves the model as it is for every other activity', () => {
+    shownAs(clock as StudyModel, { stepNames: false })
+    expect(clock.steps[5]!.name).toBe('Half past four')
+    expect(shownAs(clock as StudyModel, {})).toBe(clock)
   })
 })

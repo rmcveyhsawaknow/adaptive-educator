@@ -103,6 +103,7 @@ A [study model](study-models.md) is the thing the course teaches, such as an eng
 - Turning and zooming are free and not part of a lab. No step can ask for them.
 - The explanations below the picture are hidden in an assessment.
 - Choosing a step stops the motion, and switching the motion on leaves the step.
+- The name of a step stands on its control. When the name is the answer, such as "Half past four" on a clock that the learner has to read, write `"stepNames": false` beside `"model"`. The steps then have only numbers. Everyone still gets the text of the step, because someone who cannot see the model needs it. So for each step that a learner could mix up, the text in the model file has to say what is seen, such as where both hands point, and not what it means. `npm run content:check` looks for the names of the steps in the texts. It does not find the same in other words, such as "4:30". Ask for the time in the words of the skill, such as "Stop the clock at half past four".
 
 - The readings are in the description of the model at any time.
 - A part that was looked at stays solid and the others go pale, until the learner turns to nothing, to the whole model or to another view.

@@ -190,6 +190,12 @@ const materialSchema = z.strictObject({
   model: id
     .optional()
     .describe('Id of a file in models/. Only for the equipment "study-model", which needs it'),
+  stepNames: z
+    .literal(false)
+    .optional()
+    .describe(
+      'The steps of the study model have only numbers in the room, because their names would give an answer away, such as the time that a clock shows. The learner still gets the text of a step',
+    ),
 })
 
 const equalsCheck = z

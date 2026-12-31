@@ -909,17 +909,37 @@ function checkStudyMaterials(
     if (material.equipment !== STUDY_MODEL) {
       if (material.model !== undefined)
         report(file, [...at, 'model'], `Only the equipment "${STUDY_MODEL}" has a model`)
+      if (material.stepNames !== undefined)
+        report(file, [...at, 'stepNames'], `Only the equipment "${STUDY_MODEL}" has steps with names`)
       return []
     }
     if (material.model === undefined) report(file, [...at, 'model'], 'Name a file in models/')
     if ((material.quantity ?? 1) > 1) report(file, [...at, 'quantity'], 'A room has one study model')
     if (material.values) report(file, [...at, 'values'], 'A study model takes its settings from its file')
-    return [{ at, id: material.id, name: material.model }]
+    return [{ at, id: material.id, name: material.model, stepNames: material.stepNames }]
   })
   if (shown.length > 1) report(file, shown[1].at, 'A room has one study model')
   const [first] = shown
   const model = first?.name === undefined ? undefined : find(first.name, file, [...first.at, 'model'])
   if (!model) return
+  if (first.stepNames === false) {
+    if (!model.steps) report(file, [...first.at, 'stepNames'], 'This model has no steps')
+    // Whole words only, with one kind of apostrophe, so "Click" is not found in "clicks".
+    const words = (text: string) =>
+      ` ${text
+        .toLowerCase()
+        .replaceAll('’', "'")
+        .match(/[\p{L}\p{N}']+/gu)
+        ?.join(' ')} `
+    for (const { name } of model.steps ?? [])
+      for (const { name: other, body } of model.steps ?? [])
+        if (words(body).includes(words(name)))
+          report(
+            file,
+            [...first.at, 'stepNames'],
+            `The text of the step "${other}" says the name "${name}"`,
+          )
+  }
   const parts = new Set(model.parts.map((part) => `${first.id}-${part.id}`))
   materials.forEach(({ id }, i) => {
     if (parts.has(id))
