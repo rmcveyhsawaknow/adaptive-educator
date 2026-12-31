@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "cells-check",
-  "minutes": 30,
+  "minutes": 35,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about cells, bodies, plants and energy.",
+  "summary": "Twenty-six questions about cells, bodies, plants and energy.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -69,6 +69,42 @@
         }
       ],
       "explanation": "All living things are made of cells. So cells in the film show that it is, or was, part of a living thing.",
+      "difficulty": 0.6
+    },
+    {
+      "id": "check-investigate",
+      "type": "choice",
+      "skills": ["science.life.cells"],
+      "prompt": "Two crumbs come from the bottom of a pond. At 400 power, crumb A shows many boxes side by side, each with a dark dot. Crumb B shows smooth, clear pieces at each power you try. What can you conclude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A was part of a living thing, and B most likely was not"
+        },
+        {
+          "id": "b",
+          "text": "Both were alive, because both come from a pond",
+          "feedback": "Stones lie in ponds, too. What did you see?"
+        },
+        {
+          "id": "c",
+          "text": "B is one very large cell, as it shows no borders at all",
+          "feedback": "A cell would have a border and parts inside."
+        },
+        {
+          "id": "d",
+          "text": "Neither was alive, because neither of them has moved",
+          "feedback": "Wood does not move either. What does it show?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do all living things have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All living things are made of cells. A shows cells, each with a nucleus. B shows none, at any power.",
       "difficulty": 0.6
     },
     {
@@ -267,6 +303,145 @@
       ],
       "explanation": "The parts depend on each other. The membrane, for example, needs energy to pull in some materials.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-cell-jobs",
+      "type": "task",
+      "skills": ["science.life.cells"],
+      "prompt": "Build a model of a cell of an animal.",
+      "goal": "Lay the job on each part of the cell: “Membrane”, “Nucleus” and “Mitochondria”. Two cards are left over. Then lay the card that tells which part fails first on “Cell X”. Cell X still has energy and all its instructions, but things leak in and out that should not.",
+      "materials": [
+        {
+          "id": "m",
+          "name": "Membrane",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "n",
+          "name": "Nucleus",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "mi",
+          "name": "Mitochondria",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "x",
+          "name": "Cell X",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "lets",
+          "name": "lets some things pass, and keeps others out",
+          "equipment": "card"
+        },
+        {
+          "id": "tells",
+          "name": "keeps the DNA with the building plans",
+          "equipment": "card"
+        },
+        {
+          "id": "frees",
+          "name": "free the energy in sugar",
+          "equipment": "card"
+        },
+        {
+          "id": "green",
+          "name": "catch light to make sugar",
+          "equipment": "card"
+        },
+        {
+          "id": "x-membrane",
+          "name": "its membrane is broken",
+          "equipment": "card"
+        },
+        {
+          "id": "x-nucleus",
+          "name": "its nucleus is broken",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "jobs",
+          "title": "Build it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "j-m",
+              "instruction": "Lay the job on “Membrane”.",
+              "action": "place",
+              "target": "lets",
+              "to": "m",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "It is the border of the cell.",
+              "feedback": "The membrane controls what passes."
+            },
+            {
+              "id": "j-n",
+              "instruction": "Lay the job on “Nucleus”.",
+              "action": "place",
+              "target": "tells",
+              "to": "n",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Where is the DNA?",
+              "feedback": "The nucleus keeps the DNA."
+            },
+            {
+              "id": "j-mi",
+              "instruction": "Lay the job on “Mitochondria”.",
+              "action": "place",
+              "target": "frees",
+              "to": "mi",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What do all parts need?",
+              "feedback": "The mitochondria free the energy in sugar."
+            },
+            {
+              "id": "j-x",
+              "instruction": "What is wrong with cell X? Lay the card on “Cell X”.",
+              "action": "place",
+              "target": "x-membrane",
+              "to": "x",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which part controls what goes in and out?",
+              "feedback": "Things leak in and out, so the membrane does not do its job."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "The membrane controls what passes, the nucleus keeps the building plans, and the mitochondria free energy. If things leak in and out, the membrane is broken. An animal cell has no part that catches light.",
+      "difficulty": 0.7
     },
     {
       "id": "check-tissue",

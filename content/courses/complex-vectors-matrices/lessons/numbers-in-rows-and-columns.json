@@ -5,7 +5,7 @@
   "summary": "Put data into a matrix. Add matrices, and multiply them by a number.",
   "skills": ["math.numbers.matrices"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -61,10 +61,82 @@
       "sources": ["mt-matrices"]
     },
     {
+      "id": "try-write",
+      "type": "check",
+      "title": "Write it as a matrix",
+      "item": {
+        "id": "data-matrix",
+        "type": "choice",
+        "skills": ["math.numbers.matrices"],
+        "prompt": "On Monday, a café sells 30 teas and 45 coffees. On Tuesday, it sells 25 teas and 50 coffees. The rows are the days, and the columns are tea and coffee. Which matrix is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\begin{bmatrix} 30 & 25 \\\\ 45 & 50 \\end{bmatrix}$",
+            "feedback": "Here the rows are tea and coffee."
+          },
+          {
+            "id": "b",
+            "text": "$\\begin{bmatrix} 45 & 30 \\\\ 50 & 25 \\end{bmatrix}$",
+            "feedback": "The first column must be tea."
+          },
+          {
+            "id": "c",
+            "text": "$\\begin{bmatrix} 30 & 45 \\\\ 25 & 50 \\end{bmatrix}$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Row 1 is Monday: first tea, then coffee.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Monday is (30, 45), and Tuesday is (25, 50).",
+        "difficulty": 2.6
+      }
+    },
+    {
       "id": "add",
       "type": "text",
       "title": "Place by place",
       "body": "You can add two matrices only if they have the same size. Add the entries that are in the same place. Subtraction works in the same way. To multiply a matrix by a scalar, multiply *each* entry.\n\n$\\begin{bmatrix} 1 & 4 \\\\ 0 & 2 \\end{bmatrix} + \\begin{bmatrix} 5 & -1 \\\\ 3 & 2 \\end{bmatrix} = \\begin{bmatrix} 6 & 3 \\\\ 3 & 4 \\end{bmatrix}$\n\n$3 \\times \\begin{bmatrix} 1 & 4 \\\\ 0 & 2 \\end{bmatrix} = \\begin{bmatrix} 3 & 12 \\\\ 0 & 6 \\end{bmatrix}$"
+    },
+    {
+      "id": "try-plain",
+      "type": "check",
+      "title": "Just add",
+      "item": {
+        "id": "add-matrices",
+        "type": "choice",
+        "skills": ["math.numbers.matrices"],
+        "prompt": "What is $\\begin{bmatrix} 2 & -5 \\\\ 7 & 0 \\end{bmatrix} + \\begin{bmatrix} 6 & 1 \\\\ -3 & 4 \\end{bmatrix}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\begin{bmatrix} 8 & -4 \\\\ 4 & 4 \\end{bmatrix}$"
+          },
+          {
+            "id": "b",
+            "text": "$\\begin{bmatrix} 8 & -6 \\\\ 10 & 4 \\end{bmatrix}$",
+            "feedback": "Check the signs: −5 + 1 and 7 + (−3)."
+          },
+          {
+            "id": "c",
+            "text": "$\\begin{bmatrix} 12 & -5 \\\\ -21 & 0 \\end{bmatrix}$",
+            "feedback": "You multiplied the entries. Add them."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Add the entries in the same place.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 + 6, −5 + 1, 7 − 3 and 0 + 4.",
+        "difficulty": 2.6
+      }
     },
     {
       "id": "worked",

@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-with-repeat",
+  "title": "Again and again",
+  "summary": "Build a program with a repeat.",
+  "skills": ["computing.programming.first-programs"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-plan",
+        "type": "choice",
+        "skills": ["computing.programming.first-programs"],
+        "prompt": "Mei wants the robot to stop at the tree. What goes in the plan next to the goal and the steps?",
+        "options": [
+          {
+            "id": "a",
+            "text": "what she will see at the end"
+          },
+          {
+            "id": "b",
+            "text": "what she had for lunch",
+            "feedback": "That does not help the robot."
+          },
+          {
+            "id": "c",
+            "text": "the name of her cat and her two fish",
+            "feedback": "That does not help the robot."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How will she know it worked?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She will see the robot at the tree. Then she knows it worked.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Go, go, go",
+      "transcript": "Go. Go. Go. Go. Go. Go. Go. That is a lot to say! Is there a short way?"
+    },
+    {
+      "id": "repeat",
+      "type": "image",
+      "title": "Repeat",
+      "image": {
+        "src": "media/repeat-way.svg",
+        "alt": "Three forward blocks do the same as: repeat 3, forward, end."
+      },
+      "body": "A **repeat** block does steps again and again. “Repeat 3” does them three times. The end block shows where it stops.",
+      "sources": ["csta"]
+    },
+    {
+      "id": "dance",
+      "type": "image",
+      "title": "A square dance",
+      "image": {
+        "src": "media/square-dance.svg",
+        "alt": "A program: repeat 4, forward, turn left, end. The robot goes around a square and comes back to A1."
+      },
+      "body": "You can put two steps in it. “Forward, turn left” four times: the robot dances in a square! You can make a program just for fun."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The robot must go 6 squares ahead. Build a short program.",
+      "work": ["The same step comes 6 times.", "So: repeat 6. In it: forward. Then: end."],
+      "answer": "Three blocks do it, not six."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "clap-repeat",
+        "type": "choice",
+        "skills": ["computing.programming.first-programs"],
+        "prompt": "The program says: repeat 3, clap, jump, end. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "clap, clap, clap, jump",
+            "feedback": "Both steps are in the repeat."
+          },
+          {
+            "id": "b",
+            "text": "clap, jump",
+            "feedback": "You did it once. Do it three times."
+          },
+          {
+            "id": "c",
+            "text": "clap, jump, clap, jump, clap, jump"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which steps are in the repeat?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You do both steps, three times.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "same-as",
+          "type": "choice",
+          "skills": ["computing.programming.first-programs"],
+          "prompt": "Which one does the same as: hop, hop, hop, hop?",
+          "options": [
+            {
+              "id": "a",
+              "text": "repeat 2, hop, end",
+              "feedback": "That is just two hops."
+            },
+            {
+              "id": "b",
+              "text": "repeat 4, hop, end"
+            },
+            {
+              "id": "c",
+              "text": "repeat 5, hop, end",
+              "feedback": "That is one hop too many."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Count the hops.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There are 4 hops.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "build-order",
+          "type": "order",
+          "skills": ["computing.programming.first-programs"],
+          "prompt": "The robot must go 5 squares ahead and then turn left once. Put the blocks in order.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "repeat 5"
+            },
+            {
+              "id": "b",
+              "text": "forward"
+            },
+            {
+              "id": "c",
+              "text": "end"
+            },
+            {
+              "id": "d",
+              "text": "turn left"
+            }
+          ],
+          "hints": [
+            {
+              "text": "The turn happens only once. Is it in the repeat?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The end block closes the repeat. The turn comes after it, so it happens once.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "The robot must turn left just once. Why does the turn not go in the repeat? Say your own answer first. Then read on.",
+      "work": ["All that is in the repeat happens each time.", "Then the robot turns again and again."],
+      "answer": "It goes after the end block."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Find a thing you do again and again, such as going up stairs. Say it with “repeat”."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, a program has a bug."
+    }
+  ]
+}

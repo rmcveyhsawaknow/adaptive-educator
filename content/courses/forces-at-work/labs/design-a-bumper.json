@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "design-a-bumper",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 13,
+    "passScore": 0.7
+  },
+  "minutes": 13,
+  "title": "Design a bumper",
+  "summary": "Use test numbers to design a bumper for two toy cars, and say what each car feels.",
+  "skills": ["science.forces.action-reaction"],
+  "difficulty": 1,
+  "goal": "Two toy cars of the same kind bump into each other. You design a foam block for the front of one car. The numbers are made up for this lab.\n\n1. **Test numbers.** In tests, thicker blocks gave the cars more time to stop. A block of 1 cm gave a force of 200 N, one of 2 cm gave 100 N, and one of 4 cm gave 50 N. On the graph “Force in the crash”, the thickness goes across, and the force goes up. Put point A at 1 cm, B at 2 cm and C at 4 cm.\n2. **The pattern.** Twice the thickness gives half the force. What would a block of 8 cm give? Set it on the line “Force at 8 cm”.\n3. **Your design.** The force must be 40 N or less, and the block must be at most 7 cm thick. Set a thickness that meets both limits on the line “Your block”. More than one is right.\n4. **The material.** Lay the best material on the chart “The block is made of”.\n5. **The pair.** Car 1, with the block, pushes on car 2 with 40 N. Lay the card that tells what car 1 feels on the chart “Car 1 feels”.",
+  "materials": [
+    {
+      "id": "crash",
+      "name": "Force in the crash",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 10,
+        "y-from": 0,
+        "y-to": 220,
+        "y-step": 10,
+        "points": 3,
+        "start-x1": 6,
+        "start-y1": 180,
+        "start-x2": 7,
+        "start-y2": 180,
+        "start-x3": 8,
+        "start-y3": 180
+      }
+    },
+    {
+      "id": "eight",
+      "name": "Force at 8 cm",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 5,
+        "start": 0,
+        "label-every": 20
+      }
+    },
+    {
+      "id": "block",
+      "name": "Your block",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1,
+        "start": 0
+      }
+    },
+    {
+      "id": "stuff-chart",
+      "name": "The block is made of",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "foam",
+      "name": "foam that gives way slowly",
+      "equipment": "card"
+    },
+    {
+      "id": "steel",
+      "name": "steel that keeps its shape",
+      "equipment": "card"
+    },
+    {
+      "id": "rubber-ball",
+      "name": "a hard ball that bounces back at once",
+      "equipment": "card"
+    },
+    {
+      "id": "feels-chart",
+      "name": "Car 1 feels",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "same-back",
+      "name": "40 N, pointing the other way",
+      "equipment": "card"
+    },
+    {
+      "id": "same-same",
+      "name": "40 N, pointing the same way",
+      "equipment": "card"
+    },
+    {
+      "id": "nothing",
+      "name": "no force, because it does the pushing",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "bumper",
+      "title": "Design the bumper",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "c-x1",
+          "instruction": "Point A: set the thickness in centimeters to 1.",
+          "action": "set",
+          "target": "crash",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 1
+          },
+          "hint": "Which axis shows the thickness in centimeters? It goes across.",
+          "feedback": "Point A belongs above 1 on the axis that goes across.",
+          "stays": true
+        },
+        {
+          "id": "c-y1",
+          "instruction": "Point A: set how high it is, for the force in newtons.",
+          "action": "set",
+          "target": "crash",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 200
+          },
+          "hint": "Read the number for 1 in the goal.",
+          "feedback": "For 1, the goal gives 200. Move point A to this height.",
+          "stays": true
+        },
+        {
+          "id": "c-x2",
+          "instruction": "Point B: set the thickness in centimeters to 2.",
+          "action": "set",
+          "target": "crash",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 2
+          },
+          "hint": "Which axis shows the thickness in centimeters? It goes across.",
+          "feedback": "Point B belongs above 2 on the axis that goes across.",
+          "stays": true
+        },
+        {
+          "id": "c-y2",
+          "instruction": "Point B: set how high it is, for the force in newtons.",
+          "action": "set",
+          "target": "crash",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 100
+          },
+          "hint": "Read the number for 2 in the goal.",
+          "feedback": "For 2, the goal gives 100. Move point B to this height.",
+          "stays": true
+        },
+        {
+          "id": "c-x3",
+          "instruction": "Point C: set the thickness in centimeters to 4.",
+          "action": "set",
+          "target": "crash",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 4
+          },
+          "hint": "Which axis shows the thickness in centimeters? It goes across.",
+          "feedback": "Point C belongs above 4 on the axis that goes across.",
+          "stays": true
+        },
+        {
+          "id": "c-y3",
+          "instruction": "Point C: set how high it is, for the force in newtons.",
+          "action": "set",
+          "target": "crash",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 50
+          },
+          "hint": "Read the number for 4 in the goal.",
+          "feedback": "For 4, the goal gives 50. Move point C to this height.",
+          "stays": true
+        },
+        {
+          "id": "set-eight",
+          "instruction": "What force would a block of 8 cm give? Set it on “Force at 8 cm”.",
+          "action": "set",
+          "target": "eight",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 25
+          },
+          "hint": "8 cm is twice as thick as 4 cm.",
+          "feedback": "From 4 cm to 8 cm, the thickness doubles. So the force halves: 50 ÷ 2.",
+          "stays": true
+        },
+        {
+          "id": "set-block",
+          "instruction": "Set a thickness for your block. The force must be 40 N or less, and the block at most 7 cm thick.",
+          "action": "set",
+          "target": "block",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 5,
+            "max": 7
+          },
+          "hint": "The force times the thickness is 200 in each test.",
+          "feedback": "In each test, force times thickness is 200. So 5 cm gives 40 N, and anything thinner gives more. Above 7 cm, the block is too thick.",
+          "stays": true
+        },
+        {
+          "id": "lay-stuff",
+          "instruction": "What should the block be made of? Lay the card on “The block is made of”.",
+          "action": "place",
+          "target": "foam",
+          "to": "stuff-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which one gives the cars more time to stop?",
+          "feedback": "Only a block that gives way slowly makes the stop last longer. That is what lowers the force."
+        },
+        {
+          "id": "lay-feels",
+          "instruction": "Car 1 pushes on car 2 with 40 N. What does car 1 feel? Lay the card on “Car 1 feels”.",
+          "action": "place",
+          "target": "same-back",
+          "to": "feels-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does Newton’s third law say about such a pair?",
+          "feedback": "Car 2 pushes back just as hard, in the opposite direction. So the block helps both cars."
+        }
+      ]
+    }
+  ]
+}

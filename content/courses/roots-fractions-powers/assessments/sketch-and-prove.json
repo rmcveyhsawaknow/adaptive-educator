@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "sketch-and-prove",
-  "minutes": 20,
+  "minutes": 25,
   "title": "Sketch it and prove it",
-  "summary": "Eleven tasks: read blocks, find reasons, write an inverse and sketch two graphs.",
+  "summary": "Fourteen tasks: sketch two graphs, read rules and find the steps of proofs.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -287,6 +287,97 @@
       ],
       "explanation": "$\\sin^2\\theta = 1 - 0.64 = 0.36$. The point is below the axis, so the sine is −0.6. And −0.6 ÷ 0.8 = −0.75.",
       "difficulty": 2.8
+    },
+    {
+      "id": "t-rate",
+      "type": "choice",
+      "skills": ["math.algebra.expression-structure"],
+      "prompt": "A candle is 24 − 1.5h centimeters tall after h hours. What does the 1.5 tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how many hours the candle burns in all",
+          "feedback": "For that, ask when 24 − 1.5h is 0."
+        },
+        {
+          "id": "b",
+          "text": "how many centimeters it loses in each hour"
+        },
+        {
+          "id": "c",
+          "text": "how tall the candle is after one hour",
+          "feedback": "That is 24 − 1.5 = 22.5."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare the height at h = 0 and at h = 1.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each hour takes 1.5 centimeters away. The 24 is the height at the start.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-why-rational",
+      "type": "choice",
+      "skills": ["math.algebra.root-fraction-equations"],
+      "prompt": "a, b, c and d are integers, and b and d are not 0. Why does $\\frac{a}{b} \\cdot \\frac{c}{d} = \\frac{ac}{bd}$ show that the product is rational?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ac and bd are integers, and bd is not 0."
+        },
+        {
+          "id": "b",
+          "text": "The product is smaller than both of the numbers.",
+          "feedback": "Not always. And size does not matter here."
+        },
+        {
+          "id": "c",
+          "text": "The decimals of a product always stop.",
+          "feedback": "$\\frac{1}{3} \\cdot \\frac{1}{3}$ has decimals that never stop."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What makes a number rational?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A product of integers is an integer. So this is an integer over an integer that is not 0.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-from-tangent",
+      "type": "numeric",
+      "skills": ["math.functions.unit-circle"],
+      "prompt": "$\\tan\\theta = \\frac{7}{24}$, and θ is between 180° and 270°. What is sin θ? Type a decimal.",
+      "answer": -0.28,
+      "mistakes": [
+        {
+          "answer": 0.28,
+          "feedback": "Between 180° and 270°, the point lies below the axis."
+        },
+        {
+          "answer": -0.96,
+          "feedback": "That is the cosine."
+        },
+        {
+          "answer": 0.96,
+          "feedback": "That is the size of the cosine."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Write $\\cos\\theta = \\frac{24}{7}\\sin\\theta$, and put it into the identity.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\sin^2\\theta \\cdot (1 + \\frac{576}{49}) = 1$, so $\\sin^2\\theta = \\frac{49}{625}$. The point lies below the axis, so $\\sin\\theta = -\\frac{7}{25} = -0.28$.",
+      "difficulty": 2.3
     },
     {
       "id": "sketch-polynomial",

@@ -1,0 +1,167 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "build-the-argument",
+  "minutes": 9,
+  "title": "Build the argument",
+  "summary": "Find the claim that the evidence allows, and put claim, evidence and reason together.",
+  "place": {
+    "variant": "how-we-know",
+    "bay": "coast"
+  },
+  "skills": ["social-studies.inquiry.claims-from-sources"],
+  "difficulty": 0.1,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "Things from an old, made-up village lie on the table. What do they tell? Build an argument out of them.\n\n1. *Claim.* Read the cards with the evidence first: the net, the letter, the photo and the coin. Then put the claim that they allow at the magnifying glass “My claim”.\n2. *Evidence.* Put **two** pieces of evidence in the chest “My evidence”. They have to back up your claim, and they have to be of two different kinds.\n3. *Reason.* Put the card that ties the evidence to the claim on the bridge “My reason”.",
+  "materials": [
+    {
+      "id": "claim-place",
+      "name": "Magnifying glass “My claim”",
+      "equipment": "scene-magnifier"
+    },
+    {
+      "id": "evidence-place",
+      "name": "Chest “My evidence”",
+      "equipment": "scene-old-chest"
+    },
+    {
+      "id": "reason-place",
+      "name": "Bridge “My reason”",
+      "equipment": "scene-old-and-new"
+    },
+    {
+      "id": "net-card",
+      "name": "Evidence: pieces of old fishing nets lie under many houses",
+      "equipment": "card"
+    },
+    {
+      "id": "letter-card",
+      "name": "Evidence: a letter from 1790, “We sell our fish in the city”",
+      "equipment": "card"
+    },
+    {
+      "id": "photo-card",
+      "name": "Evidence: a photo from 1990 shows a parking lot",
+      "equipment": "card"
+    },
+    {
+      "id": "coin-card",
+      "name": "Evidence: a coin has a king on it",
+      "equipment": "card"
+    },
+    {
+      "id": "fish-claim",
+      "name": "Claim: many people here lived from fishing around 1790",
+      "equipment": "card"
+    },
+    {
+      "id": "rich-claim",
+      "name": "Claim: all people here were rich",
+      "equipment": "card"
+    },
+    {
+      "id": "sea-claim",
+      "name": "Claim: nobody here could read",
+      "equipment": "card"
+    },
+    {
+      "id": "good-reason",
+      "name": "Reason: you need nets to catch fish, and people sold what they caught",
+      "equipment": "card"
+    },
+    {
+      "id": "bad-reason",
+      "name": "Reason: I like fish, so it must be true",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "claim-stage",
+      "title": "Claim",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-claim",
+          "instruction": "Read the four cards with evidence. Which claim do they allow? Put it at the magnifying glass “My claim”.",
+          "action": "place",
+          "target": "fish-claim",
+          "to": "claim-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Read the evidence again. Two cards tell about the same kind of work. Which claim fits them, and does not say more than they show?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "evidence-stage",
+      "title": "Evidence",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-net",
+          "instruction": "Which thing from the ground backs up the claim? Put its card in the chest “My evidence”.",
+          "action": "place",
+          "target": "net-card",
+          "to": "evidence-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "The evidence goes in the chest. Look for a find that shows what work many people did.",
+          "find": true
+        },
+        {
+          "id": "put-letter",
+          "instruction": "Now a second kind of source: something written at that time. Put its card in the chest, too.",
+          "action": "place",
+          "target": "letter-card",
+          "to": "evidence-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "The second evidence goes in the chest, too. Which card names a text from the year of the claim?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "reason-stage",
+      "title": "Reason",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-reason",
+          "instruction": "Why does the evidence show that the claim is true? Put the reason on the bridge “My reason”.",
+          "action": "place",
+          "target": "good-reason",
+          "to": "reason-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "The reason goes on the bridge. Which card tells how the nets and the letter belong to the claim?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 9,
+    "passScore": 0.7
+  }
+}

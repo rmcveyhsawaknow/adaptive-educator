@@ -5,7 +5,7 @@
   "summary": "Read your page again, and make it better.",
   "skills": ["ela.writing.look-again"],
   "modalities": ["listen", "watch", "interact"],
-  "minutes": 5,
+  "minutes": 7,
   "steps": [
     {
       "id": "recall",
@@ -73,6 +73,112 @@
       "title": "Ask a friend",
       "body": "Read it to a friend. Ask: “What do you want to know?” Then add it.",
       "sources": ["ccss-wk"]
+    },
+    {
+      "id": "tip",
+      "type": "text",
+      "title": "What to do with a tip",
+      "body": "A friend can also give you a **tip**: “Tell more about the dog.” Say thanks. Then think: does the tip help my page? If it does, change your page. If not, keep it, and say why."
+    },
+    {
+      "id": "try-tip",
+      "type": "check",
+      "title": "Use a tip",
+      "item": {
+        "id": "tip-boat-color",
+        "type": "choice",
+        "skills": ["ela.writing.look-again"],
+        "prompt": "You wrote: “I made a boat. It can float.” Your friend says: “Tell how you made it.” What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "I add: “I made it from a milk box.”"
+          },
+          {
+            "id": "b",
+            "text": "I add: “My friend likes my boat.”",
+            "feedback": "Does that tell how you made it?"
+          },
+          {
+            "id": "c",
+            "text": "I write the same two lines again.",
+            "feedback": "Then nothing is new."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does your friend want to know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The tip helps. Now the reader knows how you made it.",
+        "difficulty": -2.6
+      },
+      "others": [
+        {
+          "id": "tip-say-thanks",
+          "type": "choice",
+          "skills": ["ela.writing.look-again"],
+          "prompt": "Your friend says: “I do not know who Bo is.” What can you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "I take out the end of my page.",
+              "feedback": "Your friend asks about Bo."
+            },
+            {
+              "id": "b",
+              "text": "I say: “Too bad!”",
+              "feedback": "Your friend wants to help you."
+            },
+            {
+              "id": "c",
+              "text": "I write: “Bo is my dog.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does your friend not know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Now each reader knows who Bo is.",
+          "difficulty": -3.1
+        },
+        {
+          "id": "tip-not-fit",
+          "type": "choice",
+          "skills": ["ela.writing.look-again"],
+          "prompt": "Your page is about your boat. Your friend says: “Write about my new bike, too!” What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "I add two lines about the bike.",
+              "feedback": "Does a bike fit on a page about a boat?"
+            },
+            {
+              "id": "b",
+              "text": "I say thanks. But I keep to the boat."
+            },
+            {
+              "id": "c",
+              "text": "I throw my page away.",
+              "feedback": "Your page is good."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is your page about?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bike does not fit your topic. You can say no to a tip, and tell why.",
+          "difficulty": -2.1
+        }
+      ]
     },
     {
       "id": "worked",

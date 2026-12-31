@@ -5,7 +5,7 @@
   "summary": "Multiply a vector by a matrix to turn, flip or stretch a figure.",
   "skills": ["math.numbers.matrices"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 19,
   "steps": [
     {
       "id": "recall",
@@ -181,6 +181,84 @@
         "alt": "A square with corners (0, 0), (1, 0), (1, 1) and (0, 1). Over it lies a larger parallelogram with corners (0, 0), (3, 0), (4, 2) and (1, 2)."
       },
       "body": "The matrix $\\begin{bmatrix} 3 & 1 \\\\ 0 & 2 \\end{bmatrix}$ turns the small square into the parallelogram. The square has area 1. The parallelogram has base 3 and height 2, so its area is 6.\n\nThere is a short way. For $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$, calculate ad − bc. This is the **determinant**. Here it is 3 × 2 − 1 × 0 = 6. Its absolute value tells you how many times as large *every* area becomes. A negative determinant means that the figure is flipped over."
+    },
+    {
+      "id": "identity",
+      "type": "text",
+      "title": "The 1 and the 0 among matrices",
+      "body": "- The **zero matrix** O has only zeros: A + O = A, as with the number 0.\n\n- The **identity matrix** $I = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$ moves no point: AI = IA = A, as with the number 1.\n\n- The **inverse** $A^{-1}$ undoes the move of A: $A^{-1}A = AA^{-1} = I$. A square matrix has one exactly when its determinant is **not 0**. When it is 0, the whole plane is pressed onto a line or a point, and nobody can undo that."
+    },
+    {
+      "id": "try-inverse",
+      "type": "check",
+      "title": "Can it be undone?",
+      "item": {
+        "id": "has-inverse",
+        "type": "choice",
+        "skills": ["math.numbers.matrices"],
+        "prompt": "Which matrix has **no** inverse?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$",
+            "feedback": "Its determinant is −1. Do it twice, and you are back."
+          },
+          {
+            "id": "b",
+            "text": "$\\begin{bmatrix} 2 & 0 \\\\ 0 & 5 \\end{bmatrix}$",
+            "feedback": "Its determinant is 10. You can undo it with $\\frac{1}{2}$ and $\\frac{1}{5}$."
+          },
+          {
+            "id": "c",
+            "text": "$\\begin{bmatrix} 6 & 3 \\\\ 4 & 2 \\end{bmatrix}$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Work out the three determinants.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 × 2 − 3 × 4 = 0. This matrix presses all points onto one line, so its move can’t be undone.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-identity",
+      "type": "check",
+      "title": "Find the partner",
+      "item": {
+        "id": "is-inverse",
+        "type": "choice",
+        "skills": ["math.numbers.matrices"],
+        "prompt": "A = $\\begin{bmatrix} 2 & 1 \\\\ 5 & 3 \\end{bmatrix}$. Which matrix is $A^{-1}$? Multiply to test.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\begin{bmatrix} 3 & -1 \\\\ -5 & 2 \\end{bmatrix}$"
+          },
+          {
+            "id": "b",
+            "text": "$\\begin{bmatrix} -2 & -1 \\\\ -5 & -3 \\end{bmatrix}$",
+            "feedback": "This is −A. Added to A, it gives the zero matrix."
+          },
+          {
+            "id": "c",
+            "text": "$\\begin{bmatrix} \\frac{1}{2} & 1 \\\\ \\frac{1}{5} & \\frac{1}{3} \\end{bmatrix}$",
+            "feedback": "The inverse is not made entry by entry."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "The product must be the identity matrix.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Row 1 gives 6 − 5 = 1 and −2 + 2 = 0. Row 2 gives 15 − 15 = 0 and −5 + 6 = 1.",
+        "difficulty": 2.6
+      }
     },
     {
       "id": "try-area",

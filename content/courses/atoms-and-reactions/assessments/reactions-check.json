@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "reactions-check",
-  "minutes": 20,
+  "minutes": 25,
   "title": "Atoms and reactions check",
-  "summary": "Thirteen questions on atoms, states of matter, new substances and counting atoms.",
+  "summary": "Sixteen questions on atoms, states of matter, new substances and counting atoms.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -33,6 +33,103 @@
           "feedback": "You multiplied. Add the counts of each kind."
         }
       ]
+    },
+    {
+      "id": "check-build-ammonia",
+      "type": "task",
+      "skills": ["science.matter.atoms-molecules"],
+      "prompt": "Build a model of a molecule.",
+      "goal": "Ammonia has the formula $NH_3$. Lay the atoms of *one* molecule of ammonia on the chart “Ammonia”. Some cards are left over. Then show how many H atoms are in 5 molecules of ammonia on the line “H atoms”.",
+      "materials": [
+        {
+          "id": "nh-chart",
+          "name": "Ammonia",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "n-atom",
+          "name": "N",
+          "equipment": "card",
+          "quantity": 2
+        },
+        {
+          "id": "h-atom",
+          "name": "H",
+          "equipment": "card",
+          "quantity": 5
+        },
+        {
+          "id": "h-line",
+          "name": "H atoms",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 20,
+            "step": 1,
+            "start": 0,
+            "label-every": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "build",
+          "title": "Build it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-n",
+              "instruction": "Lay the nitrogen on “Ammonia”.",
+              "action": "place",
+              "target": "n-atom",
+              "to": "nh-chart",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Is there a number after the N?",
+              "feedback": "There is no number after the N, so there is one N atom."
+            },
+            {
+              "id": "t-h",
+              "instruction": "Lay the hydrogen on “Ammonia”.",
+              "action": "place",
+              "target": "h-atom",
+              "to": "nh-chart",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 3
+              },
+              "hint": "Which number stands after the H?",
+              "feedback": "The small 3 stands after the H, so there are three H atoms."
+            },
+            {
+              "id": "t-five",
+              "instruction": "Set the number of H atoms in 5 molecules.",
+              "action": "set",
+              "target": "h-line",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 15
+              },
+              "hint": "One molecule has 3.",
+              "feedback": "5 molecules with 3 H atoms each have 15.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "One molecule of ammonia has 1 N and 3 H. In 5 molecules, there are 5 × 3 = 15 H atoms.",
+      "difficulty": 0.4
     },
     {
       "id": "check-same-atoms",
@@ -159,6 +256,42 @@
       ],
       "explanation": "The line is flat at 60 °C. The liquid turns solid, and that gives off heat. When all of it is solid, it cools down further.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-add-heat",
+      "type": "choice",
+      "skills": ["science.matter.states"],
+      "prompt": "A block of wax at 20 °C gets heat. After a while it is at 40 °C, and it is still solid. What have its particles done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They have come loose and slide past each other",
+          "feedback": "Then it would be a liquid. Is it?"
+        },
+        {
+          "id": "b",
+          "text": "They stay in place, but shake faster than before"
+        },
+        {
+          "id": "c",
+          "text": "They have grown, so that the block takes more heat",
+          "feedback": "A particle does not grow. What does a higher temperature tell you?"
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because the wax is still a solid",
+          "feedback": "It is warmer. What does this say about the motion?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "It is warmer, and it is solid. What does each one tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is still solid, so the particles stay in their places. It is warmer, so they move faster on average.",
+      "difficulty": 0.6
     },
     {
       "id": "check-cold-bottle",
@@ -293,6 +426,46 @@
       ],
       "explanation": "Each substance has its own melting point. If it has changed, the substance has changed.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-before-after",
+      "type": "choice",
+      "skills": ["science.matter.chemical-reactions"],
+      "prompt": "A yellow powder was heated with some iron. The table compares it before and after. (The iron that was left over was taken out. The numbers are made up.) What do the numbers show?",
+      "image": {
+        "src": "media/yellow-powder.svg",
+        "alt": "A table. Before: yellow, 1 cm³ is 2.1 g, melts at 115 °C. After: black, 1 cm³ is 4.8 g, melts at 1,190 °C."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a new substance, as two of its properties are quite different"
+        },
+        {
+          "id": "b",
+          "text": "It is the same powder, as only the color has changed",
+          "feedback": "Read the other two rows as well."
+        },
+        {
+          "id": "c",
+          "text": "It is the same powder, but there is more of it now, so it is heavier",
+          "feedback": "The mass of 1 cm³ does not depend on how much there is."
+        },
+        {
+          "id": "d",
+          "text": "Nobody can tell, as no gas and no light were seen while it was heated",
+          "feedback": "Those are clues. What do the properties say?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which properties do not depend on the amount?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each substance has its own melting point, and 1 cm³ of it has its own mass. Both are quite different now. So a new substance has formed.",
+      "difficulty": 1
     },
     {
       "id": "check-bubbles",

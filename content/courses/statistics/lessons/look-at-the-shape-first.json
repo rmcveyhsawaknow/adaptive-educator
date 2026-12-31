@@ -5,7 +5,7 @@
   "summary": "Choose fitting numbers for the shape, and compare two groups.",
   "skills": ["math.data.compare-distributions"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -182,6 +182,82 @@
           "difficulty": 2.2
         }
       ]
+    },
+    {
+      "id": "try-symmetric",
+      "type": "check",
+      "title": "Two even shapes",
+      "item": {
+        "id": "choose-mean",
+        "type": "choice",
+        "skills": ["math.data.compare-distributions"],
+        "prompt": "Two schools measure how long their students need to run a mile. Both histograms are about symmetric, with no outliers. You compare the two groups. Which numbers fit best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the medians and the IQRs",
+            "feedback": "They are not wrong. But they use only the places in the list. Without tails and outliers, you can use every value."
+          },
+          {
+            "id": "b",
+            "text": "the means and the standard deviations"
+          },
+          {
+            "id": "c",
+            "text": "the mean of one school and the median of the other",
+            "feedback": "Use the same number for both groups."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is there a tail or an outlier that would pull the mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nothing pulls the mean to one side. So the mean and the standard deviation fit, and they use every value.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "try-real",
+      "type": "check",
+      "title": "What does it mean?",
+      "item": {
+        "id": "spread-in-words",
+        "type": "multi",
+        "skills": ["math.data.compare-distributions"],
+        "prompt": "The rents in two parts of a city have the same median, \\$1,200. In the north, the IQR is \\$150, and the shape is symmetric. In the south, the IQR is \\$600, and the shape is skewed right. (The numbers are made up.) What follows? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "In the north, most rents are close to \\$1,200."
+          },
+          {
+            "id": "b",
+            "text": "In the south, a typical home costs more.",
+            "feedback": "The medians are equal."
+          },
+          {
+            "id": "c",
+            "text": "In the south, a few homes cost far more than the others."
+          },
+          {
+            "id": "d",
+            "text": "In the north, no home costs less than \\$1,200.",
+            "feedback": "One half of the homes cost \\$1,200 or less."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "The IQR tells you how far the middle half is spread. Where is the long tail?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A small IQR means that the rents are alike. Skewed right means that a few values are very high. The centers are the same.",
+        "difficulty": 1.7
+      }
     },
     {
       "id": "try-compare",

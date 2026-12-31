@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "energy-check",
-  "minutes": 22,
+  "minutes": 31,
   "title": "Energy check",
-  "summary": "Fifteen questions on stored energy, energy chains, heat, data and design.",
+  "summary": "Twenty-one questions on stored energy, energy chains, heat, data and design.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -98,6 +98,86 @@
       "difficulty": 1.45
     },
     {
+      "id": "check-model-stored",
+      "type": "task",
+      "skills": ["science.energy.stored-energy"],
+      "prompt": "Make a model of stored energy.",
+      "goal": "Two magnets push each other away. The three cards show them at three distances. Lay the card of the pair that stores the most energy on the chart “Most energy”, and the card of the pair that stores the least on the chart “Least energy”. One card is left over.",
+      "materials": [
+        {
+          "id": "most-chart",
+          "name": "Most energy",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "least-chart",
+          "name": "Least energy",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "gap-two",
+          "name": "2 cm apart",
+          "equipment": "card"
+        },
+        {
+          "id": "gap-five",
+          "name": "5 cm apart",
+          "equipment": "card"
+        },
+        {
+          "id": "gap-twelve",
+          "name": "12 cm apart",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "model",
+          "title": "Make the model",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-most",
+              "instruction": "Lay the right card on “Most energy”.",
+              "action": "place",
+              "target": "gap-two",
+              "to": "most-chart",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which way do you have to push?",
+              "feedback": "You work against the push when you bring them close. The closest pair stores the most."
+            },
+            {
+              "id": "t-least",
+              "instruction": "Lay the right card on “Least energy”.",
+              "action": "place",
+              "target": "gap-twelve",
+              "to": "least-chart",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What happens when you let go?",
+              "feedback": "When they fly apart, stored energy turns into motion. The pair that is farthest apart stores the least."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "The closer you press them, the more work you put in. So the pair at 2 cm stores the most, and the pair at 12 cm the least.",
+      "difficulty": 0.8
+    },
+    {
       "id": "check-kinetic-graph",
       "type": "choice",
       "skills": ["science.energy.energy-types"],
@@ -131,6 +211,155 @@
       ],
       "explanation": "It goes from 1 J to 9 J. Three times the speed gives 3 × 3 = 9 times the energy.",
       "difficulty": 0.85
+    },
+    {
+      "id": "check-draw-energy",
+      "type": "task",
+      "skills": ["science.energy.energy-types"],
+      "prompt": "Draw a graph of kinetic energy.",
+      "goal": "A cart of 4 kg was tested at three speeds. At 1 m/s it had 2 J of kinetic energy, at 2 m/s 8 J, and at 3 m/s 18 J. On the graph “Cart of 4 kg”, the speed goes across, and the energy goes up. Put point A at 1 m/s, B at 2 m/s and C at 3 m/s.",
+      "materials": [
+        {
+          "id": "t-graph",
+          "name": "Cart of 4 kg",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 5,
+            "y-from": 0,
+            "y-to": 20,
+            "points": 3,
+            "start-x1": 0,
+            "start-y1": 16,
+            "start-x2": 4,
+            "start-y2": 16,
+            "start-x3": 5,
+            "start-y3": 16
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "draw",
+          "title": "Draw the graph",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-x1",
+              "instruction": "Point A: set the speed in meters per second to 1.",
+              "action": "set",
+              "target": "t-graph",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 1
+              },
+              "hint": "Which axis shows the speed in meters per second? It goes across.",
+              "feedback": "Point A belongs above 1 on the axis that goes across.",
+              "stays": true
+            },
+            {
+              "id": "t-y1",
+              "instruction": "Point A: set how high it is, for the energy in joules.",
+              "action": "set",
+              "target": "t-graph",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 2
+              },
+              "hint": "Read the number for 1 in the goal.",
+              "feedback": "For 1, the goal gives 2. Move point A to this height.",
+              "stays": true
+            },
+            {
+              "id": "t-x2",
+              "instruction": "Point B: set the speed in meters per second to 2.",
+              "action": "set",
+              "target": "t-graph",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 2
+              },
+              "hint": "Which axis shows the speed in meters per second? It goes across.",
+              "feedback": "Point B belongs above 2 on the axis that goes across.",
+              "stays": true
+            },
+            {
+              "id": "t-y2",
+              "instruction": "Point B: set how high it is, for the energy in joules.",
+              "action": "set",
+              "target": "t-graph",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 8
+              },
+              "hint": "Read the number for 2 in the goal.",
+              "feedback": "For 2, the goal gives 8. Move point B to this height.",
+              "stays": true
+            },
+            {
+              "id": "t-x3",
+              "instruction": "Point C: set the speed in meters per second to 3.",
+              "action": "set",
+              "target": "t-graph",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 3
+              },
+              "hint": "Which axis shows the speed in meters per second? It goes across.",
+              "feedback": "Point C belongs above 3 on the axis that goes across.",
+              "stays": true
+            },
+            {
+              "id": "t-y3",
+              "instruction": "Point C: set how high it is, for the energy in joules.",
+              "action": "set",
+              "target": "t-graph",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 18
+              },
+              "hint": "Read the number for 3 in the goal.",
+              "feedback": "For 3, the goal gives 18. Move point C to this height.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "The points do not lie on a straight line. From 1 to 2 m/s, the energy grows by 6 J, and from 2 to 3 m/s by 10 J. It grows faster and faster.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-mass-energy",
+      "type": "numeric",
+      "skills": ["science.energy.energy-types"],
+      "prompt": "Two balls roll equally fast. The one of 2 kg has 5 J of kinetic energy. How many joules does the one of 6 kg have?",
+      "answer": 15,
+      "mistakes": [
+        {
+          "answer": 45,
+          "feedback": "You multiplied by 3 × 3. That is right for speed. How is it for mass?"
+        },
+        {
+          "answer": 9,
+          "feedback": "You added the 4 kg. How many *times* as large is the mass?"
+        }
+      ],
+      "unit": "J",
+      "hints": [
+        {
+          "text": "How many times as large is the mass?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The mass is 3 times as large, so the energy is 3 times as large, too. 3 × 5 = 15.",
+      "difficulty": 1
     },
     {
       "id": "check-slide",
@@ -188,6 +417,42 @@
       ],
       "explanation": "The total stays at 100. Rubbing in the pump, the pipe and the turbine turns some of it into heat.",
       "difficulty": 1.85
+    },
+    {
+      "id": "check-energy-evidence",
+      "type": "choice",
+      "skills": ["science.energy.energy-types"],
+      "prompt": "You drop a hot stone into a bucket of cold water. The claim is: “The stone passed on energy to the water.” Which observation supports the claim **best**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The stone sank to the bottom of the bucket at once",
+          "feedback": "That shows that it is denser than water. What about energy?"
+        },
+        {
+          "id": "b",
+          "text": "The stone got cooler, while the water got warmer"
+        },
+        {
+          "id": "c",
+          "text": "The water rose a little when the stone went in",
+          "feedback": "That shows how much room the stone takes up."
+        },
+        {
+          "id": "d",
+          "text": "The bucket had been standing in the shade all day long",
+          "feedback": "That was before. What changed?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for a change on both sides.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One side lost thermal energy, and the other side gained it at the same time.",
+      "difficulty": 1.15
     },
     {
       "id": "check-lunch-soup",
@@ -286,6 +551,73 @@
       "explanation": "Water needs about 9 times as much energy as iron for each degree. So the same heat warms the iron far more.",
       "difficulty": 1.45,
       "sources": ["doe-heat"]
+    },
+    {
+      "id": "check-plan-heat",
+      "type": "choice",
+      "skills": ["science.practices.read-data"],
+      "prompt": "You want to know if a *thick* cup keeps cocoa warm longer than a *thin* one. Which plan is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fill the thick cup with cocoa at 70 °C and the thin one at 60 °C. Measure both after 15 minutes.",
+          "feedback": "They do not start equally warm. So what would the end tell you?"
+        },
+        {
+          "id": "b",
+          "text": "Fill both with 200 g at 70 °C, side by side. Measure both after 15 minutes."
+        },
+        {
+          "id": "c",
+          "text": "Fill both with 200 g at 70 °C. Put the thin one outside. Measure both after 15 minutes.",
+          "feedback": "Now two things differ, the cup and the place."
+        },
+        {
+          "id": "d",
+          "text": "Fill both with 200 g at 70 °C. After 15 minutes, taste which one is warmer.",
+          "feedback": "What could you measure with, so that others get the same result?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Only one thing should differ. And you need a number at the end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the thickness differs. The amount, the start and the place are the same, and a thermometer gives a number.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-average",
+      "type": "choice",
+      "skills": ["science.energy.heat-transfer"],
+      "prompt": "Lake water is at 15 °C. A cup of tea is at 75 °C. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The particles of the tea move faster on average, but it holds less energy"
+        },
+        {
+          "id": "b",
+          "text": "The tea holds more thermal energy than the lake, as it is hotter",
+          "feedback": "Think of how many particles a lake has."
+        },
+        {
+          "id": "c",
+          "text": "The particles of the lake move faster on average, as there are more of them",
+          "feedback": "The temperature tells the average motion. Which one is warmer?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Average and total are two things.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The temperature tells the average motion, and the tea is warmer. But the lake has so many more particles that it holds far more energy in all.",
+      "difficulty": 1.3
     },
     {
       "id": "check-graph-read",

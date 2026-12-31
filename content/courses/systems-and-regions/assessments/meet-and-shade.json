@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "meet-and-shade",
-  "minutes": 13,
+  "minutes": 17,
   "title": "Where they meet and agree",
-  "summary": "Seven tasks: find the reason for a solution, read graphs of many kinds, and draw a system.",
+  "summary": "Nine tasks: find where graphs meet, and draw the solution set of a system.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -209,6 +209,63 @@
       ],
       "explanation": "(0, 3): 3 ≥ 1 and 3 < 7. (2, 3): 3 ≥ 3 and 5 < 7.",
       "difficulty": 1.7
+    },
+    {
+      "id": "t-power",
+      "type": "choice",
+      "skills": ["math.algebra.where-graphs-meet"],
+      "prompt": "You look for a positive x with $3^x = x + 10$. Where is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "between 1 and 2",
+          "feedback": "At 2, the sides are 9 and 12. The power is still lower."
+        },
+        {
+          "id": "b",
+          "text": "between 3 and 4",
+          "feedback": "At 3, the sides are 27 and 13. The power is higher already."
+        },
+        {
+          "id": "c",
+          "text": "between 2 and 3"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Make a table with both sides for x = 1, 2, 3, 4.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 2, the power is lower: 9 and 12. At 3, it is higher: 27 and 13. So the graphs meet between 2 and 3.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-about",
+      "type": "numeric",
+      "skills": ["math.algebra.solve-by-adding"],
+      "prompt": "Read from the graph: at about which x do the two lines cross? One decimal place is enough.",
+      "answer": 1.8,
+      "mistakes": [
+        {
+          "answer": 3.8,
+          "feedback": "That is how high the crossing lies. How far across is it?"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Go straight down from the crossing.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It lies a little to the left of 2. The exact answer is 1.8.",
+      "difficulty": 2.0,
+      "tolerance": 0.2,
+      "image": {
+        "src": "media/t-about-there.svg",
+        "alt": "Two straight lines. The solid one falls steeply. The dashed one rises from 2 on the vertical axis. They cross a little to the left of 2."
+      }
     },
     {
       "id": "draw-system",

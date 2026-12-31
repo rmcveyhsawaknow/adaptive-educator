@@ -1,0 +1,295 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-pet-show",
+  "minutes": 11,
+  "title": "The pet show",
+  "summary": "Sort the pets, then show them with dots and with bars.",
+  "skills": ["computing.data.collect-sort", "computing.data.show-two-ways"],
+  "difficulty": -3.1,
+  "goal": "Six pets are at the show. Sort them on the trays: fish, cats and dogs. Then make two graphs of them. In the dot graph, one dot stands for one pet. In the bar graph, bar 1 is for fish, bar 2 for cats and bar 3 for dogs. Both must tell the same.",
+  "materials": [
+    {
+      "id": "fish-tray",
+      "name": "Tray “Fish”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "cat-tray",
+      "name": "Tray “Cats”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "dog-tray",
+      "name": "Tray “Dogs”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "goldie",
+      "name": "Goldie",
+      "equipment": "picture-fish"
+    },
+    {
+      "id": "mia",
+      "name": "Mia",
+      "equipment": "picture-cat"
+    },
+    {
+      "id": "rex",
+      "name": "Rex",
+      "equipment": "picture-dog"
+    },
+    {
+      "id": "blub",
+      "name": "Blub",
+      "equipment": "picture-fish"
+    },
+    {
+      "id": "tiger",
+      "name": "Tiger",
+      "equipment": "picture-cat"
+    },
+    {
+      "id": "wanda",
+      "name": "Wanda",
+      "equipment": "picture-fish"
+    },
+    {
+      "id": "fish-row",
+      "name": "Row “Fish”",
+      "equipment": "row"
+    },
+    {
+      "id": "cat-row",
+      "name": "Row “Cats”",
+      "equipment": "row"
+    },
+    {
+      "id": "dog-row",
+      "name": "Row “Dogs”",
+      "equipment": "row"
+    },
+    {
+      "id": "dot",
+      "name": "Dot “one pet”",
+      "equipment": "word-card",
+      "quantity": 7
+    },
+    {
+      "id": "pet-bars",
+      "name": "Bar graph",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 6,
+        "step": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "sort",
+      "title": "Sort the pets",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-goldie",
+          "instruction": "Look at Goldie. Is it a fish, a cat or a dog? Put it on the tray that says so.",
+          "action": "place",
+          "target": "goldie",
+          "to": "fish-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which animal is it? There is a tray for each kind.",
+          "feedback": "Look at the picture. Then read the names of the trays.",
+          "stays": true
+        },
+        {
+          "id": "put-mia",
+          "instruction": "Look at Mia. Is it a fish, a cat or a dog? Put it on the tray that says so.",
+          "action": "place",
+          "target": "mia",
+          "to": "cat-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which animal is it? There is a tray for each kind.",
+          "feedback": "Look at the picture. Then read the names of the trays.",
+          "stays": true
+        },
+        {
+          "id": "put-rex",
+          "instruction": "Look at Rex. Is it a fish, a cat or a dog? Put it on the tray that says so.",
+          "action": "place",
+          "target": "rex",
+          "to": "dog-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which animal is it? There is a tray for each kind.",
+          "feedback": "Look at the picture. Then read the names of the trays.",
+          "stays": true
+        },
+        {
+          "id": "put-blub",
+          "instruction": "Look at Blub. Is it a fish, a cat or a dog? Put it on the tray that says so.",
+          "action": "place",
+          "target": "blub",
+          "to": "fish-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which animal is it? There is a tray for each kind.",
+          "feedback": "Look at the picture. Then read the names of the trays.",
+          "stays": true
+        },
+        {
+          "id": "put-tiger",
+          "instruction": "Look at Tiger. Is it a fish, a cat or a dog? Put it on the tray that says so.",
+          "action": "place",
+          "target": "tiger",
+          "to": "cat-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which animal is it? There is a tray for each kind.",
+          "feedback": "Look at the picture. Then read the names of the trays.",
+          "stays": true
+        },
+        {
+          "id": "put-wanda",
+          "instruction": "Look at Wanda. Is it a fish, a cat or a dog? Put it on the tray that says so.",
+          "action": "place",
+          "target": "wanda",
+          "to": "fish-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which animal is it? There is a tray for each kind.",
+          "feedback": "Look at the picture. Then read the names of the trays.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "dots",
+      "title": "Show it with dots",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "dots-fish",
+          "instruction": "One dot stands for one pet. How many fish are there? Lay that many dots on the row “Fish”.",
+          "action": "set",
+          "target": "fish-row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "dot-dot-dot"
+          },
+          "hint": "Count the pets on the tray “Fish”.",
+          "feedback": "Count the fish on the tray. Then count your dots. Is it the same number?"
+        },
+        {
+          "id": "dots-cat",
+          "instruction": "Now the row “Cats”. Lay one dot for each cat.",
+          "action": "set",
+          "target": "cat-row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "dot-dot"
+          },
+          "hint": "Count the pets on the tray “Cats”.",
+          "feedback": "Count the cats on the tray. Then count your dots. Is it the same number?"
+        },
+        {
+          "id": "dots-dog",
+          "instruction": "Now the row “Dogs”. Lay one dot for each dog.",
+          "action": "set",
+          "target": "dog-row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "dot"
+          },
+          "hint": "Count the pets on the tray “Dogs”.",
+          "feedback": "Count the dogs on the tray. Then count your dots. Is it the same number?"
+        }
+      ]
+    },
+    {
+      "id": "bars",
+      "title": "Show it with bars",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bar-fish",
+          "instruction": "Now show the same with bars. Bar 1 is for the fish. Set it so that it tells the same as your dots.",
+          "action": "set",
+          "target": "pet-bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 3
+          },
+          "hint": "How many dots are on the row “Fish”?",
+          "feedback": "The bar and the dots do not tell the same. Count the dots for the fish."
+        },
+        {
+          "id": "bar-cat",
+          "instruction": "Bar 2 is for the cats. Set it.",
+          "action": "set",
+          "target": "pet-bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 2
+          },
+          "hint": "How many dots are on the row “Cats”?",
+          "feedback": "The bar and the dots do not tell the same. Count the dots for the cats."
+        },
+        {
+          "id": "bar-dog",
+          "instruction": "Bar 3 is for the dogs. Set it.",
+          "action": "set",
+          "target": "pet-bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 1
+          },
+          "hint": "How many dots are on the row “Dogs”?",
+          "feedback": "The bar and the dots do not tell the same. Count the dots for the dogs."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 11,
+    "passScore": 0.6
+  },
+  "sources": ["csta"]
+}

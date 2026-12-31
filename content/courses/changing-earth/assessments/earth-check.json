@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "earth-check",
-  "minutes": 20,
+  "minutes": 24,
   "title": "Show what you know about land and sky",
-  "summary": "Twelve questions and two tasks about rock, soil, the sky and disasters far away.",
+  "summary": "Thirteen questions and three tasks about rock, soil, the sky and disasters far away.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -496,6 +496,189 @@
                 }
               ],
               "until": ["t-shadow"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-shadow-lines",
+      "type": "choice",
+      "skills": ["science.earth.earth-orbit"],
+      "prompt": "Bea draws a post from above, and the lines of its shadow at three times of one day: 8 am, noon and 4 pm. She lives in Kansas. Which line did she draw at **4 pm**, and why?",
+      "image": {
+        "src": "media/three-shadows.svg",
+        "alt": "A post from above. Three shadow lines start at it. A is long and points west. B is short and points north. C is long and points east."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "line A, because the Sun is in the west then",
+          "feedback": "The Sun is in the west, yes. Does a shadow point to the Sun, or away from it?"
+        },
+        {
+          "id": "b",
+          "text": "line B, because the Sun is highest then",
+          "feedback": "Is the Sun highest at 4 pm? And how long is a shadow under a high Sun?"
+        },
+        {
+          "id": "c",
+          "text": "line C, because the Sun is in the west then"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where is the Sun at 4 pm? A shadow points away from it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 4 pm the Sun is in the west, so the shadow points east. A is the line of 8 am, and B is the line of noon.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-make-stars",
+      "type": "task",
+      "skills": ["science.earth.earth-orbit"],
+      "prompt": "Show in a graph when a star group is up.",
+      "explanation": "The star group is up in spring and gone in fall. After one year, Earth is back at the same place, so next April looks like this April.",
+      "difficulty": 0.2,
+      "points": 1,
+      "goal": "Luis looks for a star group on 10 clear evenings in each season. He saw it on 8 evenings in April, on 5 in July, on 0 in October and on 3 in January. (The numbers are made up.) Bar 1 is April, Bar 2 is July, Bar 3 is October and Bar 4 is January. Bar 5 is **next April**. Set it to what you expect. Look closely at the graph when it is right.",
+      "materials": [
+        {
+          "id": "t-stars",
+          "name": "Evenings with the star group",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 5,
+            "most": 10,
+            "step": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-stars-stage",
+          "title": "Make the graph",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-april",
+              "instruction": "Set Bar 1 to the evenings in April.",
+              "action": "set",
+              "target": "t-stars",
+              "check": {
+                "type": "range",
+                "property": "bar-1",
+                "min": 8,
+                "max": 8
+              },
+              "feedback": "In April, Luis saw it on 8 evenings."
+            },
+            {
+              "id": "t-july",
+              "instruction": "Set Bar 2 to the evenings in July.",
+              "action": "set",
+              "target": "t-stars",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "In July, Luis saw it on 5 evenings."
+            },
+            {
+              "id": "t-january",
+              "instruction": "Set Bar 4 to the evenings in January.",
+              "action": "set",
+              "target": "t-stars",
+              "check": {
+                "type": "range",
+                "property": "bar-4",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "In January, Luis saw it on 3 evenings."
+            },
+            {
+              "id": "t-next-april",
+              "instruction": "Set Bar 5 to what you expect for next April.",
+              "action": "set",
+              "target": "t-stars",
+              "check": {
+                "type": "range",
+                "property": "bar-5",
+                "min": 8,
+                "max": 8
+              },
+              "feedback": "After a year, Earth is back at the same place in its orbit. So the pattern starts again."
+            },
+            {
+              "id": "t-look-stars",
+              "instruction": "Look closely at the graph when it is right.",
+              "action": "inspect",
+              "target": "t-stars",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All five bars have to fit when you look. October has 0 evenings.",
+              "given": [
+                {
+                  "target": "t-stars",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-1",
+                    "min": 8,
+                    "max": 8
+                  },
+                  "feedback": "All five bars have to fit when you look. October has 0 evenings."
+                },
+                {
+                  "target": "t-stars",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-2",
+                    "min": 5,
+                    "max": 5
+                  },
+                  "feedback": "All five bars have to fit when you look. October has 0 evenings."
+                },
+                {
+                  "target": "t-stars",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-3",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "All five bars have to fit when you look. October has 0 evenings."
+                },
+                {
+                  "target": "t-stars",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-4",
+                    "min": 3,
+                    "max": 3
+                  },
+                  "feedback": "All five bars have to fit when you look. October has 0 evenings."
+                },
+                {
+                  "target": "t-stars",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-5",
+                    "min": 8,
+                    "max": 8
+                  },
+                  "feedback": "All five bars have to fit when you look. October has 0 evenings."
+                }
+              ],
+              "until": ["t-stars"],
               "stays": true
             }
           ]

@@ -5,7 +5,7 @@
   "summary": "Magnets, charges and gravity act across empty space.",
   "skills": ["science.forces.fields"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -203,6 +203,42 @@
       ]
     },
     {
+      "id": "try-judge",
+      "type": "check",
+      "title": "Is this a good test?",
+      "item": {
+        "id": "judge-plan",
+        "type": "choice",
+        "skills": ["science.forces.fields"],
+        "prompt": "Mia wants to know if a magnet’s pull goes through cardboard. She lifts 6 clips with the bare magnet. Then she tapes cardboard on *another* magnet and lifts 2 clips. She says: “Cardboard blocks the field.” What is wrong with her test?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Clips are not a good way to see how strong a pull is",
+            "feedback": "More clips do show a stronger pull. What else changed?"
+          },
+          {
+            "id": "b",
+            "text": "She used another magnet, which may be weaker from the start"
+          },
+          {
+            "id": "c",
+            "text": "She should have used wood, as cardboard is too thin to matter",
+            "feedback": "Her question is about cardboard."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Count what differs between her two tests.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two things changed, the cardboard and the magnet. She should use the *same* magnet, first bare and then with the cardboard.",
+        "difficulty": 1.35
+      }
+    },
+    {
       "id": "why",
       "type": "text",
       "title": "Think about it",
@@ -212,7 +248,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "You have met four ways that forces work. Thirteen questions come next. Work out the forces first, then choose."
+      "body": "Next comes a lab. You plan a test of a magnet’s field, and carry it out."
     }
   ]
 }
