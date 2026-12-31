@@ -4,28 +4,28 @@ The shell (`src/app/shell.ts`) opens the store, follows the address, and draws t
 
 ## Addresses
 
-| Address                                                 | Screen                                   |
-| ------------------------------------------------------- | ---------------------------------------- |
-| `#home` or nothing                                      | Welcome, or who is learning              |
-| `#home=file` | Open a progress file |
-| `#onboarding`, `#onboarding=<step>`                     | Setup                                    |
-| `#placement`, `#placement=<subject>`                    | Placement                                |
-| `#plan`                                                 | Today                                    |
-| `#course`                                               | All courses                              |
-| `#course=<id>`                                          | One course                               |
-| `#course=<id>&lesson=<id>`, also `lab` and `assessment` | One activity                             |
-| `#course=<id>&example=<id>` | An industry example of the course |
-| `#labs` | All labs, with suggestions. `&from=labs` on a lab or lesson makes the way back lead here |
-| `#strengths`                                            | Strengths                                |
-| `#pathway`, `#pathway=<id>`                             | Pathways                                 |
-| `#fields`, `#fields=<field>`, `#fields=industry.<industry>` | Fields and industries, or one of them. The view is never in the address |
-| `#standards` | Standards and alignment: how the courses fit the standards of all states, for educators. This address can be shared |
-| `#settings` | Settings |
-| `#settings=offline` | Use it offline: save courses on the device |
-| `#settings=states` | How our courses fit your state: standards, coverage and tests. The chosen state is never in the address |
-| `#settings=accessibility` | What works for whom, and what does not yet |
-| `#settings=data` | My data: save, reset or erase a learner |
-| `#kit`                                                  | The component gallery, outside the shell |
+| Address                                                     | Screen                                                                                                                         |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `#home` or nothing                                          | Welcome, or who is learning                                                                                                    |
+| `#home=file`                                                | Open a progress file                                                                                                           |
+| `#onboarding`, `#onboarding=<step>`                         | Setup                                                                                                                          |
+| `#placement`, `#placement=<subject>`                        | Placement                                                                                                                      |
+| `#plan`                                                     | Today                                                                                                                          |
+| `#course`                                                   | All courses                                                                                                                    |
+| `#course=<id>`                                              | One course                                                                                                                     |
+| `#course=<id>&lesson=<id>`, also `lab` and `assessment`     | One activity                                                                                                                   |
+| `#course=<id>&example=<id>`                                 | An industry example of the course                                                                                              |
+| `#labs`                                                     | All labs, with suggestions. `&from=labs` on a lab or lesson makes the way back lead here, and `&from=plan` leads back to Today |
+| `#strengths`                                                | Strengths                                                                                                                      |
+| `#pathway`, `#pathway=<id>`                                 | Pathways                                                                                                                       |
+| `#fields`, `#fields=<field>`, `#fields=industry.<industry>` | Fields and industries, or one of them. The view is never in the address                                                        |
+| `#standards`                                                | Standards and alignment: how the courses fit the standards of all states, for educators. This address can be shared            |
+| `#settings`                                                 | Settings                                                                                                                       |
+| `#settings=offline`                                         | Use it offline: save courses on the device                                                                                     |
+| `#settings=states`                                          | How our courses fit your state: standards, coverage and tests. The chosen state is never in the address                        |
+| `#settings=accessibility`                                   | What works for whom, and what does not yet                                                                                     |
+| `#settings=data`                                            | My data: save, reset or erase a learner                                                                                        |
+| `#kit`                                                      | The component gallery, outside the shell                                                                                       |
 
 Make links with `hrefTo(route)`, and never by hand. `parseRoute` refuses anything that is not a plain id, and ignores parts it does not know.
 
@@ -70,9 +70,9 @@ The view "Need" reads [the need model](adaptive/need.md) and has two more switch
 
 ## Courses and labs
 
-`src/app/screens/browse/` sorts the courses, and the labs in them, for `#course` and `#labs`. `groups.ts` has the rules without a page. By interest, a course stands in the fields of study that list it. By industry, it stands where its `people` and `examples` are, or else in the first two industries of its fields. `view.ts` draws the switches, the search and the groups, and makes the links of a group only when it opens. What was chosen lasts as long as the visit, for each learner. What is typed in the search is never saved, recorded or put in an address.
+`src/app/screens/browse/` sorts the courses, and the labs in them, for `#course` and `#labs`. `groups.ts` has the rules without a page. By interest, a course stands in the fields of study that list it. By industry, it stands where its `people` and `examples` are, or else in the first two industries of its fields. `view.ts` draws the switches, the search and the groups, and makes the links of a group only when it opens. On `#labs` it also has the filter by interest and the tiles. What was chosen lasts as long as the visit, for each learner. What is typed in the search is never saved, recorded or put in an address.
 
-The end of every lab and the Labs page show steps from [the engine](adaptive/labs.md) through `src/app/screens/labs/`. The result never waits for them.
+The end of every lab, the Labs page and Today show steps from [the engine](adaptive/labs.md) through `src/app/screens/labs/`. The result never waits for them.
 
 ## Content
 

@@ -67,13 +67,17 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
       await page.locator('.browse-group summary').first().click()
     },
   ],
-  labs: [
+  labs: ['#labs'],
+  'labs of one interest': ['#labs', (page) => page.locator('.place-tile').first().click()],
+  'labs by subject': [
     '#labs',
-    (page) =>
-      page
+    async (page) => {
+      await page.getByRole('radio', { name: 'Subject' }).check()
+      await page
         .getByRole('button', { name: /^Show all/ })
         .first()
-        .click(),
+        .click()
+    },
   ],
   'labs after a search': ['#labs', (page) => page.getByLabel('Search labs').fill('fraction')],
   course: [COURSE],

@@ -1,5 +1,4 @@
-import { offeredBeside, type LabStep } from '../../engine/labs.ts'
-import type { LabCards } from '../../schema/content-index.ts'
+import type { LabStep } from '../../engine/labs.ts'
 import { el, note, type Child } from '../../ui'
 import { hrefTo } from '../router.ts'
 import type { AppContext, Learner, ShowScreen } from '../screen.ts'
@@ -7,24 +6,16 @@ import { createBrowser, createMemory, loadPlaces, type Row } from './browse/view
 import { bandOf, greeting, loadDashboard } from './dashboard/load.ts'
 import { labTries, resultsOf } from './dashboard/work.ts'
 import { GRADE_BANDS } from './grade-bands.ts'
-import { aboutOf, labCard } from './labs/card.ts'
+import { aboutOf } from './labs/card.ts'
 import { guideOf, labRoute, stepList } from './labs/steps.ts'
+import { chooser, loadCards, suggestions } from './labs/suggest.ts'
 
-const memory = createMemory()
-/** Courses whose labs were picked since the app started. Going back to one is not a new choice. */
-const picked = new Set<string>()
+const memory = createMemory('interest')
 
 /** All labs: what to try, the way back to one that was hard, and the whole list (docs/design/flows.md, 16). */
 export const labs: ShowScreen = async (context) => {
-  const { content, learner, record } = context
-  const [index, list, cards] = await Promise.all([
-    content.index(),
-    loadPlaces(content),
-    content.labs().catch((error: unknown): LabCards => {
-      console.warn('The words and pictures of the labs did not load, so there are titles only.', error)
-      return {}
-    }),
-  ])
+  const { content, learner } = context
+  const [index, list, cards] = await Promise.all([content.index(), loadPlaces(content), loadCards(content)])
   let mine: Awaited<ReturnType<typeof forLearner>> | undefined
   let failed = false
   if (learner)
@@ -36,17 +27,12 @@ export const labs: ShowScreen = async (context) => {
     }
   const shown = memory(learner)
   const young = !!learner && bandOf(learner) === 'k-2'
-  /** Picking a lab is a free choice, which tells the engine what the learner likes. */
-  const chose = (course: string, among: readonly { id: string; subject: string }[]) => {
-    const key = `${learner?.profile.id}.${course}`
-    if (picked.has(key)) return
-    picked.add(key)
-    record({ verb: 'chose', among: 'course', object: course, offered: offeredBeside(course, among) })
-  }
+  const chose = chooser(context)
   const beside = () =>
     index.courses.filter(
-      ({ gradeBand, activities }) =>
+      ({ gradeBand, fields, activities }) =>
         (shown.grades === 'all' || gradeBand === shown.grades) &&
+        (!shown.place || fields?.includes(shown.place)) &&
         activities.some(({ type }) => type === 'lab'),
     )
 
@@ -79,24 +65,7 @@ export const labs: ShowScreen = async (context) => {
       ...(mine?.steps.length
         ? [
             el('h2', {}, young ? 'For you' : 'Labs for you'),
-            el(
-              'ul',
-              { class: 'lab-cards' },
-              ...mine.steps.map((step) =>
-                labCard({
-                  route: labRoute(step.course, step.activity),
-                  title: mine.titleOf(step),
-                  detail: `${step.minutes} min`,
-                  reason: step.reason,
-                  ...aboutOf(cards, content, step.course, step.activity),
-                  onOpen: () =>
-                    chose(
-                      step.course,
-                      mine.steps.map((step) => ({ id: step.course, subject: step.subject })),
-                    ),
-                }),
-              ),
-            ),
+            suggestions(context, mine.steps, { cards, titleOf: mine.titleOf, chose }),
           ]
         : []),
       el('h2', {}, 'All labs'),

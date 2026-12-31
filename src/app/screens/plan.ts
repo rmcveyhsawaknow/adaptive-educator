@@ -56,6 +56,27 @@ export const plan: ShowScreen = async (context) => {
   return todayScreen(context, learner, data, today)
 }
 
+/** Labs below the plan. They arrive a moment later, and the plan is there without them. */
+function labsToTry(
+  context: AppContext,
+  learner: Learner,
+  data: Dashboard,
+  planned: readonly PlanItem[] = [],
+) {
+  const element = el('div', { class: 'lab-more' })
+  let words = ''
+  import('./labs/suggest.ts')
+    .then(({ forToday }) => forToday(context, learner, data, planned))
+    .then((found) => {
+      element.replaceChildren(...found.content)
+      words = found.words
+    })
+    .catch((error: unknown) =>
+      console.error('The suggested labs did not load, so Today shows the plan only.', error),
+    )
+  return { element, words: () => words }
+}
+
 /** Saves a new plan and shows it. What the learner asked for is not reported as a change. */
 function planner({ go }: AppContext, { profile }: Learner, { planner, state, save }: Dashboard) {
   const show = async (plan: PlanRecord) => {
@@ -78,7 +99,10 @@ function planner({ go }: AppContext, { profile }: Learner, { planner, state, sav
 async function beforePlan(context: AppContext, learner: Learner, data: Dashboard): Promise<Screen> {
   const { make } = planner(context, learner, data)
   const young = bandOf(learner) === 'k-2'
-  const hello = await greeting(learner, () => (young ? 'Press Go to start.' : 'Let us build your plan.'))
+  const labs = labsToTry(context, learner, data)
+  const hello = await greeting(learner, () =>
+    young ? `Press Go to start. ${labs.words()}` : 'Let us build your plan.',
+  )
   return {
     title: 'Today',
     content: [
@@ -97,6 +121,7 @@ async function beforePlan(context: AppContext, learner: Learner, data: Dashboard
       ),
       button(young ? 'Skip the questions' : 'Make my plan', { onPress: () => void make() }),
       el('a', { class: 'button plain', href: hrefTo({ name: 'course' }) }, 'Look around first'),
+      labs.element,
     ],
     tab: 'today',
     destroy: hello.release,
@@ -222,13 +247,15 @@ async function todayScreen(
   const start =
     next &&
     el('a', { class: 'button main', href: hrefTo(routeOf(next)) }, young ? 'Go' : `Start: ${titleOf(next)}`)
-  const hello = await greeting(learner, () =>
-    open.length
+  const labs = labsToTry(context, learner, data, items)
+  const hello = await greeting(learner, () => {
+    const words = open.length
       ? open.map((item) => `${titleOf(item)}. ${item.reason}`).join(' ')
       : items.length
         ? 'You did it all.'
-        : 'There is nothing to do yet.',
-  )
+        : 'There is nothing to do yet.'
+    return young ? `${words} ${labs.words()}` : words
+  })
   const base = { title: 'Today', tab: 'today', destroy: hello.release } as const
 
   if (!items.length)
@@ -239,6 +266,7 @@ async function todayScreen(
         el('h2', {}, 'Nothing to plan yet'),
         el('p', {}, 'There is no activity that fits today. More courses are being written.'),
         el('a', { class: 'button main', href: hrefTo({ name: 'course' }) }, 'Look at the courses'),
+        labs.element,
       ],
     }
 
@@ -258,6 +286,7 @@ async function todayScreen(
         ),
         el('a', { class: 'button main', href: hrefTo({ name: 'home' }) }, 'Stop here'),
         button('One more', { onPress: () => void make({ more: true }) }),
+        labs.element,
       ],
     }
 
@@ -315,6 +344,7 @@ async function todayScreen(
           el('ul', {}, ...later.map((item) => el('li', {}, el('b', {}, titleOf(item)), ` ${item.reason}`))),
         ),
       !young && el('div', { class: 'next-step' }, start),
+      labs.element,
     ],
   }
 }
