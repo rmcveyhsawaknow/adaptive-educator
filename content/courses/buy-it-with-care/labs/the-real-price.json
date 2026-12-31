@@ -1,0 +1,248 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-real-price",
+  "minutes": 15,
+  "title": "The real price",
+  "summary": "Set unit prices on a chart, make a plan add up, and sort what ads say.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.spend-with-care"],
+  "difficulty": 1.0,
+  "goal": "All numbers are made up. Do parts 1 and 2 in order.\n\n1. *Unit prices.* Juice A costs \\$2.40 for 6 cups. Juice B costs \\$4.00 for 8 cups. Juice C costs \\$4.20 for 12 cups. On the chart “Cents a cup”, set bars 1 to 3 to the price of one cup, in cents.\n2. *A plan.* You earn \\$90 a month. The bus costs \\$25, and other things cost \\$35. Set the line “Saving” to what is left to save, in dollars.\n3. *Six lines from ads.* Bring a line to “I can check it” if it names a number, a test or a fact that you can look up. Bring it to “Just a claim” if it only sounds good.",
+  "materials": [
+    {
+      "id": "cup",
+      "name": "Chart “Cents a cup”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 60,
+        "step": 5
+      }
+    },
+    {
+      "id": "save",
+      "name": "Line “Saving”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 60,
+        "step": 5,
+        "start": 0
+      }
+    },
+    {
+      "id": "can",
+      "name": "Magnifier “I can check it”",
+      "equipment": "place-magnifier",
+      "only": true
+    },
+    {
+      "id": "claim",
+      "name": "Fireworks “Just a claim”",
+      "equipment": "place-fireworks",
+      "only": true
+    },
+    {
+      "id": "a-hours",
+      "name": "Clock “Battery: 26 hours in the test of a lab”",
+      "equipment": "thing-opening-hours"
+    },
+    {
+      "id": "a-price",
+      "name": "Price tag “$2.40 for 6 cups”",
+      "equipment": "thing-price-tag"
+    },
+    {
+      "id": "a-label",
+      "name": "Label “12 grams of sugar in each cup”",
+      "equipment": "thing-label"
+    },
+    {
+      "id": "a-best",
+      "name": "Newspaper “The best drink ever!”",
+      "equipment": "thing-newspaper"
+    },
+    {
+      "id": "a-love",
+      "name": "Phone “Everybody loves it!”",
+      "equipment": "thing-phone"
+    },
+    {
+      "id": "a-cool",
+      "name": "Speaker “Feel new power!”",
+      "equipment": "thing-speaker"
+    }
+  ],
+  "stages": [
+    {
+      "id": "unit-stage",
+      "title": "Unit prices",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-a",
+          "instruction": "Juice A: \\$2.40 for 6 cups. Set bar 1 to the cents for one cup.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 40
+          },
+          "hint": "\\$2.40 is 240 cents.",
+          "feedback": "240 ÷ 6."
+        },
+        {
+          "id": "set-b",
+          "instruction": "Juice B: \\$4.00 for 8 cups. Set bar 2.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 50
+          },
+          "hint": "\\$4.00 is 400 cents.",
+          "feedback": "400 ÷ 8."
+        },
+        {
+          "id": "set-c",
+          "instruction": "Juice C: \\$4.20 for 12 cups. Set bar 3.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 35
+          },
+          "hint": "\\$4.20 is 420 cents.",
+          "feedback": "420 ÷ 12. This is the best buy, if you drink it all."
+        }
+      ]
+    },
+    {
+      "id": "plan-stage",
+      "title": "A plan",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-save",
+          "instruction": "Set the line “Saving” to what is left to save each month, in dollars.",
+          "action": "set",
+          "target": "save",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 30
+          },
+          "hint": "Take off the bus and the other things.",
+          "feedback": "90 − 25 − 35.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "ad-stage",
+      "title": "Six lines from ads",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-hours",
+          "instruction": "“Battery: 26 hours in the test of a lab”. Bring it to “I can check it” or “Just a claim”.",
+          "action": "place",
+          "target": "a-hours",
+          "to": "can",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it name a number or a test?",
+          "feedback": "You can look for the test."
+        },
+        {
+          "id": "put-price",
+          "instruction": "“\\$2.40 for 6 cups”. Bring it to “I can check it” or “Just a claim”.",
+          "action": "place",
+          "target": "a-price",
+          "to": "can",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it name a number or a test?",
+          "feedback": "You can read the tag and divide."
+        },
+        {
+          "id": "put-label",
+          "instruction": "“12 grams of sugar in each cup”. Bring it to “I can check it” or “Just a claim”.",
+          "action": "place",
+          "target": "a-label",
+          "to": "can",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it name a number or a test?",
+          "feedback": "It is a fact that can be measured."
+        },
+        {
+          "id": "put-best",
+          "instruction": "“The best drink ever!” Bring it to “I can check it” or “Just a claim”.",
+          "action": "place",
+          "target": "a-best",
+          "to": "claim",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who says so? How would you measure it?",
+          "feedback": "Nobody can measure “best ever”."
+        },
+        {
+          "id": "put-love",
+          "instruction": "“Everybody loves it!” Bring it to “I can check it” or “Just a claim”.",
+          "action": "place",
+          "target": "a-love",
+          "to": "claim",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who was asked?",
+          "feedback": "It does not say who was asked."
+        },
+        {
+          "id": "put-cool",
+          "instruction": "“Feel new power!” Bring it to “I can check it” or “Just a claim”.",
+          "action": "place",
+          "target": "a-cool",
+          "to": "claim",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How would you measure it?",
+          "feedback": "It only sounds good."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "sources": ["paid-posts"]
+}
