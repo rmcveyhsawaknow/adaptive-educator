@@ -28,11 +28,11 @@ export const labs: ShowScreen = async (context) => {
   const shown = memory(learner)
   const young = !!learner && bandOf(learner) === 'k-2'
   const chose = chooser(context)
+  // All interests were on offer before one was chosen, so the filter does not make the offer smaller.
   const beside = () =>
     index.courses.filter(
-      ({ gradeBand, fields, activities }) =>
+      ({ gradeBand, activities }) =>
         (shown.grades === 'all' || gradeBand === shown.grades) &&
-        (!shown.place || fields?.includes(shown.place)) &&
         activities.some(({ type }) => type === 'lab'),
     )
 

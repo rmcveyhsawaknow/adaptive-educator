@@ -312,7 +312,7 @@ test('the labs start with interests, and one interest shows only its labs', asyn
   await page.getByLabel('Search labs').fill('zzzz')
   await expect(
     page.getByText(
-      'Nothing found in Physics for grades 9-12. Try another word, or all interests or all grades.',
+      'Nothing found in Physics for grades 9-12. Try another word, all interests or all grades.',
     ),
   ).toBeVisible()
   await page.getByLabel('Search labs').fill('')
@@ -320,6 +320,16 @@ test('the labs start with interests, and one interest shows only its labs', asyn
   await page.getByRole('radio', { name: 'Interest' }).check()
   await page.getByRole('button', { name: 'All interests' }).click()
   await expect(tile(page, 'Physics')).toBeFocused()
+})
+
+test('a lab from an interest counts as chosen over the other subjects', async ({ page }) => {
+  await withLearner(page, 'k-2', 1)
+  await page.goto(`${DEV_URL}/#labs`)
+  await tile(page, 'Physics').click()
+  await page.locator('.lab-group .lab-card a').first().click()
+  await expect
+    .poll(async () => (await events(page)).find(({ verb }) => verb === 'chose')?.offered?.length)
+    .toBeGreaterThan(1)
 })
 
 test('every interest in the filter opens its labs', async ({ page }) => {

@@ -491,7 +491,7 @@ A floor of 0.6 with a pass score of 0.7 is a good start (*assumed*). In the simu
 - **In reach.** The main skill of a suggested lab is less than 0.5 above the learner and at most 1.5 below. Its other skills are less than 1.0 above. A lab that goes further after a passed one may be 1.25 above, because two grades that follow each other are never further apart. All of these are *assumed*.
 - **Safety first** holds as in section 7. A lab whose safety skills are not shown is never suggested. The lab that teaches the safety is offered in its place.
 - **To start with:** first the best lab that follows from the last one passed, then the lab that suits the learner best, then one from a trade. Different subjects come before a second lab of the same one. How well a lab suits is `Σ` over clear strengths, the strongest one only, of `weight × score`, plus the interest match of the course when interests are known. Between equals, the lab nearest to the learner's level comes first, and then the day decides.
-- **On the Today page** the same order holds. Labs that are in the plan of the day are left out, and the next ones take their place.
+- **On the Today page** the same order holds. Labs that are in the plan on that page are left out (the day, and from grade 6 up the rest of the week), and the next ones take their place.
 - **After a passed lab:** one that goes further (it teaches a skill that builds on this lab, or a harder one of the same domain), one that uses the same skill in another place, and one of the same field in another subject. What is missing is filled with labs that suit the learner.
 - **After a lab that was not passed,** the way back has up to three steps:
   1. The first missing safety skill, of the lab or of the lesson in step 3. A lesson whose safety skills are not shown is not offered yet.
@@ -499,7 +499,7 @@ A floor of 0.6 with a pass score of 0.7 is a good start (*assumed*). In the simu
   3. The lesson of the same course about the skill of the lab they are least sure of.
   4. A smaller lab on the same way, when there is room.
 - **The way ends.** Any activity about the skills of the lab, about what they build on, or about the safety its lessons need, counts as a step when it is finished after the last try. After three the page says to try again. The lab is open all the time.
-- **Choices.** Picking a lab on the Labs page, or below the plan on Today, is a free choice (section 6). It stands against one course of every other subject that was on offer, so a long list of one subject does not weigh more. Labs of the same course count once until the app is opened again.
+- **Choices.** Picking a lab on the Labs page, or below the plan on Today, is a free choice (section 6). It stands against one course of every other subject that was on offer, so a long list of one subject does not weigh more. The filter by interest does not make the offer smaller, because the other interests were on offer before it. Labs of the same course count once until the app is opened again.
 - **Limits.** All steps of a lab count for all its skills, so the way back does not know which step went wrong. The result page lists those steps in words. No real learner has tried these rules.
 
 ## Sources

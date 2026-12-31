@@ -64,17 +64,19 @@ function labsToTry(
   planned: readonly PlanItem[] = [],
 ) {
   const element = el('div', { class: 'lab-more' })
+  const status = el('p', { role: 'status', class: 'only-read' })
   let words = ''
   import('./labs/suggest.ts')
     .then(({ forToday }) => forToday(context, learner, data, planned))
     .then((found) => {
       element.replaceChildren(...found.content)
       words = found.words
+      if (found.content.length) status.textContent = 'There are labs to try at the end of this page.'
     })
     .catch((error: unknown) =>
       console.error('The suggested labs did not load, so Today shows the plan only.', error),
     )
-  return { element, words: () => words }
+  return { content: [status, element], words: () => words }
 }
 
 /** Saves a new plan and shows it. What the learner asked for is not reported as a change. */
@@ -121,7 +123,7 @@ async function beforePlan(context: AppContext, learner: Learner, data: Dashboard
       ),
       button(young ? 'Skip the questions' : 'Make my plan', { onPress: () => void make() }),
       el('a', { class: 'button plain', href: hrefTo({ name: 'course' }) }, 'Look around first'),
-      labs.element,
+      ...labs.content,
     ],
     tab: 'today',
     destroy: hello.release,
@@ -247,7 +249,8 @@ async function todayScreen(
   const start =
     next &&
     el('a', { class: 'button main', href: hrefTo(routeOf(next)) }, young ? 'Go' : `Start: ${titleOf(next)}`)
-  const labs = labsToTry(context, learner, data, items)
+  // Older learners see the rest of the week on this page too.
+  const labs = labsToTry(context, learner, data, older ? plan.items : items)
   const hello = await greeting(learner, () => {
     const words = open.length
       ? open.map((item) => `${titleOf(item)}. ${item.reason}`).join(' ')
@@ -266,7 +269,7 @@ async function todayScreen(
         el('h2', {}, 'Nothing to plan yet'),
         el('p', {}, 'There is no activity that fits today. More courses are being written.'),
         el('a', { class: 'button main', href: hrefTo({ name: 'course' }) }, 'Look at the courses'),
-        labs.element,
+        ...labs.content,
       ],
     }
 
@@ -286,7 +289,7 @@ async function todayScreen(
         ),
         el('a', { class: 'button main', href: hrefTo({ name: 'home' }) }, 'Stop here'),
         button('One more', { onPress: () => void make({ more: true }) }),
-        labs.element,
+        ...labs.content,
       ],
     }
 
@@ -344,7 +347,7 @@ async function todayScreen(
           el('ul', {}, ...later.map((item) => el('li', {}, el('b', {}, titleOf(item)), ` ${item.reason}`))),
         ),
       !young && el('div', { class: 'next-step' }, start),
-      labs.element,
+      ...labs.content,
     ],
   }
 }

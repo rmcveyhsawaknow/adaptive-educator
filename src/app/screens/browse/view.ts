@@ -321,7 +321,7 @@ export function createBrowser({
       const found = search(shown.words).filter(({ course }) => isIn(course))
       status.textContent = found.length
         ? `${counted(found.length)} found ${where}.`
-        : `Nothing found ${where}. Try another word${wider && `, or ${wider}`}.`
+        : `Nothing found ${where}. Try another word${wider && `${only && shown.grades !== 'all' ? ',' : ', or'} ${wider}`}.`
       const all = found.map(({ row }) => row)
       // A single letter finds nearly everything, and hundreds of cards at each key would be slow.
       const key = `search.${shown.grades}.${shown.place}.${shown.words.trim()}`

@@ -150,7 +150,7 @@ Route: `plan`. The home of a returning learner. It shows a small number of items
 - Adults say how long they have. From grade 6 up, any item can be swapped, and the rest of the week is one tap away.
 - Before there is a plan, Today leads to the placement check, or makes a plan from the grade.
 - When the plan changes by itself, it says so and offers to put it back. A baseline item that is put back returns later.
-- Below the plan stand up to six labs to try, three for K-2, each with its picture and reason (#1512). They are never labs of the same plan. They arrive a moment later, a lab opened from there leads back to Today, and "See all labs" opens the Labs page. They are there too before the first plan and after the last activity.
+- Below the plan stand up to six labs to try, three for K-2, each with its picture and reason (#1512). They are never labs of the plan that is on the page. They arrive a moment later, a lab opened from there leads back to Today, and "See all labs" opens the Labs page. They are there too before the first plan and after the last activity.
 
 ![Plan wireframes by age band](wireframes/06-plan.png)
 
