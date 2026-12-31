@@ -142,7 +142,7 @@
         },
         {
           "id": "look-level",
-          "instruction": "Look at the scale. Is it level now?",
+          "instruction": "Look at the scale. Is it level with 9 on each side?",
           "action": "inspect",
           "target": "scale",
           "check": {
@@ -151,7 +151,45 @@
             "value": true
           },
           "hint": "Both pans are at the same height.",
-          "feedback": "It is not level. Both pans need 9."
+          "feedback": "It is not level. Both pans need 9.",
+          "given": [
+            {
+              "target": "scale",
+              "check": {
+                "type": "equals",
+                "property": "left-ones",
+                "value": 9
+              },
+              "feedback": "Count the weights on each side. There should be 9 on the left and 9 on the right, and no bags."
+            },
+            {
+              "target": "scale",
+              "check": {
+                "type": "equals",
+                "property": "right-ones",
+                "value": 9
+              },
+              "feedback": "Count the weights on each side. There should be 9 on the left and 9 on the right, and no bags."
+            },
+            {
+              "target": "scale",
+              "check": {
+                "type": "equals",
+                "property": "left-bags",
+                "value": 0
+              },
+              "feedback": "Count the weights on each side. There should be 9 on the left and 9 on the right, and no bags."
+            },
+            {
+              "target": "scale",
+              "check": {
+                "type": "equals",
+                "property": "right-bags",
+                "value": 0
+              },
+              "feedback": "Count the weights on each side. There should be 9 on the left and 9 on the right, and no bags."
+            }
+          ]
         }
       ]
     }
