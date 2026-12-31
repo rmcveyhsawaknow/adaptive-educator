@@ -1,33 +1,33 @@
 {
   "course": "push-pull-and-sound",
-  "fingerprint": "6e4567fba8edd1d0",
+  "fingerprint": "1561e9f916b2a929",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     }
   ],
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 3,
       "evidence": [
         {
           "place": "lessons/turn-and-stop#even-push",
@@ -55,10 +55,14 @@
         },
         {
           "place": "assessments/push-pull-and-sound-check#t-shake",
-          "note": "The task is wrong. It asks for the moment when the skin shakes and the air does not yet, and its feedback says that rings mean shaking air. The only step it accepts, step 3, shows a blue ring over the drum."
+          "note": "Corrected and played with steps 1 to 5: the task asks when the skin starts to shake, and only step 3, “The skin shakes”, passes. It no longer speaks of still air or of rings, so the blue ring in the picture contradicts nothing. The feedback, first the tap and then the shaking skin, fits steps 2 and 3."
+        },
+        {
+          "place": "assessments/push-pull-and-sound-check#t-first",
+          "note": "The new question which part shakes the air has one answer, the skin. Played: the air inside is not accepted, and the explanation says the same."
         }
       ],
-      "improve": "Let t-shake accept step 2 or 3, or move the step “The skin shakes” in the model to a moment before the first ring. In t-shake, also say what to do when no rings are there."
+      "improve": "Step 2 shows the skin going down after the tap. A few words in t-shake, such as “goes up and down”, would set the two steps further apart."
     },
     {
       "question": "S2",
@@ -151,7 +155,7 @@
         },
         {
           "place": "assessments/push-pull-and-sound-check#a-drum-task",
-          "note": "The goal asks for the moment when the air does not shake yet, but the accepted step 3 already shows a pale ring over the skin. Only the name of the step, “The skin shakes”, leads there, and a child who cannot read has just the picture."
+          "note": "The goal now asks for the moment when the skin starts to shake. The accepted step 3 is named “The skin shakes”, and its picture with the skin up and a first pale ring no longer goes against the words."
         }
       ],
       "improve": "Name the sides by things in the picture, such as \"to the tree\", or by the color of the arrow. Add a picture to the question about the ball."
@@ -202,6 +206,10 @@
         {
           "place": "labs/push-the-box#put-rock",
           "note": "For the rock and the box the answer no longer says that you hear nothing. It asks what moves the rock, which leads to the reason."
+        },
+        {
+          "place": "assessments/push-pull-and-sound-check#t-shake",
+          "note": "Played: stopping at the tap or at the shaking air costs this point. The answer now leads forward from the tap to the next step, and no longer away from the right one."
         }
       ],
       "improve": "In the lab, ask what the child sees before the number is told: which push is bigger, or which string shakes faster."
@@ -275,6 +283,10 @@
         {
           "place": "assessments/push-pull-and-sound-check#a-goal-keeper",
           "note": "Stopping is tested. Turning a thing with a push from the side is taught, but not tested."
+        },
+        {
+          "place": "assessments/push-pull-and-sound-check#a-drum-task",
+          "note": "The new words ask for the step where the skin starts to shake, and then for the part that shakes the air. Both still test that a shaking thing makes the sound."
         }
       ],
       "improve": "Give all learners a task in which they choose the test, once for pushes and once for sound. Add an assessment item on turning."
@@ -361,7 +373,7 @@
         },
         {
           "place": "assessments/push-pull-and-sound-check#a-drum-task",
-          "note": "The task now asks for a step that the lab does not ask for: the skin shakes, the air not yet. Then the child names what will shake the air. That tests the order of cause and effect. The part to find, the skin, was also found in the lab."
+          "note": "The task now asks for the step in which the skin starts to shake, and for the part that shakes the air. Played in code: only step 3 and the skin give the full point, and any other step or part gives half. The screen names that step “The skin shakes”, and the lab already asked for the skin, so it is close to matching words."
         }
       ],
       "improve": "Give the sound items wrong options that children really believe, such as that only the hand or only the loudness makes the sound. Let the options for the box point to the sides of the picture."
@@ -436,25 +448,11 @@
   "notCompared": [],
   "mistakes": [
     {
-      "role": "subject",
-      "place": "assessments/push-pull-and-sound-check#t-shake",
-      "what": "The accepted answer contradicts the picture and the feedback of the task.",
-      "evidence": "Played: only step 3 passes. The model stands at 0.167 there, and its first ring starts at 0.13 (hand-drum-motion.ts), so complete-3.webp and cutaway-3.webp show a blue ring over the skin. The feedback says “Do you see rings? Then the air shakes, too. Go one step back.” That leads from the right step to step 2, which has no ring and fails.",
-      "serious": "stops release"
-    },
-    {
       "role": "teacher",
       "place": "labs/push-the-box#put-rock",
       "what": "A child who cannot read cannot tell the trays apart (#1471).",
       "evidence": "The trays “It shakes” and “It is still” show only words. src/app/lab/view.ts reads the goal, steps, hints and feedback aloud, but no names of trays. The course is for kindergarten too. Played: the rock on “It shakes” gets \"So what does it do?\", which the child may know without knowing the tray.",
       "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/push-pull-and-sound-check#t-shake",
-      "what": "The picture of the only accepted step contradicts the goal and the feedback.",
-      "evidence": "Step 3 stands at 0.167 of the motion, and the first ring starts at 0.13 (art/study/hand-drum-motion.ts). complete-3.webp and cutaway-3.webp show it, pale, over the skin. The feedback says that rings mean the air shakes, too, and to go one step back. A child who looks closely and follows that ends at step 2, the first moved skin without a ring, which is refused. The name and text of step 3 do fit, so a reader can find it.",
-      "serious": "stops release"
     }
   ],
   "disagreements": [

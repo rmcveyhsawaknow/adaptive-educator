@@ -1,27 +1,27 @@
 {
   "course": "add-and-take-away",
-  "fingerprint": "e66473215515370f",
+  "fingerprint": "1ff1d410db362c74",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     }
   ],
   "ratings": [
@@ -51,10 +51,14 @@
         },
         {
           "place": "labs/ten-and-more#take-one",
-          "note": "The lab is wrong at its end, the text is right. Played: a counter put back on the first card (10 there) or on the second card (1 there) after this step is never noticed, and the lab passes, though the goal says that nine stay."
+          "note": "Fixed. Played at both levels: a counter put on either card after this step, or one taken off, is told or opens its step again. The lab ends only with 9 on the first card and 0 on the second."
+        },
+        {
+          "place": "labs/ten-and-more#look-level",
+          "note": "The lab accepts a wrong end result, the text is right. Played at both levels: after 9 on the right was checked, 10 and 10, 8 and 8, or a bag on each side still pass, though the goal asks for 9 on each side."
         }
       ],
-      "improve": "Say \"stays\": true on take-four and take-one, so that a counter put back later is noticed."
+      "improve": "Let the last look also ask for 9 weights on each side and no bags."
     },
     {
       "question": "S2",
@@ -208,10 +212,14 @@
         },
         {
           "place": "labs/ten-and-more#take-one",
-          "note": "Played: after this step I put a counter back on the first card, or took two more off. The lab still ended as passed with full score, with 10 or 7 counters where the goal asks for 9."
+          "note": "Fixed. Played at both levels: a counter put back on either card, or two more taken off, opens the step again at the end. The lab passes only with nine on the first card and none on the second."
+        },
+        {
+          "place": "labs/ten-and-more#look-level",
+          "note": "Played: the last look asks only whether the scale is level. With 10 and 10, 8 and 8, or a bag on each side, the lab ends as passed, although the goal asks for 9 on each side. A lab that accepts a wrong end result is a 1."
         }
       ],
-      "improve": "Say \"stays\" on the step that takes one more away. Ask the child how many to take from the ones and how many from the ten."
+      "improve": "Say \"stays\" on the step level-scale, and check the left pan and the bags at the last look, too. Ask the child how many to take from the ones and how many from the ten."
     },
     {
       "question": "T5",
@@ -611,19 +619,25 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/ten-and-more#take-one",
-      "what": "The lab passes with a wrong result of 14 - 5.",
-      "evidence": "Played in guided and in independent mode: after take-one, one more counter on the first card (10) or on the second card (1) brings no message, and the lab ends as passed once the scale is level. The goal says that nine counters stay on the first card. The steps take-four and take-one have no stays.",
+      "place": "labs/ten-and-more#look-level",
+      "what": "The lab passes with a scale that does not have 9 on each side.",
+      "evidence": "Played in guided and hinted mode: right side to 9, Check, then both sides to 10, both to 8, or one more bag on each side, then the look: “Done.”, and the lab ends as passed. With 10 on the left, then 9 on the right and Check, level-scale counts, the look says “Both pans need 9”, and 10 on the right then passes. The look only asks for balanced, level-scale only for the right side, and neither stays.",
       "serious": "fix first"
     },
     {
       "role": "teacher",
-      "place": "labs/ten-and-more#take-one",
-      "what": "The lab ends as passed when the first card does not hold nine counters.",
-      "evidence": "The goal says \"Nine counters stay on the first card.\" Played: all steps right, then one counter more or two fewer on the first card before the scale. The lab passed with full score, with 10 and with 7 counters. A number card does not stay by itself, and the step has no \"stays\".",
+      "place": "labs/ten-and-more#look-level",
+      "what": "The lab ends as passed when the scale does not have 9 on each side.",
+      "evidence": "The goal says \"At the end, the scale is level with 9 on each side.\" Played at both levels: the child taps the wrong pan once (10 on the left), sets 9 on the right, and hears \"It is not level. Both pans need 9.\" Then one more on the right gives 10 and 10, and the lab says Done and passes. After a right 9 and 9, also 8 and 8, or a bag on each side, passes. The look checks only that the pans are level, and level-scale has no \"stays\".",
       "serious": "fix first"
     }
   ],
-  "disagreements": [],
+  "disagreements": [
+    {
+      "about": "labs/ten-and-more#look-level, second evaluation after the corrections of #1465: does the lab accept a wrong end result?",
+      "views": ["teacher: yes, 10 and 10 or 8 and 8 passes", "subject: no"],
+      "ended": "The subject expert played it again and agreed. S1 is 1."
+    }
+  ],
   "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465"]
 }
