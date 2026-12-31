@@ -2676,18 +2676,64 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
   })
 
   it('knows a frame with other sides from the right one', async () => {
-    const { session, world, upTo } = await startLab('move-turn-measure', 'survey-the-lake')
-    upTo('frame-draw')
+    const { session, world, upTo, attempt } = await startLab('move-turn-measure', 'survey-the-lake')
+    upTo('frame-across')
     drawCorners(world, 'frame', [
       [0, 0],
       [6, 0],
-      [2, 4],
+      [2, 3],
     ])
     session.check()
-    expect(session.isDone('frame-draw')).toBe(false)
-    drawCorners(world, 'frame', CORNERS['frame-draw']!)
+    expect(session.isDone('frame-across')).toBe(false)
+    // Each right setting counts when it is checked alone.
+    drawCorners(world, 'frame', [
+      [0, 0],
+      [6, 0],
+      [3, 3],
+    ])
     session.check()
-    expect(session.isDone('frame-draw')).toBe(true)
+    expect(session.isDone('frame-across')).toBe(true)
+    expect(session.isDone('frame-up')).toBe(false)
+    // The height is right, but the side AB is longer now.
+    drawCorners(world, 'frame', [
+      [0, 0],
+      [7, 0],
+      [3, 4],
+    ])
+    session.check()
+    expect(session.isDone('frame-up')).toBe(true)
+    attempt('frame-check')
+    expect(session.isDone('frame-check')).toBe(false)
+    drawCorners(world, 'frame', [
+      [0, 0],
+      [6, 0],
+      [3, 4],
+    ])
+    attempt('frame-check')
+    expect(session.isDone('frame-check')).toBe(true)
+  })
+
+  it('wants all other animals in the meadow at the end', async () => {
+    const { session, world, upTo, attempt } = await startLab(
+      'food-webs-and-healthy-places',
+      'model-a-meadow',
+    )
+    const mice = (value: string) =>
+      world.perform(
+        world
+          .actionsFor('web')
+          .find(({ deed }) => deed.action === 'set' && deed.property === 'mice' && deed.value === value)!
+          .id,
+      )
+    upTo('see-web')
+    world.pointAt('web')
+    mice('gone')
+    attempt('see-web')
+    expect(session.isDone('see-web')).toBe(false)
+    expect(session.feedback?.text).toMatch(/The mice should still be there/)
+    mice('there')
+    attempt('see-web')
+    expect(session.isDone('see-web')).toBe(true)
   })
 
   it('sends a message only over the right cables and to the right server', async () => {

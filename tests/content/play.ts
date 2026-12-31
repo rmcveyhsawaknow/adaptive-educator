@@ -237,11 +237,6 @@ const ROOM_7_BY_5: [number, number][] = [
 export const CORNERS: Record<string, [number, number][]> = {
   'draw-area': ROOM_7_BY_5,
   'draw-walls': ROOM_7_BY_5,
-  'frame-draw': [
-    [0, 0],
-    [6, 0],
-    [3, 4],
-  ],
 }
 
 /** The setting that brings a reading of a graph to its value, by step. */
