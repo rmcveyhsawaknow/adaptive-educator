@@ -1,0 +1,258 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "lock-the-door",
+  "title": "Lock the door",
+  "summary": "Protect accounts and devices from people who want to break in.",
+  "skills": ["computing.systems.protect-information"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pii",
+        "type": "choice",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "Why do you keep your birth date private?",
+        "options": [
+          {
+            "id": "a",
+            "text": "so that no one knows you have a party",
+            "feedback": "It is not about the party."
+          },
+          {
+            "id": "b",
+            "text": "because it is hard to spell",
+            "feedback": "That is not the reason."
+          },
+          {
+            "id": "c",
+            "text": "because a thief could act as if they were you"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is identity theft?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With your name and birth date, someone can act as if they were you.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A night in a hospital",
+      "body": "One night in 2021, a hospital in Indiana lost its computers. Thieves had broken in over the network and wanted money. The doctors could not open the files of the sick. For days, they wrote all by hand, and ambulances had to go to other places.",
+      "sources": ["hospital"]
+    },
+    {
+      "id": "cyber",
+      "type": "text",
+      "title": "Cybersecurity",
+      "body": "The work of keeping computers, networks and information safe is **cybersecurity**. Experts do it for hospitals, banks and schools. But you can do a part of it, too. These habits protect *you*.",
+      "sources": ["hospital", "arizona"]
+    },
+    {
+      "id": "auth",
+      "type": "image",
+      "title": "Is it really you?",
+      "image": {
+        "src": "media/three-keys.svg",
+        "alt": "Three ways: a password, you know it. A code on a phone, you have it. A fingerprint, you are it."
+      },
+      "body": "A device must find out if it is really you. That is **authentication**. There are three ways: something you *know*, such as a password or a PIN. Something you *have*, such as a phone that gets a code. Something you *are*, such as your fingerprint or your face. Two ways are safer than one: a thief who has your password still needs your phone.",
+      "sources": ["mfa-factors"]
+    },
+    {
+      "id": "update",
+      "type": "text",
+      "title": "Close the holes",
+      "body": "Programs have small holes that no one saw at first. An **update** closes them. It can also add new things. So do not put it off. But take updates only from the program itself or from the store of the device, not from a pop-up on a web page. Ask an adult if you are not sure.",
+      "sources": ["cu-popups", "lamar"]
+    },
+    {
+      "id": "net",
+      "type": "text",
+      "title": "Which network?",
+      "body": "Wi-Fi in a café is open to all. Others on it may see what you send. So do nothing private there. At home, the Wi-Fi should have a password. If the browser says *Not secure* next to the address of a page, type no password there.",
+      "sources": ["windsor", "iowa-home"]
+    },
+    {
+      "id": "habits",
+      "type": "text",
+      "title": "Things you can touch",
+      "body": "And away from the screen? Lock the tablet when you walk away. Do not leave papers with your name and address on a bus. Log off at the library."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Amira’s game account needs a password and a code from her mom’s phone. A thief finds out the password. What now?",
+      "work": [
+        "The thief knows one thing, but does not have the phone.",
+        "So the thief stays out. Amira still tells her mom and makes a new password."
+      ],
+      "answer": "Two ways of authentication kept the thief out."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "real-update",
+        "type": "choice",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "A web page says: “Your computer is old! Click here for an update!” What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Click it, because updates are good.",
+            "feedback": "Good updates do not come from a web page like this."
+          },
+          {
+            "id": "b",
+            "text": "Close it, and look for updates in the settings."
+          },
+          {
+            "id": "c",
+            "text": "Send it to a friend to try it first.",
+            "feedback": "Then your friend gets the problem."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where do real updates come from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Real updates come from the device or its store.",
+        "difficulty": -0.6,
+        "sources": ["cu-popups"]
+      },
+      "others": [
+        {
+          "id": "know-have-are",
+          "type": "match",
+          "skills": ["computing.systems.protect-information"],
+          "prompt": "Which way is it?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "you know it",
+              "right": "a PIN"
+            },
+            {
+              "id": "p2",
+              "left": "you have it",
+              "right": "a code on your mom’s phone"
+            },
+            {
+              "id": "p3",
+              "left": "you are it",
+              "right": "your fingerprint"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Is it in your head, in your hand, or a part of you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You know a PIN, you have a phone, and your finger is a part of you.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "cafe-net",
+          "type": "choice",
+          "skills": ["computing.systems.protect-information"],
+          "prompt": "Theo and his dad sit in a café with open Wi-Fi. What is fine to do there?",
+          "options": [
+            {
+              "id": "a",
+              "text": "read the weather"
+            },
+            {
+              "id": "b",
+              "text": "log in to the bank",
+              "feedback": "Others on the network may see it."
+            },
+            {
+              "id": "c",
+              "text": "type in the address of their home",
+              "feedback": "That is private."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would be bad if others could see it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The weather is not private. The rest can wait until they are on a network they trust.",
+          "difficulty": -0.1,
+          "sources": ["windsor"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Look at the address",
+      "item": {
+        "id": "not-secure",
+        "type": "choice",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "Theo wants to log in to a chess page. Next to the address, it says *Not secure*. What does he do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He does not type his password there."
+          },
+          {
+            "id": "b",
+            "text": "He types it very fast.",
+            "feedback": "Others can still read it."
+          },
+          {
+            "id": "c",
+            "text": "He types it two times, to be sure.",
+            "feedback": "Then he sends it two times."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who could read what he types?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What he types there could be read by others on the way.",
+        "difficulty": -0.6,
+        "sources": ["windsor"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Not just money",
+      "problem": "Why do hospitals and schools need cybersecurity as much as banks?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What information do they have?", "What happens if they cannot use it?"],
+      "answer": "They have a lot of private information. And if the computers stop, a hospital cannot help the sick as fast."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: tricks that come with a message."
+    }
+  ]
+}
