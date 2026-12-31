@@ -24,7 +24,7 @@ export function reasonFor(
   }
   const { feedback, given = [], action } = step
   if (answer?.undone?.includes(stepId)) {
-    const undone = 'This was right, but something was changed after it.'
+    const undone = 'This was right, but something you did later undid it.'
     // For a setting it says which value is right, and the last one was not.
     return action === 'set' && feedback ? `${undone} ${feedback}` : undone
   }

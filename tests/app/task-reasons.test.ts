@@ -41,8 +41,8 @@ it('names the danger before anything else', () => {
 })
 
 it('says that something was changed, with the right value of a setting', () => {
-  expect(reason('look', { undone: ['look'] })).toBe('This was right, but something was changed after it.')
+  expect(reason('look', { undone: ['look'] })).toBe('This was right, but something you did later undid it.')
   expect(reason('amps', { undone: ['amps'] })).toBe(
-    'This was right, but something was changed after it. Not amps.',
+    'This was right, but something you did later undid it. Not amps.',
   )
 })

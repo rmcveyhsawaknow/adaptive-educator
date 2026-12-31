@@ -266,7 +266,9 @@ export class TaskSession {
     )
     for (const id of steps.length ? steps : at ? [at.id] : []) {
       // A critical one decides about the assessment, so it is the one to read about.
-      if (hazard.critical || !this.#unsafe.has(id)) this.#stoppedBy.set(id, hazard.id)
+      const before = this.#hazards.find((one) => one.id === this.#stoppedBy.get(id))
+      if (!this.#unsafe.has(id) || (hazard.critical && !before?.critical))
+        this.#stoppedBy.set(id, hazard.id)
       this.#unsafe.add(id)
     }
   }
@@ -332,7 +334,8 @@ export class TaskSession {
     if (deed.action === 'inspect') this.#look(deed.target)
     this.#deeds++
     for (const { id } of matching) this.#tried.set(id, this.#deeds)
-    for (const id of this.#passed) this.#wasRight.add(id)
+    for (const step of this.#steps)
+      if (this.#passed.has(step.id) && this.#cameAtItsTurn(step)) this.#wasRight.add(step.id)
     this.#lookAgain()
     // Looking around the room and getting ready is not an answer yet. A part of a study model is, see #look.
     if (matching.length || (!PREPARING.has(deed.action) && !(deed.action === 'place' && !deed.to)))
@@ -346,6 +349,20 @@ export class TaskSession {
       }
     }
     this.#onChange()
+  }
+
+  /**
+   * A last look or test proves something about the work before it. One that came earlier, such as a look at closed
+   * bottles before anything was done, was never what the step asks for.
+   */
+  #cameAtItsTurn(step: Step): boolean {
+    if (!step.until) return true
+    return (
+      this.#checks.isAsLeft(step) &&
+      this.#steps
+        .slice(0, this.#steps.indexOf(step))
+        .every(({ id }) => this.#tried.has(id) || this.#passed.has(id) || this.#unsafe.has(id))
+    )
   }
 
   /** The parts of a model that the task asks for. */

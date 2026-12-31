@@ -705,6 +705,35 @@ describe('the review of a task tells the true reason', () => {
     expect(reason).toMatch(/^This does not count because of a danger: Trust a meter that nobody tested\. /)
   })
 
+  it('for a last look that nobody did, although there was one at the start', async () => {
+    const reason = await why(
+      'cut-and-choose-metals',
+      'check-cut-task',
+      ({ steps, attempt, act }) => {
+        act('torch', 'inspect')
+        for (const { id } of steps) if (id !== 't-closed') attempt(id)
+      },
+      't-closed',
+    )
+    expect(reason).toMatch(/^Nobody has looked since/)
+  })
+
+  it('with the danger that the learner read about', async () => {
+    let name = ''
+    const reason = await why(
+      'wire-a-light',
+      'wire-to-plan',
+      ({ task, attempt }) => {
+        attempt('wear-glasses')
+        attempt('connect-lamp')
+        name = task!.alarm!.name
+      },
+      'connect-lamp',
+    )
+    expect(name).not.toBe('')
+    expect(reason).toContain(`: ${name}. `)
+  })
+
   it('for a sink that was changed after a right look', async () => {
     const play =
       (change: boolean) =>
@@ -717,7 +746,7 @@ describe('the review of a task tells the true reason', () => {
     const sink = ['sinks-toilets-water-heaters', 'check-bath-task'] as const
     expect(await why(...sink, play(false), 't-look-sink')).toBeUndefined()
     expect(await why(...sink, play(true), 't-look-sink')).toBe(
-      'This was right, but something was changed after it.',
+      'This was right, but something you did later undid it.',
     )
   })
 })
