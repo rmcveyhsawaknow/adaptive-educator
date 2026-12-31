@@ -564,10 +564,10 @@
       "type": "task",
       "skills": ["ela.foundations.spelling"],
       "prompt": "Now spell two words on the train.",
-      "explanation": "Fish: f, i, s, h. Have: h, a, v, e.",
+      "explanation": "Shelf starts with the pair s and h. Come is an odd word with a silent e.",
       "difficulty": -2.1,
       "points": 1,
-      "goal": "Spell “fish” on the letter train. Look closely at the train. Then clear the train and spell “have”, as in “I have a dog”. Look closely at the train again.",
+      "goal": "Spell two words that no one shows you. The first one hangs on a wall, and you put books on it. It has five letters. Look closely at the train. Then clear the train and spell the word that is missing here: “___ here, please! I want to show you something.” It has four letters. Look closely at the train again.",
       "materials": [
         {
           "id": "rack",
@@ -575,6 +575,14 @@
           "equipment": "row",
           "values": {
             "train": 1
+          }
+        },
+        {
+          "id": "letter-m",
+          "name": "Letter m",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 13
           }
         },
         {
@@ -586,19 +594,19 @@
           }
         },
         {
-          "id": "letter-i",
-          "name": "Letter i",
+          "id": "letter-a",
+          "name": "Letter a",
           "equipment": "letter-tile",
           "values": {
-            "letter": 9
+            "letter": 1
           }
         },
         {
-          "id": "letter-s",
-          "name": "Letter s",
+          "id": "letter-e",
+          "name": "Letter e",
           "equipment": "letter-tile",
           "values": {
-            "letter": 19
+            "letter": 5
           }
         },
         {
@@ -610,60 +618,89 @@
           }
         },
         {
-          "id": "letter-a",
-          "name": "Letter a",
+          "id": "letter-s",
+          "name": "Letter s",
           "equipment": "letter-tile",
           "values": {
-            "letter": 1
+            "letter": 19
           }
         },
         {
-          "id": "letter-v",
-          "name": "Letter v",
+          "id": "letter-t",
+          "name": "Letter t",
           "equipment": "letter-tile",
           "values": {
-            "letter": 22
+            "letter": 20
           }
         },
         {
-          "id": "letter-e",
-          "name": "Letter e",
+          "id": "letter-l",
+          "name": "Letter l",
           "equipment": "letter-tile",
           "values": {
-            "letter": 5
+            "letter": 12
+          }
+        },
+        {
+          "id": "letter-c",
+          "name": "Letter c",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 3
+          }
+        },
+        {
+          "id": "letter-o",
+          "name": "Letter o",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 15
           }
         }
       ],
       "stages": [
         {
-          "id": "w",
+          "id": "t-spell",
           "title": "Spell",
           "ordered": true,
           "steps": [
             {
-              "id": "t-fish",
-              "instruction": "Spell “fish”. The last sound is a pair of letters. Then look closely at the letter train.",
+              "id": "t-shelf",
+              "instruction": "It hangs on a wall, and you put books on it. The first sound is a pair of letters. Spell it. Then look closely at the letter train.",
               "action": "inspect",
               "target": "rack",
               "check": {
                 "type": "equals",
                 "property": "spells",
-                "value": "fish"
+                "value": "shelf"
               },
-              "feedback": "F, then i, then the pair s and h."
+              "hint": "It starts like “ship”. Then write what you hear.",
+              "feedback": "S and h make the first sound. Then e, l, f."
             },
             {
-              "id": "t-have",
-              "instruction": "Clear the train. Spell “have”, as in “I have a dog”. Then look closely at the letter train.",
+              "id": "t-come",
+              "instruction": "Clear the train. “___ here, please!” Spell the word that is missing. Then look closely at the letter train.",
               "action": "inspect",
               "target": "rack",
               "check": {
                 "type": "equals",
                 "property": "spells",
-                "value": "have"
+                "value": "come"
               },
-              "feedback": "H, a, v, and an e at the end that you do not hear.",
-              "until": ["letter-f", "letter-i", "letter-s", "letter-h", "letter-a", "letter-v", "letter-e"],
+              "hint": "It is an odd word. It ends with a silent e.",
+              "feedback": "C, o, m, e: come.",
+              "until": [
+                "letter-m",
+                "letter-f",
+                "letter-a",
+                "letter-e",
+                "letter-h",
+                "letter-s",
+                "letter-t",
+                "letter-l",
+                "letter-c",
+                "letter-o"
+              ],
               "stays": true
             }
           ]

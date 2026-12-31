@@ -5,7 +5,7 @@
   "summary": "Start with a question, look for the answer, and tell what a hard word means.",
   "skills": ["ela.writing.tell-facts"],
   "modalities": ["listen", "watch", "interact"],
-  "minutes": 5,
+  "minutes": 7,
   "steps": [
     {
       "id": "recall",
@@ -65,6 +65,124 @@
         "alt": "Notes with the question: What do birds do at my window? I saw: a brown bird eats seeds. I heard: it sings early. I asked Dad: it is a sparrow."
       },
       "body": "This child wants to know about a bird at the window. One thing the child saw, one the child heard, and one the child asked."
+    },
+    {
+      "id": "pick",
+      "type": "text",
+      "title": "Find the answer",
+      "body": "You have a page or some notes. Now look for the answer. Read your question one more time. Then read line by line: does this line tell me what I want to know? Take that one. Leave out the rest."
+    },
+    {
+      "id": "try-notes",
+      "type": "check",
+      "title": "Look in the notes",
+      "item": {
+        "id": "notes-cat-rest",
+        "type": "choice",
+        "skills": ["ela.writing.tell-facts"],
+        "prompt": "Read the question and the notes. Which line has the answer?",
+        "image": {
+          "src": "media/note-owl.svg",
+          "alt": "Notes. On top is a question. Below are three lines."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "She eats two times a day.",
+            "feedback": "That is true, but it does not tell how she rests."
+          },
+          {
+            "id": "b",
+            "text": "She sleeps in a box by the heater."
+          },
+          {
+            "id": "c",
+            "text": "Her fur is gray and white.",
+            "feedback": "That tells how she looks."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Read the question once more. What does the child want to know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The question asks how the cat rests. The line about the box tells you.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "notes-cat-eat",
+          "type": "choice",
+          "skills": ["ela.writing.tell-facts"],
+          "prompt": "Look at the same notes. How often does the cat eat?",
+          "image": {
+            "src": "media/note-owl.svg",
+            "alt": "Notes. On top is a question. Below are three lines."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "one time a day",
+              "feedback": "Read the first line again."
+            },
+            {
+              "id": "b",
+              "text": "all day long",
+              "feedback": "Read the first line again."
+            },
+            {
+              "id": "c",
+              "text": "two times a day"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Read the first line.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“She eats two times a day.”",
+          "difficulty": -2.6
+        },
+        {
+          "id": "notes-cat-write",
+          "type": "choice",
+          "skills": ["ela.writing.tell-facts"],
+          "prompt": "You want to answer the question on top of the notes. Which line do you write on your page?",
+          "image": {
+            "src": "media/note-owl.svg",
+            "alt": "Notes. On top is a question. Below are three lines."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Our cat rests in a box, where it is warm."
+            },
+            {
+              "id": "b",
+              "text": "Our cat is gray and white, and I love her.",
+              "feedback": "Is that what the question asks?"
+            },
+            {
+              "id": "c",
+              "text": "Our cat eats a lot, so she is very big.",
+              "feedback": "The notes do not say that."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one tells how she rests?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It answers the question, and it goes with the notes.",
+          "difficulty": -1.6
+        }
+      ]
     },
     {
       "id": "try-from",
