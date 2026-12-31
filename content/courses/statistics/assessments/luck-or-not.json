@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "luck-or-not",
+  "minutes": 18,
+  "title": "Is it luck?",
+  "summary": "Eleven questions about shapes, simulations, margins of error and chances.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-choose-mean",
+      "type": "choice",
+      "skills": ["math.data.compare-distributions"],
+      "prompt": "Two machines fill bags. Both histograms are symmetric, with no outliers. Which numbers do you compare, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the medians and the IQRs, because a tail would pull the mean",
+          "feedback": "There is no tail here."
+        },
+        {
+          "id": "b",
+          "text": "the means and the standard deviations, because no tail pulls them"
+        },
+        {
+          "id": "c",
+          "text": "the medians and the standard deviations, because one of them must fit",
+          "feedback": "The two belong to different pairs."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Without tails and outliers, the mean and the standard deviation fit. They use every value.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-spread",
+      "type": "multi",
+      "skills": ["math.data.compare-distributions"],
+      "prompt": "Two buses are 5 minutes late on average, and both shapes are symmetric. The standard deviation is 1 minute for bus A and 4 minutes for bus B. What follows? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "For bus A, you can plan your day better."
+        },
+        {
+          "id": "b",
+          "text": "Bus B is later on a typical day.",
+          "feedback": "Both have the same mean."
+        },
+        {
+          "id": "c",
+          "text": "A day with 10 minutes is less of a surprise for bus B."
+        },
+        {
+          "id": "d",
+          "text": "Bus A is always exactly 5 minutes late.",
+          "feedback": "Then its standard deviation would be 0."
+        }
+      ],
+      "answers": ["a", "c"],
+      "explanation": "The centers are the same. The delays of bus B are spread out more, so very late days come more often.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-suppose",
+      "type": "choice",
+      "skills": ["math.data.study-design"],
+      "prompt": "You shuffle the results of an experiment 1,000 times and deal new groups. What do you want to find out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how large the effect of the treatment is",
+          "feedback": "The deals show what happens without an effect."
+        },
+        {
+          "id": "b",
+          "text": "which people belong into which group",
+          "feedback": "A coin decided that at the start."
+        },
+        {
+          "id": "c",
+          "text": "how large a difference luck alone can make"
+        }
+      ],
+      "answer": "c",
+      "explanation": "In the deals, the treatment plays no role. So they show the differences that luck alone makes.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-read-deals",
+      "type": "numeric",
+      "skills": ["math.data.study-design"],
+      "prompt": "Eight runners get new shoes, and eight keep their old ones. A coin decided. The new group is 5 seconds faster on average. The picture shows 1,000 deals of the same 16 times. In how many of them is the difference 5 seconds **or more**?",
+      "answer": 30,
+      "mistakes": [
+        {
+          "answer": 22,
+          "feedback": "That is only the bar for 5."
+        },
+        {
+          "answer": 8,
+          "feedback": "“Or more” means that 5 counts, too."
+        }
+      ],
+      "explanation": "22 + 8 = 30 of 1,000 deals.",
+      "difficulty": 2.3,
+      "image": {
+        "src": "media/t-deals.svg",
+        "alt": "Bars for the differences from −6 to 6 seconds. The bar at 5 shows 22 deals, and the one at 6 shows 8."
+      }
+    },
+    {
+      "id": "t-judge",
+      "type": "choice",
+      "skills": ["math.data.study-design"],
+      "prompt": "In 30 of 1,000 deals, luck alone gives a difference of 5 seconds or more. The real difference is 5 seconds. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The result is significant: luck alone seldom gives it."
+        },
+        {
+          "id": "b",
+          "text": "The result is not significant, because 30 is more than 5.",
+          "feedback": "Compare 30 of 1,000 with 5 of 100."
+        },
+        {
+          "id": "c",
+          "text": "The new shoes make every runner 5 seconds faster.",
+          "feedback": "The 5 seconds are a difference of two means."
+        }
+      ],
+      "answer": "a",
+      "explanation": "30 of 1,000 is 3%, less than 5%. So luck alone is a poor explanation.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-margin",
+      "type": "choice",
+      "skills": ["math.data.study-design"],
+      "prompt": "In a random sample of 100 homes, 21% have a pet. The picture shows 1,000 simulated samples of 100, when the true share is 21%. Which margin of error fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 points",
+          "feedback": "From 18% to 24%, there are only about 730 samples."
+        },
+        {
+          "id": "b",
+          "text": "9 points"
+        },
+        {
+          "id": "c",
+          "text": "21 points",
+          "feedback": "This is far more than you need."
+        }
+      ],
+      "answer": "b",
+      "explanation": "From 12% to 30%, there are 986 of the 1,000 samples. So a sample is seldom more than 9 points off.",
+      "difficulty": 2.3,
+      "image": {
+        "src": "media/t-samples.svg",
+        "alt": "Bars for shares from 6% to 36%. The highest is at 21%, with 266 samples. Few lie below 12% or above 30%."
+      }
+    },
+    {
+      "id": "t-report",
+      "type": "choice",
+      "skills": ["math.data.study-design"],
+      "prompt": "A random sample gives 62% for a new library, with a margin of error of 5 points. What may the town write?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“62% of all people want the library.”",
+          "feedback": "Another sample would give another number."
+        },
+        {
+          "id": "b",
+          "text": "“Nobody can say if most people want the library.”",
+          "feedback": "Look at the lower end of the range."
+        },
+        {
+          "id": "c",
+          "text": "“Most people probably want the library.”"
+        }
+      ],
+      "answer": "c",
+      "explanation": "The true share probably lies between 57% and 67%. All of this range is above 50%.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-product",
+      "type": "numeric",
+      "skills": ["math.data.conditional-probability"],
+      "prompt": "40% of the guests of a hotel come by train. Of these guests, 15% bring a bike. What percent of **all** guests come by train **and** bring a bike?",
+      "answer": 6,
+      "mistakes": [
+        {
+          "answer": 55,
+          "feedback": "“Of these” tells you to multiply."
+        },
+        {
+          "answer": 38,
+          "feedback": "Do not divide here. You look for “and”."
+        },
+        {
+          "answer": 25,
+          "feedback": "Do not subtract."
+        }
+      ],
+      "explanation": "0.15 × 0.4 = 0.06, or 6%.",
+      "difficulty": 2.3,
+      "unit": "%"
+    },
+    {
+      "id": "t-product-meaning",
+      "type": "choice",
+      "skills": ["math.data.conditional-probability"],
+      "prompt": "P(rain) = 0.3 and P(late | rain) = 0.5. What does 0.3 × 0.5 = 0.15 tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On 15% of all days, it rains and the bus is late."
+        },
+        {
+          "id": "b",
+          "text": "On 15% of the days with rain, the bus is late.",
+          "feedback": "That is 50%."
+        },
+        {
+          "id": "c",
+          "text": "The bus is late on 15% of all days.",
+          "feedback": "It can be late without rain, too."
+        }
+      ],
+      "answer": "a",
+      "explanation": "The product is the chance of both together, as a part of all days.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-independent",
+      "type": "choice",
+      "skills": ["math.data.conditional-probability"],
+      "prompt": "Of all students, 25% play an instrument. Of those who live near the school, 40% do. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The two are independent, because many who live near the school play nothing.",
+          "feedback": "Compare 40% with 25%."
+        },
+        {
+          "id": "b",
+          "text": "Living near the school makes people play an instrument.",
+          "feedback": "The numbers show a link, not a cause."
+        },
+        {
+          "id": "c",
+          "text": "The two are not independent: living near the school goes with a higher chance."
+        }
+      ],
+      "answer": "c",
+      "explanation": "P(plays | near) = 0.4 is not P(plays) = 0.25. So they are not independent. This does not say why.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-fraction",
+      "type": "numeric",
+      "skills": ["math.data.study-design"],
+      "prompt": "A treated group of 3 has the three best results of 6 people. There are 20 equally likely deals. What is the chance that luck alone does this, in percent?",
+      "answer": 5,
+      "mistakes": [
+        {
+          "answer": 50,
+          "feedback": "Only one of the 20 deals puts the three best together."
+        },
+        {
+          "answer": 15,
+          "feedback": "Only one of the 20 deals fits, not three."
+        }
+      ],
+      "explanation": "1 of 20 is 5%.",
+      "difficulty": 2.0,
+      "unit": "%"
+    }
+  ]
+}

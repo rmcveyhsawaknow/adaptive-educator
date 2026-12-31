@@ -5,7 +5,7 @@
   "summary": "Use sets to find the chance of “and”, “or” and “not”.",
   "skills": ["math.data.events"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -61,6 +61,46 @@
       "sources": ["im-g-8-5", "im-g-8-6"]
     },
     {
+      "id": "try-sets",
+      "type": "check",
+      "title": "Which results?",
+      "item": {
+        "id": "not-set",
+        "type": "multi",
+        "skills": ["math.data.events"],
+        "prompt": "You draw a number from 1 to 8. A is “even”. B is “more than 5”. Which sets are right? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "A and B: 6, 8"
+          },
+          {
+            "id": "b",
+            "text": "A or B: 2, 4, 7",
+            "feedback": "Results in both count, too: 6 and 8 belong to it."
+          },
+          {
+            "id": "c",
+            "text": "not B: 1, 2, 3, 4, 5"
+          },
+          {
+            "id": "d",
+            "text": "not A: 6, 7, 8",
+            "feedback": "That is B. “Not A” holds all numbers that are not even."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Write down A and B first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A is 2, 4, 6, 8, and B is 6, 7, 8. Both: 6 and 8. At least one: 2, 4, 6, 7, 8. Not A: 1, 3, 5, 7.",
+        "difficulty": 1.8
+      }
+    },
+    {
       "id": "rule",
       "type": "example",
       "title": "Do not count twice",
@@ -88,6 +128,37 @@
       "type": "text",
       "title": "The way around",
       "body": "“Not A” is often the shortcut: P(not A) = 1 − P(A). The chance of at least one six in two rolls? Take 1 minus the chance of no six: $1 - \\frac{25}{36} = \\frac{11}{36}$."
+    },
+    {
+      "id": "try-not",
+      "type": "check",
+      "title": "The way around",
+      "item": {
+        "id": "complement",
+        "type": "numeric",
+        "skills": ["math.data.events"],
+        "prompt": "A bag holds the numbers 1 to 25. You draw one. What is the chance that it is **not** a multiple of 4, in percent?",
+        "answer": 76,
+        "mistakes": [
+          {
+            "answer": 24,
+            "feedback": "That is the chance of a multiple of 4."
+          },
+          {
+            "answer": 75,
+            "feedback": "There are 6 multiples of 4 up to 25, not a fourth of all."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Count the multiples of 4 first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4, 8, 12, 16, 20 and 24 are 6 of 25, or 24%. The rest is 100% − 24% = 76%.",
+        "difficulty": 1.8,
+        "unit": "%"
+      }
     },
     {
       "id": "try-or",

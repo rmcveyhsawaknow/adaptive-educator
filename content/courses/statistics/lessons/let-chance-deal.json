@@ -1,0 +1,253 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "let-chance-deal",
+  "title": "Let chance deal the cards",
+  "summary": "You use a simulation to decide if a difference in an experiment is more than luck.",
+  "skills": ["math.data.study-design"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-control",
+        "type": "choice",
+        "skills": ["math.data.study-design"],
+        "prompt": "Why does a coin decide who gets the treatment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "so that both groups get the same result",
+            "feedback": "Then there would be nothing to find."
+          },
+          {
+            "id": "b",
+            "text": "so that the groups are alike on average at the start"
+          },
+          {
+            "id": "c",
+            "text": "so that people do not know their group",
+            "feedback": "That is blinding."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What could go wrong if people chose their own group?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Chance spreads all differences between people over both groups.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Six plants",
+      "body": "Six plants, and a coin gives a new plant food to three of them. In the end, the plants with food are 15, 16 and 18 cm high. The others are 9, 10 and 14 cm. The difference of the means is more than 5 cm! Or did the three strongest plants just happen to get the food?"
+    },
+    {
+      "id": "six",
+      "type": "example",
+      "title": "Deal the cards",
+      "problem": "Suppose that the food does **nothing**. Then each plant would be as high as it is now, in any group. How often does chance alone give a result like this?",
+      "work": [
+        "Write 15, 16, 18, 9, 10 and 14 on cards. Shuffle, and deal three cards for “food”.",
+        "There are 20 different deals, and all are equally likely.",
+        "Only one deal puts the three highest plants together. So the largest difference comes in 1 of 20 deals."
+      ],
+      "answer": "With luck alone, this result has a chance of 1 in 20, or 5%. That is not much. But with so few plants, not even the largest difference is rarer than that.",
+      "sources": ["im-shuffle"]
+    },
+    {
+      "id": "try-deal",
+      "type": "check",
+      "title": "Count the deals",
+      "item": {
+        "id": "count-deals",
+        "type": "numeric",
+        "skills": ["math.data.study-design"],
+        "prompt": "Six students take a quiz. With music, three of them get 8, 12 and 14 points. Without it, the others get 7, 9 and 11. In how many of the 20 deals is the sum of the first group 34 or more?",
+        "answer": 4,
+        "mistakes": [
+          {
+            "answer": 1,
+            "feedback": "That is only the best deal: 14, 12 and 11."
+          },
+          {
+            "answer": 3,
+            "feedback": "Look for a deal without the 12."
+          },
+          {
+            "answer": 20,
+            "feedback": "That is the number of all deals."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The sum is 34 for the real groups. Which other three of 7, 8, 9, 11, 12 and 14 give 34 or more?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "14 + 12 + 11 = 37, 14 + 12 + 9 = 35, 14 + 12 + 8 = 34, and 14 + 11 + 9 = 34. So 4 of 20 deals, or 20%, are at least as good as the real result. Luck alone could easily give it.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "deal-idea",
+          "type": "choice",
+          "skills": ["math.data.study-design"],
+          "prompt": "You shuffle the results and deal new groups. What do you suppose while you do this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The treatment does nothing."
+            },
+            {
+              "id": "b",
+              "text": "The treatment works.",
+              "feedback": "Then a result would belong to its group. You could not deal it to the other one."
+            },
+            {
+              "id": "c",
+              "text": "The groups are of different sizes.",
+              "feedback": "The new groups are as large as the real ones."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When may you put a result into the other group?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the treatment does nothing, each result would be the same in the other group. So you may deal the cards again.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "deal-percent",
+          "type": "numeric",
+          "skills": ["math.data.study-design"],
+          "prompt": "An experiment has only four people, two in each group. There are 6 equally likely deals. The treated group has the two best results. What is the chance that luck alone does this, in percent? Round to a whole percent.",
+          "answer": 17,
+          "mistakes": [
+            {
+              "answer": 25,
+              "feedback": "There are 6 deals, not 4."
+            },
+            {
+              "answer": 33,
+              "feedback": "Only one deal puts the two best into the first group."
+            }
+          ],
+          "hints": [
+            {
+              "text": "How many of the 6 deals give this result?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 of 6 is about 17%. With four people, no result can show much.",
+          "difficulty": 2.8,
+          "unit": "%",
+          "tolerance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "many",
+      "type": "image",
+      "title": "More plants, more deals",
+      "image": {
+        "src": "media/deals-food.svg",
+        "alt": "Bars for the differences from −6 to 6 cm. They are highest near 0. Over 5 there are 12 deals, and over 6 there is 1."
+      },
+      "body": "Now there are 20 plants. Those with the food are 5 cm higher on average. Nobody can go through all deals of 20 cards, so a computer made 1,000 deals at random. This is a **simulation**. Each number tells how many deals gave this difference, rounded to whole centimeters.\n\nA difference of 5 cm or more came in only 12 + 1 = 13 of the 1,000 deals. So luck alone would seldom give it. The result is **significant**.",
+      "sources": ["im-shuffle"]
+    },
+    {
+      "id": "limit",
+      "type": "text",
+      "title": "Where is the border?",
+      "body": "How seldom is seldom enough? Many people say: at most 5 in 100 deals. This is a habit, and not a law. Significant does **not** mean large or important. It means: luck alone is a poor explanation."
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read the simulation",
+      "item": {
+        "id": "read-deals",
+        "type": "numeric",
+        "skills": ["math.data.study-design"],
+        "prompt": "Sixteen students take a test, eight of them with music. The group with music is 2 points better. The picture shows 1,000 deals of the same 16 results. In how many of them is the difference 2 points **or more**?",
+        "answer": 234,
+        "mistakes": [
+          {
+            "answer": 123,
+            "feedback": "That is only the bar for 2. Add the bars to its right."
+          },
+          {
+            "answer": 111,
+            "feedback": "“Or more” means that 2 counts, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Add the bar for 2 and all bars to its right.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "123 + 71 + 29 + 11 = 234 of 1,000 deals.",
+        "difficulty": 2.3,
+        "image": {
+          "src": "media/deals-music.svg",
+          "alt": "Bars for the differences from −6 to 6 points. From 2 on, they show 123, 71, 29, 11 and 0."
+        }
+      }
+    },
+    {
+      "id": "try-judge",
+      "type": "check",
+      "title": "Now decide",
+      "item": {
+        "id": "judge-deals",
+        "type": "choice",
+        "skills": ["math.data.study-design"],
+        "prompt": "In 234 of the 1,000 deals, luck alone gave 2 points or more. What do you say about the music?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The result is significant: the music helps.",
+            "feedback": "234 of 1,000 is more than one in five. Luck gives this often."
+          },
+          {
+            "id": "b",
+            "text": "The result is not significant: luck alone often gives such a difference."
+          },
+          {
+            "id": "c",
+            "text": "The result proves that music does nothing.",
+            "feedback": "It may still help a little. This test was too small to show it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare 234 of 1,000 with 5 in 100.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "23% is far more than 5%. So you can’t tell the music from luck. That does not prove that it does nothing.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own cards",
+      "body": "Take ten cards, and write the ages of ten people you know on them. Deal two groups of five again and again. How large is the difference of the means, just by luck?"
+    }
+  ]
+}

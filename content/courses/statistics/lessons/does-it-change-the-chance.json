@@ -5,7 +5,7 @@
   "summary": "Tell when two events are independent, and explain a surprising test.",
   "skills": ["math.data.conditional-probability"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -85,6 +85,42 @@
         "They are equal."
       ],
       "answer": "Yes, they are independent. Knowing that someone lives near a park does not change the chance of a pet."
+    },
+    {
+      "id": "try-everyday",
+      "type": "check",
+      "title": "In everyday words",
+      "item": {
+        "id": "everyday-reason",
+        "type": "choice",
+        "skills": ["math.data.conditional-probability"],
+        "prompt": "In a town, 20% of all drivers had an accident in the last five years. Of the drivers with a red car, 20% had one, too. (The numbers are made up.) Which sentence is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Red cars are dangerous, because 20% of their drivers had an accident.",
+            "feedback": "Compare it with all drivers."
+          },
+          {
+            "id": "b",
+            "text": "The color and accidents are independent: a red car does not change the chance."
+          },
+          {
+            "id": "c",
+            "text": "You can’t tell, because you do not know how many red cars there are.",
+            "feedback": "The two percents are enough."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does it change the chance when you know that the car is red?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "P(accident | red) = P(accident) = 0.2. Knowing the color tells you nothing about the chance of an accident.",
+        "difficulty": 2.3
+      }
     },
     {
       "id": "try-independent",
