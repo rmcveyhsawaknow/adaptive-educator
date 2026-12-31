@@ -5,7 +5,7 @@
   "summary": "Write a sequence that adds, in two ways.",
   "skills": ["math.functions.sequences"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 17,
   "place": {
     "bay": "desk"
   },
@@ -178,6 +178,124 @@
           "difficulty": 2.2
         }
       ]
+    },
+    {
+      "id": "try-what-inputs",
+      "type": "check",
+      "title": "What goes in?",
+      "item": {
+        "id": "seq-inputs",
+        "type": "choice",
+        "skills": ["math.functions.sequences"],
+        "prompt": "A sequence is a function. What are the inputs of 14, 17, 20, 23 …?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The numbers 14, 17, 20, 23 …",
+            "feedback": "Those are the outputs. Which place does each one have?"
+          },
+          {
+            "id": "b",
+            "text": "Only the number 3",
+            "feedback": "That is what each step adds."
+          },
+          {
+            "id": "c",
+            "text": "The places 1, 2, 3, 4 …"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "You ask for “the 4th number”. What do you put in?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You put in a place, a whole number from 1 on. Out comes the number that stands there: s(4) = 23.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "there-and-back",
+      "type": "example",
+      "title": "From one rule to the other",
+      "problem": "A sequence has the rule $a(n) = 50 - 4(n - 1)$. Write the step-by-step rule.",
+      "work": [
+        "Where does it start? Put in 1: $a(1) = 50 - 4 \\cdot 0 = 50$.",
+        "What does each step do? $n - 1$ grows by 1, so 4 more are taken away.",
+        "The other way around works too. Start and step go back into $a + d(n - 1)$."
+      ],
+      "answer": "a(1) = 50, and $a(n) = a(n - 1) - 4$ for n greater than 1."
+    },
+    {
+      "id": "try-write-steps",
+      "type": "check",
+      "title": "Write the step-by-step rule",
+      "item": {
+        "id": "pick-recursive",
+        "type": "multi",
+        "skills": ["math.functions.sequences"],
+        "prompt": "A sequence has the rule $b(n) = 8 + 6(n - 1)$. Build its step-by-step rule: pick the start **and** the step.",
+        "options": [
+          {
+            "id": "a",
+            "text": "b(1) = 6",
+            "feedback": "Put in 1 for n. What is left of $6(n - 1)$?"
+          },
+          {
+            "id": "b",
+            "text": "b(1) = 8"
+          },
+          {
+            "id": "c",
+            "text": "$b(n) = b(n - 1) + 8$",
+            "feedback": "8 is where it starts. What does each step add?"
+          },
+          {
+            "id": "d",
+            "text": "$b(n) = b(n - 1) + 6$"
+          }
+        ],
+        "answers": ["b", "d"],
+        "hints": [
+          {
+            "text": "Put in n = 1 and n = 2.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "b(1) = 8 and b(2) = 14. So it starts at 8, and each step adds 6.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "try-write-once",
+      "type": "check",
+      "title": "Write the all-at-once rule",
+      "item": {
+        "id": "fill-explicit",
+        "type": "numeric",
+        "skills": ["math.functions.sequences"],
+        "prompt": "A tank holds t(1) = 90 liters on day 1, and $t(n) = t(n - 1) - 7$. You write the rule $t(n) = 90 + d(n - 1)$. Which number is d?",
+        "answer": -7,
+        "mistakes": [
+          {
+            "answer": 7,
+            "feedback": "Each day there is less. What does that do to the sign?"
+          },
+          {
+            "answer": 83,
+            "feedback": "That is the water on day 2. What changes from one day to the next?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each step do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each day takes 7 liters away. So $t(n) = 90 - 7(n - 1)$, and d is −7.",
+        "difficulty": 1.7
+      }
     },
     {
       "id": "why",

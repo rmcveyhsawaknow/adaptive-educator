@@ -1,0 +1,502 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "move-the-tile",
+  "minutes": 14,
+  "title": "Move the tile yourself",
+  "summary": "Draw a slid and a flipped tile, and name two moves in a row.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.geometry.rigid-motions", "math.geometry.congruence"],
+  "difficulty": 2.0,
+  "goal": "You move three tiles. Press Check each time you have set something.\n\n1. **Slide.** On the graph “Slide”, dots show the corners (−6, 1), (−2, 1) and (−6, 4) of a tile. Slide it 7 to the right and 3 down. Set points A, B and C to the new places of the three corners, in this order. Then look closely at the graph.\n2. **Flip.** On the graph “Flip”, dots show the corners (1, 2), (6, 2) and (3, 5). Flip the tile across the x-axis. Set points A, B and C, and look closely again.\n3. **Two moves.** A tile with the corners (1, 1), (4, 1), (1, 3) has been moved twice. Now its corners are (−1, −2), (−1, 1), (−3, −2), in the same order. Bring the card with the first move to the chart “First move”, and the card with the second one to the chart “Second move”.\n4. **Same or not?** Bring the right card to the chart “Tiles 1 and 2”, and say if the two tiles are congruent. Tile 1 has the corners (0, 0), (5, 0), (0, 2). Tile 2 has (3, 3), (3, 8), (6, 3).",
+  "materials": [
+    {
+      "id": "slide",
+      "name": "Graph “Slide”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -8,
+        "x-to": 8,
+        "y-from": -8,
+        "y-to": 8,
+        "points": 3,
+        "join": 2,
+        "dot-1-x": -6,
+        "dot-1-y": 1,
+        "dot-2-x": -2,
+        "dot-2-y": 1,
+        "dot-3-x": -6,
+        "dot-3-y": 4,
+        "start-x1": -1,
+        "start-y1": 5,
+        "start-x2": 2,
+        "start-y2": 6,
+        "start-x3": 0,
+        "start-y3": 7
+      }
+    },
+    {
+      "id": "flip",
+      "name": "Graph “Flip”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -8,
+        "x-to": 8,
+        "y-from": -8,
+        "y-to": 8,
+        "points": 3,
+        "join": 2,
+        "dot-1-x": 1,
+        "dot-1-y": 2,
+        "dot-2-x": 6,
+        "dot-2-y": 2,
+        "dot-3-x": 3,
+        "dot-3-y": 5,
+        "start-x1": -6,
+        "start-y1": -1,
+        "start-x2": -2,
+        "start-y2": -3,
+        "start-x3": -5,
+        "start-y3": -4
+      }
+    },
+    {
+      "id": "first",
+      "name": "Chart “First move”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "second",
+      "name": "Chart “Second move”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "turn",
+      "name": "Card: a quarter turn against the clock around (0, 0)",
+      "equipment": "card"
+    },
+    {
+      "id": "down",
+      "name": "Card: 3 down",
+      "equipment": "card"
+    },
+    {
+      "id": "left",
+      "name": "Card: 2 to the left",
+      "equipment": "card"
+    },
+    {
+      "id": "mirror",
+      "name": "Card: a flip across the y-axis",
+      "equipment": "card"
+    },
+    {
+      "id": "pair",
+      "name": "Chart “Tiles 1 and 2”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "yes",
+      "name": "Card: congruent, moves can do it",
+      "equipment": "card"
+    },
+    {
+      "id": "no",
+      "name": "Card: not congruent, two lengths differ",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "slide-stage",
+      "title": "Slide it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "s-a-x",
+          "instruction": "Point A is the new place of (−6, 1). Set it across.",
+          "action": "set",
+          "target": "slide",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 1
+          },
+          "hint": "Each corner goes 7 to the right and 3 down.",
+          "feedback": "Add 7 to the first number, and take 3 away from the second one."
+        },
+        {
+          "id": "s-a-y",
+          "instruction": "Set point A up.",
+          "action": "set",
+          "target": "slide",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": -2
+          },
+          "hint": "Each corner goes 7 to the right and 3 down.",
+          "feedback": "Add 7 to the first number, and take 3 away from the second one."
+        },
+        {
+          "id": "s-b-x",
+          "instruction": "Point B is the new place of (−2, 1). Set it across.",
+          "action": "set",
+          "target": "slide",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 5
+          },
+          "hint": "Each corner goes 7 to the right and 3 down.",
+          "feedback": "Add 7 to the first number, and take 3 away from the second one."
+        },
+        {
+          "id": "s-b-y",
+          "instruction": "Set point B up.",
+          "action": "set",
+          "target": "slide",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": -2
+          },
+          "hint": "Each corner goes 7 to the right and 3 down.",
+          "feedback": "Add 7 to the first number, and take 3 away from the second one."
+        },
+        {
+          "id": "s-c-x",
+          "instruction": "Point C is the new place of (−6, 4). Set it across.",
+          "action": "set",
+          "target": "slide",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 1
+          },
+          "hint": "Each corner goes 7 to the right and 3 down.",
+          "feedback": "Add 7 to the first number, and take 3 away from the second one."
+        },
+        {
+          "id": "s-c-y",
+          "instruction": "Set point C up.",
+          "action": "set",
+          "target": "slide",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 1
+          },
+          "hint": "Each corner goes 7 to the right and 3 down.",
+          "feedback": "Add 7 to the first number, and take 3 away from the second one."
+        },
+        {
+          "id": "look-slide",
+          "instruction": "Look closely at the graph “Slide”.",
+          "action": "inspect",
+          "target": "slide",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when all three corners are at their places.",
+          "given": [
+            {
+              "target": "slide",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "slide",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": -2,
+                "max": -2
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "slide",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "slide",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": -2,
+                "max": -2
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "slide",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "slide",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            }
+          ],
+          "until": ["slide"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "flip-stage",
+      "title": "Flip it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "f-a-x",
+          "instruction": "Point A is the new place of (1, 2). Set it across.",
+          "action": "set",
+          "target": "flip",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 1
+          },
+          "hint": "How far is the corner from the x-axis? On which side is its partner?",
+          "feedback": "The x-axis is the mirror. A corner and its partner are equally far from it, on opposite sides."
+        },
+        {
+          "id": "f-a-y",
+          "instruction": "Set point A up.",
+          "action": "set",
+          "target": "flip",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": -2
+          },
+          "hint": "How far is the corner from the x-axis? On which side is its partner?",
+          "feedback": "The x-axis is the mirror. A corner and its partner are equally far from it, on opposite sides."
+        },
+        {
+          "id": "f-b-x",
+          "instruction": "Point B is the new place of (6, 2). Set it across.",
+          "action": "set",
+          "target": "flip",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 6
+          },
+          "hint": "How far is the corner from the x-axis? On which side is its partner?",
+          "feedback": "The x-axis is the mirror. A corner and its partner are equally far from it, on opposite sides."
+        },
+        {
+          "id": "f-b-y",
+          "instruction": "Set point B up.",
+          "action": "set",
+          "target": "flip",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": -2
+          },
+          "hint": "How far is the corner from the x-axis? On which side is its partner?",
+          "feedback": "The x-axis is the mirror. A corner and its partner are equally far from it, on opposite sides."
+        },
+        {
+          "id": "f-c-x",
+          "instruction": "Point C is the new place of (3, 5). Set it across.",
+          "action": "set",
+          "target": "flip",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 3
+          },
+          "hint": "How far is the corner from the x-axis? On which side is its partner?",
+          "feedback": "The x-axis is the mirror. A corner and its partner are equally far from it, on opposite sides."
+        },
+        {
+          "id": "f-c-y",
+          "instruction": "Set point C up.",
+          "action": "set",
+          "target": "flip",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": -5
+          },
+          "hint": "How far is the corner from the x-axis? On which side is its partner?",
+          "feedback": "The x-axis is the mirror. A corner and its partner are equally far from it, on opposite sides."
+        },
+        {
+          "id": "look-flip",
+          "instruction": "Look closely at the graph “Flip”.",
+          "action": "inspect",
+          "target": "flip",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when all three corners are at their places.",
+          "given": [
+            {
+              "target": "flip",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "flip",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": -2,
+                "max": -2
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "flip",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "flip",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": -2,
+                "max": -2
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "flip",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "flip",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": -5,
+                "max": -5
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            }
+          ],
+          "until": ["flip"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "two-stage",
+      "title": "Two moves in a row",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-first",
+          "instruction": "The corners (1, 1), (4, 1), (1, 3) have moved to (−1, −2), (−1, 1), (−3, −2). Bring the card with the first move to the chart “First move”.",
+          "action": "place",
+          "target": "turn",
+          "to": "first",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The level side has become an upright one. Which move does that?",
+          "feedback": "A flip across the y-axis or a slide leaves a level side level. Only the turn makes it upright."
+        },
+        {
+          "id": "put-second",
+          "instruction": "Bring the card with the second move to the chart “Second move”.",
+          "action": "place",
+          "target": "down",
+          "to": "second",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "After the turn, the corners are (−1, 1), (−1, 4), (−3, 1).",
+          "feedback": "Compare (−1, 1) with (−1, −2). How did it get there?"
+        }
+      ]
+    },
+    {
+      "id": "same-stage",
+      "title": "Same or not?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-same",
+          "instruction": "Tile 1 has the corners (0, 0), (5, 0), (0, 2). Tile 2 has (3, 3), (3, 8), (6, 3). Bring the right card to the chart “Tiles 1 and 2”.",
+          "action": "place",
+          "target": "no",
+          "to": "pair",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How long are the two sides at the right angle, in each tile?",
+          "feedback": "The legs are 5 and 2 in one tile, and 5 and 3 in the other one. Moves keep all lengths."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["im-g-1-12", "im-g-1-11"]
+}

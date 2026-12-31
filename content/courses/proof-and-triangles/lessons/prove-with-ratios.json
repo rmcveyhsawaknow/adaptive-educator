@@ -1,0 +1,246 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "prove-with-ratios",
+  "title": "Prove with ratios",
+  "summary": "Prove three theorems about triangles, step by step.",
+  "skills": ["math.geometry.similarity"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-altitude",
+        "type": "choice",
+        "skills": ["math.geometry.similarity"],
+        "prompt": "In a right triangle, you draw the altitude to the longest side. What do you get?",
+        "options": [
+          {
+            "id": "a",
+            "text": "two smaller triangles, both similar to the whole one"
+          },
+          {
+            "id": "b",
+            "text": "two triangles that are always congruent",
+            "feedback": "Only if both legs are equal."
+          },
+          {
+            "id": "c",
+            "text": "one more right angle, and nothing else",
+            "feedback": "Look at the angles of the small triangles."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which angles does each small triangle share with the whole one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each small triangle has a right angle and one more angle of the whole triangle. So it is similar, by AA.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Your turn to prove",
+      "body": "You have read three proofs with similar triangles. Reading is easier than doing. Now close the page in your mind, and build each chain yourself. First angles, then similar triangles, then ratios."
+    },
+    {
+      "id": "try-parallel",
+      "type": "check",
+      "title": "From parallel to ratio",
+      "item": {
+        "id": "split-proof",
+        "type": "order",
+        "skills": ["math.geometry.similarity"],
+        "prompt": "D lies on AB, and E lies on AC. DE is parallel to BC. Prove that $\\frac{DB}{AD} = \\frac{EC}{AE}$. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "The angles at D and B are equal, because DE and BC are parallel."
+          },
+          {
+            "id": "b",
+            "text": "The angle at A is in both triangles. So ADE and ABC are similar, by AA."
+          },
+          {
+            "id": "c",
+            "text": "So $\\frac{AB}{AD} = \\frac{AC}{AE}$."
+          },
+          {
+            "id": "d",
+            "text": "AB = AD + DB and AC = AE + EC. Take 1 away on both sides."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Parallel lines give you angles. What do angles give you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{AD + DB}{AD}$ is $1 + \\frac{DB}{AD}$. The same holds on the other side. So the two ratios are equal.",
+        "difficulty": 2
+      }
+    },
+    {
+      "id": "converse",
+      "type": "example",
+      "title": "The other way around",
+      "problem": "Now the ratios are given: $\\frac{DB}{AD} = \\frac{EC}{AE}$. Why is DE parallel to BC?",
+      "work": [
+        "Add 1 on both sides: $\\frac{AB}{AD} = \\frac{AC}{AE}$.",
+        "The angle at A lies between these sides, and both triangles have it. So they are similar, by SAS similarity.",
+        "So the angles at D and B are equal. They are corresponding angles."
+      ],
+      "answer": "Equal corresponding angles make parallel lines. So DE is parallel to BC. This is the converse, and it needed a proof of its own.",
+      "sources": ["im-split"]
+    },
+    {
+      "id": "try-converse",
+      "type": "check",
+      "title": "Find the reason",
+      "item": {
+        "id": "converse-reason",
+        "type": "choice",
+        "skills": ["math.geometry.similarity"],
+        "prompt": "You know only that $\\frac{AB}{AD} = \\frac{AC}{AE}$. Why may you say that ADE and ABC are similar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "by AA, because DE is parallel to BC",
+            "feedback": "That is what you want to prove. You can’t use it yet."
+          },
+          {
+            "id": "b",
+            "text": "by SSS similarity",
+            "feedback": "You know nothing about DE and BC."
+          },
+          {
+            "id": "c",
+            "text": "by SAS similarity, because both share the angle at A"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which two pairs of sides do you know? Which angle lies between them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two pairs of sides have one ratio, and the angle between them is the same angle A.",
+        "difficulty": 2.05
+      }
+    },
+    {
+      "id": "try-pythagoras",
+      "type": "check",
+      "title": "A famous one",
+      "item": {
+        "id": "altitude-proof",
+        "type": "order",
+        "skills": ["math.geometry.similarity"],
+        "prompt": "A right triangle has the legs a and b. The altitude cuts the longest side c into p, next to a, and q, next to b. Prove that $a^2 + b^2 = c^2$.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Both small triangles share an angle with the whole one and have a right angle. So all three are similar."
+          },
+          {
+            "id": "b",
+            "text": "Matching sides have one ratio: $\\frac{a}{p} = \\frac{c}{a}$ and $\\frac{b}{q} = \\frac{c}{b}$."
+          },
+          {
+            "id": "c",
+            "text": "Multiply: $a^2 = cp$ and $b^2 = cq$."
+          },
+          {
+            "id": "d",
+            "text": "Add: $a^2 + b^2 = c(p + q)$. And p + q is c."
+          }
+        ],
+        "hints": [
+          {
+            "text": "You need similar triangles before you may write equal ratios.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The last step puts the two pieces together again: c times c.",
+        "difficulty": 2.05
+      },
+      "others": [
+        {
+          "id": "which-pair",
+          "type": "choice",
+          "skills": ["math.geometry.similarity"],
+          "prompt": "In this proof, which triangle gives you $\\frac{b}{q} = \\frac{c}{b}$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the small one next to a",
+              "feedback": "It has the sides a and p."
+            },
+            {
+              "id": "b",
+              "text": "the small one next to b"
+            },
+            {
+              "id": "c",
+              "text": "none, because it is a definition",
+              "feedback": "It follows from similar triangles."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which small triangle has the sides b and q?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The small triangle next to b has b as its longest side, and q next to the shared angle.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "no-right-angle",
+          "type": "choice",
+          "skills": ["math.geometry.similarity"],
+          "prompt": "A triangle has no right angle. Which step of the proof fails first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The small triangles are no longer similar to the whole one."
+            },
+            {
+              "id": "b",
+              "text": "p + q is no longer c.",
+              "feedback": "The two pieces still make up the whole side."
+            },
+            {
+              "id": "c",
+              "text": "You can’t multiply the ratios.",
+              "feedback": "You could, if they were true."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What did the right angle at C give you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each small triangle has a right angle at the foot of the altitude. If the whole one has none, AA does not work.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Right in the middle”. Join the middles of the sides, and something surprising happens."
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   "summary": "Say why some sets of three facts fix a triangle, and others do not.",
   "skills": ["math.geometry.congruence"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 16,
   "place": {
     "bay": "desk"
   },
@@ -76,6 +76,79 @@
         "**SSS:** C must be as far from D as F is, and as far from E as F is. Two circles, around D and around E, cross only once on this side of DE. So C lands on F."
       ],
       "answer": "In both cases, moves carry one triangle onto the other."
+    },
+    {
+      "id": "try-sss",
+      "type": "check",
+      "title": "Why SSS works",
+      "item": {
+        "id": "sss-reason",
+        "type": "choice",
+        "skills": ["math.geometry.congruence"],
+        "prompt": "AB lies on DE, and C is on the same side as F. All three sides match. Why must C land on F?",
+        "options": [
+          {
+            "id": "a",
+            "text": "C and F both lie where two circles, around D and E, cross on this side."
+          },
+          {
+            "id": "b",
+            "text": "C and F both lie on a line through D.",
+            "feedback": "No angle is known yet that would fix this line."
+          },
+          {
+            "id": "c",
+            "text": "Three equal sides always lie on top of each other.",
+            "feedback": "That is what you want to show."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How far is C from D, and how far from E?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "C is as far from D as F is, and as far from E. The two circles cross only once on this side of DE.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-asa",
+      "type": "check",
+      "title": "Why ASA works",
+      "item": {
+        "id": "asa-proof",
+        "type": "order",
+        "skills": ["math.geometry.congruence"],
+        "prompt": "AB = DE, the angles at A and D are equal, and the angles at B and E are equal. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Move the triangle until AB lies on DE. Flip it if C is on the wrong side."
+          },
+          {
+            "id": "b",
+            "text": "The angles at A and D are equal. So AC lies along the line DF."
+          },
+          {
+            "id": "c",
+            "text": "The angles at B and E are equal. So BC lies along the line EF."
+          },
+          {
+            "id": "d",
+            "text": "These two lines cross in only one point. So C lies on F."
+          }
+        ],
+        "hints": [
+          {
+            "text": "You know only one side. What do the angles fix?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each angle fixes a direction. Two directions fix the crossing point, and that is the third corner.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "two-fit",

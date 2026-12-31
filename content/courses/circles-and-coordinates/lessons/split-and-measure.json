@@ -5,7 +5,7 @@
   "summary": "Find a point that splits a segment, and find lengths and areas on a grid.",
   "skills": ["math.geometry.coordinate-proof"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 16,
   "place": {
     "bay": "desk"
   },
@@ -82,6 +82,40 @@
       "body": "For the area of a tilted triangle, put a box around it: 4 × 5 = 20. Take away the three right triangles outside: 2, 6 and 2.5. What is left is **9.5**."
     },
     {
+      "id": "try-area",
+      "type": "check",
+      "title": "The area",
+      "item": {
+        "id": "tilted-triangle",
+        "type": "numeric",
+        "skills": ["math.geometry.coordinate-proof"],
+        "prompt": "What is the area of the triangle with the corners (0, 1), (6, 3) and (2, 7)?",
+        "answer": 16,
+        "mistakes": [
+          {
+            "answer": 36,
+            "feedback": "That is the box. Take the three pieces away."
+          },
+          {
+            "answer": 18,
+            "feedback": "Half of the box is not right here. Take the three pieces away."
+          },
+          {
+            "answer": 20,
+            "feedback": "That is what you take away."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Put a box around it, 6 wide and 6 high.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The box is 6 × 6 = 36. The pieces outside have the areas 6, 8 and 6. 36 − 20 = 16.",
+        "difficulty": 2.0
+      }
+    },
+    {
       "id": "rectangle",
       "type": "example",
       "title": "A tilted rectangle",
@@ -91,6 +125,40 @@
         "From (3, 4) to (−5, 10): $\\sqrt{64 + 36} = 10$."
       ],
       "answer": "5 × 10 = 50. The way around is 30."
+    },
+    {
+      "id": "try-around",
+      "type": "check",
+      "title": "The way around",
+      "item": {
+        "id": "kite-perimeter",
+        "type": "numeric",
+        "skills": ["math.geometry.coordinate-proof"],
+        "prompt": "A shape has the corners (0, 0), (4, 3), (8, 0) and (4, −3), in this order. How long is the way around it?",
+        "answer": 20,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "That is one side. There are four."
+          },
+          {
+            "answer": 28,
+            "feedback": "You added across and up. Use Pythagoras for each side."
+          },
+          {
+            "answer": 24,
+            "feedback": "That is its area."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How long is the side from (0, 0) to (4, 3)?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each side goes 4 across and 3 up or down. So each is 5 long, and 4 × 5 = 20.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "try-split",

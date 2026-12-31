@@ -5,7 +5,7 @@
   "summary": "Find the sum of a sequence that multiplies.",
   "skills": ["math.functions.undo-and-sum"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -49,10 +49,60 @@
       "body": "Take a shorter sum: S = 3 + 9 + 27 + 81. Multiply it by 3, and write it below:\n\n- S = 3 + 9 + 27 + 81\n\n- 3S = 9 + 27 + 81 + 243\n\nAlmost all numbers are in both lines. Take S away from 3S, and they are gone: 2S = 243 − 3, so S = 120."
     },
     {
+      "id": "letters",
+      "type": "example",
+      "title": "The same trick with letters",
+      "problem": "Find a formula for $S = a + ar + ar^2 + \\dots + ar^{n-1}$. These are n numbers.",
+      "work": [
+        "Multiply by r: $rS = ar + ar^2 + \\dots + ar^{n-1} + ar^n$.",
+        "Take S away from rS. All terms in the middle are in both, so they are gone: $rS - S = ar^n - a$.",
+        "Take out S on the left and a on the right: $S(r - 1) = a(r^n - 1)$.",
+        "Divide by r − 1. That works only if r is not 1."
+      ],
+      "answer": "$S = a \\cdot \\frac{r^n - 1}{r - 1}$",
+      "sources": ["im-a2-2-26"]
+    },
+    {
+      "id": "try-derive",
+      "type": "check",
+      "title": "Why does it work?",
+      "item": {
+        "id": "why-cancel",
+        "type": "choice",
+        "skills": ["math.functions.undo-and-sum"],
+        "prompt": "In the proof, you take S away from rS. Why is so little left?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because r is larger than 1",
+            "feedback": "It works for r = 0.5, too."
+          },
+          {
+            "id": "b",
+            "text": "Because all terms are equal",
+            "feedback": "Then r would be 1, and the proof would not work."
+          },
+          {
+            "id": "c",
+            "text": "Because every term of rS but the last one is also a term of S"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Write both sums below each other. What do they share?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Times r turns each term into the next one. So rS has the same terms as S, without the first a and with one more at the end, $ar^n$.",
+        "difficulty": 2.3
+      }
+    },
+    {
       "id": "formula",
       "type": "text",
       "title": "The formula",
-      "body": "It works for each sequence that multiplies by the same factor r. With the first number a and n numbers in all:\n\n$S = a \\cdot  \\frac{r^n - 1}{r - 1}$\n\nr must not be 1. Then all numbers are equal, and the sum is just n · a. This is the sum of a **finite geometric series**.",
+      "body": "So this holds for each sequence that multiplies by the same factor r, with the first number a and n numbers in all:\n\n$S = a \\cdot  \\frac{r^n - 1}{r - 1}$\n\nr must not be 1. Then all numbers are equal, and the sum is just n · a. This is the sum of a **finite geometric series**.",
       "sources": ["im-a2-2-26"]
     },
     {

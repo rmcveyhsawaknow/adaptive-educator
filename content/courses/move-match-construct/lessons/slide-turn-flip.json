@@ -5,7 +5,7 @@
   "summary": "Write moves as rules for points, and see which ones keep every length.",
   "skills": ["math.geometry.rigid-motions"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 14,
   "place": {
     "bay": "desk"
   },
@@ -87,6 +87,46 @@
       "type": "text",
       "title": "What stays, and what does not",
       "body": "Slides, turns and flips keep all lengths and all angles. They are called **rigid motions**. Other rules do not. $(x, y) → (2x, y)$ makes everything twice as wide and leaves the height. A circle becomes an ellipse."
+    },
+    {
+      "id": "try-keep",
+      "type": "check",
+      "title": "Which ones keep lengths?",
+      "item": {
+        "id": "keeps-lengths",
+        "type": "multi",
+        "skills": ["math.geometry.rigid-motions"],
+        "prompt": "Which rules keep all lengths and angles? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$(x, y) → (x + 6, y - 1)$"
+          },
+          {
+            "id": "b",
+            "text": "$(x, y) → (3x, 3y)$",
+            "feedback": "Angles stay, but lengths get 3 times as long."
+          },
+          {
+            "id": "c",
+            "text": "$(x, y) → (-y, x)$"
+          },
+          {
+            "id": "d",
+            "text": "$(x, y) → (x, y + x)$",
+            "feedback": "(0, 0) stays, and (1, 0) goes to (1, 1). That is farther."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Test (0, 0) and (1, 0). How far apart are they before and after?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first is a slide, and the third a quarter turn. The other two change the distance between (0, 0) and (1, 0).",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "try-move",
@@ -200,7 +240,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, you do several moves in a row, and find moves that change nothing."
+      "body": "Next, you find out what a move is without any numbers."
     }
   ]
 }

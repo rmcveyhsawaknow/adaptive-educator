@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "wherever-you-start",
+  "title": "Wherever you start",
+  "summary": "Show why lines have equal differences and powers have equal factors.",
+  "skills": ["math.functions.exponential"],
+  "modalities": ["read", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tests",
+        "type": "choice",
+        "skills": ["math.functions.exponential"],
+        "prompt": "The values of a function for x = 0, 1, 2, 3 are 6, 18, 54, 162. What is equal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the differences",
+            "feedback": "12, 36 and 108 are not equal."
+          },
+          {
+            "id": "b",
+            "text": "the quotients, always 3"
+          },
+          {
+            "id": "c",
+            "text": "neither of the two",
+            "feedback": "Divide each value by the one before."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Subtract neighbors, then divide neighbors.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "18 ÷ 6, 54 ÷ 18 and 162 ÷ 54 are all 3. So it is exponential.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A table is not a proof",
+      "body": "A table shows four steps. All four are equal. But what about step 1,000? What about a step from 2.7 to 3.7? You can’t test every step. You need a reason that holds for all of them at once."
+    },
+    {
+      "id": "line-letters",
+      "type": "example",
+      "title": "A letter for every start",
+      "problem": "Show that $f(x) = 30 + 4x$ has the same difference over **every** step of 5.",
+      "work": [
+        "Start anywhere, at x. The step ends at $x + 5$.",
+        "$f(x + 5) = 30 + 4(x + 5) = 30 + 4x + 20$",
+        "Subtract $f(x) = 30 + 4x$. The 30 and the 4x drop out, and 20 is left."
+      ],
+      "answer": "The difference is 20. There is no x in it, so it is 20 wherever you start.",
+      "sources": ["im-a1"]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Now you",
+      "item": {
+        "id": "line-proof",
+        "type": "order",
+        "skills": ["math.functions.exponential"],
+        "prompt": "Put the steps in order. They show that $p(x) = 9 + 2x$ has the same difference over every step of 3.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Start at any x. The step ends at $x + 3$."
+          },
+          {
+            "id": "b",
+            "text": "$p(x + 3) = 9 + 2(x + 3) = 9 + 2x + 6$"
+          },
+          {
+            "id": "c",
+            "text": "Take away $p(x) = 9 + 2x$. What is left is 6."
+          },
+          {
+            "id": "d",
+            "text": "There is no x in 6. So the difference is the same for every start."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you need before you can subtract?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First name the two ends of the step. Work out the second value, then subtract. That x is gone is the point of the proof.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "power-letters",
+      "type": "example",
+      "title": "The same for a power",
+      "problem": "Show that $g(x) = 7 \\times 1.2^x$ has the same quotient over **every** step of 5.",
+      "work": [
+        "$g(x + 5) = 7 \\times 1.2^{x + 5}$",
+        "Add in the exponent means multiply: $7 \\times 1.2^x \\times 1.2^5$",
+        "Divide by $g(x) = 7 \\times 1.2^x$. It stands above and below, so it drops out."
+      ],
+      "answer": "The quotient is $1.2^5$, or about 2.49. There is no x in it, so it is the same wherever you start.",
+      "sources": ["im-a1"]
+    },
+    {
+      "id": "try-power",
+      "type": "check",
+      "title": "Find the reason",
+      "item": {
+        "id": "power-reason",
+        "type": "choice",
+        "skills": ["math.functions.exponential"],
+        "prompt": "Why does $q(x) = 50 \\times 0.8^x$ have the same quotient over every step of 2?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because every step takes 20 percent of 50 away",
+            "feedback": "That is true for the first step only. Later, there is less to take from."
+          },
+          {
+            "id": "b",
+            "text": "Because 50 is the starting value",
+            "feedback": "The 50 drops out when you divide."
+          },
+          {
+            "id": "c",
+            "text": "Because $q(x + 2) = q(x) \\times 0.8^2$ for every x"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Write $0.8^{x + 2}$ as a product.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$50 \\times 0.8^{x + 2} = 50 \\times 0.8^x \\times 0.8^2$. So the quotient is 0.64 for every x.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "line-reason",
+          "type": "choice",
+          "skills": ["math.functions.exponential"],
+          "prompt": "Over every step of 1, $r(x) = 12 + 5x$ grows by the same amount. Which part of the rule tells you how much?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the 5"
+            },
+            {
+              "id": "b",
+              "text": "the 12",
+              "feedback": "That is where it starts."
+            },
+            {
+              "id": "c",
+              "text": "the x",
+              "feedback": "The x is where you are. The amount does not depend on it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is added when x grows by 1?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$12 + 5(x + 1)$ is 5 more than $12 + 5x$.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "step-quotient",
+          "type": "numeric",
+          "skills": ["math.functions.exponential"],
+          "prompt": "By which number does $s(x) = 10 \\times 3^x$ get multiplied when x grows by 4?",
+          "answer": 81,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "Four factors of 3 are multiplied, not added."
+            },
+            {
+              "answer": 810,
+              "feedback": "That is s(4). Divide it by s(0)."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Write $3^{x + 4}$ as a product.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$3^{x + 4} = 3^x \\times 3^4$, and $3^4 = 81$.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Someone says: “$x^2$ also has equal differences. From 0 to 1 it grows by 1, and from −1 to 0 by −1.” Use a letter to check.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Write $(x + 1)^2 - x^2$.", "Multiply out: $x^2 + 2x + 1 - x^2 = 2x + 1$."],
+      "answer": "The difference is $2x + 1$. The x is still there, so the difference depends on where you start. The function is neither linear nor exponential."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Roots are exponents”. What happens after *half* a step?"
+    }
+  ]
+}

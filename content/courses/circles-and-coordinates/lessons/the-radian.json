@@ -5,7 +5,7 @@
   "summary": "Say what a radian is, and use it for arcs and slices.",
   "skills": ["math.geometry.arcs-sectors"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -64,6 +64,42 @@
       "body": "All circles are similar. So for one angle, the arc and the radius grow by the same factor. Their quotient stays the same:\n\n**θ = arc ÷ radius**\n\nThis number **is** the angle in radians. The whole way around is $2\\pi r$. So a full turn is 2π radians, and half a turn is π."
     },
     {
+      "id": "try-why-ratio",
+      "type": "check",
+      "title": "Why it works",
+      "item": {
+        "id": "ratio-reason",
+        "type": "choice",
+        "skills": ["math.geometry.arcs-sectors"],
+        "prompt": "For one angle, why is arc ÷ radius the same number in every circle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because all arcs of this angle are equally long",
+            "feedback": "They get longer with the radius."
+          },
+          {
+            "id": "b",
+            "text": "Because a dilation multiplies the arc and the radius by the same factor"
+          },
+          {
+            "id": "c",
+            "text": "Because the radius is always 1",
+            "feedback": "The radius can be any length."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "All circles are similar. What happens to both lengths?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the radius is k times as long, so is the arc. In the quotient, k drops out.",
+        "difficulty": 2.0
+      }
+    },
+    {
       "id": "convert",
       "type": "example",
       "title": "From one to the other",
@@ -81,6 +117,43 @@
       "problem": "A wheel has a radius of 0.35 meters. It turns by 4 radians. How far does it roll?",
       "work": ["The arc is 4 radii long: $4 \\times  0.35$."],
       "answer": "1.4 meters. In radians, the formulas are short: arc = $r\\theta $, and the area of a sector is $\\frac{1}{2}r^2\\theta $."
+    },
+    {
+      "id": "try-area",
+      "type": "check",
+      "title": "Build the formula",
+      "item": {
+        "id": "sector-steps",
+        "type": "order",
+        "skills": ["math.geometry.arcs-sectors"],
+        "prompt": "Put the steps in order. They lead to the area of a sector with the angle θ, in radians.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "A full turn is 2π. So the sector is $\\frac{\\theta}{2\\pi}$ of the circle."
+          },
+          {
+            "id": "b",
+            "text": "The whole circle has the area $\\pi r^2$."
+          },
+          {
+            "id": "c",
+            "text": "So the sector has the area $\\frac{\\theta}{2\\pi} \\cdot \\pi r^2$."
+          },
+          {
+            "id": "d",
+            "text": "The π drops out: $\\frac{1}{2}r^2\\theta$."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First ask which part of the circle it is.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A part of the circle times the area of the whole circle. π stands at the top and at the bottom.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "try-radian",

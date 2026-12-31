@@ -5,7 +5,7 @@
   "summary": "Find the circle through three points, and use the rule for four.",
   "skills": ["math.geometry.circle-angles"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -60,6 +60,50 @@
       "sources": ["im-g-7-5", "im-g-7-7"]
     },
     {
+      "id": "how-wide",
+      "type": "text",
+      "title": "How wide to open the compass",
+      "body": "You have the center. **Around** the triangle, open the compass from the center to a corner. **Inside**, you need the shortest way from the center to a side. So draw a line from the center that meets a side at a right angle. Open the compass to the point where they meet.",
+      "sources": ["im-g-7-6"]
+    },
+    {
+      "id": "try-inside",
+      "type": "check",
+      "title": "The circle inside",
+      "item": {
+        "id": "incircle-steps",
+        "type": "order",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "You construct the circle inside a triangle. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Halve two angles of the triangle."
+          },
+          {
+            "id": "b",
+            "text": "Mark the point where the two lines cross."
+          },
+          {
+            "id": "c",
+            "text": "From this point, draw a line that meets one side at a right angle."
+          },
+          {
+            "id": "d",
+            "text": "Open the compass to that side, and draw the circle."
+          }
+        ],
+        "hints": [
+          {
+            "text": "You need the center first. Then you need the radius.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The center is equally far from all three sides. The line at a right angle gives this distance.",
+        "difficulty": 2.0
+      }
+    },
+    {
       "id": "plate",
       "type": "example",
       "title": "Back to the plate",
@@ -82,6 +126,42 @@
         "Both parts together are 360°. The angles are half of them."
       ],
       "answer": "The angles at A and C add up to **180°**. So do those at B and D."
+    },
+    {
+      "id": "try-opposite",
+      "type": "check",
+      "title": "Find the reason",
+      "item": {
+        "id": "opposite-reason",
+        "type": "choice",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "A, B, C and D lie on one circle, in this order. Why do the angles at A and C add up to 180°?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because opposite angles are equal",
+            "feedback": "70° and 110° are not equal."
+          },
+          {
+            "id": "b",
+            "text": "Because AC is always a diameter",
+            "feedback": "It is only in special cases."
+          },
+          {
+            "id": "c",
+            "text": "Because the two parts that they see make up the whole circle"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which part of the circle does the angle at A see? And the one at C?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Together they see 360°. Each inscribed angle is half of its part, so both make 180°.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "try-around",
