@@ -1,5 +1,6 @@
 // The ledger of every state standard: what the courses reach of it, and why it is not covered in full.
 //   npm run standards:gaps              writes docs/quality/state-alignment/gaps/ and gaps.md
+//   npm run standards:gaps -- --why "…" the same, with the reason for a count that dropped
 //   npm run standards:gaps -- de        prints the open standards of Delaware
 //   npm run standards:gaps -- de math 4 prints one subject, or one subject and grade
 // The meaning of each status is in docs/quality/state-alignment.md.
@@ -35,6 +36,7 @@ const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
 export const STATUSES = {
   full: 'Covered in the app alone',
   'full-helper': 'Covered with a task that a helper checks',
+  waiting: 'Was covered. The course was changed and waits for a new evaluation',
   deepen: 'A course covers a part of it. Deepen the course',
   'state-adds': 'The course is complete, but this state asks for more',
   both: 'The course covers a part, and this state asks for more',
@@ -54,6 +56,8 @@ export interface Row {
   shared: string[]
   /** The state asks for more than these. In our own words once somebody has read it. */
   adds?: true | string
+  /** Courses that covered it before they were changed. */
+  waiting?: string[]
   /** The reason why it left the count. */
   reason?: string
 }
@@ -101,10 +105,12 @@ export function ledgerOf(
   read: readonly ReadLinks[] = [],
   out: Out = {},
   readings: Readings = {},
+  changed: ReachedBy = new Map(),
 ): Ledger {
   return Object.fromEntries(
     (Object.entries(crosswalk.subjects) as [Subject, SubjectLinks][]).map(([subject, links]) => {
       const ways = waysOf(crosswalk.id, subject, links, read, readings, reached)
+      const waysBefore = waysOf(crosswalk.id, subject, links, read, readings, changed)
       const readHere = readings[crosswalk.id]?.subjects[subject] ?? {}
       const reasons = out[crosswalk.id]?.[subject] ?? {}
       const groups = groupsOf(links, readHere)
@@ -115,6 +121,19 @@ export function ledgerOf(
             const reason = Object.hasOwn(reasons, code) ? reasons[code] : undefined
             if (reason) return { code, status: 'out', shared: [], reason }
             const row = rowOf(code, ways.get(code) ?? [], reached, repeated.includes(code))
+            if (row.status === 'full' || row.status === 'full-helper') return row
+            const before = rowOf(code, waysBefore.get(code) ?? [], changed, repeated.includes(code))
+            if (before.status === 'full' || before.status === 'full-helper') {
+              const waiting = before.shared.flatMap((key) =>
+                [...(changed.get(key)?.courses ?? [])].filter((id) => !reached.get(key)?.courses.has(id)),
+              )
+              return {
+                code,
+                status: 'waiting',
+                shared: before.shared,
+                waiting: [...new Set(waiting)].sort(),
+              }
+            }
             const reading = Object.hasOwn(readHere, code) ? readHere[code]! : ({} as Reading)
             if ('only' in reading && row.status === 'unlinked')
               return { ...row, status: 'state-only', adds: reading.only }
@@ -133,6 +152,8 @@ export const countOf = (groups: readonly LedgerGroup[]): Counts => {
   return Object.fromEntries(ORDER.flatMap((status) => (counts[status] ? [[status, counts[status]]] : [])))
 }
 
+export const covered = ({ full = 0, 'full-helper': helper = 0 }: Counts) => full + helper
+
 const crosswalkOf = (state: StateCode): Crosswalk => json(join(FOLDER, `crosswalk/${state}.json`))
 export const outOfCount = (): Out => {
   const path = join(FOLDER, 'out.json')
@@ -143,18 +164,24 @@ export const STATE_CODES = Object.keys(STATES) as StateCode[]
 /** The ledger of every state with the published courses of today. */
 export function allLedgers(): { reached: ReachedBy; ledgers: Map<StateCode, Ledger> } {
   const reached = reachedBy(evaluatedCourses())
+  // One course may be changed and the next one not, so what was covered before takes both together.
+  const changed = reachedBy([...evaluatedCourses(), ...evaluatedCourses(false, true)])
   const read = readLinks()
   const readings = stateReadings()
   const out = outOfCount()
   const ledgers = new Map(
-    STATE_CODES.map((state) => [state, ledgerOf(crosswalkOf(state), reached, read, out, readings)]),
+    STATE_CODES.map((state) => [
+      state,
+      ledgerOf(crosswalkOf(state), reached, read, out, readings, changed),
+    ]),
   )
   return { reached, ledgers }
 }
 
 /** `4.NF.A.1` or `4.NF.A.1 + 4.NF.A.2 + more`, where "more" is what the state adds. */
-export const wordsOf = ({ shared, adds, reason }: Row, main?: string): string =>
+export const wordsOf = ({ shared, adds, waiting, reason }: Row, main?: string): string =>
   reason ??
+  (waiting && `waits for ${waiting.join(', ')}`) ??
   [
     ...shared.map((key) => (main && key.startsWith(`${main} `) ? key.slice(main.length + 1) : key)),
     ...(adds ? [adds === true ? 'more' : `more: ${adds}`] : []),
@@ -250,7 +277,6 @@ export function summaryOf(ledgers: ReadonlyMap<StateCode, Ledger>, work: readonl
     const counts = countOf(Object.values(ledger).flat())
     return { state, counts, total: totalOf(counts) }
   })
-  const covered = ({ full = 0, 'full-helper': helper = 0 }: Counts) => full + helper
   return `# What is left to 100 percent
 
 Every standard of every state in math, English, science and social studies has one status here. \`npm run standards:gaps\` writes this page and [the list of each state](gaps/) from the evaluations and the links, so do not edit them. What each status means, and what counts, is in [the guide](../state-alignment.md#what-counts-toward-100-percent). The count is our own. No state has approved it.
@@ -347,6 +373,60 @@ export function listOf(ledger: Ledger, reached: ReachedBy, subject?: string, gra
     ])
 }
 
+const HISTORY = join(FOLDER, 'history.json')
+/** The counts of one day. `why` explains every state that covers less than in the line before. */
+export interface HistoryLine {
+  date: string
+  why?: string
+  states: Partial<Record<StateCode, Counts>>
+}
+export const readHistory = (): HistoryLine[] => (existsSync(HISTORY) ? json(HISTORY) : [])
+export const lineOf = (ledgers: ReadonlyMap<StateCode, Ledger>, date: string): HistoryLine => ({
+  date,
+  states: Object.fromEntries(
+    [...ledgers].map(([state, ledger]) => [state, countOf(Object.values(ledger).flat())]),
+  ),
+})
+const waitingIn = (ledgers: ReadonlyMap<StateCode, Ledger>): string[] => {
+  const rows = [...ledgers.values()].flatMap((ledger) => Object.values(ledger).flatMap((g) => g))
+  return [...new Set(rows.flatMap((group) => group.rows.flatMap(({ waiting }) => waiting ?? [])))].sort()
+}
+
+/** States that cover fewer standards in the second line than in the first. */
+export const dropsBetween = (before: HistoryLine, now: HistoryLine): StateCode[] =>
+  STATE_CODES.filter((state) => covered(now.states[state] ?? {}) < covered(before.states[state] ?? {}))
+
+/**
+ * The history with the line of today. A drop needs a reason. When all of it comes from courses that were changed and
+ * wait for a new evaluation, the script knows the reason itself. Otherwise somebody has to give it.
+ */
+export function nextHistory(
+  lines: readonly HistoryLine[],
+  now: HistoryLine,
+  waiting: readonly string[] = [],
+  why?: string,
+): HistoryLine[] {
+  const last = lines.at(-1)
+  if (!last) return [now]
+  const drops = dropsBetween(last, now)
+  if (drops.length > 0) {
+    const onlyWaiting = drops.every(
+      (state) =>
+        covered(now.states[state]!) + (now.states[state]!.waiting ?? 0) >= covered(last.states[state]!),
+    )
+    const reason = why ?? (onlyWaiting && `Changed and waiting for a new evaluation: ${waiting.join(', ')}`)
+    if (!reason)
+      throw new Error(
+        `These states cover less than on ${last.date}: ${drops.join(', ')}. If that is right, say why: npm run standards:gaps -- --why "…"`,
+      )
+    return [...lines, { ...now, why: reason }]
+  }
+  const same = JSON.stringify(last.states) === JSON.stringify(now.states)
+  if (same) return [...lines]
+  // Several steps up on one day are one line. A line with a reason stays as it is.
+  return last.date === now.date && !last.why ? [...lines.slice(0, -1), now] : [...lines, now]
+}
+
 const pretty = (value: unknown) => format(JSON.stringify(value), { parser: 'json', printWidth: 108 })
 
 /** Every file of the ledger, by its path in docs/quality/state-alignment. */
@@ -361,19 +441,23 @@ export async function ledgerFiles(): Promise<Map<string, string>> {
   return files
 }
 
-export async function writeLedger(): Promise<number> {
+export async function writeLedger(why?: string): Promise<number> {
   mkdirSync(GAPS, { recursive: true })
   const files = await ledgerFiles()
   for (const [path, text] of files) writeFileSync(join(FOLDER, path), text)
+  const { ledgers } = allLedgers()
+  const day = new Date().toISOString().slice(0, 10)
+  const lines = nextHistory(readHistory(), lineOf(ledgers, day), waitingIn(ledgers), why)
+  writeFileSync(HISTORY, await pretty(lines))
   return STATE_CODES.length
 }
 
 if (import.meta.main) {
   const [state, subject, grade] = process.argv.slice(2)
-  if (state) {
+  if (state && state !== '--why') {
     if (!STATE_CODES.includes(state as StateCode)) throw new Error(`"${state}" is not a state, such as tx`)
     const { reached, ledgers } = allLedgers()
     const asked = grade === undefined ? undefined : grade === 'K' ? 0 : Number(grade)
     console.log(listOf(ledgers.get(state as StateCode)!, reached, subject, asked).join('\n'))
-  } else console.log(`Wrote the ledger of ${await writeLedger()} states.`)
+  } else console.log(`Wrote the ledger of ${await writeLedger(state && subject)} states.`)
 }

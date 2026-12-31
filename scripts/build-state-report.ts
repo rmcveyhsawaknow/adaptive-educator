@@ -20,7 +20,7 @@ import { STATE_SUBJECTS, STATES, type StateCode, type StateSubject } from '../sr
 import type { StateFacts } from '../src/schema/states.ts'
 import { MAIN_SUBJECTS, middle, sum, within } from './alignment.ts'
 import { coverageFor, evaluatedCourses, readLinks, stateReadings } from './build-coverage.ts'
-import { writeLedger } from './standards-gaps.ts'
+import { covered, readHistory, writeLedger, type HistoryLine } from './standards-gaps.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const FOLDER = join(ROOT, 'docs/quality/state-alignment')
@@ -295,7 +295,11 @@ ${diplomas}
 }
 
 /** The summary for all states. */
-export function summary(report: Report, facts: readonly StateFacts[]): string {
+export function summary(
+  report: Report,
+  facts: readonly StateFacts[],
+  history: readonly HistoryLine[] = [],
+): string {
   const count = (test: (state: StateFacts) => boolean) => facts.filter(test).length
   const has = (state: StateFacts, relation: string, subject: StateSubject) => {
     const known = state.standards[subject]
@@ -388,6 +392,30 @@ ${table(['State', ...main.map((subject) => AREA_NAMES[subject])], rows('all'))}
 
 ${table(['State', ...main.map((subject) => AREA_NAMES[subject])], rows('today'))}
 
+## The way so far
+
+Standards covered in full, of all standards in math, English, science and social studies. A line stands here for each day on which a count changed. When a state covers less than before, the line says why.
+
+${table(
+  ['Day', 'All states', 'State in the middle', 'Lowest', 'Highest', 'Why less'],
+  history.map(({ date, why, states }) => {
+    const all = Object.values(states).map((counts) => ({
+      full: covered(counts),
+      total: Object.values(counts).reduce((sum, count) => sum + count, 0),
+    }))
+    const shares = all.map(({ full, total }) => (100 * full) / total).sort((a, b) => a - b)
+    const percent = (value: number | undefined) => `${(value ?? 0).toFixed(1)}%`
+    return [
+      date,
+      all.reduce((sum, { full }) => sum + full, 0).toLocaleString('en-US'),
+      percent(shares[Math.floor(shares.length / 2)]),
+      percent(shares[0]),
+      percent(shares.at(-1)),
+      cell(why ?? ''),
+    ]
+  }),
+)}
+
 ## How it was done
 
 1. The facts about each state were read on the state's own pages between ${days[0]} and ${days.at(-1)}. Every fact in [the state files](../../../content/standards/states/) has its source and date.
@@ -412,7 +440,7 @@ export async function pages(report: Report): Promise<Map<string, string>> {
   const facts = (Object.keys(STATES) as StateCode[]).map(
     (state) => json(join(ROOT, `content/standards/states/${state}.json`)) as StateFacts,
   )
-  const all = new Map([['report.md', await text(summary(report, facts))]])
+  const all = new Map([['report.md', await text(summary(report, facts, readHistory()))]])
   for (const state of facts) all.set(`states/${state.id}.md`, await text(statePage(state, report)))
   return all
 }
@@ -424,9 +452,10 @@ if (import.meta.main) {
     await format(JSON.stringify(report), { parser: 'json', printWidth: 108 }),
   )
   mkdirSync(join(FOLDER, 'states'), { recursive: true })
+  await writeLedger()
+  // The report shows the history, which the ledger writes.
   const all = await pages(report)
   for (const [path, markdown] of all) writeFileSync(join(FOLDER, path), markdown)
-  await writeLedger()
   console.log(
     `${report.evaluated} evaluated courses, ${report.published} of them published, ${all.size} pages.`,
   )

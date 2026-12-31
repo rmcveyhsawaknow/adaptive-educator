@@ -3,12 +3,16 @@ import { join } from 'node:path'
 import { describe, expect, test } from 'vitest'
 import {
   outOfCount,
+  readHistory,
   countOf,
+  dropsBetween,
   ledgerOf,
   listOf,
+  nextHistory,
   rowOf,
   STATE_CODES,
   workOf,
+  type HistoryLine,
 } from '../scripts/standards-gaps.ts'
 import { reachedBy, type Evaluated, type ReadLinks, type Way } from '../scripts/state-links.ts'
 import type { Crosswalk } from '../scripts/build-crosswalk.ts'
@@ -144,7 +148,10 @@ test.each(STATE_CODES)('the files of %s add up, and say the same as the page', (
       entries.reduce((all, entry) => all + (entry[list]?.length ?? 0), 0)
     const { full = 0, 'full-helper': helper = 0, deepen = 0, both = 0, repeated = 0 } = counts
     expect([full, helper], where).toEqual([sum('covered'), sum('helper')])
-    expect(deepen + (counts['state-adds'] ?? 0) + both + repeated, where).toBe(sum('part'))
+    const part = deepen + (counts['state-adds'] ?? 0) + both + repeated
+    // A standard that waits for a new evaluation may still be covered in part, or not at all.
+    expect(sum('part'), where).toBeGreaterThanOrEqual(part)
+    expect(sum('part'), where).toBeLessThanOrEqual(part + (counts.waiting ?? 0))
   }
 })
 
@@ -160,4 +167,61 @@ test('a standard leaves the count only with a reason, and only when the state ha
         expect(reason.trim().length, `${state} ${code}`).toBeGreaterThan(10)
       }
     }
+})
+
+describe('the history', () => {
+  const line = (date: string, full: number, waiting = 0): HistoryLine => ({
+    date,
+    states: { tx: { full, ...(waiting && { waiting }), unlinked: 10 } },
+  })
+  const start = [line('2026-12-30', 5)]
+
+  test('gets a line for a day on which a count changed', () => {
+    expect(nextHistory([], line('2026-12-30', 5))).toHaveLength(1)
+    expect(nextHistory(start, line('2026-12-31', 5))).toHaveLength(1)
+    const next = nextHistory(start, line('2026-12-31', 6))
+    expect(next).toHaveLength(2)
+    expect(nextHistory(next, line('2026-12-31', 7)).map(({ states }) => states.tx!.full)).toEqual([5, 7])
+  })
+
+  test('refuses a drop that nobody explains', () => {
+    expect(() => nextHistory(start, line('2026-12-31', 4))).toThrow(/tx.*--why/)
+    expect(nextHistory(start, line('2026-12-31', 4), [], 'A link was wrong').at(-1)!.why).toBe(
+      'A link was wrong',
+    )
+  })
+
+  test('names the changed courses by itself, when they are the whole reason', () => {
+    expect(nextHistory(start, line('2026-12-31', 3, 2), ['x']).at(-1)!.why).toContain('x')
+    expect(() => nextHistory(start, line('2026-12-31', 2, 2), ['x'])).toThrow()
+  })
+
+  test('ends with the ledger as it is now, and explains every drop', () => {
+    const lines = readHistory()
+    lines.slice(1).forEach((now, i) => {
+      if (dropsBetween(lines[i]!, now).length > 0) expect(now.why?.length, now.date).toBeGreaterThan(10)
+    })
+    for (const state of STATE_CODES) {
+      const { subjects }: File = read(join(FOLDER, `gaps/${state}.json`))
+      const sums: Record<string, number> = {}
+      for (const { counts } of Object.values(subjects))
+        for (const [status, count] of Object.entries(counts)) sums[status] = (sums[status] ?? 0) + count
+      expect(lines.at(-1)!.states[state], `${state}: ${AGAIN}`).toEqual(sums)
+    }
+  })
+})
+
+test('a standard whose course was changed waits for its evaluation', () => {
+  const changed = reachedBy([
+    ...evaluated,
+    { course: 'y', date: '2026-12-30', coverage: [{ framework: 'm', code: 'PART', coverage: 'full' }] },
+  ])
+  const rows = ledgerOf(crosswalk, reached, [], {}, {}, changed).math!.flatMap(({ rows }) => rows)
+  expect(rows.find(({ code }) => code === '1.b')).toEqual({
+    code: '1.b',
+    status: 'waiting',
+    shared: ['m PART'],
+    waiting: ['y'],
+  })
+  expect(rows.find(({ code }) => code === '1.a')!.status).toBe('full')
 })

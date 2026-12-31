@@ -112,15 +112,18 @@ export function coverageOfState(
 
 const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
 
-/** Evaluations that still fit their course. Results of the trial used a draft of the guide and do not count. */
-export function evaluatedCourses(all = false): Evaluated[] {
+/**
+ * Evaluations that still fit their course. Results of the trial used a draft of the guide and do not count. With
+ * `changed`, those of courses that were changed afterwards and wait for a new evaluation.
+ */
+export function evaluatedCourses(all = false, changed = false): Evaluated[] {
   const folder = join(FOLDER, 'courses')
   return readdirSync(folder)
     .map((file) => json(join(folder, file)))
     .filter(({ guide, course, fingerprint: seen }) => {
       if (guide === 'trial') return false
       const { status } = json(join(ROOT, 'content/courses', course, 'course.json'))
-      return (all || status === 'published') && fingerprint(courseFiles(course)) === seen
+      return (all || status === 'published') && (fingerprint(courseFiles(course)) === seen) !== changed
     })
     .map(({ course, coverage, alsoTeaches, reviewers }) => ({
       course,

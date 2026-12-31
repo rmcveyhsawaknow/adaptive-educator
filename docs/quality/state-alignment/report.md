@@ -148,6 +148,14 @@ The first number counts codes that are fully covered, the second counts codes th
 | [Wisconsin](states/wi.md)            | 139 + 221 of 384  | 75 + 296 of 668   | 0 + 109 of 493   | 16 + 159 of 254  |
 | [Wyoming](states/wy.md)              | 83 + 193 of 358   | 250 + 403 of 987  | 29 + 57 of 87    | 2 + 78 of 125    |
 
+## The way so far
+
+Standards covered in full, of all standards in math, English, science and social studies. A line stands here for each day on which a count changed. When a state covers less than before, the line says why.
+
+| Day        | All states | State in the middle | Lowest | Highest | Why less |
+| ---------- | ---------- | ------------------- | ------ | ------- | -------- |
+| 2026-12-31 | 20,577     | 19.3%               | 2.7%   | 34.4%   |          |
+
 ## How it was done
 
 1. The facts about each state were read on the state's own pages between 2026-12-27 and 2026-12-28. Every fact in [the state files](../../../content/standards/states/) has its source and date.
