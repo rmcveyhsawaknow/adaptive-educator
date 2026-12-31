@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "right-order-check",
-  "minutes": 17,
+  "minutes": 20,
   "title": "Show what you know",
-  "summary": "Nineteen questions and tasks about steps, signs, plans, bugs and credit.",
+  "summary": "Twenty-two questions and tasks about steps, signs, plans, bugs and credit.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -104,19 +104,15 @@
       "id": "t-story-order",
       "type": "order",
       "skills": ["computing.algorithms.day-steps"],
-      "prompt": "Look at the four boxes of a storyboard. The story: How a tree grows. Put them in order.",
+      "prompt": "Look at the three boxes of a storyboard. The story: How a tree grows. Put them in order.",
       "image": {
         "src": "media/t-story.svg",
-        "alt": "A is a seed. B is a big tree. C is a small sprout. D is a cloud with rain."
+        "alt": "A is a seed. B is a big tree. C is a small sprout."
       },
       "entries": [
         {
           "id": "a",
           "text": "A"
-        },
-        {
-          "id": "d",
-          "text": "D"
         },
         {
           "id": "c",
@@ -133,7 +129,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The seed is in the soil. The rain comes. The sprout comes up. At the end it is a tree.",
+      "explanation": "First there is a seed. Then a sprout comes out. At the end it is a tree.",
       "difficulty": -4.3
     },
     {
@@ -303,20 +299,20 @@
       "id": "t-plan-check",
       "type": "choice",
       "skills": ["computing.programming.first-programs"],
-      "prompt": "Sam’s plan ends with: “The light is on.” He runs the program. The light is off. What does Sam know now?",
+      "prompt": "Sam’s plan ends with: “The light is on.” He runs the program. The light is off. What does Sam do now?",
       "options": [
         {
           "id": "a",
-          "text": "The plan must have many more steps.",
+          "text": "He makes the plan much longer.",
           "feedback": "A short plan can work well."
         },
         {
           "id": "b",
-          "text": "The program has a bug."
+          "text": "He looks for a bug."
         },
         {
           "id": "c",
-          "text": "The light is happy.",
+          "text": "He says that it works.",
           "feedback": "Look at the plan: what should he see?"
         }
       ],
@@ -327,7 +323,38 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The end is not like the plan. So there is a bug in the program.",
+      "explanation": "The end is not like the plan. So something is wrong, and he looks for it.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-pattern",
+      "type": "choice",
+      "skills": ["computing.programming.first-programs"],
+      "prompt": "You set the table for four: plate, cup, plate, cup, plate, cup, plate, cup. What is the pattern?",
+      "options": [
+        {
+          "id": "a",
+          "text": "plate, plate",
+          "feedback": "What comes after each plate?"
+        },
+        {
+          "id": "b",
+          "text": "plate, cup"
+        },
+        {
+          "id": "c",
+          "text": "cup, table",
+          "feedback": "The table does not come again and again."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which part comes again and again?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Plate, cup comes four times. So you can say: repeat 4.",
       "difficulty": -3.1
     },
     {
@@ -693,7 +720,7 @@
         },
         {
           "id": "c",
-          "text": "No, someone made it."
+          "text": "No, copyright helps the one who made it."
         }
       ],
       "answer": "c",
@@ -703,9 +730,71 @@
           "cost": 0.25
         }
       ],
-      "explanation": "What a person makes is theirs, with or without a name on it.",
+      "explanation": "What a person makes is theirs, with or without a name on it. That is what the law of copyright says.",
       "difficulty": -2.6,
       "sources": ["law"]
+    },
+    {
+      "id": "t-why-ask",
+      "type": "choice",
+      "skills": ["computing.programming.first-credit"],
+      "prompt": "Your brother drew a map. You want to copy it. Why do you ask him first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So that he draws a new one.",
+          "feedback": "You want this one."
+        },
+        {
+          "id": "b",
+          "text": "So that the map gets big.",
+          "feedback": "To ask does not change the map."
+        },
+        {
+          "id": "c",
+          "text": "It is his work, so he can say yes or no."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Whose work is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He made it. So he picks who may copy it.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-why-credit",
+      "type": "choice",
+      "skills": ["computing.programming.first-credit"],
+      "prompt": "You found a song with your mom. You use it in your show. Why do you tell who made it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is fair to the one who did the work."
+        },
+        {
+          "id": "b",
+          "text": "The song gets short.",
+          "feedback": "The name does not change the song."
+        },
+        {
+          "id": "c",
+          "text": "Then no one else can hear it.",
+          "feedback": "All can still hear it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How would you feel if it were your song?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The one who did the work gets the credit.",
+      "difficulty": -3.1
     }
   ]
 }

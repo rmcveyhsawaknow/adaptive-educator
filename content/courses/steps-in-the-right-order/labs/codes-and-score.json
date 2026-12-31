@@ -1,12 +1,12 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "codes-and-score",
-  "minutes": 7,
+  "minutes": 8,
   "title": "A code and a score",
   "summary": "Write with numbers. Then let the robot keep a number and change it.",
   "skills": ["computing.data.signs-for-things"],
   "difficulty": -3.1,
-  "goal": "In the code, 1 is go, 2 is turn and 3 is jump. The row says go, go, jump. The robot board keeps a score: it starts at 2, and the program adds 3.",
+  "goal": "In the code, 1 is go, 2 is turn and 3 is jump. First the row says go, go, jump. Then it says turn, jump, go. After that the robot board keeps a score: the program sets the number to 2 and then adds 3. At the end the row “Score now” shows the number that the robot keeps.",
   "materials": [
     {
       "id": "code-row",
@@ -49,6 +49,26 @@
       "id": "add-score",
       "name": "Add to number block",
       "equipment": "block-add-number"
+    },
+    {
+      "id": "score-row",
+      "name": "Row “Score now”",
+      "equipment": "row"
+    },
+    {
+      "id": "four",
+      "name": "Number “4”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "five",
+      "name": "Number “5”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "six",
+      "name": "Number “6”",
+      "equipment": "word-card"
     }
   ],
   "stages": [
@@ -92,16 +112,29 @@
       "steps": [
         {
           "id": "make-five",
-          "instruction": "The robot can keep a number. Lay the block “set number” and set it to 2. Then lay the block “add to number” and set it to 3. Switch the robot on. What number does it keep now?",
+          "instruction": "The robot can keep a number. Lay the block “set number” and set it to 2. Then lay the block “add to number” and set it to 3. Switch the robot on.",
           "action": "switch-on",
           "target": "score-board",
           "check": {
             "type": "equals",
-            "property": "number",
-            "value": 5
+            "property": "program",
+            "value": "set-number-2-add-number-3"
           },
-          "hint": "2 and 3 more: the robot must keep 5 at the end.",
-          "feedback": "The robot does not keep 5. Is the first block set to 2, and the next one to 3?"
+          "hint": "You need two blocks. First “set number” with a 2. Then “add to number” with a 3.",
+          "feedback": "Look at your blocks. Is “set number” the first one, with a 2? Is “add to number” the next one, with a 3?"
+        },
+        {
+          "id": "score-now",
+          "instruction": "The robot had a 2, and it added 3. What number does it keep now? Lay it on the row “Score now”.",
+          "action": "set",
+          "target": "score-row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "five"
+          },
+          "hint": "Start at 2. Count on: one more, two more, three more.",
+          "feedback": "That is not the number. Start at 2 and count 3 more. Lay just one card."
         }
       ]
     }
@@ -115,7 +148,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 7,
+    "targetMinutes": 8,
     "passScore": 0.6
   },
   "sources": ["csta"]
