@@ -1,0 +1,605 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "credit-check",
+  "minutes": 34,
+  "title": "Show what you know: cost and record",
+  "summary": "Eighteen questions about the price of credit and about credit reports and scores.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-cost",
+      "type": "numeric",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "A loan of \\$2,000 is paid back in 24 payments of \\$95. How many dollars does it cost?",
+      "answer": 280,
+      "mistakes": [
+        {
+          "answer": 2280,
+          "feedback": "This is all that is paid back."
+        },
+        {
+          "answer": 95,
+          "feedback": "This is one payment."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Multiply, and then take away the loan.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "24 × 95 = 2,280, and 2,280 − 2,000 = 280.",
+      "difficulty": 1.2,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-1000",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "You need \\$1,000 for a year. Which offer is the cheapest? (The numbers are made up.)",
+      "options": [
+        {
+          "id": "a",
+          "text": " loan with 12 payments of \\$86 and a \\$75 fee on the first day",
+          "feedback": "1,032 + 75 − 1,000 = \\$107."
+        },
+        {
+          "id": "b",
+          "text": " card with 24% a year, paid off in 12 months for \\$1,135 in all",
+          "feedback": "That costs \\$135."
+        },
+        {
+          "id": "c",
+          "text": " credit union loan with 12 payments of \\$90 and no fee"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Work out what each one costs above the \\$1,000.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 × 90 = 1,080, so it costs \\$80. The others cost \\$107 and \\$135.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-apr",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "A lender advertises “Only 6% interest!” In small letters it says “set-up fee \\$150”. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "rust the 6%, because it is printed large.",
+          "feedback": "The fee is a part of the price."
+        },
+        {
+          "id": "b",
+          "text": "sk how long the lender has been in business.",
+          "feedback": "This does not tell you the price."
+        },
+        {
+          "id": "c",
+          "text": "ook for the APR, and compare it with others."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which number includes the fee?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The APR counts the fee as well, so it can be far above 6%.",
+      "difficulty": 1.7,
+      "sources": ["apr"]
+    },
+    {
+      "id": "t-average",
+      "type": "numeric",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "A balance is \\$800 for 15 days and \\$200 for 15 days. The card uses the average daily balance and charges 2% a month. How many dollars of interest is that?",
+      "answer": 10,
+      "mistakes": [
+        {
+          "answer": 16,
+          "feedback": "This counts from \\$800 for the whole month."
+        },
+        {
+          "answer": 4,
+          "feedback": "This counts from \\$200 for the whole month."
+        },
+        {
+          "answer": 500,
+          "feedback": "Now take 2% of it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Both balances last equally long.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The average is 500, and 2% of 500 is 10.",
+      "difficulty": 2.2,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-grace",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "Two friends each buy a \\$200 jacket by card. Both cards have a grace period. Who pays no interest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "en, who pays \\$190 by the due date",
+          "feedback": "\\$10 are left, so the free time does not hold."
+        },
+        {
+          "id": "b",
+          "text": "da, who pays \\$200 by the due date"
+        },
+        {
+          "id": "c",
+          "text": "em, who pays \\$200 two weeks after the due date",
+          "feedback": "The free time is over by then."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who has nothing left to pay in time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The grace period saves the interest only when the whole balance is paid in time.",
+      "difficulty": 1.2,
+      "sources": ["grace"]
+    },
+    {
+      "id": "t-method",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "Card X counts from the balance at the *start* of the month. Card Y counts from the average daily balance. The rate is the same. Who gains with card Y?",
+      "options": [
+        {
+          "id": "a",
+          "text": "omeone who pays a large part early in the month"
+        },
+        {
+          "id": "b",
+          "text": "omeone who pays nothing at all in the whole month",
+          "feedback": "Then both balances are the same."
+        },
+        {
+          "id": "c",
+          "text": "omeone who pays only on the last day",
+          "feedback": "Then the average is almost the balance at the start."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What makes the average smaller than the start?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An early payment lowers the balance for many days, so the average falls.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-secured",
+      "type": "match",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "What happens when the payments stop? Match each debt with the result.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "car loan",
+          "right": "the car is taken and sold"
+        },
+        {
+          "id": "b",
+          "left": "mortgage",
+          "right": "the home can be lost"
+        },
+        {
+          "id": "c",
+          "left": "credit card",
+          "right": "fees grow, and a collector or a court may follow"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which debts have a thing behind them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A car and a home are collateral. A card has none, so the lender has to collect the money in other ways.",
+      "difficulty": 1.7,
+      "sources": ["repo", "foreclose", "garnish"]
+    },
+    {
+      "id": "t-why-rate",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "Why does a loan with a car as collateral usually have a lower rate than a loan without any?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ecause cars never lose value.",
+          "feedback": "They do lose value."
+        },
+        {
+          "id": "b",
+          "text": "ecause the lender would lose less."
+        },
+        {
+          "id": "c",
+          "text": "ecause the borrower earns more.",
+          "feedback": "Collateral does not change the income."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the loss when somebody stops paying.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Less risk for the lender means a lower price for the borrower.",
+      "difficulty": 1.7,
+      "sources": ["basics"]
+    },
+    {
+      "id": "t-payday",
+      "type": "numeric",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "Leo renews a \\$200 payday loan for a fee of \\$29 every two weeks. He does this for 12 weeks. How many dollars in fees does he pay?",
+      "answer": 174,
+      "mistakes": [
+        {
+          "answer": 348,
+          "feedback": "He pays every *two* weeks."
+        },
+        {
+          "answer": 29,
+          "feedback": "This is one fee."
+        },
+        {
+          "answer": 374,
+          "feedback": "Count the fees only."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How many two-week periods are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 weeks hold 6 periods, and 6 × 29 = 174. He still owes the \\$200.",
+      "difficulty": 1.7,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-alt",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "Which is a *good* reason that people use a check-cashing shop, even though a bank account would cost them less?",
+      "options": [
+        {
+          "id": "a",
+          "text": "he shop pays them interest on the money.",
+          "feedback": "It takes a part of the check."
+        },
+        {
+          "id": "b",
+          "text": "he shop builds their credit record.",
+          "feedback": "Cashing a check is not reported as credit."
+        },
+        {
+          "id": "c",
+          "text": "t is open late, and it is fast."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the shop offer that a bank may not?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Speed and hours are the benefit. The fee on every check is the cost. Both belong in the comparison.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-papers",
+      "type": "multi",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "What does a lender usually ask for in a loan application? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "roof of income"
+        },
+        {
+          "id": "b",
+          "text": "our bank password",
+          "feedback": "No honest lender needs it."
+        },
+        {
+          "id": "c",
+          "text": "hoto ID"
+        },
+        {
+          "id": "d",
+          "text": "hat you owe already"
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "What tells the lender who you are and whether you can pay?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A lender needs to know who you are, what you earn and what you owe. A password is never needed.",
+      "difficulty": 1.55,
+      "sources": ["basics"]
+    },
+    {
+      "id": "t-apply",
+      "type": "order",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Kim needs a car loan. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Compare the APR of three lenders."
+        },
+        {
+          "id": "b",
+          "text": "Hand in the form with pay stubs and ID."
+        },
+        {
+          "id": "c",
+          "text": "The lender reads Kim’s credit report."
+        },
+        {
+          "id": "d",
+          "text": "The lender approves the loan."
+        },
+        {
+          "id": "e",
+          "text": "Read the contract, and sign."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What happens before the lender can answer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Compare, apply, be checked, get the answer, and sign last.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-cosign",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Before Mr. Osei cosigns a loan for his niece, he has to get a written notice. What does it tell him?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hat he pays if she does not"
+        },
+        {
+          "id": "b",
+          "text": "hat he will own half of the car",
+          "feedback": "Signing for a debt does not make him an owner."
+        },
+        {
+          "id": "c",
+          "text": "hat he can leave the loan at any time",
+          "feedback": "His promise lasts as long as the debt."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does a cosigner promise?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He guarantees the debt, so he should be able to pay all of it.",
+      "difficulty": 2.0,
+      "sources": ["cosign"]
+    },
+    {
+      "id": "t-free",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "How do you get your credit report from the three bureaus for free?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ou pay a credit repair company, and the price is refunded later.",
+          "feedback": "You do not need such a company."
+        },
+        {
+          "id": "b",
+          "text": "sk at the shared official website."
+        },
+        {
+          "id": "c",
+          "text": "ou can’t. It always costs money.",
+          "feedback": "The law gives you a free one from each bureau every 12 months."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the law give you every 12 months?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each bureau owes you a free report once every 12 months, if you ask.",
+      "difficulty": 1.55,
+      "sources": ["free-report", "ct-report"]
+    },
+    {
+      "id": "t-check",
+      "type": "multi",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Hana’s own papers say: card limit \\$1,500, owed \\$300, never late. Student loan paid off in 2024. Which lines of her report should she dispute? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "tudent loan: \\$900 still owed"
+        },
+        {
+          "id": "b",
+          "text": "ard: limit \\$1,500, owed \\$300",
+          "feedback": "This matches her papers."
+        },
+        {
+          "id": "c",
+          "text": "ard: 1 payment late in 2025"
+        },
+        {
+          "id": "d",
+          "text": "tudent loan: paid off in 2024",
+          "feedback": "This matches her papers."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Compare each line with her papers.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two lines do not match her papers: the loan is paid, and she was never late.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "t-dispute",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Hana writes to the bureau. What makes her letter strong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "he asks for all bad lines to be deleted, whatever they are.",
+          "feedback": "True lines stay. She has to name what is wrong."
+        },
+        {
+          "id": "b",
+          "text": "he sends her only original papers.",
+          "feedback": "She should keep the originals."
+        },
+        {
+          "id": "c",
+          "text": "he names the account, says what is wrong and adds copies."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the bureau need to check it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An exact claim with proof can be checked. The bureau then usually has 30 days.",
+      "difficulty": 2.0,
+      "sources": ["dispute"]
+    },
+    {
+      "id": "t-score",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Which change is most likely to *raise* a credit score within a year?",
+      "options": [
+        {
+          "id": "a",
+          "text": "sking for a higher income at work",
+          "feedback": "Income is not in the score."
+        },
+        {
+          "id": "b",
+          "text": "aying on time and owing less"
+        },
+        {
+          "id": "c",
+          "text": "pplying for several cards",
+          "feedback": "Each request can lower it a little."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What are the two largest parts of the score?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Payment history and amounts owed make up about two thirds of it.",
+      "difficulty": 2.0,
+      "sources": ["to-your-credit"]
+    },
+    {
+      "id": "t-users",
+      "type": "match",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Match each person with the way a credit report or score touches them.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "someone who rents an apartment",
+          "right": "the landlord asks if the rent will come on time"
+        },
+        {
+          "id": "b",
+          "left": "someone who applies for a job",
+          "right": "the employer needs a written yes before it looks"
+        },
+        {
+          "id": "c",
+          "left": "someone who buys car insurance",
+          "right": "the price may depend on it, where the state allows it"
+        },
+        {
+          "id": "d",
+          "left": "someone who reads their own report",
+          "right": "the score does not change"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who needs permission? Who sets a price?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Landlords, employers and insurers may all look. Reading your own report is a soft inquiry.",
+      "difficulty": 2.45,
+      "sources": ["ct-report", "who-may", "to-your-credit"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "offers",
+      "title": "What credit costs",
+      "domains": ["social-studies.economics.credit-offers"],
+      "floor": 0.5
+    },
+    {
+      "id": "record",
+      "title": "Reports and scores",
+      "domains": ["social-studies.economics.credit-record"],
+      "floor": 0.5
+    }
+  ]
+}

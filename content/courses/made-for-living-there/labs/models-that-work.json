@@ -1,0 +1,163 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "models-that-work",
+  "minutes": 7,
+  "title": "Models that work",
+  "summary": "Build a toy bee and two toy seeds, and use them.",
+  "skills": ["science.life.pollen-and-seeds"],
+  "goal": "The toy bee took pollen from flower 1 to flower 2. One toy seed went on the wool. One toy seed flew in the wind.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "trip",
+      "name": "Way of the bee",
+      "equipment": "row",
+      "values": {
+        "train": 1
+      }
+    },
+    {
+      "id": "one",
+      "name": "Bee sits in flower 1",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "stick",
+      "name": "Pollen sticks to the hair",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "two",
+      "name": "Bee sits in flower 2",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "fall",
+      "name": "Pollen falls off",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "wool-dog",
+      "name": "Toy dog with wool fur",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "fan",
+      "name": "Wind from a fan",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "hook-ball",
+      "name": "Ball with tiny hooks",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "marble",
+      "name": "Smooth marble",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "paper-top",
+      "name": "Seed with a paper umbrella",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "clay-ball",
+      "name": "Heavy ball of clay",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "bee",
+      "title": "The toy bee",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "show-trip",
+          "instruction": "Put the four blocks on the train. Show how a bee takes pollen from flower 1 to flower 2.",
+          "action": "set",
+          "target": "trip",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "one-stick-two-fall"
+          },
+          "feedback": "First the bee sits in flower 1. What sticks to it? Where does it go then?"
+        }
+      ]
+    },
+    {
+      "id": "seeds",
+      "title": "The toy seeds",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-hooks",
+          "instruction": "A seed should go on the fur of the toy dog. What is the better model: the ball with tiny hooks, or the smooth marble? Put it on the toy dog.",
+          "action": "place",
+          "target": "hook-ball",
+          "to": "wool-dog",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Which one holds on to wool?"
+        },
+        {
+          "id": "put-paper",
+          "instruction": "A seed should fly in the wind. What is the better model: the heavy ball of clay, or the seed with a paper umbrella? Put it at the fan.",
+          "action": "place",
+          "target": "paper-top",
+          "to": "fan",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Which one can the wind lift?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["zoo-bee", "asu-seeds"]
+}

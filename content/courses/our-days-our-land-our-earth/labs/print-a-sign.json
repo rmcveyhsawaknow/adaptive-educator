@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "print-a-sign",
+  "minutes": 6,
+  "title": "Print a sign",
+  "summary": "Put words in order to tell others what to do, and why.",
+  "skills": ["science.earth.ready-and-kind"],
+  "goal": "You printed two signs. Each one says what to do and why it helps.",
+  "difficulty": -3.8,
+  "materials": [
+    {
+      "id": "press",
+      "name": "Press",
+      "equipment": "row",
+      "values": {
+        "press": 1
+      }
+    },
+    {
+      "id": "off",
+      "name": "Turn off the tap",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "because",
+      "name": "because",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "water",
+      "name": "we need clean water.",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "cat",
+      "name": "my cat is gray.",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "both",
+      "name": "Use both sides",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "so",
+      "name": "so",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "trees",
+      "name": "we cut down fewer trees.",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "loud",
+      "name": "it is loud.",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "one",
+      "title": "Sign one",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "tap-sign",
+          "instruction": "Print a sign for the sink with three blocks: what to do, then “because”, then why it helps.",
+          "action": "set",
+          "target": "press",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "off-because-water"
+          },
+          "feedback": "First “Turn off the tap”. Then “because”. Which reason is about water?"
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "title": "Sign two",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "paper-sign",
+          "instruction": "Clear the press. Print a sign for the paper box with three blocks: what to do, then “so”, then why it helps.",
+          "action": "set",
+          "target": "press",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "both-so-trees"
+          },
+          "feedback": "Paper is made from trees. Which reason fits?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  }
+}

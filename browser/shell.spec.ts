@@ -34,7 +34,10 @@ for (const [hash, title] of Object.entries(ADDRESSES))
     page,
   }) => {
     const three: string[] = []
-    page.on('request', (request) => /three|stage/.test(request.url()) && three.push(request.url()))
+    page.on(
+      'request',
+      (request) => /\/(three|stage)-[^/]+\.js/.test(request.url()) && three.push(request.url()),
+    )
     await page.goto(`/${hash}`)
     await expect(heading(page)).toHaveText(title)
     await page.waitForLoadState('networkidle')

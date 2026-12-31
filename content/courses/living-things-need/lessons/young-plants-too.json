@@ -1,0 +1,276 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "young-plants-too",
+  "title": "Young plants, too",
+  "summary": "Tell from its parts which plant a young plant belongs to.",
+  "skills": ["science.life.parents-offspring"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-kittens-alike",
+        "type": "choice",
+        "skills": ["science.life.parents-offspring"],
+        "prompt": "A mother rabbit has six young ones. What can you say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All six look just the same.",
+            "feedback": "Think of the kittens. Were they all the same?"
+          },
+          {
+            "id": "b",
+            "text": "They are like her, but not just the same."
+          },
+          {
+            "id": "c",
+            "text": "They look like ducks.",
+            "feedback": "What are the young ones of a rabbit?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the cat and his kittens.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Young ones are like their parents, but not just the same.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Whose young one is it?",
+      "transcript": "There are three big plants in a yard. Under them is one very small plant. Which big plant does it belong to? You can find out!"
+    },
+    {
+      "id": "grow",
+      "type": "image",
+      "title": "First leaves, real leaves",
+      "image": {
+        "src": "media/seed-leaves.svg",
+        "alt": "Three pictures of one plant. 1: two small round leaves. 2: one new leaf with sharp points on top. 3: many leaves with sharp points."
+      },
+      "body": "Look at the plant grow. The first two leaves are small and round. They do not look like the others yet. Then the real leaves come. They look a lot like the leaves of the parent.",
+      "sources": ["almanac-leaves"]
+    },
+    {
+      "id": "yard",
+      "type": "image",
+      "title": "In the yard",
+      "image": {
+        "src": "media/young-plants.svg",
+        "alt": "Three big plants. 1 has round leaves. 2 has leaves with sharp points. 3 has long, thin leaves. Below is a small plant, A. Its leaves have sharp points."
+      },
+      "body": "Now look at the small plant A. Look at the shape of its leaves. Then look at the big plants."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which big plant is the parent of A?",
+      "work": [
+        "What do I see? A has leaves with sharp points.",
+        "Plant 1 has round leaves. Plant 3 has long, thin leaves.",
+        "Plant 2 has leaves with sharp points, too."
+      ],
+      "answer": "Plant 2, because the leaves have the same shape."
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "How do we know?",
+      "item": {
+        "id": "why-plant-two",
+        "type": "choice",
+        "skills": ["science.life.parents-offspring"],
+        "prompt": "How do we know that A belongs to plant 2, and not to plant 1?",
+        "image": {
+          "src": "media/young-plants.svg",
+          "alt": "Three big plants. 1 has round leaves. 2 has leaves with sharp points. 3 has long, thin leaves. Below is a small plant, A. Its leaves have sharp points."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Its leaves have the same sharp points."
+          },
+          {
+            "id": "b",
+            "text": "It is small.",
+            "feedback": "All young plants are small. Does that tell us which kind it is?"
+          },
+          {
+            "id": "c",
+            "text": "It stands on the ground.",
+            "feedback": "All three big plants do that, too."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What did we look at?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The shape of the leaves is what A and plant 2 have in common.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "which-small-plant",
+          "type": "choice",
+          "skills": ["science.life.parents-offspring"],
+          "prompt": "A big plant has long, thin leaves. Which young plant is of the same kind?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one with round leaves",
+              "feedback": "Round is not long and thin."
+            },
+            {
+              "id": "b",
+              "text": "one with long, thin leaves"
+            },
+            {
+              "id": "c",
+              "text": "one with sharp points",
+              "feedback": "Look for long and thin."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What are the leaves of the parent like?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The young one is like its parent. So its leaves are long and thin.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "height-no-help",
+          "type": "choice",
+          "skills": ["science.life.parents-offspring"],
+          "prompt": "Ben says: “This small plant can not be a young oak. It is not as tall as an oak!” Is he right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes. A young oak is as tall as an old one.",
+              "feedback": "Are you as tall as a grown-up?"
+            },
+            {
+              "id": "b",
+              "text": "Yes. Small plants never grow.",
+              "feedback": "What do young plants do?"
+            },
+            {
+              "id": "c",
+              "text": "No. He should look at the leaves."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What will change when it grows?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A young plant is small. Its size will change. The shape of the leaves tells more.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-features",
+      "type": "check",
+      "title": "Young and old",
+      "item": {
+        "id": "same-or-not",
+        "type": "match",
+        "skills": ["science.life.parents-offspring"],
+        "prompt": "A young fox and its mother: which parts are alike, and which one is not?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "four legs and a long tail",
+            "right": "the same for both"
+          },
+          {
+            "id": "p2",
+            "left": "how big they are",
+            "right": "not the same yet"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What changes when it grows up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both have four legs and a long tail. The young one is still small.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "try-tell",
+      "type": "check",
+      "title": "Say how you know",
+      "item": {
+        "id": "tell-lamb-belongs",
+        "type": "choice",
+        "skills": ["science.life.parents-offspring"],
+        "prompt": "You say: “This lamb belongs to the sheep, not to the goat.” Which one tells **best** how you know?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“I just know it.”",
+            "feedback": "That does not tell how you know."
+          },
+          {
+            "id": "b",
+            "text": "“The lamb is very cute.”",
+            "feedback": "A goat can have a cute young one, too."
+          },
+          {
+            "id": "c",
+            "text": "“It has wool all over, like the sheep.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one names a part that you can see?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You name a part that both have. That shows how you know.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You find a small plant with just two round first leaves. Why is it hard to say what it is? Say your own answer first. Then read on.",
+      "work": ["The first leaves do not look like the parent yet.", "The real leaves are still to come."],
+      "answer": "Wait for the next leaves. Then compare them."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Find a big plant and a small one that may belong to it. Compare the leaves. What is the same?"
+    },
+    {
+      "id": "lab",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you grow a plant. Then you sort pictures."
+    }
+  ]
+}
