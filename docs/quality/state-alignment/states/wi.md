@@ -6,25 +6,25 @@ Department of education: [Wisconsin Department of Public Instruction](https://dp
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 213 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2                | 52 + 10 of 72, and 9 with a helper   | 52 + 10 of 72, and 9 with a helper   |
-| Math             | 3-5                | 57 + 10 of 79                        | 57 + 10 of 79                        |
-| Math             | 6-8                | 15 + 21 of 81                        | 15 + 21 of 81                        |
-| Math             | 9-12               | 112 + 19 of 152, and 3 with a helper | 112 + 19 of 152, and 3 with a helper |
+| Math             | 3-5                | 70 + 9 of 79                         | 70 + 9 of 79                         |
+| Math             | 6-8                | 81 + 0 of 81                         | 81 + 0 of 81                         |
+| Math             | 9-12               | 113 + 18 of 152, and 3 with a helper | 113 + 18 of 152, and 3 with a helper |
 | English          | K-2                | 69 + 32 of 208, and 38 with a helper | 69 + 32 of 208, and 38 with a helper |
-| English          | 3-5                | 84 + 34 of 196, and 44 with a helper | 84 + 34 of 196, and 44 with a helper |
-| English          | 6-8                | 6 + 26 of 154, and 3 with a helper   | 6 + 26 of 154, and 3 with a helper   |
+| English          | 3-5                | 85 + 33 of 196, and 44 with a helper | 85 + 33 of 196, and 44 with a helper |
+| English          | 6-8                | 48 + 31 of 154, and 21 with a helper | 48 + 31 of 154, and 21 with a helper |
 | English          | 9-12               | 16 + 56 of 110                       | 16 + 56 of 110                       |
 | Science          | K-2                | 19 + 45 of 104, and 5 with a helper  | 19 + 45 of 104, and 5 with a helper  |
 | Science          | 3-5                | 21 + 47 of 110                       | 21 + 47 of 110                       |
-| Science          | 6-8                | 15 + 27 of 61                        | 15 + 27 of 61                        |
+| Science          | 6-8                | 21 + 25 of 61                        | 21 + 25 of 61                        |
 | Science          | 9-12               | 6 + 35 of 62                         | 6 + 35 of 62                         |
 | Social studies   | K-2                | 8 + 33 of 63                         | 8 + 33 of 63                         |
-| Social studies   | 3-5                | 13 + 26 of 63, and 1 with a helper   | 13 + 26 of 63, and 1 with a helper   |
-| Social studies   | 6-8                | 6 + 45 of 64                         | 6 + 45 of 64                         |
+| Social studies   | 3-5                | 14 + 31 of 63, and 1 with a helper   | 14 + 31 of 63, and 1 with a helper   |
+| Social studies   | 6-8                | 10 + 42 of 64                        | 10 + 42 of 64                        |
 | Social studies   | 9-12               | 11 + 38 of 64                        | 11 + 38 of 64                        |
 | Computing        | 6-8                | 12 + 46 of 80                        | 12 + 46 of 80                        |
 | Computing        | 9-12               | 3 + 54 of 84                         | 3 + 54 of 84                         |
