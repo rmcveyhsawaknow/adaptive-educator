@@ -1,20 +1,20 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "graph-the-weights",
-  "minutes": 8,
+  "minutes": 10,
   "title": "Graph the weights",
-  "summary": "Show weights before and after two changes in a bar graph, and tell what the graph proves.",
+  "summary": "Show weights before and after three changes in a bar graph, and tell what the graph proves.",
   "skills": ["science.matter.conserve-weight"],
   "difficulty": 0,
   "guidance": ["guided", "hinted", "independent"],
-  "goal": "A class did two tests on a scale. Show both on the bar graph.\n\n- **Test 1: freeze.** A closed bag holds 80 g of water. Bar 1 is the bag before, and bar 2 is the bag after the water turned to ice. (The empty bag weighs almost nothing.)\n- **Test 2: mix.** 100 g of water and 20 g of sugar are on the scale. Bar 3 is all of this before. Then the sugar is stirred in until nobody can see it. Bar 4 is the mix after.\n\n1. Set the four bars. For the bars “after”, use what you know: nothing got in or out.\n2. Look closely at the graph.\n3. Put the card that tells what the graph shows on the chart “What it shows”.",
+  "goal": "A class did three tests on a scale. Show all of them on the bar graph.\n\n- **Test 1: freeze.** A closed bag holds 80 g of water. Bar 1 is the bag before, and bar 2 is the bag after the water turned to ice. (The empty bag weighs almost nothing.)\n- **Test 2: mix.** 100 g of water and 20 g of sugar are on the scale. Bar 3 is all of this before. Then the sugar is stirred in until nobody can see it. Bar 4 is the mix after.\n- **Test 3: melt.** A closed jar of chocolate stood on the scale. While the chocolate was hard, the scale showed 140 g. Then the jar stood in the sun until the chocolate was runny. The scale showed 140 g again. Bar 5 is the jar before, and bar 6 is the jar after.\n\n1. Set the six bars. For bars 2 and 4, use what you know: nothing got in or out. For test 3, use what the scale showed.\n2. Look closely at the graph.\n3. Put the card that tells what the graph shows on the chart “What it shows”.",
   "materials": [
     {
       "id": "weights",
       "name": "Weights in grams",
       "equipment": "bar-chart",
       "values": {
-        "bars": 4,
+        "bars": 6,
         "most": 160,
         "step": 20
       }
@@ -27,7 +27,7 @@
     },
     {
       "id": "same-card",
-      "name": "Both times, the weight stayed the same",
+      "name": "Each time, the weight stayed the same",
       "equipment": "card"
     },
     {
@@ -102,6 +102,32 @@
           "feedback": "You cannot see the sugar now, but it is still there. Compare Bar 4 with Bar 3."
         },
         {
+          "id": "bar-hard",
+          "instruction": "Set Bar 5 to what the scale showed while the chocolate was hard.",
+          "action": "set",
+          "target": "weights",
+          "check": {
+            "type": "range",
+            "property": "bar-5",
+            "min": 140,
+            "max": 140
+          },
+          "feedback": "Read test 3 again. What did the scale show at first?"
+        },
+        {
+          "id": "bar-runny",
+          "instruction": "Set Bar 6 to what the scale showed when the chocolate was runny.",
+          "action": "set",
+          "target": "weights",
+          "check": {
+            "type": "range",
+            "property": "bar-6",
+            "min": 140,
+            "max": 140
+          },
+          "feedback": "Read test 3 again. What did the scale show at the end?"
+        },
+        {
           "id": "look-weights",
           "instruction": "Look closely at the graph. Compare each pair of bars.",
           "action": "inspect",
@@ -109,7 +135,7 @@
           "check": {
             "type": "done"
           },
-          "feedback": "The graph does not fit the two tests now. Put the bars right. Then look closely again.",
+          "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again.",
           "given": [
             {
               "target": "weights",
@@ -119,7 +145,7 @@
                 "min": 80,
                 "max": 80
               },
-              "feedback": "The graph does not fit the two tests now. Put the bars right. Then look closely again."
+              "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again."
             },
             {
               "target": "weights",
@@ -129,7 +155,7 @@
                 "min": 80,
                 "max": 80
               },
-              "feedback": "The graph does not fit the two tests now. Put the bars right. Then look closely again."
+              "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again."
             },
             {
               "target": "weights",
@@ -139,7 +165,7 @@
                 "min": 120,
                 "max": 120
               },
-              "feedback": "The graph does not fit the two tests now. Put the bars right. Then look closely again."
+              "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again."
             },
             {
               "target": "weights",
@@ -149,7 +175,27 @@
                 "min": 120,
                 "max": 120
               },
-              "feedback": "The graph does not fit the two tests now. Put the bars right. Then look closely again."
+              "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "weights",
+              "check": {
+                "type": "range",
+                "property": "bar-5",
+                "min": 140,
+                "max": 140
+              },
+              "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "weights",
+              "check": {
+                "type": "range",
+                "property": "bar-6",
+                "min": 140,
+                "max": 140
+              },
+              "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again."
             }
           ],
           "until": ["weights"],
@@ -166,7 +212,7 @@
             "property": "placed",
             "value": 1
           },
-          "feedback": "Compare Bar 1 with Bar 2, and Bar 3 with Bar 4. Which bars have the same height?",
+          "feedback": "Compare Bar 1 with Bar 2, Bar 3 with Bar 4, and Bar 5 with Bar 6. Which bars have the same height?",
           "find": true
         }
       ]
@@ -180,7 +226,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 8,
+    "targetMinutes": 10,
     "passScore": 0.7
   }
 }

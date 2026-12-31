@@ -6,24 +6,24 @@ Department of education: [Michigan Department of Education](https://www.michigan
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
+| Math           | K-2                | 58 + 10 of 77, and 9 with a helper    | 58 + 10 of 77, and 9 with a helper    |
 | Math           | 3-5                | 99 + 15 of 114                        | 99 + 15 of 114                        |
-| Math           | 6-8                | 119 + 7 of 126                        | 119 + 7 of 126                        |
+| Math           | 6-8                | 114 + 10 of 126                       | 114 + 10 of 126                       |
 | Math           | 9-12               | 96 + 60 of 192, and 3 with a helper   | 96 + 60 of 192, and 3 with a helper   |
-| English        | K-2                | 79 + 37 of 224, and 17 with a helper  | 79 + 37 of 224, and 17 with a helper  |
-| English        | 3-5                | 60 + 22 of 262, and 31 with a helper  | 60 + 22 of 262, and 31 with a helper  |
+| English        | K-2                | 60 + 39 of 224, and 17 with a helper  | 60 + 39 of 224, and 17 with a helper  |
+| English        | 3-5                | 60 + 21 of 262, and 31 with a helper  | 60 + 21 of 262, and 31 with a helper  |
 | English        | 6-8                | 102 + 36 of 273, and 36 with a helper | 102 + 36 of 273, and 36 with a helper |
 | English        | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| Science        | K-2                | 8 + 26 of 35                          | 8 + 26 of 35                          |
-| Science        | 3-5                | 25 + 24 of 49                         | 25 + 24 of 49                         |
+| Science        | K-2                | 22 + 7 of 35, and 5 with a helper     | 22 + 7 of 35, and 5 with a helper     |
+| Science        | 3-5                | 38 + 10 of 49, and 1 with a helper    | 38 + 10 of 49, and 1 with a helper    |
 | Science        | 6-8                | 30 + 30 of 60                         | 30 + 30 of 60                         |
 | Science        | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies | K-2                | 18 + 64 of 106                        | 18 + 64 of 106                        |
+| Social studies | K-2                | 19 + 63 of 106                        | 19 + 63 of 106                        |
 | Social studies | 3-5                | 5 + 75 of 139                         | 5 + 75 of 139                         |
 | Social studies | 6-8                | 1 + 87 of 154                         | 1 + 87 of 154                         |
 | Social studies | 9-12               | 3 + 66 of 143                         | 3 + 66 of 143                         |
