@@ -1,6 +1,7 @@
 import type { Modality } from '../schema/content.ts'
 import type { ActivityType, LearningEvent } from './events.ts'
 import type { InterestProfile, InterestValues } from './interests.ts'
+import type { PathwayFamily } from './routes.ts'
 import type { Dimension } from './skill-graph.ts'
 
 // What the engine keeps about a learner between sessions. Saved on the device by src/app/storage.
@@ -60,6 +61,8 @@ export interface PlanItem {
   path?: string
   /** The chosen field or industry it was chosen for. */
   field?: string
+  /** The route the learner leans toward, when it was chosen for that. */
+  route?: PathwayFamily
   /** For exploration: everything on offer. The item itself is the suggestion. */
   offer?: PlanOption[]
   minutes: number
@@ -184,6 +187,15 @@ export interface FieldNote {
   choice: 'followed' | 'dismissed'
 }
 
+export const ROUTE_ANSWERS = ['trade', 'technical', 'advanced', 'equal'] as const
+/** Which route the learner wants more of after the labs of a lab path, or that all are the same to them. */
+export type RouteAnswer = (typeof ROUTE_ANSWERS)[number]
+
+export interface RouteNote {
+  answer: RouteAnswer
+  time: number
+}
+
 /** One of each per learner, saved under its name. */
 export interface EngineRecords {
   start: StartRecord
@@ -197,6 +209,8 @@ export interface EngineRecords {
   pathways: Record<string, PathwayNote>
   /** By field id, or "industry." and the industry id. */
   fields: Record<string, FieldNote>
+  /** The latest answer for each lab path, by its id. Read it with leansOf in routes.ts. */
+  routes: Record<string, RouteNote>
   plan: PlanRecord
   /** When each activity was last finished, by "course.activity". */
   finished: Record<string, number>

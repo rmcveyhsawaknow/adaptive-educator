@@ -12,6 +12,7 @@ import {
 import type { EngineState, PathwayNote } from './records.ts'
 import { Mastery } from './mastery.ts'
 import { DIMENSIONS, type Dimension, type SkillGraph } from './skill-graph.ts'
+import { FAMILIES, leansOf, ROUTE, ROUTE_LABELS, type Leans, type PathwayFamily } from './routes.ts'
 import { rankStrengths, STRENGTH_LABELS, STRENGTHS, type Strength } from './strengths.ts'
 
 /** The numbers of the specification. Change docs/adaptive/model.md first. */
@@ -26,8 +27,7 @@ export const PATHWAY = {
   reasons: 2,
 } as const
 
-export const FAMILIES = ['trade', 'technical', 'advanced'] as const
-export type PathwayFamily = (typeof FAMILIES)[number]
+export { FAMILIES, type PathwayFamily }
 
 /** What the engine needs to know about a path. The cards of the content index have it. */
 export interface PathwayProfile extends FitProfile {
@@ -43,7 +43,7 @@ export interface FitProfile {
 
 export interface Suggestion<P extends FitProfile> {
   pathway: P
-  /** From -1 to 1. Only for ordering. Do not show it, because it is not a chance of success. */
+  /** Above 0 is a good match. Only for ordering. Do not show it, because it is not a chance of success. */
   match: number
   /** Strengths of the learner that matter on this path. */
   strengths: Dimension[]
@@ -143,14 +143,15 @@ export function suggestPathways<P extends PathwayProfile>(
   const { missing, scores, interests } = evidence
   if (missing.length) return { missing, suggestions: [] }
   const open = pathways.filter(({ id }) => !isDismissed(state.records.pathways?.[id]))
-  const matches = rankPathways(scores, interests, open)
+  const leans = leansOf(state.records.routes, time)
+  const matches = withLeans(rankPathways(scores, interests, open), leans)
   const shown = matches.slice(0, PATHWAY.top)
   for (const family of FAMILIES)
     if (!shown.some(({ pathway }) => pathway.family === family)) {
       const best = matches.find(({ pathway }) => pathway.family === family)
       if (best) shown.push(best)
     }
-  return { missing, suggestions: shown.map((entry) => explain(entry, evidence)) }
+  return { missing, suggestions: shown.map((entry) => explainWith(entry, evidence, leans)) }
 }
 
 /** How one path fits, also when it is not suggested. Undefined while there is too little evidence. */
@@ -162,7 +163,33 @@ export function explainPathway<P extends PathwayProfile>(
 ): Suggestion<P> | undefined {
   const evidence = evidenceOf(graph, state, time)
   if (evidence.missing.length) return undefined
-  return explain(rankPathways(evidence.scores, evidence.interests, [pathway])[0]!, evidence)
+  const leans = leansOf(state.records.routes, time)
+  const ranked = rankPathways(evidence.scores, evidence.interests, [pathway])
+  return explainWith(withLeans(ranked, leans)[0]!, evidence, leans)
+}
+
+/** The route that the learner chose after labs counts beside strengths and interests (section 17). */
+const withLeans = <P extends PathwayProfile>(
+  matches: readonly { pathway: P; match: number }[],
+  leans: Leans,
+) =>
+  matches
+    .map(({ pathway, match }) => ({ pathway, match: match + ROUTE.pathway * leans[pathway.family] }))
+    .sort((a, b) => b.match - a.match)
+
+function explainWith<P extends PathwayProfile>(
+  entry: { pathway: P; match: number },
+  evidence: Evidence,
+  leans: Leans,
+): Suggestion<P> {
+  const found = explain(entry, evidence)
+  const { family } = entry.pathway
+  if (leans[family] <= 0) return found
+  const chosen = `ou want more of the ${ROUTE_LABELS[family]} route`
+  // Without a strength or an interest, the choice is the reason.
+  const reason =
+    found.strengths.length || found.likes.length ? `${found.reason} Y${chosen}.` : `Y${chosen}.`
+  return { ...found, reason }
 }
 
 export function explain<P extends FitProfile>(

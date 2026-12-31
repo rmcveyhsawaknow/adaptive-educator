@@ -1,4 +1,4 @@
-import type { Course, Pathway, Source, Subject } from './content.ts'
+import type { Course, LabPath, Pathway, Source, Subject } from './content.ts'
 import type { Coverage } from './coverage.ts'
 import type { Example, Field, Industry, NeedDriver, NeedRecord } from './fields.ts'
 import type { StateCode, StateSubject } from './state-names.ts'
@@ -49,6 +49,11 @@ export interface PathwayCard extends Pick<
   project?: { title: string; parts: string[] }
 }
 
+/** A theme with one lab for each route. The labs are "course.lab", easiest first, from published courses only. */
+export interface LabPathCard extends Pick<LabPath, 'id' | 'title' | 'summary'> {
+  routes: Record<Pathway['family'], { pathway: string; labs: string[] }>
+}
+
 export interface ContentIndex {
   subjects: Subject[]
   /** Subjects with a placement check, and the item banks it is made of, from the lowest grades up. */
@@ -64,6 +69,7 @@ export interface ContentIndex {
   courses: CourseCard[]
   /** Everything needed to rank pathways without opening their files. */
   pathways: PathwayCard[]
+  labPaths: LabPathCard[]
 }
 
 type CoverageEntry = NonNullable<Coverage['subjects'][StateSubject]>[number]
