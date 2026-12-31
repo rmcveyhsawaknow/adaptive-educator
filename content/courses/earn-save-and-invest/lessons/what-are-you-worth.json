@@ -1,0 +1,218 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-are-you-worth",
+  "title": "What are you worth?",
+  "summary": "List what a person owns and owes, work out net worth, and find ways to raise it.",
+  "skills": ["social-studies.economics.worth-and-values"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The rich neighbor",
+      "body": "Mr. Vance has a big car, a boat and a pool. Mrs. Cho rides a bike and lives in a small flat. Mrs. Cho has \\$90,000 more than Mr. Vance. How can this be? (The numbers are made up.)"
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Own minus owe",
+      "body": "- An **asset** is what you own: cash, savings, a car, a home, stocks.\n- A **liability** is what you owe: a loan, a card bill, money from a friend.\n\nAssets minus liabilities is your **net worth**. Mr. Vance’s car, boat and pool belong mostly to the bank.",
+      "sources": ["net-worth"]
+    },
+    {
+      "id": "list",
+      "type": "image",
+      "title": "Dario’s list",
+      "image": {
+        "src": "media/worth.svg",
+        "alt": "Table. Dario owns: car 7,000 dollars, savings 1,800, tools 900, together 9,700. He owes: car loan 4,500, card 700, to Mom 300, together 5,500."
+      },
+      "body": "Dario’s net worth is 9,700 − 5,500 = \\$4,200. Use what a thing would bring *today*, and not what it cost. (The numbers are made up.)"
+    },
+    {
+      "id": "income",
+      "type": "text",
+      "title": "Not the same as income",
+      "body": "*Income* is what flows in each month. *Net worth* is what has stayed. It is like water: income is the tap, and net worth is the water in the tub. With a hole in the tub, a large tap does not help.\n\nA net worth below zero is common for young people with school loans. It tells nothing about who they are."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Is the raise in the tub?",
+      "problem": "Dario gets \\$300 more a month. For one year, he pays \\$200 of it on the car loan, and saves \\$50. He spends the rest.",
+      "work": [
+        "Loan: 12 × 200 = \\$2,400 less to owe.",
+        "Savings: 12 × 50 = \\$600 more to own.",
+        "Net worth: + \\$3,000."
+      ],
+      "answer": "\\$4,200 + \\$3,000 = \\$7,200, if his car keeps its price. (It will lose some.)"
+    },
+    {
+      "id": "try-net",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "net-worth",
+        "type": "numeric",
+        "skills": ["social-studies.economics.worth-and-values"],
+        "prompt": "Uma has \\$2,300 in savings, a car for \\$5,000, a car loan of \\$3,100 and a card bill of \\$400. What is her net worth in dollars?",
+        "answer": 3800,
+        "mistakes": [
+          {
+            "answer": 7300,
+            "feedback": "Take off what she owes."
+          },
+          {
+            "answer": 4200,
+            "feedback": "Take off the card bill, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Own minus owe.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7,300 − 3,500 = 3,800.",
+        "difficulty": 0.95,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "own-owe",
+          "type": "match",
+          "skills": ["social-studies.economics.worth-and-values"],
+          "prompt": "Match each thing with its side.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "a bike that is paid",
+              "right": "asset"
+            },
+            {
+              "id": "b",
+              "left": "a bill for the dentist",
+              "right": "liability"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Do you own it, or owe it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Assets are what you own. Liabilities are what you owe.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "worth-change",
+          "type": "numeric",
+          "skills": ["social-studies.economics.worth-and-values"],
+          "prompt": "Kim has \\$1,000. She borrows \\$4,000 and buys a car with the \\$5,000. A year later, the car is worth \\$3,900, and she still owes \\$3,000. What is her net worth now, in dollars?",
+          "answer": 900,
+          "mistakes": [
+            {
+              "answer": 3900,
+              "feedback": "She still owes something."
+            },
+            {
+              "answer": 1000,
+              "feedback": "This was at the start."
+            }
+          ],
+          "hints": [
+            {
+              "text": "The car minus the loan.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3,900 − 3,000 = 900.",
+          "difficulty": 1.45,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "try-ways",
+      "type": "check",
+      "title": "How to raise it",
+      "item": {
+        "id": "raise-worth",
+        "type": "multi",
+        "skills": ["social-studies.economics.worth-and-values"],
+        "prompt": "What raises net worth? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "paying off a loan"
+          },
+          {
+            "id": "b",
+            "text": "saving a part of a gift"
+          },
+          {
+            "id": "c",
+            "text": "buying a dress on credit",
+            "feedback": "Now you owe more."
+          },
+          {
+            "id": "d",
+            "text": "a home whose price goes up"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "More to own, or less to owe?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are two ways: own more, or owe less.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Which way is best?",
+      "item": {
+        "id": "best-raise",
+        "type": "choice",
+        "skills": ["social-studies.economics.worth-and-values"],
+        "prompt": "Dario has \\$700 left. His card costs 24% a year, and his savings pay 2%. What raises his net worth the most in a year?",
+        "options": [
+          {
+            "id": "a",
+            "text": "paying off the card"
+          },
+          {
+            "id": "b",
+            "text": "putting it into savings",
+            "feedback": "It brings 2%."
+          },
+          {
+            "id": "c",
+            "text": "buying new clothes",
+            "feedback": "They lose worth at once."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Compare 24% and 2%.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The card would cost him about \\$168 a year. Savings would bring \\$14.",
+        "difficulty": 1.45
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A plan that grows up with you”. What do you need at 8, at 28 and at 68?"
+    }
+  ]
+}

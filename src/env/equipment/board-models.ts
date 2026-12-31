@@ -10,6 +10,7 @@ import { isTown } from './town'
 import { toyOf } from './toys'
 import { hex, plate } from './plate'
 import { isQuantum } from './quantum'
+import { isSimulation } from './simulation-names'
 import { CASE_SCENES, MAP_SCENES, MORE_SCENES, SCENES, STORY_SCENES } from './scenes'
 import { isProp, isPropOf } from './props'
 import { boardOf, layout, MOST_BLOCKS, PROGRAM, run, squaresOf, blocksOn, type BlockKind } from './program'
@@ -438,6 +439,7 @@ export const isBoard = (equipment = ''): boolean =>
   isArranged(equipment) ||
   isMuseumPiece(equipment) ||
   isQuantum(equipment) ||
+  isSimulation(equipment) ||
   inScenes(equipment) ||
   isProp(equipment) ||
   inPlaces(equipment) ||
@@ -450,6 +452,7 @@ type Build = (world: World, id: string, equipment: string) => BoardModel
 /** What only some labs need. Each is a download of its own, so that the table opens fast. */
 const MORE: { has: (equipment?: string) => boolean; load: () => Promise<Build>; build?: Build }[] = [
   { has: isQuantum, load: async () => (await import('./quantum-models')).buildQuantum },
+  { has: isSimulation, load: async () => (await import('./simulation-models')).buildSimulation },
   { has: inScenes, load: async () => (await import('./scene-models')).buildScene },
   { has: isMap, load: async () => (await import('./map-models')).buildMap },
   { has: inCases, load: async () => (await import('./case-models')).buildCase },

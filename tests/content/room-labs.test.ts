@@ -71,6 +71,37 @@ const LABS: Record<string, { environment: Parameters<typeof play>[0]['environmen
   },
 }
 
+Object.assign(LABS, {
+  'a plan for foxes on the simulation board': {
+    environment: { kind: 'classroom' },
+    lab: lab(
+      [
+        material('valley', 'simulation-board', {
+          values: {
+            start: 40,
+            steps: 30,
+            spread: 1,
+            grow: 30,
+            room: 120,
+            lose: 28,
+            'open-lose': 1,
+            'cost-lose': 2,
+            limit: 10,
+            runs: 100,
+          },
+          names: { amount: 'foxes', step: 'year', lose: 'foxes that die on the road' },
+        }),
+      ],
+      [
+        step('run-first', 'switch-on', 'valley', { check: range('failed', 40, 100) }),
+        step('fewer-die', 'set', 'valley', { check: equals('lose', 12) }),
+        step('run-second', 'switch-on', 'valley', { check: range('failed', 0, 5) }),
+        step('see-price', 'inspect', 'valley', { check: equals('cost', 32) }),
+      ],
+    ),
+  },
+})
+
 const outdoors = (bay: string) => ({
   environment: { kind: 'science' as const, room: 'field-station' as const, bay },
 })

@@ -1,7 +1,7 @@
 # Review of A closer look at facts
 
 - Verdict: passed
-- Fingerprint: 0a59d022e398f2bd
+- Fingerprint: ee798cf9f9d9726d
 - Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,3 +37,4 @@ Nothing had to be fixed before release. The point that can wait is in the [comme
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Commas and periods stand inside the quotation marks. The lesson on causes begins with another question, which it answers, and has the text on the move again. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. One closing mark in a sample answer. The lesson was played in 3D and in flat view with the keyboard on a desktop.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: the lesson “Three texts, one answer”, and questions in other lessons and in the test. Taught, practiced by every learner and tested: RI.5.1, RI.5.2, RI.5.3, RI.3.5, RI.5.5, RI.3.6, RI.3.8, RI.4.6, RI.4.9, RI.5.9, RI.5.7. The review asked for wrong options that are as long as the right one. Every new and changed step was read and answered, and new sources and pictures were opened. The changed lessons and the test were played in flat view with the keyboard on a desktop, the new lessons in 3D, too. Can wait: the facts about young swifts in the test name no source.
+- 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: questions that a reader asks about a true text, paragraphs that lean on each other, and two questions in the test. The review had no points. The lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.

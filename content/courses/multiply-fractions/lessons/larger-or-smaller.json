@@ -5,7 +5,7 @@
   "summary": "See how large the answer will be before you multiply.",
   "skills": ["math.fractions.multiply"],
   "modalities": ["read", "interact"],
-  "minutes": 9,
+  "minutes": 11,
   "steps": [
     {
       "id": "recall",
@@ -147,6 +147,78 @@
           "difficulty": 0.6
         }
       ]
+    },
+    {
+      "id": "try-why-more",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-more-than-sixty",
+        "type": "choice",
+        "skills": ["math.fractions.multiply"],
+        "prompt": "$\\frac{6}{5}$ × 60 is **more** than 60. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because 60 is a much larger number",
+            "feedback": "Try $\\frac{6}{5}$ × 5. That is 6, and 6 is more than 5. So it does not depend on a large number."
+          },
+          {
+            "id": "b",
+            "text": "Because $\\frac{6}{5}$ is one whole and $\\frac{1}{5}$ more"
+          },
+          {
+            "id": "c",
+            "text": "Because you always get more when you multiply two numbers",
+            "feedback": "What about $\\frac{1}{2}$ × 60? You get 30."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is $\\frac{6}{5}$ more than 1 or less than 1? What does the extra part do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 × 60 is 60. Then $\\frac{1}{5}$ of 60 comes on top. So the answer has to be more than 60.",
+        "difficulty": 0.1
+      }
+    },
+    {
+      "id": "try-why-less",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-less-than-sixty",
+        "type": "choice",
+        "skills": ["math.fractions.multiply"],
+        "prompt": "$\\frac{4}{5}$ × 60 is **less** than 60. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because 60 cannot be cut into 5 equal parts",
+            "feedback": "It can: each part is 12. How many of the 5 parts do you take?"
+          },
+          {
+            "id": "b",
+            "text": "Because $\\frac{4}{5}$ has a 4 and a 5 in it, and both are less than 60",
+            "feedback": "Then $\\frac{6}{5}$ × 60 would be less than 60, too. Compare $\\frac{4}{5}$ with 1."
+          },
+          {
+            "id": "c",
+            "text": "Because $\\frac{4}{5}$ is less than 1, so you take only a part of 60"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is $\\frac{4}{5}$ more than 1 or less than 1?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You cut 60 into 5 equal parts and take only 4 of them. One part is left out, so the answer is less than 60.",
+        "difficulty": 0.1
+      }
     },
     {
       "id": "times-one",

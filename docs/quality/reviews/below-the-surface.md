@@ -1,7 +1,7 @@
 # Review of Below the surface
 
 - Verdict: passed
-- Fingerprint: 4a67e2599b2bb781
+- Fingerprint: 2879d621405a093f
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,3 +39,4 @@ Nothing had to be fixed before release. Two points can wait:
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `across-the-bridge`, cards go to scenes such as a rope bridge and a film camera. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. A yellow shape covered the scene. The author fixed it and looked at this lab again; the fix was seen by the reviewer in five other labs.
 - 2026-12-30, [#1448](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1448), rechecked by the Quality team, not the author. In the lab `across-the-bridge`, the feedback on the film cards names the place for each kind of card. The change was read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A new reply at the film camera, part 2 of the story again before the question on the room, and the story in short before the lesson on theme. The quotes were compared with the story, and they match. Each piece was put on every wrong place in code, and the replies fit. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1724](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1724), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. New steps on rhyme, on evidence, on how a theme grows and on what the kind of text does, and new questions in the check. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the changed checks were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. Corrected before the merge: two right sides of a match question could be swapped.

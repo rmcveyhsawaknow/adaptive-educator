@@ -7,7 +7,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["social-studies.economics.income-taxes"],
   "difficulty": 2.6,
-  "goal": "It is February 2027. Ravi is single and settles his taxes for 2026. All numbers are made up. The steps of the tax are the federal ones for 2026.\n\n1. *Which paper?* Five things stand for money that he got. Bring each to “W-2” if an employer paid him, to “1099” if a customer, a bank or a renter did, or to “No income” if it does not count as income.\n2. *Add up.* The restaurant paid him \\$30,000, photos brought \\$1,600, the bank paid \\$400 interest, and rent for his garage brought \\$1,000. Set the line “All income”.\n3. *Taxable.* Set the line “Taxable income” to what is left after a deduction of \\$16,000.\n4. *Tax.* Set the line “Income tax” to 10% of the first \\$12,400 and 12% of the rest.\n5. *The end.* His credit is \\$300, and \\$1,952 were taken off his checks during the year. Set the line “Refund” to what he gets back.\n\n(To keep it short, this lab leaves out the payroll tax on the photos.)",
+  "goal": "It is February 2027. Ravi is single and settles his taxes for 2026. All numbers are made up. The steps of the tax are the federal ones for 2026.\n\n1. *Which paper?* Five things stand for money that he got. Bring each to “W-2” if an employer paid him. Bring it to “Income without a W-2” if a customer, a bank or a renter did. If it does not count as income, bring it to “No income”.\n2. *Add up.* The restaurant paid him \\$30,000, photos brought \\$1,600, the bank paid \\$400 interest, and rent for his garage brought \\$1,000. Set the line “All income”.\n3. *Taxable.* Set the line “Taxable income” to what is left after a deduction of \\$16,000.\n4. *Tax.* Set the line “Income tax” to 10% of the first \\$12,400 and 12% of the rest.\n5. *The end.* His credit is \\$300, and \\$1,952 were taken off his checks during the year. Set the line “Refund” to what he gets back.\n\n(To keep it short, this lab leaves out the payroll tax on the photos.)",
   "materials": [
     {
       "id": "w2",
@@ -17,7 +17,7 @@
     },
     {
       "id": "f99",
-      "name": "Mail tray “1099”",
+      "name": "Mail tray “Income without a W-2”",
       "equipment": "place-mail-tray",
       "only": true
     },
@@ -109,7 +109,7 @@
       "steps": [
         {
           "id": "put-rest",
-          "instruction": "“Pay from the restaurant”. Bring it to “W-2”, “1099” or “No income”.",
+          "instruction": "“Pay from the restaurant”. Bring it to “W-2”, “Income without a W-2” or “No income”.",
           "action": "place",
           "target": "i-rest",
           "to": "w2",
@@ -123,7 +123,7 @@
         },
         {
           "id": "put-photo",
-          "instruction": "“A customer paid for photos”. Bring it to “W-2”, “1099” or “No income”.",
+          "instruction": "“A customer paid for photos”. Bring it to “W-2”, “Income without a W-2” or “No income”.",
           "action": "place",
           "target": "i-photo",
           "to": "f99",
@@ -133,11 +133,11 @@
             "value": 1
           },
           "hint": "Who paid him: an employer, somebody else, or family?",
-          "feedback": "A customer is no employer."
+          "feedback": "A customer is no employer. For less than \\$2,000, he may get no paper at all, but it is income."
         },
         {
           "id": "put-bank",
-          "instruction": "“Interest from the bank”. Bring it to “W-2”, “1099” or “No income”.",
+          "instruction": "“Interest from the bank”. Bring it to “W-2”, “Income without a W-2” or “No income”.",
           "action": "place",
           "target": "i-bank",
           "to": "f99",
@@ -151,7 +151,7 @@
         },
         {
           "id": "put-gift",
-          "instruction": "“A birthday gift from his aunt”. Bring it to “W-2”, “1099” or “No income”.",
+          "instruction": "“A birthday gift from his aunt”. Bring it to “W-2”, “Income without a W-2” or “No income”.",
           "action": "place",
           "target": "i-gift",
           "to": "nope",
@@ -165,7 +165,7 @@
         },
         {
           "id": "put-rent",
-          "instruction": "“Rent for his garage, through a website”. Bring it to “W-2”, “1099” or “No income”.",
+          "instruction": "“Rent for his garage, through a website”. Bring it to “W-2”, “Income without a W-2” or “No income”.",
           "action": "place",
           "target": "i-rent",
           "to": "f99",

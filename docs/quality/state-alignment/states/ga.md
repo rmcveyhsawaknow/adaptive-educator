@@ -6,26 +6,26 @@ Department of education: [Georgia Department of Education](https://gadoe.org/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 39 + 31 of 114, and 9 with a helper   | 39 + 31 of 114, and 9 with a helper   |
-| Math           | 3-5    | 76 + 39 of 135                        | 76 + 39 of 135                        |
+| Math           | 3-5    | 81 + 34 of 135                        | 81 + 34 of 135                        |
 | Math           | 6-8    | 103 + 29 of 164                       | 103 + 29 of 164                       |
-| Math           | 9-12   | 96 + 202 of 954, and 1 with a helper  | 96 + 202 of 954, and 1 with a helper  |
-| English        | K-2    | 42 + 152 of 584, and 23 with a helper | 42 + 152 of 584, and 23 with a helper |
-| English        | 3-5    | 38 + 148 of 501, and 21 with a helper | 38 + 148 of 501, and 21 with a helper |
-| English        | 6-8    | 28 + 197 of 431, and 39 with a helper | 28 + 197 of 431, and 39 with a helper |
+| Math           | 9-12   | 149 + 157 of 954, and 1 with a helper | 149 + 157 of 954, and 1 with a helper |
+| English        | K-2    | 73 + 148 of 584, and 38 with a helper | 73 + 148 of 584, and 38 with a helper |
+| English        | 3-5    | 85 + 204 of 501, and 43 with a helper | 85 + 204 of 501, and 43 with a helper |
+| English        | 6-8    | 28 + 200 of 431, and 39 with a helper | 28 + 200 of 431, and 39 with a helper |
 | English        | 9-12   | 41 + 387 of 604                       | 41 + 387 of 604                       |
 | Science        | K-2    | 11 + 23 of 47                         | 11 + 23 of 47                         |
-| Science        | 3-5    | 6 + 27 of 58                          | 6 + 27 of 58                          |
-| Science        | 6-8    | 11 + 41 of 66                         | 11 + 41 of 66                         |
-| Science        | 9-12   | 23 + 206 of 427                       | 23 + 206 of 427                       |
+| Science        | 3-5    | 8 + 25 of 58                          | 8 + 25 of 58                          |
+| Science        | 6-8    | 22 + 30 of 66                         | 22 + 30 of 66                         |
+| Science        | 9-12   | 22 + 207 of 427                       | 22 + 207 of 427                       |
 | Social studies | K-2    | 5 + 15 of 80                          | 5 + 15 of 80                          |
-| Social studies | 3-5    | 4 + 48 of 113                         | 4 + 48 of 113                         |
-| Social studies | 6-8    | 15 + 73 of 299                        | 15 + 73 of 299                        |
-| Social studies | 9-12   | 12 + 154 of 719                       | 12 + 154 of 719                       |
+| Social studies | 3-5    | 5 + 45 of 113                         | 5 + 45 of 113                         |
+| Social studies | 6-8    | 17 + 71 of 299                        | 17 + 71 of 299                        |
+| Social studies | 9-12   | 13 + 153 of 719                       | 13 + 153 of 719                       |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
 

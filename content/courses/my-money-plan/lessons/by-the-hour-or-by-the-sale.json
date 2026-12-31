@@ -1,0 +1,174 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "by-the-hour-or-by-the-sale",
+  "title": "By the hour or by the sale?",
+  "summary": "Tell four ways to be paid.",
+  "skills": ["social-studies.economics.earn-and-share-costs"],
+  "modalities": ["read", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Four pay days",
+      "body": "Four neighbors talk about pay day. One counts hours. One counts houses. One counts smiles. And one never counts at all. How can this be?"
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Why does a boss pay?",
+      "body": "A baker needs helpers. Without them, there is no bread to sell. So the boss buys their time and skill. This is what **pay** is for."
+    },
+    {
+      "id": "four",
+      "type": "image",
+      "title": "Four kinds",
+      "image": {
+        "src": "media/paid.svg",
+        "alt": "Table. Wage: for each hour, a cook. Salary: the same each month, a teacher. Commission: for each sale, a house seller. Tips: by happy guests, a food server."
+      },
+      "body": "A **wage** goes by the hour. A **salary** stays the same. A **commission** is a part of each sale. *Tips* come on top of a wage.",
+      "sources": ["pay-kinds"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What does Dee get?",
+      "problem": "Dee serves food for 5 hours. She gets \\$6 an hour. Guests leave \\$32 in tips.",
+      "work": ["Wage: 5 × 6 = \\$30.", "Tips: \\$32.", "30 + 32 = \\$62."],
+      "answer": "\\$62. On a slow day, it may be only \\$40. (We made up the numbers.)"
+    },
+    {
+      "id": "try-pay",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "wage-tips",
+        "type": "numeric",
+        "skills": ["social-studies.economics.earn-and-share-costs"],
+        "prompt": "Sam works 4 hours for \\$8 an hour. He gets \\$15 in tips. How many dollars is this in all?",
+        "answer": 47,
+        "mistakes": [
+          {
+            "answer": 32,
+            "feedback": "Add the tips."
+          },
+          {
+            "answer": 23,
+            "feedback": "He works 4 hours, not one."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First the hours. Then add the tips.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 × 8 = 32, and 32 + 15 = 47.",
+        "difficulty": -0.6,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "kinds-match",
+          "type": "match",
+          "skills": ["social-studies.economics.earn-and-share-costs"],
+          "prompt": "Match each person with the way they are paid.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "A cook gets \\$15 for each hour.",
+              "right": "wage"
+            },
+            {
+              "id": "b",
+              "left": "A man gets \\$50 for each phone that he sells.",
+              "right": "commission"
+            },
+            {
+              "id": "c",
+              "left": "A teacher gets the same each month.",
+              "right": "salary"
+            }
+          ],
+          "hints": [
+            {
+              "text": "By hour, by sale, or always the same?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many jobs mix two kinds.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "sales-pay",
+          "type": "numeric",
+          "skills": ["social-studies.economics.earn-and-share-costs"],
+          "prompt": "Mia gets \\$400 a week. For each bike that she sells, she gets \\$25 more. She sells 6 bikes. How many dollars does she get this week?",
+          "answer": 550,
+          "mistakes": [
+            {
+              "answer": 425,
+              "feedback": "She sold 6 bikes."
+            },
+            {
+              "answer": 150,
+              "feedback": "Add the \\$400."
+            }
+          ],
+          "hints": [
+            {
+              "text": "6 × 25, plus 400.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 × 25 = 150, and 400 + 150 = 550.",
+          "difficulty": -0.1,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "try-sure",
+      "type": "check",
+      "title": "Which one is sure?",
+      "item": {
+        "id": "sure-pay",
+        "type": "choice",
+        "skills": ["social-studies.economics.earn-and-share-costs"],
+        "prompt": "Mr. Park sells houses for a commission. In May, he sells none. What does he get in May?",
+        "options": [
+          {
+            "id": "a",
+            "text": "nothing"
+          },
+          {
+            "id": "b",
+            "text": "the same as in April",
+            "feedback": "This would be a salary."
+          },
+          {
+            "id": "c",
+            "text": "his pay for each hour",
+            "feedback": "This would be a wage."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is he paid *for*?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No sale, no pay. After a good month, he should put some money aside.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A stand of your own”. What if you are the boss?"
+    }
+  ]
+}

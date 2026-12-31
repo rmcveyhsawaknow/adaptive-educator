@@ -812,6 +812,24 @@ test('a quantum board runs a circuit and shows what was counted', async ({ page 
   expect(await page.evaluate(() => window.room.stage.stats.drawCalls)).toBeLessThan(100)
 })
 
+test('a simulation runs with the keyboard, and the words tell what the line shows', async ({ page }) => {
+  await openFixture(page, 'room.html?room=classroom&materials=models')
+  await page.waitForFunction(() => window.room)
+  const picture = () =>
+    page.evaluate(() => {
+      for (let i = 0; i < 40; i++) window.room.stage.step(100)
+      return document.querySelector<HTMLCanvasElement>('#stage')!.toDataURL()
+    })
+  await page.evaluate(() => window.room.world.setFocus('my-simulation-board'))
+  const before = await picture()
+  await page.getByRole('button', { name: 'Switch on the simulation' }).first().press('Enter')
+  await expect(page.getByText(/The mean of 100 runs for foxes is at 40 in year 0, /).first()).toBeAttached()
+  expect((await picture()) === before).toBe(false)
+  await page.getByRole('slider', { name: 'foxes that die on the road' }).first().press('ArrowLeft')
+  await expect(page.getByText(/The line is a pale one now/).first()).toBeAttached()
+  expect(await page.evaluate(() => window.room.stage.stats.drawCalls)).toBeLessThan(100)
+})
+
 test('a science lab has a table for cards, which stays within the scene budget', async ({ page }) => {
   await openFixture(page, 'room.html?room=science-lab&bay=discovery-table&materials=findings')
   await page.waitForFunction(() => window.room)

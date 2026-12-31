@@ -6,27 +6,27 @@ Department of education: [Illinois State Board of Education](https://www.isbe.ne
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 58 + 10 of 77, and 9 with a helper    | 58 + 10 of 77, and 9 with a helper    |
-| Math           | 3-5    | 99 + 15 of 114                        | 99 + 15 of 114                        |
+| Math           | 3-5    | 106 + 8 of 114                        | 106 + 8 of 114                        |
 | Math           | 6-8    | 114 + 10 of 126                       | 114 + 10 of 126                       |
-| Math           | 9-12   | 96 + 60 of 192, and 3 with a helper   | 96 + 60 of 192, and 3 with a helper   |
-| English        | K-2    | 60 + 39 of 224, and 17 with a helper  | 60 + 39 of 224, and 17 with a helper  |
-| English        | 3-5    | 60 + 21 of 262, and 31 with a helper  | 60 + 21 of 262, and 31 with a helper  |
-| English        | 6-8    | 102 + 36 of 273, and 36 with a helper | 102 + 36 of 273, and 36 with a helper |
+| Math           | 9-12   | 138 + 22 of 192, and 3 with a helper  | 138 + 22 of 192, and 3 with a helper  |
+| English        | K-2    | 96 + 9 of 224, and 36 with a helper   | 96 + 9 of 224, and 36 with a helper   |
+| English        | 3-5    | 135 + 15 of 262, and 76 with a helper | 135 + 15 of 262, and 76 with a helper |
+| English        | 6-8    | 103 + 40 of 273, and 36 with a helper | 103 + 40 of 273, and 36 with a helper |
 | English        | 9-12   | 53 + 65 of 228                        | 53 + 65 of 228                        |
 | Science        | K-2    | 49 + 33 of 118, and 10 with a helper  | 49 + 33 of 118, and 10 with a helper  |
-| Science        | 3-5    | 72 + 57 of 161, and 1 with a helper   | 72 + 57 of 161, and 1 with a helper   |
-| Science        | 6-8    | 68 + 109 of 226                       | 68 + 109 of 226                       |
+| Science        | 3-5    | 83 + 48 of 161, and 1 with a helper   | 83 + 48 of 161, and 1 with a helper   |
+| Science        | 6-8    | 119 + 59 of 226                       | 119 + 59 of 226                       |
 | Science        | 9-12   | 66 + 127 of 249                       | 66 + 127 of 249                       |
 | Social studies | K-2    | 16 + 18 of 37                         | 16 + 18 of 37                         |
-| Social studies | 3-5    | 14 + 33 of 51                         | 14 + 33 of 51                         |
-| Social studies | 6-8    | 23 + 38 of 71                         | 23 + 38 of 71                         |
+| Social studies | 3-5    | 20 + 20 of 51, and 2 with a helper    | 20 + 20 of 51, and 2 with a helper    |
+| Social studies | 6-8    | 25 + 36 of 71                         | 25 + 36 of 71                         |
 | Social studies | 9-12   | 12 + 48 of 106                        | 12 + 48 of 106                        |
-| Computing      | K-2    | 4 + 6 of 23                           | 4 + 6 of 23                           |
+| Computing      | K-2    | 4 + 6 of 23                           | 9 + 7 of 23, and 4 with a helper      |
 | Computing      | 3-5    | 8 + 16 of 26                          | 8 + 16 of 26                          |
 | Computing      | 6-8    | 10 + 12 of 29                         | 10 + 12 of 29                         |
 | Computing      | 9-12   | 9 + 37 of 71                          | 9 + 37 of 71                          |

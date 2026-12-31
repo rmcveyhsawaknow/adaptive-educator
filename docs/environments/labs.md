@@ -807,6 +807,68 @@ A check on the board can read these. All but the counts are there before the mac
 - The board has 16 places. With 5 qubits it draws 16 of the 32 results, the likeliest ones. The spheres and the text beside them show the state at the end of the circuit.
 - What the model leaves out: errors when reading a qubit, qubits that fall back to 0 by themselves, and measuring in the middle of a circuit. Gates on real machines also differ from each other in how good they are.
 
+### Simulations
+
+A `simulation-board` works out one amount step by step, such as the foxes in a valley year by year or the warmth in a house hour by hour. The learner sets what the course leaves open and switches the simulation on. A line grows on a screen, and the words beside it tell the same. After a change the line stays as a pale one, so two runs can be compared. Everything runs on the device. Chance comes from a fixed `seed`: each learner gets the same runs, and every further run draws new ones.
+
+```json
+{
+  "id": "valley",
+  "name": "Fox valley",
+  "equipment": "simulation-board",
+  "values": {
+    "start": 40, "steps": 30, "grow": 30, "room": 120,
+    "lose": 28, "open-lose": 1, "lose-max": 40, "cost-lose": 2,
+    "spread": 1, "runs": 100, "limit": 10
+  },
+  "names": { "amount": "foxes", "step": "year", "lose": "foxes that die on the road", "money": "thousand dollars" }
+}
+```
+
+In each step the board does this, in this order. A rule without a value is off.
+
+| Rule                  | What it does                                                                                                                                       |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `start`               | The amount at the start, 100 unless set                                                                                                            |
+| `grow`                | Percent of the amount that comes                                                                                                                   |
+| `room`                | The most there is room for. `grow` gets smaller the closer the amount comes to it, and above it the amount shrinks                                 |
+| `add`                 | A fixed number that comes                                                                                                                          |
+| `lose`                | Percent of the amount that goes                                                                                                                    |
+| `rest`                | The level that `lose` goes toward, 0 unless set. For a warm house it is the temperature outside, and `lose` is a percentage of the difference      |
+| `take`                | A fixed number that is taken, such as a catch. No more than there is                                                                               |
+| `harm`, `harm-chance` | Percent of the amount that is lost in a bad step, and the chance in percent that a step is a bad one                                               |
+
+`grow`, `add` and `lose` are all worked out from the amount at the start of the step.
+
+| Other `values`                         |                                                                                                                                                    |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `steps`                                | How many steps a run has, up to 200. 20 unless set                                                                                                 |
+| `open-lose` and so on                  | With 1 the learner can change this rule. It needs a value to start with. `start` can be open too                                                    |
+| `lose-min`, `lose-max`, `lose-step`    | What the learner can choose from. Unless set, percentages go from 0 to 100 and numbers from 0 to twice the value, by steps of 1. The steps have to end on the max                    |
+| `cost-lose`                            | The price of changing an open rule by 1, up or down, from the value in the course. It is paid once, not in each step                               |
+| `limit`                                | A line that must not be crossed. When `start` in the course is on or above it, a run fails below it. Otherwise it fails above it. For a species that dies out, use 1                                 |
+| `spread`                               | With 1 growth, loss and harm are drawn one by one, and amounts are whole numbers. Use it for what is counted, with whole numbers for `start`, `add` and `take`, and without `rest`                   |
+| `runs`, `open-runs`                    | 1, 10 or 100 runs at once. With `open-runs` the learner chooses, and a check reads `runs` as text, such as `"100"`. Only with chance, because all runs are the same without it                        |
+| `seed`                                 | A whole number. Another one gives other runs                                                                                                       |
+
+`names` says what a rule is called, by its id. `amount`, `step`, `unit`, `money` and `limit` can have names, too. Write a name so that it fits into "Raise the … to 19 %" and "The line for … is at 40 in year 0". The content check finds values and names that the board does not know.
+
+| Property                                                               | What a check can read. All but `cost`, `taken` and the settings are `none` before a run, and after a change until the next run |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `end`, `lowest`, `highest`                                             | The amount at the end, and the lowest and highest of a run. The mean of all runs                                 |
+| `failed`                                                               | How many percent of the runs crossed the limit. With one run, 0 or 100                                           |
+| `cost`                                                                 | What the changes cost                                                                                            |
+| `taken`                                                                | How many runs were made at once, 0 before a run                                                                  |
+| `total-add`, `total-grow`, `total-lose`, `total-take`, `total-harm`    | What came and went over the whole run. The start with what came and without what went is the end                 |
+| `lose` and so on                                                       | What the learner has set                                                                                         |
+
+- When the learner may try many plans, use one `set` step with the hardest rule in `check`, such as `failed`, and the others in `given`, each with its own `feedback` and about the same board. Put a result that is `none` before a run in `check`, and `cost`, `taken` or a setting in `given`, or word the feedback so that it also fits a learner who has not run it yet. Runs are free, and Check says that this is the plan. Two steps for two rules could be passed with two different plans.
+- A `switch-on` step with a check counts each run that does not pass as a wrong try. Use it when the learner knows the numbers. In an assessment the last run is the answer, so use `switch-on` with `given` there.
+- The switch stays on after a run, so two `switch-on` steps right after each other are both done with one run. Let the learner change a number in between. Any change clears the results and switches it off.
+- Results with chance differ from run to run. Try your numbers with several seeds and leave room in the range. Ask for `failed` only with a `limit` and with 100 runs.
+- For a budget of energy, use `add` for what a heater gives, `lose` with `rest` for what goes through the walls, and `total-add` and `total-lose` to compare both. A close look at the board tells them, and the lowest and highest point.
+- What the model leaves out: ages, seasons, two kinds that depend on each other, and anything that spreads over a map. Say in the lesson which of these matter for the real case, and give the source of your numbers.
+
 `placed` works everywhere. It is how many pieces of the `target` are on the material in `to`.
 
 ## How steps are checked
