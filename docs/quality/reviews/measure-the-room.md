@@ -1,7 +1,7 @@
 # Review of Area, perimeter and volume
 
 - Verdict: passed
-- Fingerprint: 9adef69d5176132a
+- Fingerprint: 7bd8f40624dedbd4
 - Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,3 +39,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The goal of the task with the box no longer says that five cubes make one row. The test was played in 3D and in flat view with the keyboard on a desktop.
 - 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), rechecked by the Quality team, not the author. More of grade 4 math for Delaware and Texas. New steps and questions in two lessons and the test. The changed lessons and the test were played in flat view with the keyboard on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at. The summary of the test names the right number of questions now.
 - 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), second round, rechecked by the Quality team, not the author. New: one question on a rule in each of two lessons, and two in the test. The changed lessons and the test were played in flat view with the keyboard on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: pictures with unit squares, a shape with six sides, two rooms with the same area, and both rules for the space in a box. The test did not change. The review found a picture that showed the answer to its own question. A question mark stands there now, and the description of the picture says so. The new and changed lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.

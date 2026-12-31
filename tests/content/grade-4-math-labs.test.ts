@@ -79,7 +79,7 @@ describe('the labs for grade 4 math', () => {
     expect(session.isDone('look-equal')).toBe(false)
     world.set('grid-2', 'x1', 2)
     world.perform('inspect:grid-2')
-    go('c3-up', 'c3-across', 'look-right')
+    go('c3-up', 'c3-across', 'look-right', 'lay-strips', 'set-corner', 'look-corner')
     expect(session.result).toBeTruthy()
   })
 
@@ -165,7 +165,7 @@ describe('the tasks in the tests for grade 4 math', () => {
   ])(
     '%s takes a step back when a mark goes to the empty pile at the end',
     async (id, marks, pile, lost) => {
-      const { world, task } = await doneTask('multiply-fractions', 'share-and-multiply', id)
+      const { world, task } = await doneTask('multiply-fractions', 'plots-check', id)
       const last = world.things.filter((thing) => thing.id.startsWith(marks)).at(-1)!.id
       world.perform(`pick-up:${last}`)
       world.perform(`receive:${pile}`)
@@ -179,7 +179,7 @@ describe('the tasks in the tests for grade 4 math', () => {
       ['check-make-lines', 'line-grid', 'y4', 2, 't-look-lines'],
       ['check-make-triangle', 'triangle-grid', 'x2', 5, 't-look-triangle'],
     ] as const) {
-      const { world, task } = await doneTask('angles-and-grids', 'grid-check', id)
+      const { world, task } = await doneTask('angles-and-grids', 'shape-check', id)
       if (id === 'check-draw-fold') world.set(grid, 'x2', 9)
       world.set(grid, property, value)
       world.perform(`inspect:${grid}`)
