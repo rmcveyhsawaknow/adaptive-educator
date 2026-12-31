@@ -5,7 +5,7 @@
   "title": "Test a push",
   "summary": "Test a small push and a big push in a fair way.",
   "skills": ["science.forces.push-pull"],
-  "goal": "You pushed the same box on the same floor with a small push and with a big push. The cards lie on the right trays.",
+  "goal": "First, make a plan. What stays the same, and what do you change? Put the three cards on the trays: the box, the floor and the push. Then test on rough wood. Start with a small push of 2. Then try a big push of 10. At the end, put the card that says what you found out on the last tray.",
   "difficulty": -3.3,
   "materials": [
     {
@@ -57,7 +57,7 @@
     },
     {
       "id": "fast-card",
-      "name": "A big push makes it go faster",
+      "name": "Just the big push moves the box",
       "equipment": "word-card",
       "values": {
         "block": 1
@@ -65,7 +65,7 @@
     },
     {
       "id": "stop-card",
-      "name": "A big push makes it stop",
+      "name": "Just the small push moves the box",
       "equipment": "word-card",
       "values": {
         "block": 1
@@ -139,19 +139,19 @@
         },
         {
           "id": "small",
-          "instruction": "First a small push from the left: 4. What does the box do?",
+          "instruction": "First a small push from the left: 2. What does the box do?",
           "action": "set",
           "target": "push-box",
           "check": {
             "type": "equals",
             "property": "from-left",
-            "value": 4
+            "value": 2
           },
-          "feedback": "Set the push from the left to 4."
+          "feedback": "Set the push from the left to 2."
         },
         {
           "id": "big",
-          "instruction": "Now a big push from the left: 10. What does the box do now?",
+          "instruction": "The box did not move. Now a big push from the left: 10. What does the box do now?",
           "action": "set",
           "target": "push-box",
           "check": {
@@ -163,7 +163,7 @@
         },
         {
           "id": "put-found",
-          "instruction": "What did you find out: does a big push make it go faster, or does it make it stop? Put your card on the tray “I found it out”.",
+          "instruction": "What did you find out: does a big push move the box, or does a small push move it? Put your card on the tray “I found it out”.",
           "action": "place",
           "target": "fast-card",
           "to": "found-tray",
@@ -172,7 +172,7 @@
             "property": "placed",
             "value": 1
           },
-          "feedback": "Think of the box. What did it do with 10?"
+          "feedback": "Think of the box. What did it do with 2, and what did it do with 10?"
         }
       ]
     }

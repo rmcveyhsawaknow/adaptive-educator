@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "ask-and-tell-check",
-  "minutes": 10,
+  "minutes": 13,
   "title": "Ask and tell",
-  "summary": "Eleven questions and one task about asking, reading sources and telling why.",
+  "summary": "Thirteen questions and two tasks about asking, reading sources and telling why.",
   "passScore": 0.7,
   "place": {
     "variant": "long-ago-and-now",
@@ -69,6 +69,90 @@
       ],
       "explanation": "The answer matters to many people, and you need many small answers for it.",
       "difficulty": -2.6
+    },
+    {
+      "id": "b-print-big",
+      "type": "task",
+      "skills": ["social-studies.inquiry.big-questions"],
+      "prompt": "Print a big question, and tell why it matters.",
+      "explanation": "“How did our town begin?” needs a long answer. It matters, because it tells why we live here.",
+      "difficulty": -2.1,
+      "points": 1,
+      "goal": "In the press, put three blocks in order: first the big question, then “It matters, because”, then the reason that fits. Two blocks do not fit. Leave them out. At the end, look closely at the press.",
+      "materials": [
+        {
+          "id": "t-press-big",
+          "name": "Press",
+          "equipment": "row",
+          "values": {
+            "press": 1
+          }
+        },
+        {
+          "id": "began",
+          "name": "How did our town begin?",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "door",
+          "name": "Is the shop door red?",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "because",
+          "name": "It matters, because",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "reason",
+          "name": "it tells why we live here.",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "pretty",
+          "name": "red is a pretty color.",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-big",
+          "title": "Print it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "p-big",
+              "instruction": "Put the big question first, then “It matters, because”, then the reason that fits. Then look closely at the press.",
+              "action": "inspect",
+              "target": "t-press-big",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "began-because-reason"
+              },
+              "feedback": "A big question needs a long answer. Can you answer it with just yes or no? Then it is not a big one.",
+              "until": ["began", "door", "because", "reason", "pretty"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "b-kinds",
@@ -226,6 +310,38 @@
       "difficulty": -2.1
     },
     {
+      "id": "b-photo-and-law",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.find-sources"],
+      "prompt": "You find an old photo. Many women walk down a street with signs: “Votes for women!” On the back it says 1917. In 1920, a new law let women all over the country vote. Which question helps you see what the photo has to do with the new law?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“How big is the photo?”",
+          "feedback": "Does the size tell about the law?"
+        },
+        {
+          "id": "b",
+          "text": "“Did this walk help to change the law?”"
+        },
+        {
+          "id": "c",
+          "text": "“Who made the shoes of the women?”",
+          "feedback": "Shoes do not tell about the law."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for a question about the walk **and** the law.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The photo is from 1917. The law came three years later. So you ask if the walk helped to change it.",
+      "difficulty": -1.6,
+      "sources": ["na-vote"]
+    },
+    {
       "id": "b-ask-first-driver",
       "type": "choice",
       "skills": ["social-studies.history.why-it-happened"],
@@ -257,17 +373,64 @@
       "difficulty": -2.1
     },
     {
+      "id": "b-ask-group",
+      "type": "choice",
+      "skills": ["social-studies.history.why-it-happened"],
+      "prompt": "Long ago, the kids in one school wrote letters to the mayor. Then the town built a safe path to the school. You want to know how this **group** changed things. What do you ask them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“What did you all write, and what did the mayor do then?”"
+        },
+        {
+          "id": "b",
+          "text": "“What pen did you use?”",
+          "feedback": "A pen does not tell what changed."
+        },
+        {
+          "id": "c",
+          "text": "“Who is the tallest of you?”",
+          "feedback": "That does not tell what the group did."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which question brings what they did and what came next?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The answer tells what the group did, and what came of it.",
+      "difficulty": -2.1
+    },
+    {
       "id": "b-view-doctors",
       "type": "choice",
       "skills": ["social-studies.history.why-it-happened"],
       "prompt": "Long ago, many people said: “Girls can not be doctors.” What do most people say **now**?",
       "options": [
-        { "id": "a", "text": "“Girls and boys can both be doctors.”" },
-        { "id": "b", "text": "“Just boys can be doctors.”", "feedback": "Do most people think that now?" },
-        { "id": "c", "text": "“No one needs a doctor.”", "feedback": "Who helps you when you are sick?" }
+        {
+          "id": "a",
+          "text": "“Girls and boys can both be doctors.”"
+        },
+        {
+          "id": "b",
+          "text": "“Just boys can be doctors.”",
+          "feedback": "Do most people think that now?"
+        },
+        {
+          "id": "c",
+          "text": "“No one needs a doctor.”",
+          "feedback": "Who helps you when you are sick?"
+        }
       ],
       "answer": "a",
-      "hints": [{ "text": "Who can be a doctor now?", "cost": 0.25 }],
+      "hints": [
+        {
+          "text": "Who can be a doctor now?",
+          "cost": 0.25
+        }
+      ],
       "explanation": "What most people think has changed.",
       "difficulty": -1.6
     },

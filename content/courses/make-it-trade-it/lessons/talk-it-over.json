@@ -5,7 +5,7 @@
   "summary": "Listen, take turns and see what others think.",
   "skills": ["social-studies.civics.fair-talk"],
   "modalities": ["listen", "watch", "interact"],
-  "minutes": 5,
+  "minutes": 7,
   "steps": [
     {
       "id": "recall",
@@ -66,6 +66,112 @@
       "title": "What do you think?",
       "body": "You think ball is fun. Leo has a hurt leg. Ball is no fun for him today. Ask: “What do you think, and why?” Then you know more.",
       "sources": ["c3"]
+    },
+    {
+      "id": "compare",
+      "type": "text",
+      "title": "Your view and my view",
+      "body": "Now put the two views next to each other. What is **not** the same? You want ball, and Leo wants art. What **is** the same? You both want to have fun with your friends. If you know what is the same, you can find a way that is good for both."
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Compare two views",
+      "item": {
+        "id": "compare-window",
+        "type": "choice",
+        "skills": ["social-studies.civics.fair-talk"],
+        "prompt": "You want to read in the tent, because it is quiet there. Mia wants to play in the tent, because she likes to hide. What is the **same** in both views?",
+        "options": [
+          {
+            "id": "a",
+            "text": "You both want to be in the tent."
+          },
+          {
+            "id": "b",
+            "text": "You both want to read.",
+            "feedback": "Mia wants to play."
+          },
+          {
+            "id": "c",
+            "text": "You both want it quiet.",
+            "feedback": "Is it quiet when Mia plays?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do both of you say?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You both want the tent. What you want to do in it is not the same.",
+        "difficulty": -2.6
+      },
+      "others": [
+        {
+          "id": "compare-differ",
+          "type": "choice",
+          "skills": ["social-studies.civics.fair-talk"],
+          "prompt": "You say: “I like the slide.” Tom says: “I am scared of the slide.” Do you think the same?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, you both like it.",
+              "feedback": "Listen to Tom again."
+            },
+            {
+              "id": "b",
+              "text": "No. You like it, and Tom does not."
+            },
+            {
+              "id": "c",
+              "text": "Yes, you are both scared.",
+              "feedback": "What did you say?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Say what you think. Then say what Tom thinks.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You like the slide. Tom is scared of it. Both can be true.",
+          "difficulty": -3.1
+        },
+        {
+          "id": "compare-solve",
+          "type": "choice",
+          "skills": ["social-studies.civics.fair-talk"],
+          "prompt": "You want the light on, because you want to draw. Your sister wants it off, because she wants to sleep. What is a way that is good for **both**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave the light on all night.",
+              "feedback": "Is that good for your sister?"
+            },
+            {
+              "id": "b",
+              "text": "Tell her that she is wrong.",
+              "feedback": "She has a good reason, too."
+            },
+            {
+              "id": "c",
+              "text": "Draw in the next room. Then the light can be off here."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does each of you need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can draw, and she can sleep. That is good for both views.",
+          "difficulty": -2.1
+        }
+      ]
     },
     {
       "id": "nice",

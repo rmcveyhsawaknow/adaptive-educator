@@ -1,0 +1,187 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "make-a-toy-seed",
+  "title": "Make a toy seed",
+  "summary": "Build a toy seed that travels, test it, and make it better.",
+  "skills": ["science.life.pollen-and-seeds"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Off it goes!",
+      "transcript": "A real seed can fly, or ride on a dog. Can you make one that does it, too? Now you build it with your own hands."
+    },
+    {
+      "id": "steps",
+      "type": "image",
+      "title": "Go step by step",
+      "image": {
+        "src": "media/toy-seed-steps.svg",
+        "alt": "Four boxes. 1. Plan: a drawing. 2. Make: a seed with threads. 3. Test: the wind blows at it. 4. Change: a wide paper top."
+      },
+      "body": "Pick how your seed should travel: in the wind, or on fur. Draw it. Make it from two or more parts. Test it. Then change one thing, and test it again."
+    },
+    {
+      "id": "parts",
+      "type": "text",
+      "title": "Pick the parts",
+      "body": "What does each part do? A wide, light top catches the wind. Small hooks hold on to fur. A round, smooth ball does not hold on, and it drops fast."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Bo makes a seed for the wind: a bean with a tiny paper flag. It drops like a stone. What can Bo change?",
+      "work": ["The bean is heavy, and the flag is small.", "A wider top catches more wind."],
+      "answer": "Bo takes a wide paper top and a smaller bean. Then Bo tests it again."
+    },
+    {
+      "id": "ready",
+      "type": "check",
+      "title": "Are you ready?",
+      "item": {
+        "id": "ready-seed-fur",
+        "type": "choice",
+        "skills": ["science.life.pollen-and-seeds"],
+        "prompt": "Your toy seed should ride on a wool sock. What do you put on it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a smooth ribbon",
+            "feedback": "Does a ribbon hold on to wool?"
+          },
+          {
+            "id": "b",
+            "text": "strips of hook tape"
+          },
+          {
+            "id": "c",
+            "text": "a wide paper top",
+            "feedback": "That is good for the wind."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What holds on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The hooks hold on to the wool, as a burr holds on to fur.",
+        "difficulty": -2.6
+      },
+      "others": [
+        {
+          "id": "ready-seed-test",
+          "type": "choice",
+          "skills": ["science.life.pollen-and-seeds"],
+          "prompt": "You made a seed for the wind. How do you test it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "I let it go, and I look how it falls."
+            },
+            {
+              "id": "b",
+              "text": "I put it in a box and shut the lid.",
+              "feedback": "Can you see how it flies then?"
+            },
+            {
+              "id": "c",
+              "text": "I ask what it costs.",
+              "feedback": "That does not tell how it flies."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What should it do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You see if it falls straight down or floats.",
+          "difficulty": -3.1
+        },
+        {
+          "id": "ready-seed-real",
+          "type": "choice",
+          "skills": ["science.life.pollen-and-seeds"],
+          "prompt": "How do you tell that your toy seed works **like a real one**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“It is as red as a rose.”",
+              "feedback": "Does the color make it travel?"
+            },
+            {
+              "id": "b",
+              "text": "“It took me an hour.”",
+              "feedback": "That tells about you."
+            },
+            {
+              "id": "c",
+              "text": "“Its paper top catches the wind, like the fluff on a real seed.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one tells what a part does?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You say which part does the same job in the real seed.",
+          "difficulty": -2.1
+        }
+      ]
+    },
+    {
+      "id": "toy-seed",
+      "type": "helper",
+      "title": "Your toy seed",
+      "skills": ["science.life.pollen-and-seeds"],
+      "difficulty": -2.1,
+      "body": "1. Pick how your seed should travel: in the wind, or on fur.\n2. Draw it. Say what each part does.\n3. Make it from two or more parts, such as paper, cotton, yarn, tape and a dry bean.\n4. Test it. Let it go in front of a fan or in the wind, or press it on a wool sock.\n5. Change one thing, and test it again.\n6. Say how it is like a real seed.",
+      "minutes": 12,
+      "things": [
+        "paper and a pencil",
+        "paper, cotton, yarn, tape, a dry bean",
+        "a wool sock, or a place with some wind"
+      ],
+      "lookFor": [
+        {
+          "id": "plan",
+          "text": "They say how the seed should travel, and what each part does.",
+          "back": "parts",
+          "must": true
+        },
+        {
+          "id": "made",
+          "text": "The toy seed has two or more parts.",
+          "back": "steps",
+          "must": true
+        },
+        {
+          "id": "test",
+          "text": "They test it, and they say what it did.",
+          "back": "steps",
+          "must": true
+        },
+        {
+          "id": "change",
+          "text": "They change one thing and test it again.",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "real",
+          "text": "They say how it is like a real seed.",
+          "back": "parts",
+          "must": true
+        }
+      ],
+      "grownUp": true
+    }
+  ]
+}
