@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "weather-water-climate-check",
-  "minutes": 31,
+  "minutes": 33,
   "title": "Show what you can do",
-  "summary": "Twenty-five questions about water, weather, human impact and climate.",
+  "summary": "Twenty-six questions about water, weather, human impact and climate.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -137,6 +137,155 @@
       ],
       "explanation": "Without the trees, there is far less transpiration. So the air gets less water from the land.",
       "difficulty": 1
+    },
+    {
+      "id": "check-cycle-model",
+      "type": "task",
+      "skills": ["science.earth.water-cycle"],
+      "prompt": "Put several paths of water into one model.",
+      "goal": "You make a model of a valley in the Alps. Lay each path on “Needs energy from the Sun” or on “Pulled by gravity”. Then lay the card that tells how the water gets from the lake back to the glacier on “Back up to the glacier”.",
+      "materials": [
+        {
+          "id": "needs-sun",
+          "name": "Needs energy from the Sun",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "pulled",
+          "name": "Pulled by gravity",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "back-up",
+          "name": "Back up to the glacier",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "glacier-slides",
+          "name": "the glacier slides slowly downhill",
+          "equipment": "card"
+        },
+        {
+          "id": "lake-vapor",
+          "name": "water of the lake becomes vapor",
+          "equipment": "card"
+        },
+        {
+          "id": "hail",
+          "name": "hail falls from a cloud",
+          "equipment": "card"
+        },
+        {
+          "id": "ice-water",
+          "name": "the end of the glacier turns to water",
+          "equipment": "card"
+        },
+        {
+          "id": "by-air",
+          "name": "as vapor, then as a cloud, then as snow",
+          "equipment": "card"
+        },
+        {
+          "id": "by-river",
+          "name": "as a river that flows from the lake to the top",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "model",
+          "title": "Build it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "g-slides",
+              "instruction": "Lay the sliding glacier on a chart.",
+              "action": "place",
+              "target": "glacier-slides",
+              "to": "pulled",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which way does it go?",
+              "feedback": "Ice slides downhill. Gravity pulls it."
+            },
+            {
+              "id": "g-hail",
+              "instruction": "Lay the hail on a chart.",
+              "action": "place",
+              "target": "hail",
+              "to": "pulled",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which way does it go?",
+              "feedback": "Hail falls. Gravity pulls it."
+            },
+            {
+              "id": "g-vapor",
+              "instruction": "Lay the water of the lake on a chart.",
+              "action": "place",
+              "target": "lake-vapor",
+              "to": "needs-sun",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What does water need to become vapor?",
+              "feedback": "Water needs energy to evaporate. It comes from the Sun."
+            },
+            {
+              "id": "g-melt",
+              "instruction": "Lay the end of the glacier on a chart.",
+              "action": "place",
+              "target": "ice-water",
+              "to": "needs-sun",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What does ice need to melt?",
+              "feedback": "Ice needs heat to melt. It comes from the Sun."
+            },
+            {
+              "id": "g-back",
+              "instruction": "How does the water get from the lake back up to the glacier? Lay the card.",
+              "action": "place",
+              "target": "by-air",
+              "to": "back-up",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "No river flows uphill.",
+              "feedback": "The Sun lifts the water as vapor. It forms a cloud, and falls as snow on the glacier."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "The Sun gives the energy to melt ice and to lift water as vapor. Gravity pulls ice, rivers and hail down. Together they keep the water going around.",
+      "difficulty": 0.9
     },
     {
       "id": "check-fog",

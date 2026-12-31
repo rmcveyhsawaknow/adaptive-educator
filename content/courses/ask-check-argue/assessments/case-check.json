@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "case-check",
-  "minutes": 25,
-  "title": "Show what you can do",
-  "summary": "Nineteen questions about asking, checking, and arguing with evidence.",
+  "minutes": 22,
+  "title": "Show what you know about views and arguments",
+  "summary": "Fifteen questions about views, claims, arguments and explanations.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -13,18 +13,6 @@
     "bay": "flag-room"
   },
   "parts": [
-    {
-      "id": "questions",
-      "title": "Big and small questions",
-      "domains": ["social-studies.inquiry.big-and-small"],
-      "floor": 0.15
-    },
-    {
-      "id": "sources",
-      "title": "Choose sources",
-      "domains": ["social-studies.inquiry.choose-sources"],
-      "floor": 0.25
-    },
     {
       "id": "views",
       "title": "The view behind a source",
@@ -51,242 +39,6 @@
     }
   ],
   "items": [
-    {
-      "id": "check-help-question",
-      "type": "choice",
-      "skills": ["social-studies.inquiry.big-and-small"],
-      "prompt": "Big question: “Why did sailors get sick on long trips in 1700?” Which **small question** helps the most?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Which of the ships was the prettiest one?",
-          "feedback": "Does that tell why they got sick?"
-        },
-        {
-          "id": "b",
-          "text": "What did they eat for all those weeks?"
-        },
-        {
-          "id": "c",
-          "text": "How many ships are there today?",
-          "feedback": "Is that about 1700?"
-        },
-        {
-          "id": "d",
-          "text": "Do I like to travel by ship?",
-          "feedback": "Is that about the sailors?"
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "What could make people sick?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Food can make people sick or keep them healthy, and lists of ship’s food can tell.",
-      "difficulty": -0.6
-    },
-    {
-      "id": "check-people-question",
-      "type": "choice",
-      "skills": ["social-studies.inquiry.big-and-small"],
-      "prompt": "You study a school that opened its doors to **all** children in 1955. Which question is about the **people** who made this change?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Who spoke up for it, and what did they risk?"
-        },
-        {
-          "id": "b",
-          "text": "What color were the doors of the school then?",
-          "feedback": "Is that about people?"
-        },
-        {
-          "id": "c",
-          "text": "How tall is the school?",
-          "feedback": "Is that about people?"
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Which question asks “who”?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "People made this change. The question looks for them.",
-      "difficulty": -1.1
-    },
-    {
-      "id": "check-open-word",
-      "type": "choice",
-      "skills": ["social-studies.inquiry.big-and-small"],
-      "prompt": "A class asks a small question: “How many **children** worked in the mill in 1900?” One list counts everyone under 12. Another counts everyone under 16. So the numbers are not the same. What should the class do?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Take the higher number.",
-          "feedback": "What does that number count?"
-        },
-        {
-          "id": "b",
-          "text": "Say that both lists are wrong.",
-          "feedback": "Could each be right for what it counts?"
-        },
-        {
-          "id": "c",
-          "text": "Add the two numbers.",
-          "feedback": "Who would be counted twice?"
-        },
-        {
-          "id": "d",
-          "text": "Say first what “children” means here: under 12, or under 16."
-        }
-      ],
-      "answer": "d",
-      "hints": [
-        {
-          "text": "Why do the two lists not agree?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "“Children” can be understood in two ways. Say which one you mean, and then both lists can help.",
-      "difficulty": -0.1
-    },
-    {
-      "id": "check-open-big",
-      "type": "choice",
-      "skills": ["social-studies.inquiry.big-and-small"],
-      "prompt": "Big question: “Was the new railroad **good** for our town?” Ben says yes, because shops sold more. Rosa says no, because two farms lost their land. Why do they not agree?",
-      "options": [
-        {
-          "id": "a",
-          "text": "“Good” means something else to each of them."
-        },
-        {
-          "id": "b",
-          "text": "One of them has never seen a railroad.",
-          "feedback": "Does the text say so?"
-        },
-        {
-          "id": "c",
-          "text": "You can look up the one right answer in a list of trains.",
-          "feedback": "Can a list say what is good?"
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "What does Ben look at? What does Rosa look at?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Ben thinks of money for shops. Rosa thinks of the farms. So first say what “good” means, and for whom.",
-      "difficulty": 0
-    },
-    {
-      "id": "check-pick-source",
-      "type": "choice",
-      "skills": ["social-studies.inquiry.choose-sources"],
-      "prompt": "You want to know how children traveled to school in 1930. Which source helps the most?",
-      "options": [
-        {
-          "id": "a",
-          "text": "a new car ad",
-          "feedback": "From which time is it?"
-        },
-        {
-          "id": "b",
-          "text": "a map of the ocean",
-          "feedback": "Does it show the way to school?"
-        },
-        {
-          "id": "c",
-          "text": "a teacher’s diary from 1930"
-        },
-        {
-          "id": "d",
-          "text": "a film from 2020 about 1930",
-          "feedback": "Were its makers there?"
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Look for the right time, and for someone who was there.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The teacher was there and saw the children come.",
-      "difficulty": 0
-    },
-    {
-      "id": "check-facts",
-      "type": "multi",
-      "skills": ["social-studies.inquiry.choose-sources"],
-      "prompt": "An old letter tells about a fire. Which sentences are **facts** that you could check? Pick every right answer.",
-      "options": [
-        {
-          "id": "a",
-          "text": "“The fire began on May 3.”"
-        },
-        {
-          "id": "b",
-          "text": "“It was the worst day of all time.”",
-          "feedback": "Would everyone agree?"
-        },
-        {
-          "id": "c",
-          "text": "“Twelve houses burned.”"
-        },
-        {
-          "id": "d",
-          "text": "“The new houses are ugly.”",
-          "feedback": "Would everyone agree?"
-        }
-      ],
-      "answers": ["a", "c"],
-      "hints": [
-        {
-          "text": "What could you look up in a newspaper?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A date and a number of houses can be checked in other sources.",
-      "difficulty": 0.5
-    },
-    {
-      "id": "check-ask-source",
-      "type": "choice",
-      "skills": ["social-studies.inquiry.choose-sources"],
-      "prompt": "You find two photos of a parade in your town. In one, the street is full. In the other, it is almost empty. What should you ask **first**?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Can I make the photos larger?",
-          "feedback": "Would that tell you why they are different?"
-        },
-        {
-          "id": "b",
-          "text": "When and where was each one taken?"
-        },
-        {
-          "id": "c",
-          "text": "Do I like to watch parades in my town?",
-          "feedback": "Does that help with the photos?"
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Why could two true photos look so different?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "They may show different times or streets. Then both can be right.",
-      "difficulty": -0.5
-    },
     {
       "id": "check-newspaper-view",
       "type": "choice",
@@ -591,6 +343,82 @@
       ],
       "explanation": "Then they can check it and trust it.",
       "difficulty": -0.5
+    },
+    {
+      "id": "check-allowed-claim",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.build-argument"],
+      "prompt": "Evidence 1: a list from 1840 names 12 shoemakers in a made-up town. Evidence 2: a list from 1900 names two. Evidence 3: from 1870 on, a factory near the town made cheap shoes. Which claim do these **allow**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nobody wore shoes in 1900.",
+          "feedback": "Two shoemakers still worked there, and the factory made shoes."
+        },
+        {
+          "id": "b",
+          "text": "The factory may be why few were left."
+        },
+        {
+          "id": "c",
+          "text": "The shoemakers were bad at their work.",
+          "feedback": "No source tells how well they worked."
+        }
+      ],
+      "answer": "b",
+      "explanation": "The two lists show that there were fewer shoemakers. The factory came in between. So it may be a reason, but the lists do not prove it.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-explain-order",
+      "type": "order",
+      "skills": ["social-studies.inquiry.build-argument"],
+      "prompt": "Explain **how** a made-up town got its library. Put the sentences in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "In 1920, the town had no library, and books were expensive."
+        },
+        {
+          "id": "b",
+          "text": "So a teacher, Mr. Lee, lent out his own 40 books from a cart."
+        },
+        {
+          "id": "c",
+          "text": "Soon the cart was empty each week, because so many people came."
+        },
+        {
+          "id": "d",
+          "text": "Because of that, the town gave him a room with shelves for 500 books."
+        }
+      ],
+      "explanation": "Each step leads to the next one: no library, the cart, too many readers, and then the room.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-kind-of-text",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.build-argument"],
+      "prompt": "Which of these begins an **explanation**, and not an argument?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The old bridge was more beautiful than the new one.”",
+          "feedback": "People can disagree on this. It begins an argument."
+        },
+        {
+          "id": "b",
+          "text": "“Our town must save the old station.”",
+          "feedback": "This wants others to agree. It begins an argument."
+        },
+        {
+          "id": "c",
+          "text": "“This is how the river changed its way in the flood of 1911.”"
+        }
+      ],
+      "answer": "c",
+      "explanation": "An explanation tells how or why something happened. The two others want to show that someone is right.",
+      "difficulty": 0
     },
     {
       "id": "check-weak-one",

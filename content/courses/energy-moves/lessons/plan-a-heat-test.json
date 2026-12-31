@@ -1,0 +1,320 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "plan-a-heat-test",
+  "title": "Plan a heat test",
+  "summary": "Plan a fair test of what warms up faster, and find the measurement that proves a claim.",
+  "skills": ["science.energy.heat-transfer", "science.energy.energy-types", "science.practices.read-data"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-direction",
+        "type": "choice",
+        "skills": ["science.energy.heat-transfer"],
+        "prompt": "A cold spoon stands in hot tea. Which way does heat flow?",
+        "options": [
+          {
+            "id": "a",
+            "text": "From the tea into the spoon"
+          },
+          {
+            "id": "b",
+            "text": "From the spoon into the tea",
+            "feedback": "Cold does not flow. Which of the two is warmer?"
+          },
+          {
+            "id": "c",
+            "text": "It does not flow at all",
+            "feedback": "They are not equally warm yet."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Heat has one direction.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Heat flows from warmer to cooler, until both are equally warm.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Sand burns, water does not",
+      "body": "At the beach at noon, the sand is so hot that you run. The water next to it is cool. The same Sun shone on both. How could you find out why?"
+    },
+    {
+      "id": "particles",
+      "type": "text",
+      "title": "What a thermometer tells you",
+      "body": "**Temperature** tells how much energy of motion the particles of a thing have *on average*. Warm it, and they move faster.\n\nBut a thermometer does not tell how much energy the whole thing holds. A bathtub of lukewarm water holds far more thermal energy than a cup of hot tea, because it has far more particles.",
+      "sources": ["doe-heat"]
+    },
+    {
+      "id": "try-particles",
+      "type": "check",
+      "title": "Average or total?",
+      "item": {
+        "id": "average-motion",
+        "type": "choice",
+        "skills": ["science.energy.heat-transfer"],
+        "prompt": "A cup and a bucket hold water, both at 40 °C. What is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The particles in the bucket move faster on average",
+            "feedback": "The temperature tells the average motion. Is it different?"
+          },
+          {
+            "id": "b",
+            "text": "Both hold equally much thermal energy",
+            "feedback": "The average is the same. But which one has more particles?"
+          },
+          {
+            "id": "c",
+            "text": "The particles move alike, but the bucket holds more energy"
+          },
+          {
+            "id": "d",
+            "text": "The cup holds more energy, as its water is closer together",
+            "feedback": "Water is not packed more tightly in a cup."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the temperature tell? What does it leave out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The same temperature means the same average motion. The bucket has many more particles, so all of them together hold more energy.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Four lines of a plan",
+      "body": "Write four lines before you start:\n\n- **Question:** What do I want to know?\n- **Change:** the *one* thing that differs from test to test.\n- **Measure:** what I read, with which tool, and when.\n- **Keep the same:** all the rest that could matter.\n\nFor heat, three things matter: how much of a material there is, what material it is, and how much energy goes in. So if you change one of them, you must keep the other two."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Make the plan",
+      "item": {
+        "id": "plan-parts",
+        "type": "match",
+        "skills": ["science.practices.read-data"],
+        "prompt": "You ask: “Does sand or water warm up more under the same lamp?” Match each line of the plan.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Change",
+            "right": "the material: sand or water"
+          },
+          {
+            "id": "p2",
+            "left": "Measure",
+            "right": "the temperature before, and after 10 minutes"
+          },
+          {
+            "id": "p3",
+            "left": "Keep the same",
+            "right": "the mass, the lamp and its distance"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one thing is the question about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the material changes. If the mass or the lamp changed as well, you could not tell what made the difference.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "plan-easy",
+          "type": "choice",
+          "skills": ["science.practices.read-data"],
+          "prompt": "You ask: “Does more water take longer to warm by 10 degrees?” What do you change from test to test?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The amount of water"
+            },
+            {
+              "id": "b",
+              "text": "The burner",
+              "feedback": "Then you would not know if the water or the burner did it."
+            },
+            {
+              "id": "c",
+              "text": "The kind of thermometer",
+              "feedback": "Use the same one, or you measure in two ways."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the question about?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You change only the amount. The burner, the pot and the start temperature stay the same.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "plan-hard",
+          "type": "choice",
+          "skills": ["science.practices.read-data"],
+          "prompt": "A plan says: “Heat 100 g of oil for 3 minutes and 200 g of water for 3 minutes on the same plate. The one that gets warmer needs less energy for each degree.” What is wrong with it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The time should not be the same for both",
+              "feedback": "The time tells how much energy goes in. It has to be the same."
+            },
+            {
+              "id": "b",
+              "text": "Two things change: the material and the mass"
+            },
+            {
+              "id": "c",
+              "text": "Oil and water should each get a plate of their own",
+              "feedback": "Then a third thing would change."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Count what differs between the two tests.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With half the mass, the oil would get warmer even if it were water. Take 100 g of each.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Read the result",
+      "problem": "In a made-up test, 200 g of water, 200 g of sand and 200 g of iron get the same heat. The water gets 5 degrees warmer, the sand 25 and the iron 46. What does this show?",
+      "work": [
+        "Only the material was changed. The mass and the heat were the same.",
+        "The water got the least warm. So it needs the most energy for each degree.",
+        "The iron got the warmest. So it needs the least."
+      ],
+      "answer": "The material matters. That is why the beach is hot and the sea is cool: the same sunshine warms the sand far more."
+    },
+    {
+      "id": "try-material",
+      "type": "check",
+      "title": "Sand, water, oil",
+      "item": {
+        "id": "which-material",
+        "type": "choice",
+        "skills": ["science.energy.heat-transfer"],
+        "prompt": "100 g of cooking oil and 100 g of water get the same heat from the same plate. The oil gets 40 degrees warmer, the water 19. (The numbers are made up.) What follows?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The oil took in more energy than the water did",
+            "feedback": "The plate gave both the same heat. What does each degree cost?"
+          },
+          {
+            "id": "b",
+            "text": "Water needs more energy for each degree"
+          },
+          {
+            "id": "c",
+            "text": "Oil has faster particles before the test starts",
+            "feedback": "Both started equally warm."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Both got the same energy. Which one needed more of it for one degree?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The same energy brings the water fewer degrees. So each degree of water costs more energy, about twice as much as for the oil.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "claim",
+      "type": "text",
+      "title": "Which measurement proves it?",
+      "body": "Say you claim: “The hot stone gave energy to the water.” You cannot see energy move. So look for a change that you can measure on **both** sides: the stone got cooler *and* the water got warmer. When one thing loses energy and another one gains it at the same time, that supports your claim. “The stone was heavy” is true, but it says nothing about energy."
+    },
+    {
+      "id": "try-claim",
+      "type": "check",
+      "title": "Find the evidence",
+      "item": {
+        "id": "which-evidence",
+        "type": "choice",
+        "skills": ["science.energy.energy-types"],
+        "prompt": "A rolling ball hits a wooden block at rest. The claim is: “The ball passed on kinetic energy to the block.” Which observation supports this claim best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The ball is made of steel and the block of pine",
+            "feedback": "That tells what they are made of. What changed in the crash?"
+          },
+          {
+            "id": "b",
+            "text": "The block had been standing on the same table for a long time",
+            "feedback": "That was before the crash."
+          },
+          {
+            "id": "c",
+            "text": "There was a loud bang when the ball hit the block",
+            "feedback": "The bang shows that some energy went into sound. What about the block?"
+          },
+          {
+            "id": "d",
+            "text": "The ball got slower in the crash, and the block began to slide"
+          }
+        ],
+        "answer": "d",
+        "hints": [
+          {
+            "text": "Kinetic energy is energy of motion. Whose motion changed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The ball lost speed, so it lost kinetic energy. The block gained speed, so it gained some. Both changes together support the claim.",
+        "difficulty": 1.05
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Someone says: “My black shirt gets hotter in the sun than my white one.” Plan a test with four lines.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "What do you change?",
+        "What do you measure, and when?",
+        "What could spoil the test if it were not the same?"
+      ],
+      "answer": "Question: Does the color matter? Change: a black and a white shirt. Measure: the temperature under the cloth after 0 and 15 minutes. Keep the same: the cloth, the size, the place in the sun and the wind."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You can plan a test now. Next: how to read the numbers that come out of it."
+    }
+  ]
+}

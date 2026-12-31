@@ -5,7 +5,7 @@
   "summary": "Turn a wish into criteria and constraints that can be measured, and think of people and nature.",
   "skills": ["science.practices.define-and-compare"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -186,6 +186,82 @@
           "difficulty": 1.45
         }
       ]
+    },
+    {
+      "id": "try-science",
+      "type": "check",
+      "title": "Can it be built?",
+      "item": {
+        "id": "too-much-asked",
+        "type": "choice",
+        "skills": ["science.practices.define-and-compare"],
+        "prompt": "A team writes: “The hand warmer weighs 50 g, gets to 40 °C, and stays that warm for a whole year.” What does **science** say about this list?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. A criterion may ask for anything you want.",
+            "feedback": "Could you build it?"
+          },
+          {
+            "id": "b",
+            "text": "The iron in 50 g rusts once, and then the heat is used up."
+          },
+          {
+            "id": "c",
+            "text": "40 °C is not a number that you can check with a thermometer.",
+            "feedback": "It is. What about the year?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does the heat come from? How much of it is there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The heat comes from a reaction, and 50 g can give only so much of it. A list that science rules out can never be met, so change it before you build.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "try-list",
+      "type": "check",
+      "title": "Build the list",
+      "item": {
+        "id": "good-list",
+        "type": "multi",
+        "skills": ["science.practices.define-and-compare"],
+        "prompt": "A tent should keep campers warm in fall. They carry it for 3 hours. They sleep for 8 hours, while it gets down to 2 °C outside. Which lines belong on the **list**? They must be exact, fit the story and be possible. Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Inside, it stays at 10 °C or more for 8 hours with 2 people in it."
+          },
+          {
+            "id": "b",
+            "text": "It feels cozy.",
+            "feedback": "Two people could not measure this and agree."
+          },
+          {
+            "id": "c",
+            "text": "It weighs at most 3 kg."
+          },
+          {
+            "id": "d",
+            "text": "No heat at all gets out through its walls.",
+            "feedback": "Some heat always leaks out. Science rules this line out."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Test each line: Is there a number? Does it fit the story? Can it be done?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first line is a criterion with a number and a time. The other is a constraint, because the campers carry it. “Cozy” is not exact, and a wall that stops all heat does not exist.",
+        "difficulty": 1.1
+      }
     },
     {
       "id": "try-effects",

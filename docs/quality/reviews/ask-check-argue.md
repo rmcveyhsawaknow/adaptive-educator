@@ -1,8 +1,8 @@
 # Review of Ask, check, argue: the case of the first flag
 
 - Verdict: passed
-- Fingerprint: f90a72b7a67af62b
-- Reviewed: 2026-12-30
+- Fingerprint: 711c1ab5f682511e
+- Reviewed: 2026-12-31
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -38,3 +38,4 @@ Nothing had to be fixed before release.
 - 2026-12-30, [#1395](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1395), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392). The goal of the lab now asks to look closely at the argument card, which the lab waits for. In code, each setting was changed after every step, and no wrong end passed. The lab was played to 100% in 3D and in flat view.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `the-case-of-the-flag`, cards go to scenes such as a chest and a wall. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. In the lab, "Show me where" no longer gives away five cards. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1549](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1549), rechecked by the Quality team, not the author. Deepened for the state standards: the lessons “Look inside a source”, “More than one voice”, “Explain how and why” and “Tell what you found out”, and a second test. The review asked for right options that do not stand out by their length, and they are shorter now. The example in the last lesson now shows all that the helper ticks, and the task has 20 minutes. The changed lessons, labs and tests were played with the keyboard, in 3D and in flat view on a desktop. Can wait: no person has tried the task with the helper. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
