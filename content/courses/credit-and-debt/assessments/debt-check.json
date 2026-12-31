@@ -1,0 +1,564 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "debt-check",
+  "minutes": 34,
+  "title": "Show what you know: trouble and rights",
+  "summary": "Fourteen questions and one task about debt plans, help, rights and bankruptcy.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "u-worth",
+      "type": "numeric",
+      "skills": ["social-studies.economics.debt-trouble"],
+      "prompt": "Ines owns a car worth \\$7,000 and has \\$1,200 in savings. She owes \\$5,500 on the car and \\$900 on a card. What is her net worth, in dollars?",
+      "answer": 1800,
+      "mistakes": [
+        {
+          "answer": 8200,
+          "feedback": "This is only what she owns."
+        },
+        {
+          "answer": 2700,
+          "feedback": "The card counts as a debt, too."
+        },
+        {
+          "answer": 14600,
+          "feedback": "Take the debts away. Do not add them."
+        }
+      ],
+      "hints": [
+        {
+          "text": "All she owns, minus all she owes.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7,000 + 1,200 = 8,200. The debts are 6,400. 8,200 − 6,400 = 1,800.",
+      "difficulty": 1.8,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-worth-why",
+      "type": "choice",
+      "skills": ["social-studies.economics.debt-trouble"],
+      "prompt": "Ines borrows \\$1,000 more on her card for a trip. What happens to her net worth?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t rises by \\$1,000, because she got \\$1,000.",
+          "feedback": "She spent it, and owes it."
+        },
+        {
+          "id": "b",
+          "text": "t stays the same, as with a car.",
+          "feedback": "A car is something she owns afterward. The trip is not."
+        },
+        {
+          "id": "c",
+          "text": "t falls by \\$1,000 at once."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does she own after the trip, and what does she owe?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The debt is there, and nothing she could sell stands against it.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "u-impact",
+      "type": "choice",
+      "skills": ["social-studies.economics.debt-trouble"],
+      "prompt": "Which chain of events can start with a loan that is not repaid?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ate fee, worse report, higher rates"
+        },
+        {
+          "id": "b",
+          "text": "ate fee, higher score, lower rates",
+          "feedback": "A late payment lowers the score."
+        },
+        {
+          "id": "c",
+          "text": "othing at all, as long as you do not open the mail",
+          "feedback": "The debt goes on without you."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does a lender report?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The late mark makes the next loan more costly, and it can touch housing and jobs.",
+      "difficulty": 1.8,
+      "sources": ["ct-report"]
+    },
+    {
+      "id": "u-plan",
+      "type": "order",
+      "skills": ["social-studies.economics.debt-trouble"],
+      "prompt": "Build a plan for someone who can’t pay all debts. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "List every debt, with its rate and minimum."
+        },
+        {
+          "id": "b",
+          "text": "Work out what is left after rent, food and power."
+        },
+        {
+          "id": "c",
+          "text": "Call the creditors, and ask for terms that fit this sum."
+        },
+        {
+          "id": "d",
+          "text": "Pay the minimums, and put the rest on the highest rate."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you need to know before you call?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You need the list and the sum before you can make an offer. Then you pay by the plan.",
+      "difficulty": 2.3,
+      "sources": ["mi-debt"]
+    },
+    {
+      "id": "u-order",
+      "type": "choice",
+      "skills": ["social-studies.economics.debt-trouble"],
+      "prompt": "Dev pays all minimums and has \\$150 left over. His debts: \\$400 at 12%, \\$2,000 at 25% and \\$6,000 at 6%. Where does the \\$150 save the most interest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "n the \\$400 at 12%",
+          "feedback": "It would feel good, but it saves less."
+        },
+        {
+          "id": "b",
+          "text": "n the \\$2,000 at 25%"
+        },
+        {
+          "id": "c",
+          "text": "n the \\$6,000 at 6%",
+          "feedback": "It is the largest debt, but the cheapest one."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which debt costs the most for each dollar?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each dollar there saves 25 cents a year.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "u-help",
+      "type": "multi",
+      "skills": ["social-studies.economics.debt-trouble"],
+      "prompt": "Where can someone find honest help with debts? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": " nonprofit credit counselor"
+        },
+        {
+          "id": "b",
+          "text": "he lender itself, before a payment is late"
+        },
+        {
+          "id": "c",
+          "text": " company that guarantees to erase all debts",
+          "feedback": "Nobody can promise that."
+        },
+        {
+          "id": "d",
+          "text": "he consumer office of the state"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "Who can’t keep their promise?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Nobody can guarantee to erase your debts. The other three can really help.",
+      "difficulty": 1.8,
+      "sources": ["mi-debt"]
+    },
+    {
+      "id": "u-counsel",
+      "type": "choice",
+      "skills": ["social-studies.economics.debt-trouble"],
+      "prompt": "A nonprofit agency offers a plan for \\$25 a month over 40 months. A for-profit company wants \\$900 and says: “Stop paying. We may settle in 36 months.” Which comparison is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "he company is cheaper, because 900 is less than 1,000.",
+          "feedback": "The late fees, the interest and the damage to the record come on top."
+        },
+        {
+          "id": "b",
+          "text": "he agency costs more, but the debts get paid."
+        },
+        {
+          "id": "c",
+          "text": "oth cost the same in the end.",
+          "feedback": "The company’s way has costs that are not in its price."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to the debts in the meantime?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 × 25 = 1,000. The fees are alike, but with the company the debts grow, and nobody has to agree to a settlement.",
+      "difficulty": 2.75,
+      "sources": ["mi-debt"]
+    },
+    {
+      "id": "u-relief",
+      "type": "match",
+      "skills": ["social-studies.economics.debt-trouble"],
+      "prompt": "Match each letter from a bank with its name.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "“You may pay nothing until June. The missed payments are due later.”",
+          "right": "forbearance"
+        },
+        {
+          "id": "b",
+          "left": "“We change your loan to 30 years at 5%, for good.”",
+          "right": "loan modification"
+        },
+        {
+          "id": "c",
+          "left": "“The house will be sold, because the loan was not paid.”",
+          "right": "foreclosure"
+        },
+        {
+          "id": "d",
+          "left": "“Our new loan pays off your three cards.”",
+          "right": "debt consolidation"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it a pause, a new contract, a loss or a new loan?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each word stands for another step. If you know it, you know what to ask for.",
+      "difficulty": 2.3,
+      "sources": ["forbear", "foreclose"]
+    },
+    {
+      "id": "u-disclose",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "Which law helps you see the full price of a loan before you sign?",
+      "options": [
+        {
+          "id": "a",
+          "text": "he Fair Debt Collection Practices Act",
+          "feedback": "It is about how debts are collected."
+        },
+        {
+          "id": "b",
+          "text": "he Truth in Lending Act"
+        },
+        {
+          "id": "c",
+          "text": "he Equal Credit Opportunity Act",
+          "feedback": "It is about who gets credit, and not about its price."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which name speaks of the truth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It makes lenders show the APR and the cost of credit.",
+      "difficulty": 1.8,
+      "sources": ["tila"]
+    },
+    {
+      "id": "u-protect",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "Some say: “If you borrow, you must accept every way of collecting.” What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hreats and lies do harm, whatever is owed."
+        },
+        {
+          "id": "b",
+          "text": "ight, because a debt is a debt and has to be paid.",
+          "feedback": "The debt is still owed. The law limits only *how* it is collected."
+        },
+        {
+          "id": "c",
+          "text": "obody has to pay a debt that was collected badly.",
+          "feedback": "Bad methods do not erase the debt."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the law limit: the debt or the methods?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Congress found that abuse costs people jobs and drives some into bankruptcy, and that honest methods work as well.",
+      "difficulty": 2.75,
+      "sources": ["why-law"]
+    },
+    {
+      "id": "u-collector",
+      "type": "multi",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "A real debt collector calls Mia. Which of these are *illegal* under federal law? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "You will go to jail if you do not pay.”"
+        },
+        {
+          "id": "b",
+          "text": "alling at 10 a.m. and giving the company’s name",
+          "feedback": "The time is fine, and the caller is open about the company."
+        },
+        {
+          "id": "c",
+          "text": "elling her neighbor about the debt"
+        },
+        {
+          "id": "d",
+          "text": "alling twelve times in one day to annoy her"
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Is it a lie, harassment, or telling others?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lies, harassment and telling others are forbidden. A normal call with a name is legal.",
+      "difficulty": 2.3,
+      "sources": ["calls", "abuse", "lies"]
+    },
+    {
+      "id": "u-notice",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "Mia gets a notice about a debt of \\$640. She thinks that she paid it. What should she do within 30 days?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ay half, to be safe.",
+          "feedback": "Then she pays for something she may not owe."
+        },
+        {
+          "id": "b",
+          "text": "o nothing at all, because the notice is wrong.",
+          "feedback": "Then the collector may treat the debt as valid."
+        },
+        {
+          "id": "c",
+          "text": "ispute it in writing, and ask for proof."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What makes the collector stop until there is proof?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After a dispute in writing, the collector has to stop until it sends proof.",
+      "difficulty": 2.3,
+      "sources": ["proof"]
+    },
+    {
+      "id": "u-garnish",
+      "type": "numeric",
+      "skills": ["social-studies.economics.credit-rights"],
+      "prompt": "Tara earns \\$1,000 a week. \\$220 come off for taxes and other required deductions, and she also chooses to put \\$50 in savings. A card company won in court. By federal law, how many dollars a week can it take at most?",
+      "answer": 195,
+      "mistakes": [
+        {
+          "answer": 250,
+          "feedback": "The limit counts from the pay after required deductions."
+        },
+        {
+          "answer": 182.5,
+          "feedback": "Her own savings are not a *required* deduction."
+        },
+        {
+          "answer": 780,
+          "feedback": "This is what is left. Take 25% of it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Take off only what is required. Then take 25%.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,000 − 220 = 780, and 25% of 780 is 195. The savings are her choice, so they do not count.",
+      "difficulty": 2.75,
+      "unit": "dollars",
+      "sources": ["wages"]
+    },
+    {
+      "id": "u-bankrupt",
+      "type": "choice",
+      "skills": ["social-studies.economics.debt-trouble"],
+      "prompt": "Which sentence compares the two kinds of bankruptcy correctly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hapter 7 is a plan for years, and chapter 13 sells things.",
+          "feedback": "It is the other way around."
+        },
+        {
+          "id": "b",
+          "text": "oth end all debts, and neither leaves a mark in the credit report.",
+          "feedback": "A bankruptcy can stand there for up to ten years."
+        },
+        {
+          "id": "c",
+          "text": "hapter 7 is a sale, and chapter 13 is a plan with steady income."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is a liquidation?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Chapter 7 is a liquidation. Chapter 13 is a reorganization over three to five years.",
+      "difficulty": 2.75,
+      "sources": ["seven", "bankrupt"]
+    },
+    {
+      "id": "u-task",
+      "type": "task",
+      "skills": ["social-studies.economics.debt-trouble"],
+      "prompt": "Make a plan for Vera’s three debts.",
+      "explanation": "2,000 − 1,600 = 400. The minimums are 200, so 200 are left. The debt at 27% costs the most for each dollar, so it comes first.",
+      "difficulty": 2.3,
+      "points": 2,
+      "goal": "Vera takes home \\$2,000 a month, and her needs cost \\$1,600. The minimums of her three debts are \\$40, \\$60 and \\$100. (The numbers are made up.)\n\n1. Set the line “Extra” to what is left each month after needs and minimums.\n2. Three price tags show her debts. Bring the one that the extra money should pay first, to save the most interest, to the target “Pay first”.",
+      "materials": [
+        {
+          "id": "extra",
+          "name": "Line “Extra”",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 500,
+            "step": 25,
+            "start": 0,
+            "label-every": 4
+          }
+        },
+        {
+          "id": "d-one",
+          "name": "Price tag “$900 at 14%”",
+          "equipment": "thing-price-tag"
+        },
+        {
+          "id": "d-two",
+          "name": "Price tag “$2,500 at 8%”",
+          "equipment": "thing-price-tag"
+        },
+        {
+          "id": "d-three",
+          "name": "Price tag “$1,200 at 27%”",
+          "equipment": "thing-price-tag"
+        },
+        {
+          "id": "first",
+          "name": "Target “Pay first”",
+          "equipment": "scene-target",
+          "only": true
+        }
+      ],
+      "stages": [
+        {
+          "id": "task-stage",
+          "title": "The plan",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "task-extra",
+              "instruction": "Set the line “Extra” to what is left after needs and minimums.",
+              "action": "set",
+              "target": "extra",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 200
+              },
+              "feedback": "Take away the needs and all three minimums.",
+              "stays": true
+            },
+            {
+              "id": "task-first",
+              "instruction": "Bring the debt that the extra money should pay first to the target “Pay first”.",
+              "action": "place",
+              "target": "d-three",
+              "to": "first",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look at the rates, and not at the size.",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ],
+  "parts": [
+    {
+      "id": "trouble",
+      "title": "Plans and help",
+      "domains": ["social-studies.economics.debt-trouble"],
+      "floor": 0.5
+    },
+    {
+      "id": "rights",
+      "title": "Rights",
+      "domains": ["social-studies.economics.credit-rights"],
+      "floor": 0.4
+    }
+  ]
+}

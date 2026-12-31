@@ -1,0 +1,257 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "does-it-add-up",
+  "title": "Does it add up?",
+  "summary": "Keep a register, compare it with the bank statement, and avoid overdrafts.",
+  "skills": ["social-studies.economics.bills-and-records"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The app says \\$922.75",
+      "body": "Ana’s banking app shows \\$922.75. Her own list says \\$838.25. She could spend the difference. Should she?"
+    },
+    {
+      "id": "register",
+      "type": "image",
+      "title": "Ana’s register",
+      "image": {
+        "src": "media/register.svg",
+        "alt": "A register. Start 420.00. Check 107 out 84.50, balance 335.50. Pay in 610.00, balance 945.50. Debit card 62.25, balance 883.25. Phone 45.00, balance 838.25."
+      },
+      "body": "A **register** is your own list of all that goes in and out: checks, deposits, card payments, cash from the machine, fees, automatic payments. After each line, you write the new balance. It can be a small book, a spreadsheet or a note on your phone. A savings account gets one, too.",
+      "sources": ["check-it-out"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Why are there two numbers?",
+      "problem": "The bank says 922.75, and Ana has 838.25.",
+      "work": [
+        "The difference is 922.75 − 838.25 = \\$84.50.",
+        "That is exactly check 107. The garage has not cashed it yet."
+      ],
+      "answer": "Ana is right. The \\$84.50 are gone already, but the bank does not know it yet."
+    },
+    {
+      "id": "try-register",
+      "type": "check",
+      "title": "Next lines",
+      "item": {
+        "id": "register-next",
+        "type": "numeric",
+        "skills": ["social-studies.economics.bills-and-records"],
+        "prompt": "Ana’s balance is \\$838.25. She takes \\$60 from the cash machine, which charges \\$3. Then she puts in a check for \\$125. What is her new balance, in dollars?",
+        "answer": 900.25,
+        "mistakes": [
+          {
+            "answer": 903.25,
+            "feedback": "The fee of \\$3 goes out as well."
+          },
+          {
+            "answer": 650.25,
+            "feedback": "The check goes in, and not out."
+          },
+          {
+            "answer": 775.25,
+            "feedback": "Add the check that she puts in."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Two sums go out, and one comes in.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "838.25 − 60 − 3 + 125 = 900.25.",
+        "difficulty": 1.7,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "register-one",
+          "type": "numeric",
+          "skills": ["social-studies.economics.bills-and-records"],
+          "prompt": "The balance is \\$215. You pay \\$38.50 with your debit card. What is the new balance, in dollars?",
+          "answer": 176.5,
+          "mistakes": [
+            {
+              "answer": 253.5,
+              "feedback": "Paying makes the balance smaller."
+            },
+            {
+              "answer": 177.5,
+              "feedback": "Check the subtraction: 215 − 38.50."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Take the payment off.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "215 − 38.50 = 176.50.",
+          "difficulty": 1.25,
+          "unit": "dollars"
+        },
+        {
+          "id": "register-error",
+          "type": "numeric",
+          "skills": ["social-studies.economics.bills-and-records"],
+          "prompt": "A register says: balance \\$540.00, check for \\$68.00, new balance \\$608.00. What should the new balance be, in dollars?",
+          "answer": 472,
+          "mistakes": [
+            {
+              "answer": 608,
+              "feedback": "A check goes out."
+            },
+            {
+              "answer": 676,
+              "feedback": "Take the check off the 540."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Does a check add or take away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "540 − 68 = 472. The writer added the check instead of taking it away.",
+          "difficulty": 2.2,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "reconcile",
+      "type": "text",
+      "title": "Compare once a month",
+      "body": "Each month the bank sends a **statement**: the balance at the start and end, and each line between. To **reconcile** means to make both lists agree.\n\n1. Tick each line that stands in both lists.\n2. Add bank fees and interest to your register.\n3. Take the end balance of the bank. *Take off* checks that are still out. *Add* deposits that are not there yet.\n4. The result should be your own balance.\n\nIf a line is wrong, tell the bank in writing. For card and electronic payments, you have 60 days from the statement.",
+      "sources": ["check-it-out", "bank-error"]
+    },
+    {
+      "id": "try-reconcile",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "reconcile",
+        "type": "numeric",
+        "skills": ["social-studies.economics.bills-and-records"],
+        "prompt": "The statement ends with \\$1,140.00. Two checks are still out: \\$75.00 and \\$210.00. A deposit of \\$90.00 is not there yet. What should Ana’s own register say, in dollars?",
+        "answer": 945,
+        "mistakes": [
+          {
+            "answer": 855,
+            "feedback": "Add the deposit."
+          },
+          {
+            "answer": 1335,
+            "feedback": "This is the wrong way around. The checks come off, and the deposit goes on."
+          },
+          {
+            "answer": 1425,
+            "feedback": "Checks that are out make the balance smaller."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Take off the checks. Add the deposit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,140 − 285 + 90 = 945.",
+        "difficulty": 2.2,
+        "unit": "dollars",
+        "sources": ["check-it-out"]
+      }
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "In order",
+      "item": {
+        "id": "reconcile-order",
+        "type": "order",
+        "skills": ["social-studies.economics.bills-and-records"],
+        "prompt": "Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Tick the lines that stand in both lists."
+          },
+          {
+            "id": "b",
+            "text": "Add the bank’s fees and interest to your register."
+          },
+          {
+            "id": "c",
+            "text": "Take off checks that are still out, and add missing deposits."
+          },
+          {
+            "id": "d",
+            "text": "Compare the result with your own balance."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you do before you can compare?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First you find what matches, then you complete your own list. After that, you correct the bank’s balance and compare.",
+        "difficulty": 1.7,
+        "sources": ["check-it-out"]
+      }
+    },
+    {
+      "id": "over",
+      "type": "text",
+      "title": "Below zero",
+      "body": "If you pay more than you have, the payment may bounce, or the bank pays and charges you. This is an **overdraft**. One coffee can then cost \\$35 more. A bounced check may also bring a fee from the shop.\n\nFor debit cards and cash machines, a bank may charge this fee only if you said *yes* to the service before. You can say no, and then the card is simply refused. Other ways: a message when the balance is low, a small cushion, or a link to your savings account.",
+      "sources": ["overdraft", "handbook"]
+    },
+    {
+      "id": "try-overdraft",
+      "type": "check",
+      "title": "What did it cost?",
+      "item": {
+        "id": "overdraft-cost",
+        "type": "numeric",
+        "skills": ["social-studies.economics.bills-and-records"],
+        "prompt": "Ty has \\$30 and has said yes to the overdraft service. He pays \\$12, then \\$25, then \\$8. The bank charges \\$35 for each payment that takes him below zero, or that he makes below zero. How many dollars of fees does he pay?",
+        "answer": 70,
+        "mistakes": [
+          {
+            "answer": 35,
+            "feedback": "Look at the third payment, too."
+          },
+          {
+            "answer": 105,
+            "feedback": "The first payment was covered."
+          },
+          {
+            "answer": 15,
+            "feedback": "This is how far below zero he is without fees."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Go step by step. When does he fall below zero?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 − 12 = 18. The second payment takes him below zero, and the third one is made below zero. 2 × 35 = 70.",
+        "difficulty": 2.2,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Read the bill”. Some bills are wrong, and a late one costs you twice."
+    }
+  ]
+}

@@ -1,0 +1,520 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "insurance-check",
+  "minutes": 32,
+  "title": "Show what you know: insurance",
+  "summary": "Sixteen questions about risks, premiums, health, income, life, cars and homes.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-ways",
+      "type": "match",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "Match each risk with the best way to handle it.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a hospital stay for \\$60,000",
+          "right": "insure it"
+        },
+        {
+          "id": "b",
+          "left": "losing a \\$15 hat",
+          "right": "keep it"
+        },
+        {
+          "id": "c",
+          "left": "slipping in the bathtub",
+          "right": "lower it with a rubber mat"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Large, small, or easy to prevent?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Pass on what could ruin you, and carry what is small.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "t-pot",
+      "type": "numeric",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "500 people insure bikes worth \\$800 each. In a year, 25 bikes are stolen. How many dollars must each person pay just to cover the thefts?",
+      "answer": 40,
+      "mistakes": [
+        {
+          "answer": 20000,
+          "feedback": "This is the whole pot."
+        },
+        {
+          "answer": 800,
+          "feedback": "This is one bike."
+        }
+      ],
+      "hints": [
+        {
+          "text": "25 × 800, shared by 500.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20,000 ÷ 500 = 40.",
+      "difficulty": 2.0,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-deductible",
+      "type": "numeric",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "A crash does \\$3,200 of damage to Nia’s car. Her deductible is \\$750. How many dollars does the company pay?",
+      "answer": 2450,
+      "mistakes": [
+        {
+          "answer": 750,
+          "feedback": "This is her part."
+        },
+        {
+          "answer": 3950,
+          "feedback": "Take it off the damage."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The deductible is her part.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3,200 − 750 = 2,450.",
+      "difficulty": 1.55,
+      "unit": "dollars",
+      "sources": ["deductible"]
+    },
+    {
+      "id": "t-course",
+      "type": "choice",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "Why does an insurance company give a discount for a safe-driving course?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t expects fewer claims."
+        },
+        {
+          "id": "b",
+          "text": "he state pays the company for each student.",
+          "feedback": "No such payment is needed."
+        },
+        {
+          "id": "c",
+          "text": "he course makes the car worth more.",
+          "feedback": "The car stays the same."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does it cost the company if you crash?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Fewer or smaller claims are worth more to it than the discount.",
+      "difficulty": 2.0,
+      "sources": ["handbook"]
+    },
+    {
+      "id": "t-warranty",
+      "type": "numeric",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "A phone plan costs \\$12 a month for 24 months. There is a 20% chance of a \\$350 repair in that time, and each repair has a \\$50 fee in the plan. How many dollars more does the plan cost, on average, than having no plan?",
+      "answer": 228,
+      "mistakes": [
+        {
+          "answer": 218,
+          "feedback": "Count the fee in one case of five."
+        },
+        {
+          "answer": 288,
+          "feedback": "Take off the repairs that you would pay without the plan."
+        },
+        {
+          "answer": 298,
+          "feedback": "Take off the repairs that you would pay without the plan."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Plan: 24 months plus 20% of the fee. No plan: 20% of the repair.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Plan: 288 + 10 = 298. No plan: 70. 298 − 70 = 228.",
+      "difficulty": 2.45,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-type",
+      "type": "choice",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "Two people of the same age choose different amounts of insurance. Which reason has to do with risk *attitude*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ne of them has three children.",
+          "feedback": "This is about need."
+        },
+        {
+          "id": "b",
+          "text": "ne of them lives in a town with floods.",
+          "feedback": "This is about exposure."
+        },
+        {
+          "id": "c",
+          "text": "ne of them hates surprises."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is about feelings?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Need, exposure and price differ from person to person. The attitude is how much a possible loss worries them.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "t-health",
+      "type": "numeric",
+      "skills": ["social-studies.economics.insurance-cover"],
+      "prompt": "Deductible \\$1,200, coinsurance 10%, first bill of the year \\$9,200. How many dollars does the patient pay?",
+      "answer": 2000,
+      "mistakes": [
+        {
+          "answer": 920,
+          "feedback": "First comes the deductible."
+        },
+        {
+          "answer": 2120,
+          "feedback": "The 10% are taken from what is left after the deductible."
+        },
+        {
+          "answer": 800,
+          "feedback": "Add the deductible."
+        }
+      ],
+      "hints": [
+        {
+          "text": "1,200, plus 10% of the rest.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,200 + 10% of 8,000 = 1,200 + 800 = 2,000.",
+      "difficulty": 2.3,
+      "unit": "dollars",
+      "sources": ["health-words"]
+    },
+    {
+      "id": "t-uninsured",
+      "type": "choice",
+      "skills": ["social-studies.economics.insurance-cover"],
+      "prompt": "What is the main danger of having no health insurance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ou will be ill more often than others.",
+          "feedback": "It does not change how often you fall ill."
+        },
+        {
+          "id": "b",
+          "text": "ne long illness can leave a huge debt."
+        },
+        {
+          "id": "c",
+          "text": "octors may never treat you again.",
+          "feedback": "They will send a bill."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the plan limit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A plan has a maximum for your part in a year. Without a plan, there is no limit.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-income",
+      "type": "match",
+      "skills": ["social-studies.economics.insurance-cover"],
+      "prompt": "Match each case with the program.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "hurt by a machine at the factory",
+          "right": "workers’ compensation"
+        },
+        {
+          "id": "b",
+          "left": "laid off in a recession",
+          "right": "unemployment insurance"
+        },
+        {
+          "id": "c",
+          "left": "ill at home for four months, with a plan from work",
+          "right": "short-term disability"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where did it happen, and can the person work?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each program covers one kind of gap.",
+      "difficulty": 2.3,
+      "sources": ["at-work", "no-job", "handbook"]
+    },
+    {
+      "id": "t-medicare",
+      "type": "choice",
+      "skills": ["social-studies.economics.insurance-cover"],
+      "prompt": "What decides if a person can get Medicaid?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ostly the income"
+        },
+        {
+          "id": "b",
+          "text": "ostly the age: 65 or older",
+          "feedback": "This is Medicare."
+        },
+        {
+          "id": "c",
+          "text": "ostly how long the person has worked",
+          "feedback": "This matters for other programs."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "For whom was it made?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Medicaid is for people with low incomes. States and the federal government pay for it together.",
+      "difficulty": 1.8,
+      "sources": ["medicaid"]
+    },
+    {
+      "id": "t-life",
+      "type": "numeric",
+      "skills": ["social-studies.economics.insurance-cover"],
+      "prompt": "A family would miss \\$30,000 a year for 8 years. It has debts of \\$20,000 and savings of \\$35,000. How many dollars of life insurance fit?",
+      "answer": 225000,
+      "mistakes": [
+        {
+          "answer": 240000,
+          "feedback": "Add the debts, and take off the savings."
+        },
+        {
+          "answer": 260000,
+          "feedback": "Take off the savings."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Years times income, plus debts, minus savings.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "240,000 + 20,000 − 35,000 = 225,000.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-term",
+      "type": "choice",
+      "skills": ["social-studies.economics.insurance-cover"],
+      "prompt": "“Whole life is always better than term life, because you get something back.” What is missing here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hat term life pays more when you die at 90",
+          "feedback": "Term life has ended by then."
+        },
+        {
+          "id": "b",
+          "text": "hat it costs many times more for the same cover"
+        },
+        {
+          "id": "c",
+          "text": "hat whole life ends when the children are grown up",
+          "feedback": "It lasts until death."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What could you do with the difference in price?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With a small budget, whole life often means too little cover in the years that count.",
+      "difficulty": 2.75,
+      "sources": ["handbook", "whole"]
+    },
+    {
+      "id": "t-limits",
+      "type": "numeric",
+      "skills": ["social-studies.economics.insurance-cover"],
+      "prompt": "Policy: 25/50/20. Three people are hurt and need \\$20,000, \\$22,000 and \\$18,000. The other car costs \\$14,000. How many dollars does the driver at fault pay?",
+      "answer": 10000,
+      "mistakes": [
+        {
+          "answer": 0,
+          "feedback": "Look at the limit for all people together."
+        },
+        {
+          "answer": 60000,
+          "feedback": "This is what they need. The policy pays a part."
+        },
+        {
+          "answer": 24000,
+          "feedback": "The car is below its limit."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Each person is below 25,000. And all together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The three need 60,000, and the limit for one crash is 50,000. So 10,000 are missing.",
+      "difficulty": 2.75,
+      "unit": "dollars",
+      "sources": ["oregon"]
+    },
+    {
+      "id": "t-claim",
+      "type": "order",
+      "skills": ["social-studies.economics.insurance-cover"],
+      "prompt": "Put the steps after a crash in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Get help for people who are hurt."
+        },
+        {
+          "id": "b",
+          "text": "Take photos and exchange names."
+        },
+        {
+          "id": "c",
+          "text": "Call your company for a claim number."
+        },
+        {
+          "id": "d",
+          "text": "Send in the form with the proof."
+        }
+      ],
+      "hints": [
+        {
+          "text": "People first. Then the proof.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Help comes before all else. Then you need the proof for the claim.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-policy",
+      "type": "match",
+      "skills": ["social-studies.economics.insurance-cover"],
+      "prompt": "Match each loss with the cover that pays.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a thief takes the car",
+          "right": "comprehensive"
+        },
+        {
+          "id": "b",
+          "left": "you dent your own car at a gate",
+          "right": "collision"
+        },
+        {
+          "id": "c",
+          "left": "a fire in your rented room burns your clothes",
+          "right": "renter’s insurance"
+        },
+        {
+          "id": "d",
+          "left": "a claim far above the limit of the car policy",
+          "right": "umbrella policy"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Whose loss is it, and what was the cause?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Theft is no crash. Things in a rented room are on the renter’s policy. The umbrella opens above the limits.",
+      "difficulty": 2.3,
+      "sources": ["auto", "property", "handbook"]
+    },
+    {
+      "id": "t-must",
+      "type": "choice",
+      "skills": ["social-studies.economics.insurance-cover"],
+      "prompt": "Which policy is usually *required*, and by whom?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ife insurance, by the state",
+          "feedback": "No state makes people buy it."
+        },
+        {
+          "id": "b",
+          "text": "enter’s insurance, by the federal government",
+          "feedback": "Some landlords ask for it, but no federal law does."
+        },
+        {
+          "id": "c",
+          "text": "omeowner’s insurance, by the lender"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who could lose money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bank could lose its safety for the loan. In the same way, states ask drivers for liability cover to protect others.",
+      "difficulty": 2.75,
+      "sources": ["lender", "oregon"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "choices",
+      "title": "Risks and prices",
+      "domains": ["social-studies.economics.insurance-choices"],
+      "floor": 0.5
+    },
+    {
+      "id": "cover",
+      "title": "What policies pay",
+      "domains": ["social-studies.economics.insurance-cover"],
+      "floor": 0.5
+    }
+  ]
+}

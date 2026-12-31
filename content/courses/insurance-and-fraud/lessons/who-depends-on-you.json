@@ -1,0 +1,261 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-depends-on-you",
+  "title": "Who depends on you?",
+  "summary": "Decide who needs life insurance, how much, and which type.",
+  "skills": ["social-studies.economics.insurance-cover"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three offers",
+      "body": "Three people get the same letter: “\\$250,000 of life insurance!” Tim is 20 and single. Vera, 34, earns the money for a family of four. Grandma Lou is 82, and her children have good jobs. Who should read on?"
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "For those who stay behind",
+      "body": "**Life insurance** pays a sum to a **beneficiary**, a person whom you name, when you die. It replaces the wage that is missing, pays for the funeral and debts, and helps children through school. So the question is not “Will I die?” but “Who would be in trouble without my pay, or without my work at home?”\n\nTim and Lou probably need little or none. Vera does. So does a parent who earns nothing but cares for small children, because that work would have to be paid.",
+      "sources": ["handbook"]
+    },
+    {
+      "id": "try-need",
+      "type": "check",
+      "title": "Who needs it most?",
+      "item": {
+        "id": "life-who",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Who needs life insurance the most?",
+        "options": [
+          {
+            "id": "a",
+            "text": " mother of two who pays most of the bills"
+          },
+          {
+            "id": "b",
+            "text": " student of 19 without children or shared debts",
+            "feedback": "Nobody depends on this income."
+          },
+          {
+            "id": "c",
+            "text": " retired couple with paid-off house and pensions",
+            "feedback": "Their income goes on."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Whose income is missed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two children and a partner would lose most of their income.",
+        "difficulty": 2.3,
+        "sources": ["handbook"]
+      },
+      "others": [
+        {
+          "id": "beneficiary-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.insurance-cover"],
+          "prompt": "What is a beneficiary?",
+          "options": [
+            {
+              "id": "a",
+              "text": "he person who sells the policy",
+              "feedback": "This is the agent."
+            },
+            {
+              "id": "b",
+              "text": "he person who gets the money"
+            },
+            {
+              "id": "c",
+              "text": "he doctor who does the checkup for the policy",
+              "feedback": "The doctor gets no part of it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "For whom is it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You name the beneficiary in the policy. Check the name after a wedding, a birth or a divorce.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "life-young",
+          "type": "choice",
+          "skills": ["social-studies.economics.insurance-cover"],
+          "prompt": "Tim is 20 and has no children. In which case could a policy still make sense?",
+          "options": [
+            {
+              "id": "a",
+              "text": "e wants to have a lot of money when he is old.",
+              "feedback": "Saving does this better."
+            },
+            {
+              "id": "b",
+              "text": "e likes to drive fast.",
+              "feedback": "He should drive slowly. Nobody depends on his pay."
+            },
+            {
+              "id": "c",
+              "text": "is mother cosigned a \\$30,000 loan for him."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who would have to pay for him?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If he died, his mother might owe the loan. A small policy for these years could cover it.",
+          "difficulty": 2.75
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "How much?",
+      "problem": "Vera brings home \\$42,000 a year. Her youngest child will be grown up in 12 years. Debts and funeral: \\$30,000. The family has \\$50,000 in savings, and her partner could earn \\$18,000 a year more.",
+      "work": [
+        "Missing each year: 42,000 − 18,000 = \\$24,000.",
+        "For 12 years: 12 × 24,000 = \\$288,000.",
+        "Add debts, take off savings: 288,000 + 30,000 − 50,000 = \\$268,000."
+      ],
+      "answer": "She looks for a policy of about \\$270,000 for 12 to 15 years, and checks if the premium fits her budget."
+    },
+    {
+      "id": "try-amount",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "life-amount",
+        "type": "numeric",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Sal’s family would miss \\$20,000 a year for 10 years. There are debts of \\$25,000 and savings of \\$40,000. How many dollars of life insurance does he need?",
+        "answer": 185000,
+        "mistakes": [
+          {
+            "answer": 200000,
+            "feedback": "Add the debts, and take off the savings."
+          },
+          {
+            "answer": 225000,
+            "feedback": "Take off the savings."
+          },
+          {
+            "answer": 215000,
+            "feedback": "The debts are added, and the savings are taken off."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Years times missing income, plus debts, minus savings.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "200,000 + 25,000 − 40,000 = 185,000.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "types",
+      "type": "image",
+      "title": "Two types",
+      "image": {
+        "src": "media/life.svg",
+        "alt": "Table. Term life: 10 to 30 years, no savings, 25 dollars a month at age 30. Whole life: until death, with savings, 250 dollars a month, some value left."
+      },
+      "body": "**Term life** covers a fixed time and nothing else. **Whole life** lasts until you die, and a part of the premium is saved for you. For the same cover, it costs many times more, and those who stop after a few years lose a lot. (The numbers are made up.)",
+      "sources": ["term", "whole", "handbook"]
+    },
+    {
+      "id": "try-type",
+      "type": "check",
+      "title": "Which type?",
+      "item": {
+        "id": "term-or-whole",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Vera can pay \\$40 a month. For \\$40, she can get \\$300,000 of term life for 15 years, or \\$45,000 of whole life. What fits her need?",
+        "options": [
+          {
+            "id": "a",
+            "text": "hole life, because it saves money at the same time",
+            "feedback": "\\$45,000 would last her family less than two years."
+          },
+          {
+            "id": "b",
+            "text": "erm life"
+          },
+          {
+            "id": "c",
+            "text": "alf of each, because two policies are always safer",
+            "feedback": "Then both are too small."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How much does her family need, and for how long?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She needs about \\$270,000 for the years in which the children are small. Only the term policy reaches this.",
+        "difficulty": 2.75
+      }
+    },
+    {
+      "id": "try-budget",
+      "type": "check",
+      "title": "What if it is too much?",
+      "item": {
+        "id": "life-afford",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Sal needs \\$185,000, but his budget has room for only \\$100,000 of cover. What is the best next step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "uy nothing, because a part of it is useless",
+            "feedback": "A part is far better than nothing."
+          },
+          {
+            "id": "b",
+            "text": "uy all of it and stop paying the rent",
+            "feedback": "He would lose the home."
+          },
+          {
+            "id": "c",
+            "text": "uy what he can, and check again next year"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What helps his family most today?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "\\$100,000 would carry the family for five years. When the budget changes, he can add more.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “On the road”. Why does the state make you buy insurance?"
+    }
+  ]
+}

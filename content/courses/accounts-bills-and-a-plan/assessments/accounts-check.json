@@ -1,0 +1,548 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "accounts-check",
+  "minutes": 32,
+  "title": "Show what you know: accounts and bills",
+  "summary": "Seventeen questions about accounts, rates, checks, registers, bills and records.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-cash",
+      "type": "numeric",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "A shop takes 2.5% to cash a check. Una cashes a \\$520 check every two weeks, 26 times a year. How many dollars does this cost her in a year?",
+      "answer": 338,
+      "mistakes": [
+        {
+          "answer": 13,
+          "feedback": "This is one check."
+        },
+        {
+          "answer": 676,
+          "feedback": "She cashes 26 checks, and not 52."
+        }
+      ],
+      "hints": [
+        {
+          "text": "2.5% of 520. Then 26 times.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2.5% of 520 is 13, and 13 × 26 = 338.",
+      "difficulty": 1.7,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-unbanked",
+      "type": "choice",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "Which cost of being unbanked shows only after years?",
+      "options": [
+        {
+          "id": "a",
+          "text": "he fee for a money order today",
+          "feedback": "You see it at once."
+        },
+        {
+          "id": "b",
+          "text": "avings that never earned interest"
+        },
+        {
+          "id": "c",
+          "text": "he way to the shop that cashes checks",
+          "feedback": "You feel it each time."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What grows slowly?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Interest needs time. After many years, the missing interest is a large sum.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "t-kinds",
+      "type": "match",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "Match each account with its main feature.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "savings account",
+          "right": "small rate, money free at any time"
+        },
+        {
+          "id": "b",
+          "left": "money market account",
+          "right": "better rate, but a high minimum"
+        },
+        {
+          "id": "c",
+          "left": "certificate of deposit",
+          "right": "best rate, but tied up until a date"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each one ask from you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The more you promise, the more the bank pays.",
+      "difficulty": 1.25,
+      "sources": ["apy"]
+    },
+    {
+      "id": "t-fee",
+      "type": "numeric",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "A savings account pays 2% and takes \\$3 a month. How many dollars does Al have to keep in it for a year just to get the fees back?",
+      "answer": 1800,
+      "mistakes": [
+        {
+          "answer": 150,
+          "feedback": "The fee is taken twelve times."
+        },
+        {
+          "answer": 72,
+          "feedback": "Divide the fees by 2%."
+        },
+        {
+          "answer": 36,
+          "feedback": "These are the fees of a year."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which sum brings \\$36 at 2%?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 × 3 = 36, and 36 ÷ 0.02 = 1,800. With less money, he loses each year.",
+      "difficulty": 2.2,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-rates",
+      "type": "choice",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "In a recession, few firms want loans. What will banks probably do with the rate on savings?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ower it, because they need less money"
+        },
+        {
+          "id": "b",
+          "text": "aise it, because savers need help in hard times",
+          "feedback": "Banks do not set rates to help."
+        },
+        {
+          "id": "c",
+          "text": "eave it, because the law fixes the rate for each year",
+          "feedback": "There is no such law."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Do banks need more deposits or fewer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With fewer loans to make, a bank pays less for deposits.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-insured",
+      "type": "choice",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "Which of these is covered by federal deposit insurance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hares that you buy at the desk of an insured bank",
+          "feedback": "They are not a deposit."
+        },
+        {
+          "id": "b",
+          "text": "okens of a cryptocurrency in an app with a bank’s name",
+          "feedback": "They are not a deposit."
+        },
+        {
+          "id": "c",
+          "text": " CD of \\$8,000 at an insured credit union"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is a deposit at an insured place?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "CDs are deposits. Shares and tokens can lose value, and nobody insures that.",
+      "difficulty": 1.7,
+      "sources": ["insured", "credit-union", "not-insured"]
+    },
+    {
+      "id": "t-solvent",
+      "type": "choice",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "Why do regulators make banks keep a cushion of their own money?",
+      "options": [
+        {
+          "id": "a",
+          "text": "o that banks can pay higher wages",
+          "feedback": "The cushion is not for wages."
+        },
+        {
+          "id": "b",
+          "text": "o that losses hit the bank before the savers"
+        },
+        {
+          "id": "c",
+          "text": "o that nobody can take out cash",
+          "feedback": "People can still take out cash."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who should lose first when loans go bad?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If some loans are not repaid, the cushion takes the loss, and the savers still get their money.",
+      "difficulty": 2.2,
+      "sources": ["capital"]
+    },
+    {
+      "id": "t-app",
+      "type": "choice",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "Why is a payment app a poor place for savings?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t is too slow for paying friends and stores.",
+          "feedback": "It is very fast."
+        },
+        {
+          "id": "b",
+          "text": "oney in an app can only be used once a year.",
+          "feedback": "You can use it at any time."
+        },
+        {
+          "id": "c",
+          "text": "he money there often earns nothing."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a savings account do that the app does not?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Often there is no interest, and the money may not be insured.",
+      "difficulty": 1.7,
+      "sources": ["not-insured"]
+    },
+    {
+      "id": "t-check",
+      "type": "choice",
+      "skills": ["social-studies.economics.bills-and-records"],
+      "prompt": "What do you write on the line for words for \\$73.20?",
+      "options": [
+        {
+          "id": "a",
+          "text": "eventy-three and 20/100"
+        },
+        {
+          "id": "b",
+          "text": "eventy-three dollars, and some cents",
+          "feedback": "The cents have to be exact."
+        },
+        {
+          "id": "c",
+          "text": "3.20 in numbers for the second time",
+          "feedback": "This line is for words."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How do you write the cents?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cents are written as a part of 100.",
+      "difficulty": 1.25,
+      "sources": ["check-it-out"]
+    },
+    {
+      "id": "t-paper",
+      "type": "match",
+      "skills": ["social-studies.economics.bills-and-records"],
+      "prompt": "Match each case with what to do.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "You lost a check on the street.",
+          "right": "tell the bank to stop payment"
+        },
+        {
+          "id": "b",
+          "left": "You mail a check to your own bank.",
+          "right": "write “for deposit only” on the back"
+        },
+        {
+          "id": "c",
+          "left": "A seller fears that your check will bounce.",
+          "right": "bring a cashier’s check"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What makes each case safe?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A stop order protects you from a lost check. “For deposit only” protects a check on its way. The bank’s own signature protects the seller.",
+      "difficulty": 1.7,
+      "sources": ["stop", "check-it-out", "bank-on-it"]
+    },
+    {
+      "id": "t-register",
+      "type": "numeric",
+      "skills": ["social-studies.economics.bills-and-records"],
+      "prompt": "A register shows \\$612.40. Then come: check \\$150, deposit \\$85.60, card payment \\$48. What is the balance, in dollars?",
+      "answer": 500,
+      "mistakes": [
+        {
+          "answer": 328.8,
+          "feedback": "The deposit comes in."
+        },
+        {
+          "answer": 548,
+          "feedback": "Take off the card payment, too."
+        },
+        {
+          "answer": 800,
+          "feedback": "The check goes out."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Out, in, out.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "612.40 − 150 + 85.60 − 48 = 500.",
+      "difficulty": 1.7,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-reconcile",
+      "type": "numeric",
+      "skills": ["social-studies.economics.bills-and-records"],
+      "prompt": "A statement ends with \\$935. A check for \\$120 and a card payment of \\$42 are still out. A deposit of \\$60 is missing. The bank also took a fee of \\$8 that is *not* yet in your register. What does your register show *before* you write in the fee, in dollars?",
+      "answer": 841,
+      "mistakes": [
+        {
+          "answer": 833,
+          "feedback": "This is after you write in the fee."
+        },
+        {
+          "answer": 825,
+          "feedback": "The register has not taken off the fee yet, so it shows more."
+        }
+      ],
+      "hints": [
+        {
+          "text": "First correct the bank’s balance. Your register is still \\$8 higher.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "935 − 162 + 60 = 833. The register does not know the fee yet, so it shows 833 + 8 = 841.",
+      "difficulty": 2.2,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-overdraft",
+      "type": "choice",
+      "skills": ["social-studies.economics.bills-and-records"],
+      "prompt": "You do not want to pay \\$35 when your debit card goes below zero. What can you do in the US?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ou can’t do anything, because every bank has to charge it.",
+          "feedback": "For cards, it needs your yes."
+        },
+        {
+          "id": "b",
+          "text": "ay no to the overdraft service for card payments."
+        },
+        {
+          "id": "c",
+          "text": "se the card twice, so that the second payment is free.",
+          "feedback": "This would cost more."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the bank need from you before it may charge this fee?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without your yes, the bank may not charge a fee for a card payment. The card is then refused.",
+      "difficulty": 1.7,
+      "sources": ["overdraft"]
+    },
+    {
+      "id": "t-bill",
+      "type": "numeric",
+      "skills": ["social-studies.economics.bills-and-records"],
+      "prompt": "A gas bill: old balance \\$62, paid \\$62, used 30 units at \\$1.40, fee \\$11. What is due, in dollars?",
+      "answer": 53,
+      "mistakes": [
+        {
+          "answer": 42,
+          "feedback": "Add the fee."
+        },
+        {
+          "answer": 115,
+          "feedback": "The old balance is paid."
+        }
+      ],
+      "hints": [
+        {
+          "text": "30 × 1.40, plus the fee.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30 × 1.40 = 42, and 42 + 11 = 53.",
+      "difficulty": 1.25,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-auto",
+      "type": "choice",
+      "skills": ["social-studies.economics.bills-and-records"],
+      "prompt": "For which bill is automatic payment the *least* safe choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nternet, always \\$50",
+          "feedback": "The sum is fixed."
+        },
+        {
+          "id": "b",
+          "text": "ar insurance, the same each month",
+          "feedback": "The sum is fixed."
+        },
+        {
+          "id": "c",
+          "text": " power bill that jumps between \\$60 and \\$240"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one could empty your account by surprise?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A large bill in a cold month could cause an overdraft. It is better to look first.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-system",
+      "type": "choice",
+      "skills": ["social-studies.economics.bills-and-records"],
+      "prompt": "Which system will still work in a year?",
+      "options": [
+        {
+          "id": "a",
+          "text": "en minutes each Sunday, one folder for each kind"
+        },
+        {
+          "id": "b",
+          "text": "ne evening in December to write down the whole year",
+          "feedback": "Nobody remembers a whole year."
+        },
+        {
+          "id": "c",
+          "text": " list in your head, checked when money runs out",
+          "feedback": "Then it is too late."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one is small and regular?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Small steps on a fixed day survive a busy week.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-data",
+      "type": "multi",
+      "skills": ["social-studies.economics.bills-and-records"],
+      "prompt": "Who has a good reason to ask for some of your money data? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": " bank where you open an account"
+        },
+        {
+          "id": "b",
+          "text": " landlord when you apply for an apartment"
+        },
+        {
+          "id": "c",
+          "text": " stranger who calls about a prize",
+          "feedback": "A real prize costs nothing and needs no data."
+        },
+        {
+          "id": "d",
+          "text": "our employer, to send your pay"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What do they need it for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bank, the landlord and the employer each need a part of it. Give each one only what is needed.",
+      "difficulty": 1.7,
+      "sources": ["share"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "accounts",
+      "title": "Accounts",
+      "domains": ["social-studies.economics.bank-accounts"],
+      "floor": 0.5
+    },
+    {
+      "id": "bills",
+      "title": "Checks, bills and records",
+      "domains": ["social-studies.economics.bills-and-records"],
+      "floor": 0.5
+    }
+  ]
+}
