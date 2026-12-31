@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-your-times",
-  "minutes": 17,
+  "minutes": 19,
   "title": "Show what you can do",
   "summary": "Seventeen questions on equal groups, times tables, stories and “times as many”.",
   "passScore": 0.7,
@@ -31,7 +31,7 @@
       "id": "times-as-many",
       "title": "Times as many",
       "domains": ["math.operations.times-as-many"],
-      "floor": 0.25
+      "floor": 0.15
     }
   ],
   "items": [
@@ -520,6 +520,68 @@
           "feedback": "You took 5 away. It says 5 times as many, not 5 more."
         }
       ]
+    },
+    {
+      "id": "check-read-equation",
+      "type": "choice",
+      "skills": ["math.operations.times-as-many"],
+      "prompt": "Which sentence says the same as 42 = 6 × 7?",
+      "options": [
+        {
+          "id": "a",
+          "text": "42 is 6 more than 7.",
+          "feedback": "6 more than 7 is 13."
+        },
+        {
+          "id": "b",
+          "text": "42 is 7 times as many as 6."
+        },
+        {
+          "id": "c",
+          "text": "7 is 6 times as many as 42.",
+          "feedback": "42 is the larger number."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which number is made of groups of the other ones?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "42 is 6 times as many as 7, and it is 7 times as many as 6.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "check-write-equation",
+      "type": "choice",
+      "skills": ["math.operations.times-as-many"],
+      "prompt": "Ana has 18 shells. That is 3 times as many as Ben has. Let b be the number of Ben’s shells. Which equation fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 × b = 18"
+        },
+        {
+          "id": "b",
+          "text": "3 × 18 = b",
+          "feedback": "That says that Ben has more shells than Ana."
+        },
+        {
+          "id": "c",
+          "text": "b + 3 = 18",
+          "feedback": "That says that Ana has 3 **more** than Ben."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who has fewer shells? What do you multiply by 3?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 times Ben’s shells are Ana’s 18 shells: 3 × b = 18. So b is 6.",
+      "difficulty": -0.4
     }
   ]
 }

@@ -1,0 +1,244 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "share-in-columns",
+  "title": "Share in columns",
+  "summary": "Guess first. Then divide digit by digit, the short way.",
+  "skills": ["math.place-value.long-division"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-936",
+        "type": "numeric",
+        "skills": ["math.place-value.long-division"],
+        "prompt": "What is 936 ÷ 4?",
+        "answer": 234,
+        "hints": [
+          {
+            "text": "4 × 200 = 800. How much is left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 × 200 = 800, 4 × 30 = 120, and 4 × 4 = 16. So it is 234.",
+        "difficulty": -0.1,
+        "mistakes": [
+          {
+            "answer": 230,
+            "feedback": "4 × 230 = 920. 16 are still left."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A shorter way",
+      "body": "A school shares 1,476 pencils among 6 classes. You can take away big parts, as before. But many people write it in a shorter way, in columns. How does that work?"
+    },
+    {
+      "id": "guess",
+      "type": "text",
+      "title": "Guess first",
+      "body": "Look for easy numbers near 1,476 that you can share by 6. 1,200 ÷ 6 = 200, and 1,800 ÷ 6 = 300. So the answer lies between 200 and 300. It needs three digits."
+    },
+    {
+      "id": "try-guess",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "estimate-3148-by-5",
+        "type": "choice",
+        "skills": ["math.place-value.long-division"],
+        "prompt": "What is the best estimate for 3,148 ÷ 5?",
+        "options": [
+          {
+            "id": "a",
+            "text": "About 60",
+            "feedback": "5 × 60 is only 300."
+          },
+          {
+            "id": "b",
+            "text": "About 600"
+          },
+          {
+            "id": "c",
+            "text": "About 6,000",
+            "feedback": "5 × 6,000 is 30,000. That is far more than 3,148."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which easy number near 3,148 can you share by 5?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3,000 ÷ 5 = 600. 3,148 is a little more, so the answer is a little more than 600.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "layout",
+      "type": "image",
+      "title": "How it looks",
+      "image": {
+        "src": "media/columns-1476-6.svg",
+        "alt": "A division in columns. 1476 stands inside, 6 stands on the left, and 246 stands on top. Below, first 12, then 24 and then 36 are taken away. 0 is left."
+      },
+      "body": "The answer grows on top, digit by digit. Each digit stands above its own place: hundreds, tens, ones. Next, you go through it step by step."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is 1,476 ÷ 6?",
+      "work": [
+        "**Hundreds:** 6 does not fit into 1. So start with 14 hundreds. 6 × 2 = 12. Write 2 on top. 14 − 12 = 2 hundreds are left.",
+        "**Tens:** Write the 7 beside the 2. That makes 27 tens. 6 × 4 = 24. Write 4 on top. 3 tens are left.",
+        "**Ones:** Write the 6 beside the 3. That makes 36 ones. 6 × 6 = 36. Write 6 on top. Nothing is left."
+      ],
+      "answer": "1,476 ÷ 6 = 246. That lies between 200 and 300, as you guessed."
+    },
+    {
+      "id": "zero",
+      "type": "text",
+      "title": "A zero on top",
+      "body": "Now 1,224 ÷ 4. 4 fits into 12 hundreds 3 times. Then come 2 tens. 4 does not fit into 2, so write a **0** on top. Go on with 24 ones: 4 × 6 = 24. The answer is 306. Without the 0 it would be 36, and that is far too small."
+    },
+    {
+      "id": "try-columns",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "five-into-2915",
+        "type": "numeric",
+        "skills": ["math.place-value.long-division"],
+        "prompt": "What is 2,915 ÷ 5? Guess first. Then work in columns.",
+        "answer": 583,
+        "hints": [
+          {
+            "text": "5 does not fit into 2. Start with 29 hundreds.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 × 5 = 25, and 4 hundreds are left. 41 tens: 5 × 8 = 40, and 1 ten is left. 15 ones: 5 × 3 = 15. The answer is 583.",
+        "difficulty": -0.1,
+        "mistakes": [
+          {
+            "answer": 580,
+            "feedback": "After the tens, 15 ones are left. Share them, too."
+          },
+          {
+            "answer": 503,
+            "feedback": "What did you do with the 4 hundreds that were left?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "three-into-84",
+          "type": "numeric",
+          "skills": ["math.place-value.long-division"],
+          "prompt": "What is 84 ÷ 3? Work in columns.",
+          "answer": 28,
+          "hints": [
+            {
+              "text": "3 fits into 8 tens 2 times. How many tens are left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 × 2 = 6, and 2 tens are left. With the 4 ones, that is 24. 3 × 8 = 24. The answer is 28.",
+          "difficulty": -0.6,
+          "mistakes": [
+            {
+              "answer": 21,
+              "feedback": "2 tens are left after the first step. They go on with the 4 ones."
+            }
+          ]
+        },
+        {
+          "id": "seven-into-5635",
+          "type": "numeric",
+          "skills": ["math.place-value.long-division"],
+          "prompt": "What is 5,642 ÷ 7? Work in columns.",
+          "answer": 806,
+          "hints": [
+            {
+              "text": "7 × 8 = 56. Does 7 fit into the 4 tens?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "7 × 8 = 56 hundreds. 7 does not fit into 4 tens, so write 0. 42 ones: 7 × 6 = 42. The answer is 806.",
+          "difficulty": 0.3,
+          "mistakes": [
+            {
+              "answer": 86,
+              "feedback": "7 does not fit into the 4 tens. What do you write on top then?"
+            },
+            {
+              "answer": 860,
+              "feedback": "The 0 belongs in the tens place, not in the ones place."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-14",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "what-stands-14-for",
+        "type": "choice",
+        "skills": ["math.place-value.long-division"],
+        "prompt": "1,476 ÷ 6: you start with the number 14. What does this 14 stand for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "14 ones",
+            "feedback": "The ones come last. Which places hold the 1 and the 4 in 1,476?"
+          },
+          {
+            "id": "b",
+            "text": "14 thousands",
+            "feedback": "There is only 1 thousand in 1,476."
+          },
+          {
+            "id": "c",
+            "text": "14 hundreds"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "In which place does the 4 of 1,476 stand?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 thousand is 10 hundreds. With the 4 hundreds, that makes 14 hundreds. That is why the first digit goes above the hundreds.",
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Dana works out 1,515 ÷ 5 and gets 33. How can you see at once that this is wrong?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Guess: 1,500 ÷ 5 = 300. So the answer needs three digits.",
+        "After 15 hundreds comes 1 ten. 5 does not fit into 1, so a 0 goes on top.",
+        "The answer is 303."
+      ],
+      "answer": "33 is far too small. Dana forgot the 0 in the tens place."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you solve stories with more than one step."
+    }
+  ]
+}

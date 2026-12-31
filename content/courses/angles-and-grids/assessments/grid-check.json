@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "grid-check",
-  "minutes": 27,
+  "minutes": 33,
   "title": "Show what you can do",
   "summary": "Twenty-two questions about angles, lines, shapes and points on a grid.",
   "passScore": 0.7,
@@ -13,13 +13,13 @@
       "id": "angles",
       "title": "Angles",
       "domains": ["math.measurement.angles"],
-      "floor": 0.15
+      "floor": 0.12
     },
     {
       "id": "classify-shapes",
       "title": "Lines and shapes",
       "domains": ["math.geometry.classify-shapes"],
-      "floor": 0.15
+      "floor": 0.09
     },
     {
       "id": "coordinate-plane",
@@ -207,6 +207,84 @@
           "feedback": "Check it: 55 + 48 + 87 = 190."
         }
       ]
+    },
+    {
+      "id": "check-read-degree",
+      "type": "numeric",
+      "skills": ["math.measurement.angles"],
+      "prompt": "Here is a small piece of a protractor, much larger than it is. The first ray goes through the 0 of the **inner** row, which is the lower one here. The other ray is the orange line. How many degrees is the angle?",
+      "image": {
+        "src": "media/measure-126-close.svg",
+        "alt": "A piece of a protractor with a mark for each degree. Lower row: 130 on the left, 120 on the right. An orange ray crosses 6 marks after 120."
+      },
+      "answer": 126,
+      "hints": [
+        {
+          "text": "Read the lower row. Do the numbers get larger to the right or to the left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the lower row, the numbers grow to the left. The ray is 6 marks after 120, so it is 126 degrees.",
+      "difficulty": -0.2,
+      "mistakes": [
+        {
+          "answer": 54,
+          "feedback": "That is the outer row. Your first ray goes through the 0 of the inner row."
+        },
+        {
+          "answer": 134,
+          "feedback": "The ray is between 120 and 130."
+        },
+        {
+          "answer": 124,
+          "feedback": "The ray is 4 marks before 130, so count back from 130, not up from 120."
+        }
+      ]
+    },
+    {
+      "id": "check-draw-48",
+      "type": "hotspot",
+      "skills": ["math.measurement.angles"],
+      "prompt": "You draw an angle of 48 degrees. Your first ray goes through the 0 of the **outer** row, which is the upper one here. Pick the dot that the second ray goes through.",
+      "image": {
+        "src": "media/draw-48.svg",
+        "alt": "A piece of a protractor. In the upper row, dot A is 2 marks after 40, dot B is 2 marks before 50, and dot C is 2 marks after 50."
+      },
+      "regions": [
+        {
+          "id": "dot-a",
+          "label": "Dot A",
+          "x": 0.196,
+          "y": 0.02,
+          "width": 0.125,
+          "height": 0.3
+        },
+        {
+          "id": "dot-b",
+          "label": "Dot B",
+          "x": 0.558,
+          "y": 0.02,
+          "width": 0.125,
+          "height": 0.3
+        },
+        {
+          "id": "dot-c",
+          "label": "Dot C",
+          "x": 0.799,
+          "y": 0.02,
+          "width": 0.125,
+          "height": 0.3
+        }
+      ],
+      "answers": ["dot-b"],
+      "hints": [
+        {
+          "text": "In the upper row, do the numbers grow to the right or to the left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the upper row, the numbers grow to the right. 48 is 2 marks before 50. That is dot B.",
+      "difficulty": -0.2
     },
     {
       "id": "check-ends",
@@ -491,6 +569,147 @@
           "feedback": "From corner to corner, the halves do not match."
         }
       ]
+    },
+    {
+      "id": "check-sides",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "The sides of a triangle are 5, 12 and 13 inches long. Its largest angle has 90 degrees. What is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "right and isosceles",
+          "feedback": "In an isosceles triangle, two sides are equal."
+        },
+        {
+          "id": "b",
+          "text": "acute and scalene",
+          "feedback": "In an acute triangle, all angles are less than 90 degrees."
+        },
+        {
+          "id": "c",
+          "text": "right and scalene"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Are any sides equal? How large is the largest angle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All sides are different, so it is scalene. One angle has 90 degrees, so it is a right triangle.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-why-isosceles",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "A triangle has sides of 7, 7 and 7 centimeters. Leo calls it isosceles. Is he right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because at least two sides are equal."
+        },
+        {
+          "id": "b",
+          "text": "No, because it is equilateral.",
+          "feedback": "It is equilateral, too. But a shape can have more than one name."
+        },
+        {
+          "id": "c",
+          "text": "No, because it needs one side that is different.",
+          "feedback": "An isosceles triangle needs **at least** two equal sides. The third one may be equal, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What must be true for every isosceles triangle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An isosceles triangle has at least two equal sides. This one has three. So both names fit.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-draw-fold",
+      "type": "task",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Draw a line of symmetry.",
+      "explanation": "The corners match in pairs, one above the other: (1, 3) and (1, 7), (6, 1) and (6, 9). The middle between them is 5 up. So the line goes straight across at 5, through the tip.",
+      "difficulty": -0.1,
+      "points": 1,
+      "goal": "The dots are the corners of an arrow that points to the right: (1, 3), (1, 7), (6, 3), (6, 7), (6, 1), (6, 9) and the tip at (11, 5). Move the points A and B, so that the line through them is the line of symmetry of the arrow. A stays to the left of B.",
+      "materials": [
+        {
+          "id": "arrow-grid",
+          "name": "Grid with an arrow",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 12,
+            "y-from": 0,
+            "y-to": 10,
+            "points": 2,
+            "join": 1,
+            "dot-1-x": 1,
+            "dot-1-y": 3,
+            "dot-2-x": 1,
+            "dot-2-y": 7,
+            "dot-3-x": 6,
+            "dot-3-y": 3,
+            "dot-4-x": 6,
+            "dot-4-y": 7,
+            "dot-5-x": 6,
+            "dot-5-y": 1,
+            "dot-6-x": 6,
+            "dot-6-y": 9,
+            "dot-7-x": 11,
+            "dot-7-y": 5,
+            "start-x1": 2,
+            "start-y1": 1,
+            "start-x2": 9,
+            "start-y2": 8
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-draw-fold-stage",
+          "title": "Draw the line",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-a",
+              "instruction": "Move point A up or down, so that it lies on the line of symmetry.",
+              "action": "set",
+              "target": "arrow-grid",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "The fold is in the middle between the corners that match, such as (1, 3) and (1, 7)."
+            },
+            {
+              "id": "t-b",
+              "instruction": "Move point B up or down, so that it lies on the line of symmetry.",
+              "action": "set",
+              "target": "arrow-grid",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "The tip at (11, 5) lies on the fold. So the line goes straight across."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-find",

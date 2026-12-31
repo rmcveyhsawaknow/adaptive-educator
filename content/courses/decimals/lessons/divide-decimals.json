@@ -5,7 +5,7 @@
   "summary": "Share a decimal, or find how many times it fits.",
   "skills": ["math.place-value.decimals-operate"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "steps": [
     {
       "id": "recall",
@@ -156,6 +156,72 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-fits",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "pieces-of-04",
+        "type": "numeric",
+        "skills": ["math.place-value.decimals-operate"],
+        "prompt": "You have 2.8 meters of ribbon. How many pieces of 0.4 meters can you cut from it?",
+        "answer": 7,
+        "hints": [
+          {
+            "text": "Turn both numbers into tenths.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2.8 is 28 tenths, and 0.4 is 4 tenths. 28 ÷ 4 = 7.",
+        "difficulty": 0.1,
+        "mistakes": [
+          {
+            "answer": 0.7,
+            "feedback": "Are 7 tenths of a piece enough for 2.8 meters? Turn both numbers into tenths."
+          },
+          {
+            "answer": 70,
+            "feedback": "70 pieces of 0.4 meters are 28 meters."
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-28-by-04",
+        "type": "choice",
+        "skills": ["math.place-value.decimals-operate"],
+        "prompt": "**Why** can you work out 28 ÷ 4 to find 2.8 ÷ 0.4?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both numbers are counted in tenths."
+          },
+          {
+            "id": "b",
+            "text": "You may always leave out the point.",
+            "feedback": "For 2.8 ÷ 0.04, that would give a wrong answer. Which parts do you count here?"
+          },
+          {
+            "id": "c",
+            "text": "28 is a whole number, and that is easier.",
+            "feedback": "It is easier, but that does not tell why the answer stays the same."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many tenths is 2.8? How many tenths is 0.4?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2.8 is 28 tenths and 0.4 is 4 tenths. 4 tenths fit into 28 tenths as often as 4 fits into 28.",
+        "difficulty": 0.2
+      }
     },
     {
       "id": "why",

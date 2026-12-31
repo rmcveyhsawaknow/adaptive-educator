@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "decimal-check",
-  "minutes": 21,
+  "minutes": 27,
   "title": "Show what you can do",
   "summary": "Seventeen questions about reading, comparing, adding, multiplying and dividing decimals.",
   "passScore": 0.7,
@@ -13,19 +13,19 @@
       "id": "decimal-fractions",
       "title": "Tenths and hundredths",
       "domains": ["math.fractions.decimal-fractions"],
-      "floor": 0.15
+      "floor": 0.12
     },
     {
       "id": "decimals-read",
       "title": "Read and compare",
       "domains": ["math.place-value.decimals-read"],
-      "floor": 0.15
+      "floor": 0.12
     },
     {
       "id": "decimals-operate",
       "title": "Work with decimals",
       "domains": ["math.place-value.decimals-operate"],
-      "floor": 0.15
+      "floor": 0.12
     }
   ],
   "items": [
@@ -169,6 +169,126 @@
           "feedback": "You added 1 and 36. But 1 tenth is 10 hundredths."
         }
       ]
+    },
+    {
+      "id": "check-zoom",
+      "type": "numeric",
+      "skills": ["math.fractions.decimal-fractions"],
+      "prompt": "The line goes from 0.6 to 0.7 in ten steps. Which number is at the dot?",
+      "image": {
+        "src": "media/line-064.svg",
+        "alt": "A number line from 0.6 to 0.7 with ten small steps. A dot is at the fourth step after 0.6."
+      },
+      "answer": 0.64,
+      "hints": [
+        {
+          "text": "How much is one small step here?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each step is a hundredth. 4 steps after 0.6 is 0.64.",
+      "difficulty": -0.3,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "4 whole tenths would be too far. Each small step is only a hundredth."
+        },
+        {
+          "answer": 0.604,
+          "feedback": "The 4 stands for hundredths. In which place do they go?"
+        }
+      ]
+    },
+    {
+      "id": "check-far",
+      "type": "numeric",
+      "skills": ["math.fractions.decimal-fractions"],
+      "prompt": "A toy train starts at 0 on a number line. It rolls 8 tenths to the right, and then 3 hundredths more. How far from 0 does it stop? Type a decimal.",
+      "answer": 0.83,
+      "hints": [
+        {
+          "text": "8 tenths are how many hundredths?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 tenths are 80 hundredths. With 3 more, that is 83 hundredths, or 0.83.",
+      "difficulty": -0.5,
+      "mistakes": [
+        {
+          "answer": 1.1,
+          "feedback": "The 3 are hundredths, and not tenths."
+        },
+        {
+          "answer": 0.11,
+          "feedback": "8 tenths are 80 hundredths, and not 8."
+        }
+      ]
+    },
+    {
+      "id": "check-coins",
+      "type": "choice",
+      "skills": ["math.fractions.decimal-fractions"],
+      "prompt": "One dollar is the whole. Which coins show 0.52?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 pennies and 2 dimes",
+          "feedback": "That is 25 hundredths."
+        },
+        {
+          "id": "b",
+          "text": "52 dimes",
+          "feedback": "That is more than 5 dollars."
+        },
+        {
+          "id": "c",
+          "text": "5 dimes and 2 pennies"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which coin is a tenth of a dollar?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.52 is 5 tenths and 2 hundredths: 5 dimes and 2 pennies.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "check-ways",
+      "type": "multi",
+      "skills": ["math.fractions.decimal-fractions"],
+      "prompt": "Which ones show the same amount as 0.25? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "25 full columns of ten small squares",
+          "feedback": "One whole square has only 10 columns."
+        },
+        {
+          "id": "b",
+          "text": "25 small squares out of 100"
+        },
+        {
+          "id": "c",
+          "text": "2 dimes and 5 pennies of a dollar"
+        },
+        {
+          "id": "d",
+          "text": "2 tenths and 5 tenths",
+          "feedback": "That is 7 tenths. The 5 stands for hundredths."
+        }
+      ],
+      "answers": ["b", "c"],
+      "hints": [
+        {
+          "text": "How many hundredths is 0.25?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.25 is 25 hundredths. That is 25 of 100 small squares, or 2 dimes and 5 pennies.",
+      "difficulty": -0.2
     },
     {
       "id": "check-expanded",
@@ -356,6 +476,70 @@
       "difficulty": 0.5
     },
     {
+      "id": "check-ten-times",
+      "type": "numeric",
+      "skills": ["math.place-value.decimals-read"],
+      "prompt": "What is 10 times as much as 0.052? Type a decimal.",
+      "answer": 0.52,
+      "hints": [
+        {
+          "text": "Each digit moves one place to the left.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The 5 moves from the hundredths to the tenths, and the 2 moves from the thousandths to the hundredths. That is 0.52.",
+      "difficulty": 0,
+      "mistakes": [
+        {
+          "answer": 5.2,
+          "feedback": "That is 100 times as much."
+        },
+        {
+          "answer": 0.0052,
+          "feedback": "That is a tenth. Go the other way."
+        },
+        {
+          "answer": 0.052,
+          "feedback": "A zero at the end does not change a decimal."
+        }
+      ]
+    },
+    {
+      "id": "check-dots",
+      "type": "choice",
+      "skills": ["math.place-value.decimals-read"],
+      "prompt": "Which dot is at 0.55?",
+      "image": {
+        "src": "media/line-test-pqr.svg",
+        "alt": "A number line from 0 to 1. Dot P is between 0.1 and 0.2. Dot Q is a little after 0.5. Dot R is halfway between 0.5 and 1."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "dot P",
+          "feedback": "Dot P is near 0."
+        },
+        {
+          "id": "b",
+          "text": "dot Q"
+        },
+        {
+          "id": "c",
+          "text": "dot R",
+          "feedback": "Dot R is halfway between 0.5 and 1."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is 0.55 less or more than 0.5?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.55 is a little more than 0.5. That is dot Q.",
+      "difficulty": -0.4
+    },
+    {
       "id": "check-add",
       "type": "numeric",
       "skills": ["math.place-value.decimals-operate"],
@@ -520,6 +704,37 @@
           "feedback": "3.6 is 360 hundredths, not 3,600."
         }
       ]
+    },
+    {
+      "id": "check-why-times",
+      "type": "choice",
+      "skills": ["math.place-value.decimals-operate"],
+      "prompt": "0.6 × 0.2 = 0.12. **Why** is it not 1.2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because 6 × 2 is 12",
+          "feedback": "That gives the digits. It does not tell their places."
+        },
+        {
+          "id": "b",
+          "text": "Because tenths times tenths are hundredths"
+        },
+        {
+          "id": "c",
+          "text": "Because the answer must have more digits",
+          "feedback": "More digits do not make a number less. What size are the parts?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is a tenth of a tenth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 tenths of 2 tenths are 12 hundredths. And a part of 0.2 must be less than 0.2.",
+      "difficulty": 0.3
     }
   ]
 }

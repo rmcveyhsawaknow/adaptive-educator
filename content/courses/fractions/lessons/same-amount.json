@@ -5,7 +5,7 @@
   "summary": "Cut each part into smaller equal parts, and a fraction gets a new name.",
   "skills": ["math.fractions.make-equivalent"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 9,
+  "minutes": 11,
   "steps": [
     {
       "id": "hook",
@@ -170,6 +170,72 @@
         "6 eighths make $6 \\div 2 = 3$ fourths."
       ],
       "answer": "$\\frac{6}{8}$ = $\\frac{3}{4}$. Dividing both numbers by 2 gives the same answer."
+    },
+    {
+      "id": "try-fewer",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "twelfths-to-thirds",
+        "type": "numeric",
+        "skills": ["math.fractions.make-equivalent"],
+        "prompt": "Go to fewer, larger parts. Fill in the top number. $\\frac{8}{12}$ = $\\frac{?}{3}$",
+        "answer": 2,
+        "hints": [
+          {
+            "text": "How many twelfths make one third?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 twelfths make 1 third. So 8 twelfths make 8 ÷ 4 = 2 thirds.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "The parts are larger now, so you need fewer of them."
+          },
+          {
+            "answer": 4,
+            "feedback": "4 twelfths make 1 third. How many thirds are 8 twelfths?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-two-thirds",
+        "type": "choice",
+        "skills": ["math.fractions.make-equivalent"],
+        "prompt": "**Why** do $\\frac{2}{3}$ and $\\frac{8}{12}$ name the same amount?",
+        "options": [
+          {
+            "id": "a",
+            "text": "8 is more than 2, and 12 is more than 3.",
+            "feedback": "Larger numbers alone do not tell the amount. $\\frac{3}{12}$ has larger numbers, too, and it is less."
+          },
+          {
+            "id": "b",
+            "text": "3 − 2 = 1, and that part is missing in both.",
+            "feedback": "In $\\frac{8}{12}$, 4 twelfths are missing, and not 1."
+          },
+          {
+            "id": "c",
+            "text": "Each third is cut into 4 parts, so there are 4 times as many."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What happens to each third when you cut the whole into twelfths?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each third is cut into 4 smaller parts. There are 4 times as many parts in the whole, and 4 times as many are taken.",
+        "difficulty": -0.4
+      }
     },
     {
       "id": "add-or-multiply",

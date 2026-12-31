@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "back-and-forth",
+  "title": "Back and forth",
+  "summary": "Fill in tables, change pounds, cups and yards, and go from a small unit to a larger one.",
+  "skills": ["math.measurement.convert-units"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-meters-cm",
+        "type": "numeric",
+        "skills": ["math.measurement.convert-units"],
+        "prompt": "A shelf is 2 m and 30 cm long. How many centimeters is that?",
+        "answer": 230,
+        "hints": [
+          {
+            "text": "How many centimeters are 2 meters?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 m are 200 cm. 200 + 30 = 230.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 32,
+            "feedback": "1 m is 100 cm, and not 1 cm."
+          },
+          {
+            "answer": 2030,
+            "feedback": "1 m is 100 cm, and not 1,000 cm."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A heavy bag",
+      "body": "A sign at the post office says: “Bags up to 4 pounds.” The scale shows ounces. Yuki’s bag weighs 60 ounces. Is it light enough?"
+    },
+    {
+      "id": "pounds",
+      "type": "image",
+      "title": "A table of pounds",
+      "image": {
+        "src": "media/pounds-table.svg",
+        "alt": "A table with two columns. 1 pound is 16 ounces, 2 pounds are 32, 3 pounds are 48, and 4 pounds are a question mark."
+      },
+      "body": "1 pound is 16 ounces. Write it in a table with two columns. In each row, multiply the pounds by 16."
+    },
+    {
+      "id": "try-pounds",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ounces-in-four",
+        "type": "numeric",
+        "skills": ["math.measurement.convert-units"],
+        "prompt": "Which number belongs in place of the question mark?",
+        "image": {
+          "src": "media/pounds-table.svg",
+          "alt": "A table with two columns. 1 pound is 16 ounces, 2 pounds are 32, 3 pounds are 48, and 4 pounds are a question mark."
+        },
+        "answer": 64,
+        "hints": [
+          {
+            "text": "What is 4 × 16? Or add one more pound to the row above.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 × 16 = 64. So 4 pounds are 64 ounces, and a bag of 60 ounces is light enough.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 49,
+            "feedback": "One more pound is 16 more ounces, and not 1 more."
+          },
+          {
+            "answer": 20,
+            "feedback": "You added 16 to 4. Each of the 4 pounds has 16 ounces."
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-kilometers",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "meters-in-three-km",
+        "type": "numeric",
+        "skills": ["math.measurement.convert-units"],
+        "prompt": "Which number belongs in place of the question mark?",
+        "image": {
+          "src": "media/km-table.svg",
+          "alt": "A table with two columns. 1 kilometer is 1,000 meters, 2 are 2,000, 3 are a question mark, and 4 are 4,000."
+        },
+        "answer": 3000,
+        "hints": [
+          {
+            "text": "How many meters are 1 kilometer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 kilometer is 1,000 meters. 3 × 1,000 = 3,000.",
+        "difficulty": -0.8,
+        "mistakes": [
+          {
+            "answer": 300,
+            "feedback": "1 kilometer is 1,000 meters, and not 100."
+          },
+          {
+            "answer": 2001,
+            "feedback": "One more kilometer is 1,000 more meters."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cups",
+      "type": "image",
+      "title": "Units in the kitchen",
+      "image": {
+        "src": "media/us-units.svg",
+        "alt": "A table. 1 gallon is 4 quarts. 1 quart is 2 pints. 1 pint is 2 cups. 1 pound is 16 ounces. 1 yard is 3 feet. 1 foot is 12 inches."
+      },
+      "body": "In the United States, people measure liquids in cups, pints, quarts and gallons. A gallon is the largest one. Keep this table beside you."
+    },
+    {
+      "id": "larger",
+      "type": "text",
+      "title": "From small to large",
+      "body": "To go to a **smaller** unit, you multiply. To go to a **larger** unit, you divide. 1 day is 24 hours. So 48 hours are 48 ÷ 24 = 2 days. 1 cm is 10 mm. So 70 mm are 70 ÷ 10 = 7 cm."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A cook has 12 cups of soup. How many quarts is that?",
+      "work": [
+        "A quart is larger than a cup. So divide.",
+        "2 cups are 1 pint: 12 ÷ 2 = 6 pints.",
+        "2 pints are 1 quart: 6 ÷ 2 = 3 quarts."
+      ],
+      "answer": "12 cups are 3 quarts. The unit is larger, so the number is smaller."
+    },
+    {
+      "id": "try-larger",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "feet-to-yards",
+        "type": "numeric",
+        "skills": ["math.measurement.convert-units"],
+        "prompt": "A rope is 27 feet long. How many **yards** is that?",
+        "answer": 9,
+        "hints": [
+          {
+            "text": "3 feet are 1 yard. Is a yard larger or smaller than a foot?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A yard is larger, so divide: 27 ÷ 3 = 9.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 81,
+            "feedback": "You multiplied. A yard is larger than a foot, so you need fewer of them."
+          },
+          {
+            "answer": 24,
+            "feedback": "You took 3 away. How many times do 3 feet fit into 27?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "pints-to-quarts",
+          "type": "numeric",
+          "skills": ["math.measurement.convert-units"],
+          "prompt": "2 pints are 1 quart. How many quarts are 10 pints?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "How many times do 2 pints fit into 10?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 ÷ 2 = 5.",
+          "difficulty": -1.1,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "A quart is larger than a pint. So you need fewer quarts than pints."
+            }
+          ]
+        },
+        {
+          "id": "ounces-to-pounds",
+          "type": "numeric",
+          "skills": ["math.measurement.convert-units"],
+          "prompt": "6 bags of nuts weigh 8 ounces each. How many **pounds** is that in all?",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "Find all the ounces first. 16 ounces are 1 pound.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 × 8 = 48 ounces. 48 ÷ 16 = 3 pounds.",
+          "difficulty": -0.1,
+          "mistakes": [
+            {
+              "answer": 48,
+              "feedback": "Those are ounces. The question asks for pounds."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-days",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "hours-to-days",
+        "type": "numeric",
+        "skills": ["math.measurement.convert-units"],
+        "prompt": "A trip by ship takes 72 hours. How many **days** is that?",
+        "answer": 3,
+        "hints": [
+          {
+            "text": "How many hours does one day have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 day is 24 hours. 72 ÷ 24 = 3.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "A day has 24 hours, and not 12."
+          },
+          {
+            "answer": 48,
+            "feedback": "You took 24 away. How many times does 24 fit into 72?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-size",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "sizes-of-weight",
+        "type": "order",
+        "skills": ["math.measurement.convert-units"],
+        "prompt": "Put these from the lightest to the heaviest.",
+        "entries": [
+          {
+            "id": "e1",
+            "text": "1 gram"
+          },
+          {
+            "id": "e2",
+            "text": "1 ounce"
+          },
+          {
+            "id": "e3",
+            "text": "1 pound"
+          },
+          {
+            "id": "e4",
+            "text": "1 kilogram"
+          }
+        ],
+        "hints": [
+          {
+            "text": "A paper clip weighs about 1 gram. A liter of water weighs 1 kilogram.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An ounce is about 28 grams. A pound is 16 ounces. A kilogram is a little more than 2 pounds.",
+        "difficulty": -0.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Ben changes 5 quarts to pints and writes “2 and a half pints”. How can you see that this is wrong?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "A pint is smaller than a quart.",
+        "So you need **more** pints than quarts, and not fewer.",
+        "5 × 2 = 10 pints."
+      ],
+      "answer": "5 quarts are 10 pints. Ben divided, but he goes to a smaller unit."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you open a clock and turn seconds into minutes. After that, you see how a quick guess can catch mistakes like Ben’s."
+    }
+  ]
+}

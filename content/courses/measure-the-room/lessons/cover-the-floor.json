@@ -5,7 +5,7 @@
   "summary": "Find out what area is, and how to count it fast.",
   "skills": ["math.measurement.area"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "steps": [
     {
       "id": "hook",
@@ -39,6 +39,48 @@
         "alt": "A floor of squares: 3 rows with 8 squares in each. It is 8 meters long and 3 meters wide."
       },
       "body": "You do not have to count each square. Here are 3 rows of 8. That makes 3 × 8 = 24 square meters. The sides tell you the same numbers. So multiply the *length* by the *width*."
+    },
+    {
+      "id": "area-rule",
+      "type": "text",
+      "title": "A rule for every rectangle",
+      "body": "You found the area in two ways. Count the squares: 24. Or multiply the sides: 3 × 8 = 24. It is always the same, because each row has as many squares as the rectangle is long. So for every rectangle: **area = length × width**, or A = l × w. In a square, both are the same: A = side × side."
+    },
+    {
+      "id": "try-rule",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-multiply-sides",
+        "type": "choice",
+        "skills": ["math.measurement.area"],
+        "prompt": "A floor is 7 meters long and 4 meters wide. **Why** does 4 × 7 give the number of square meters?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because 7 and 4 are the sides",
+            "feedback": "That is true, but it does not tell why you multiply."
+          },
+          {
+            "id": "b",
+            "text": "Because there are 4 rows of 7 squares"
+          },
+          {
+            "id": "c",
+            "text": "Because 7 + 4 + 7 + 4 is the way around",
+            "feedback": "That gives 22. It is the length of the edge, and not the area."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Lay squares of 1 meter along the long side. How many rows do you need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 squares fit along the length. The width has room for 4 such rows. 4 rows of 7 are 28 squares.",
+        "difficulty": -1.1
+      }
     },
     {
       "id": "worked",

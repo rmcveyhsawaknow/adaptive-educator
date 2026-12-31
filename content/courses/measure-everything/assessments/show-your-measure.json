@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-your-measure",
-  "minutes": 19,
+  "minutes": 23,
   "title": "Show what you can do",
   "summary": "Sixteen questions and a task on lengths, weights, liquids, time, units and estimates.",
   "passScore": 0.7,
@@ -535,6 +535,102 @@
         {
           "answer": 12,
           "feedback": "Two bottles make 1 L. You counted 2 L for each bottle."
+        }
+      ]
+    },
+    {
+      "id": "check-feet-table",
+      "type": "numeric",
+      "skills": ["math.measurement.convert-units"],
+      "prompt": "Which number belongs in place of the question mark?",
+      "image": {
+        "src": "media/feet-table.svg",
+        "alt": "A table with two columns. 1 yard is 3 feet, 2 yards are 6, 3 yards are a question mark, and 4 yards are 12."
+      },
+      "answer": 9,
+      "hints": [
+        {
+          "text": "What is 3 × 3?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1 yard is 3 feet. 3 × 3 = 9.",
+      "difficulty": -1.2,
+      "mistakes": [
+        {
+          "answer": 7,
+          "feedback": "One more yard is 3 more feet, and not 1 more."
+        }
+      ]
+    },
+    {
+      "id": "check-pounds",
+      "type": "numeric",
+      "skills": ["math.measurement.convert-units"],
+      "prompt": "A dog weighs 5 pounds and 4 ounces. How many ounces is that?",
+      "answer": 84,
+      "hints": [
+        {
+          "text": "How many ounces are 5 pounds?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 × 16 = 80 ounces. 80 + 4 = 84.",
+      "difficulty": -0.4,
+      "mistakes": [
+        {
+          "answer": 80,
+          "feedback": "What about the 4 ounces?"
+        },
+        {
+          "answer": 54,
+          "feedback": "1 pound is 16 ounces, and not 10."
+        }
+      ]
+    },
+    {
+      "id": "check-km",
+      "type": "numeric",
+      "skills": ["math.measurement.convert-units"],
+      "prompt": "A path is 6 km long. How many meters is that?",
+      "answer": 6000,
+      "hints": [
+        {
+          "text": "How many meters are 1 kilometer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1 km is 1,000 m. 6 × 1,000 = 6,000.",
+      "difficulty": -1,
+      "mistakes": [
+        {
+          "answer": 600,
+          "feedback": "1 kilometer is 1,000 meters, and not 100."
+        }
+      ]
+    },
+    {
+      "id": "check-cups-quarts",
+      "type": "numeric",
+      "skills": ["math.measurement.convert-units"],
+      "prompt": "2 cups are 1 pint, and 2 pints are 1 quart. A pot holds 20 cups. How many **quarts** is that?",
+      "answer": 5,
+      "hints": [
+        {
+          "text": "Go in two steps: from cups to pints, and from pints to quarts.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 ÷ 2 = 10 pints. 10 ÷ 2 = 5 quarts.",
+      "difficulty": -0.1,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "Those are pints. Go on to quarts."
+        },
+        {
+          "answer": 80,
+          "feedback": "You multiplied. A quart is larger than a cup, so you need fewer."
         }
       ]
     },

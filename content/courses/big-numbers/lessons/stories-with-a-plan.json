@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "stories-with-a-plan",
+  "title": "Stories with a plan",
+  "summary": "Plan a story with several steps, write it with a letter, and look back.",
+  "skills": ["math.operations.multi-step-stories"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-1512",
+        "type": "numeric",
+        "skills": ["math.place-value.long-division"],
+        "prompt": "What is 1,512 ÷ 7?",
+        "answer": 216,
+        "hints": [
+          {
+            "text": "7 fits into 15 hundreds 2 times. How many hundreds are left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 × 2 = 14, and 1 hundred is left. 11 tens: 7 × 1 = 7, and 4 tens are left. 42 ones: 7 × 6 = 42. The answer is 216.",
+        "difficulty": -0.1,
+        "mistakes": [
+          {
+            "answer": 210,
+            "feedback": "7 × 210 = 1,470. 42 are still left."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Juice for the fair",
+      "body": "A school buys 6 boxes with 24 bottles of juice in each. 130 people come to the fair, and each one gets a bottle. How many bottles are left? One step is not enough here. Where do you start?"
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Four steps",
+      "body": "1. **Understand.** What do I know? What do I want to find out?\n2. **Plan.** Which steps do I need, and in which order?\n3. **Solve.** Do one step after the other.\n4. **Look back.** Does the answer make sense? Was there a better way?"
+    },
+    {
+      "id": "letter",
+      "type": "text",
+      "title": "A letter for the unknown",
+      "body": "You can write the whole story in one line. A letter stands for the number that you do not know. Let b be the bottles that are left. Then 6 × 24 − 130 = b. The letter can stand in any place: 130 + b = 6 × 24 says the same."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How many bottles are left after the fair?",
+      "work": [
+        "**Understand:** There are 6 boxes of 24 bottles. 130 are used. I look for b, the bottles that are left.",
+        "**Plan:** First find all the bottles. Then take away 130.",
+        "**Solve:** 6 × 24 = 144, and 144 − 130 = 14.",
+        "**Look back:** 6 × 25 = 150. That is a little more than 130. So a small number is left, and 14 makes sense."
+      ],
+      "answer": "b = 14. There are 14 bottles left."
+    },
+    {
+      "id": "try-equation",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "equation-for-rolls",
+        "type": "choice",
+        "skills": ["math.operations.multi-step-stories"],
+        "prompt": "A baker makes 250 rolls and keeps 10 of them. All the others go into bags of 8. Let b be the number of bags. Which equation fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "8 × b = 250 + 10",
+            "feedback": "Here there are 260 rolls in the bags. But the baker keeps 10 of the 250."
+          },
+          {
+            "id": "b",
+            "text": "8 × b + 10 = 250"
+          },
+          {
+            "id": "c",
+            "text": "8 + b + 10 = 250",
+            "feedback": "Here there is one 8. But each of the b bags holds 8 rolls."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many rolls are in b bags? Which rolls are not in a bag?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are 8 × b rolls in the bags. With the 10 that the baker keeps, they make 250.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-steps",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "apples-left",
+        "type": "numeric",
+        "skills": ["math.operations.multi-step-stories"],
+        "prompt": "A farm fills 7 crates with 135 apples each. It sells 800 of these apples. Let a be the apples that are left: 7 × 135 − 800 = a. What is a?",
+        "answer": 145,
+        "hints": [
+          {
+            "text": "How many apples are in all 7 crates?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 × 135 = 945. 945 − 800 = 145. Look back: 7 × 100 = 700 and 7 × 200 = 1,400, so 945 makes sense.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 945,
+            "feedback": "That is how many apples there were at first. Go on with the second step."
+          },
+          {
+            "answer": 1745,
+            "feedback": "You added the 800. The farm sold them."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "pens-and-more",
+          "type": "numeric",
+          "skills": ["math.operations.multi-step-stories"],
+          "prompt": "Mei buys 5 packs of 20 pens and 30 single pens. Let p be the number of all the pens: 5 × 20 + 30 = p. What is p?",
+          "answer": 130,
+          "hints": [
+            {
+              "text": "How many pens are in the 5 packs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 × 20 = 100. 100 + 30 = 130.",
+          "difficulty": -1.1,
+          "mistakes": [
+            {
+              "answer": 100,
+              "feedback": "Those are the pens in the packs. There are 30 more."
+            },
+            {
+              "answer": 250,
+              "feedback": "You took 20 + 30 five times. Only the packs come 5 times."
+            }
+          ]
+        },
+        {
+          "id": "camp-money",
+          "type": "numeric",
+          "skills": ["math.operations.multi-step-stories"],
+          "prompt": "A camp buys 9 tents for 125 dollars each and 4 lamps for 35 dollars each. It has 1,000 dollars. How many dollars are missing?",
+          "answer": 265,
+          "hints": [
+            {
+              "text": "Find the price of the tents and the price of the lamps first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 × 125 = 1,125, and 4 × 35 = 140. Together that is 1,265 dollars. 1,265 − 1,000 = 265.",
+          "difficulty": -0.1,
+          "mistakes": [
+            {
+              "answer": 125,
+              "feedback": "That is what is missing for the tents alone. What about the lamps?"
+            },
+            {
+              "answer": 1265,
+              "feedback": "That is the price of everything. The camp already has 1,000 dollars."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-vans",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "vans-for-all",
+        "type": "numeric",
+        "skills": ["math.operations.multi-step-stories"],
+        "prompt": "214 children and 18 grown-ups go to the lake. 9 people fit into one van. How many vans do they need, so that **all** can go?",
+        "answer": 26,
+        "hints": [
+          {
+            "text": "How many people are there? What happens to those who are left over?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "214 + 18 = 232 people. 232 ÷ 9 gives 25, remainder 7. These 7 people need a van, too. So it is 26 vans.",
+        "difficulty": -0.3,
+        "mistakes": [
+          {
+            "answer": 25,
+            "feedback": "25 vans take 225 people. Where do the other 7 sit?"
+          },
+          {
+            "answer": 24,
+            "feedback": "Did you count the grown-ups, too?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tools",
+      "type": "text",
+      "title": "Choose your tool",
+      "body": "A good plan also says **how** you work.\n\n- **In your head:** for easy numbers, such as 6 × 200.\n- **An estimate:** when “about” is enough.\n- **Paper and pencil:** for an exact answer with hard numbers.\n- **A drawing or a table:** when you do not see what to do."
+    },
+    {
+      "id": "try-tool",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tool-for-pens",
+        "type": "choice",
+        "skills": ["math.operations.multi-step-stories"],
+        "prompt": "A book costs 4 dollars and 85 cents. You have 20 dollars and want 3 books. You only want to know if your money is enough. Which way is the quickest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Work out the exact price in columns.",
+            "feedback": "That gives the right answer, but you do not need the exact price for this."
+          },
+          {
+            "id": "b",
+            "text": "Draw 3 books.",
+            "feedback": "A drawing of the books does not tell you if 20 dollars are enough."
+          },
+          {
+            "id": "c",
+            "text": "Estimate: 3 × 5 = 15, so it is enough."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Do you need the exact number, or is “about” enough?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each book costs a little less than 5 dollars. So 3 books cost less than 15 dollars. You see it in your head, and 20 dollars are enough.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "try-look-back",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "look-back-cards",
+        "type": "choice",
+        "skills": ["math.operations.multi-step-stories"],
+        "prompt": "8 boxes hold 125 cards each. 90 cards are lost. Ravi says: “9,910 cards are left.” Which look back shows best that this cannot be right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "8 × 125 is 1,000, so less than 1,000 are left."
+          },
+          {
+            "id": "b",
+            "text": "The answer does not end in 5.",
+            "feedback": "The right answer does not end in 5 either. How large can it be?"
+          },
+          {
+            "id": "c",
+            "text": "Lost cards have to be added.",
+            "feedback": "Lost cards are gone. You take them away."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "About how many cards are in all the boxes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There were 1,000 cards at first. After some are lost, there must be fewer. The right answer is 910.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "6 vans bring 8 boxes each. Each box holds 12 cups. Is there more than one way to find all the cups? Which one do you like best?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "One way: 6 × 8 = 48 boxes. 48 × 12 = 576 cups.",
+        "Another way: one van brings 8 × 12 = 96 cups. 6 × 96 = 576 cups."
+      ],
+      "answer": "Both ways give 576. When two ways agree, you can trust the answer. That is a good look back."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in the lab, you run the school store for a day. Bring your plan."
+    }
+  ]
+}

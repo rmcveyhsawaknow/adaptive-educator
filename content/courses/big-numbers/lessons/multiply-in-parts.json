@@ -5,7 +5,7 @@
   "summary": "Break big numbers into parts that you can multiply.",
   "skills": ["math.place-value.multi-digit-multiply"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -174,6 +174,102 @@
       "body": "It works for a long number, too. 1,206 × 3 is 3,000 + 600 + 18 = 3,618. Check it by rounding: 1,200 × 3 = 3,600. That is close."
     },
     {
+      "id": "try-three-digits",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "six-by-467",
+        "type": "numeric",
+        "skills": ["math.place-value.multi-digit-multiply"],
+        "prompt": "What is 467 × 6?",
+        "answer": 2802,
+        "hints": [
+          {
+            "text": "Cut 467 into 400, 60 and 7. Multiply each part by 6.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "400 × 6 = 2,400, 60 × 6 = 360, and 7 × 6 = 42. Together that is 2,802.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 2760,
+            "feedback": "You have 400 × 6 and 60 × 6. Which part is missing?"
+          },
+          {
+            "answer": 2442,
+            "feedback": "You have 400 × 6 and 7 × 6. What about the 60?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-four-digits",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "four-by-3058",
+        "type": "numeric",
+        "skills": ["math.place-value.multi-digit-multiply"],
+        "prompt": "A dam lets out 3,058 liters of water each second. How many liters is that in 4 seconds?",
+        "answer": 12232,
+        "hints": [
+          {
+            "text": "3,058 is 3,000 + 50 + 8. Multiply each part by 4.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3,000 × 4 = 12,000, 50 × 4 = 200, and 8 × 4 = 32. Together that is 12,232.",
+        "difficulty": -0.4,
+        "mistakes": [
+          {
+            "answer": 1432,
+            "feedback": "You left out the 0 in the hundreds place. 3,058 is not 358."
+          },
+          {
+            "answer": 12032,
+            "feedback": "You have 12,000 and 32. What is 50 × 4?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-parts",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-214-by-3",
+        "type": "choice",
+        "skills": ["math.place-value.multi-digit-multiply"],
+        "prompt": "Which line shows **why** 214 × 3 is 642?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 × 3 + 1 × 3 + 4 × 3",
+            "feedback": "That is only 21. What is the 2 worth in 214? What is the 1 worth?"
+          },
+          {
+            "id": "b",
+            "text": "200 × 3 + 14",
+            "feedback": "Here only the 200 is taken 3 times. The 14 is taken only once."
+          },
+          {
+            "id": "c",
+            "text": "200 × 3 + 10 × 3 + 4 × 3"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Pull 214 apart. Then every part has to be taken 3 times.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "214 is 200 + 10 + 4. Each part is taken 3 times: 600 + 30 + 12 = 642.",
+        "difficulty": -0.4
+      }
+    },
+    {
       "id": "try-parts",
       "type": "check",
       "title": "Your turn",
@@ -262,6 +358,50 @@
           ]
         }
       ]
+    },
+    {
+      "id": "squares",
+      "type": "image",
+      "title": "Square numbers",
+      "image": {
+        "src": "media/area-13-13.svg",
+        "alt": "A square, 13 wide and 13 high. It is cut into four parts: 100, 30, 30 and 9."
+      },
+      "body": "13 rows of 13 make a square. So 13 × 13 is a **square number**, also called a perfect square. The parts are 100 + 30 + 30 + 9 = 169. It helps to know a few: 11 × 11 = 121, 12 × 12 = 144, 14 × 14 = 196."
+    },
+    {
+      "id": "try-square",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "fifteen-squared",
+        "type": "numeric",
+        "skills": ["math.place-value.multi-digit-multiply"],
+        "prompt": "A square floor has 15 rows of 15 tiles. How many tiles is that?",
+        "answer": 225,
+        "hints": [
+          {
+            "text": "Cut 15 into 10 and 5, both ways. That makes four parts.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 × 10 = 100, 10 × 5 = 50, 5 × 10 = 50, and 5 × 5 = 25. Together that is 225.",
+        "difficulty": -0.4,
+        "mistakes": [
+          {
+            "answer": 125,
+            "feedback": "You have 10 × 10 and 5 × 5. Two more parts are missing."
+          },
+          {
+            "answer": 30,
+            "feedback": "You added 15 and 15. Here you need 15 rows of 15."
+          },
+          {
+            "answer": 175,
+            "feedback": "One part of 50 is missing. There are two of them."
+          }
+        ]
+      }
     },
     {
       "id": "why",
