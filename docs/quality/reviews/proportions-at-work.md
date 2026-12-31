@@ -1,7 +1,7 @@
 # Review of Proportions at work
 
 - Verdict: passed
-- Fingerprint: fe2cf6f70e23dd54
+- Fingerprint: dc04bfe606f3418f
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -41,3 +41,4 @@ The state evaluation found these after the first review.
 
 - 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#983](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/983). They have to be fixed and checked before the course can pass again.
 - 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full, with the points from [#983](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/983). The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The labs that changed, the lessons and the check were played in 3D and flat.
+- 2026-12-31, [#1656](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1656), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. New lessons "Inch by inch, cup by cup" and "Find the constant anywhere", a new step on graphs and new questions in the check. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The lessons, the check and the labs were played with the keyboard in 3D and in flat view, and the new and changed lessons also on a screen 390 pixels wide. Corrected before the merge: a question in the check had the numbers and the answer of a lesson. No fault is left.

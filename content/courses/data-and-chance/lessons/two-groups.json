@@ -5,7 +5,7 @@
   "summary": "Compare two groups by their middle and their spread.",
   "skills": ["math.data.sampling"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -64,6 +64,46 @@
       "type": "text",
       "title": "When they overlap",
       "body": "Now think of two classes. Their mean scores are 71 and 73, and the MAD is 8 in both. The difference is 2, just a quarter of the MAD. The dots of the two classes would mix almost completely. You could not guess the class from a score."
+    },
+    {
+      "id": "try-overlap",
+      "type": "check",
+      "title": "Look at the overlap",
+      "item": {
+        "id": "see-overlap",
+        "type": "choice",
+        "skills": ["math.data.sampling"],
+        "prompt": "Each dot is the score of one student. The means are 6 and 7, and the MAD is about 0.9 in both. What does the picture show?",
+        "image": {
+          "src": "media/two-classes.svg",
+          "alt": "Two dot plots of scores. Class 1: 4, 5, 5, 6, 6, 6, 7, 7, 8. Class 2: 5, 6, 6, 7, 7, 7, 8, 8, 9."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The two classes hardly overlap.",
+            "feedback": "Look at the scores from 5 to 8. Which classes have dots there?"
+          },
+          {
+            "id": "b",
+            "text": "The two classes overlap for the most part."
+          },
+          {
+            "id": "c",
+            "text": "Every student of Class 2 has a higher score.",
+            "feedback": "Class 2 has a 5. Does Class 1 have higher scores than that?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Cover one plot with your hand. Then lay it over the other one in your mind.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From 5 to 8, both classes have dots: 8 of 9 in each class. The means are 1 apart, and that is hardly more than one MAD.",
+        "difficulty": 1.1
+      }
     },
     {
       "id": "worked",
@@ -224,7 +264,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: “What are the chances?” From data to what may happen."
+      "body": "Next is the lab “Draw your own samples”. How different can five samples from one town be?"
     }
   ]
 }

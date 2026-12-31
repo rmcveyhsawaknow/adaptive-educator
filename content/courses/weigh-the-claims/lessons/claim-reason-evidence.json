@@ -5,7 +5,7 @@
   "summary": "Take an argument apart, and test what holds it up.",
   "skills": ["ela.informational.evaluate-claims"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -22,6 +22,47 @@
         "alt": "Three levels. On top, a claim: The path made the center livelier. Below, a reason: More people come. At the bottom, evidence: a count before, a count after."
       },
       "body": "A **claim** is what someone wants you to accept. A **reason** says why it should be true. **Evidence** is what you can check: numbers, records, observations. “Everyone can see it” is none of these."
+    },
+    {
+      "id": "try-trace",
+      "type": "check",
+      "title": "Take it apart",
+      "item": {
+        "id": "trace-argument",
+        "type": "match",
+        "skills": ["ela.informational.evaluate-claims"],
+        "prompt": "Read this text. “The library should lend out games. Families would come more often. When the library in Marrow began to lend games, the number of families rose from 80 to 130 a month. The games stand on a blue shelf there.” What is the job of each sentence? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "The library should lend out games.",
+            "right": "the claim"
+          },
+          {
+            "id": "p2",
+            "left": "Families would come more often.",
+            "right": "the reason"
+          },
+          {
+            "id": "p3",
+            "left": "The number rose from 80 to 130 a month.",
+            "right": "the evidence"
+          },
+          {
+            "id": "p4",
+            "left": "The games stand on a blue shelf there.",
+            "right": "none: it does not support the claim"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the writer want? Why? What can you check?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first sentence is what the writer wants. The second one says why. The number can be checked, and it backs up the reason. The blue shelf may be real, but it holds up nothing.",
+        "difficulty": 1
+      }
     },
     {
       "id": "questions",

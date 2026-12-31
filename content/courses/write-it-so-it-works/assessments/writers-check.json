@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "writers-check",
-  "minutes": 38,
+  "minutes": 53,
   "title": "Show what you can do",
-  "summary": "Thirty-five questions about new texts: plan them, repair them, and choose what works for the reader.",
+  "summary": "Forty-eight questions about new texts: plan them, repair them, and choose what works for the reader.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -160,6 +160,68 @@
       "difficulty": 1.45
     },
     {
+      "id": "check-source",
+      "type": "choice",
+      "skills": ["ela.writing.argue-with-a-plan"],
+      "prompt": "You argue that your town needs a night bus. Which source is the most credible for the number of people who walk home after ten?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a taxi company that writes: “Hardly anybody walks home at night”",
+          "feedback": "What does the taxi company gain?"
+        },
+        {
+          "id": "b",
+          "text": "a count by the town on six evenings, with place and time"
+        },
+        {
+          "id": "c",
+          "text": "a comment under a video: “Soooo many people walk!!!”",
+          "feedback": "Who counted, and when?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who has counted, and who gains something?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The town counted, it names place and time, and you could check it.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-ending-argument",
+      "type": "choice",
+      "skills": ["ela.writing.argue-with-a-plan"],
+      "prompt": "An argument shows: the school throws away 60 pounds of food a week, and a shelter nearby needs food. Which ending follows from it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So food is important, and this is the end of my text.",
+          "feedback": "What should happen now?"
+        },
+        {
+          "id": "b",
+          "text": "The school also needs new windows in the gym.",
+          "feedback": "That is a new topic."
+        },
+        {
+          "id": "c",
+          "text": "So let the kitchen call the shelter each Friday."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one uses both facts from the text?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It joins the two facts and asks for one clear step.",
+      "difficulty": 1
+    },
+    {
       "id": "check-expl-plan",
       "type": "choice",
       "skills": ["ela.writing.explain-with-a-plan"],
@@ -285,6 +347,99 @@
       "difficulty": 0.95
     },
     {
+      "id": "check-expl-open",
+      "type": "choice",
+      "skills": ["ela.writing.explain-with-a-plan"],
+      "prompt": "A text explains how a cave forms: rain sinks in, it dissolves the stone, and the hole grows. Which opening works best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Water can make a cave: it sinks in, dissolves the stone, and widens the gap."
+        },
+        {
+          "id": "b",
+          "text": "Caves are dark, and many people are afraid of them, but they are really exciting.",
+          "feedback": "Do you know what the text will explain?"
+        },
+        {
+          "id": "c",
+          "text": "First, I will write a text, and then you will read what I have found out.",
+          "feedback": "That tells about the writer. What about the cave?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "After which one do you know the steps that will come?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names the topic and previews the three steps in their order.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-expl-links",
+      "type": "match",
+      "skills": ["ela.writing.explain-with-a-plan"],
+      "prompt": "Which transition fits into each gap? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Bats hunt at night. ___, most birds sleep then.",
+          "right": "In contrast"
+        },
+        {
+          "id": "p2",
+          "left": "The dam broke. ___, the valley was flooded.",
+          "right": "As a result"
+        },
+        {
+          "id": "p3",
+          "left": "Many tools are very old. ___, the needle has been used for thousands of years.",
+          "right": "For example"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it a difference, an effect, or a case?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Bats and birds are different. The flood is an effect. The needle is one case of an old tool.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-expl-close",
+      "type": "choice",
+      "skills": ["ela.writing.explain-with-a-plan"],
+      "prompt": "A text has explained that a cactus stores water in its stem, has a skin of wax, and has thorns in place of leaves. Which closing fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There are also plants that grow in the sea.",
+          "feedback": "That is a new topic."
+        },
+        {
+          "id": "b",
+          "text": "So every part of the cactus helps it to live with little rain."
+        },
+        {
+          "id": "c",
+          "text": "I have now told you three things about the cactus, and that is all.",
+          "feedback": "What do the three things mean together?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do stem, skin and thorns have in common?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It gathers all three parts in one idea and adds nothing new.",
+      "difficulty": 1.1
+    },
+    {
       "id": "check-story-show",
       "type": "choice",
       "skills": ["ela.writing.shape-a-story"],
@@ -316,6 +471,69 @@
       "difficulty": 0.45
     },
     {
+      "id": "check-story-setup",
+      "type": "choice",
+      "skills": ["ela.writing.shape-a-story"],
+      "prompt": "Which first sentence sets up the narrator, the place and the trouble?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There once was a mountain, and it was very high, very old and very steep.",
+          "feedback": "Who is there, and what is the trouble?"
+        },
+        {
+          "id": "b",
+          "text": "Hiking is a sport that keeps you fit and healthy.",
+          "feedback": "That is how an explanation begins."
+        },
+        {
+          "id": "c",
+          "text": "Halfway up the mountain, I saw that my sister was no longer behind me."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one tells you who, where, and what is wrong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“I” tells it, we are on the mountain, and the sister is gone.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-story-order",
+      "type": "order",
+      "skills": ["ela.writing.shape-a-story"],
+      "prompt": "Put the parts of this story in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "For years, the old piano in the hall had been silent."
+        },
+        {
+          "id": "b",
+          "text": "One rainy afternoon, Tess lifted the lid and pressed a key."
+        },
+        {
+          "id": "c",
+          "text": "A week later, she knew eleven notes, and Mr. Hale from next door knocked: “That’s my wife’s song.”"
+        },
+        {
+          "id": "d",
+          "text": "That evening, he sat down beside her and played the rest."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How was it before? Follow the words that tell the time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First we learn how it had always been. Then Tess acts. “A week later” and “That evening” show how the time goes on.",
+      "difficulty": 1.1
+    },
+    {
       "id": "check-story-detail",
       "type": "choice",
       "skills": ["ela.writing.shape-a-story"],
@@ -345,6 +563,99 @@
       ],
       "explanation": "It shows how long he has been waiting, and that he cannot do anything else.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-story-pace",
+      "type": "choice",
+      "skills": ["ela.writing.shape-a-story"],
+      "prompt": "“He reached for the envelope. His thumb slid under the flap. The paper tore, a bit at a time.” What does the writer do here, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The writer slows down, so that we wait for what is inside."
+        },
+        {
+          "id": "b",
+          "text": "The writer jumps ahead, since the letter is not important.",
+          "feedback": "How long does it take to open the letter here?"
+        },
+        {
+          "id": "c",
+          "text": "The writer explains to the reader how an envelope works.",
+          "feedback": "Do you learn anything new about envelopes?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How much time passes in these three sentences?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Three small steps for one short moment: the pace gets slow, and we hold our breath.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-story-time",
+      "type": "choice",
+      "skills": ["ela.writing.shape-a-story"],
+      "prompt": "“In June, we buried the box under the oak. ___, only the oak was still there.” The story jumps ahead. Which words fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At the same time",
+          "feedback": "Then the box would be gone at once."
+        },
+        {
+          "id": "b",
+          "text": "Twenty years later"
+        },
+        {
+          "id": "c",
+          "text": "Under the ground",
+          "feedback": "That tells where, not when."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "We jump ahead. Which one tells how far?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It carries the reader over many years in three words.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-story-reflect",
+      "type": "choice",
+      "skills": ["ela.writing.shape-a-story"],
+      "prompt": "In which sentence does the narrator **reflect** on what has happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I put the oars into the boat, pushed off, and rowed along the shore.",
+          "feedback": "That is what the narrator does."
+        },
+        {
+          "id": "b",
+          "text": "“Wait for me!” shouted Bo from the dock.",
+          "feedback": "That is dialogue."
+        },
+        {
+          "id": "c",
+          "text": "I had come to win. Now I was not sure what winning meant."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "In which one does nothing happen on the outside?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The narrator stops and thinks about what it all means.",
+      "difficulty": 1.4
     },
     {
       "id": "check-story-teller",
@@ -816,6 +1127,37 @@
       "difficulty": 0.45
     },
     {
+      "id": "check-participle",
+      "type": "choice",
+      "skills": ["ela.language.verbs-at-work"],
+      "prompt": "In which sentence does the word in italics work as an **adjective**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "*Running* is good for you.",
+          "feedback": "Here, it is a noun: the thing that is good for you."
+        },
+        {
+          "id": "b",
+          "text": "We crossed the *frozen* lake."
+        },
+        {
+          "id": "c",
+          "text": "The lake had *frozen* overnight.",
+          "feedback": "Here, it is a part of the main verb."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one tells you what something is like?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Frozen” describes the lake. It is a participle. In the last sentence, “had frozen” tells what the lake did.",
+      "difficulty": 1.1
+    },
+    {
       "id": "check-mood",
       "type": "choice",
       "skills": ["ela.language.verbs-at-work"],
@@ -876,6 +1218,37 @@
       ],
       "explanation": "Both halves are active, and “we” do the work in both.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-mood-shift",
+      "type": "choice",
+      "skills": ["ela.language.verbs-at-work"],
+      "prompt": "“Pack a coat. Take the early train. You should call me when you arrive.” The last sentence jumps to another mood. Which one keeps the mood of the first two?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Call me when you arrive."
+        },
+        {
+          "id": "b",
+          "text": "You would call me when you arrive.",
+          "feedback": "That is conditional. What are the first two?"
+        },
+        {
+          "id": "c",
+          "text": "Will you call me when you arrive?",
+          "feedback": "That is a question. What are the first two?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do “Pack” and “Take” do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first two are orders, so the third one should be an order, too.",
+      "difficulty": 1.1
     },
     {
       "id": "check-infinitive",
@@ -1031,6 +1404,37 @@
       ],
       "explanation": "The dash makes a sudden stop, and the short word after it hits hard.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-parentheses",
+      "type": "choice",
+      "skills": ["ela.language.marks-that-matter"],
+      "prompt": "You want to add “built in 1931” to the sentence “The tower is closed” as a quiet extra. Which one is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tower (built in 1931 is closed).",
+          "feedback": "Take out what is inside. What is left?"
+        },
+        {
+          "id": "b",
+          "text": "The tower—built in 1931 is closed.",
+          "feedback": "What closes the extra words?"
+        },
+        {
+          "id": "c",
+          "text": "The tower (built in 1931) is closed."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does the extra part begin, and where does it end?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The parentheses open and close around the extra words. Without them, “The tower is closed” still stands.",
+      "difficulty": 1
     },
     {
       "id": "check-ellipsis",

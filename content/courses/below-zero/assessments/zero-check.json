@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "zero-check",
-  "minutes": 30,
+  "minutes": 38,
   "title": "Show what you can do",
-  "summary": "Twenty-three questions about negative numbers and dividing fractions.",
+  "summary": "Twenty-nine questions about negative numbers and dividing fractions.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -62,6 +62,31 @@
       ]
     },
     {
+      "id": "check-own-opposite",
+      "type": "numeric",
+      "skills": ["math.numbers.negative-numbers"],
+      "prompt": "There is one number that is its own opposite. Which one is it?",
+      "answer": 0,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "The opposite of 1 is −1. That is another number."
+        },
+        {
+          "answer": -1,
+          "feedback": "The opposite of −1 is 1. That is another number."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which number stays where it is when you jump across zero?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0 is 0 steps away from zero, so there is no point just as far away on the other side.",
+      "difficulty": 0.6
+    },
+    {
       "id": "check-read",
       "type": "choice",
       "skills": ["math.numbers.negative-numbers"],
@@ -95,6 +120,93 @@
       ],
       "explanation": "The marks are 0.5 apart. Q is three marks to the left of zero.",
       "difficulty": 0.4
+    },
+    {
+      "id": "check-set-points",
+      "type": "task",
+      "skills": ["math.numbers.negative-numbers"],
+      "prompt": "Set a mark and a point between the whole numbers.",
+      "goal": "On the number line, each whole number has 4 small steps. Set the marker to −2 1/4. On the map, there is a line for each half step. Set point A to (−1.5, 2.5).",
+      "materials": [
+        {
+          "id": "t-line",
+          "name": "Number line from −3 to 3",
+          "equipment": "number-line",
+          "values": {
+            "from": -3,
+            "to": 3,
+            "parts": 4,
+            "start": 0
+          }
+        },
+        {
+          "id": "t-map",
+          "name": "Map",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -4,
+            "x-to": 4,
+            "x-step": 0.5,
+            "y-from": -4,
+            "y-to": 4,
+            "y-step": 0.5,
+            "points": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-set",
+          "title": "Line and map",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-line-set",
+              "instruction": "Set the marker on the number line to −2 1/4.",
+              "action": "set",
+              "target": "t-line",
+              "stays": true,
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": -2.26,
+                "max": -2.24
+              },
+              "hint": "How many small steps make one whole?",
+              "feedback": "−2 1/4 is one small step to the left of −2."
+            },
+            {
+              "id": "t-x",
+              "instruction": "Set how far across point A is.",
+              "action": "set",
+              "target": "t-map",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": -1.5
+              },
+              "hint": "The first number tells how far across.",
+              "feedback": "Across is −1.5. That is to the left of zero, halfway between −1 and −2."
+            },
+            {
+              "id": "t-y",
+              "instruction": "Set how far up point A is.",
+              "action": "set",
+              "target": "t-map",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 2.5
+              },
+              "hint": "The second number tells how far up.",
+              "feedback": "Up is 2.5. That is above zero, halfway between 2 and 3."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "−2$\\frac{1}{4}$ is one fourth to the left of −2. The point (−1.5, 2.5) is one and a half steps to the left and two and a half steps up.",
+      "difficulty": 0.9
     },
     {
       "id": "check-order",
@@ -131,6 +243,110 @@
       ],
       "explanation": "−4 is farthest to the left. Then come −3.2 and −$\\frac{1}{2}$, then 0.3 and 2.",
       "difficulty": 0.6
+    },
+    {
+      "id": "check-write-sign",
+      "type": "task",
+      "skills": ["math.numbers.negative-numbers"],
+      "prompt": "Write with a sign which lake is lower.",
+      "goal": "Lake Aru lies at −31.5 meters. Lake Bero lies at −28 meters. Write with cards which lake is lower. Put the number of the lower lake on “Place 1”, a sign on “Place 2”, and the number of the other lake on “Place 3”.",
+      "materials": [
+        {
+          "id": "tfirst",
+          "name": "Place 1",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "tsign",
+          "name": "Place 2",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "tlast",
+          "name": "Place 3",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "taru",
+          "name": "−31.5",
+          "equipment": "card"
+        },
+        {
+          "id": "tbero",
+          "name": "−28",
+          "equipment": "card"
+        },
+        {
+          "id": "tless",
+          "name": "<",
+          "equipment": "card"
+        },
+        {
+          "id": "tmore",
+          "name": ">",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-write",
+          "title": "Write it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-lay-first",
+              "instruction": "Put the number of the lower lake on “Place 1”.",
+              "action": "place",
+              "target": "taru",
+              "to": "tfirst",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which number is farther to the left on the number line?",
+              "feedback": "Lake Aru is lower: −31.5 is farther below zero than −28."
+            },
+            {
+              "id": "t-lay-sign",
+              "instruction": "Put the sign that fits on “Place 2”.",
+              "action": "place",
+              "target": "tless",
+              "to": "tsign",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "The open side of the sign points to the greater number.",
+              "feedback": "The lower lake comes first, and its number is less than the other one. So the open side points away from it: −31.5 < −28."
+            },
+            {
+              "id": "t-lay-last",
+              "instruction": "Put the number of the other lake on “Place 3”.",
+              "action": "place",
+              "target": "tbero",
+              "to": "tlast",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which number is left?",
+              "feedback": "The other lake is Lake Bero, at −28 meters."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "−31.5 is to the left of −28 on the number line. So −31.5 < −28, and Lake Aru is lower.",
+      "difficulty": 0.8
     },
     {
       "id": "check-absolute",
@@ -512,6 +728,41 @@
       "difficulty": 0.5
     },
     {
+      "id": "check-zero-pair",
+      "type": "multi",
+      "skills": ["math.numbers.integer-operations"],
+      "prompt": "Which stories does −15 + 15 = 0 fit? Pick every right one.",
+      "options": [
+        {
+          "id": "a",
+          "text": "You owe \\$15. Then you earn \\$15."
+        },
+        {
+          "id": "b",
+          "text": "A diver at −15 meters goes down 15 meters.",
+          "feedback": "Then the diver is at −30 meters."
+        },
+        {
+          "id": "c",
+          "text": "Water at −15 °C gets 15 degrees warmer."
+        },
+        {
+          "id": "d",
+          "text": "You have \\$15, and you get \\$15 more.",
+          "feedback": "Then you have \\$30."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Where does each story start? Which way does it go?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both start 15 below zero and go up by 15. A number and its opposite make zero.",
+      "difficulty": 0.9
+    },
+    {
       "id": "check-multiply",
       "type": "numeric",
       "skills": ["math.numbers.integer-operations"],
@@ -561,6 +812,31 @@
           "feedback": "You added the numbers."
         }
       ]
+    },
+    {
+      "id": "check-divide-first",
+      "type": "numeric",
+      "skills": ["math.numbers.integer-operations"],
+      "prompt": "What is −450 × 7 ÷ 45?",
+      "answer": -70,
+      "mistakes": [
+        {
+          "answer": 70,
+          "feedback": "There is one minus sign. What does it do to the answer?"
+        },
+        {
+          "answer": -3150,
+          "feedback": "That is −450 × 7. Now divide by 45."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which number is easy to divide by 45?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "−450 ÷ 45 = −10, and −10 × 7 = −70.",
+      "difficulty": 1.1
     },
     {
       "id": "check-quotient",
@@ -622,6 +898,37 @@
       "explanation": "With *one* minus sign, above or below, the fraction is negative. With two, it is positive.",
       "difficulty": 0.95,
       "answers": ["a", "c"]
+    },
+    {
+      "id": "check-no-answer",
+      "type": "choice",
+      "skills": ["math.numbers.integer-operations"],
+      "prompt": "One of these has no answer. Which one, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 ÷ (−6), because 0 has nothing to share",
+          "feedback": "−6 × 0 = 0, so the answer is 0."
+        },
+        {
+          "id": "b",
+          "text": "−6 ÷ 0, because nothing times 0 makes −6"
+        },
+        {
+          "id": "c",
+          "text": "−6 ÷ 6, because the signs are different",
+          "feedback": "6 × (−1) = −6, so the answer is −1."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Multiply back: which number fits?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Check each division by multiplying back. For −6 ÷ 0 you need a number that makes −6 when you multiply it by 0. There is none.",
+      "difficulty": 1
     },
     {
       "id": "check-decimal",
