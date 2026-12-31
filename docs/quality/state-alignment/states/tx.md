@@ -10,7 +10,7 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today                               | With all courses                    |
 | -------------- | ------ | ----------------------------------- | ----------------------------------- |
-| Math           | K-2    | 10 + 87 of 134                      | 10 + 87 of 134                      |
+| Math           | K-2    | 20 + 71 of 134, and 6 with a helper | 20 + 71 of 134, and 6 with a helper |
 | Math           | 3-5    | 82 + 48 of 150, and 3 with a helper | 82 + 48 of 150, and 3 with a helper |
 | Math           | 6-8    | 76 + 184 of 353                     | 76 + 184 of 353                     |
 | Math           | 9-12   | 34 + 205 of 444                     | 34 + 205 of 444                     |
