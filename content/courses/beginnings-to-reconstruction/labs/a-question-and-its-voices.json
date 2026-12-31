@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "a-question-and-its-voices",
-  "minutes": 18,
+  "minutes": 20,
   "title": "A question and its voices",
   "summary": "You build a lasting question from an event, set a table of voices for it, and draw how the causes pushed each other.",
   "guidance": ["guided", "hinted", "independent"],
@@ -11,8 +11,18 @@
     "social-studies.history.tangled-causes"
   ],
   "difficulty": 2.5,
-  "goal": "An event (made up): in 1905, a mining town learns that the dust in the mine makes people ill. The company knows it, the town council knows it, and nobody says so aloud, because the mine feeds the town. Do the three parts in order. Inside a part, any order is fine.\n\n1. **The question.** Put one card on each of the charts “Begin”, “Who” and “The pull”, so that together they make a *lasting* question.\n2. **The voices.** Fill the four seats, each with one card: “Had power”, “Lived with it”, “Not made to persuade” and “Compared many”. Two cards stay on the table, because they add no new voice.\n3. **The causes.** Put on each arrow the card that says how one thing made the other one stronger.",
+  "goal": "An event (made up): in 1905, a mining town learns that the dust in the mine makes people ill. The company knows it, the town council knows it, and nobody says so aloud, because the mine feeds the town. Do the four parts in order. Inside a part, any order is fine.\n\n1. **The question.** Put one card on each of the charts “Begin”, “Who” and “The pull”, so that together they make a *lasting* question.\n2. **The voices.** Fill the four seats, each with one card: “Had power”, “Lived with it”, “Not made to persuade” and “Compared many”. Two cards stay on the table, because they add no new voice.\n3. **The list.** The list of burials names men with ill lungs: 4 in 1895, 9 in 1900, and 15 in 1905. Set the three bars, in any order.\n4. **The causes.** Put on each arrow the card that says how one thing made the other one stronger.",
   "materials": [
+    {
+      "id": "burials",
+      "name": "burials of men with ill lungs",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 20,
+        "step": 1
+      }
+    },
     {
       "id": "begin",
       "name": "chart “Begin”",
@@ -264,6 +274,52 @@
       ]
     },
     {
+      "id": "list-stage",
+      "title": "The list",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-1895",
+          "instruction": "Set bar 1 to the burials of 1895: 4.",
+          "action": "set",
+          "target": "burials",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 4
+          },
+          "hint": "The list names 4 men for 1895.",
+          "feedback": "The list names 4 men for 1895. Look at bar 1 again."
+        },
+        {
+          "id": "bar-1900",
+          "instruction": "Set bar 2 to the burials of 1900: 9.",
+          "action": "set",
+          "target": "burials",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 9
+          },
+          "hint": "The list names 9 men for 1900.",
+          "feedback": "The list names 9 men for 1900. Look at bar 2 again."
+        },
+        {
+          "id": "bar-1905",
+          "instruction": "Set bar 3 to the burials of 1905: 15.",
+          "action": "set",
+          "target": "burials",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 15
+          },
+          "hint": "The list names 15 men for 1905.",
+          "feedback": "The list names 15 men for 1905. Look at bar 3 again."
+        }
+      ]
+    },
+    {
       "id": "cause-stage",
       "title": "The causes",
       "ordered": false,
@@ -309,7 +365,11 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 18,
+    "targetMinutes": 20,
     "passScore": 0.7
+  },
+  "place": {
+    "variant": "we-the-people",
+    "bay": "cotton"
   }
 }
