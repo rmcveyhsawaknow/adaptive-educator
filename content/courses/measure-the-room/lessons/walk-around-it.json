@@ -5,7 +5,7 @@
   "summary": "Add up all the sides, and find one that is missing.",
   "skills": ["math.measurement.perimeter"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -48,6 +48,12 @@
         "alt": "A rectangle. The long sides are 8, and the short sides are 3. Arrows go around it."
       },
       "body": "Not really. She has to go once around the yard and add all the sides: 8 + 3 + 8 + 3 = 22 meters. The way around a shape is its **perimeter**. It is a length. So its unit is meters, not square meters. Here is a faster way: 8 + 3 = 11, and 2 × 11 = 22."
+    },
+    {
+      "id": "perimeter-rule",
+      "type": "text",
+      "title": "A rule for the way around",
+      "body": "A rectangle has two lengths and two widths. So for every rectangle: **perimeter = 2 × length + 2 × width**, or P = 2 × l + 2 × w. Here it is 2 × 8 + 2 × 3 = 16 + 6 = 22. A square has 4 equal sides, so P = 4 × side."
     },
     {
       "id": "any-shape",
@@ -151,6 +157,72 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-rule",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "rule-for-perimeter",
+        "type": "choice",
+        "skills": ["math.measurement.perimeter"],
+        "prompt": "A rectangle has the length l and the width w. Which rule gives its **perimeter**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "l × w",
+            "feedback": "That tells how many squares cover it. It is the area."
+          },
+          {
+            "id": "b",
+            "text": "l + w",
+            "feedback": "That is only one long side and one short side."
+          },
+          {
+            "id": "c",
+            "text": "2 × l + 2 × w"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many long sides does a rectangle have? How many short ones?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Once around, you go along two lengths and two widths.",
+        "difficulty": -1.1
+      }
+    },
+    {
+      "id": "try-square",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "square-around",
+        "type": "numeric",
+        "skills": ["math.measurement.perimeter"],
+        "prompt": "A square window has sides of 25 inches. How many inches is it once around?",
+        "answer": 100,
+        "hints": [
+          {
+            "text": "How many equal sides does a square have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A square has 4 equal sides. 4 × 25 = 100.",
+        "difficulty": -1.2,
+        "mistakes": [
+          {
+            "answer": 50,
+            "feedback": "That is only two sides."
+          },
+          {
+            "answer": 625,
+            "feedback": "You multiplied side by side. That is the area."
+          }
+        ]
+      }
     },
     {
       "id": "missing",

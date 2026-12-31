@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "ready-for-the-trip",
-  "minutes": 25,
+  "minutes": 34,
   "title": "Show what you can do",
-  "summary": "Twenty-one questions about large numbers, decimals and units.",
+  "summary": "Twenty-seven questions and a task about numbers up to a billion, powers of ten, decimals, units and number lines.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -44,6 +44,12 @@
       "title": "Units in stories",
       "domains": ["math.measurement.convert-stories"],
       "floor": 0.25
+    },
+    {
+      "id": "large-numbers",
+      "title": "Read and compare",
+      "domains": ["math.place-value.large-numbers"],
+      "floor": 0.15
     }
   ],
   "items": [
@@ -655,6 +661,247 @@
         {
           "answer": 11,
           "feedback": "That is in quarts. The jars hold pints."
+        }
+      ]
+    },
+    {
+      "id": "check-lines",
+      "type": "task",
+      "skills": ["math.measurement.convert-stories"],
+      "prompt": "Show two stories on a line.",
+      "explanation": "1 and a half km and 2 km make 3 and a half km. 45 minutes are 3 steps of 15 minutes, so 1 and a half hours and 45 minutes make 2 and a quarter hours.",
+      "difficulty": 0.1,
+      "points": 1,
+      "goal": "There are two lines with a scale. The path line shows kilometers. Ana starts at 0. She runs 1.5 km, rests, and then runs 2,000 m more. Set the marker to the place where she is then. The time line shows hours, and each hour has 4 steps. A film takes $1\\frac{1}{2}$ hours. A talk of 45 minutes comes right after it. Set the marker to the time when the talk ends.",
+      "materials": [
+        {
+          "id": "path-line",
+          "name": "Path line, in kilometers",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 5,
+            "step": 0.5,
+            "label-every": 1
+          }
+        },
+        {
+          "id": "time-line",
+          "name": "Time line, in hours",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 3,
+            "step": 0.25,
+            "label-every": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-lines-stage",
+          "title": "Mark the lines",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "mark-path",
+              "instruction": "Set the marker of the path line to the place where Ana is after both runs.",
+              "action": "set",
+              "target": "path-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 3.5,
+                "max": 3.5
+              },
+              "feedback": "2,000 m are 2 km. How far are 1.5 km and 2 km together?"
+            },
+            {
+              "id": "mark-time",
+              "instruction": "Set the marker of the time line to the time when the talk ends.",
+              "action": "set",
+              "target": "time-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 2.25,
+                "max": 2.25
+              },
+              "feedback": "One step is 15 minutes. How many steps is the film? How many is the talk?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-cable",
+      "type": "numeric",
+      "skills": ["math.measurement.convert-stories"],
+      "prompt": "25 cm of cable cost \\$0.40. Omar buys 2 m. How many dollars does he pay?",
+      "answer": 3.2,
+      "hints": [
+        {
+          "text": "How many pieces of 25 cm are in 2 m?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 m are 200 cm. That is 8 times 25 cm. 8 × 0.40 = 3.20.",
+      "difficulty": 0.2,
+      "mistakes": [
+        {
+          "answer": 0.8,
+          "feedback": "\\$0.40 pays for only 25 cm, and not for 1 m."
+        },
+        {
+          "answer": 1.6,
+          "feedback": "That is the price of 1 m."
+        }
+      ]
+    },
+    {
+      "id": "check-write-million",
+      "type": "numeric",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "Write “sixty million, four hundred five thousand, thirty” in digits.",
+      "answer": 60405030,
+      "hints": [
+        {
+          "text": "Each group after the millions needs three digits.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The groups are 60, 405 and 030. So it is 60,405,030.",
+      "difficulty": -0.6,
+      "mistakes": [
+        {
+          "answer": 6040530,
+          "feedback": "The last group needs three digits: 030."
+        },
+        {
+          "answer": 60450030,
+          "feedback": "That is four hundred **fifty** thousand."
+        },
+        {
+          "answer": 60405300,
+          "feedback": "That ends in three hundred."
+        }
+      ]
+    },
+    {
+      "id": "check-read-million",
+      "type": "choice",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "How do you read 908,000,200?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nine hundred eight million, two hundred"
+        },
+        {
+          "id": "b",
+          "text": "nine hundred eight thousand, two hundred",
+          "feedback": "That is 908,200. How many groups do you see?"
+        },
+        {
+          "id": "c",
+          "text": "nine hundred eight million, two hundred thousand",
+          "feedback": "That is 908,200,000. In which group does the 200 stand?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Name the groups from the left: millions, thousands, ones.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The groups are 908 million, 000 thousand and 200.",
+      "difficulty": -1
+    },
+    {
+      "id": "check-worth-million",
+      "type": "numeric",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "What is the 7 worth in 173,402,000?",
+      "answer": 70000000,
+      "hints": [
+        {
+          "text": "Which group is the 7 in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The 7 is in the ten millions place. 7 ten millions are 70,000,000.",
+      "difficulty": -0.5,
+      "mistakes": [
+        {
+          "answer": 7000000,
+          "feedback": "The 3 is in the millions place. The 7 is one place further left."
+        },
+        {
+          "answer": 70000,
+          "feedback": "Count the groups. The 7 is in the group on the left."
+        }
+      ]
+    },
+    {
+      "id": "check-order-million",
+      "type": "order",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "Four companies count their visitors. Put the numbers in order, from the least to the greatest.",
+      "entries": [
+        {
+          "id": "e1",
+          "text": "97,850,000"
+        },
+        {
+          "id": "e2",
+          "text": "530,400,000"
+        },
+        {
+          "id": "e3",
+          "text": "534,000,000"
+        },
+        {
+          "id": "e4",
+          "text": "1,000,000,000"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Count the digits first. Then compare from the left.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "97,850,000 has the fewest digits. 530 million is less than 534 million. One billion is the greatest.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "check-line-million",
+      "type": "numeric",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "The line goes from 600 million to 700 million in ten steps. How many **million** is the number at the dot?",
+      "image": {
+        "src": "media/line-millions-test.svg",
+        "alt": "A number line from 600 million to 700 million with ten steps. A dot is at the third step after 600 million."
+      },
+      "answer": 630,
+      "hints": [
+        {
+          "text": "How much is one step?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each step is 10 million. 3 steps after 600 million is 630 million.",
+      "difficulty": -0.3,
+      "mistakes": [
+        {
+          "answer": 603,
+          "feedback": "One step is 10 million, and not 1 million."
+        },
+        {
+          "answer": 63,
+          "feedback": "The line starts at 600 million."
         }
       ]
     }

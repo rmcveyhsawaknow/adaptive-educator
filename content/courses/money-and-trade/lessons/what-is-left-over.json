@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-is-left-over",
+  "title": "What is left over",
+  "summary": "Tell expenses that stay the same from expenses that change, and work out a profit.",
+  "skills": ["social-studies.economics.money-plan"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-interest",
+        "type": "choice",
+        "skills": ["social-studies.economics.interest"],
+        "prompt": "You save money in a savings account. Who pays the interest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The bank pays you."
+          },
+          {
+            "id": "b",
+            "text": "You pay the bank.",
+            "feedback": "That happens when you *borrow* money."
+          },
+          {
+            "id": "c",
+            "text": "Nobody pays it.",
+            "feedback": "The bank uses the money that you save, and pays for that."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who uses whose money?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bank uses the money that you save. For that, it pays you interest.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Money in the box",
+      "body": "Maya and her uncle sell lemonade at the market. In May, they take in \\$200. “We made \\$200!” says Maya. Her uncle shakes his head. What does he know?"
+    },
+    {
+      "id": "expenses",
+      "type": "image",
+      "title": "Money goes out, too",
+      "image": {
+        "src": "media/stand-table.svg",
+        "alt": "A table for one month. Stall: 60 dollars. Permit: 15 dollars. Lemons and sugar: 45 dollars. Cups: 10 dollars."
+      },
+      "body": "What you pay is an **expense**. In May, the stand has expenses of \\$60, \\$15, \\$45 and \\$10. That is \\$130 in all."
+    },
+    {
+      "id": "two-kinds",
+      "type": "text",
+      "title": "Two kinds of expenses",
+      "body": "Some expenses are the same each month, even if nobody buys a cup. These are **fixed expenses**: the stall and the permit. Others change with how much you sell or use. These are **variable expenses**: the lemons, the sugar and the cups. Families have both. The rent is fixed. The food is variable."
+    },
+    {
+      "id": "try-fixed",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-fixed",
+        "type": "multi",
+        "skills": ["social-studies.economics.money-plan"],
+        "prompt": "A dog walker works in the park. Which expenses are **fixed**? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "\\$20 each month for a permit"
+          },
+          {
+            "id": "b",
+            "text": "bags for the dogs",
+            "feedback": "More dogs need more bags. So this one changes."
+          },
+          {
+            "id": "c",
+            "text": "\\$12 each month for a phone plan"
+          },
+          {
+            "id": "d",
+            "text": "treats, a few for each dog",
+            "feedback": "More dogs get more treats. So this one changes."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Which ones stay the same in a month with only a few dogs?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The permit and the phone plan cost the same each month. Bags and treats change with the number of dogs.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "profit",
+      "type": "text",
+      "title": "What is left",
+      "body": "The money that comes in is the *income*. Take all expenses away from it. What is left is the **profit**. In May: 200 − 130 = 70. So the profit is \\$70, and not \\$200. When the expenses are higher than the income, there is no profit. That is a *loss*."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In June, Maya sells 90 cups for \\$2 each. The stall and the permit cost \\$75 again. Lemons, sugar and cups cost \\$65. What is the profit?",
+      "work": ["Income: 90 × 2 = 180.", "Expenses: 75 + 65 = 140.", "Profit: 180 − 140 = 40."],
+      "answer": "The profit is \\$40."
+    },
+    {
+      "id": "try-profit",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "kite-profit",
+        "type": "numeric",
+        "skills": ["social-studies.economics.money-plan"],
+        "prompt": "Bo makes 20 kites and sells each one for \\$9. Paper and sticks cost \\$50, and a table at the fair costs \\$30. How many dollars of profit does Bo make?",
+        "answer": 100,
+        "hints": [
+          {
+            "text": "Find the income first. Then add up the expenses.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The income is 20 × 9 = 180. The expenses are 50 + 30 = 80. 180 − 80 = 100.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 180,
+            "feedback": "That is the income. Which expenses do you have to take away?"
+          },
+          {
+            "answer": 130,
+            "feedback": "You took away the paper and the sticks. What about the table?"
+          },
+          {
+            "answer": 150,
+            "feedback": "You took away the table. What about the paper and the sticks?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "cookie-profit",
+          "type": "numeric",
+          "skills": ["social-studies.economics.money-plan"],
+          "prompt": "Ella takes in \\$45 for cookies. Her expenses are \\$18. How many dollars of profit does she make?",
+          "answer": 27,
+          "hints": [
+            {
+              "text": "Take the expenses away from the income.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "45 − 18 = 27.",
+          "difficulty": -1.1,
+          "mistakes": [
+            {
+              "answer": 63,
+              "feedback": "You added. Expenses go out, so take them away."
+            }
+          ]
+        },
+        {
+          "id": "cups-for-profit",
+          "type": "numeric",
+          "skills": ["social-studies.economics.money-plan"],
+          "prompt": "A stand has fixed expenses of \\$40. Each cup of tea sells for \\$3 and needs tea and milk for \\$1. The stand sells 50 cups. How many dollars of profit is that?",
+          "answer": 60,
+          "hints": [
+            {
+              "text": "How much does each cup bring in after its own \\$1?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each cup leaves \\$2. 50 × 2 = 100. After the fixed expenses, 100 − 40 = 60 are left.",
+          "difficulty": 0,
+          "mistakes": [
+            {
+              "answer": 110,
+              "feedback": "You left out the \\$1 for each cup."
+            },
+            {
+              "answer": 100,
+              "feedback": "What about the fixed expenses?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "In a rainy month, Maya sells only 10 cups. Which expenses are lower now? Which ones are not?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "She needs fewer lemons, less sugar and fewer cups. These variable expenses are lower.",
+        "The stall and the permit still cost \\$75. They are fixed."
+      ],
+      "answer": "With few buyers, the fixed expenses can turn a profit into a loss."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Maya has some money of her own now. Next, she makes a plan for it."
+    }
+  ]
+}

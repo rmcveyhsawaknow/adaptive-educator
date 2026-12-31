@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "up-to-a-billion",
+  "title": "Up to a billion",
+  "summary": "Read, write and compare numbers up to a billion, and find them on a line.",
+  "skills": ["math.place-value.large-numbers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-add-five",
+        "type": "numeric",
+        "skills": ["math.place-value.add-sub-large"],
+        "prompt": "What is 45,870 + 8,465?",
+        "answer": 54335,
+        "hints": [
+          {
+            "text": "Write ones under ones. Start with the ones.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0 + 5 = 5, 7 + 6 = 13, 8 + 4 + 1 = 13, 5 + 8 + 1 = 14, and 4 + 1 = 5. That is 54,335.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 53235,
+            "feedback": "Some columns make more than 9. Did you carry each ten?"
+          },
+          {
+            "answer": 130520,
+            "feedback": "Write the ones of both numbers under each other."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A long number",
+      "body": "A factory counts the screws that it made in a year: 308045600. How do you read a number with nine digits?"
+    },
+    {
+      "id": "groups",
+      "type": "image",
+      "title": "One more group",
+      "image": {
+        "src": "media/groups-308.svg",
+        "alt": "A table with three groups. Millions: 308. Thousands: 045. Ones: 600."
+      },
+      "body": "Start at the right and put a comma after each group of three: 308,045,600. The new group on the left counts **millions**. Read each group and say its name: “three hundred eight *million*, forty-five *thousand*, six hundred”."
+    },
+    {
+      "id": "worth",
+      "type": "text",
+      "title": "What each digit is worth",
+      "body": "The rule is the same as before: each place is worth 10 times as much as the place to its right. Here the 3 is worth 300,000,000, and the 8 is worth 8,000,000. After 999,999,999 comes 1,000,000,000. That is one **billion**, or a thousand millions."
+    },
+    {
+      "id": "try-write",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "write-twenty-million",
+        "type": "numeric",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "Someone on the radio says: “twenty million, three hundred six thousand, fifty”. Write this number in digits.",
+        "answer": 20306050,
+        "hints": [
+          {
+            "text": "Write the millions first. Each group after that has three digits.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The groups are 20, 306 and 050. So it is 20,306,050.",
+        "difficulty": -0.4,
+        "mistakes": [
+          {
+            "answer": 2030650,
+            "feedback": "The last group needs three digits: 050."
+          },
+          {
+            "answer": 20360050,
+            "feedback": "That is three hundred **sixty** thousand."
+          },
+          {
+            "answer": 20306500,
+            "feedback": "That ends in five hundred."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "write-five-million",
+          "type": "numeric",
+          "skills": ["math.place-value.large-numbers"],
+          "prompt": "Write “five million, two hundred thousand” in digits.",
+          "answer": 5200000,
+          "hints": [
+            {
+              "text": "The thousands group is 200. What does the last group look like?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The groups are 5, 200 and 000. So it is 5,200,000.",
+          "difficulty": -0.9,
+          "mistakes": [
+            {
+              "answer": 5200,
+              "feedback": "That is five **thousand**, two hundred."
+            },
+            {
+              "answer": 5000200,
+              "feedback": "Here the 200 stands in the ones group. It belongs to the thousands."
+            }
+          ]
+        },
+        {
+          "id": "write-four-hundred-million",
+          "type": "numeric",
+          "skills": ["math.place-value.large-numbers"],
+          "prompt": "Write “four hundred million, nine thousand, seven” in digits.",
+          "answer": 400009007,
+          "hints": [
+            {
+              "text": "Each group after the millions needs three digits.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The groups are 400, 009 and 007. So it is 400,009,007.",
+          "difficulty": 0.1,
+          "mistakes": [
+            {
+              "answer": 40097,
+              "feedback": "The empty places need zeros: 009 and 007."
+            },
+            {
+              "answer": 409007,
+              "feedback": "That is four hundred nine **thousand**, seven."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-worth",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "worth-of-six-millions",
+        "type": "numeric",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "What is the 6 worth in 265,310,000?",
+        "answer": 60000000,
+        "hints": [
+          {
+            "text": "Which group is the 6 in? What is its place in the group?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The 6 is in the ten millions place. 6 ten millions are 60,000,000.",
+        "difficulty": -0.5,
+        "mistakes": [
+          {
+            "answer": 6000000,
+            "feedback": "The 5 is in the millions place. The 6 is one place further left."
+          },
+          {
+            "answer": 60000,
+            "feedback": "Count the groups. The 6 is in the group on the left."
+          },
+          {
+            "answer": 6,
+            "feedback": "That is the digit. What is it worth in its place?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "read-702-million",
+        "type": "choice",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "How do you read 702,080,000?",
+        "options": [
+          {
+            "id": "a",
+            "text": "seven hundred two thousand, eighty",
+            "feedback": "That is 702,080. How many groups do you see?"
+          },
+          {
+            "id": "b",
+            "text": "seven hundred two million, eighty thousand"
+          },
+          {
+            "id": "c",
+            "text": "seven hundred two million, eighty",
+            "feedback": "That is 702,000,080. In which group does the 80 stand?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Name the groups from the left: millions, thousands, ones.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The groups are 702 million, 080 thousand and 000.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Put these in order, the least first: 120,050,000; 98,700,000; 102,300,000.",
+      "work": [
+        "Count the digits. 98,700,000 has only eight. The other two have nine. So it is the least.",
+        "Compare the other two from the left. Both start with 1. Then comes 2 or 0.",
+        "So 102,300,000 is less than 120,050,000."
+      ],
+      "answer": "98,700,000 < 102,300,000 < 120,050,000"
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "order-large",
+        "type": "order",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "Put these in order, from the least to the greatest.",
+        "entries": [
+          {
+            "id": "e1",
+            "text": "89,990,000"
+          },
+          {
+            "id": "e2",
+            "text": "407,500,000"
+          },
+          {
+            "id": "e3",
+            "text": "470,050,000"
+          },
+          {
+            "id": "e4",
+            "text": "1,000,000,000"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Count the digits first. Then compare from the left.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "89,990,000 has the fewest digits. Then 407 million comes before 470 million. One billion has ten digits, so it is the greatest.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "try-line",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "dot-470-million",
+        "type": "numeric",
+        "skills": ["math.place-value.large-numbers"],
+        "prompt": "The line goes from 400 million to 500 million in ten steps. How many **million** is the number at the dot?",
+        "image": {
+          "src": "media/line-millions.svg",
+          "alt": "A number line from 400 million to 500 million with ten steps. A dot is at the seventh step after 400 million."
+        },
+        "answer": 470,
+        "hints": [
+          {
+            "text": "How much is one step?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 million in ten steps is 10 million for each step. 7 steps after 400 million is 470 million, or 470,000,000.",
+        "difficulty": -0.4,
+        "mistakes": [
+          {
+            "answer": 407,
+            "feedback": "One step is 10 million, and not 1 million."
+          },
+          {
+            "answer": 47,
+            "feedback": "The line starts at 400 million."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Lee says: “99,999,999 is greater than 100,000,000, because it is made of nines.” What would you say?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Count the digits: 99,999,999 has eight. 100,000,000 has nine.",
+        "One more place on the left is worth more than all the places after it."
+      ],
+      "answer": "100,000,000 is greater. It comes right after 99,999,999."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find a short way to write numbers with many zeros."
+    }
+  ]
+}

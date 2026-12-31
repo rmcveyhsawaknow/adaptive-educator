@@ -1,0 +1,233 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "stack-the-marks",
+  "minutes": 10,
+  "title": "Stack the marks",
+  "summary": "Choose a line and make a whole line plot from a list of leaves.",
+  "skills": ["math.data.line-plots"],
+  "difficulty": -0.6,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "You measured 8 leaves, in inches: $3\\frac{1}{2}$, $3\\frac{1}{4}$, 4, $3\\frac{1}{2}$, 3, $3\\frac{1}{2}$, $3\\frac{1}{4}$, $3\\frac{1}{2}$. Make a line plot of them. First put the card with the line that fits best on the chart “Line of the plot”. It has to show every length, with no more line than you need. There is a pile for each length on this line. Lay one mark for each leaf on the pile for its length. Each mark stands for one X. One pile stays empty. At the end, look closely at the pile for 3 1/2 inches.",
+  "materials": [
+    {
+      "id": "marks",
+      "name": "Mark",
+      "equipment": "counter",
+      "quantity": 10,
+      "values": {
+        "value": 1
+      }
+    },
+    {
+      "id": "over-3",
+      "name": "Pile for 3 inches",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "over-3-1",
+      "name": "Pile for 3 1/4 inches",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "over-3-2",
+      "name": "Pile for 3 1/2 inches",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "over-3-3",
+      "name": "Pile for 3 3/4 inches",
+      "equipment": "tray"
+    },
+    {
+      "id": "over-4",
+      "name": "Pile for 4 inches",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "line-chart",
+      "name": "Line of the plot",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "line-halves",
+      "name": "From 3 to 4 inches, in halves",
+      "equipment": "card"
+    },
+    {
+      "id": "line-fourths",
+      "name": "From 3 to 4 inches, in fourths",
+      "equipment": "card"
+    },
+    {
+      "id": "line-ones",
+      "name": "From 0 to 10 inches, in whole inches",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "line-stage",
+      "title": "Choose the line",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "choose-line",
+          "instruction": "Which line fits this list? Put its card on the chart “Line of the plot”.",
+          "action": "place",
+          "target": "line-fourths",
+          "to": "line-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is the shortest leaf? What is the longest one? Is there a mark for each length?",
+          "feedback": "Every length in the list needs its own mark on the line. The line goes from the shortest leaf to the longest one.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "stack-stage",
+      "title": "Stack the marks",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "stack-3",
+          "instruction": "Lay marks on the pile for 3 inches: one for each leaf of this length.",
+          "action": "place",
+          "target": "marks",
+          "to": "over-3",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Go through the list and cross out each leaf that you have used.",
+          "feedback": "Count again how many leaves in the list are 3 inches long."
+        },
+        {
+          "id": "stack-3-1",
+          "instruction": "Lay marks on the pile for 3 1/4 inches: one for each leaf of this length.",
+          "action": "place",
+          "target": "marks",
+          "to": "over-3-1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 2
+          },
+          "hint": "Go through the list and cross out each leaf that you have used.",
+          "feedback": "Count again how many leaves in the list are 3 1/4 inches long."
+        },
+        {
+          "id": "stack-3-2",
+          "instruction": "Lay marks on the pile for 3 1/2 inches: one for each leaf of this length.",
+          "action": "place",
+          "target": "marks",
+          "to": "over-3-2",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 4
+          },
+          "hint": "Go through the list and cross out each leaf that you have used.",
+          "feedback": "Count again how many leaves in the list are 3 1/2 inches long."
+        },
+        {
+          "id": "stack-4",
+          "instruction": "Lay marks on the pile for 4 inches: one for each leaf of this length.",
+          "action": "place",
+          "target": "marks",
+          "to": "over-4",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Go through the list and cross out each leaf that you have used.",
+          "feedback": "Count again how many leaves in the list are 4 inches long."
+        }
+      ]
+    },
+    {
+      "id": "look-stage",
+      "title": "Count them",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-tallest",
+          "instruction": "Are all 8 leaves in your plot, and no more? Count the marks. Then look closely at the pile for 3 1/2 inches.",
+          "action": "inspect",
+          "target": "over-3-2",
+          "check": {
+            "type": "range",
+            "property": "total",
+            "min": 4,
+            "max": 4
+          },
+          "hint": "There must be as many marks as there are leaves in the list.",
+          "feedback": "Four leaves in the list are 3 1/2 inches long.",
+          "given": [
+            {
+              "target": "over-3",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "The pile for 3 inches does not fit the list now. Put that right. Then look closely at the pile for 3 1/2 inches again."
+            },
+            {
+              "target": "over-3-1",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "The pile for 3 1/4 inches does not fit the list now. Put that right. Then look closely at the pile for 3 1/2 inches again."
+            },
+            {
+              "target": "over-3-3",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "No leaf is 3 3/4 inches long. Take the marks off its pile. Then look closely at the pile for 3 1/2 inches again."
+            },
+            {
+              "target": "over-4",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "The pile for 4 inches does not fit the list now. Put that right. Then look closely at the pile for 3 1/2 inches again."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 10,
+    "passScore": 0.7
+  }
+}
