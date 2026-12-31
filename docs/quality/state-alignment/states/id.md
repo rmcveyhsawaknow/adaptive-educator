@@ -6,27 +6,27 @@ Department of education: [Idaho Department of Education](https://www.sde.idaho.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 213 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2                | 62 + 15 of 112, and 14 with a helper | 62 + 15 of 112, and 14 with a helper |
+| Math           | K-2                | 10 + 29 of 112                       | 10 + 29 of 112                       |
 | Math           | 3-5                | 144 + 16 of 175                      | 144 + 16 of 175                      |
 | Math           | 6-8                | 126 + 3 of 153                       | 126 + 3 of 153                       |
 | Math           | 9-12               | 146 + 27 of 214, and 3 with a helper | 146 + 27 of 214, and 3 with a helper |
-| English        | K-2                | 74 + 32 of 198, and 24 with a helper | 74 + 32 of 198, and 24 with a helper |
-| English        | 3-5                | 87 + 38 of 174, and 24 with a helper | 87 + 38 of 174, and 24 with a helper |
+| English        | K-2                | 25 + 15 of 198, and 3 with a helper  | 25 + 15 of 198, and 3 with a helper  |
+| English        | 3-5                | 86 + 38 of 174, and 24 with a helper | 86 + 38 of 174, and 24 with a helper |
 | English        | 6-8                | 65 + 26 of 165, and 14 with a helper | 65 + 26 of 165, and 14 with a helper |
-| English        | 9-12               | 32 + 43 of 111                       | 32 + 43 of 111                       |
-| Science        | K-2                | 19 + 6 of 31, and 4 with a helper    | 19 + 6 of 31, and 4 with a helper    |
-| Science        | 3-5                | 37 + 4 of 42, and 1 with a helper    | 37 + 4 of 42, and 1 with a helper    |
+| English        | 9-12               | 36 + 35 of 111, and 8 with a helper  | 36 + 35 of 111, and 8 with a helper  |
+| Science        | K-2                | 1 + 7 of 31                          | 1 + 7 of 31                          |
+| Science        | 3-5                | 23 + 10 of 42, and 1 with a helper   | 23 + 10 of 42, and 1 with a helper   |
 | Science        | 6-8                | 43 + 11 of 54                        | 43 + 11 of 54                        |
 | Science        | 9-12               | 33 + 35 of 71                        | 33 + 35 of 71                        |
-| Social studies | K-2                | 16 + 18 of 70                        | 16 + 18 of 70                        |
+| Social studies | K-2                | 14 + 8 of 70                         | 14 + 8 of 70                         |
 | Social studies | 3-5                | 10 + 36 of 122                       | 10 + 36 of 122                       |
 | Social studies | 9-12               | 3 + 40 of 83                         | 3 + 40 of 83                         |
 | Social studies | More than one band | 7 + 33 of 159                        | 7 + 33 of 159                        |
-| Computing      | K-2                | 4 + 11 of 31                         | 8 + 17 of 31, and 1 with a helper    |
+| Computing      | K-2                | 4 + 8 of 31                          | 8 + 15 of 31, and 1 with a helper    |
 | Computing      | 3-5                | 2 + 20 of 32                         | 3 + 21 of 32                         |
 | Computing      | 6-8                | 5 + 22 of 44                         | 5 + 22 of 44                         |
 | Computing      | 9-12               | 3 + 31 of 52                         | 3 + 31 of 52                         |
