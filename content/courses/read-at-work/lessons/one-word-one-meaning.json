@@ -5,7 +5,7 @@
   "summary": "Work out technical words, and choose the exact word yourself.",
   "skills": ["ela.vocabulary.precise-vocabulary"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -360,6 +360,52 @@
           "difficulty": 2.15
         }
       ]
+    },
+    {
+      "id": "spelling",
+      "type": "text",
+      "title": "A spelling that costs trust",
+      "body": "A misspelled word makes a reader doubt your numbers, too. The words below are often written wrong in reports. Look at the part in the middle:\n\n- sep*a*rate, not *seperate*\n- main*te*nance, not *maintainance*\n- rec*ei*ve, not *recieve*\n- occu*rr*ed, not *occured*\n\nA spelling checker finds these. It does *not* find a real word in the wrong place, such as *lose* for *loose*. So read the page once more, and look up each word of which you are not sure."
+    },
+    {
+      "id": "try-spelling",
+      "type": "check",
+      "title": "Find the wrong spelling",
+      "item": {
+        "id": "spelling-report",
+        "type": "multi",
+        "skills": ["ela.vocabulary.precise-vocabulary"],
+        "prompt": "Read these lines from a report. Which ones have a spelling mistake? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The leak occured on Monday."
+          },
+          {
+            "id": "b",
+            "text": "We received the new belt on Tuesday.",
+            "feedback": "After c, it is ei: received."
+          },
+          {
+            "id": "c",
+            "text": "Keep the two keys in seperate boxes."
+          },
+          {
+            "id": "d",
+            "text": "The yearly maintenance is due in June.",
+            "feedback": "Main, te, nance: this one is right."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Compare each longer word with the list, letter by letter.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is *occurred*, with two r’s, and *separate*, with an a in the middle. The two other lines are right.",
+        "difficulty": 1.9
+      }
     },
     {
       "id": "why",
