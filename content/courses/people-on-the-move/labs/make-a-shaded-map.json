@@ -1,0 +1,275 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "make-a-shaded-map",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 16,
+    "passScore": 0.7
+  },
+  "minutes": 16,
+  "title": "Make a shaded map",
+  "summary": "Make a whole map from a table: work out the numbers, choose the shades, give it a title and explain it.",
+  "skills": ["geography.maps.make-maps"],
+  "difficulty": 1.0,
+  "goal": "You make a map of a made-up coast land. It shows how close together people live. Here are its four regions:\n\n- **North**: 8,000 people on 400 square kilometers, in dry hills\n- **East**: 6,000 people on 50 square kilometers, where the river meets the sea\n- **South**: 9,000 people on 150 square kilometers, along the river\n- **West**: 3,000 people on 300 square kilometers, in dry hills\n\nDo parts 1 to 4 in any order.\n\n1. **Work out the numbers.** On the bar chart “People per square kilometer”, bar 1 is North, bar 2 is East, bar 3 is South and bar 4 is West. Set each bar.\n2. **Shade the map.** Lay each region on its shade. Light is 0 to 25 people per square kilometer, middle is 26 to 75, and dark is more than 75.\n3. **Give it a title.** Three cards begin with “Title”. Lay the one that fits on “Top of the map”. Two stay on the table.\n4. **Explain it.** Three cards begin with “Reason”. Lay the one that fits the pattern on “Note below the map”. Two stay on the table.",
+  "materials": [
+    {
+      "id": "bars",
+      "name": "People per square kilometer",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 150,
+        "step": 10
+      }
+    },
+    {
+      "id": "light",
+      "name": "Light shade",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "middle",
+      "name": "Middle shade",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "dark",
+      "name": "Dark shade",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "top",
+      "name": "Top of the map",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "note",
+      "name": "Note below the map",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r-south",
+      "name": "region South",
+      "equipment": "card"
+    },
+    {
+      "id": "r-west",
+      "name": "region West",
+      "equipment": "card"
+    },
+    {
+      "id": "r-east",
+      "name": "region East",
+      "equipment": "card"
+    },
+    {
+      "id": "r-north",
+      "name": "region North",
+      "equipment": "card"
+    },
+    {
+      "id": "t-all",
+      "name": "Title: How many people live in each region",
+      "equipment": "card"
+    },
+    {
+      "id": "t-close",
+      "name": "Title: How close together people live",
+      "equipment": "card"
+    },
+    {
+      "id": "t-rain",
+      "name": "Title: Where it rains most",
+      "equipment": "card"
+    },
+    {
+      "id": "n-hills",
+      "name": "Reason: hills keep people safe",
+      "equipment": "card"
+    },
+    {
+      "id": "n-size",
+      "name": "Reason: large regions are always crowded",
+      "equipment": "card"
+    },
+    {
+      "id": "n-river",
+      "name": "Reason: the river gives water and a way for boats",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "model",
+      "title": "Make the map",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-north",
+          "instruction": "Set bar 1 for North: 8,000 people on 400 square kilometers.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 20
+          },
+          "hint": "Divide the people by the land.",
+          "feedback": "8,000 ÷ 400 = 20.",
+          "stays": true
+        },
+        {
+          "id": "bar-east",
+          "instruction": "Set bar 2 for East: 6,000 people on 50 square kilometers.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 120
+          },
+          "hint": "Divide the people by the land.",
+          "feedback": "6,000 ÷ 50 = 120.",
+          "stays": true
+        },
+        {
+          "id": "bar-south",
+          "instruction": "Set bar 3 for South: 9,000 people on 150 square kilometers.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 60
+          },
+          "hint": "Divide the people by the land.",
+          "feedback": "9,000 ÷ 150 = 60.",
+          "stays": true
+        },
+        {
+          "id": "bar-west",
+          "instruction": "Set bar 4 for West: 3,000 people on 300 square kilometers.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 10
+          },
+          "hint": "Divide the people by the land.",
+          "feedback": "3,000 ÷ 300 = 10.",
+          "stays": true
+        },
+        {
+          "id": "lay-north",
+          "instruction": "North has 8,000 people on 400 square kilometers. Light is 0 to 25 people per square kilometer, middle is 26 to 75, and dark is more than 75. Which shade does region North get? Lay the card.",
+          "action": "place",
+          "target": "r-north",
+          "to": "light",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many people live on one square kilometer there?",
+          "feedback": "North has 20 people per square kilometer. Light goes up to 25."
+        },
+        {
+          "id": "lay-east",
+          "instruction": "East has 6,000 people on 50 square kilometers. Light is 0 to 25 people per square kilometer, middle is 26 to 75, and dark is more than 75. Which shade does region East get? Lay the card.",
+          "action": "place",
+          "target": "r-east",
+          "to": "dark",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many people live on one square kilometer there?",
+          "feedback": "East has 120 people per square kilometer. Dark begins above 75."
+        },
+        {
+          "id": "lay-south",
+          "instruction": "South has 9,000 people on 150 square kilometers. Light is 0 to 25 people per square kilometer, middle is 26 to 75, and dark is more than 75. Which shade does region South get? Lay the card.",
+          "action": "place",
+          "target": "r-south",
+          "to": "middle",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many people live on one square kilometer there?",
+          "feedback": "South has the most people, but only 60 per square kilometer. Middle goes from 26 to 75."
+        },
+        {
+          "id": "lay-west",
+          "instruction": "West has 3,000 people on 300 square kilometers. Light is 0 to 25 people per square kilometer, middle is 26 to 75, and dark is more than 75. Which shade does region West get? Lay the card.",
+          "action": "place",
+          "target": "r-west",
+          "to": "light",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many people live on one square kilometer there?",
+          "feedback": "West has 10 people per square kilometer. Light goes up to 25."
+        },
+        {
+          "id": "lay-title",
+          "instruction": "The shades of the map stand for people per square kilometer. Which title fits? Lay one card on “Top of the map”.",
+          "action": "place",
+          "target": "t-close",
+          "to": "top",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the map show how many people there are, or how crowded it is?",
+          "feedback": "The shades stand for people per square kilometer. That is how close together they live, and not how many there are."
+        },
+        {
+          "id": "lay-note",
+          "instruction": "East lies where the river meets the sea, and South lies along the river. North and West lie in dry hills. Which reason fits the pattern of the shades? Lay one card on “Note below the map”.",
+          "action": "place",
+          "target": "n-river",
+          "to": "note",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Where are the dark and the middle shade? What do these regions share?",
+          "feedback": "East and South lie on the river, and the dry hills are light. East is the smallest region and the most crowded one."
+        }
+      ]
+    }
+  ]
+}

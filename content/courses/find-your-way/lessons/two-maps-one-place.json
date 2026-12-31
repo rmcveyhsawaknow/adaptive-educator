@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-maps-one-place",
+  "title": "Two maps, one place",
+  "summary": "Compare a map of a whole land with a map of one town, and say where things lie.",
+  "skills": ["geography.maps.directions-scale"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-two-scales",
+        "type": "choice",
+        "skills": ["geography.maps.directions-scale"],
+        "prompt": "What does the scale 1:20,000 mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1 cm on the map is 20,000 cm on the ground."
+          },
+          {
+            "id": "b",
+            "text": "The map shows 20,000 places.",
+            "feedback": "What does a scale compare?"
+          },
+          {
+            "id": "c",
+            "text": "The ground is 20,000 cm long.",
+            "feedback": "What is one cm on the map?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Compare a length on the map with one on the ground.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each centimeter on the map stands for 20,000 centimeters, which is 200 meters.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Where is the market?",
+      "body": "You plan a trip to a town. Your atlas shows the town as one small dot. You also find a map at the station, and it shows each street. But it does not say if you have to cross a desert to get there. Which map do you need?"
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "The same place, two scales",
+      "image": {
+        "src": "media/two-scales.svg",
+        "alt": "Map 1: desert in the west, hills in the middle, forest in the east, the town Tamo on a river in the forest. Map 2: Tamo with market, temple and harbor."
+      },
+      "body": "This land is made up. **Map 1** has a *small scale*: 1 cm is 50 kilometers. It shows a large area, but Tamo is only a dot. **Map 2** has a *larger scale*: 1 cm is 200 meters. It shows a small area with many details. Neither map is better. Each one answers other questions."
+    },
+    {
+      "id": "two-kinds",
+      "type": "text",
+      "title": "Nature and people",
+      "body": "Maps show two kinds of things.\n\n- **Things from nature**, such as deserts, hills, forests and rivers.\n- **Things that people made or share**, such as towns, temples, markets, or the area where one language is spoken. These belong to **culture**.\n\nTo say where something lies, use a direction and a second place: “The lake is *north of the city*.” “The school is *south of the park* and *east of the station*.”"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Where does Tamo lie? Use both maps.",
+      "work": [
+        "Map 1 shows the land around it. Tamo is in the forest, in the east of the land, on a river that comes from the hills.",
+        "Map 2 shows the town. The market and the temple lie north of the river. The harbor lies between them, right at the water."
+      ],
+      "answer": "Tamo is a town in the eastern forest, on a river. Its market, temple and harbor are all on the north side of the river."
+    },
+    {
+      "id": "try-which",
+      "type": "check",
+      "title": "Which map helps?",
+      "item": {
+        "id": "which-map",
+        "type": "match",
+        "skills": ["geography.maps.directions-scale"],
+        "prompt": "Which map answers each question? Look at both maps, and match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Do you cross the hills on the way from the desert to Tamo?",
+            "right": "Map 1, since it shows the whole land"
+          },
+          {
+            "id": "p2",
+            "left": "Is the temple east or west of the market?",
+            "right": "Map 2, since it shows single buildings"
+          },
+          {
+            "id": "p3",
+            "left": "How far is it from Tamo to the sea?",
+            "right": "neither, since no sea is shown"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is the question about a large area or about a few streets?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A large area needs a small scale. Single buildings need a large scale. And some questions need one more map.",
+        "difficulty": 0.2
+      },
+      "others": [
+        {
+          "id": "more-detail",
+          "type": "choice",
+          "skills": ["geography.maps.directions-scale"],
+          "prompt": "Which map shows more details of a park?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a map of the world",
+              "feedback": "How large is the park on it?"
+            },
+            {
+              "id": "b",
+              "text": "a map of the country",
+              "feedback": "Can you see a single path on it?"
+            },
+            {
+              "id": "c",
+              "text": "a map of the town"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "On which map is the park the largest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The smaller the area on a map, the more details have room.",
+          "difficulty": -0.6
+        },
+        {
+          "id": "scale-pick",
+          "type": "choice",
+          "skills": ["geography.maps.directions-scale"],
+          "prompt": "You draw a map of your school on a sheet of paper. The school is 200 meters long. Which scale fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1:1,000"
+            },
+            {
+              "id": "b",
+              "text": "1:1,000,000",
+              "feedback": "How long would the school be? Work out 200 m divided by 1,000,000."
+            },
+            {
+              "id": "c",
+              "text": "1:10",
+              "feedback": "How long would the drawing be? Work out 200 m divided by 10."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Divide 200 meters by the second number of each scale.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At 1:1,000, the school is 20 cm long on paper. At 1:1,000,000 it is less than a millimeter, and at 1:10 it is 20 meters.",
+          "difficulty": 1.0
+        }
+      ]
+    },
+    {
+      "id": "try-nature",
+      "type": "check",
+      "title": "Say where nature is",
+      "item": {
+        "id": "where-hills",
+        "type": "choice",
+        "skills": ["geography.maps.directions-scale"],
+        "prompt": "Look at Map 1. Which sentence says where the desert lies?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The desert lies east of the hills.",
+            "feedback": "Find the arrow. Which side is east?"
+          },
+          {
+            "id": "b",
+            "text": "The desert lies west of the hills."
+          },
+          {
+            "id": "c",
+            "text": "The desert lies on the river, by Tamo.",
+            "feedback": "What is around Tamo on the map?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "North is up. Is the desert to the left or to the right of the hills?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "North is up, so left is west. The desert is to the left of the hills.",
+        "difficulty": -0.1
+      }
+    },
+    {
+      "id": "try-culture",
+      "type": "check",
+      "title": "Say where culture is",
+      "item": {
+        "id": "where-temple",
+        "type": "multi",
+        "skills": ["geography.maps.directions-scale"],
+        "prompt": "Look at Map 2. Which sentences are true? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The temple is east of the market."
+          },
+          {
+            "id": "b",
+            "text": "The harbor is south of the market and the temple."
+          },
+          {
+            "id": "c",
+            "text": "The temple is south of the river.",
+            "feedback": "Is it above the river on the map, or below it?"
+          },
+          {
+            "id": "d",
+            "text": "The market is in the forest, far from the town.",
+            "feedback": "Which area does Map 2 show?"
+          }
+        ],
+        "answers": ["a", "b"],
+        "hints": [
+          {
+            "text": "North is up. Say for each place: left or right, above or below?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The temple is to the right of the market, so it is east of it. The harbor is lower on the map than both, so it is south of them.",
+        "difficulty": 0.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Take a map of your town and a map of your state or country. Name one thing from nature and one from culture on each. Which things can you see on only one of them?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now to the work table. You will sort clues by biome. After that comes the final check."
+    }
+  ]
+}

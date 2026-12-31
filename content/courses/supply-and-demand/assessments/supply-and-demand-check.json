@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "supply-and-demand-check",
-  "minutes": 25,
+  "minutes": 26,
   "title": "Show what you can do",
-  "summary": "Twenty questions about prices, businesses and loans.",
+  "summary": "Twenty-one questions about prices, businesses and loans.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -185,6 +185,37 @@
       "explanation": "The interest rate is the price of a loan. Demand up: price up.",
       "difficulty": 1.45,
       "sources": ["fed-loans"]
+    },
+    {
+      "id": "check-savers",
+      "type": "choice",
+      "skills": ["social-studies.economics.supply-demand"],
+      "prompt": "(Made up.) After a scare, families in a country save far more than before. Companies want as many loans as before. What happens in the market for loans?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rate rises, and fewer loans are made.",
+          "feedback": "Do banks have more money to lend, or less?"
+        },
+        {
+          "id": "b",
+          "text": "The rate stays, and only the savings grow.",
+          "feedback": "What do banks do to find borrowers for the extra money?"
+        },
+        {
+          "id": "c",
+          "text": "The rate falls, and more loans are made."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which side changed: supply or demand?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More savings are more supply. Banks look for borrowers and lower the rate, and so more people borrow.",
+      "difficulty": 1.3
     },
     {
       "id": "check-currency",

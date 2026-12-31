@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "museum-check",
-  "minutes": 20,
+  "minutes": 24,
   "title": "Museum check",
-  "summary": "Ten questions about the evidence, and one hands-on task with the Great Pyramid. You may walk back to any exhibit.",
+  "summary": "Fourteen questions about the evidence, and one hands-on task with the Great Pyramid. You may walk back to any exhibit.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -209,6 +209,37 @@
       "sources": ["aera-town", "ht-merer"]
     },
     {
+      "id": "check-still-open",
+      "type": "choice",
+      "skills": ["social-studies.history.sources-kinds"],
+      "prompt": "You have the diary of Merer, the red names of the crews and the bakeries of the workers’ town. Which question can all of them **together** still not answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Did crews bring stone by boat?",
+          "feedback": "What does the diary tell?"
+        },
+        {
+          "id": "b",
+          "text": "What did the workers think about the king?"
+        },
+        {
+          "id": "c",
+          "text": "Did somebody feed the workers?",
+          "feedback": "What do the bakeries show?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Go through the three sources. What does each one tell?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sources tell about boats, crews and bread. None of them says what the workers felt or thought. A good historian says so.",
+      "difficulty": 1.2
+    },
+    {
       "id": "check-layers",
       "type": "choice",
       "skills": ["social-studies.history.sources-kinds"],
@@ -241,6 +272,68 @@
       "sources": ["nps-layers"]
     },
     {
+      "id": "check-origin",
+      "type": "choice",
+      "skills": ["social-studies.history.sources-kinds"],
+      "prompt": "(Made up.) A dig in a desert village finds a bead of blue stone. This stone is found only in mountains 3,000 kilometers to the east. What do we learn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The village lay in the mountains long ago.",
+          "feedback": "Can a village move? Can a bead?"
+        },
+        {
+          "id": "b",
+          "text": "The bead is older than all the other finds.",
+          "feedback": "Does the kind of stone tell about its age?"
+        },
+        {
+          "id": "c",
+          "text": "The stone came from the east, perhaps by trade."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What tells you where a thing began? What tells you where it ended up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The material points to the place where the stone comes from. It was carried to the village, perhaps from trader to trader.",
+      "difficulty": 1.0
+    },
+    {
+      "id": "check-maker",
+      "type": "match",
+      "skills": ["social-studies.history.sources-kinds"],
+      "prompt": "(Made up.) A dig finds three texts. Match each one with who made it, and for whom.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“Send ten more men and bread. The stone is heavy.”",
+          "right": "the head of a crew, for an office"
+        },
+        {
+          "id": "p2",
+          "left": "“O great king, your name lives forever”, on a gate",
+          "right": "a servant of the king, for all who enter"
+        },
+        {
+          "id": "p3",
+          "left": "the same five signs, 20 times, the last ones neat",
+          "right": "a learner, to practice"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who would write this? Who should read it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What a text asks for, where it stands and how it looks tell you about its maker and its reader.",
+      "difficulty": 1.0
+    },
+    {
       "id": "check-still",
       "type": "choice",
       "skills": ["social-studies.history.change-continuity"],
@@ -270,6 +363,37 @@
       ],
       "explanation": "The river was a road then, and it is one now. The engines are the change.",
       "difficulty": -1.1
+    },
+    {
+      "id": "check-nile-now",
+      "type": "choice",
+      "skills": ["social-studies.history.change-continuity"],
+      "prompt": "Which sentence compares farming by the Nile then and now correctly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Then the river watered the fields, and now nothing does.",
+          "feedback": "Where does the water come from today?"
+        },
+        {
+          "id": "b",
+          "text": "Then mud fed the soil, and now fertilizer does."
+        },
+        {
+          "id": "c",
+          "text": "Then and now, a flood covers the fields each summer.",
+          "feedback": "What has the dam done since 1970?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did the dam stop?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The river still gives the water. But since the dam, the flood brings no more mud, and farmers use fertilizer.",
+      "difficulty": 0
     },
     {
       "id": "check-sort-change",
