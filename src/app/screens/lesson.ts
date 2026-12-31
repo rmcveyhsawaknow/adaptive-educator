@@ -46,6 +46,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
         title: following.title,
         href: hrefTo({ name: following.type, course: courseId, id: following.id }),
       },
+    band: band ?? course.gradeBand,
     onCue: context.cue,
     onBoard: (card) => scene?.present(card && { ...card, boardOnly: true }),
     onProgress: () => save(session.snapshot()),

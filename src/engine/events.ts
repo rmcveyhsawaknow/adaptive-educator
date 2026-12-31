@@ -58,13 +58,20 @@ export type LearningEvent = { time: number } & (
       modality?: Modality
     } & EventPlace)
   /** Stopped before the end. */
-  | ({ verb: 'left'; seconds: number } & EventPlace)
+  | ({
+      verb: 'left'
+      seconds: number
+      /** All that is left is a task for a helper, who may not be there now. */
+      waiting?: true
+    } & EventPlace)
   | ({
       verb: 'answered'
       /** Chance of being right by guessing: 1 / options for choice, 0 when nothing can be guessed. */
       guess: number
       /** The learner said it has not been learned yet, in place of a guess. */
       notLearned?: boolean
+      /** A person beside the learner checked it, and not the app. */
+      helper?: true
     } & EventPlace &
       Scored)
   /** Did a lab or task step. */

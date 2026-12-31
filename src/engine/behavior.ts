@@ -49,6 +49,9 @@ export function observeBehavior(
   if (!('type' in event) || event.type === 'placement') return record
   const { time } = event
   const next = { ...record }
+  // Waiting for a helper is not giving up, and how fast or well a talk went says nothing about answers.
+  if (event.verb === 'left' && event.waiting) return record
+  if (event.verb === 'answered' && event.helper) return record
   if (event.verb === 'completed' || event.verb === 'left') {
     next.persistence = add(next.persistence, event.verb === 'completed' ? 1 : 0, time)
     return next

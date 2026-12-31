@@ -12,6 +12,7 @@ const COURSE = '#course=sample-fractions'
 const STRIPS = `${COURSE}&lab=fraction-strips`
 const CIRCUIT = '#course=electric-circuits&lab=push-and-flow-lab'
 const LESSON = `${COURSE}&lesson=one-part`
+const HELPER = `${COURSE}&lesson=tell-a-helper`
 const ASSESSMENT = `${COURSE}&assessment=unit-check`
 /** How many steps of the lesson come before the engine. The first is a question, which can be left open. */
 const ENGINE_STEP = lesson.steps.findIndex(({ type }) => type === 'scene')
@@ -112,6 +113,22 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
     },
   ],
   'a wrong address': ['#nowhere'],
+  'a task for a helper': [HELPER, (page) => press(page, 'Next', 2)],
+  'the list for a helper': [
+    HELPER,
+    async (page) => {
+      await press(page, 'Next', 2)
+      await press(page, 'My helper is here')
+    },
+  ],
+  'what a helper missed': [
+    HELPER,
+    async (page) => {
+      await press(page, 'Next', 2)
+      await press(page, 'My helper is here')
+      await press(page, 'That is all I saw')
+    },
+  ],
   'a large picture': [
     LESSON,
     async (page) => {

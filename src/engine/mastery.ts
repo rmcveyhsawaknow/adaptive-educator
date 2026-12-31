@@ -22,6 +22,8 @@ export const MASTERY = {
   /** A score from here up counts as right. */
   success: 0.7,
   helpedScore: 0.5,
+  /** What a person beside the learner ticked weighs this much of a checked answer. */
+  helperShare: 0.5,
   startHalfLife: 7,
   minHalfLife: 3,
   maxHalfLife: 180,
@@ -229,9 +231,10 @@ export class Mastery {
     // Several skills share the evidence of one item, because we cannot tell which one decided it.
     // Where text may have been in the way, right and wrong weigh less alike. If only one did, estimates would lean.
     const reading = this.readingLevel()
+    const weight = event.verb === 'answered' && event.helper ? MASTERY.helperShare : 1
     const skills = this.countedSkills(event, reading).map((id) => ({
       id,
-      share: this.#readingChance(id, event.readAloud, reading) / event.skills.length,
+      share: (weight * this.#readingChance(id, event.readAloud, reading)) / event.skills.length,
     }))
     return { skills, score, guess }
   }

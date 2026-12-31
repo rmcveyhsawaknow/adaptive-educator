@@ -58,6 +58,7 @@ This is an Elo-style update in which the step size comes from the uncertainty: l
 | "I have not learned this yet" | `s = 0` with `c = 0`, because it is not a guess |
 | An item with several skills | Each skill gets an equal share of the pull and the information, because we cannot tell which one decided it |
 | Lab step | One item with `c = 0`, `s` from the rubric |
+| A task that a helper checked | `s = 1` when it is done, or else the share of points the helper ticked but at most 0.6, with `c = 0`. The pull and the information are halved (*assumed*), because the helper knows the learner and is not trained to judge. It is no behavior signal |
 | Skipped or timed out | Not scored and not used by any model |
 | Text that was not read aloud, for a skill with a verbal weight under 0.3 | The pull and the information are multiplied by `R`, the chance that the learner could read it. Under 0.5 the answer changes nothing. See below and section 10 |
 
@@ -166,7 +167,7 @@ These describe how the learner works. They are never mixed into a strength score
 
 | Signal | Measure | Used for |
 | --- | --- | --- |
-| Persistence | Misses tried again plus activities finished, as a share of misses plus activities finished or left. Assessments offer no second try, so misses there do not count | How soon a scaffold is offered |
+| Persistence | Misses tried again plus activities finished, as a share of misses plus activities finished or left. Assessments offer no second try, so misses there do not count. Leaving a lesson that only waits for a helper does not count either | How soon a scaffold is offered |
 | Pace | Typical seconds for a right answer: the mean of the logarithm, so a few slow answers change little. Over 10 minutes counts as a break | How many items fit in a session |
 | Hint use | Hints per item, and success after a hint | Scaffold choice |
 | Modality | Success minus predicted success for each form, on first tries without hints. Each form's average is drawn toward zero as if forms differ by about 0.1. A form is named only when there is a 90 percent chance that it is ahead of the next one. With two equal forms, that names one for about 1 learner in 10 | Which form is offered first |

@@ -284,7 +284,13 @@ export const eventSchema = z.discriminatedUnion('verb', [
     floorMissed: z.optional(z.literal(true)),
     modality: z.optional(modality),
   }),
-  z.strictObject({ time, verb: z.literal('left'), ...placeFields, seconds }),
+  z.strictObject({
+    time,
+    verb: z.literal('left'),
+    ...placeFields,
+    seconds,
+    waiting: z.optional(z.literal(true)),
+  }),
   z.strictObject({
     time,
     verb: z.literal('answered'),
@@ -292,6 +298,7 @@ export const eventSchema = z.discriminatedUnion('verb', [
     ...scoredFields,
     guess: share,
     notLearned: z.optional(z.boolean()),
+    helper: z.optional(z.literal(true)),
   }),
   z.strictObject({ time, verb: z.literal('performed'), ...placeFields, ...scoredFields }),
   z.strictObject({ time, verb: z.literal('skipped'), ...placeFields, object: id, skills, seconds }),
@@ -395,6 +402,9 @@ export const bookmarkSchema = z.strictObject({
           review: z.optional(id),
           readAloud: z.optional(z.boolean()),
         }),
+      ),
+      helper: z.optional(
+        z.strictObject({ step: id, seen: idList, tries: count, seconds, done: z.boolean() }),
       ),
       noOffers: z.optional(z.boolean()),
       run: z.optional(z.strictObject({ misses: count, streak: count })),

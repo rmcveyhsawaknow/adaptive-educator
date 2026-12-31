@@ -84,6 +84,20 @@ A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`room`, `va
 | `widget` | `widget` id, `settings`, and a `fallback` that teaches the same idea in text. Available: `fraction-bar` (`parts`, `max-parts` up to 24) |
 | `scene` | `cue` (`focus`, `highlight`, `show`, `hide`, `play`), `target` object id, and a `body` that also makes sense in 2D mode. Optional `model` with `view` and `step`, to show a [study model](#study-model). The target is then the model or one of its parts. The view stays for later steps with the model until one names another. The step does not. `play` without a `step` sets the model in motion |
 | `check` | A quick check holding one `item`, and optional `others` the app may use in its place. See [Lessons that adapt](../adaptive/lessons.md#writing-quick-checks) |
+| `helper` | A task that a person beside the learner checks, for what the app cannot judge: speaking, reading aloud, a long text, building something. Only as the last step of a lesson. See below |
+
+A `helper` step has:
+
+| Field | Meaning |
+| --- | --- |
+| `body` | What to do, in steps. Texts are written on paper. The app has no field for them and records nothing |
+| `minutes`, `things` | How long it takes, and what it takes, such as `["paper", "a pencil"]` |
+| `skills`, `difficulty` | As in an item. The skills count as tested |
+| `lookFor` | Three to six points that a helper can see or hear, each with an `id`, a `text` and `back`, the step of this lesson to go back to when it is missing. `"must": true` when the task is not done without it |
+| `enough` | How many points are needed. All of them unless set |
+| `grownUp` | `true` when only a grown-up may help. In K-2 that is always so |
+
+The app adds who can help, in words for the age, so do not write that. `lessons/tell-a-helper.json` in the sample course shows one.
 
 ## Lab
 
@@ -235,7 +249,7 @@ Choose labs that are fun to start with and need no reading beforehand. Cover the
 - Every field, industry and source that is named exists, and at least two fields lead to every industry.
 - Every course has at least one lab and one assessment.
 - Every activity in `course.json` has a file, and every file is used exactly once.
-- Every course skill is taught by a lesson or lab and covered by an assessment item. Items may also use the course prerequisites.
+- Every course skill is taught by a lesson or lab and covered by an assessment item or a task for a helper. Items may also use the course prerequisites.
 - Item ids are used once per course, across lesson checks and assessments, because saved answers refer to them.
 - Every source, material, step and media file that is named exists.
 - Every skill id named in a course, lesson, lab, item or bank exists in the [skill graph](../adaptive/skill-graph.md).
