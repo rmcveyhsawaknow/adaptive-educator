@@ -217,6 +217,17 @@ test('the background can be hidden with the keyboard, and stays hidden', async (
   await expect(page.getByRole('button', { name: 'Show background' })).toBeFocused()
   await act(page, 'inspect:whole')
   await expect(title(page)).toHaveText('Look at a one-fourth strip.')
+  // A busy machine takes a moment to store it.
+  const saved = () =>
+    page.evaluate(async () => {
+      const path = '/src/app/storage/store.ts'
+      const { openStore } = await import(/* @vite-ignore */ path)
+      const store = await openStore()
+      const { background } = await store.preferences((await store.activeProfile()).id)
+      store.close()
+      return background as boolean
+    })
+  await expect.poll(saved, ON_A_BUSY_MACHINE).toBe(false)
   await page.reload()
   await expect(page.getByRole('button', { name: 'Show background' })).toBeVisible(ON_A_BUSY_MACHINE)
   // There is no room behind the cards of the flat view.

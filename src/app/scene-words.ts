@@ -71,6 +71,11 @@ export class SceneWords {
     const told = this.#told
     const motion = told?.isStop ? undefined : this.#motion
     this.element.hidden = !this.#isWanted || !told
+    // Hidden words are not kept, so nothing finds them twice on the page.
+    if (this.element.hidden) {
+      for (const part of [this.#step, this.#news, this.#said]) part.replaceChildren()
+      return
+    }
     this.#step.replaceChildren(...(told ? [el('b', {}, `${told.title}. `), ...nodes(told.words)] : []))
     this.#news.replaceChildren(
       ...(motion
