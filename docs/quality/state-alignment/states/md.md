@@ -6,26 +6,26 @@ Department of education: [Maryland State Department of Education](https://msde.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                   | With all courses                        |
 | ---------------- | ------ | --------------------------------------- | --------------------------------------- |
-| Math             | K-2    | 52 + 45 of 112, and 8 with a helper     | 52 + 45 of 112, and 8 with a helper     |
+| Math             | K-2    | 63 + 35 of 112, and 9 with a helper     | 63 + 35 of 112, and 9 with a helper     |
 | Math             | 3-5    | 130 + 57 of 198                         | 130 + 57 of 198                         |
-| Math             | 6-8    | 156 + 30 of 192                         | 156 + 30 of 192                         |
+| Math             | 6-8    | 149 + 33 of 192                         | 149 + 33 of 192                         |
 | Math             | 9-12   | 70 + 71 of 159                          | 70 + 71 of 159                          |
-| English          | K-2    | 207 + 316 of 1035, and 72 with a helper | 207 + 316 of 1035, and 72 with a helper |
-| English          | 3-5    | 248 + 316 of 1287, and 82 with a helper | 248 + 316 of 1287, and 82 with a helper |
+| English          | K-2    | 180 + 285 of 1035, and 72 with a helper | 180 + 285 of 1035, and 72 with a helper |
+| English          | 3-5    | 248 + 288 of 1287, and 82 with a helper | 248 + 288 of 1287, and 82 with a helper |
 | English          | 6-8    | 336 + 257 of 993, and 101 with a helper | 336 + 257 of 993, and 101 with a helper |
 | English          | 9-12   | 116 + 290 of 597                        | 116 + 290 of 597                        |
-| Science          | K-2    | 17 + 75 of 118                          | 17 + 75 of 118                          |
-| Science          | 3-5    | 47 + 74 of 162                          | 47 + 74 of 162                          |
-| Science          | 6-8    | 67 + 104 of 225                         | 67 + 104 of 225                         |
+| Science          | K-2    | 49 + 35 of 118, and 10 with a helper    | 49 + 35 of 118, and 10 with a helper    |
+| Science          | 3-5    | 69 + 56 of 162, and 1 with a helper     | 69 + 56 of 162, and 1 with a helper     |
+| Science          | 6-8    | 51 + 92 of 225                          | 51 + 92 of 225                          |
 | Science          | 9-12   | 64 + 127 of 250                         | 64 + 127 of 250                         |
-| Social studies   | K-2    | 19 + 82 of 161                          | 19 + 82 of 161                          |
-| Social studies   | 3-5    | 2 + 60 of 114                           | 2 + 60 of 114                           |
-| Social studies   | 6-8    | 1 + 76 of 183                           | 1 + 76 of 183                           |
-| Social studies   | 9-12   | 0 + 141 of 279                          | 0 + 141 of 279                          |
+| Social studies   | K-2    | 24 + 78 of 161                          | 24 + 78 of 161                          |
+| Social studies   | 3-5    | 3 + 59 of 114                           | 3 + 59 of 114                           |
+| Social studies   | 6-8    | 1 + 67 of 183                           | 1 + 67 of 183                           |
+| Social studies   | 9-12   | 0 + 127 of 279                          | 0 + 127 of 279                          |
 | Computing        | K-2    | 10 + 21 of 54                           | 10 + 21 of 54                           |
 | Computing        | 3-5    | 16 + 42 of 65                           | 16 + 42 of 65                           |
 | Computing        | 6-8    | 11 + 41 of 66                           | 11 + 41 of 66                           |

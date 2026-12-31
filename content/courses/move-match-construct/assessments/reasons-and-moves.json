@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "reasons-and-moves",
-  "minutes": 34,
+  "minutes": 38,
   "title": "Reasons and moves",
-  "summary": "Twenty tasks: say what the words mean, draw moves, find reasons, and put constructions in order.",
+  "summary": "Twenty-three tasks: exact words, moves, proofs, constructions and similar figures.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -135,6 +135,103 @@
         }
       ],
       "explanation": "Half a turn takes each corner of a parallelogram to the opposite one. No fold makes the halves match.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-no-moves",
+      "type": "choice",
+      "skills": ["math.geometry.congruence"],
+      "prompt": "Triangle S has the corners (0, 0), (5, 0), (1, 2). Triangle T has (0, 1), (0, 6), (3, 2). Are they congruent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes: a quarter turn, then a slide 1 up.",
+          "feedback": "(1, 2) would land on (−2, 2)."
+        },
+        {
+          "id": "b",
+          "text": "No, only one side of S fits a side of T."
+        },
+        {
+          "id": "c",
+          "text": "Yes: a flip across the line y = x, then a slide 1 up.",
+          "feedback": "(1, 2) would land on (2, 2)."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Work out the squares of all three sides of each triangle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The squares of the sides of S are 25, 5 and 20. Those of T are 25, 10 and 25. Moves keep lengths, so no moves can do it.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-sss-reason",
+      "type": "choice",
+      "skills": ["math.geometry.congruence"],
+      "prompt": "In the proof for SSS, AB already lies on DE. C is as far from D as F is, and as far from E as F is. Why must C lie on F or on its mirror image?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two circles, around D and E, cross at no more than two points."
+        },
+        {
+          "id": "b",
+          "text": "The angles at D and E leave only two directions for the sides.",
+          "feedback": "No angle is given in SSS."
+        },
+        {
+          "id": "c",
+          "text": "Two equal sides always lie on top of each other.",
+          "feedback": "They can point in different directions."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where are all points that are as far from D as F is?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They lie on a circle around D. The points that are as far from E as F is lie on a circle around E. These two cross at F and at its mirror image.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-similar-reason",
+      "type": "multi",
+      "skills": ["math.geometry.similar-figures"],
+      "prompt": "A dilation with the factor 3 and then a flip carry triangle S onto triangle T. What is true, and for the right reason? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "All angles of T equal those of S, because both steps keep angles."
+        },
+        {
+          "id": "b",
+          "text": "The angles of T are 3 times as large, because the factor is 3.",
+          "feedback": "Then they would add up to 540°."
+        },
+        {
+          "id": "c",
+          "text": "All sides of T are 3 times as long, because the dilation multiplies them and the flip keeps them."
+        },
+        {
+          "id": "d",
+          "text": "Only the longest side is 3 times as long, because the flip changes the others.",
+          "feedback": "A flip keeps all lengths."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What does a dilation do with lengths and with angles? And a flip?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The dilation multiplies each length by 3 and keeps the angles. The flip keeps both. So T is similar to S.",
       "difficulty": 2.0
     },
     {
@@ -652,7 +749,7 @@
       "id": "t-halves",
       "type": "choice",
       "skills": ["math.geometry.parallelograms"],
-      "prompt": "The diagonals of the parallelogram ABCD cross at E. Which facts show that ABE and CDE are congruent?",
+      "prompt": "The diagonals of the parallelogram ABCD cross at E. You want to prove that they cut each other **in half**. Which facts do you have at the start that show that ABE and CDE are congruent?",
       "options": [
         {
           "id": "a",

@@ -5,7 +5,7 @@
   "summary": "Find what a word means in a book or on a screen.",
   "skills": ["ela.vocabulary.context-clues"],
   "modalities": ["listen", "watch", "interact"],
-  "minutes": 5,
+  "minutes": 7,
   "steps": [
     {
       "id": "recall",
@@ -258,6 +258,82 @@
         ],
         "explanation": "Here “dock” is a verb: something you do.",
         "difficulty": -1.6
+      }
+    },
+    {
+      "id": "try-type",
+      "type": "check",
+      "title": "Type the word",
+      "item": {
+        "id": "type-dim",
+        "type": "choice",
+        "skills": ["ela.vocabulary.context-clues"],
+        "prompt": "You read: “The light in the hall was dim.” You want to look up the new word on a screen. What do you type?",
+        "options": [
+          {
+            "id": "a",
+            "text": "dim"
+          },
+          {
+            "id": "b",
+            "text": "light in the hall",
+            "feedback": "You know these words. Which one is new?"
+          },
+          {
+            "id": "c",
+            "text": "what is it",
+            "feedback": "The screen does not know which word you mean."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Type just the word that you do not know.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Type just the one word: d, i, m. Then tap “Go”.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "try-screen",
+      "type": "check",
+      "title": "Look at the screen",
+      "item": {
+        "id": "screen-two-barks",
+        "type": "choice",
+        "skills": ["ela.vocabulary.context-clues"],
+        "prompt": "You read: “The deer ate the bark of the tree.” You type “bark”. Look at the screen. Which meaning fits?",
+        "image": {
+          "src": "media/screen-bark.svg",
+          "alt": "A dictionary on a screen. The word bark is in the box. 1: the loud sound that a dog makes. 2: the hard skin of a tree."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "meaning 1",
+            "feedback": "Can a deer eat a sound?"
+          },
+          {
+            "id": "b",
+            "text": "meaning 2"
+          },
+          {
+            "id": "c",
+            "text": "no meaning on the screen",
+            "feedback": "Read both once more."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the deer eat?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is the bark of a tree. So it is its hard skin: meaning 2.",
+        "difficulty": -2.1
       }
     },
     {

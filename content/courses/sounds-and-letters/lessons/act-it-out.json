@@ -1,0 +1,181 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "act-it-out",
+  "title": "Act it out",
+  "summary": "Show with your body what a word means. Someone guesses it.",
+  "skills": ["ela.vocabulary.sort-words"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "No words now",
+      "transcript": "Can you say a word with your feet? Go on tiptoe, and we know what you mean! Get a grown-up or a friend who can guess."
+    },
+    {
+      "id": "walks",
+      "type": "image",
+      "title": "Four ways to go",
+      "image": {
+        "src": "media/ways-to-walk.svg",
+        "alt": "Four children. They tiptoe, walk, stomp and run."
+      },
+      "body": "All four go from here to there. But each one goes in a new way. Which one is loud? Which one is soft?",
+      "sources": ["ccss-lk"]
+    },
+    {
+      "id": "faces",
+      "type": "text",
+      "title": "Ways to look",
+      "body": "You can look at a thing in new ways, too. To **peek** is to look fast, through a small hole. To **stare** is to look for a long time, with big eyes.",
+      "sources": ["ccss-lk"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How do you act out “march”?",
+      "work": [
+        "It is a way to walk. So use your feet.",
+        "It is not just any walk: your legs go up high, one, two, one, two."
+      ],
+      "answer": "Lift your knees, and go in time, like a band in the street."
+    },
+    {
+      "id": "ready",
+      "type": "check",
+      "title": "Ready?",
+      "item": {
+        "id": "ready-act-stomp",
+        "type": "choice",
+        "skills": ["ela.vocabulary.sort-words"],
+        "prompt": "You act out “stomp”. Someone guesses “tiptoe”. What can you change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "I go more softly.",
+            "feedback": "Then it looks even more like tiptoe."
+          },
+          {
+            "id": "b",
+            "text": "I make my feet loud and heavy."
+          },
+          {
+            "id": "c",
+            "text": "I sit down.",
+            "feedback": "To stomp is a way to walk."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do your feet sound like when you stomp?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "To stomp is loud and heavy. To tiptoe is soft.",
+        "difficulty": -3.8
+      },
+      "others": [
+        {
+          "id": "ready-act-run",
+          "type": "choice",
+          "skills": ["ela.vocabulary.sort-words"],
+          "prompt": "Which one is the fastest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to run"
+            },
+            {
+              "id": "b",
+              "text": "to walk",
+              "feedback": "You can go faster than that."
+            },
+            {
+              "id": "c",
+              "text": "to tiptoe",
+              "feedback": "That one is slow and soft."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "You want to catch the bus.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "To run is the fastest of the three.",
+          "difficulty": -4.3
+        },
+        {
+          "id": "ready-act-stare",
+          "type": "choice",
+          "skills": ["ela.vocabulary.sort-words"],
+          "prompt": "Someone looks at a snake for a long, long time and does not move. What do they do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They peek.",
+              "feedback": "To peek is just a fast look."
+            },
+            {
+              "id": "b",
+              "text": "They blink.",
+              "feedback": "Then their eyes shut."
+            },
+            {
+              "id": "c",
+              "text": "They stare."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "It is not a fast look.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "To stare is to look for a long time.",
+          "difficulty": -3.3
+        }
+      ]
+    },
+    {
+      "id": "act-words",
+      "type": "helper",
+      "title": "Play the word game",
+      "skills": ["ela.vocabulary.sort-words"],
+      "difficulty": -3.8,
+      "body": "1. Act out these words, one by one, in any order: tiptoe, walk, stomp, run. Do not say the word. The other one guesses.\n2. Do the same with “peek” and “stare”.\n3. Pick two of the words. Tell what is the same and what is not.\n4. Your grown-up says “open”, “happy” and “loud”. Say the opposite of each one.",
+      "minutes": 6,
+      "things": ["room to move"],
+      "lookFor": [
+        {
+          "id": "walks",
+          "text": "They act out tiptoe, walk, stomp and run, and each one looks different.",
+          "back": "walks",
+          "must": true
+        },
+        {
+          "id": "looks",
+          "text": "They act out “peek” and “stare”, and you can tell which is which.",
+          "back": "faces",
+          "must": true
+        },
+        {
+          "id": "tell",
+          "text": "They say what is the same and what is not for two of the words.",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "opposites",
+          "text": "They say an opposite for each of the three words.",
+          "back": "faces"
+        }
+      ],
+      "grownUp": true
+    }
+  ]
+}

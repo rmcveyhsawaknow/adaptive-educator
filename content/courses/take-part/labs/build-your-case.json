@@ -1,0 +1,328 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "build-your-case",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "minutes": 15,
+  "title": "Build your case",
+  "summary": "Explain where food waste at a school comes from, and argue for a change, with numbers and an honest limit.",
+  "skills": ["social-studies.inquiry.speak-to-the-public", "social-studies.inquiry.problems-and-levers"],
+  "difficulty": 1.1,
+  "place": {
+    "bay": "desk"
+  },
+  "goal": "The school and all numbers are made up. Much food from lunch ends up in the trash. The students’ council wants to know why, and what to do.\n\n1. **The numbers.** Students weighed the waste. On three days with a lunch of 20 minutes, it was 30, 36 and 42 kg. On three days with a lunch of 30 minutes, it was 20, 22 and 24 kg. On the bar chart “Waste a day, in kg”, set bar 1 to the *average* for the short lunch, and bar 2 to the average for the long lunch.\n2. **The explanation.** Lay the four word cards on the rack “How it comes about”, with the first step on the left. Then lay the example on the chart “Example”, and the card that names *another cause* on “Its weak spot”.\n3. **What to leave out.** One card comes from someone who gains from it, and gives no count. Lay it on “Not to be trusted”.\n4. **The argument.** Lay the claim on “Claim”. Lay facts from *two different sources* on “Evidence”. Lay the honest limit on “What we don’t know”, and the answer to a doubt on “Answer to the other side”.",
+  "materials": [
+    {
+      "id": "waste",
+      "name": "Waste a day, in kg",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 50,
+        "step": 1
+      }
+    },
+    {
+      "id": "way",
+      "name": "How it comes about",
+      "equipment": "row"
+    },
+    {
+      "id": "hurry",
+      "name": "Card “they have little time to eat”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "short",
+      "name": "Card “lunch is only 20 minutes long”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "trash",
+      "name": "Card “half of the food goes into the trash”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "line",
+      "name": "Card “students stand in line for 12 minutes”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "example",
+      "name": "Example",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "weak",
+      "name": "Its weak spot",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "distrust",
+      "name": "Not to be trusted",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "claim",
+      "name": "Claim",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "evidence",
+      "name": "Evidence",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "limit",
+      "name": "What we don’t know",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "answer",
+      "name": "Answer to the other side",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "leo",
+      "name": "“On Monday, Leo sat down at 12:12 and had to leave at 12:20.”",
+      "equipment": "card"
+    },
+    {
+      "id": "other-cause",
+      "name": "on the long days, there was also a better meal",
+      "equipment": "card"
+    },
+    {
+      "id": "seller",
+      "name": "a seller of trash cans: “Schools always waste more and more!”",
+      "equipment": "card"
+    },
+    {
+      "id": "longer",
+      "name": "lunch should be 30 minutes long",
+      "equipment": "card"
+    },
+    {
+      "id": "no-lunch",
+      "name": "there should be no lunch at school",
+      "equipment": "card"
+    },
+    {
+      "id": "weighed",
+      "name": "our scale: 14 kg less a day with a long lunch",
+      "equipment": "card"
+    },
+    {
+      "id": "cooks",
+      "name": "the cooks’ list: with a long lunch, they had to throw out less soup",
+      "equipment": "card"
+    },
+    {
+      "id": "few-days",
+      "name": "we weighed on six days only, all in May",
+      "equipment": "card"
+    },
+    {
+      "id": "end-later",
+      "name": "school would end 10 minutes later, and the bus company has agreed",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "case",
+      "title": "Build your case",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-short",
+          "instruction": "Set bar 1 to the average waste with a short lunch.",
+          "action": "set",
+          "target": "waste",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 36
+          },
+          "hint": "Add the three numbers, and divide by 3.",
+          "feedback": "30 + 36 + 42 = 108, and 108 ÷ 3 = 36.",
+          "stays": true
+        },
+        {
+          "id": "bar-long",
+          "instruction": "Set bar 2 to the average waste with a long lunch.",
+          "action": "set",
+          "target": "waste",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 22
+          },
+          "hint": "Add the three numbers, and divide by 3.",
+          "feedback": "20 + 22 + 24 = 66, and 66 ÷ 3 = 22.",
+          "stays": true
+        },
+        {
+          "id": "row-way",
+          "instruction": "Lay the four steps on “How it comes about”, from the first to the last. Then press Check.",
+          "action": "set",
+          "target": "way",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "short-line-hurry-trash"
+          },
+          "hint": "What is there from the start? What happens at the very end?",
+          "feedback": "Lunch is short. Most of it goes by in the line. So there is little time to eat, and the food ends up in the trash.",
+          "stays": true
+        },
+        {
+          "id": "lay-example",
+          "instruction": "Lay an example on “Example”.",
+          "action": "place",
+          "target": "leo",
+          "to": "example",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "An example tells of one person on one day.",
+          "feedback": "Leo’s Monday shows what the steps look like for one student."
+        },
+        {
+          "id": "lay-weak",
+          "instruction": "Which card names *another cause* that could explain the numbers? Lay it on “Its weak spot”.",
+          "action": "place",
+          "target": "other-cause",
+          "to": "weak",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is there another cause that could explain the numbers?",
+          "feedback": "If the meal was better on the long days, less waste could come from the meal, and not from the time."
+        },
+        {
+          "id": "lay-seller",
+          "instruction": "Which card can’t be trusted? Lay it on “Not to be trusted”.",
+          "action": "place",
+          "target": "seller",
+          "to": "distrust",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who gains from it? Who gives no count?",
+          "feedback": "The seller wants to sell trash cans, and does not say how they know."
+        },
+        {
+          "id": "lay-claim",
+          "instruction": "Lay the claim that fits your numbers on “Claim”.",
+          "action": "place",
+          "target": "longer",
+          "to": "claim",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What should change, so that less food is wasted?",
+          "feedback": "With a longer lunch, there was less waste. Your numbers support this claim."
+        },
+        {
+          "id": "lay-scale",
+          "instruction": "Lay a fact from the students’ own scale on “Evidence”.",
+          "action": "place",
+          "target": "weighed",
+          "to": "evidence",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which card gives the numbers from the bars?",
+          "feedback": "Use the number that you worked out: 36 − 22 = 14 kg."
+        },
+        {
+          "id": "lay-cooks",
+          "instruction": "Lay a fact from a second source on “Evidence”.",
+          "action": "place",
+          "target": "cooks",
+          "to": "evidence",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who else could know about the waste?",
+          "feedback": "The cooks keep a list of their own. It does not depend on your scale."
+        },
+        {
+          "id": "lay-limit",
+          "instruction": "Lay the honest limit on “What we don’t know”.",
+          "action": "place",
+          "target": "few-days",
+          "to": "limit",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How long did they weigh?",
+          "feedback": "Six days in one month may not stand for the whole year. Say so yourself."
+        },
+        {
+          "id": "lay-answer",
+          "instruction": "Someone says: “Then school would end too late for the bus.” Lay your answer on “Answer to the other side”.",
+          "action": "place",
+          "target": "end-later",
+          "to": "answer",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which card takes this doubt seriously?",
+          "feedback": "It does not hide the cost, and it shows that it can be solved."
+        }
+      ]
+    }
+  ]
+}

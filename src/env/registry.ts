@@ -262,6 +262,7 @@ const words = (materials: Lab['materials'] = []) => {
   return Promise.all([
     uses(/^(?:thing|place)-/) && import('./equipment/props-words'),
     uses(/^(?:scene|land|plant|map|world|thing)-/) && import('./equipment/scenes-words'),
+    uses(/^simulation-/) && import('./equipment/simulation'),
   ])
 }
 

@@ -6,26 +6,26 @@ Department of education: [Colorado Department of Education](https://ed.cde.state
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
+| Math           | K-2                | 58 + 10 of 77, and 9 with a helper    | 58 + 10 of 77, and 9 with a helper    |
 | Math           | 3-5                | 99 + 15 of 114                        | 99 + 15 of 114                        |
-| Math           | 6-8                | 119 + 7 of 126                        | 119 + 7 of 126                        |
+| Math           | 6-8                | 114 + 10 of 126                       | 114 + 10 of 126                       |
 | Math           | 9-12               | 96 + 61 of 193, and 3 with a helper   | 96 + 61 of 193, and 3 with a helper   |
-| English        | K-2                | 84 + 84 of 347, and 45 with a helper  | 84 + 84 of 347, and 45 with a helper  |
-| English        | 3-5                | 73 + 47 of 352, and 36 with a helper  | 73 + 47 of 352, and 36 with a helper  |
+| English        | K-2                | 64 + 85 of 347, and 45 with a helper  | 64 + 85 of 347, and 45 with a helper  |
+| English        | 3-5                | 73 + 46 of 352, and 36 with a helper  | 73 + 46 of 352, and 36 with a helper  |
 | English        | 6-8                | 105 + 48 of 290, and 46 with a helper | 105 + 48 of 290, and 46 with a helper |
 | English        | 9-12               | 35 + 83 of 198                        | 35 + 83 of 198                        |
-| Science        | K-2                | 10 + 61 of 73                         | 10 + 61 of 73                         |
-| Science        | 3-5                | 38 + 46 of 86                         | 38 + 46 of 86                         |
-| Science        | 6-8                | 45 + 59 of 105                        | 45 + 59 of 105                        |
+| Science        | K-2                | 29 + 37 of 73, and 5 with a helper    | 29 + 37 of 73, and 5 with a helper    |
+| Science        | 3-5                | 52 + 30 of 86, and 2 with a helper    | 52 + 30 of 86, and 2 with a helper    |
+| Science        | 6-8                | 36 + 52 of 105                        | 36 + 52 of 105                        |
 | Science        | 9-12               | 46 + 66 of 116                        | 46 + 66 of 116                        |
 | Science        | More than one band | 0 + 1 of 3                            | 0 + 1 of 3                            |
-| Social studies | K-2                | 6 + 15 of 24                          | 6 + 15 of 24                          |
-| Social studies | 3-5                | 1 + 18 of 24                          | 1 + 18 of 24                          |
-| Social studies | 6-8                | 0 + 18 of 24                          | 0 + 18 of 24                          |
+| Social studies | K-2                | 7 + 14 of 24                          | 7 + 14 of 24                          |
+| Social studies | 3-5                | 4 + 15 of 24                          | 4 + 15 of 24                          |
+| Social studies | 6-8                | 0 + 14 of 24                          | 0 + 14 of 24                          |
 | Social studies | 9-12               | 1 + 11 of 18                          | 1 + 11 of 18                          |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Colorado. What they found stands in the result of each course.

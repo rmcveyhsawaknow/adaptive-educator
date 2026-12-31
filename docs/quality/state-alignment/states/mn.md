@@ -6,26 +6,26 @@ Department of education: [Minnesota Department of Education](https://education.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                | With all courses                     |
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2    | 20 + 44 of 79, and 1 with a helper   | 20 + 44 of 79, and 1 with a helper   |
-| Math           | 3-5    | 34 + 51 of 109                       | 34 + 51 of 109                       |
-| Math           | 6-8    | 51 + 43 of 107                       | 51 + 43 of 107                       |
+| Math           | K-2    | 32 + 32 of 79, and 1 with a helper   | 32 + 32 of 79, and 1 with a helper   |
+| Math           | 3-5    | 34 + 50 of 109                       | 34 + 50 of 109                       |
+| Math           | 6-8    | 48 + 46 of 107                       | 48 + 46 of 107                       |
 | Math           | 9-12   | 23 + 45 of 78                        | 23 + 45 of 78                        |
-| English        | K-2    | 17 + 55 of 224, and 12 with a helper | 17 + 55 of 224, and 12 with a helper |
-| English        | 3-5    | 12 + 69 of 208, and 10 with a helper | 12 + 69 of 208, and 10 with a helper |
+| English        | K-2    | 14 + 50 of 224, and 11 with a helper | 14 + 50 of 224, and 11 with a helper |
+| English        | 3-5    | 12 + 67 of 208, and 10 with a helper | 12 + 67 of 208, and 10 with a helper |
 | English        | 6-8    | 27 + 85 of 189, and 12 with a helper | 27 + 85 of 189, and 12 with a helper |
 | English        | 9-12   | 19 + 105 of 191                      | 19 + 105 of 191                      |
-| Science        | K-2    | 5 + 30 of 45                         | 5 + 30 of 45                         |
-| Science        | 3-5    | 14 + 23 of 40                        | 14 + 23 of 40                        |
-| Science        | 6-8    | 24 + 31 of 57                        | 24 + 31 of 57                        |
-| Science        | 9-12   | 27 + 33 of 71                        | 27 + 33 of 71                        |
-| Social studies | K-2    | 5 + 33 of 59                         | 5 + 33 of 59                         |
-| Social studies | 3-5    | 2 + 42 of 68                         | 2 + 42 of 68                         |
-| Social studies | 6-8    | 3 + 55 of 104                        | 3 + 55 of 104                        |
-| Social studies | 9-12   | 0 + 62 of 167                        | 0 + 62 of 167                        |
+| Science        | K-2    | 15 + 18 of 45, and 3 with a helper   | 15 + 18 of 45, and 3 with a helper   |
+| Science        | 3-5    | 23 + 14 of 40                        | 23 + 14 of 40                        |
+| Science        | 6-8    | 18 + 28 of 57                        | 18 + 28 of 57                        |
+| Science        | 9-12   | 27 + 32 of 71                        | 27 + 32 of 71                        |
+| Social studies | K-2    | 6 + 32 of 59                         | 6 + 32 of 59                         |
+| Social studies | 3-5    | 3 + 42 of 68                         | 3 + 42 of 68                         |
+| Social studies | 6-8    | 3 + 46 of 104                        | 3 + 46 of 104                        |
+| Social studies | 9-12   | 0 + 57 of 167                        | 0 + 57 of 167                        |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Minnesota itself.
 

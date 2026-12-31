@@ -5,7 +5,7 @@
   "summary": "Add and subtract vectors, and find how fast something really moves.",
   "skills": ["math.numbers.vectors"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 15,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -72,6 +72,42 @@
         "$\\tan^{-1}(35 \\div 120)$ ≈ 16.3°. This is the angle from north to the east."
       ],
       "answer": "It moves at 125 miles per hour, about 16.3° east of north."
+    },
+    {
+      "id": "try-direction",
+      "type": "check",
+      "title": "Size and direction",
+      "item": {
+        "id": "sum-both",
+        "type": "choice",
+        "skills": ["math.numbers.vectors"],
+        "prompt": "u = ⟨7, −1⟩ and w = ⟨−2, 6⟩. What are the magnitude and the direction of u + w?",
+        "options": [
+          {
+            "id": "a",
+            "text": "about 7.1, at 45°"
+          },
+          {
+            "id": "b",
+            "text": "about 13.4, at 45°",
+            "feedback": "Do not add the lengths. Add the arrows first."
+          },
+          {
+            "id": "c",
+            "text": "about 7.1, at 225°",
+            "feedback": "Both components of the sum are positive. So it points right and up."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Add the components. Then use Pythagoras and the tangent.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sum is ⟨5, 5⟩. Its length is $\\sqrt{50}$ ≈ 7.1, and the tangent of the angle is 1: 45°.",
+        "difficulty": 2.6
+      }
     },
     {
       "id": "try-sum",
@@ -176,6 +212,46 @@
       },
       "body": "The vector −w is as long as w, but it points the other way. To subtract, add the opposite: u − w = u + (−w). Here that is ⟨4, 1⟩ + ⟨−2, −4⟩ = ⟨2, −3⟩.\n\nIn a drawing, let both arrows start at one point. Then u − w goes from the tip of w to the tip of u.",
       "sources": ["mit-vectors"]
+    },
+    {
+      "id": "try-tips",
+      "type": "check",
+      "title": "From tip to tip",
+      "item": {
+        "id": "dashed-arrow",
+        "type": "choice",
+        "skills": ["math.numbers.vectors"],
+        "prompt": "The vectors p and q start at the same point. Which vector is the dashed arrow?",
+        "options": [
+          {
+            "id": "a",
+            "text": "p − q",
+            "feedback": "This goes from the tip of q to the tip of p."
+          },
+          {
+            "id": "b",
+            "text": "p + q",
+            "feedback": "The sum goes from the start to the far corner of the parallelogram."
+          },
+          {
+            "id": "c",
+            "text": "q − p"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go along p, and then along the dashed arrow. Where are you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "p plus the dashed arrow gives q. So the dashed arrow is q − p.",
+        "difficulty": 2.6,
+        "image": {
+          "src": "media/two-from-one-point.svg",
+          "alt": "Two arrows start at (0, 0): p goes to (6, 2), and q goes to (2, 5). A dashed arrow goes from the tip of p to the tip of q."
+        }
+      }
     },
     {
       "id": "try-subtract",

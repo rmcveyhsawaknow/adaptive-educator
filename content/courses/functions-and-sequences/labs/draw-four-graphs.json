@@ -1,13 +1,13 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "draw-four-graphs",
-  "minutes": 14,
+  "minutes": 17,
   "title": "Draw four graphs",
   "summary": "Draw a graph with a corner, a graph with steps and two graphs of roots, point by point.",
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["math.functions.pieces", "math.functions.notation"],
   "difficulty": 1.8,
-  "goal": "Draw four graphs point by point. Each point stands at the height that the rule gives. Press Check each time you have set something. Look closely at each graph when its points are right.\n\n1. **Corner.** On the graph “Distance from 2”, draw $y = |x - 2|$. Move point A to the corner. Points B and C stand at −1 and 6 across. Move them up or down.\n2. **Steps.** On the graph “Parking”, hours go across and dollars go up. Each hour that you start costs \\$5. Points A, B and C stand at 1, 2 and 3 hours. Show what you pay at exactly these times.\n3. **Square root.** On the graph “Square root”, draw $y = \\sqrt{x}$ with points at 0, 1, 4 and 9 across.\n4. **Cube root.** On the graph “Cube root”, draw the cube root of x with points at −8, −1, 1 and 8 across.",
+  "goal": "Draw four graphs from their ends, corners and points. Do the parts in order. Inside a part, the order is up to you, but the look comes last. Press Check each time you have set something.\n\n1. **Corner.** On the graph “Distance from 2”, draw $y = |x - 2|$. It has two rules: $2 - x$ up to 2, and $x - 2$ from 2 on. Move point A to the corner. Points B and C stand at −1 and 6 across. Leave them there, and move them up or down. Then look closely at the graph.\n2. **Steps.** On the graph “Parking”, hours go across and dollars go up. Each hour that you start costs \\$5. Draw the first two level pieces by their ends: A and B are the left and the right end of the first piece, and C and D those of the second. Look closely at the graph. Then say which ends belong to it: bring one card to the chart “Left ends” and one to the chart “Right ends”.\n3. **Square root.** On the graph “Square root”, draw $y = \\sqrt{x}$ with points at 0, 1, 4 and 9 across. Look closely at the graph.\n4. **Cube root.** On the graph “Cube root”, draw the cube root of x with points at −8, −1, 1 and 8 across. Look closely at the graph.",
   "materials": [
     {
       "id": "corner",
@@ -36,14 +36,38 @@
         "x-to": 6,
         "y-from": 0,
         "y-to": 20,
-        "points": 3,
-        "start-x1": 1,
-        "start-y1": 1,
-        "start-x2": 2,
-        "start-y2": 1,
-        "start-x3": 3,
-        "start-y3": 1
+        "points": 4,
+        "start-x1": 3,
+        "start-y1": 2,
+        "start-x2": 4,
+        "start-y2": 2,
+        "start-x3": 5,
+        "start-y3": 2,
+        "start-x4": 6,
+        "start-y4": 2
       }
+    },
+    {
+      "id": "left-ends",
+      "name": "Chart “Left ends”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "right-ends",
+      "name": "Chart “Right ends”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "open-dots",
+      "name": "Card: open dots",
+      "equipment": "card"
+    },
+    {
+      "id": "full-dots",
+      "name": "Card: full dots",
+      "equipment": "card"
     },
     {
       "id": "root",
@@ -90,7 +114,7 @@
     {
       "id": "corner-stage",
       "title": "A corner",
-      "ordered": true,
+      "ordered": false,
       "steps": [
         {
           "id": "corner-x",
@@ -223,11 +247,23 @@
     {
       "id": "steps-stage",
       "title": "Steps",
-      "ordered": true,
+      "ordered": false,
       "steps": [
         {
-          "id": "one-hour",
-          "instruction": "Point A stands at exactly 1 hour. Each hour that you start costs \\$5. Move A to the price.",
+          "id": "piece-a-x",
+          "instruction": "Point A is the left end of the first level piece. The piece begins at 0 hours. Move point A across to it.",
+          "action": "set",
+          "target": "steps",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 0
+          },
+          "feedback": "Point A is the left end of the first level piece. The piece begins at 0 hours."
+        },
+        {
+          "id": "piece-a-y",
+          "instruction": "Move point A to the price of this piece.",
           "action": "set",
           "target": "steps",
           "check": {
@@ -235,52 +271,97 @@
             "property": "y1",
             "value": 5
           },
-          "hint": "How many hours have you started?",
-          "feedback": "After exactly 1 hour, you have started one hour."
+          "feedback": "Each hour that you start costs \\$5. The first piece belongs to one start."
         },
         {
-          "id": "two-hours",
-          "instruction": "Point B stands at exactly 2 hours. Move it to the price.",
+          "id": "piece-b-x",
+          "instruction": "Point B is the right end of the first piece. The piece ends at 1 hour. Move point B across to it.",
+          "action": "set",
+          "target": "steps",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 1
+          },
+          "feedback": "Point B is the right end of the first piece. The piece ends at 1 hour."
+        },
+        {
+          "id": "piece-b-y",
+          "instruction": "Move point B to the price of this piece.",
           "action": "set",
           "target": "steps",
           "check": {
             "type": "equals",
             "property": "y2",
-            "value": 10
+            "value": 5
           },
-          "hint": "How many hours have you started?",
-          "feedback": "After exactly 2 hours, you have started two hours, and not yet a third."
+          "feedback": "Each hour that you start costs \\$5. The first piece belongs to one start."
         },
         {
-          "id": "three-hours",
-          "instruction": "Point C stands at exactly 3 hours. Move it to the price.",
+          "id": "piece-c-x",
+          "instruction": "Point C is the left end of the second piece. It begins at 1 hour. Move point C across to it.",
+          "action": "set",
+          "target": "steps",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 1
+          },
+          "feedback": "Point C is the left end of the second piece. It begins at 1 hour."
+        },
+        {
+          "id": "piece-c-y",
+          "instruction": "Move point C to the price of this piece.",
           "action": "set",
           "target": "steps",
           "check": {
             "type": "equals",
             "property": "y3",
-            "value": 15
+            "value": 10
           },
-          "hint": "How many hours have you started?",
-          "feedback": "After exactly 3 hours, you have started three hours."
+          "feedback": "Each hour that you start costs \\$5. The second piece belongs to two starts."
         },
         {
-          "id": "look-steps",
-          "instruction": "Look closely at the graph “Parking”. From each point, a level line goes back to the left, almost to the hour before.",
+          "id": "piece-d-x",
+          "instruction": "Point D is the right end of the second piece. It ends at 2 hours. Move point D across to it.",
+          "action": "set",
+          "target": "steps",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 2
+          },
+          "feedback": "Point D is the right end of the second piece. It ends at 2 hours."
+        },
+        {
+          "id": "piece-d-y",
+          "instruction": "Move point D to the price of this piece.",
+          "action": "set",
+          "target": "steps",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 10
+          },
+          "feedback": "Each hour that you start costs \\$5. The second piece belongs to two starts."
+        },
+        {
+          "id": "piece-look",
+          "instruction": "Look closely at the graph. It is level from A to B. Then it jumps to C, and it is level again to D.",
           "action": "inspect",
           "target": "steps",
           "check": {
             "type": "done"
           },
-          "feedback": "Look when A, B and C are at their places.",
+          "feedback": "Look when A, B, C and D are at their places.",
           "given": [
             {
               "target": "steps",
               "check": {
                 "type": "range",
                 "property": "x1",
-                "min": 1,
-                "max": 1
+                "min": 0,
+                "max": 0
               },
               "feedback": "A point has moved away. Put it back at its place, and look again."
             },
@@ -299,8 +380,8 @@
               "check": {
                 "type": "range",
                 "property": "x2",
-                "min": 2,
-                "max": 2
+                "min": 1,
+                "max": 1
               },
               "feedback": "A point has moved away. Put it back at its place, and look again."
             },
@@ -309,6 +390,26 @@
               "check": {
                 "type": "range",
                 "property": "y2",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "steps",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "A point has moved away. Put it back at its place, and look again."
+            },
+            {
+              "target": "steps",
+              "check": {
+                "type": "range",
+                "property": "y3",
                 "min": 10,
                 "max": 10
               },
@@ -318,9 +419,9 @@
               "target": "steps",
               "check": {
                 "type": "range",
-                "property": "x3",
-                "min": 3,
-                "max": 3
+                "property": "x4",
+                "min": 2,
+                "max": 2
               },
               "feedback": "A point has moved away. Put it back at its place, and look again."
             },
@@ -328,22 +429,52 @@
               "target": "steps",
               "check": {
                 "type": "range",
-                "property": "y3",
-                "min": 15,
-                "max": 15
+                "property": "y4",
+                "min": 10,
+                "max": 10
               },
               "feedback": "A point has moved away. Put it back at its place, and look again."
             }
           ],
           "until": ["steps"],
           "stays": true
+        },
+        {
+          "id": "ends-left",
+          "instruction": "Bring the card for the left ends of the pieces to the chart “Left ends”.",
+          "action": "place",
+          "target": "open-dots",
+          "to": "left-ends",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "A and C stand at the left ends. Do these points belong to the graph?",
+          "feedback": "At exactly 1 hour, you have started only one hour. So which price counts there, the lower or the higher one?",
+          "find": true
+        },
+        {
+          "id": "ends-right",
+          "instruction": "Bring the card for the right ends of the pieces to the chart “Right ends”.",
+          "action": "place",
+          "target": "full-dots",
+          "to": "right-ends",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "B and D stand at the right ends. Do these points belong to the graph?",
+          "feedback": "At exactly 1 hour, you have started only one hour. So which price counts there, the lower or the higher one?",
+          "find": true
         }
       ]
     },
     {
       "id": "root-stage",
       "title": "Square root",
-      "ordered": true,
+      "ordered": false,
       "steps": [
         {
           "id": "root-zero",
@@ -496,7 +627,7 @@
     {
       "id": "cube-stage",
       "title": "Cube root",
-      "ordered": true,
+      "ordered": false,
       "steps": [
         {
           "id": "cube-minus-eight",

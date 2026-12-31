@@ -5,7 +5,7 @@
   "summary": "Measure to a quarter inch, and show the lengths on a line plot.",
   "skills": ["math.data.quarter-inch-plots"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -59,6 +59,12 @@
       "sources": ["ccss-3md"]
     },
     {
+      "id": "nearest",
+      "type": "text",
+      "title": "Between two marks",
+      "body": "Often a thing ends *between* two marks. Then take the mark that is **closer**. You say: it is $2\\frac{1}{4}$ inches long, **to the nearest quarter inch**."
+    },
+    {
       "id": "plot",
       "type": "image",
       "title": "One X for each",
@@ -68,6 +74,12 @@
       },
       "body": "A **line plot** shows how often each length comes up. Luz measured seven *other* pods. Make one X for each, above its length. Three pods are $2\\frac{1}{4}$ inches long. Keep the place for $2\\frac{3}{4}$, even if it is empty. We made up the numbers.",
       "sources": ["ccss-3md"]
+    },
+    {
+      "id": "make-line",
+      "type": "text",
+      "title": "Make the line first",
+      "body": "Look at your list. Find the shortest and the longest length. The line has to go from the one to the other.\n\nThen draw *every* quarter between them, all equally far apart. From 3 to 4 that is: 3, $3\\frac{1}{4}$, $3\\frac{1}{2}$, $3\\frac{3}{4}$, 4. Do not leave out a mark, even if no length is there."
     },
     {
       "id": "worked",
@@ -184,6 +196,131 @@
       ]
     },
     {
+      "id": "try-ruler",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "strip-one-three",
+        "type": "numeric",
+        "skills": ["math.data.quarter-inch-plots"],
+        "prompt": "How long is the green strip? Read the ruler.",
+        "image": {
+          "src": "media/strip-one-three.svg",
+          "alt": "A green strip above a ruler with four parts in each inch. It starts at 0 and ends at the third mark after 1."
+        },
+        "answer": "7/4",
+        "unit": "in",
+        "mistakes": [
+          {
+            "answer": "3/2",
+            "feedback": "Count the parts after 1 again. There are three."
+          },
+          {
+            "answer": "3/4",
+            "feedback": "You have counted the parts after 1. But the strip goes past 1 whole inch, too."
+          },
+          {
+            "answer": "11/4",
+            "feedback": "Which whole number did the strip pass last?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which whole number did it pass? How many parts come after it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It passes 1 and ends at the third mark after it. That is $1\\frac{3}{4}$ inches.",
+        "difficulty": -1.2
+      }
+    },
+    {
+      "id": "try-nearest",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "strip-near",
+        "type": "choice",
+        "skills": ["math.data.quarter-inch-plots"],
+        "prompt": "The strip ends between two marks. How long is it, **to the nearest quarter inch**?",
+        "image": {
+          "src": "media/strip-near.svg",
+          "alt": "A green strip above a ruler with four parts in each inch. It starts at 0 and ends just past the first mark after 2."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "$2\\frac{1}{4}$ inches"
+          },
+          {
+            "id": "b",
+            "text": "2 inches",
+            "feedback": "The end is past the first mark after 2."
+          },
+          {
+            "id": "c",
+            "text": "$2\\frac{1}{2}$ inches",
+            "feedback": "The end is far from this mark. Which one is closer?"
+          },
+          {
+            "id": "d",
+            "text": "$3\\frac{1}{4}$ inches",
+            "feedback": "Which whole number did it pass last?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Between which two marks does it end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It ends a little past $2\\frac{1}{4}$. The next mark is $2\\frac{1}{2}$, and that is farther away.",
+        "difficulty": -1
+      }
+    },
+    {
+      "id": "try-line",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "line-for-leaves",
+        "type": "choice",
+        "skills": ["math.data.quarter-inch-plots"],
+        "prompt": "Your leaves are 2, $2\\frac{1}{4}$, 3, $2\\frac{1}{4}$ and $2\\frac{3}{4}$ inches long. Which marks does the line of your line plot need?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2, $2\\frac{1}{4}$, $2\\frac{3}{4}$, 3",
+            "feedback": "One quarter is missing. It has no leaf, but it still needs its place."
+          },
+          {
+            "id": "b",
+            "text": "2, $2\\frac{1}{4}$, $2\\frac{1}{2}$, $2\\frac{3}{4}$, 3"
+          },
+          {
+            "id": "c",
+            "text": "2, 3",
+            "feedback": "Then the leaves of $2\\frac{1}{4}$ and $2\\frac{3}{4}$ inches have no mark."
+          },
+          {
+            "id": "d",
+            "text": "1, 2, 3, 4, 5",
+            "feedback": "These marks are whole inches. Your leaves go by quarters."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which is the shortest leaf, and which is the longest?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The shortest leaf is 2 inches long, and the longest is 3. Between them, each quarter gets a mark, also $2\\frac{1}{2}$.",
+        "difficulty": -1
+      }
+    },
+    {
       "id": "why",
       "type": "example",
       "title": "Measure your own",
@@ -195,7 +332,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "In the lab, you make graphs of your own. Then you show what you can do."
+      "body": "In the first lab, you make a line plot. In the second one, you make bars. Then you show what you can do."
     }
   ]
 }

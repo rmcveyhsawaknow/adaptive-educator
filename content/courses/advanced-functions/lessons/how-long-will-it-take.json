@@ -5,7 +5,7 @@
   "summary": "Solve for an unknown exponent with logarithms.",
   "skills": ["math.functions.logarithms"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 18,
+  "minutes": 20,
   "steps": [
     {
       "id": "recall",
@@ -235,6 +235,41 @@
         "difficulty": 2.35,
         "tolerance": 0.06,
         "unit": "h"
+      }
+    },
+    {
+      "id": "try-calculator",
+      "type": "check",
+      "title": "With your calculator",
+      "item": {
+        "id": "log-by-calculator",
+        "type": "numeric",
+        "skills": ["math.functions.logarithms"],
+        "prompt": "Solve $3^x = 70$ with a calculator. Round to two decimal places.",
+        "answer": 3.87,
+        "mistakes": [
+          {
+            "answer": 1.37,
+            "feedback": "You took the logarithm of 70 ÷ 3. Divide the two logarithms."
+          },
+          {
+            "answer": 4.25,
+            "feedback": "That is ln 70. Divide it by ln 3."
+          },
+          {
+            "answer": 23.33,
+            "feedback": "You divided 70 by 3. Which **power** of 3 is 70?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Divide log 70 by log 3. The keys ln work as well.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "log 70 ÷ log 3 is about 1.845 ÷ 0.477, or 3.87. Test: 3 to the power 3.87 is about 70.",
+        "difficulty": 2.3,
+        "tolerance": 0.011
       }
     },
     {

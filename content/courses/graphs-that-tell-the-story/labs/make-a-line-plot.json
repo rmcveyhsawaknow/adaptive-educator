@@ -1,0 +1,274 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "make-a-line-plot",
+  "minutes": 12,
+  "title": "Make a line plot",
+  "summary": "Measure strips to a quarter inch, and put an X above the right mark for each one.",
+  "skills": ["math.data.quarter-inch-plots"],
+  "difficulty": -1,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "You need a line plot of six seed pods. Three are on the list already: 2, $2\\frac{1}{4}$ and 3 inches. The other three lie here as strips A, B and C.\n\n1. *The line.* The marks 2, 2 1/4, 2 3/4 and 3 are there. One mark is missing between them. Lay its card in the gap.\n2. *Measure* strips A, B and C with the ruler, to a quarter inch. This ruler has eight small parts in each inch, so two small parts make a quarter.\n3. *Mark.* Lay one X for each of the **six** pods at its mark.\n4. *Read.* Show on the number line how many pods are **longer than 2 1/4 inches**.",
+  "materials": [
+    {
+      "id": "mark-0",
+      "name": "Mark 2",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "mark-1",
+      "name": "Mark 2 1/4",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "gap",
+      "name": "Gap in the line",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "mark-3",
+      "name": "Mark 2 3/4",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "mark-4",
+      "name": "Mark 3",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "half-mark",
+      "name": "2 1/2",
+      "equipment": "card"
+    },
+    {
+      "id": "third-mark",
+      "name": "2 1/3",
+      "equipment": "card"
+    },
+    {
+      "id": "one-mark",
+      "name": "1 1/2",
+      "equipment": "card"
+    },
+    {
+      "id": "ruler",
+      "name": "Ruler",
+      "equipment": "ruler"
+    },
+    {
+      "id": "strip-a",
+      "name": "Strip A",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 2.75
+      }
+    },
+    {
+      "id": "strip-b",
+      "name": "Strip B",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 2.25
+      }
+    },
+    {
+      "id": "strip-c",
+      "name": "Strip C",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 2.75
+      }
+    },
+    {
+      "id": "x-card",
+      "name": "X",
+      "equipment": "card",
+      "quantity": 7
+    },
+    {
+      "id": "longer",
+      "name": "Number line “Longer than 2 1/4”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 6,
+        "step": 1,
+        "start": 0
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "line-stage",
+      "title": "Finish the line",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-half",
+          "instruction": "Which mark is missing between 2 1/4 and 2 3/4? Lay its card in the gap.",
+          "action": "place",
+          "target": "half-mark",
+          "to": "gap",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "All marks are a quarter inch apart. What is one quarter more than 2 1/4?",
+          "find": true,
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "measure-stage",
+      "title": "Measure",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "measure-a",
+          "instruction": "Measure strip A with the ruler. Write down its length.",
+          "action": "measure",
+          "target": "strip-a",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 2.69,
+            "max": 2.81,
+            "unit": "in"
+          },
+          "feedback": "Use the ruler on the strip that the step names.",
+          "with": "ruler"
+        },
+        {
+          "id": "measure-b",
+          "instruction": "Measure strip B with the ruler. Write down its length.",
+          "action": "measure",
+          "target": "strip-b",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 2.19,
+            "max": 2.31,
+            "unit": "in"
+          },
+          "feedback": "Use the ruler on the strip that the step names.",
+          "with": "ruler"
+        },
+        {
+          "id": "measure-c",
+          "instruction": "Measure strip C with the ruler. Write down its length.",
+          "action": "measure",
+          "target": "strip-c",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 2.69,
+            "max": 2.81,
+            "unit": "in"
+          },
+          "feedback": "Use the ruler on the strip that the step names.",
+          "with": "ruler"
+        }
+      ]
+    },
+    {
+      "id": "mark-stage",
+      "title": "One X for each pod",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "x-two",
+          "instruction": "Lay an X for each pod that is 2 inches long at the mark 2.",
+          "action": "place",
+          "target": "x-card",
+          "to": "mark-0",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "An X goes only to the length of a pod, and each pod gets one. Look at the list and at the lengths of your strips.",
+          "stays": true
+        },
+        {
+          "id": "x-quarter",
+          "instruction": "Lay an X for each pod of 2 1/4 inches at its mark.",
+          "action": "place",
+          "target": "x-card",
+          "to": "mark-1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 2
+          },
+          "feedback": "An X goes only to the length of a pod, and each pod gets one. Look at the list and at the lengths of your strips.",
+          "stays": true
+        },
+        {
+          "id": "x-three-quarters",
+          "instruction": "Lay an X for each pod of 2 3/4 inches at its mark.",
+          "action": "place",
+          "target": "x-card",
+          "to": "mark-3",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 2
+          },
+          "feedback": "An X goes only to the length of a pod, and each pod gets one. Look at the list and at the lengths of your strips.",
+          "stays": true
+        },
+        {
+          "id": "x-three",
+          "instruction": "Lay an X for each pod of 3 inches at its mark.",
+          "action": "place",
+          "target": "x-card",
+          "to": "mark-4",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "An X goes only to the length of a pod, and each pod gets one. Look at the list and at the lengths of your strips.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "read-stage",
+      "title": "Read it",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "set-longer",
+          "instruction": "How many pods are longer than 2 1/4 inches? Set the marker.",
+          "action": "set",
+          "target": "longer",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 3,
+            "max": 3
+          },
+          "feedback": "Count the X marks to the right of 2 1/4 only."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  }
+}
