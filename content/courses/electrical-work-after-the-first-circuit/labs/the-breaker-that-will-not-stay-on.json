@@ -166,7 +166,11 @@
           "given": [
             {
               "target": "panel",
-              "check": { "type": "equals", "property": "locked", "value": true },
+              "check": {
+                "type": "equals",
+                "property": "locked",
+                "value": true
+              },
               "feedback": "A zero counts only while the breaker is locked. Without your lock, someone can switch it on right after your test. Lock it first, and then test."
             }
           ],
@@ -330,7 +334,11 @@
           "given": [
             {
               "target": "panel",
-              "check": { "type": "equals", "property": "locked", "value": true },
+              "check": {
+                "type": "equals",
+                "property": "locked",
+                "value": true
+              },
               "feedback": "A zero counts only while the breaker is locked. Without your lock, someone can switch it on right after your test. Lock it first, and then test."
             }
           ],
@@ -428,12 +436,20 @@
           "given": [
             {
               "target": "panel",
-              "check": { "type": "equals", "property": "on", "value": true },
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
               "feedback": "The breaker is off, so 0 volts says nothing. Switch it on, and measure again."
             },
             {
               "target": "kitchen",
-              "check": { "type": "equals", "property": "neutral-to", "value": "silver" },
+              "check": {
+                "type": "equals",
+                "property": "neutral-to",
+                "value": "silver"
+              },
               "feedback": "The white wire is not on silver. Make the board safe, and put it there."
             }
           ]
@@ -501,7 +517,11 @@
           "given": [
             {
               "target": "panel",
-              "check": { "type": "equals", "property": "locked", "value": true },
+              "check": {
+                "type": "equals",
+                "property": "locked",
+                "value": true
+              },
               "feedback": "A zero counts only while the breaker is locked. Without your lock, someone can switch it on right after your test. Lock it first, and then test."
             }
           ],
@@ -592,22 +612,38 @@
           "given": [
             {
               "target": "kitchen",
-              "check": { "type": "equals", "property": "hot-to", "value": "brass" },
+              "check": {
+                "type": "equals",
+                "property": "hot-to",
+                "value": "brass"
+              },
               "feedback": "The black wire is not on brass any more. Make the board safe, and put it back."
             },
             {
               "target": "kitchen",
-              "check": { "type": "equals", "property": "neutral-to", "value": "silver" },
+              "check": {
+                "type": "equals",
+                "property": "neutral-to",
+                "value": "silver"
+              },
               "feedback": "The white wire is not on silver. Make the board safe, and put it there. On the green screw, it would send current through bare metal."
             },
             {
               "target": "kitchen",
-              "check": { "type": "equals", "property": "ground-to", "value": "green" },
+              "check": {
+                "type": "equals",
+                "property": "ground-to",
+                "value": "green"
+              },
               "feedback": "The bare wire is not on green. Make the board safe, and put it there."
             },
             {
               "target": "board",
-              "check": { "type": "equals", "property": "tight", "value": true },
+              "check": {
+                "type": "equals",
+                "property": "tight",
+                "value": true
+              },
               "feedback": "A screw on the board is loose. Make the board safe, and tighten every screw."
             }
           ]
@@ -717,7 +753,7 @@
       "id": "not-dead-first-1",
       "name": "Working on a board that nobody tested",
       "severity": "danger",
-      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. Lock first, then test. If the lock comes off, test again.",
       "rule": {
         "type": "require-before",
         "step": "first-dead",
@@ -729,7 +765,7 @@
       "id": "not-dead-first-2",
       "name": "Working on a board that nobody tested",
       "severity": "danger",
-      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. Lock first, then test. If the lock comes off, test again.",
       "rule": {
         "type": "require-before",
         "step": "first-dead",
@@ -789,24 +825,36 @@
       "id": "not-dead-copy-neutral",
       "name": "Working on a board that nobody tested",
       "severity": "danger",
-      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
-      "rule": { "type": "require-before", "step": "first-dead", "before": "copy-neutral" },
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. Lock first, then test. If the lock comes off, test again.",
+      "rule": {
+        "type": "require-before",
+        "step": "first-dead",
+        "before": "copy-neutral"
+      },
       "sources": ["cfr-333"]
     },
     {
       "id": "not-dead-fix-ground",
       "name": "Working on a board that nobody tested",
       "severity": "danger",
-      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
-      "rule": { "type": "require-before", "step": "first-dead", "before": "fix-ground" },
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. Lock first, then test. If the lock comes off, test again.",
+      "rule": {
+        "type": "require-before",
+        "step": "first-dead",
+        "before": "fix-ground"
+      },
       "sources": ["cfr-333"]
     },
     {
       "id": "not-dead-tight-one",
       "name": "Working on a board that nobody tested",
       "severity": "danger",
-      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
-      "rule": { "type": "require-before", "step": "first-dead", "before": "tight-one" },
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. Lock first, then test. If the lock comes off, test again.",
+      "rule": {
+        "type": "require-before",
+        "step": "first-dead",
+        "before": "tight-one"
+      },
       "sources": ["cfr-333"]
     }
   ],
