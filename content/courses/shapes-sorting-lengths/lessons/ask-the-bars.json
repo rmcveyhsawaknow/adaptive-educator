@@ -1,0 +1,238 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ask-the-bars",
+  "title": "Ask the bars",
+  "summary": "What can bars tell you? Ask, count, draw and answer.",
+  "skills": ["math.measurement.compare-and-sort"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-order-groups",
+        "type": "choice",
+        "skills": ["math.measurement.compare-and-sort"],
+        "prompt": "5 cups, 3 forks and 8 spoons. Which group is the smallest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the cups",
+            "feedback": "5 is more than 3."
+          },
+          {
+            "id": "b",
+            "text": "the forks"
+          },
+          {
+            "id": "c",
+            "text": "the spoons",
+            "feedback": "8 is the biggest one."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which number do you say first when you count?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 is less than 5 and less than 8.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "What do you want to know?",
+      "transcript": "How do the children in a class come to school? You can guess. Or you can ask them, and draw bars!"
+    },
+    {
+      "id": "ask",
+      "type": "image",
+      "title": "Ask, count, draw",
+      "image": {
+        "src": "media/ways-to-school.svg",
+        "alt": "Bars for the way to school. Bus: 6. Walk: 4. Bike: 2."
+      },
+      "body": "First ask one question: how do you come to school? Each child gives one answer. Count the answers. Then draw a bar for each group.",
+      "sources": ["ccss-1md"]
+    },
+    {
+      "id": "questions",
+      "type": "text",
+      "title": "Ask the bars",
+      "body": "Now ask the bars. How many come by bus? How many are there in all? How many **fewer** come by bike than walk? Look at the gap: $4 - 2 = 2$. So 2 fewer."
+    },
+    {
+      "id": "try-fewer",
+      "type": "check",
+      "item": {
+        "id": "fewer-rain",
+        "type": "choice",
+        "skills": ["math.measurement.compare-and-sort"],
+        "prompt": "How many fewer days with rain than with sun were there?",
+        "image": {
+          "src": "media/weather-bars.svg",
+          "alt": "Bars for the weather. Sun: 5 days. Rain: 3 days. Snow: 1 day."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "8",
+            "feedback": "You added. Look at the gap."
+          },
+          {
+            "id": "b",
+            "text": "2"
+          },
+          {
+            "id": "c",
+            "text": "3",
+            "feedback": "3 is the number of days with rain."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How far is it from 3 up to 5?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 take away 3 is 2.",
+        "difficulty": -3.3
+      },
+      "others": [
+        {
+          "id": "days-with-snow",
+          "type": "choice",
+          "skills": ["math.measurement.compare-and-sort"],
+          "prompt": "How many days with snow were there?",
+          "image": {
+            "src": "media/weather-bars.svg",
+            "alt": "Bars for the weather. Sun: 5 days. Rain: 3 days. Snow: 1 day."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "1"
+            },
+            {
+              "id": "b",
+              "text": "3",
+              "feedback": "That is the bar for rain."
+            },
+            {
+              "id": "c",
+              "text": "5",
+              "feedback": "That is the bar for sun."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Find the bar for snow.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bar for snow goes up to 1.",
+          "difficulty": -3.8
+        },
+        {
+          "id": "fewer-snow-all",
+          "type": "choice",
+          "skills": ["math.measurement.compare-and-sort"],
+          "prompt": "How many fewer days with snow than with rain and sun together were there?",
+          "image": {
+            "src": "media/weather-bars.svg",
+            "alt": "Bars for the weather. Sun: 5 days. Rain: 3 days. Snow: 1 day."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "8",
+              "feedback": "That is rain and sun together. Now find the gap to 1."
+            },
+            {
+              "id": "b",
+              "text": "4",
+              "feedback": "That is the gap to the sun only."
+            },
+            {
+              "id": "c",
+              "text": "7"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "First put rain and sun together.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Rain and sun together are 8 days. 8 take away 1 is 7.",
+          "difficulty": -2.8
+        }
+      ]
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "item": {
+        "id": "question-for-bars",
+        "type": "choice",
+        "skills": ["math.measurement.compare-and-sort"],
+        "prompt": "Which question can these bars answer?",
+        "image": {
+          "src": "media/weather-bars.svg",
+          "alt": "Bars for the weather. Sun: 5 days. Rain: 3 days. Snow: 1 day."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "How warm was it?",
+            "feedback": "The bars show how many days. They do not show how warm it was."
+          },
+          {
+            "id": "b",
+            "text": "Will it rain next week?",
+            "feedback": "The bars tell about days that are over."
+          },
+          {
+            "id": "c",
+            "text": "Were there more days with rain or with snow?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do the bars count?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Look at the bar for rain and at the bar for snow. That tells you.",
+        "difficulty": -3.3
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Ask one more question about the way to school. Then answer it.",
+      "work": ["Question: how many children come by bus or by bike?", "6 and 2 is 8."],
+      "answer": "8 children come by bus or by bike."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Ask four people: do you like apples, plums or pears best? Draw a bar for each fruit. Then ask someone a question about your bars."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, stories about length."
+    }
+  ]
+}

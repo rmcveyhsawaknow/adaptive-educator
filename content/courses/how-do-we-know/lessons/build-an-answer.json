@@ -1,0 +1,270 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-an-answer",
+  "title": "Build an answer",
+  "summary": "Pick the facts that fit, and put them in an order that tells why.",
+  "skills": ["social-studies.inquiry.show-answer"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-because",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.show-answer"],
+        "prompt": "Which word comes before your reason?",
+        "options": [
+          {
+            "id": "a",
+            "text": "hello",
+            "feedback": "What do you say when you tell why?"
+          },
+          {
+            "id": "b",
+            "text": "maybe",
+            "feedback": "That tells that you are not sure."
+          },
+          {
+            "id": "c",
+            "text": "because"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "You say it when you tell why.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Say your answer. Then say “because”, and tell why.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Too many facts",
+      "transcript": "Eva found four facts about the old mill. She wants to tell why it shut. Does she need all four?"
+    },
+    {
+      "id": "cards",
+      "type": "image",
+      "title": "Which facts fit?",
+      "image": {
+        "src": "media/fact-cards.svg",
+        "alt": "Why did the mill shut? Four facts: The river ran dry. It had a red door. The wheel stood still. Ducks sat on top."
+      },
+      "body": "A fact can be true and still not help. Ask of each one: does it tell **why**? The river and the wheel do. The red door does not."
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "What came first?",
+      "body": "Now put the facts in order. What came first? What came of it? “First the river ran dry. Then the wheel stood still. So the mill shut.” Say **first**, **then** and **so**."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Tell why Lincoln grew a beard. Use first, then and so.",
+      "work": [
+        "Facts that fit: Grace wrote a letter. Lincoln read it.",
+        "A fact that does not fit: Letters need a stamp."
+      ],
+      "answer": "First Grace wrote a letter. Then Lincoln read it. So he grew a beard.",
+      "sources": ["npm-grace"]
+    },
+    {
+      "id": "try-pick",
+      "type": "check",
+      "title": "Which fact fits?",
+      "item": {
+        "id": "pick-fact-shop",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.show-answer"],
+        "prompt": "“Why did the little shop shut?” Which fact helps you tell why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A big store opened next to it, and people went there."
+          },
+          {
+            "id": "b",
+            "text": "The shop had a green sign with big letters on it.",
+            "feedback": "Does a green sign make people stay away?"
+          },
+          {
+            "id": "c",
+            "text": "The shop sold bread, milk and red apples each day.",
+            "feedback": "Is that why it shut?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which fact tells why people did not come?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People went to the big store. So the little shop had no one to sell to.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "fact-not-fit",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.show-answer"],
+          "prompt": "“Why was there no school on Monday?” Which fact does **not** help?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It snowed all night.",
+              "feedback": "That helps to tell why."
+            },
+            {
+              "id": "b",
+              "text": "The school has two doors."
+            },
+            {
+              "id": "c",
+              "text": "The bus could not drive.",
+              "feedback": "That helps to tell why."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one has to do with the doors?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is true, but it does not tell why.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "put-why-order",
+          "type": "order",
+          "skills": ["social-studies.inquiry.show-answer"],
+          "prompt": "Why did the people leave the town? Put the facts in order.",
+          "entries": [
+            {
+              "id": "dry",
+              "text": "First, it did not rain for two years."
+            },
+            {
+              "id": "corn",
+              "text": "Then the corn did not grow."
+            },
+            {
+              "id": "leave",
+              "text": "So the people left to find food."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What was the first thing to go wrong?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "No rain, so no corn. No corn, so the people left.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "First, then, so",
+      "item": {
+        "id": "mill-why-order",
+        "type": "order",
+        "skills": ["social-studies.inquiry.show-answer"],
+        "prompt": "Why was the mill a big help to the town? Put it in order.",
+        "entries": [
+          {
+            "id": "built",
+            "text": "First, a man built a mill by the river."
+          },
+          {
+            "id": "work",
+            "text": "Then many people got work there."
+          },
+          {
+            "id": "shops",
+            "text": "So they had money, and shops opened."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What has to be there first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mill brought work. Work brought money. Money brought shops.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "try-word",
+      "type": "check",
+      "title": "Pick the word",
+      "item": {
+        "id": "so-word-fits",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.show-answer"],
+        "prompt": "“The bridge broke. ___ the bus had to go a long way around.” Which word fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "But",
+            "feedback": "“But” tells that something is not as you think."
+          },
+          {
+            "id": "b",
+            "text": "So"
+          },
+          {
+            "id": "c",
+            "text": "First",
+            "feedback": "The bridge broke first."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "The bus had to do this because the bridge broke.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“So” tells what came of it.",
+        "difficulty": -1.9
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Your facts are in the wrong order. You say: “So the mill shut. First the river ran dry.” What is hard for the one who listens? Say your own answer first. Then read on.",
+      "work": ["They hear the end before the start.", "They have to turn it around in their head."],
+      "answer": "They may not see what made the mill shut. Start with what came first."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Think of something that went wrong today. Tell why it did. Use first, then and so."
+    },
+    {
+      "id": "lab",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the first lab, you print an answer. In the next lab, you ask an old lamp."
+    }
+  ],
+  "place": {
+    "variant": "long-ago-and-now",
+    "bay": "day-room"
+  }
+}

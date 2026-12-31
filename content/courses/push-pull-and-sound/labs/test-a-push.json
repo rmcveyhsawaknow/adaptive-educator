@@ -1,0 +1,192 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "test-a-push",
+  "minutes": 6,
+  "title": "Test a push",
+  "summary": "Test a small push and a big push in a fair way.",
+  "skills": ["science.forces.push-pull"],
+  "goal": "You pushed the same box on the same floor with a small push and with a big push. The cards lie on the right trays.",
+  "difficulty": -3.3,
+  "materials": [
+    {
+      "id": "push-box",
+      "name": "Box to push",
+      "equipment": "push-box"
+    },
+    {
+      "id": "same-tray",
+      "name": "Tray “Stays the same”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "change-tray",
+      "name": "Tray “I change it”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "the-box",
+      "name": "The box",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "the-floor",
+      "name": "The floor",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "the-push",
+      "name": "The push",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "found-tray",
+      "name": "Tray “I found it out”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "fast-card",
+      "name": "A big push makes it go faster",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "stop-card",
+      "name": "A big push makes it stop",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "plan",
+      "title": "Make a plan",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-box",
+          "instruction": "You want to know: what does a bigger push do? Plan the test. Does the box stay the same, or do you change it? Put its card on the tray that says so.",
+          "action": "place",
+          "target": "the-box",
+          "to": "same-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "If the box is new, two things are different."
+        },
+        {
+          "id": "put-floor",
+          "instruction": "And the floor: does it stay the same, or do you change it? Put its card on the tray that says so.",
+          "action": "place",
+          "target": "the-floor",
+          "to": "same-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "If the floor is new, two things are different."
+        },
+        {
+          "id": "put-push",
+          "instruction": "And the push: does it stay the same, or do you change it? Put its card on the tray that says so.",
+          "action": "place",
+          "target": "the-push",
+          "to": "change-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "What do you want to find out about?"
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Test it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "wood",
+          "instruction": "Now test. Set the floor to rough wood. Leave it like that.",
+          "action": "set",
+          "target": "push-box",
+          "check": {
+            "type": "equals",
+            "property": "ground",
+            "value": "rough-wood"
+          },
+          "feedback": "The ground is the floor.",
+          "stays": true
+        },
+        {
+          "id": "small",
+          "instruction": "First a small push from the left: 4. What does the box do?",
+          "action": "set",
+          "target": "push-box",
+          "check": {
+            "type": "equals",
+            "property": "from-left",
+            "value": 4
+          },
+          "feedback": "Set the push from the left to 4."
+        },
+        {
+          "id": "big",
+          "instruction": "Now a big push from the left: 10. What does the box do now?",
+          "action": "set",
+          "target": "push-box",
+          "check": {
+            "type": "equals",
+            "property": "from-left",
+            "value": 10
+          },
+          "feedback": "Set the push from the left to 10."
+        },
+        {
+          "id": "put-found",
+          "instruction": "What did you find out: does a big push make it go faster, or does it make it stop? Put your card on the tray “I found it out”.",
+          "action": "place",
+          "target": "fast-card",
+          "to": "found-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Think of the box. What did it do with 10?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  }
+}

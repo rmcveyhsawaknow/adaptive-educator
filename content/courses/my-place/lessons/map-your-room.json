@@ -1,0 +1,184 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "map-your-room",
+  "title": "Map your room",
+  "summary": "Draw a map of your own room, with a key.",
+  "skills": ["geography.maps.map-familiar"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "You make the map",
+      "transcript": "Zuri made a map of her room. Now it is your turn! Someone who does not know your room should find your bed on the map."
+    },
+    {
+      "id": "steps",
+      "type": "image",
+      "title": "Three steps",
+      "image": {
+        "src": "media/map-steps.svg",
+        "alt": "Three steps. 1: just the walls. 2: a blue box and an orange box in the room. 3: a round rug, too, and a key that says bed."
+      },
+      "body": "1: Draw the walls, and a gap for the door. 2: Draw the big things in the right place. 3: Draw the small things. Then make a **key** that tells what each sign means.",
+      "sources": ["nps-maps"]
+    },
+    {
+      "id": "above",
+      "type": "text",
+      "title": "Look from above",
+      "body": "Think of a bird at the top of your room. What does it see? It sees the top of the bed, not the legs. Draw what the bird sees.",
+      "sources": ["nps-maps"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Kai’s bed is next to the window. His toy box is far from the bed. How does he check his map?",
+      "work": ["He looks at the room: what is next to the window?", "He looks at the map: is it the same?"],
+      "answer": "If it is the same on the map and in the room, it is right."
+    },
+    {
+      "id": "try",
+      "type": "check",
+      "title": "Get ready",
+      "item": {
+        "id": "ready-start-map",
+        "type": "choice",
+        "skills": ["geography.maps.map-familiar"],
+        "prompt": "What do you draw first on a map of your room?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the walls and the door"
+          },
+          {
+            "id": "b",
+            "text": "the socks on the floor",
+            "feedback": "They are very small. Start with the big parts."
+          },
+          {
+            "id": "c",
+            "text": "the key",
+            "feedback": "First you need things on the map."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What goes all the way around the room?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then you know where all the other things go.",
+        "difficulty": -2.9
+      },
+      "others": [
+        {
+          "id": "ready-from-above",
+          "type": "choice",
+          "skills": ["geography.maps.map-familiar"],
+          "prompt": "You draw your bed on the map. What does it look like?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It has four legs.",
+              "feedback": "Can a bird see the legs from above?"
+            },
+            {
+              "id": "b",
+              "text": "It is a long box."
+            },
+            {
+              "id": "c",
+              "text": "It is a round ball.",
+              "feedback": "What shape is the top of your bed?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of the bird.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From above, you see just the top of the bed.",
+          "difficulty": -3.4
+        },
+        {
+          "id": "ready-key-sign",
+          "type": "choice",
+          "skills": ["geography.maps.map-familiar"],
+          "prompt": "You draw a blue box for your bed. How will a friend know what it is?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The friend has to guess.",
+              "feedback": "Can you help your friend?"
+            },
+            {
+              "id": "b",
+              "text": "The box is blue, and all beds are blue.",
+              "feedback": "Is each bed blue?"
+            },
+            {
+              "id": "c",
+              "text": "The key says: blue box means bed."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did you learn about a map with a key?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A key tells what each sign means.",
+          "difficulty": -2.4
+        }
+      ]
+    },
+    {
+      "id": "room-map",
+      "type": "helper",
+      "title": "Draw the map of your room",
+      "skills": ["geography.maps.map-familiar", "geography.maps.map-symbols"],
+      "difficulty": -2.6,
+      "body": "1. Draw the walls and the door from above.\n2. Draw three or more things where they really are.\n3. Make a key: what does each sign or color mean?\n4. Tell your grown-up what is next to your bed, and what is far from it.\n5. Give the map to your grown-up. Can they find your bed with it?",
+      "minutes": 12,
+      "things": ["paper", "a pencil and colors"],
+      "lookFor": [
+        {
+          "id": "above",
+          "text": "The map shows the room from above.",
+          "back": "above",
+          "must": true
+        },
+        {
+          "id": "things",
+          "text": "Three or more things are where they are in the room.",
+          "back": "steps",
+          "must": true
+        },
+        {
+          "id": "key",
+          "text": "A key tells what the signs mean.",
+          "back": "steps",
+          "must": true
+        },
+        {
+          "id": "tells",
+          "text": "They say what is next to the bed and what is far from it.",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "finds",
+          "text": "Someone else can find the bed with the map.",
+          "back": "steps"
+        }
+      ],
+      "grownUp": true
+    }
+  ]
+}
