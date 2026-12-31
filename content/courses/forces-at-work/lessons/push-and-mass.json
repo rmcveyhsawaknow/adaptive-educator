@@ -5,7 +5,7 @@
   "summary": "How force and mass change motion, and how to test it fairly.",
   "skills": ["science.forces.force-mass-motion"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -48,6 +48,41 @@
       ],
       "answer": "You must push with 13 N.",
       "sources": ["nasa-laws"]
+    },
+    {
+      "id": "try-net",
+      "type": "check",
+      "title": "Add them up",
+      "item": {
+        "id": "three-forces",
+        "type": "numeric",
+        "skills": ["science.forces.force-mass-motion"],
+        "prompt": "Two friends push a stuck sled forward, one with 60 N and one with 45 N. The snow holds it back with 80 N. The sled has a mass of 50 kg. What is its acceleration, in m/s²?",
+        "answer": 0.5,
+        "mistakes": [
+          {
+            "answer": 25,
+            "feedback": "That is the net force in newtons. Now divide it by the mass."
+          },
+          {
+            "answer": 2.1,
+            "feedback": "You left out the 80 N of the snow."
+          },
+          {
+            "answer": 3.7,
+            "feedback": "You added all three. But the snow pushes backward."
+          }
+        ],
+        "unit": "m/s²",
+        "hints": [
+          {
+            "text": "First find what is left of all three forces. Then divide.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Forward: 60 + 45 = 105 N. Backward: 80 N. The net force is 105 − 80 = 25 N. And 25 ÷ 50 = 0.5.",
+        "difficulty": 1.05
+      }
     },
     {
       "id": "fair",

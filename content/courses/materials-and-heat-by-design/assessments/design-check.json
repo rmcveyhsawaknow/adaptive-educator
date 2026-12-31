@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "design-check",
-  "minutes": 30,
+  "minutes": 39,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about new materials, heat from changes, keeping heat in, and choosing a design.",
+  "summary": "Twenty-eight questions about new materials, heat from changes, keeping heat in, and choosing a design.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -166,6 +166,37 @@
       ],
       "explanation": "The ad names one good side. To check the claim, you need the effects from the start to the end.",
       "difficulty": 1.45
+    },
+    {
+      "id": "check-together",
+      "type": "choice",
+      "skills": ["science.matter.new-materials"],
+      "prompt": "Three made-up sources on a shoe sole. **The maker:** “It is made of rubber from oil, so no tree is cut for it.” **A repair shop:** “It lasts 3 years. A sole of natural rubber lasts 1 year.” **A waste office:** “We cannot recycle it. It goes into the landfill.” Which sentence puts **all three** together?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sole lasts three times as long and spares trees, so there is nothing bad about it.",
+          "feedback": "What does the waste office say?"
+        },
+        {
+          "id": "b",
+          "text": "The sole is made from oil and lasts long, but at its end it becomes waste."
+        },
+        {
+          "id": "c",
+          "text": "The sole cannot be recycled, so natural rubber is better in each way.",
+          "feedback": "What do the other two sources say for it?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Take one fact from each source.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It joins what the sole is made from, how long it lasts, and what happens at its end.",
+      "difficulty": 1.2
     },
     {
       "id": "check-medicine",
@@ -364,6 +395,114 @@
       "sources": ["cen-warmer"]
     },
     {
+      "id": "check-design-pack",
+      "type": "task",
+      "skills": ["science.matter.heat-from-reactions"],
+      "prompt": "Design a warm pack, and improve it after a test.",
+      "goal": "A warm pack should keep a box with young plants from freezing. It has 100 mL of water at 15 °C, and it should get to 35 °C. All numbers are made up. Powder R: 10 g make the water 5 degrees warmer. Powder S: 10 g make it 6 degrees colder. Powder T: 10 g make it 1 degree warmer, and at most 50 g dissolve. Lay the right powder on the chart “Powder”. Set its grams on the line “Pack 1”. In the test, pack 1 got only to 25 °C, because heat leaked out. So each degree took 4 g. Set the grams that should reach 35 °C now on the line “Pack 2”.",
+      "materials": [
+        {
+          "id": "t-powder",
+          "name": "Powder",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-r",
+          "name": "Powder R",
+          "equipment": "card"
+        },
+        {
+          "id": "t-s",
+          "name": "Powder S",
+          "equipment": "card"
+        },
+        {
+          "id": "t-t",
+          "name": "Powder T",
+          "equipment": "card"
+        },
+        {
+          "id": "pack-one",
+          "name": "Pack 1",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 100,
+            "step": 10,
+            "start": 0
+          }
+        },
+        {
+          "id": "pack-two",
+          "name": "Pack 2",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 100,
+            "step": 10,
+            "start": 0
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "pack",
+          "title": "Design and improve",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-lay",
+              "instruction": "Lay the right powder on “Powder”.",
+              "action": "place",
+              "target": "t-r",
+              "to": "t-powder",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "How many degrees are needed?",
+              "feedback": "The water must get 20 degrees warmer. S cools it, and T brings at most 5 degrees."
+            },
+            {
+              "id": "t-one",
+              "instruction": "Set the grams of pack 1.",
+              "action": "set",
+              "target": "pack-one",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 40
+              },
+              "hint": "10 g bring 5 degrees.",
+              "feedback": "20 degrees are four times 5 degrees, so pack 1 needs four times 10 g.",
+              "stays": true
+            },
+            {
+              "id": "t-two",
+              "instruction": "Set the grams of pack 2.",
+              "action": "set",
+              "target": "pack-two",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 80
+              },
+              "hint": "Each degree took 4 g.",
+              "feedback": "20 degrees at 4 g each are 80 g.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "Only powder R can bring 20 degrees. The first plan is 40 g. The test shows that half of the heat got lost, so pack 2 needs 80 g. Then it has to be tested, too.",
+      "difficulty": 1.3
+    },
+    {
       "id": "check-test-fair",
       "type": "choice",
       "skills": ["science.matter.heat-from-reactions"],
@@ -558,6 +697,90 @@
       "difficulty": 0.95
     },
     {
+      "id": "check-design-cooler",
+      "type": "task",
+      "skills": ["science.energy.thermal-design"],
+      "prompt": "Design a cooler for a chip.",
+      "goal": "A computer chip gets to 80 °C. It must stay at 50 °C or less. The cooler may cost at most 18 dollars. All numbers are made up. Lay the best part on the chart “On the chip”. Each fin makes the chip 5 degrees cooler and costs 2 dollars. Set a number of fins that meets both limits on the line “Number of fins”. More than one number is right.",
+      "materials": [
+        {
+          "id": "chip-chart",
+          "name": "On the chip",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-cork",
+          "name": "a sheet of cork",
+          "equipment": "card"
+        },
+        {
+          "id": "t-copper",
+          "name": "a copper plate with fins",
+          "equipment": "card"
+        },
+        {
+          "id": "t-lid",
+          "name": "a tight lid of plastic",
+          "equipment": "card"
+        },
+        {
+          "id": "t-fins",
+          "name": "Number of fins",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 15,
+            "step": 1,
+            "start": 0
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "cool",
+          "title": "Design the cooler",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-part",
+              "instruction": "Lay the best part on “On the chip”.",
+              "action": "place",
+              "target": "t-copper",
+              "to": "chip-chart",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Should the heat get out or stay in?",
+              "feedback": "The heat should get out. Copper passes it on, and the fins touch a lot of air."
+            },
+            {
+              "id": "t-number",
+              "instruction": "Set the number of fins.",
+              "action": "set",
+              "target": "t-fins",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 6,
+                "max": 9
+              },
+              "hint": "How many degrees, and how many dollars?",
+              "feedback": "The chip must get at least 30 degrees cooler, so it needs 6 fins or more. With more than 9 fins, the cooler costs more than 18 dollars.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "Copper with fins lets the heat out. 6 fins bring 30 degrees, and 9 fins cost 18 dollars. So 6, 7, 8 or 9 fins meet both limits.",
+      "difficulty": 1.2
+    },
+    {
       "id": "check-hot-cold",
       "type": "choice",
       "skills": ["science.energy.thermal-design"],
@@ -666,6 +889,42 @@
       "explanation": "It follows from the facts: a long trip, no power, and a person who carries it.",
       "difficulty": 0.95,
       "sources": ["unicef-carrier"]
+    },
+    {
+      "id": "check-science-limit",
+      "type": "choice",
+      "skills": ["science.practices.define-and-compare"],
+      "prompt": "A team writes criteria for a lunch box without a plug. Which line can **never** be met, whatever they build?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The food in it stays below 8 °C for at least 5 hours.",
+          "feedback": "Thick walls and a cold pack can do that."
+        },
+        {
+          "id": "b",
+          "text": "The empty box weighs at most 600 g.",
+          "feedback": "A box of foam can be that light."
+        },
+        {
+          "id": "c",
+          "text": "The box is closed, and no heat at all gets in."
+        },
+        {
+          "id": "d",
+          "text": "A child of 6 can open and close it.",
+          "feedback": "That can be built and tested."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does heat always do between warm and cold?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Walls can slow heat, but never stop all of it. So science rules this line out.",
+      "difficulty": 1.1
     },
     {
       "id": "check-score-s",

@@ -1,0 +1,423 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "draw-the-energy",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "minutes": 15,
+  "title": "Draw the energy",
+  "summary": "Make two graphs of kinetic energy, and a model of where magnets store energy.",
+  "skills": ["science.energy.energy-types", "science.energy.stored-energy"],
+  "difficulty": 1,
+  "goal": "Some carts were tested on a level track. You turn the numbers into graphs. Then you make a model of stored energy.\n\n1. **Mass.** Three carts all roll at 4 m/s. The cart of 1 kg has 8 J of kinetic energy, the one of 2 kg has 16 J, and the one of 3 kg has 24 J. On the graph “Energy and mass”, the mass goes across, and the energy goes up. Put point A at 1 kg, B at 2 kg and C at 3 kg.\n2. **Speed.** One cart of 2 kg rolls at four speeds. At 1 m/s it has 1 J, at 2 m/s 4 J, at 3 m/s 9 J, and at 4 m/s 16 J. On the graph “Energy and speed”, the speed goes across. Put point A at 1 m/s, B at 2 m/s, C at 3 m/s and D at 4 m/s.\n3. **What the graphs say.** Lay the right card on the chart “Twice the mass” and on the chart “Twice the speed”.\n4. **A model of magnets.** Each card shows a pair of magnets, once close together and once far apart. For each pair, lay the card that stores more energy on “More energy stored”, and the other one on “Less energy stored”.",
+  "materials": [
+    {
+      "id": "by-mass",
+      "name": "Energy and mass",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 4,
+        "y-from": 0,
+        "y-to": 32,
+        "y-step": 4,
+        "points": 3,
+        "start-x1": 0,
+        "start-y1": 28,
+        "start-x2": 3,
+        "start-y2": 28,
+        "start-x3": 4,
+        "start-y3": 28
+      }
+    },
+    {
+      "id": "by-speed",
+      "name": "Energy and speed",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 5,
+        "y-from": 0,
+        "y-to": 18,
+        "points": 4,
+        "start-x1": 0,
+        "start-y1": 14,
+        "start-x2": 1,
+        "start-y2": 14,
+        "start-x3": 2,
+        "start-y3": 15,
+        "start-x4": 5,
+        "start-y4": 14
+      }
+    },
+    {
+      "id": "mass-chart",
+      "name": "Twice the mass",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "speed-chart",
+      "name": "Twice the speed",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "two-times",
+      "name": "2 times the energy",
+      "equipment": "card"
+    },
+    {
+      "id": "four-times",
+      "name": "4 times the energy",
+      "equipment": "card"
+    },
+    {
+      "id": "same-much",
+      "name": "just as much energy",
+      "equipment": "card"
+    },
+    {
+      "id": "more-chart",
+      "name": "More energy stored",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "less-chart",
+      "name": "Less energy stored",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "pull-far",
+      "name": "They pull each other: far apart",
+      "equipment": "card"
+    },
+    {
+      "id": "pull-near",
+      "name": "They pull each other: close together",
+      "equipment": "card"
+    },
+    {
+      "id": "push-far",
+      "name": "They push each other away: far apart",
+      "equipment": "card"
+    },
+    {
+      "id": "push-near",
+      "name": "They push each other away: close together",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "draw",
+      "title": "Draw, read and model",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "m-x1",
+          "instruction": "Point A: set the mass in kilograms to 1.",
+          "action": "set",
+          "target": "by-mass",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 1
+          },
+          "hint": "Which axis shows the mass in kilograms? It goes across.",
+          "feedback": "Point A belongs above 1 on the axis that goes across.",
+          "stays": true
+        },
+        {
+          "id": "m-y1",
+          "instruction": "Point A: set how high it is, for the energy in joules.",
+          "action": "set",
+          "target": "by-mass",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 8
+          },
+          "hint": "Read the number for 1 in the goal.",
+          "feedback": "For 1, the goal gives 8. Move point A to this height.",
+          "stays": true
+        },
+        {
+          "id": "m-x2",
+          "instruction": "Point B: set the mass in kilograms to 2.",
+          "action": "set",
+          "target": "by-mass",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 2
+          },
+          "hint": "Which axis shows the mass in kilograms? It goes across.",
+          "feedback": "Point B belongs above 2 on the axis that goes across.",
+          "stays": true
+        },
+        {
+          "id": "m-y2",
+          "instruction": "Point B: set how high it is, for the energy in joules.",
+          "action": "set",
+          "target": "by-mass",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 16
+          },
+          "hint": "Read the number for 2 in the goal.",
+          "feedback": "For 2, the goal gives 16. Move point B to this height.",
+          "stays": true
+        },
+        {
+          "id": "m-x3",
+          "instruction": "Point C: set the mass in kilograms to 3.",
+          "action": "set",
+          "target": "by-mass",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 3
+          },
+          "hint": "Which axis shows the mass in kilograms? It goes across.",
+          "feedback": "Point C belongs above 3 on the axis that goes across.",
+          "stays": true
+        },
+        {
+          "id": "m-y3",
+          "instruction": "Point C: set how high it is, for the energy in joules.",
+          "action": "set",
+          "target": "by-mass",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 24
+          },
+          "hint": "Read the number for 3 in the goal.",
+          "feedback": "For 3, the goal gives 24. Move point C to this height.",
+          "stays": true
+        },
+        {
+          "id": "s-x1",
+          "instruction": "Point A: set the speed in meters per second to 1.",
+          "action": "set",
+          "target": "by-speed",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 1
+          },
+          "hint": "Which axis shows the speed in meters per second? It goes across.",
+          "feedback": "Point A belongs above 1 on the axis that goes across.",
+          "stays": true
+        },
+        {
+          "id": "s-y1",
+          "instruction": "Point A: set how high it is, for the energy in joules.",
+          "action": "set",
+          "target": "by-speed",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 1
+          },
+          "hint": "Read the number for 1 in the goal.",
+          "feedback": "For 1, the goal gives 1. Move point A to this height.",
+          "stays": true
+        },
+        {
+          "id": "s-x2",
+          "instruction": "Point B: set the speed in meters per second to 2.",
+          "action": "set",
+          "target": "by-speed",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 2
+          },
+          "hint": "Which axis shows the speed in meters per second? It goes across.",
+          "feedback": "Point B belongs above 2 on the axis that goes across.",
+          "stays": true
+        },
+        {
+          "id": "s-y2",
+          "instruction": "Point B: set how high it is, for the energy in joules.",
+          "action": "set",
+          "target": "by-speed",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 4
+          },
+          "hint": "Read the number for 2 in the goal.",
+          "feedback": "For 2, the goal gives 4. Move point B to this height.",
+          "stays": true
+        },
+        {
+          "id": "s-x3",
+          "instruction": "Point C: set the speed in meters per second to 3.",
+          "action": "set",
+          "target": "by-speed",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 3
+          },
+          "hint": "Which axis shows the speed in meters per second? It goes across.",
+          "feedback": "Point C belongs above 3 on the axis that goes across.",
+          "stays": true
+        },
+        {
+          "id": "s-y3",
+          "instruction": "Point C: set how high it is, for the energy in joules.",
+          "action": "set",
+          "target": "by-speed",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 9
+          },
+          "hint": "Read the number for 3 in the goal.",
+          "feedback": "For 3, the goal gives 9. Move point C to this height.",
+          "stays": true
+        },
+        {
+          "id": "s-x4",
+          "instruction": "Point D: set the speed in meters per second to 4.",
+          "action": "set",
+          "target": "by-speed",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 4
+          },
+          "hint": "Which axis shows the speed in meters per second? It goes across.",
+          "feedback": "Point D belongs above 4 on the axis that goes across.",
+          "stays": true
+        },
+        {
+          "id": "s-y4",
+          "instruction": "Point D: set how high it is, for the energy in joules.",
+          "action": "set",
+          "target": "by-speed",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 16
+          },
+          "hint": "Read the number for 4 in the goal.",
+          "feedback": "For 4, the goal gives 16. Move point D to this height.",
+          "stays": true
+        },
+        {
+          "id": "lay-mass",
+          "instruction": "Look at your graph “Energy and mass”. What does twice the mass do? Lay the card on the chart.",
+          "action": "place",
+          "target": "two-times",
+          "to": "mass-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the points at 1 kg and at 2 kg.",
+          "feedback": "From 1 kg to 2 kg, the energy goes from 8 J to 16 J. How many times is that?"
+        },
+        {
+          "id": "lay-speed",
+          "instruction": "Look at your graph “Energy and speed”. What does twice the speed do? Lay the card on the chart.",
+          "action": "place",
+          "target": "four-times",
+          "to": "speed-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the points at 2 m/s and at 4 m/s.",
+          "feedback": "From 2 m/s to 4 m/s, the energy goes from 4 J to 16 J. How many times is that?"
+        },
+        {
+          "id": "lay-pull-far",
+          "instruction": "Two magnets pull each other. When do they store more energy? Lay this card on “More energy stored”.",
+          "action": "place",
+          "target": "pull-far",
+          "to": "more-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "When did your hands have to do work against the pull?",
+          "feedback": "You work against the pull when you move them apart. This work is stored."
+        },
+        {
+          "id": "lay-pull-near",
+          "instruction": "Lay the other card of this pair on “Less energy stored”.",
+          "action": "place",
+          "target": "pull-near",
+          "to": "less-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What happens to stored energy when the two rush together?",
+          "feedback": "When they rush together, stored energy turns into motion. So less is left."
+        },
+        {
+          "id": "lay-push-near",
+          "instruction": "Two magnets push each other away. When do they store more energy? Lay this card on “More energy stored”.",
+          "action": "place",
+          "target": "push-near",
+          "to": "more-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "When did your hands have to do work against the push?",
+          "feedback": "Here you work against the push when you bring them close. This work is stored."
+        },
+        {
+          "id": "lay-push-far",
+          "instruction": "Lay the other card of this pair on “Less energy stored”.",
+          "action": "place",
+          "target": "push-far",
+          "to": "less-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What happens to stored energy when the two fly apart?",
+          "feedback": "When they fly apart, stored energy turns into motion. So less is left."
+        }
+      ]
+    }
+  ]
+}

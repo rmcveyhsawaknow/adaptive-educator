@@ -1,0 +1,331 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "model-the-water-cycle",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "minutes": 14,
+  "title": "Model the water cycle",
+  "summary": "Make rain in a box of air. Then put the paths of water into one model, and show what drives each one.",
+  "skills": ["science.earth.water-cycle"],
+  "difficulty": 0.7,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "goal": "You build one model with several paths of water.\n\n1. **Rain in a box.** Set the box of air to 25 °C, with 15 g of water vapor. Then cool it to 10 °C, as if the air rose up a mountain. Look closely at the box.\n2. **One long path.** Lay the cards on the rack “Path of the water”, from left to right: ocean, vapor, cloud, snow, groundwater.\n3. **What drives it?** Water moves on many paths at the same time. Lay each of the six paths on “Driven by the Sun” or on “Driven by gravity”.\n4. **Where fresh water waits.** On the bar chart “Fresh water, out of 100 parts”, set 69 parts for ice and snow with bar 1, and 30 parts for groundwater with bar 2. Bar 3 is for the rest: lakes, rivers, soil and air.",
+  "materials": [
+    {
+      "id": "air",
+      "name": "Box of air",
+      "equipment": "weather-model"
+    },
+    {
+      "id": "path",
+      "name": "Path of the water",
+      "equipment": "row"
+    },
+    {
+      "id": "snow",
+      "name": "Card “snow on a mountain”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "ocean",
+      "name": "Card “ocean”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "ground",
+      "name": "Card “groundwater”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "cloud",
+      "name": "Card “cloud”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "vapor",
+      "name": "Card “vapor in the air”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sun",
+      "name": "Driven by the Sun",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "gravity",
+      "name": "Driven by gravity",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "sea-up",
+      "name": "water evaporates from the sea",
+      "equipment": "card"
+    },
+    {
+      "id": "leaves",
+      "name": "leaves give off vapor",
+      "equipment": "card"
+    },
+    {
+      "id": "melt",
+      "name": "snow melts",
+      "equipment": "card"
+    },
+    {
+      "id": "falls",
+      "name": "rain and snow fall",
+      "equipment": "card"
+    },
+    {
+      "id": "runs",
+      "name": "water runs down a slope",
+      "equipment": "card"
+    },
+    {
+      "id": "soaks",
+      "name": "water sinks into the ground",
+      "equipment": "card"
+    },
+    {
+      "id": "fresh",
+      "name": "Fresh water, out of 100 parts",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 100,
+        "step": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "rain",
+      "title": "Make it rain",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "warm",
+          "instruction": "Set the box of air to 25 °C.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "equals",
+            "property": "temperature",
+            "value": 25
+          },
+          "hint": "The temperature is a setting of the box.",
+          "feedback": "Start with warm air: 25 °C."
+        },
+        {
+          "id": "damp",
+          "instruction": "Put 15 g of water vapor into each cubic meter.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "equals",
+            "property": "vapor",
+            "value": 15
+          },
+          "hint": "The vapor is a setting of the box.",
+          "feedback": "Damp air from the sea holds a lot of vapor. Set 15 g."
+        },
+        {
+          "id": "cool",
+          "instruction": "Cool the air to 10 °C, as if it rose up a mountain.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "equals",
+            "property": "temperature",
+            "value": 10
+          },
+          "hint": "Change only the temperature.",
+          "feedback": "High up, the air is colder. Set 10 °C."
+        },
+        {
+          "id": "look-rain",
+          "instruction": "Look closely at the box. What comes out of the air?",
+          "action": "inspect",
+          "target": "air",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Inspect the box of air."
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "title": "Build the model",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "row-path",
+          "instruction": "Lay the cards on “Path of the water”, in the order in which the water passes them. Begin with the ocean. Then press Check.",
+          "action": "set",
+          "target": "path",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "ocean-vapor-cloud-snow-ground"
+          },
+          "hint": "How does water get out of the ocean? How does it get down again?",
+          "feedback": "The water evaporates and becomes vapor. It condenses into a cloud, and falls as snow. Then the snow melts and sinks in.",
+          "stays": true
+        },
+        {
+          "id": "lay-sea",
+          "instruction": "What drives this path: water evaporates from the sea? Lay the card.",
+          "action": "place",
+          "target": "sea-up",
+          "to": "sun",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it need energy, or does it go down by itself?",
+          "feedback": "To turn into vapor, water needs energy. It comes from the Sun."
+        },
+        {
+          "id": "lay-leaves",
+          "instruction": "What drives this path: leaves give off vapor? Lay the card.",
+          "action": "place",
+          "target": "leaves",
+          "to": "sun",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it need energy, or does it go down by itself?",
+          "feedback": "The water in the leaves evaporates, and this takes energy from the Sun."
+        },
+        {
+          "id": "lay-melt",
+          "instruction": "What drives this path: snow melts? Lay the card.",
+          "action": "place",
+          "target": "melt",
+          "to": "sun",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does the snow need to melt?",
+          "feedback": "Melting takes heat, and it comes from the Sun."
+        },
+        {
+          "id": "lay-falls",
+          "instruction": "What drives this path: rain and snow fall? Lay the card.",
+          "action": "place",
+          "target": "falls",
+          "to": "gravity",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which way does it go?",
+          "feedback": "It goes down. Gravity pulls it."
+        },
+        {
+          "id": "lay-runs",
+          "instruction": "What drives this path: water runs down a slope? Lay the card.",
+          "action": "place",
+          "target": "runs",
+          "to": "gravity",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which way does it go?",
+          "feedback": "It goes down. Gravity pulls it."
+        },
+        {
+          "id": "lay-soaks",
+          "instruction": "What drives this path: water sinks into the ground? Lay the card.",
+          "action": "place",
+          "target": "soaks",
+          "to": "gravity",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which way does it go?",
+          "feedback": "It goes down. Gravity pulls it."
+        },
+        {
+          "id": "bar-ice",
+          "instruction": "Set bar 1 to the part that is ice and snow.",
+          "action": "set",
+          "target": "fresh",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 69
+          },
+          "hint": "The goal gives the number.",
+          "feedback": "Ice and snow hold about 69 of 100 parts.",
+          "stays": true
+        },
+        {
+          "id": "bar-ground",
+          "instruction": "Set bar 2 to the part that is groundwater.",
+          "action": "set",
+          "target": "fresh",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 30
+          },
+          "hint": "The goal gives the number.",
+          "feedback": "About 30 of 100 parts are in the ground.",
+          "stays": true
+        },
+        {
+          "id": "bar-rest",
+          "instruction": "Set bar 3 to what is left for lakes, rivers, soil and air.",
+          "action": "set",
+          "target": "fresh",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 1
+          },
+          "hint": "All bars together make 100.",
+          "feedback": "100 − 69 − 30 leaves 1. Only this little part is in lakes, rivers, soil and air.",
+          "stays": true
+        }
+      ]
+    }
+  ]
+}

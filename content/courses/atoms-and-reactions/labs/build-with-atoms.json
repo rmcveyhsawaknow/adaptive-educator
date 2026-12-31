@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "build-with-atoms",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "minutes": 15,
+  "title": "Build with atoms",
+  "summary": "Build two molecules and a piece of a crystal. Then make a model of ice that warms up and melts.",
+  "skills": ["science.matter.atoms-molecules", "science.matter.states"],
+  "difficulty": 0.9,
+  "goal": "You make the models yourself. The cards H, C, O, Na and Cl stand for atoms.\n\n1. **Two molecules.** Lay the atoms of *one* molecule of methane, $CH_4$, on the chart “Methane”. Lay the atoms of *one* molecule of the oxygen in the air, $O_2$, on the chart “Oxygen”. Some cards are left over.\n2. **More of them.** A flame burns far more than one molecule. On the bar chart “Atoms in 4 molecules of methane”, bar 1 is C, and bar 2 is H. Set both.\n3. **A crystal.** Build one row of table salt on the rack “Salt crystal”. Use all six cards. Begin with Na. Each atom has only the other kind as its neighbors.\n4. **Ice gets heat.** First the ice warms from −20 °C to −5 °C. Lay the card that tells what its particles do on “Ice gets warmer”. Then the ice melts at 0 °C. Lay the right card on “Ice melts”. Last, the water boils away. Lay the right card on “Water boils”. One card is wrong everywhere.",
+  "materials": [
+    {
+      "id": "methane-chart",
+      "name": "Methane",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "oxygen-chart",
+      "name": "Oxygen",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "h",
+      "name": "H",
+      "equipment": "card",
+      "quantity": 6
+    },
+    {
+      "id": "o",
+      "name": "O",
+      "equipment": "card",
+      "quantity": 4
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "equipment": "card",
+      "quantity": 2
+    },
+    {
+      "id": "count",
+      "name": "Atoms in 4 molecules of methane",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 20,
+        "step": 1
+      }
+    },
+    {
+      "id": "crystal",
+      "name": "Salt crystal",
+      "equipment": "row"
+    },
+    {
+      "id": "na",
+      "name": "Na",
+      "equipment": "word-card",
+      "quantity": 3
+    },
+    {
+      "id": "cl",
+      "name": "Cl",
+      "equipment": "word-card",
+      "quantity": 3
+    },
+    {
+      "id": "warm-chart",
+      "name": "Ice gets warmer",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "melt-chart",
+      "name": "Ice melts",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "boil-chart",
+      "name": "Water boils",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "shake",
+      "name": "They shake faster in their places",
+      "equipment": "card"
+    },
+    {
+      "id": "slide",
+      "name": "They leave their places and slide past each other",
+      "equipment": "card"
+    },
+    {
+      "id": "fly",
+      "name": "They move far apart and fly in all directions",
+      "equipment": "card"
+    },
+    {
+      "id": "swell",
+      "name": "Each particle gets larger and softer",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "build",
+      "title": "Build the models",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "methane-c",
+          "instruction": "Lay the carbon of one molecule of methane on “Methane”.",
+          "action": "place",
+          "target": "c",
+          "to": "methane-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "A sign with no number counts once.",
+          "feedback": "There is no number after the C, so there is one C atom."
+        },
+        {
+          "id": "methane-h",
+          "instruction": "Lay the hydrogen atoms of one molecule of methane on “Methane”.",
+          "action": "place",
+          "target": "h",
+          "to": "methane-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 4
+          },
+          "hint": "What does the small 4 say?",
+          "feedback": "In $CH_4$, the small 4 stands after the H. So there are four H atoms."
+        },
+        {
+          "id": "oxygen-o",
+          "instruction": "Lay the atoms of one molecule of oxygen on “Oxygen”.",
+          "action": "place",
+          "target": "o",
+          "to": "oxygen-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 2
+          },
+          "hint": "What does the small 2 say?",
+          "feedback": "In $O_2$, the small 2 stands after the O. So there are two O atoms."
+        },
+        {
+          "id": "bar-c",
+          "instruction": "How many C atoms are in 4 molecules of methane? Set bar 1.",
+          "action": "set",
+          "target": "count",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 4
+          },
+          "hint": "Look at your model. How many C does one molecule have?",
+          "feedback": "One molecule has 1 C atom. So 4 molecules have 4 × 1.",
+          "stays": true
+        },
+        {
+          "id": "bar-h",
+          "instruction": "How many H atoms are in 4 molecules of methane? Set bar 2.",
+          "action": "set",
+          "target": "count",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 16
+          },
+          "hint": "Look at your model. How many H does one molecule have?",
+          "feedback": "One molecule has 4 H atoms. So 4 molecules have 4 × 4.",
+          "stays": true
+        },
+        {
+          "id": "row-salt",
+          "instruction": "Build the row of the salt crystal. Begin with Na, and use all six cards. Then press Check.",
+          "action": "set",
+          "target": "crystal",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "na-cl-na-cl-na-cl"
+          },
+          "hint": "What stands next to each Na?",
+          "feedback": "In salt, Na and Cl take turns. Two of the same kind never stand side by side.",
+          "stays": true
+        },
+        {
+          "id": "lay-warm",
+          "instruction": "The ice warms up, but it stays ice. What do its particles do? Lay the card on “Ice gets warmer”.",
+          "action": "place",
+          "target": "shake",
+          "to": "warm-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is still a solid. What does heat change?",
+          "feedback": "In a solid, the particles keep their places. More heat makes them shake faster."
+        },
+        {
+          "id": "lay-melt",
+          "instruction": "The ice melts. What do its particles do? Lay the card on “Ice melts”.",
+          "action": "place",
+          "target": "slide",
+          "to": "melt-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What can a liquid do that a solid can’t?",
+          "feedback": "The heat pulls them out of their places. They stay close, but slide past each other."
+        },
+        {
+          "id": "lay-boil",
+          "instruction": "The water boils. What do its particles do? Lay the card on “Water boils”.",
+          "action": "place",
+          "target": "fly",
+          "to": "boil-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How far apart are the particles of a gas?",
+          "feedback": "In a gas, the particles are far apart and fly in all directions. They never get larger or softer themselves."
+        }
+      ]
+    }
+  ]
+}
