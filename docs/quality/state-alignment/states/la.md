@@ -6,11 +6,11 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 22 + 64 of 87   | 22 + 64 of 87    |
+| Math           | K-2                | 1 + 18 of 87    | 1 + 18 of 87     |
 | Math           | 3-5                | 92 + 37 of 129  | 92 + 37 of 129   |
 | Math           | 6-8                | 76 + 50 of 126  | 76 + 50 of 126   |
 | Math           | 9-12               | 54 + 92 of 159  | 54 + 92 of 159   |
@@ -27,8 +27,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5                | 4 + 28 of 64    | 4 + 28 of 64     |
 | Social studies | 6-8                | 3 + 32 of 46    | 3 + 32 of 46     |
 | Social studies | 9-12               | 3 + 59 of 73    | 3 + 59 of 73     |
+| Computing      | 6-8                | 6 + 23 of 37    | 6 + 23 of 37     |
+| Computing      | 9-12               | 3 + 35 of 49    | 3 + 35 of 49     |
+| Computing      | More than one band | 4 + 17 of 34    | 4 + 17 of 34     |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 88 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 88 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
 
 ## Standards
 

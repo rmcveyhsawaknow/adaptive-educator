@@ -134,7 +134,7 @@ A practical course often names few coded standards. Compare it with the state's 
 
 ### Where the links come from
 
-`docs/quality/state-alignment/crosswalk/<state>.json` holds the links for math, English, science and social studies. `scripts/build-crosswalk.ts` builds all 51 files from the open knowledge graph of [Learning Commons](https://docs.learningcommons.org/knowledge-graph/datasets/standards-crosswalks.md) (version 1.18.0, December 2026, CC BY 4.0). It compares the texts of the standards and stores only their codes.
+`docs/quality/state-alignment/crosswalk/<state>.json` holds the links for math, English, science and social studies, and for [computing](#computing), which was read by hand. `scripts/build-crosswalk.ts` builds all 51 files from the open knowledge graph of [Learning Commons](https://docs.learningcommons.org/knowledge-graph/datasets/standards-crosswalks.md) (version 1.18.0, December 2026, CC BY 4.0). It compares the texts of the standards and stores only their codes.
 
 | Level       | Rule                                                                                                                                                                                               |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -181,7 +181,7 @@ The way to 100 percent needs an answer for every standard, and not only for thos
 | `{ "part": ["4.NF.A.1"], "adds": "…" }` | These ask for some of it. `adds` says what the state wants besides                                                                                            |
 | `{ "only": "…" }`                       | Nothing of ours fits. The text says what the state asks for                                                                                                   |
 
-- The names are codes of the four shared sets, of any subject, or [targets](#our-own-targets) such as `math/double-in-the-head`.
+- The names are codes of the shared sets, of any subject, or [targets](#our-own-targets) such as `math/double-in-the-head`.
 - `adds` and `only` are in our own words, never the text of the standard.
 - Where a standard has an answer here, only that counts, over the script and over the older readings. For a code that stands for several standards, the answer is about all of them, so it is not `repeated` any more.
 
@@ -220,10 +220,22 @@ To add a new version, download `nodes.jsonl` and `relationships.jsonl` from Lear
 The goal is that every state reaches 100 percent. The number means something only when nobody can move it by leaving things out.
 
 - **Counted:** every standard for math, English, science and social studies, kindergarten to grade 12, in the document that the state uses this school year. Electives in the same document count too.
-- **Not counted yet:** other subjects, such as computing, arts, health and physical education ([#1535](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1535)).
+- **Counted by itself:** computing, since December 31, 2026 ([#1639](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1639)). It has its own line on the page of a state, in the ledger and in the report, and is not in the sums of the four subjects above, so their numbers did not change. [Computing](#computing) says which lists count.
+- **Not counted yet:** money skills ([#1640](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1640)). Arts, health, languages and career programs have courses without a count. The owner chose this on December 31, 2026 ([#1535](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1535)).
 - **Leaving the count:** a standard leaves only with a written reason in `docs/quality/state-alignment/out.json`, by state, subject and code. The page of the state shows the reason. "The state withdrew it" is one. "It is hard to teach in an app" is not.
 - **Covered** is the sum of covered in the app alone and covered [with a helper](#standards-that-need-another-person). Both are always shown.
 - 100 percent is our own count, made by AI reviewers. No state has approved it.
+
+### Computing
+
+The open data has no computing standards, so these lists come from the documents of the states themselves. `build-crosswalk.ts` leaves them alone.
+
+- **The shared set** is the national list of the Computer Science Teachers Association from 2017, with codes such as `1B-AP-10` ([`csta-2017.json`](../../content/standards/csta-2017.json)). Most states adopted it or built on it, and its text stands in the documents of Pennsylvania, Washington and Iowa. We could not read the text of the newer list of 2026, which our courses name. When a state changes to it, its list has to be read again.
+- **28 states have a list here.** Connecticut, Hawaii, Iowa, Michigan, Pennsylvania and Washington use the national list itself. For Hawaii and Michigan that is what [the state facts](../content/states.md) say, because we did not open a document of their own. Connecticut's document leaves out level 3B, for students who choose more computing. The other 22 are Alabama, Alaska, California, Idaho, Illinois, Indiana, Kansas, Louisiana, Maryland, Massachusetts, Montana, Nebraska, New Jersey, North Dakota, Ohio, Oklahoma, South Carolina, South Dakota, Texas, Utah, Wisconsin and Wyoming.
+- **23 have none here.** Minnesota and Oregon say they have no such standards. For Maine and Washington, D.C. we found none. Vermont uses a list about technology for learning only. New Mexico uses the national list of 2026. Our tools could not open the document of Arizona, Arkansas, Colorado, Delaware, Florida, Georgia, Kentucky, Mississippi, Missouri, Nevada, New Hampshire, New York, North Carolina, Rhode Island, Tennessee, Virginia and West Virginia.
+- **What counts:** all standards of the computing document from kindergarten to grade 12, also those for students who choose more. Standards about using technology in every subject have documents of their own and do not count. The computing courses of Texas high schools belong to its career programs and do not count, so Texas has kindergarten to grade 8. Kansas counts from kindergarten, not from preschool. Alabama's standards have no codes. Ours give the grade and the number, such as `4.12`.
+- **How they were read:** as [below](#reading-for-the-ledger). 4,195 standards of the 22 states gave 3,970 different texts for a grade band, and 368 of them say the same as the national list nearly word for word. Two readers judged the other 3,602 and disagreed about the level in about 11 of 100. The sample held 657 links. By at least one of two reviewers 7 claimed too much (1.1 in 100), and they are corrected.
+- **What the courses cover:** two reviewers compared the eleven computing courses for grades 3 to 12 with the national list of 2017 and with our targets, and the stricter one stands. The results are under `alsoTeaches`. No course teaches computing in kindergarten to grade 2 yet.
 
 ### The ledger
 

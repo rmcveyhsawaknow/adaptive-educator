@@ -6,11 +6,11 @@ Department of education: [Montana Office of Public Instruction](https://opi.mt.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 18 + 61 of 81   | 18 + 61 of 81    |
+| Math           | K-2                | 1 + 22 of 81    | 1 + 22 of 81     |
 | Math           | 3-5                | 80 + 38 of 118  | 80 + 38 of 118   |
 | Math           | 6-8                | 55 + 46 of 101  | 55 + 46 of 101   |
 | Math           | 9-12               | 25 + 95 of 145  | 25 + 95 of 145   |
@@ -27,8 +27,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5                | 8 + 26 of 59    | 8 + 26 of 59     |
 | Social studies | 6-8                | 5 + 17 of 33    | 5 + 17 of 33     |
 | Social studies | 9-12               | 11 + 23 of 47   | 11 + 23 of 47    |
+| Computing      | K-2                | 4 + 19 of 35    | 4 + 19 of 35     |
+| Computing      | 3-5                | 14 + 24 of 41   | 14 + 24 of 41    |
+| Computing      | 6-8                | 10 + 9 of 23    | 10 + 9 of 23     |
+| Computing      | 9-12               | 9 + 33 of 57    | 9 + 33 of 57     |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Montana itself.
+Not compared: Arts and Career and technical education. No course was compared with a test of Montana itself.
 
 ## Standards
 

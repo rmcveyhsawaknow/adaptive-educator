@@ -6,11 +6,11 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 13 + 64 of 78   | 13 + 64 of 78    |
+| Math           | K-2                | 0 + 13 of 78    | 0 + 13 of 78     |
 | Math           | 3-5                | 68 + 20 of 88   | 68 + 20 of 88    |
 | Math           | 6-8                | 74 + 58 of 132  | 74 + 58 of 132   |
 | Math           | 9-12               | 17 + 38 of 60   | 17 + 38 of 60    |
@@ -27,8 +27,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5                | 0 + 20 of 29    | 0 + 20 of 29     |
 | Social studies | 6-8                | 3 + 19 of 35    | 3 + 19 of 35     |
 | Social studies | 9-12               | 2 + 18 of 41    | 2 + 18 of 41     |
+| Computing      | K-2                | 2 + 3 of 6      | 2 + 3 of 6       |
+| Computing      | 3-5                | 0 + 4 of 6      | 0 + 4 of 6       |
+| Computing      | 6-8                | 3 + 5 of 10     | 3 + 5 of 10      |
+| Computing      | 9-12               | 3 + 7 of 11     | 3 + 7 of 11      |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Wyoming. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Wyoming. What they found stands in the result of each course.
 
 ## Standards
 

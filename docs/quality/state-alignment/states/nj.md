@@ -6,11 +6,11 @@ Department of education: [New Jersey Department of Education](https://www.nj.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 22 + 56 of 82   | 22 + 56 of 82    |
+| Math           | K-2    | 1 + 18 of 82    | 1 + 18 of 82     |
 | Math           | 3-5    | 84 + 31 of 124  | 84 + 31 of 124   |
 | Math           | 6-8    | 77 + 52 of 129  | 77 + 52 of 129   |
 | Math           | 9-12   | 52 + 108 of 193 | 52 + 108 of 193  |
@@ -26,8 +26,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5    | 10 + 52 of 100  | 10 + 52 of 100   |
 | Social studies | 6-8    | 0 + 60 of 109   | 0 + 60 of 109    |
 | Social studies | 9-12   | 2 + 190 of 266  | 2 + 190 of 266   |
+| Computing      | K-2    | 3 + 15 of 34    | 3 + 15 of 34     |
+| Computing      | 3-5    | 7 + 18 of 38    | 7 + 18 of 38     |
+| Computing      | 6-8    | 8 + 23 of 47    | 8 + 23 of 47     |
+| Computing      | 9-12   | 3 + 27 of 44    | 3 + 27 of 44     |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 26 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 26 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
 
 ## Standards
 

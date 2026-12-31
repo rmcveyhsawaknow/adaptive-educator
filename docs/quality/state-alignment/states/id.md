@@ -6,11 +6,11 @@ Department of education: [Idaho Department of Education](https://www.sde.idaho.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 20 + 70 of 112  | 20 + 70 of 112   |
+| Math           | K-2                | 1 + 23 of 112   | 1 + 23 of 112    |
 | Math           | 3-5                | 114 + 46 of 175 | 114 + 46 of 175  |
 | Math           | 6-8                | 74 + 55 of 153  | 74 + 55 of 153   |
 | Math           | 9-12               | 55 + 117 of 214 | 55 + 117 of 214  |
@@ -26,8 +26,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5                | 6 + 39 of 122   | 6 + 39 of 122    |
 | Social studies | 9-12               | 2 + 38 of 83    | 2 + 38 of 83     |
 | Social studies | More than one band | 5 + 35 of 159   | 5 + 35 of 159    |
+| Computing      | K-2                | 4 + 11 of 31    | 4 + 11 of 31     |
+| Computing      | 3-5                | 2 + 20 of 32    | 2 + 20 of 32     |
+| Computing      | 6-8                | 5 + 22 of 44    | 5 + 22 of 44     |
+| Computing      | 9-12               | 3 + 31 of 52    | 3 + 31 of 52     |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 22 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 22 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.
 
 ## Standards
 

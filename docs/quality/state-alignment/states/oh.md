@@ -6,12 +6,12 @@ Department of education: [Ohio Department of Education and Workforce](https://ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 20 + 58 of 79   | 20 + 58 of 79    |
-| Math           | 3-5                | 83 + 38 of 121  | 83 + 38 of 121   |
+| Math           | K-2                | 1 + 21 of 79    | 1 + 21 of 79     |
+| Math           | 3-5                | 83 + 37 of 121  | 83 + 37 of 121   |
 | Math           | 6-8                | 78 + 61 of 143  | 78 + 61 of 143   |
 | Math           | 9-12               | 63 + 136 of 234 | 63 + 136 of 234  |
 | English        | K-2                | 48 + 95 of 232  | 48 + 95 of 232   |
@@ -26,8 +26,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 6 + 22 of 43    | 6 + 22 of 43     |
 | Social studies | 3-5                | 3 + 34 of 58    | 3 + 34 of 58     |
 | Social studies | 6-8                | 5 + 37 of 63    | 5 + 37 of 63     |
+| Computing      | K-2                | 9 + 26 of 88    | 9 + 26 of 88     |
+| Computing      | 3-5                | 17 + 53 of 108  | 17 + 53 of 108   |
+| Computing      | 6-8                | 25 + 67 of 131  | 25 + 67 of 131   |
+| Computing      | 9-12               | 5 + 50 of 97    | 5 + 50 of 97     |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 13 of our courses with tests or program standards of Ohio. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 13 of our courses with tests or program standards of Ohio. What they found stands in the result of each course.
 
 ## Standards
 

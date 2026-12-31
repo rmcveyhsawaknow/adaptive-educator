@@ -6,11 +6,11 @@ Department of education: [Indiana Department of Education](https://www.in.gov/do
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 9 + 34 of 50    | 9 + 34 of 50     |
+| Math           | K-2    | 0 + 13 of 50    | 0 + 13 of 50     |
 | Math           | 3-5    | 31 + 41 of 72   | 31 + 41 of 72    |
 | Math           | 6-8    | 29 + 36 of 69   | 29 + 36 of 69    |
 | Math           | 9-12   | 33 + 181 of 331 | 33 + 181 of 331  |
@@ -26,8 +26,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5    | 7 + 60 of 141   | 7 + 60 of 141    |
 | Social studies | 6-8    | 10 + 65 of 175  | 10 + 65 of 175   |
 | Social studies | 9-12   | 21 + 128 of 676 | 21 + 128 of 676  |
+| Computing      | K-2    | 4 + 6 of 17     | 4 + 6 of 17      |
+| Computing      | 3-5    | 8 + 11 of 19    | 8 + 11 of 19     |
+| Computing      | 6-8    | 7 + 8 of 20     | 7 + 8 of 20      |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of Indiana. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of Indiana. What they found stands in the result of each course.
 
 ## Standards
 

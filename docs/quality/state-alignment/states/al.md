@@ -6,12 +6,12 @@ Department of education: [Alabama State Department of Education](https://www.ala
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today            | With all courses |
 | -------------- | ------ | ---------------- | ---------------- |
-| Math           | K-2    | 22 + 96 of 123   | 22 + 96 of 123   |
-| Math           | 3-5    | 92 + 46 of 139   | 92 + 46 of 139   |
+| Math           | K-2    | 1 + 29 of 123    | 1 + 29 of 123    |
+| Math           | 3-5    | 92 + 45 of 139   | 92 + 45 of 139   |
 | Math           | 6-8    | 130 + 175 of 314 | 130 + 175 of 314 |
 | Math           | 9-12   | 43 + 184 of 352  | 43 + 184 of 352  |
 | English        | K-2    | 29 + 221 of 356  | 29 + 221 of 356  |
@@ -26,8 +26,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5    | 0 + 38 of 129    | 0 + 38 of 129    |
 | Social studies | 6-8    | 1 + 72 of 202    | 1 + 72 of 202    |
 | Social studies | 9-12   | 6 + 147 of 611   | 6 + 147 of 611   |
+| Computing      | K-2    | 1 + 11 of 35     | 1 + 11 of 35     |
+| Computing      | 3-5    | 13 + 26 of 67    | 13 + 26 of 67    |
+| Computing      | 6-8    | 11 + 56 of 97    | 11 + 56 of 97    |
+| Computing      | 9-12   | 4 + 30 of 45     | 4 + 30 of 45     |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of Alabama. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of Alabama. What they found stands in the result of each course.
 
 ## Standards
 

@@ -6,11 +6,11 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 22 + 62 of 94   | 22 + 62 of 94    |
+| Math           | K-2    | 1 + 20 of 94    | 1 + 20 of 94     |
 | Math           | 3-5    | 81 + 41 of 125  | 81 + 41 of 125   |
 | Math           | 6-8    | 72 + 56 of 134  | 72 + 56 of 134   |
 | Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
@@ -26,8 +26,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5    | 56 + 174 of 258 | 56 + 174 of 258  |
 | Social studies | 6-8    | 11 + 112 of 205 | 11 + 112 of 205  |
 | Social studies | 9-12   | 12 + 147 of 301 | 12 + 147 of 301  |
+| Computing      | K-2    | 13 + 17 of 47   | 13 + 17 of 47    |
+| Computing      | 3-5    | 12 + 21 of 38   | 12 + 21 of 38    |
+| Computing      | 6-8    | 10 + 34 of 50   | 10 + 34 of 50    |
+| Computing      | 9-12   | 6 + 32 of 48    | 6 + 32 of 48     |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 4 of our courses with tests or program standards of Alaska. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 4 of our courses with tests or program standards of Alaska. What they found stands in the result of each course.
 
 ## Standards
 

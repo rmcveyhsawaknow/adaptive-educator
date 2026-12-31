@@ -6,11 +6,11 @@ Department of education: [Office of the State Superintendent of Education](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 22 + 57 of 101  | 22 + 57 of 101   |
+| Math           | K-2                | 1 + 19 of 101   | 1 + 19 of 101    |
 | Math           | 3-5                | 90 + 33 of 138  | 90 + 33 of 138   |
 | Math           | 6-8                | 77 + 49 of 150  | 77 + 49 of 150   |
 | Math           | 9-12               | 52 + 107 of 200 | 52 + 107 of 200  |

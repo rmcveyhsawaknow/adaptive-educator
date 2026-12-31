@@ -6,11 +6,11 @@ Department of education: [Massachusetts Department of Elementary and Secondary E
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today            | With all courses |
 | -------------- | ------ | ---------------- | ---------------- |
-| Math           | K-2    | 22 + 55 of 79    | 22 + 55 of 79    |
+| Math           | K-2    | 1 + 17 of 79     | 1 + 17 of 79     |
 | Math           | 3-5    | 84 + 31 of 115   | 84 + 31 of 115   |
 | Math           | 6-8    | 77 + 56 of 135   | 77 + 56 of 135   |
 | Math           | 9-12   | 171 + 383 of 672 | 171 + 383 of 672 |
@@ -26,8 +26,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5    | 12 + 151 of 234  | 12 + 151 of 234  |
 | Social studies | 6-8    | 3 + 63 of 176    | 3 + 63 of 176    |
 | Social studies | 9-12   | 12 + 171 of 398  | 12 + 171 of 398  |
+| Computing      | K-2    | 1 + 14 of 45     | 1 + 14 of 45     |
+| Computing      | 3-5    | 11 + 25 of 66    | 11 + 25 of 66    |
+| Computing      | 6-8    | 4 + 32 of 71     | 4 + 32 of 71     |
+| Computing      | 9-12   | 3 + 33 of 65     | 3 + 33 of 65     |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 116 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 116 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
 
 ## Standards
 

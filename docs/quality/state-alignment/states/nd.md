@@ -6,11 +6,11 @@ Department of education: [North Dakota Department of Public Instruction](https:/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today           | With all courses |
 | -------------- | ------------------ | --------------- | ---------------- |
-| Math           | K-2                | 11 + 58 of 80   | 11 + 58 of 80    |
+| Math           | K-2                | 1 + 17 of 80    | 1 + 17 of 80     |
 | Math           | 3-5                | 46 + 43 of 91   | 46 + 43 of 91    |
 | Math           | 6-8                | 36 + 39 of 79   | 36 + 39 of 79    |
 | Math           | 9-12               | 44 + 114 of 197 | 44 + 114 of 197  |
@@ -25,8 +25,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 1 + 3 of 19     | 1 + 3 of 19      |
 | Social studies | 3-5                | 1 + 15 of 33    | 1 + 15 of 33     |
 | Social studies | More than one band | 5 + 45 of 147   | 5 + 45 of 147    |
+| Computing      | K-2                | 9 + 25 of 79    | 9 + 25 of 79     |
+| Computing      | 3-5                | 14 + 37 of 79   | 14 + 37 of 79    |
+| Computing      | 6-8                | 9 + 45 of 82    | 9 + 45 of 82     |
+| Computing      | 9-12               | 2 + 21 of 50    | 2 + 21 of 50     |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of North Dakota itself.
+Not compared: Arts and Career and technical education. No course was compared with a test of North Dakota itself.
 
 ## Standards
 

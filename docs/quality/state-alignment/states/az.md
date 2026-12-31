@@ -6,11 +6,11 @@ Department of education: [Arizona Department of Education](https://www.azed.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 196 published courses. "With all courses" counts the 196 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 22 + 56 of 79   | 22 + 56 of 79    |
+| Math           | K-2    | 1 + 17 of 79    | 1 + 17 of 79     |
 | Math           | 3-5    | 88 + 34 of 122  | 88 + 34 of 122   |
 | Math           | 6-8    | 78 + 50 of 129  | 78 + 50 of 129   |
 | Math           | 9-12   | 62 + 148 of 282 | 62 + 148 of 282  |
