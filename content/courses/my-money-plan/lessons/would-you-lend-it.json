@@ -1,0 +1,228 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "would-you-lend-it",
+  "title": "Would you lend it?",
+  "summary": "Decide whom to lend to, and write a fair deal.",
+  "skills": ["social-studies.economics.lend-and-borrow"],
+  "modalities": ["read", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two friends, one game",
+      "body": "Ty and Al both want Mo’s game. Ty brought back the last one on time. Al still has three of Mo’s things. Whom would you lend it to?"
+    },
+    {
+      "id": "trust",
+      "type": "text",
+      "title": "How do you know?",
+      "body": "Mo looks at two things. *What did they do before?* Ty kept his word. *What do they owe now?* Al owes three things.\n\nBanks ask the same two things. A person who paid back on time gets a loan more easily. A person with a lot of **debt** does not. Debt is what you owe.",
+      "sources": ["credit-guide"]
+    },
+    {
+      "id": "deal",
+      "type": "image",
+      "title": "Write it down",
+      "image": {
+        "src": "media/deal.svg",
+        "alt": "A deal on paper. Mo lends Ty the game Moon Race until Sunday, 5 p.m. No food near it. If it breaks, Ty pays half. If it is late, no loan for a month."
+      },
+      "body": "A written **agreement** helps both. All know what, until when, and what happens if it goes wrong. Both write their names under it. Then nobody has to fight."
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "Is it fair?",
+      "body": "The part “if it goes wrong” must fit. “You pay half” is fair. “You must give me your bike” is not. And you may always say: “No, sorry. This is too dear to me.”"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What is missing?",
+      "problem": "“Lee lends Pam a ball. Pam gives it back.” Is this enough?",
+      "work": ["Until when? It does not say.", "What if it gets lost? It does not say."],
+      "answer": "Add: “by Friday”, and “If it is lost, Pam buys one like it.”"
+    },
+    {
+      "id": "try-trust",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "whom-lend",
+        "type": "choice",
+        "skills": ["social-studies.economics.lend-and-borrow"],
+        "prompt": "You have \\$10 to lend. Who will most likely pay it back?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rae, who owes money to four friends",
+            "feedback": "She has a lot of debt."
+          },
+          {
+            "id": "b",
+            "text": "Sid, who always paid you back"
+          },
+          {
+            "id": "c",
+            "text": "Tom, who “forgot” it two times",
+            "feedback": "He may forget it again."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did they do before?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Banks do the same: they look at the past.",
+        "difficulty": -0.6,
+        "sources": ["credit-guide"]
+      },
+      "others": [
+        {
+          "id": "debt-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.lend-and-borrow"],
+          "prompt": "You borrowed \\$6 from Eve. What is your *debt*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the \\$6 that you owe"
+            },
+            {
+              "id": "b",
+              "text": "the \\$6 that Eve owes you",
+              "feedback": "*You* owe it."
+            },
+            {
+              "id": "c",
+              "text": "the thing that you bought",
+              "feedback": "This is yours."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What must you give back?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Debt is what you owe.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "bank-says-no",
+          "type": "choice",
+          "skills": ["social-studies.economics.lend-and-borrow"],
+          "prompt": "Ann earns the same as Bo. Both always paid on time. Ann owes \\$9,000, and Bo owes nothing. Who gets a new loan more easily?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ann, because she has more practice",
+              "feedback": "She must pay back a lot already."
+            },
+            {
+              "id": "b",
+              "text": "Both the same, because they earn the same",
+              "feedback": "Look at what they owe."
+            },
+            {
+              "id": "c",
+              "text": "Bo"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Whose money is already promised to others?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Too much debt makes a new loan a risk.",
+          "difficulty": -0.1,
+          "sources": ["credit-guide"]
+        }
+      ]
+    },
+    {
+      "id": "try-deal",
+      "type": "check",
+      "title": "Find the part",
+      "item": {
+        "id": "deal-parts",
+        "type": "match",
+        "skills": ["social-studies.economics.lend-and-borrow"],
+        "prompt": "Match each line with its part of the deal.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“Back on Monday.”",
+            "right": "until when"
+          },
+          {
+            "id": "b",
+            "left": "“Keep it dry.”",
+            "right": "take care"
+          },
+          {
+            "id": "c",
+            "left": "“If it is lost, you buy a new one.”",
+            "right": "if it goes wrong"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Time, care or trouble?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A good deal has all of these parts.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-fair",
+      "type": "check",
+      "title": "Fair or not?",
+      "item": {
+        "id": "fair-deal",
+        "type": "choice",
+        "skills": ["social-studies.economics.lend-and-borrow"],
+        "prompt": "Ida lends Uma a \\$4 book. What is a *fair* rule if Uma loses it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Uma does all of Ida’s homework for a year.",
+            "feedback": "This is far too much."
+          },
+          {
+            "id": "b",
+            "text": "Uma buys the same book."
+          },
+          {
+            "id": "c",
+            "text": "Nothing happens, and Ida is sad.",
+            "feedback": "Then Ida pays for it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did Ida lose?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A fair rule makes good what was lost. Not more, and not less.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What can go wrong?” Phones fall. Bikes get stolen. It rains on parades."
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   "summary": "Put together facts from several sources about chosen traits, and weigh gains against risks.",
   "skills": ["science.life.chosen-traits"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -197,6 +197,47 @@
           "difficulty": 1.8
         }
       ]
+    },
+    {
+      "id": "try-together",
+      "type": "check",
+      "title": "Put two together",
+      "item": {
+        "id": "salmon-both",
+        "type": "choice",
+        "skills": ["science.life.chosen-traits"],
+        "prompt": "(The sources are made up.) Source 1, a fish farm office, weighed 900 salmon: those with a new gene are full-grown in half the time. Source 2, a river institute, watched tanks: such salmon ate much more, and took food from wild ones. What can you conclude from *both*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The new salmon is good for farms and for rivers, as it grows so fast",
+            "feedback": "This uses source 1 only. What happened in the tanks?"
+          },
+          {
+            "id": "b",
+            "text": "Farms gain time, but it matters that no such salmon gets into a river"
+          },
+          {
+            "id": "c",
+            "text": "One of them must be wrong, as they do not agree about the salmon",
+            "feedback": "They looked at two different things."
+          },
+          {
+            "id": "d",
+            "text": "Nobody should farm salmon, because source 2 has watched them longer",
+            "feedback": "Neither source says how long it watched."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does each one add that the other does not tell?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Source 1 shows a gain for farms. Source 2 shows a risk if the fish get out. Only together do they tell what to watch for.",
+        "difficulty": 1.45
+      }
     },
     {
       "id": "try-weigh",

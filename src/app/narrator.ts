@@ -151,6 +151,8 @@ export class Narrator {
     }
     start.addEventListener('click', () => (this.#playing ? this.stop() : this.play(narration(), onHeard)))
     this.#onChange.add(show)
+    // It may be drawn again while something is playing.
+    show(this.#playing)
     const stop = () => {
       if (this.#playing) this.stop()
     }

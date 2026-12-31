@@ -5,7 +5,7 @@
   "summary": "Read a correlation coefficient, and say what it does not tell you.",
   "skills": ["math.data.fit-lines"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -79,6 +79,37 @@
         "For 8 pairs, type =CORREL(A1:A8,B1:B8) into an empty cell."
       ],
       "answer": "For the eight apartments of the first lesson, you get about 0.998. Try it: (20, 470), (30, 590), (40, 640), (50, 760), (60, 830), (70, 950), (80, 1010), (90, 1110)."
+    },
+    {
+      "id": "try-compute",
+      "type": "check",
+      "title": "Work out r yourself",
+      "item": {
+        "id": "compute-r",
+        "type": "numeric",
+        "skills": ["math.data.fit-lines"],
+        "prompt": "Five plants, with their age in weeks and their height in centimeters: (1, 12), (2, 15), (3, 14), (4, 19), (5, 20). Work out r with a spreadsheet or a calculator. Round to two decimal places.",
+        "answer": 0.93,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "That is the slope of the best-fit line. For r, use CORREL."
+          },
+          {
+            "answer": 0.87,
+            "feedback": "That is r². Many calculators show both. Take the one named r."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Type 1 to 5 into column A, and 12, 15, 14, 19, 20 into column B. Then type =CORREL(A1:A5,B1:B5).",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "r is about 0.93. The dots rise, and they lie close to a line.",
+        "difficulty": 1.8,
+        "tolerance": 0.006
+      }
     },
     {
       "id": "compare",

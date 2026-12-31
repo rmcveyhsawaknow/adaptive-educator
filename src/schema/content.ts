@@ -72,7 +72,10 @@ export const modalitySchema = z.enum(['read', 'watch', 'listen', 'interact', 'ha
 /** The own standards of one state, such as "state.tx.math". */
 const stateFramework = z
   .string()
-  .regex(/^state\.[a-z]{2}\.(math|ela|science|social-studies|computing|personal-finance)$/, 'Write it like "state.tx.math"')
+  .regex(
+    /^state\.[a-z]{2}\.(math|ela|science|social-studies|computing|personal-finance)$/,
+    'Write it like "state.tx.math"',
+  )
 
 export const standardSchema = z.strictObject({
   framework: z
@@ -183,6 +186,12 @@ const materialSchema = z.strictObject({
     .describe(
       'What each piece measures, such as its length. docs/environments/ says which values each kind has',
     ),
+  names: z
+    .record(id, label)
+    .optional()
+    .describe(
+      'What the settings of a simulation board are called, such as "deer that die on the road". Only for the equipment "simulation-board", see docs/environments/labs.md',
+    ),
   only: z
     .boolean()
     .optional()
@@ -241,7 +250,7 @@ const procedureStepSchema = z.strictObject({
     .min(1)
     .optional()
     .describe(
-      'What must be true of other things for the step to count, such as a breaker that is on. For use, mark, measure and inspect',
+      'What must be true of other things for the step to count, such as a breaker that is on. For use, mark, measure and inspect, and for several results of one simulation',
     ),
   hint: markdown.optional(),
   feedback: markdown.optional().describe('Shown when the check fails. Explain, do not only say wrong'),

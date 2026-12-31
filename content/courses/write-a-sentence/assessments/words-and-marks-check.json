@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "words-and-marks-check",
-  "minutes": 18,
+  "minutes": 21,
   "title": "Words, marks and sentences",
-  "summary": "Seventeen questions. In one of them, you build two sentences in the press.",
+  "summary": "Nineteen questions. In two of them, you build sentences in the press.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -210,6 +210,128 @@
               },
               "feedback": "“Is the key here?” “Is” goes to the front, and a question mark ends it.",
               "until": ["the", "smallthe", "key", "is", "bigis", "here", "period", "question"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-join-and-tell",
+      "type": "task",
+      "skills": ["ela.writing.sentences"],
+      "prompt": "Now build two more sentences.",
+      "explanation": "“But” joins two sentences when there is a surprise. A sentence that says what to do starts with the verb.",
+      "difficulty": -2.1,
+      "points": 1,
+      "goal": "In the press, make one long sentence from two short ones: it rains, and still the birds sing. Join them with the word for a surprise, and end with a period. Look closely at the press. Then clear the press and tell someone what to do with the window. End with a period. Look closely at the press again.",
+      "materials": [
+        {
+          "id": "rack",
+          "name": "Press",
+          "equipment": "row",
+          "values": {
+            "press": 1
+          }
+        },
+        {
+          "id": "birds",
+          "name": "Block “the birds sing”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "but",
+          "name": "Block “but”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "pane",
+          "name": "Block “the window”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "because",
+          "name": "Block “because”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "rain",
+          "name": "Block “It rains,”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "close",
+          "name": "Block “Close”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "question",
+          "name": "Block “?”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "period",
+          "name": "Block “.”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-build",
+          "title": "Build",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-join",
+              "instruction": "Join the two parts with the word for a surprise. The part with the comma comes first. End with a period. Then look closely at the press.",
+              "action": "inspect",
+              "target": "rack",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "rain-but-birds-period"
+              },
+              "hint": "Which little word shows a surprise?",
+              "feedback": "“It rains, but the birds sing.”"
+            },
+            {
+              "id": "t-do",
+              "instruction": "Clear the press. Tell someone what to do with the window. End with a period. Then look closely at the press.",
+              "action": "inspect",
+              "target": "rack",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "close-pane-period"
+              },
+              "hint": "Start with what to do.",
+              "feedback": "“Close the window.”",
+              "until": ["birds", "but", "pane", "because", "rain", "close", "question", "period"],
               "stays": true
             }
           ]
@@ -577,6 +699,41 @@
       ],
       "explanation": "The dictionary says: the home of a wild animal.",
       "difficulty": -1.6
+    },
+    {
+      "id": "b-screen-elephant",
+      "type": "choice",
+      "skills": ["ela.vocabulary.context-clues"],
+      "prompt": "“The elephant took the apple with its trunk.” You type “trunk”. Look at the screen. Which meaning fits?",
+      "image": {
+        "src": "media/b-screen-trunk.svg",
+        "alt": "A dictionary on a screen. The word trunk is in the box. 1: the thick part of a tree. 2: the long nose of an elephant. 3: a big box for things."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "meaning 1",
+          "feedback": "That is a part of a tree."
+        },
+        {
+          "id": "b",
+          "text": "meaning 3",
+          "feedback": "Can an elephant take an apple with a box?"
+        },
+        {
+          "id": "c",
+          "text": "meaning 2"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did the elephant use?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An elephant takes things with its long nose: meaning 2.",
+      "difficulty": -2.1
     },
     {
       "id": "b-feature-word",

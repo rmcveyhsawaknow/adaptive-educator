@@ -5,7 +5,7 @@
   "summary": "Decide if two events are independent.",
   "skills": ["math.data.events"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 12,
   "place": {
     "bay": "desk"
   },
@@ -72,6 +72,42 @@
       "problem": "A bus is late on 15% of all days, but on 30% of the days with rain. Independent?",
       "work": ["Compare P(late | rain) with P(late)."],
       "answer": "No. 30% is not 15%. Rain and being late are linked. This does not prove yet **why**."
+    },
+    {
+      "id": "try-everyday",
+      "type": "check",
+      "title": "In everyday life",
+      "item": {
+        "id": "explain-link",
+        "type": "choice",
+        "skills": ["math.data.events"],
+        "prompt": "12% of all visitors of a doctor have a certain illness. Of those whose test is positive, 60% have it. Which sentence explains this best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The two are independent, because a test can’t make you ill.",
+            "feedback": "Independent means that knowing one does not change the chance of the other. Here it changes a lot."
+          },
+          {
+            "id": "b",
+            "text": "The two depend on each other, so everyone with a positive test is ill.",
+            "feedback": "It is 60%, not 100%."
+          },
+          {
+            "id": "c",
+            "text": "The two depend on each other: a positive test makes the illness more likely."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare the chance before and after you know the result.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before, the chance is 12%. When you know that the test is positive, it is 60%. The chance changes, so the two are not independent.",
+        "difficulty": 1.8
+      }
     },
     {
       "id": "real",
@@ -192,8 +228,8 @@
     {
       "id": "next",
       "type": "text",
-      "title": "Next, the lab",
-      "body": "In the lab, you measure a candle, fit a line, and test two kinds of wicks."
+      "title": "What comes next",
+      "body": "Next, you learn to count groups and orders without a list, and turn the counts into chances."
     }
   ]
 }

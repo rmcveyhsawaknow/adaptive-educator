@@ -210,6 +210,29 @@ test('the step stands over the 3D view, and says what just happened', async ({ p
   await expect(words).toBeHidden()
 })
 
+for (const view of ['3D', 'flat'])
+  test(`the goal can be opened again during the steps with the keyboard, in ${view} view`, async ({
+    page,
+  }) => {
+    if (view === 'flat') await disableWebGL(page)
+    await page.route(/fraction-strips[^/]*\.json/, (route) =>
+      route.fulfill({ json: { ...sample, goal: 'Sort the weights.\n\nTest 3 weighs **140 g**.' } }),
+    )
+    await start(page)
+    const goal = page.locator('.lab').getByText('Test 3 weighs 140 g.')
+    const opener = page.locator('.lab summary', { hasText: 'Your goal' })
+    await expect(goal).toBeHidden()
+    await opener.press('Enter')
+    await expect(goal).toBeVisible()
+    // Help that arrives leaves the learner where they are.
+    await expect(opener).toBeFocused()
+    await act(page, 'inspect:whole')
+    await expect(title(page)).toHaveText('Look at a one-fourth strip.')
+    await expect(goal).toBeVisible()
+    await opener.press('Enter')
+    await expect(goal).toBeHidden()
+  })
+
 test('the background can be hidden with the keyboard, and stays hidden', async ({ page }) => {
   await withLearner(page)
   await start(page)

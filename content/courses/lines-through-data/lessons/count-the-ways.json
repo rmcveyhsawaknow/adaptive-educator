@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "count-the-ways",
+  "title": "Count without a list",
+  "summary": "You count orders and groups, and use both to find chances.",
+  "skills": ["math.data.events"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-product",
+        "type": "numeric",
+        "skills": ["math.data.events"],
+        "prompt": "Two lamps work independently. Each one is broken with a chance of 20%. What is the chance that **both** are broken, in percent?",
+        "answer": 4,
+        "mistakes": [
+          {
+            "answer": 40,
+            "feedback": "For “and”, multiply. Do not add."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Multiply the two chances.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.2 × 0.2 = 0.04, or 4%.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who gets the three seats?",
+      "body": "Ten friends want to go to a show. There are only three tickets. Drawing lots seems fair. How many different groups of three could go? A list would take you all evening."
+    },
+    {
+      "id": "orders",
+      "type": "example",
+      "title": "When the order counts",
+      "problem": "Three of the ten win first, second and third prize. How many ways are there?",
+      "work": [
+        "For first prize, there are 10 friends.",
+        "For each of them, 9 are left for second prize. Then 8 are left for third prize.",
+        "10 × 9 × 8 = 720."
+      ],
+      "answer": "720 ways. A choice in which the order counts is a **permutation**."
+    },
+    {
+      "id": "groups",
+      "type": "example",
+      "title": "When it does not",
+      "problem": "Now three of the ten only get a ticket each. How many groups are there?",
+      "work": [
+        "Count 10 × 9 × 8 = 720 as before. But Ana, Ben, Cam and Cam, Ana, Ben are the same group now.",
+        "Three people can stand in 3 × 2 × 1 = 6 orders. So each group was counted 6 times.",
+        "720 ÷ 6 = 120."
+      ],
+      "answer": "120 groups. A choice in which the order does not count is a **combination**. The product 3 × 2 × 1 is written 3!, “three factorial”."
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "Order or group?",
+      "item": {
+        "id": "choose-groups",
+        "type": "numeric",
+        "skills": ["math.data.events"],
+        "prompt": "A team has 8 players. The coach picks 3 of them to carry the bags. How many groups are possible?",
+        "answer": 56,
+        "mistakes": [
+          {
+            "answer": 336,
+            "feedback": "You counted each group in 6 orders. Does the order count here?"
+          },
+          {
+            "answer": 24,
+            "feedback": "That is 8 × 3. How many are left for the second place?"
+          },
+          {
+            "answer": 112,
+            "feedback": "Three people have 3 × 2 × 1 = 6 orders, not 3."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Start with 8 × 7 × 6. How often did you count each group?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 × 7 × 6 = 336, and 336 ÷ 6 = 56. The order does not count.",
+        "difficulty": 1.8
+      },
+      "others": [
+        {
+          "id": "choose-order",
+          "type": "numeric",
+          "skills": ["math.data.events"],
+          "prompt": "A club has 6 members. It picks one to lead and another one to write. How many ways are there?",
+          "answer": 30,
+          "mistakes": [
+            {
+              "answer": 36,
+              "feedback": "The same person can’t do both."
+            },
+            {
+              "answer": 15,
+              "feedback": "The two jobs are different, so the order counts."
+            }
+          ],
+          "hints": [
+            {
+              "text": "How many can lead? How many are left to write?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 × 5 = 30.",
+          "difficulty": 1.3
+        },
+        {
+          "id": "choose-which",
+          "type": "choice",
+          "skills": ["math.data.events"],
+          "prompt": "Which question has the answer $\\frac{12 \\cdot 11}{2 \\cdot 1}$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How many games are there when each of 12 teams plays each other team once?"
+            },
+            {
+              "id": "b",
+              "text": "How many ways are there to give a gold and a silver medal to 12 runners?",
+              "feedback": "Gold and silver are different. So do not divide by 2."
+            },
+            {
+              "id": "c",
+              "text": "How many codes with two of 12 letters are there, when a letter may come twice?",
+              "feedback": "Then it is 12 × 12."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Dividing by 2 means that the order does not count.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A game of A against B is the same as a game of B against A. So each pair is counted once.",
+          "difficulty": 2.3
+        }
+      ]
+    },
+    {
+      "id": "chance",
+      "type": "example",
+      "title": "Now the chance",
+      "problem": "Four of the ten friends are from your class. Three tickets are drawn by lot. What is the chance that all three go to your class?",
+      "work": [
+        "All groups are equally likely. There are 120.",
+        "Groups from your class only: 4 × 3 × 2 = 24, and 24 ÷ 6 = 4.",
+        "4 of 120."
+      ],
+      "answer": "$\\frac{4}{120} = \\frac{1}{30}$, or about 3.3%. It is the number of groups that fit, divided by the number of all groups."
+    },
+    {
+      "id": "try-chance",
+      "type": "check",
+      "title": "A chance from two counts",
+      "item": {
+        "id": "chance-groups",
+        "type": "numeric",
+        "skills": ["math.data.events"],
+        "prompt": "A box holds 7 batteries, and 3 of them are empty. You take 2 without looking. What is the chance that **both** are empty, in percent? Round to a whole percent.",
+        "answer": 14,
+        "mistakes": [
+          {
+            "answer": 18,
+            "feedback": "That is $\\frac{3}{7} \\cdot \\frac{3}{7}$. After the first one, only 2 empty ones are left."
+          },
+          {
+            "answer": 43,
+            "feedback": "That is the chance for the first one alone."
+          },
+          {
+            "answer": 29,
+            "feedback": "Count the pairs of empty ones: 3 × 2 ÷ 2."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many pairs are there in all? How many pairs of empty ones?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All pairs: 7 × 6 ÷ 2 = 21. Empty pairs: 3 × 2 ÷ 2 = 3. $\\frac{3}{21}$ is about 14%.",
+        "difficulty": 1.8,
+        "unit": "%",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A lock has three wheels with the numbers 0 to 9. People call it a “combination lock”. Is that the right word in math?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Does 1-2-3 open the lock if the code is 3-2-1?", "May a number come twice?"],
+      "answer": "No. The order counts, so it is not a combination. A number may also come twice, so there are 10 × 10 × 10 = 1,000 codes."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you measure a candle, fit a line, and test two kinds of wicks."
+    }
+  ]
+}

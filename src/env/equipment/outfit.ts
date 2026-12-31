@@ -14,12 +14,14 @@ import {
 
 /** What a lab says about one of its materials, such as its length. */
 export type Values = NonNullable<Thing['values']>
+/** What a lab calls the settings of a simulation. */
+export type Names = NonNullable<Thing['names']>
 
 /** One kind of tool, machine or safety gear. Where it names other equipment, it uses equipment ids. */
 export interface Equipment extends Pick<Thing, 'name' | 'movable' | 'wearable'> {
   /** It can depend on the `values` a lab gives, such as the number of sides of a shape. */
-  about: string | ((values?: Values) => string)
-  controls?: Thing['controls'] | ((values?: Values) => Control[])
+  about: string | ((values?: Values, names?: Names) => string)
+  controls?: Thing['controls'] | ((values?: Values, names?: Names) => Control[])
   /** In a label, {thing} and {tool} stand for the names, which a lab can change. */
   accepts?: Thing['accepts']
   holds?: Thing['holds']
@@ -71,14 +73,14 @@ export function outfit(plan: OutfitPlan): World {
   const materials = plan.materials ?? []
   const taken = new Set(materials.map(({ id }) => id))
   /** Each piece is a thing of its own. The first keeps the id of the material. */
-  const open = materials.flatMap(({ id, name, equipment, quantity = 1, values }) =>
+  const open = materials.flatMap(({ id, name, equipment, quantity = 1, values, names }) =>
     Array.from({ length: quantity }, (_, i) => {
       const called = pieceName(name, equipment, quantity > 1 ? i + 1 : undefined, Boolean(values?.block))
-      if (i === 0) return { id, equipment, label: name, material: id, values, name: called }
+      if (i === 0) return { id, equipment, label: name, material: id, values, names, name: called }
       let own = `${id}-${i + 1}`
       while (taken.has(own)) own = `${own}-more`
       taken.add(own)
-      return { id: own, equipment, label: name, material: id, values, name: called }
+      return { id: own, equipment, label: name, material: id, values, names, name: called }
     }),
   )
 
@@ -90,6 +92,7 @@ export function outfit(plan: OutfitPlan): World {
     label?: string
     material?: string
     values?: Record<string, number>
+    names?: Record<string, string>
   }[] = []
   for (const [station, kinds] of Object.entries(fixed)) {
     for (const equipment of kinds) {
@@ -126,7 +129,7 @@ export function outfit(plan: OutfitPlan): World {
     name ? midSentence(name) : catalog[equipment].name
   const allOf = (equipment: string) => items.filter((item) => item.equipment === equipment)
   const things = items.map((item): Thing => {
-    const { id, equipment, station, material, label, values } = item
+    const { id, equipment, station, material, label, values, names } = item
     const name = nameOf(item)
     const kind = Object.hasOwn(catalog, equipment) ? catalog[equipment] : null
     if (!kind) {
@@ -148,12 +151,13 @@ export function outfit(plan: OutfitPlan): World {
       material,
       label,
       values,
+      names,
       station,
       name,
-      about: typeof kind.about === 'function' ? kind.about(values) : kind.about,
+      about: typeof kind.about === 'function' ? kind.about(values, names) : kind.about,
       movable: kind.movable,
       wearable: kind.wearable,
-      controls: typeof kind.controls === 'function' ? kind.controls(values) : kind.controls,
+      controls: typeof kind.controls === 'function' ? kind.controls(values, names) : kind.controls,
       accepts: kind.accepts?.flatMap(({ with: needed, action, label, undoes }) =>
         allOf(needed).map((tool) => ({
           with: tool.id,

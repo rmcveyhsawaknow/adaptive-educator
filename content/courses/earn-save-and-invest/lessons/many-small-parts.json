@@ -1,0 +1,225 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "many-small-parts",
+  "title": "Many small parts",
+  "summary": "Spread the risk with funds, and order investments by risk.",
+  "skills": ["social-studies.economics.first-investments"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The umbrella and the ice",
+      "body": "Ola owns an ice cream stand. In rainy weeks, she earns nothing. Her friend sells umbrellas. In dry weeks, he earns nothing. What could the two do together?"
+    },
+    {
+      "id": "spread",
+      "type": "text",
+      "title": "Not all in one place",
+      "body": "They share! Now some money comes in each week. To spread your money like this is called **diversification**.\n\n- *Within one kind*: stocks of 100 firms, and not one\n- *Among kinds*: stocks, bonds and savings\n\nIt does not stop all losses. In a bad year, most stocks fall. But one broke firm does not ruin you.",
+      "sources": ["smart"]
+    },
+    {
+      "id": "fund",
+      "type": "text",
+      "title": "A basket for \\$50",
+      "body": "Who can buy 500 stocks? A **mutual fund** can. Many people put money in, and the fund buys many stocks or bonds. You own a small part of all. An *ETF* is much the same, but you buy and sell it like a stock.\n\nGood: you spread your risk with little money. Bad: you pay a yearly cost, you can’t choose the firms, and you will never have only the best one.",
+      "sources": ["fund", "smart"]
+    },
+    {
+      "id": "order",
+      "type": "image",
+      "title": "More risk, wider swings",
+      "image": {
+        "src": "media/risk.svg",
+        "alt": "Good and bad year in percent. Savings: plus 2, plus 1. Government bonds: plus 6, minus 5. Fund: plus 25, minus 35. One stock: plus 90, minus 100."
+      },
+      "body": "Look at the gap between a good and a bad year. A person who can’t sleep after a loss should stay near the top of the table. (The numbers are made up.)"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "One firm goes broke",
+      "problem": "Ann has \\$1,000 in one stock. Bea has \\$1,000 in a fund with 100 stocks, the same sum in each. One firm goes broke. Both had it.",
+      "work": ["Ann loses \\$1,000.", "Bea has \\$10 in each firm.", "Bea loses \\$10."],
+      "answer": "The same bad news costs Ann all, and Bea 1%."
+    },
+    {
+      "id": "try-broke",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "fund-loss",
+        "type": "numeric",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "A fund has the same sum in each of 50 stocks. You own \\$2,000 of the fund. One firm goes broke. How many dollars do you lose?",
+        "answer": 40,
+        "mistakes": [
+          {
+            "answer": 2000,
+            "feedback": "You own 50 firms, and not one."
+          },
+          {
+            "answer": 50,
+            "feedback": "This is the number of firms."
+          }
+        ],
+        "hints": [
+          {
+            "text": "2,000 ÷ 50.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,000 ÷ 50 = 40.",
+        "difficulty": 1.35,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "fund-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.first-investments"],
+          "prompt": "What is a mutual fund?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a basket of many investments"
+            },
+            {
+              "id": "b",
+              "text": "a loan from a bank",
+              "feedback": "You put money in, and take no loan."
+            },
+            {
+              "id": "c",
+              "text": "a stock of one big firm",
+              "feedback": "It holds many."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many firms are in it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many people share one large basket.",
+          "difficulty": 0.9,
+          "sources": ["fund"]
+        },
+        {
+          "id": "spread-more",
+          "type": "choice",
+          "skills": ["social-studies.economics.first-investments"],
+          "prompt": "Which mix is spread the most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a stock fund, a bond fund and savings"
+            },
+            {
+              "id": "b",
+              "text": "twelve stocks of twelve banks",
+              "feedback": "If banks have a bad year, all fall."
+            },
+            {
+              "id": "c",
+              "text": "one house that is rented out",
+              "feedback": "It is one thing in one place."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look for different *kinds*.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Spread within one kind *and* among kinds.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Put them in order",
+      "item": {
+        "id": "risk-order",
+        "type": "order",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "Put these in order from the lowest risk to the highest.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "savings account at an insured bank"
+          },
+          {
+            "id": "b",
+            "text": "bond of the US government"
+          },
+          {
+            "id": "c",
+            "text": "fund with 500 stocks"
+          },
+          {
+            "id": "d",
+            "text": "stock of one new firm"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where is the gap between good and bad years small?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The order of the *possible* gain is the same. Nobody pays you more for no risk.",
+        "difficulty": 1.35,
+        "sources": ["smart"]
+      }
+    },
+    {
+      "id": "try-calm",
+      "type": "check",
+      "title": "Who sleeps well?",
+      "item": {
+        "id": "calm-person",
+        "type": "choice",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "Mr. Bell gets a stomach ache when he loses \\$20. What fits him best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one stock of a new firm",
+            "feedback": "It can lose all."
+          },
+          {
+            "id": "b",
+            "text": "a CD at an insured bank"
+          },
+          {
+            "id": "c",
+            "text": "a fund of small firms",
+            "feedback": "It swings a lot."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one does not go down?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He will gain less, and sleep. Both are fine, if he knows the price of it.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The best friend is time”. Is it too late at 40?"
+    }
+  ]
+}

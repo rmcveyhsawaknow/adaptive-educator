@@ -47,7 +47,7 @@ const totals: Record<string, number> = {
   c3: 283,
   csta: 148,
   'csta-2017': 120,
-  'npfe-2021': 134,
+  'npfe-2021': 135,
   abet: 7,
   ncas: 136,
   cip: 20,

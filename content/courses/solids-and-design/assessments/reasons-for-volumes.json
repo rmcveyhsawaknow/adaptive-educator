@@ -1,0 +1,197 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "reasons-for-volumes",
+  "minutes": 13,
+  "title": "Say why it is so",
+  "summary": "Eight questions about the reasons behind the formulas for circles and solids.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-circumference",
+      "type": "choice",
+      "skills": ["math.geometry.why-volumes"],
+      "prompt": "Why is the way around divided by the width the same number for all circles?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All circles are similar, so both lengths grow with the same factor."
+        },
+        {
+          "id": "b",
+          "text": "Every circle has the same way around, and its length is the number π.",
+          "feedback": "A large circle has a longer one."
+        },
+        {
+          "id": "c",
+          "text": "The width is always π.",
+          "feedback": "The width can be any length."
+        }
+      ],
+      "answer": "a",
+      "explanation": "A dilation carries any circle onto any other. It multiplies the way around and the width by the same factor.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-third",
+      "type": "order",
+      "skills": ["math.geometry.why-volumes"],
+      "prompt": "Put the steps in order. They show that a pyramid with a **round** base, a cone, has one third of base times height.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Three equal pyramids fill a cube. So each one has one third of base times height."
+        },
+        {
+          "id": "b",
+          "text": "Stretch one of them, so that it has the same base area and the same height as the cone."
+        },
+        {
+          "id": "c",
+          "text": "At each height, the cuts through the pyramid and the cone have the same area."
+        },
+        {
+          "id": "d",
+          "text": "By Cavalieri, both have the same volume. So the cone has one third of base times height, too."
+        }
+      ],
+      "explanation": "The cube shows the one third. Then the stretched pyramid is compared with the cone, cut by cut.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-cube-parts",
+      "type": "choice",
+      "skills": ["math.geometry.why-volumes"],
+      "prompt": "A cube with the edge 6 comes apart into three equal pyramids. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each pyramid has the volume 108.",
+          "feedback": "That is one half of the cube."
+        },
+        {
+          "id": "b",
+          "text": "Each pyramid is one third as high as the cube.",
+          "feedback": "Each pyramid is as high as the cube."
+        },
+        {
+          "id": "c",
+          "text": "Each pyramid has the volume 72, one third of base times height."
+        }
+      ],
+      "answer": "c",
+      "explanation": "The cube has the volume 216. 216 ÷ 3 = 72, and base times height is 36 · 6 = 216.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-pyramid",
+      "type": "numeric",
+      "skills": ["math.geometry.why-volumes"],
+      "prompt": "A pyramid has a square base with the edge 5. It is 12 high. What is its volume?",
+      "answer": 100,
+      "mistakes": [
+        {
+          "answer": 300,
+          "feedback": "That is a box. Take one third."
+        },
+        {
+          "answer": 20,
+          "feedback": "The base has the area 25, not 5."
+        }
+      ],
+      "explanation": "$\\frac{1}{3} \\cdot 25 \\cdot 12 = 100$.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-roof",
+      "type": "numeric",
+      "skills": ["math.geometry.why-volumes"],
+      "prompt": "A tent has the shape of a pyramid. Its base is a rectangle, 4 m by 3 m, and it holds 10 cubic meters. How many meters high is it?",
+      "answer": 2.5,
+      "mistakes": [
+        {
+          "answer": 0.83,
+          "feedback": "That would be a box. A pyramid with the same volume is higher."
+        },
+        {
+          "answer": 7.5,
+          "feedback": "Work backward: 10 = $\\frac{1}{3}$ · 12 · height."
+        }
+      ],
+      "explanation": "$10 = \\frac{1}{3} \\cdot 12 \\cdot h = 4h$. So h = 2.5.",
+      "difficulty": 2.0,
+      "unit": "m"
+    },
+    {
+      "id": "t-ball-reason",
+      "type": "choice",
+      "skills": ["math.geometry.why-volumes"],
+      "prompt": "Half of a ball is compared with a cylinder from which a cone was cut out. Why do they have the same volume?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They have the same height, and they stand on equally large bases.",
+          "feedback": "This is not enough. A cone and a cylinder can have that, too, and their volumes differ."
+        },
+        {
+          "id": "b",
+          "text": "At each height, level cuts through both have the same area."
+        },
+        {
+          "id": "c",
+          "text": "They have the same shape.",
+          "feedback": "One is round on the outside, the other one has a hole."
+        }
+      ],
+      "answer": "b",
+      "explanation": "At the height h, both cuts have the area $\\pi(r^2 - h^2)$. By Cavalieri, the volumes are equal.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-ball-cut",
+      "type": "numeric",
+      "skills": ["math.geometry.why-volumes"],
+      "prompt": "Half of a ball has the radius 13. It is cut level at the height 5 above its flat side. The area of the cut is n · π. What is n?",
+      "answer": 144,
+      "mistakes": [
+        {
+          "answer": 64,
+          "feedback": "Square first: 169 − 25."
+        },
+        {
+          "answer": 12,
+          "feedback": "That is the radius of the cut. Its area is the square times π."
+        }
+      ],
+      "explanation": "$13^2 - 5^2 = 144$. So the cut has the radius 12 and the area 144π.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-slices",
+      "type": "choice",
+      "skills": ["math.geometry.why-volumes"],
+      "prompt": "A circle with the radius r is cut into thin slices, laid up and down in a row. Why is the area of the circle πr²?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The row is a square with the edge r.",
+          "feedback": "The row is longer than r."
+        },
+        {
+          "id": "b",
+          "text": "The row comes close to a rectangle, 2πr long and one half of the radius high.",
+          "feedback": "Only one half of the slices point down, so the row is πr long. And it is as high as the radius."
+        },
+        {
+          "id": "c",
+          "text": "The row comes as close as you like to a rectangle, πr long and r high."
+        }
+      ],
+      "answer": "c",
+      "explanation": "One half of the way around lies along the bottom: πr. The height is r. With more and more slices, the row becomes a rectangle.",
+      "difficulty": 2.0
+    }
+  ]
+}

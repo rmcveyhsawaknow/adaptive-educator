@@ -7,7 +7,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["social-studies.economics.income-taxes"],
   "difficulty": 2.35,
-  "goal": "Farah starts a new job. The people and numbers are made up. The steps of the tax are the federal ones for 2026.\n\n1. *Her W-4.* Six things stand for facts about her. Bring each to the step of the form where it belongs: “Step 1: who I am”, “Step 2: more than one job”, “Step 3: children” or “Step 4: other wishes”. What the form does not ask goes to the wastebasket, “Not on the form”.\n2. *Children.* Farah has two children under 17. The form counts \\$2,200 for each. Set the line “Step 3 amount”.\n3. *Her tax.* She earns \\$38,400 in the year. Set the line “Taxable income” to what is left after a deduction of \\$16,000. Then set the chart “Tax”: bar 1 to 10% of the first \\$12,400, bar 2 to 12% of the rest of her taxable income, both in dollars.\n4. *The credit.* Set the line “Tax after credit” to what is left when \\$1,440 of the credit come off her tax of \\$2,440.",
+  "goal": "Farah starts a new job. The people and numbers are made up. The steps of the tax are the federal ones for 2026.\n\n1. *Her W-4.* Six things stand for facts about her. Bring each to the step of the form where it belongs: “Step 1: who I am”, “Step 2: more than one job”, “Step 3: children” or “Step 4: other wishes”. What the form does not ask goes to the wastebasket, “Not on the form”.\n2. *Children.* Farah has one child, 5 years old. The form counts \\$2,200 for each child under 17. Set the line “Step 3 amount”.\n3. *Her tax.* She earns \\$38,400 in the year. Set the line “Taxable income” to what is left after a deduction of \\$16,000. Then set the chart “Tax”: bar 1 to 10% of the first \\$12,400, bar 2 to 12% of the rest of her taxable income, both in dollars.\n4. *The credit.* Set the line “Tax after credit” to what is left when the credit from part 2 comes off her tax of \\$2,440.\n\n(To keep it short, the lab uses the steps for a single person. A parent who keeps the home for a child can often file as *head of household*, and then pays less.)",
   "materials": [
     {
       "id": "s1",
@@ -51,7 +51,7 @@
     },
     {
       "id": "f-kids",
-      "name": "Swing “Two children, 5 and 9”",
+      "name": "Swing “One child, 5”",
       "equipment": "thing-swing"
     },
     {
@@ -110,9 +110,9 @@
       "values": {
         "from": 0,
         "to": 3000,
-        "step": 100,
+        "step": 60,
         "start": 0,
-        "label-every": 5
+        "label-every": 10
       }
     }
   ],
@@ -152,7 +152,7 @@
         },
         {
           "id": "put-kids",
-          "instruction": "“Two children, 5 and 9”. Bring it to the step of the form where it belongs, or to the wastebasket, “Not on the form”.",
+          "instruction": "“One child, 5”. Bring it to the step of the form where it belongs, or to the wastebasket, “Not on the form”.",
           "action": "place",
           "target": "f-kids",
           "to": "s3",
@@ -215,16 +215,16 @@
       "steps": [
         {
           "id": "set-three",
-          "instruction": "Farah has two children under 17. The form counts \\$2,200 for each. Set the line “Step 3 amount”.",
+          "instruction": "Farah has one child under 17. The form counts \\$2,200 for each. Set the line “Step 3 amount”.",
           "action": "set",
           "target": "three",
           "check": {
             "type": "equals",
             "property": "at",
-            "value": 4400
+            "value": 2200
           },
           "hint": "How many children are there?",
-          "feedback": "2 × 2,200.",
+          "feedback": "1 × 2,200.",
           "stays": true
         }
       ]
@@ -283,16 +283,16 @@
       "steps": [
         {
           "id": "set-after",
-          "instruction": "Her tax is \\$2,440, and \\$1,440 of the credit come off. Set the line “Tax after credit”.",
+          "instruction": "Her tax is \\$2,440, and the credit for her child comes off. Set the line “Tax after credit”.",
           "action": "set",
           "target": "after",
           "check": {
             "type": "equals",
             "property": "at",
-            "value": 1000
+            "value": 240
           },
           "hint": "A credit comes straight off the tax.",
-          "feedback": "2,440 − 1,440.",
+          "feedback": "2,440 − 2,200.",
           "stays": true
         }
       ]
