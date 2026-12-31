@@ -5,7 +5,7 @@
   "summary": "Ask a question about a true text, and answer it with the exact words.",
   "skills": ["ela.informational.quote-text"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -41,6 +41,12 @@
       "sources": ["uslhs-burgess", "nehs-burgess", "lhf-matinicus"]
     },
     {
+      "id": "ask-first",
+      "type": "text",
+      "title": "Ask the text",
+      "body": "Good readers ask questions while they read: *who, what, where, when, why, how*.\n\n- “Why did Abbie move her family into the tower?” The text can help you here. The sea washed over the rock, and soon the old house was gone.\n\n- “What was the name of the boat?” That is a question, too. But this text does not tell.\n\nSo ask about what the text **tells** or **hints at**. Then go and find the answer in its words."
+    },
+    {
       "id": "two-kinds",
       "type": "text",
       "title": "Said or hinted at",
@@ -56,6 +62,55 @@
         "Copy the words just as they are, and put them in quotation marks."
       ],
       "answer": "Yes. In four weeks of storm, the lamps “had not gone out once.”",
+      "sources": ["uslhs-burgess", "nehs-burgess", "lhf-matinicus"]
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ask-abbie",
+        "type": "choice",
+        "skills": ["ela.informational.quote-text"],
+        "prompt": "You have read “The light on the rock.” Which question can you answer with this text?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“What games did Abbie and her sisters play?”",
+            "feedback": "Look through both parts. Is there a word about games?"
+          },
+          {
+            "id": "b",
+            "text": "“What did the family eat during the storm?”"
+          },
+          {
+            "id": "c",
+            "text": "“How tall were the two towers?”",
+            "feedback": "The text says that there were two towers. Does it say how tall they were?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for each answer in the text. For which question do you find words?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Part 2 tells it: “a cup of cornmeal and an egg a day for each.” The other two are good questions for another text.",
+        "difficulty": -1.2
+      }
+    },
+    {
+      "id": "own-questions",
+      "type": "example",
+      "title": "Your own questions",
+      "problem": "Ask two questions of your own about “The light on the rock”: one with *how* and one with *why*. Answer them with words from the text.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Read one part again, and stop after each sentence. What do you want to know?",
+        "Does the text tell it, or hint at it?",
+        "Copy the words that answer it."
+      ],
+      "answer": "“How long was the family alone?” “For four weeks.” “Why was it good that Abbie knew every lamp?” Her father was away, and still “every evening, Abbie lit the lamps.”",
       "sources": ["uslhs-burgess", "nehs-burgess", "lhf-matinicus"]
     },
     {
