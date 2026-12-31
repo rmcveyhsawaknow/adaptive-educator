@@ -15,6 +15,13 @@ How one line of [the ledger](state-alignment.md#the-ledger) becomes a standard t
 
 Between steps 3 and 5 the standards of a changed course are `waiting` or `written`, and the counts are lower. So change all courses of one list together, and evaluate them together.
 
+## Several teams at once
+
+- **One lane for each grade band**, by the `gradeBand` of the course. A team changes only courses of its band, so no course has two teams. Where a course of another band is the best place for a line, write that on the issue of that band.
+- **Small groups.** Write about ten courses, have them reviewed and evaluated, and read what stayed open before you start the next ten.
+- **Only the session that evaluated builds the counts.** A pull request with courses leaves `content/standards/coverage/` and `docs/quality/state-alignment/` alone. Otherwise every two pull requests conflict.
+- **Claim each course** with a comment on the issue of its subject and band.
+
 ## The smallest change
 
 Look at the status of the line, then take the first row that fits.

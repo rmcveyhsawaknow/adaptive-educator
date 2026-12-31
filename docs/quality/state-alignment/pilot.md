@@ -48,6 +48,8 @@ By subject, parts 1 and 2 bring math to 78%, English to 80%, science to 59% and 
 
 **Part 1 can be estimated from the pilot.** One round for 11 courses took one writing session, one review and one evaluation, a little over an hour of work with the checks. With two rounds for each course, 178 courses are 32 or 33 such rounds: about 40 hours of work for one team, or about 10 hours for four teams side by side when nothing waits. The evaluations alone need about 117 million tokens. The pilot closed half of its lines in the first round. If the second does the same, a quarter stays open and needs a third.
 
+English is less certain than math. Of its 403 standards in this part, 186 are about writing or about speaking and listening. Many of those need a [helper task](../state-alignment.md#standards-that-need-another-person), which the app cannot show yet ([#1558](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1558)). Until it can, they stay open.
+
 **Parts 2 to 4 cannot be estimated from the pilot**, only sized. The numbers here are assumptions, not measurements. At 10 new standards a course, part 2 is about 45 courses and part 3 about 490. At 20 a supplement, part 4 is about 1,500 supplements, more than half of them for the history and government of one state. All courses of today are 305.
 
 ## What follows from it
