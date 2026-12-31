@@ -6,15 +6,15 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2                | 44 + 34 of 108, and 9 with a helper  | 44 + 34 of 108, and 9 with a helper  |
 | Math             | 3-5                | 101 + 39 of 155                      | 101 + 39 of 155                      |
-| Math             | 6-8                | 100 + 31 of 157                      | 100 + 31 of 157                      |
-| Math             | 9-12               | 32 + 64 of 259                       | 32 + 64 of 259                       |
-| English          | K-2                | 14 + 81 of 139                       | 14 + 81 of 139                       |
+| Math             | 6-8                | 101 + 31 of 157                      | 101 + 31 of 157                      |
+| Math             | 9-12               | 96 + 87 of 259, and 3 with a helper  | 96 + 87 of 259, and 3 with a helper  |
+| English          | K-2                | 26 + 60 of 139, and 12 with a helper | 26 + 60 of 139, and 12 with a helper |
 | English          | 3-5                | 38 + 43 of 137, and 30 with a helper | 38 + 43 of 137, and 30 with a helper |
 | English          | 6-8                | 19 + 37 of 88, and 14 with a helper  | 19 + 37 of 88, and 14 with a helper  |
 | English          | 9-12               | 6 + 56 of 92                         | 6 + 56 of 92                         |
@@ -30,7 +30,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 3-5                | 13 + 24 of 40                        | 13 + 24 of 40                        |
 | Computing        | 6-8                | 6 + 12 of 21                         | 6 + 12 of 21                         |
 | Computing        | 9-12               | 2 + 23 of 30                         | 2 + 23 of 30                         |
-| Personal finance | 9-12               | 0 + 7 of 15                          | 0 + 7 of 15                          |
+| Personal finance | 9-12               | 0 + 8 of 15                          | 0 + 8 of 15                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 12 of our courses with tests or program standards of Utah. What they found stands in the result of each course.
 

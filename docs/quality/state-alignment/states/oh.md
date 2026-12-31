@@ -6,15 +6,15 @@ Department of education: [Ohio Department of Education and Workforce](https://ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 41 + 31 of 79, and 7 with a helper    | 41 + 31 of 79, and 7 with a helper    |
 | Math             | 3-5                | 83 + 38 of 121                        | 83 + 38 of 121                        |
 | Math             | 6-8                | 100 + 41 of 143                       | 100 + 41 of 143                       |
-| Math             | 9-12               | 24 + 62 of 234                        | 24 + 62 of 234                        |
-| English          | K-2                | 52 + 90 of 232, and 2 with a helper   | 52 + 90 of 232, and 2 with a helper   |
+| Math             | 9-12               | 119 + 78 of 234, and 3 with a helper  | 119 + 78 of 234, and 3 with a helper  |
+| English          | K-2                | 89 + 40 of 232, and 20 with a helper  | 89 + 40 of 232, and 20 with a helper  |
 | English          | 3-5                | 139 + 30 of 272, and 68 with a helper | 139 + 30 of 272, and 68 with a helper |
 | English          | 6-8                | 120 + 53 of 299, and 34 with a helper | 120 + 53 of 299, and 34 with a helper |
 | English          | 9-12               | 28 + 42 of 126                        | 28 + 42 of 126                        |
@@ -32,8 +32,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 9-12               | 5 + 50 of 97                          | 5 + 50 of 97                          |
 | Personal finance | K-2                | 0 + 4 of 8                            | 0 + 4 of 8                            |
 | Personal finance | 3-5                | 0 + 9 of 10                           | 0 + 9 of 10                           |
-| Personal finance | 6-8                | 0 + 16 of 23                          | 0 + 16 of 23                          |
-| Personal finance | 9-12               | 0 + 10 of 26                          | 0 + 10 of 26                          |
+| Personal finance | 6-8                | 0 + 19 of 23                          | 0 + 19 of 23                          |
+| Personal finance | 9-12               | 0 + 12 of 26                          | 0 + 12 of 26                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 13 of our courses with tests or program standards of Ohio. What they found stands in the result of each course.
 

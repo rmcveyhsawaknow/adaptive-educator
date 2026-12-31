@@ -6,15 +6,15 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2                | 17 + 80 of 123, and 8 with a helper  | 17 + 80 of 123, and 8 with a helper  |
 | Math             | 3-5                | 33 + 92 of 137                       | 33 + 92 of 137                       |
 | Math             | 6-8                | 41 + 53 of 97                        | 41 + 53 of 97                        |
-| Math             | More than one band | 39 + 118 of 268                      | 39 + 118 of 268                      |
-| English          | K-2                | 17 + 96 of 182, and 2 with a helper  | 17 + 96 of 182, and 2 with a helper  |
+| Math             | More than one band | 70 + 156 of 268                      | 70 + 156 of 268                      |
+| English          | K-2                | 38 + 66 of 182, and 16 with a helper | 38 + 66 of 182, and 16 with a helper |
 | English          | 3-5                | 47 + 89 of 175, and 15 with a helper | 47 + 89 of 175, and 15 with a helper |
 | English          | 6-8                | 25 + 73 of 162, and 6 with a helper  | 25 + 73 of 162, and 6 with a helper  |
 | English          | 9-12               | 21 + 131 of 210                      | 21 + 131 of 210                      |
@@ -25,12 +25,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2                | 8 + 27 of 55                         | 8 + 27 of 55                         |
 | Social studies   | 3-5                | 2 + 29 of 69                         | 2 + 29 of 69                         |
 | Social studies   | 6-8                | 1 + 52 of 127                        | 1 + 52 of 127                        |
-| Social studies   | 9-12               | 0 + 111 of 265                       | 0 + 111 of 265                       |
+| Social studies   | 9-12               | 0 + 117 of 265                       | 0 + 117 of 265                       |
 | Computing        | K-2                | 13 + 22 of 57                        | 13 + 22 of 57                        |
 | Computing        | 3-5                | 13 + 41 of 66                        | 13 + 41 of 66                        |
 | Computing        | 6-8                | 16 + 34 of 66                        | 16 + 34 of 66                        |
 | Computing        | 9-12               | 6 + 37 of 54                         | 6 + 37 of 54                         |
-| Personal finance | More than one band | 0 + 16 of 39                         | 0 + 16 of 39                         |
+| Personal finance | More than one band | 0 + 20 of 39                         | 0 + 20 of 39                         |
 
 Not compared: Arts and Career and technical education. The reviewers compared 21 of our courses with tests or program standards of Oklahoma. What they found stands in the result of each course.
 

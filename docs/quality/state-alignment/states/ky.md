@@ -6,15 +6,15 @@ Department of education: [Kentucky Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 54 + 40 of 109, and 11 with a helper  | 54 + 40 of 109, and 11 with a helper  |
 | Math           | 3-5    | 103 + 51 of 160, and 1 with a helper  | 103 + 51 of 160, and 1 with a helper  |
 | Math           | 6-8    | 108 + 36 of 147                       | 108 + 36 of 147                       |
-| Math           | 9-12   | 26 + 70 of 306                        | 26 + 70 of 306                        |
-| English        | K-2    | 42 + 131 of 262, and 6 with a helper  | 42 + 131 of 262, and 6 with a helper  |
+| Math           | 9-12   | 123 + 90 of 306, and 5 with a helper  | 123 + 90 of 306, and 5 with a helper  |
+| English        | K-2    | 63 + 75 of 262, and 45 with a helper  | 63 + 75 of 262, and 45 with a helper  |
 | English        | 3-5    | 110 + 46 of 247, and 47 with a helper | 110 + 46 of 247, and 47 with a helper |
 | English        | 6-8    | 84 + 44 of 205, and 25 with a helper  | 84 + 44 of 205, and 25 with a helper  |
 | English        | 9-12   | 38 + 63 of 133                        | 38 + 63 of 133                        |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 22 + 51 of 98                         | 22 + 51 of 98                         |
 | Social studies | 3-5    | 6 + 68 of 99                          | 6 + 68 of 99                          |
 | Social studies | 6-8    | 5 + 74 of 127                         | 5 + 74 of 127                         |
-| Social studies | 9-12   | 7 + 90 of 130                         | 7 + 90 of 130                         |
+| Social studies | 9-12   | 7 + 94 of 130                         | 7 + 94 of 130                         |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Kentucky itself.
 
