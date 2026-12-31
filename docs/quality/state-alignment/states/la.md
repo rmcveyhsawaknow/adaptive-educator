@@ -6,7 +6,7 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -21,12 +21,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 22 + 5 of 33, and 5 with a helper     | 22 + 5 of 33, and 5 with a helper     |
 | Science        | 3-5                | 37 + 7 of 44                          | 37 + 7 of 44                          |
-| Science        | 6-8                | 26 + 32 of 58                         | 26 + 32 of 58                         |
+| Science        | 6-8                | 18 + 29 of 58                         | 18 + 29 of 58                         |
 | Science        | 9-12               | 29 + 37 of 73                         | 29 + 37 of 73                         |
 | Social studies | K-2                | 15 + 50 of 85                         | 15 + 50 of 85                         |
 | Social studies | 3-5                | 4 + 28 of 64                          | 4 + 28 of 64                          |
-| Social studies | 6-8                | 3 + 32 of 46                          | 3 + 32 of 46                          |
-| Social studies | 9-12               | 3 + 59 of 73                          | 3 + 59 of 73                          |
+| Social studies | 6-8                | 3 + 31 of 46                          | 3 + 31 of 46                          |
+| Social studies | 9-12               | 3 + 58 of 73                          | 3 + 58 of 73                          |
 | Computing      | 6-8                | 6 + 23 of 37                          | 6 + 23 of 37                          |
 | Computing      | 9-12               | 3 + 35 of 49                          | 3 + 35 of 49                          |
 | Computing      | More than one band | 4 + 17 of 34                          | 4 + 17 of 34                          |

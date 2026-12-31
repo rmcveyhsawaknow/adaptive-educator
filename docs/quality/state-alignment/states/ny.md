@@ -6,7 +6,7 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -20,11 +20,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 9-12               | 15 + 54 of 112                       | 15 + 54 of 112                       |
 | Science        | K-2                | 22 + 6 of 34, and 5 with a helper    | 22 + 6 of 34, and 5 with a helper    |
 | Science        | 3-5                | 38 + 6 of 46, and 1 with a helper    | 38 + 6 of 46, and 1 with a helper    |
-| Science        | 6-8                | 30 + 30 of 62                        | 30 + 30 of 62                        |
-| Science        | 9-12               | 34 + 35 of 79                        | 34 + 35 of 79                        |
+| Science        | 6-8                | 22 + 27 of 62                        | 22 + 27 of 62                        |
+| Science        | 9-12               | 33 + 35 of 79                        | 33 + 35 of 79                        |
 | Social studies | K-2                | 16 + 49 of 105                       | 16 + 49 of 105                       |
 | Social studies | 3-5                | 3 + 32 of 95                         | 3 + 32 of 95                         |
-| Social studies | 6-8                | 0 + 62 of 130                        | 0 + 62 of 130                        |
+| Social studies | 6-8                | 0 + 53 of 130                        | 0 + 53 of 130                        |
 | Social studies | 9-12               | 13 + 84 of 241                       | 13 + 84 of 241                       |
 | Social studies | More than one band | 0 + 8 of 15                          | 0 + 8 of 15                          |
 

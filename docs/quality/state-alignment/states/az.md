@@ -6,7 +6,7 @@ Department of education: [Arizona Department of Education](https://www.azed.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                | With all courses                     |
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
@@ -20,8 +20,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 9-12   | 34 + 56 of 149                       | 34 + 56 of 149                       |
 | Social studies | K-2    | 29 + 38 of 87                        | 29 + 38 of 87                        |
 | Social studies | 3-5    | 29 + 43 of 87, and 3 with a helper   | 29 + 43 of 87, and 3 with a helper   |
-| Social studies | 6-8    | 50 + 73 of 159                       | 50 + 73 of 159                       |
-| Social studies | 9-12   | 16 + 48 of 94                        | 16 + 48 of 94                        |
+| Social studies | 6-8    | 45 + 58 of 159                       | 45 + 58 of 159                       |
+| Social studies | 9-12   | 16 + 46 of 94                        | 16 + 46 of 94                        |
 
 Not compared: Science, Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Arizona itself.
 

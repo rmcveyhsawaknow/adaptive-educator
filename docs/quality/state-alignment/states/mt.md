@@ -6,7 +6,7 @@ Department of education: [Montana Office of Public Instruction](https://opi.mt.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -21,11 +21,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | More than one band | 0 + 0 of 1                           | 0 + 0 of 1                           |
 | Science        | K-2                | 19 + 6 of 30, and 4 with a helper    | 19 + 6 of 30, and 4 with a helper    |
 | Science        | 3-5                | 33 + 8 of 42, and 1 with a helper    | 33 + 8 of 42, and 1 with a helper    |
-| Science        | 6-8                | 23 + 29 of 52                        | 23 + 29 of 52                        |
+| Science        | 6-8                | 17 + 25 of 52                        | 17 + 25 of 52                        |
 | Science        | 9-12               | 29 + 29 of 61                        | 29 + 29 of 61                        |
 | Social studies | K-2                | 12 + 9 of 35                         | 12 + 9 of 35                         |
 | Social studies | 3-5                | 10 + 24 of 59                        | 10 + 24 of 59                        |
-| Social studies | 6-8                | 5 + 17 of 33                         | 5 + 17 of 33                         |
+| Social studies | 6-8                | 5 + 13 of 33                         | 5 + 13 of 33                         |
 | Social studies | 9-12               | 11 + 27 of 47                        | 11 + 27 of 47                        |
 | Computing      | K-2                | 4 + 19 of 35                         | 4 + 19 of 35                         |
 | Computing      | 3-5                | 14 + 24 of 41                        | 14 + 24 of 41                        |

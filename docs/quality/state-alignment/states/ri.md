@@ -6,7 +6,7 @@ Department of education: [Rhode Island Department of Elementary and Secondary Ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -20,12 +20,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | 9-12               | 51 + 84 of 254                       | 51 + 84 of 254                       |
 | Science          | K-2                | 22 + 5 of 33, and 5 with a helper    | 22 + 5 of 33, and 5 with a helper    |
 | Science          | 3-5                | 38 + 6 of 45, and 1 with a helper    | 38 + 6 of 45, and 1 with a helper    |
-| Science          | 6-8                | 30 + 29 of 59                        | 30 + 29 of 59                        |
+| Science          | 6-8                | 22 + 26 of 59                        | 22 + 26 of 59                        |
 | Science          | 9-12               | 33 + 35 of 71                        | 33 + 35 of 71                        |
 | Social studies   | K-2                | 2 + 28 of 46                         | 2 + 28 of 46                         |
-| Social studies   | 3-5                | 0 + 28 of 62                         | 0 + 28 of 62                         |
-| Social studies   | 6-8                | 0 + 38 of 52                         | 0 + 38 of 52                         |
-| Social studies   | 9-12               | 0 + 83 of 167                        | 0 + 83 of 167                        |
+| Social studies   | 3-5                | 0 + 27 of 62                         | 0 + 27 of 62                         |
+| Social studies   | 6-8                | 0 + 29 of 52                         | 0 + 29 of 52                         |
+| Social studies   | 9-12               | 0 + 76 of 167                        | 0 + 76 of 167                        |
 | Personal finance | 9-12               | 0 + 19 of 68                         | 0 + 19 of 68                         |
 | Personal finance | More than one band | 1 + 45 of 66                         | 1 + 45 of 66                         |
 

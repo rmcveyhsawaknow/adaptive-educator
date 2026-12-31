@@ -6,7 +6,7 @@ Department of education: [Texas Education Agency](https://tea.texas.gov/), check
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -19,13 +19,13 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 6-8    | 34 + 131 of 325, and 19 with a helper | 34 + 131 of 325, and 19 with a helper |
 | English        | 9-12   | 64 + 338 of 811                       | 64 + 338 of 811                       |
 | Science        | K-2    | 20 + 52 of 166, and 5 with a helper   | 20 + 52 of 166, and 5 with a helper   |
-| Science        | 3-5    | 12 + 79 of 169                        | 12 + 79 of 169                        |
-| Science        | 6-8    | 9 + 79 of 193                         | 9 + 79 of 193                         |
-| Science        | 9-12   | 16 + 190 of 568                       | 16 + 190 of 568                       |
+| Science        | 3-5    | 12 + 78 of 169                        | 12 + 78 of 169                        |
+| Science        | 6-8    | 9 + 69 of 193                         | 9 + 69 of 193                         |
+| Science        | 9-12   | 16 + 182 of 568                       | 16 + 182 of 568                       |
 | Social studies | K-2    | 20 + 45 of 133                        | 20 + 45 of 133                        |
-| Social studies | 3-5    | 20 + 73 of 198                        | 20 + 73 of 198                        |
-| Social studies | 6-8    | 11 + 121 of 240                       | 11 + 121 of 240                       |
-| Social studies | 9-12   | 2 + 199 of 957                        | 2 + 199 of 957                        |
+| Social studies | 3-5    | 20 + 72 of 198                        | 20 + 72 of 198                        |
+| Social studies | 6-8    | 10 + 101 of 240                       | 10 + 101 of 240                       |
+| Social studies | 9-12   | 2 + 190 of 957                        | 2 + 190 of 957                        |
 | Computing      | K-2    | 4 + 26 of 61                          | 4 + 26 of 61                          |
 | Computing      | 3-5    | 3 + 48 of 88                          | 3 + 48 of 88                          |
 | Computing      | 6-8    | 9 + 48 of 110                         | 9 + 48 of 110                         |

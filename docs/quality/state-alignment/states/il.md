@@ -6,7 +6,7 @@ Department of education: [Illinois State Board of Education](https://www.isbe.ne
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -20,12 +20,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 9-12   | 53 + 65 of 228                        | 53 + 65 of 228                        |
 | Science        | K-2    | 49 + 33 of 118, and 10 with a helper  | 49 + 33 of 118, and 10 with a helper  |
 | Science        | 3-5    | 72 + 57 of 161, and 1 with a helper   | 72 + 57 of 161, and 1 with a helper   |
-| Science        | 6-8    | 68 + 109 of 226                       | 68 + 109 of 226                       |
+| Science        | 6-8    | 52 + 95 of 226                        | 52 + 95 of 226                        |
 | Science        | 9-12   | 66 + 127 of 249                       | 66 + 127 of 249                       |
 | Social studies | K-2    | 16 + 18 of 37                         | 16 + 18 of 37                         |
 | Social studies | 3-5    | 22 + 24 of 51, and 1 with a helper    | 22 + 24 of 51, and 1 with a helper    |
-| Social studies | 6-8    | 23 + 38 of 71                         | 23 + 38 of 71                         |
-| Social studies | 9-12   | 12 + 48 of 106                        | 12 + 48 of 106                        |
+| Social studies | 6-8    | 21 + 27 of 71                         | 21 + 27 of 71                         |
+| Social studies | 9-12   | 12 + 46 of 106                        | 12 + 46 of 106                        |
 | Computing      | K-2    | 4 + 6 of 23                           | 4 + 6 of 23                           |
 | Computing      | 3-5    | 8 + 16 of 26                          | 8 + 16 of 26                          |
 | Computing      | 6-8    | 10 + 12 of 29                         | 10 + 12 of 29                         |

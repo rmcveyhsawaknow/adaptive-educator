@@ -6,7 +6,7 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -20,12 +20,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | 9-12               | 6 + 56 of 92                         | 6 + 56 of 92                         |
 | Science          | K-2                | 17 + 12 of 32, and 3 with a helper   | 17 + 12 of 32, and 3 with a helper   |
 | Science          | 3-5                | 22 + 17 of 40, and 1 with a helper   | 22 + 17 of 40, and 1 with a helper   |
-| Science          | 6-8                | 32 + 35 of 89                        | 32 + 35 of 89                        |
-| Science          | 9-12               | 32 + 117 of 217                      | 32 + 117 of 217                      |
+| Science          | 6-8                | 25 + 32 of 89                        | 25 + 32 of 89                        |
+| Science          | 9-12               | 32 + 112 of 217                      | 32 + 112 of 217                      |
 | Social studies   | K-2                | 10 + 21 of 53                        | 10 + 21 of 53                        |
-| Social studies   | 3-5                | 3 + 53 of 77                         | 3 + 53 of 77                         |
-| Social studies   | 6-8                | 0 + 8 of 21                          | 0 + 8 of 21                          |
-| Social studies   | More than one band | 2 + 119 of 165                       | 2 + 119 of 165                       |
+| Social studies   | 3-5                | 2 + 53 of 77                         | 2 + 53 of 77                         |
+| Social studies   | 6-8                | 0 + 7 of 21                          | 0 + 7 of 21                          |
+| Social studies   | More than one band | 1 + 106 of 165                       | 1 + 106 of 165                       |
 | Computing        | K-2                | 6 + 10 of 28                         | 6 + 10 of 28                         |
 | Computing        | 3-5                | 13 + 24 of 40                        | 13 + 24 of 40                        |
 | Computing        | 6-8                | 6 + 12 of 21                         | 6 + 12 of 21                         |

@@ -6,7 +6,7 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                | With all courses                     |
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
@@ -20,12 +20,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 9-12   | 46 + 77 of 228                       | 46 + 77 of 228                       |
 | Science        | K-2    | 21 + 6 of 33, and 5 with a helper    | 21 + 6 of 33, and 5 with a helper    |
 | Science        | 3-5    | 37 + 6 of 44, and 1 with a helper    | 37 + 6 of 44, and 1 with a helper    |
-| Science        | 6-8    | 31 + 29 of 60                        | 31 + 29 of 60                        |
+| Science        | 6-8    | 23 + 26 of 60                        | 23 + 26 of 60                        |
 | Science        | 9-12   | 31 + 37 of 71                        | 31 + 37 of 71                        |
 | Social studies | K-2    | 87 + 85 of 227                       | 87 + 85 of 227                       |
 | Social studies | 3-5    | 86 + 144 of 258                      | 86 + 144 of 258                      |
-| Social studies | 6-8    | 11 + 112 of 205                      | 11 + 112 of 205                      |
-| Social studies | 9-12   | 12 + 150 of 301                      | 12 + 150 of 301                      |
+| Social studies | 6-8    | 6 + 90 of 205                        | 6 + 90 of 205                        |
+| Social studies | 9-12   | 12 + 145 of 301                      | 12 + 145 of 301                      |
 | Computing      | K-2    | 13 + 17 of 47                        | 13 + 17 of 47                        |
 | Computing      | 3-5    | 12 + 21 of 38                        | 12 + 21 of 38                        |
 | Computing      | 6-8    | 10 + 34 of 50                        | 10 + 34 of 50                        |

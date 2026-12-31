@@ -6,7 +6,7 @@ Department of education: [Georgia Department of Education](https://gadoe.org/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -19,13 +19,13 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 6-8    | 28 + 197 of 431, and 39 with a helper | 28 + 197 of 431, and 39 with a helper |
 | English        | 9-12   | 41 + 387 of 604                       | 41 + 387 of 604                       |
 | Science        | K-2    | 11 + 23 of 47                         | 11 + 23 of 47                         |
-| Science        | 3-5    | 6 + 27 of 58                          | 6 + 27 of 58                          |
-| Science        | 6-8    | 11 + 41 of 66                         | 11 + 41 of 66                         |
-| Science        | 9-12   | 23 + 206 of 427                       | 23 + 206 of 427                       |
+| Science        | 3-5    | 6 + 24 of 58                          | 6 + 24 of 58                          |
+| Science        | 6-8    | 9 + 33 of 66                          | 9 + 33 of 66                          |
+| Science        | 9-12   | 22 + 186 of 427                       | 22 + 186 of 427                       |
 | Social studies | K-2    | 5 + 15 of 80                          | 5 + 15 of 80                          |
 | Social studies | 3-5    | 7 + 45 of 113                         | 7 + 45 of 113                         |
-| Social studies | 6-8    | 15 + 73 of 299                        | 15 + 73 of 299                        |
-| Social studies | 9-12   | 12 + 154 of 719                       | 12 + 154 of 719                       |
+| Social studies | 6-8    | 15 + 62 of 299                        | 15 + 62 of 299                        |
+| Social studies | 9-12   | 12 + 148 of 719                       | 12 + 148 of 719                       |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
 

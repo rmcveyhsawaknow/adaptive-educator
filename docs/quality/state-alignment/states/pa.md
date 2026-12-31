@@ -6,7 +6,7 @@ Department of education: [Pennsylvania Department of Education](https://www.pa.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                | With all courses                     |
 | ---------------- | ------ | ------------------------------------ | ------------------------------------ |
@@ -20,12 +20,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | 9-12   | 15 + 60 of 108                       | 15 + 60 of 108                       |
 | Science          | K-2    | 23 + 9 of 65, and 4 with a helper    | 23 + 9 of 65, and 4 with a helper    |
 | Science          | 3-5    | 38 + 17 of 84, and 1 with a helper   | 38 + 17 of 84, and 1 with a helper   |
-| Science          | 6-8    | 37 + 39 of 121                       | 37 + 39 of 121                       |
+| Science          | 6-8    | 30 + 35 of 121                       | 30 + 35 of 121                       |
 | Science          | 9-12   | 42 + 48 of 157                       | 42 + 48 of 157                       |
 | Social studies   | K-2    | 22 + 39 of 222                       | 22 + 39 of 222                       |
-| Social studies   | 3-5    | 20 + 66 of 222                       | 20 + 66 of 222                       |
-| Social studies   | 6-8    | 19 + 96 of 252                       | 19 + 96 of 252                       |
-| Social studies   | 9-12   | 17 + 158 of 429                      | 17 + 158 of 429                      |
+| Social studies   | 3-5    | 20 + 65 of 222                       | 20 + 65 of 222                       |
+| Social studies   | 6-8    | 17 + 74 of 252                       | 17 + 74 of 252                       |
+| Social studies   | 9-12   | 17 + 138 of 429                      | 17 + 138 of 429                      |
 | Computing        | K-2    | 4 + 6 of 18                          | 4 + 6 of 18                          |
 | Computing        | 3-5    | 9 + 12 of 21                         | 9 + 12 of 21                         |
 | Computing        | 6-8    | 10 + 9 of 23                         | 10 + 9 of 23                         |

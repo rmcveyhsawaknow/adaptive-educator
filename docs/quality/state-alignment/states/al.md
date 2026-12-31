@@ -6,7 +6,7 @@ Department of education: [Alabama State Department of Education](https://www.ala
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 194 published courses. "With all courses" counts the 194 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 186 published courses. "With all courses" counts the 186 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                 | With all courses                      |
 | ---------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -20,12 +20,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | 9-12   | 11 + 104 of 161                       | 11 + 104 of 161                       |
 | Science          | K-2    | 19 + 7 of 31, and 3 with a helper     | 19 + 7 of 31, and 3 with a helper     |
 | Science          | 3-5    | 29 + 14 of 47                         | 29 + 14 of 47                         |
-| Science          | 6-8    | 18 + 51 of 78                         | 18 + 51 of 78                         |
-| Science          | 9-12   | 19 + 140 of 242                       | 19 + 140 of 242                       |
+| Science          | 6-8    | 12 + 39 of 78                         | 12 + 39 of 78                         |
+| Science          | 9-12   | 18 + 128 of 242                       | 18 + 128 of 242                       |
 | Social studies   | K-2    | 8 + 28 of 67                          | 8 + 28 of 67                          |
-| Social studies   | 3-5    | 1 + 36 of 129                         | 1 + 36 of 129                         |
-| Social studies   | 6-8    | 1 + 72 of 202                         | 1 + 72 of 202                         |
-| Social studies   | 9-12   | 6 + 156 of 611                        | 6 + 156 of 611                        |
+| Social studies   | 3-5    | 1 + 35 of 129                         | 1 + 35 of 129                         |
+| Social studies   | 6-8    | 0 + 55 of 202                         | 0 + 55 of 202                         |
+| Social studies   | 9-12   | 6 + 155 of 611                        | 6 + 155 of 611                        |
 | Computing        | K-2    | 1 + 13 of 35                          | 1 + 13 of 35                          |
 | Computing        | 3-5    | 13 + 24 of 67                         | 13 + 24 of 67                         |
 | Computing        | 6-8    | 11 + 55 of 97, and 1 with a helper    | 11 + 55 of 97, and 1 with a helper    |
