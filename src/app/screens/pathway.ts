@@ -17,6 +17,7 @@ import { chosenLine } from './fields/choose.ts'
 import { fieldsLink } from './fields/link.ts'
 import { compare } from './paths/compare.ts'
 import { detail } from './paths/detail.ts'
+import { labPathOf, labPathScreen, labPathSection } from './paths/lab-paths.ts'
 import { likes } from './paths/likes.ts'
 import { FAMILIES, mixed, Notes, PAGES, pageOf, pathLinks, type Family } from './paths/load.ts'
 
@@ -30,7 +31,8 @@ export const pathway: ShowScreen = async (context, route) => {
   const { content, learner } = context
   const { pathways: cards } = await content.index()
   const card = cards.find((entry) => entry.id === id)
-  if (id && !card && !Object.values<string>(PAGES).includes(id)) throw new NotFoundError(id)
+  const labPath = labPathOf(id)
+  if (id && !card && !labPath && !Object.values<string>(PAGES).includes(id)) throw new NotFoundError(id)
   if (!cards.length)
     return {
       title: 'Paths',
@@ -49,9 +51,14 @@ export const pathway: ShowScreen = async (context, route) => {
   const notes = learner && data && new Notes(context, learner, data)
   const young = learner && ['k-2', '3-5'].includes(bandOf(learner))
   if (card) return detail(context, card, data, notes)
+  if (labPath) {
+    const screen = await labPathScreen(context, labPath, data, !!young)
+    if (!screen) throw new NotFoundError(id!)
+    return screen
+  }
   if (id === PAGES.likes && learner && data && !young) return likes(context, learner)
   if (id === PAGES.compare && !young) return compare(context, cards, data, notes)
-  if (young && !id) return tryOuts(context, learner, cards, notes)
+  if (young && !id) return tryOuts(context, learner, cards, data, notes)
   if (id || !learner) return everyPath(context, cards, notes)
   return suggested(context, learner, cards, data, notes)
 }
@@ -65,6 +72,7 @@ async function tryOuts(
   context: AppContext,
   learner: Learner,
   cards: readonly PathwayCard[],
+  data: Dashboard | undefined,
   notes: Notes | undefined,
 ): Promise<Screen> {
   const { record } = context
@@ -72,11 +80,15 @@ async function tryOuts(
   const title = little ? 'What do you want to try?' : 'Try a job for 10 minutes'
   const tried = ({ id }: PathwayCard) => notes?.of(id).tried ?? 0
   const shown = mixed(cards).sort((a, b) => tried(a) - tried(b))
-  const hello = await greeting(learner, () => [title, ...shown.map(({ title }) => title)].join('. '))
+  const labs = await labPathSection(context, data, true)
+  const hello = await greeting(learner, () =>
+    [...labs.words, title, ...shown.map(({ title }) => title)].join('. '),
+  )
   return {
     title: little ? 'Try' : 'Try-outs',
     content: [
       hello.element,
+      ...labs.content,
       el('h2', {}, title),
       pathLinks(shown, (card) => (tried(card) ? 'You tried this' : summaryOf(card)), { record, notes }),
       await fieldsLink(context, 'What do people do with it?'),
@@ -169,11 +181,14 @@ async function suggested(
           ? ['Paths worth a look', ...fresh.map(said)]
           : [DECIDED]),
   ]
-  const hello = await greeting(learner, () => words().join(' '))
+  const labs = await labPathSection(context, data)
+  const spoken = labs.words.length ? `${labs.words.join('. ')}. ` : ''
+  const hello = await greeting(learner, () => spoken + words().join(' '))
   return {
     title: 'Paths',
     content: [
       hello.element,
+      ...labs.content,
       await fieldsLink(context),
       ...(followed.length
         ? [
@@ -215,6 +230,7 @@ async function everyPath(
           el('p', {}, 'Set up a learner to see which paths fit, and why.'),
           el('a', { class: 'button plain', href: '#onboarding' }, 'Set up'),
         ),
+      ...(learner ? [] : (await labPathSection(context, undefined)).content),
       !learner && (await fieldsLink(context)),
       ...groups.flatMap(({ family, group }) => [
         el('h2', {}, FAMILIES[family].title),
