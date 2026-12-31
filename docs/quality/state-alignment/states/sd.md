@@ -6,30 +6,30 @@ Department of education: [South Dakota Department of Education](https://doe.sd.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 221 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                 | With all courses                      |
 | ---------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math             | K-2    | 11 + 24 of 92                         | 11 + 24 of 92                         |
+| Math             | K-2    | 68 + 15 of 92, and 9 with a helper    | 68 + 15 of 92, and 9 with a helper    |
 | Math             | 3-5    | 121 + 11 of 132                       | 121 + 11 of 132                       |
 | Math             | 6-8    | 129 + 0 of 129                        | 129 + 0 of 129                        |
 | Math             | 9-12   | 148 + 39 of 227, and 3 with a helper  | 148 + 39 of 227, and 3 with a helper  |
-| English          | K-2    | 31 + 16 of 305, and 8 with a helper   | 31 + 16 of 305, and 8 with a helper   |
-| English          | 3-5    | 126 + 43 of 309, and 77 with a helper | 126 + 43 of 309, and 77 with a helper |
+| English          | K-2    | 87 + 43 of 305, and 60 with a helper  | 87 + 43 of 305, and 60 with a helper  |
+| English          | 3-5    | 126 + 44 of 309, and 77 with a helper | 126 + 44 of 309, and 77 with a helper |
 | English          | 6-8    | 147 + 49 of 369, and 41 with a helper | 147 + 49 of 369, and 41 with a helper |
 | English          | 9-12   | 67 + 76 of 280, and 43 with a helper  | 67 + 76 of 280, and 43 with a helper  |
-| Science          | K-2    | 2 + 4 of 33                           | 2 + 4 of 33                           |
-| Science          | 3-5    | 25 + 10 of 45, and 2 with a helper    | 25 + 10 of 45, and 2 with a helper    |
+| Science          | K-2    | 17 + 9 of 33, and 6 with a helper     | 17 + 9 of 33, and 6 with a helper     |
+| Science          | 3-5    | 41 + 3 of 45, and 1 with a helper     | 41 + 3 of 45, and 1 with a helper     |
 | Science          | 6-8    | 52 + 5 of 57                          | 52 + 5 of 57                          |
 | Science          | 9-12   | 31 + 35 of 69                         | 31 + 35 of 69                         |
-| Social studies   | K-2    | 1 + 15 of 183                         | 1 + 15 of 183                         |
+| Social studies   | K-2    | 3 + 24 of 183, and 1 with a helper    | 3 + 24 of 183, and 1 with a helper    |
 | Social studies   | 3-5    | 3 + 46 of 229                         | 3 + 46 of 229                         |
 | Social studies   | 6-8    | 4 + 64 of 304                         | 4 + 64 of 304                         |
 | Social studies   | 9-12   | 3 + 147 of 653                        | 3 + 147 of 653                        |
 | Computing        | K-2    | 1 + 6 of 11                           | 2 + 9 of 11                           |
 | Computing        | 3-5    | 6 + 13 of 19                          | 6 + 13 of 19                          |
 | Computing        | 6-8    | 10 + 9 of 23                          | 10 + 9 of 23                          |
-| Personal finance | 9-12   | 0 + 3 of 11                           | 0 + 5 of 11                           |
+| Personal finance | 9-12   | 0 + 3 of 11                           | 1 + 4 of 11                           |
 
 Not compared: Arts and Career and technical education. No course was compared with a test of South Dakota itself.
 
