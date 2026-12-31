@@ -16,6 +16,8 @@ import { COLOR, Kit } from '../look'
 import { plate, type MathModel } from './plate'
 import { buildGraph } from './graph-models'
 import { GRAPHS } from './graph'
+import { PROTRACTOR } from './protractor'
+import { buildProtractor } from './protractor-model'
 import { bagOf, cubesOf, layersOf, MAT, SOLIDS, sidesOf, widthOfShape } from './math-table'
 import { labelsOf, lineOf, MOST_MARKS, written } from './numbers'
 import type { Values } from './outfit'
@@ -464,6 +466,8 @@ export function buildMath(equipment: string, values?: Values): MathModel {
         return tileGrid(values)
       case 'number-line':
         return numberLine(values)
+      case PROTRACTOR:
+        return buildProtractor()
       case 'clock':
         return clock()
       default:

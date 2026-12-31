@@ -2,6 +2,7 @@ import type { Thing, World } from '../interaction/world'
 import { GRAPHS, plot } from './graph'
 import { lineOf, MOST_MARKS, number, tidy, written } from './numbers'
 import type { Catalog, Values } from './outfit'
+import { layProtractor, PROTRACTOR, PROTRACTORS, rayAt, readScales } from './protractor'
 
 // Things for counting, measuring and algebra at the work table. No three.js here. `math-models.ts` draws them.
 
@@ -192,11 +193,13 @@ export const MATH_TABLE = {
   },
   ...solids,
   ...GRAPHS,
+  ...PROTRACTORS,
 } satisfies Catalog as Catalog
 
 /** What one bag in the balance weighs. */
 export const bagOf = ({ bag = 3 }: Values = {}): number => bag
 
+const sentence = (words: string) => `${words[0]!.toUpperCase()}${words.slice(1)}`
 const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`
 
 /** Keeps what checks can read, and says what a person would see. */
@@ -261,6 +264,9 @@ export function simulateMath(world: World): void {
         )
         break
       }
+      case PROTRACTOR:
+        layProtractor(world, thing)
+        break
       default: {
         if (Object.hasOwn(GRAPHS, equipment)) plot(world, thing)
         if (!Object.hasOwn(SOLIDS, equipment)) return
@@ -272,15 +278,26 @@ export function simulateMath(world: World): void {
       }
     }
   }
-  for (const thing of things) update(thing)
-  world.addEffect(({ action, target }) => {
+  for (const thing of things) {
+    if (thing.equipment === PROTRACTOR) readScales(world, thing)
+    update(thing)
+  }
+  world.addEffect(({ action, target, property }) => {
     if (['inspect', 'travel'].includes(action)) return
+    // Only the first ray goes to the other side, so the angle is now what was left of a half turn.
+    const isTurned =
+      action === 'set' && property === 'opens' && world.thing(target).equipment === PROTRACTOR
+    if (isTurned) world.setValue(target, 'angle', 180 - read(target, 'angle'))
     for (const thing of things) update(thing)
     // The pans move by themselves, so the learner hears what they do.
     const { equipment } = world.stations.some(({ id }) => id === target) ? {} : world.thing(target)
     if (action !== 'set') return
+    if (equipment === PROTRACTOR) {
+      const ray = `The red ray is ${rayAt(world, target)}.`
+      return { message: isTurned ? `${sentence(world.noteOf(target))}. ${ray}` : ray }
+    }
     const note = equipment === 'graph-board' ? world.noteOf(target) : ''
-    if (note) return { message: `${note[0]!.toUpperCase()}${note.slice(1)}.` }
+    if (note) return { message: `${sentence(note)}.` }
     if (equipment !== 'pan-balance') return
     const tilt = tiltOf(world, world.thing(target))
     return {
