@@ -281,6 +281,7 @@ const NEEDS: Record<Need, (one: boolean, state: string) => string> = {
     `${one ? 'is' : 'are'} asked by ${state} in its own way and ${one ? 'needs' : 'need'} a lesson for it`,
   unlinked: () => 'nobody has read yet',
   waiting: (one) => `${one ? 'waits' : 'wait'} for a new check of a changed course`,
+  written: (one) => `${one ? 'has' : 'have'} a new lesson that we still have to check`,
   repeated: (one) =>
     `${one ? 'shares its' : 'share their'} code with other standards, so we cannot count ${one ? 'it' : 'them'} as covered`,
   out: () => 'left the count for a reason that our report gives',
