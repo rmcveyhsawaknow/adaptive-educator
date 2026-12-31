@@ -22,10 +22,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 16 + 35 of 141  | 16 + 35 of 141   |
-| Social studies | 3-5    | 31 + 53 of 194  | 31 + 53 of 194   |
-| Social studies | 6-8    | 2 + 36 of 72    | 2 + 36 of 72     |
-| Social studies | 9-12   | 21 + 48 of 132  | 21 + 48 of 132   |
+| Social studies | K-2    | 33 + 66 of 141  | 33 + 66 of 141   |
+| Social studies | 3-5    | 40 + 109 of 194 | 40 + 109 of 194  |
+| Social studies | 6-8    | 3 + 44 of 72    | 3 + 44 of 72     |
+| Social studies | 9-12   | 27 + 70 of 132  | 27 + 70 of 132   |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 25 of our courses with tests or program standards of Washington. What they found stands in the result of each course.
 

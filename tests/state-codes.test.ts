@@ -190,3 +190,39 @@ test('what was read for the ledger names codes that exist', () => {
     }
   }
 })
+
+const count = z.number().int().min(0)
+const checksSchema = z.strictObject({
+  rounds: z.array(
+    z.strictObject({
+      date: z.iso.date(),
+      by: z.enum(['ai', 'person']),
+      reviewers: z.number().int().min(2),
+      states: z.record(
+        z.string(),
+        z.record(z.string(), z.strictObject({ links: count, tooMuch: count, tooLittle: count })),
+      ),
+    }),
+  ),
+})
+
+test('every round of reading has a sample, and at most 2 in 100 links claimed too much', () => {
+  const { rounds } = checksSchema.parse(read('docs/quality/state-alignment/read/checks.json'))
+  for (const { states } of rounds) {
+    const all = Object.values(states).flatMap((subjects) => Object.values(subjects))
+    const sum = (key: 'links' | 'tooMuch') => all.reduce((total, one) => total + one[key], 0)
+    expect(sum('tooMuch') / sum('links')).toBeLessThanOrEqual(0.02)
+  }
+  for (const file of files) {
+    const { id, read: date, subjects } = readingSchema.parse(stateReadings()[file.slice(0, 2) as 'tx'])
+    const round = rounds.find((one) => one.date === date)
+    for (const [subject, entries] of Object.entries(subjects)) {
+      const links = Object.values(entries).filter((entry) => !('only' in entry)).length
+      // A handful of links was corrected by hand and is not a round.
+      if (links <= 3) continue
+      expect(round?.states[id]?.[subject]?.links ?? 0, `${id} ${subject}`).toBeGreaterThanOrEqual(
+        Math.min(30, links - 3),
+      )
+    }
+  }
+})

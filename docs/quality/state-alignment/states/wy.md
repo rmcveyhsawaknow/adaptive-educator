@@ -10,10 +10,10 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 9 + 46 of 78    | 9 + 46 of 78     |
-| Math           | 3-5    | 25 + 50 of 88   | 25 + 50 of 88    |
-| Math           | 6-8    | 33 + 57 of 132  | 33 + 57 of 132   |
-| Math           | 9-12   | 16 + 40 of 60   | 16 + 40 of 60    |
+| Math           | K-2    | 15 + 62 of 78   | 15 + 62 of 78    |
+| Math           | 3-5    | 34 + 54 of 88   | 34 + 54 of 88    |
+| Math           | 6-8    | 74 + 58 of 132  | 74 + 58 of 132   |
+| Math           | 9-12   | 17 + 38 of 60   | 17 + 38 of 60    |
 | English        | K-2    | 46 + 88 of 224  | 46 + 88 of 224   |
 | English        | 3-5    | 70 + 156 of 262 | 70 + 156 of 262  |
 | English        | 6-8    | 81 + 94 of 273  | 81 + 94 of 273   |
@@ -21,11 +21,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | K-2    | 1 + 11 of 13    | 1 + 11 of 13     |
 | Science        | 3-5    | 8 + 9 of 17     | 8 + 9 of 17      |
 | Science        | 6-8    | 11 + 17 of 28   | 11 + 17 of 28    |
-| Science        | 9-12   | 9 + 20 of 29    | 9 + 20 of 29     |
-| Social studies | K-2    | 0 + 11 of 20    | 0 + 11 of 20     |
+| Science        | 9-12   | 10 + 19 of 29   | 10 + 19 of 29    |
+| Social studies | K-2    | 0 + 8 of 20     | 0 + 8 of 20      |
 | Social studies | 3-5    | 0 + 20 of 29    | 0 + 20 of 29     |
-| Social studies | 6-8    | 1 + 26 of 35    | 1 + 26 of 35     |
-| Social studies | 9-12   | 1 + 21 of 41    | 1 + 21 of 41     |
+| Social studies | 6-8    | 3 + 19 of 35    | 3 + 19 of 35     |
+| Social studies | 9-12   | 2 + 18 of 41    | 2 + 18 of 41     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Wyoming. What they found stands in the result of each course.
 

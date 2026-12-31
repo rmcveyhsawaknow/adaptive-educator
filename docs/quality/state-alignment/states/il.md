@@ -18,14 +18,14 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 3-5    | 70 + 156 of 262 | 70 + 156 of 262  |
 | English        | 6-8    | 81 + 94 of 273  | 81 + 94 of 273   |
 | English        | 9-12   | 53 + 65 of 228  | 53 + 65 of 228   |
-| Science        | K-2    | 8 + 24 of 118   | 8 + 24 of 118    |
-| Science        | 3-5    | 25 + 20 of 161  | 25 + 20 of 161   |
-| Science        | 6-8    | 30 + 29 of 226  | 30 + 29 of 226   |
-| Science        | 9-12   | 33 + 35 of 249  | 33 + 35 of 249   |
-| Social studies | K-2    | 9 + 21 of 37    | 9 + 21 of 37     |
-| Social studies | 3-5    | 9 + 33 of 51    | 9 + 33 of 51     |
-| Social studies | 6-8    | 13 + 46 of 71   | 13 + 46 of 71    |
-| Social studies | 9-12   | 9 + 35 of 106   | 9 + 35 of 106    |
+| Science        | K-2    | 15 + 75 of 118  | 15 + 75 of 118   |
+| Science        | 3-5    | 47 + 80 of 161  | 47 + 80 of 161   |
+| Science        | 6-8    | 68 + 109 of 226 | 68 + 109 of 226  |
+| Science        | 9-12   | 66 + 127 of 249 | 66 + 127 of 249  |
+| Social studies | K-2    | 12 + 22 of 37   | 12 + 22 of 37    |
+| Social studies | 3-5    | 13 + 34 of 51   | 13 + 34 of 51    |
+| Social studies | 6-8    | 20 + 41 of 71   | 20 + 41 of 71    |
+| Social studies | 9-12   | 12 + 45 of 106  | 12 + 45 of 106   |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Illinois. What they found stands in the result of each course.
 

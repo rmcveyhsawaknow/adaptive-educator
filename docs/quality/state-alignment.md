@@ -146,7 +146,7 @@ A practical course often names few coded standards. Compare it with the state's 
 - Many English, science and social studies standards of states with their own wording are still "not checked". The reviewer of curriculum reads those that a course names, together with the course.
 - Computer science, arts and practical skills have no open data, so they are "not checked" everywhere until a reviewer reads them.
 - `standards` counts what the state asks for in each grade. `total` is higher than the number of codes where a state uses one code for several standards, as Maine does in social studies. `repeated` lists those codes.
-- Two reviewers who did not write the script judged 566 links from all 51 places in December 2026. 12 claimed too much and 158 claimed too little. The script was corrected for the patterns they found, and links after the correction have not been judged again. Five of the 12 are still there: three "same" that should be "partly", because Learning Commons lists the same skills for both (Arkansas HSN.CN.A.1, Oklahoma HSN.CN.A.2, West Virginia 7.SP.C.8.c), and two "partly" that name a standard with little in common (Mississippi WHST.11-12.1.a, Wyoming 4.NF.C.7).
+- Two reviewers who did not write the script judged 566 links from all 51 places in December 2026. 12 claimed too much and 158 claimed too little. The script was corrected for the patterns they found, and links after the correction have not been judged again. The five that were left are corrected in the readings for the ledger.
 - They found 84 of 88 standards in the official documents of 40 places. Arizona, Kentucky, Maine, Michigan, New York, Virginia and Nevada could not be compared, because their sites could not be read.
 
 For some subjects the linked document is not the newest one in our [state facts](../content/states.md), because a new one has been adopted since or takes effect later: Idaho and Indiana social studies, Indiana, Louisiana, North Carolina, South Dakota and Utah math, Louisiana, Montana, North Carolina, Ohio, Oregon and Tennessee English, Oklahoma, Ohio and Tennessee social studies, and Florida, Virginia and Washington science. Washington math and English still link to the Common Core. In the other direction, Maryland and Minnesota math, Kentucky English and Oklahoma science already link to the new document. Say in the report which document was used.
@@ -168,6 +168,24 @@ The way to 100 percent needs an answer for every standard, and not only for thos
 - The names are codes of the four shared sets, of any subject, or [targets](#our-own-targets) such as `math/double-in-the-head`.
 - `adds` and `only` are in our own words, never the text of the standard.
 - Where a standard has an answer here, only that counts, over the script and over the older readings. For a code that stands for several standards, the answer is about all of them, so it is not `repeated` any more.
+
+How a round of reading goes:
+
+1. Two readers judge every standard on its own, without seeing each other's answers. Different texts are read once, also when several states use them.
+2. Where they disagree about the level, a lead who has read neither decides. When the lead cannot tell, the weaker answer stands. Where both see the same level but name other codes, all codes of both count for `same`, and the shorter list for `part`.
+3. [The sample](#the-sample-of-each-round) is judged before the answers are merged.
+
+In December 2026 the two readers disagreed about the level in 7 of 100 cases in math, 10 in English, 12 in science and 13 in social studies. The sample held 4,901 links. By at least one of the two reviewers, 93 claimed too much (1.9 in 100). All readers were AI agents. No teacher has checked the answers yet ([#359](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/359)).
+
+### The sample of each round
+
+A link that claims too much makes a state look more covered than it is. So two reviewers who took no part in the round judge a random sample: at least 30 links (`same` or `part`) for each state and subject, or all of them where there are fewer.
+
+- **Too much:** a learner who passes a fair test on the linked standards, plus what `adds` says, would still lack something the state clearly asks. One of the two reviewers is enough for a link to count here, and it is corrected.
+- **Too little:** the state asks for no more than the linked standards. It is corrected when both say so, and does not stop the round.
+- At most 2 in 100 links of the round may claim too much. Above that, the round is read again for the pattern that was found, and sampled again.
+
+The results are in `docs/quality/state-alignment/read/checks.json`, one entry for each round with the date that the readings carry in `read`. `npm test` fails when a round has no sample or too many wrong links.
 
 ### Our own targets
 

@@ -10,22 +10,22 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 55 of 84   | 24 + 55 of 84    |
-| Math           | 3-5    | 59 + 50 of 109  | 59 + 50 of 109   |
-| Math           | 6-8    | 60 + 55 of 133  | 60 + 55 of 133   |
-| Math           | 9-12   | 42 + 118 of 201 | 42 + 118 of 201  |
-| English        | K-2    | 38 + 110 of 293 | 38 + 110 of 293  |
-| English        | 3-5    | 70 + 179 of 321 | 70 + 179 of 321  |
-| English        | 6-8    | 70 + 106 of 276 | 70 + 106 of 276  |
-| English        | 9-12   | 37 + 72 of 172  | 37 + 72 of 172   |
+| Math           | K-2    | 25 + 58 of 84   | 25 + 58 of 84    |
+| Math           | 3-5    | 60 + 49 of 109  | 60 + 49 of 109   |
+| Math           | 6-8    | 71 + 57 of 133  | 71 + 57 of 133   |
+| Math           | 9-12   | 50 + 117 of 201 | 50 + 117 of 201  |
+| English        | K-2    | 54 + 110 of 293 | 54 + 110 of 293  |
+| English        | 3-5    | 90 + 173 of 321 | 90 + 173 of 321  |
+| English        | 6-8    | 81 + 95 of 276  | 81 + 95 of 276   |
+| English        | 9-12   | 46 + 60 of 172  | 46 + 60 of 172   |
 | Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
 | Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 0 + 3 of 15     | 0 + 3 of 15      |
-| Social studies | 3-5    | 0 + 3 of 30     | 0 + 3 of 30      |
-| Social studies | 6-8    | 0 + 17 of 100   | 0 + 17 of 100    |
-| Social studies | 9-12   | 2 + 17 of 175   | 2 + 17 of 175    |
+| Social studies | K-2    | 1 + 9 of 15     | 1 + 9 of 15      |
+| Social studies | 3-5    | 1 + 15 of 35    | 1 + 15 of 35     |
+| Social studies | 6-8    | 4 + 44 of 100   | 4 + 44 of 100    |
+| Social studies | 9-12   | 35 + 71 of 175  | 35 + 71 of 175   |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 6 of our courses with tests or program standards of Kansas. What they found stands in the result of each course.
 

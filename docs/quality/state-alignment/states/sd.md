@@ -10,22 +10,22 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 22 + 59 of 92   | 22 + 59 of 92    |
-| Math           | 3-5    | 63 + 52 of 132  | 63 + 52 of 132   |
-| Math           | 6-8    | 77 + 51 of 129  | 77 + 51 of 129   |
-| Math           | 9-12   | 49 + 110 of 227 | 49 + 110 of 227  |
-| English        | K-2    | 11 + 94 of 305  | 11 + 94 of 305   |
-| English        | 3-5    | 42 + 172 of 309 | 42 + 172 of 309  |
-| English        | 6-8    | 66 + 113 of 369 | 66 + 113 of 369  |
-| English        | 9-12   | 31 + 92 of 280  | 31 + 92 of 280   |
-| Science        | K-2    | 3 + 29 of 33    | 3 + 29 of 33     |
-| Science        | 3-5    | 16 + 29 of 45   | 16 + 29 of 45    |
-| Science        | 6-8    | 21 + 36 of 57   | 21 + 36 of 57    |
-| Science        | 9-12   | 25 + 41 of 69   | 25 + 41 of 69    |
-| Social studies | K-2    | 1 + 26 of 183   | 1 + 26 of 183    |
-| Social studies | 3-5    | 0 + 39 of 229   | 0 + 39 of 229    |
-| Social studies | 6-8    | 2 + 42 of 304   | 2 + 42 of 304    |
-| Social studies | 9-12   | 2 + 63 of 653   | 2 + 63 of 653    |
+| Math           | K-2    | 28 + 63 of 92   | 28 + 63 of 92    |
+| Math           | 3-5    | 67 + 65 of 132  | 67 + 65 of 132   |
+| Math           | 6-8    | 78 + 51 of 129  | 78 + 51 of 129   |
+| Math           | 9-12   | 56 + 130 of 227 | 56 + 130 of 227  |
+| English        | K-2    | 40 + 143 of 305 | 40 + 143 of 305  |
+| English        | 3-5    | 66 + 180 of 309 | 66 + 180 of 309  |
+| English        | 6-8    | 94 + 138 of 369 | 94 + 138 of 369  |
+| English        | 9-12   | 51 + 116 of 280 | 51 + 116 of 280  |
+| Science        | K-2    | 7 + 25 of 33    | 7 + 25 of 33     |
+| Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
+| Science        | 6-8    | 28 + 29 of 57   | 28 + 29 of 57    |
+| Science        | 9-12   | 31 + 35 of 69   | 31 + 35 of 69    |
+| Social studies | K-2    | 1 + 25 of 183   | 1 + 25 of 183    |
+| Social studies | 3-5    | 1 + 47 of 229   | 1 + 47 of 229    |
+| Social studies | 6-8    | 2 + 65 of 304   | 2 + 65 of 304    |
+| Social studies | 9-12   | 2 + 143 of 653  | 2 + 143 of 653   |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of South Dakota itself.
 

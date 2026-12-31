@@ -22,10 +22,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 26 + 35 of 93   | 26 + 35 of 93    |
-| Social studies | 3-5    | 17 + 74 of 123  | 17 + 74 of 123   |
-| Social studies | 6-8    | 28 + 57 of 126  | 28 + 57 of 126   |
-| Social studies | 9-12   | 14 + 79 of 169  | 14 + 79 of 169   |
+| Social studies | K-2    | 31 + 43 of 93   | 31 + 43 of 93    |
+| Social studies | 3-5    | 17 + 91 of 123  | 17 + 91 of 123   |
+| Social studies | 6-8    | 32 + 78 of 126  | 32 + 78 of 126   |
+| Social studies | 9-12   | 14 + 102 of 169 | 14 + 102 of 169  |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
 

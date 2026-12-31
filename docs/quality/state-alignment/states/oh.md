@@ -10,21 +10,21 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 20 + 55 of 79   | 20 + 55 of 79    |
-| Math           | 3-5    | 59 + 54 of 121  | 59 + 54 of 121   |
-| Math           | 6-8    | 72 + 55 of 143  | 72 + 55 of 143   |
-| Math           | 9-12   | 49 + 118 of 234 | 49 + 118 of 234  |
-| English        | K-2    | 42 + 89 of 232  | 42 + 89 of 232   |
-| English        | 3-5    | 62 + 160 of 272 | 62 + 160 of 272  |
-| English        | 6-8    | 78 + 121 of 299 | 78 + 121 of 299  |
-| English        | 9-12   | 21 + 65 of 126  | 21 + 65 of 126   |
-| Science        | K-2    | 0 + 9 of 18     | 0 + 9 of 18      |
-| Science        | 3-5    | 3 + 10 of 23    | 3 + 10 of 23     |
-| Science        | 6-8    | 1 + 23 of 33    | 1 + 23 of 33     |
-| Science        | 9-12   | 1 + 45 of 115   | 1 + 45 of 115    |
-| Social studies | K-2    | 5 + 24 of 43    | 5 + 24 of 43     |
-| Social studies | 3-5    | 3 + 29 of 58    | 3 + 29 of 58     |
-| Social studies | 6-8    | 5 + 30 of 63    | 5 + 30 of 63     |
+| Math           | K-2    | 26 + 52 of 79   | 26 + 52 of 79    |
+| Math           | 3-5    | 62 + 59 of 121  | 62 + 59 of 121   |
+| Math           | 6-8    | 78 + 61 of 143  | 78 + 61 of 143   |
+| Math           | 9-12   | 63 + 136 of 234 | 63 + 136 of 234  |
+| English        | K-2    | 48 + 95 of 232  | 48 + 95 of 232   |
+| English        | 3-5    | 72 + 164 of 272 | 72 + 164 of 272  |
+| English        | 6-8    | 91 + 114 of 299 | 91 + 114 of 299  |
+| English        | 9-12   | 28 + 42 of 126  | 28 + 42 of 126   |
+| Science        | K-2    | 0 + 12 of 18    | 0 + 12 of 18     |
+| Science        | 3-5    | 7 + 11 of 23    | 7 + 11 of 23     |
+| Science        | 6-8    | 4 + 21 of 33    | 4 + 21 of 33     |
+| Science        | 9-12   | 5 + 57 of 115   | 5 + 57 of 115    |
+| Social studies | K-2    | 6 + 22 of 43    | 6 + 22 of 43     |
+| Social studies | 3-5    | 3 + 34 of 58    | 3 + 34 of 58     |
+| Social studies | 6-8    | 5 + 37 of 63    | 5 + 37 of 63     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 13 of our courses with tests or program standards of Ohio. What they found stands in the result of each course.
 

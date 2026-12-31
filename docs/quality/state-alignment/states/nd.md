@@ -10,18 +10,18 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject | Grades | Today           | With all courses |
 | ------- | ------ | --------------- | ---------------- |
-| Math    | K-2    | 7 + 51 of 80    | 7 + 51 of 80     |
-| Math    | 3-5    | 18 + 55 of 91   | 18 + 55 of 91    |
-| Math    | 6-8    | 22 + 49 of 79   | 22 + 49 of 79    |
-| Math    | 9-12   | 30 + 114 of 197 | 30 + 114 of 197  |
-| English | K-2    | 2 + 50 of 202   | 2 + 50 of 202    |
-| English | 3-5    | 9 + 108 of 211  | 9 + 108 of 211   |
-| English | 6-8    | 14 + 60 of 123  | 14 + 60 of 123   |
-| English | 9-12   | 9 + 51 of 101   | 9 + 51 of 101    |
-| Science | K-2    | 6 + 26 of 33    | 6 + 26 of 33     |
-| Science | 3-5    | 16 + 26 of 42   | 16 + 26 of 42    |
-| Science | 6-8    | 24 + 34 of 58   | 24 + 34 of 58    |
-| Science | 9-12   | 27 + 39 of 69   | 27 + 39 of 69    |
+| Math    | K-2    | 13 + 56 of 80   | 13 + 56 of 80    |
+| Math    | 3-5    | 28 + 59 of 91   | 28 + 59 of 91    |
+| Math    | 6-8    | 36 + 39 of 79   | 36 + 39 of 79    |
+| Math    | 9-12   | 44 + 114 of 197 | 44 + 114 of 197  |
+| English | K-2    | 16 + 128 of 202 | 16 + 128 of 202  |
+| English | 3-5    | 29 + 157 of 211 | 29 + 157 of 211  |
+| English | 6-8    | 22 + 64 of 123  | 22 + 64 of 123   |
+| English | 9-12   | 12 + 67 of 101  | 12 + 67 of 101   |
+| Science | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
+| Science | 3-5    | 22 + 20 of 42   | 22 + 20 of 42    |
+| Science | 6-8    | 29 + 29 of 58   | 29 + 29 of 58    |
+| Science | 9-12   | 31 + 35 of 69   | 31 + 35 of 69    |
 
 Not compared: Social studies, Arts, Computing and Career and technical education. No course was compared with a test of North Dakota itself.
 

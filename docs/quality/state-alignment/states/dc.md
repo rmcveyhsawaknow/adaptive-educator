@@ -22,10 +22,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 10 + 34 of 94   | 10 + 34 of 94    |
-| Social studies | 3-5    | 0 + 40 of 151   | 0 + 40 of 151    |
-| Social studies | 6-8    | 4 + 65 of 215   | 4 + 65 of 215    |
-| Social studies | 9-12   | 0 + 63 of 338   | 0 + 63 of 338    |
+| Social studies | K-2    | 12 + 49 of 94   | 12 + 49 of 94    |
+| Social studies | 3-5    | 0 + 60 of 151   | 0 + 60 of 151    |
+| Social studies | 6-8    | 4 + 83 of 215   | 4 + 83 of 215    |
+| Social studies | 9-12   | 0 + 77 of 338   | 0 + 77 of 338    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of District of Columbia. What they found stands in the result of each course.
 

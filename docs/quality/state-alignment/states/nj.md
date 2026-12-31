@@ -10,22 +10,22 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 52 of 82   | 24 + 52 of 82    |
-| Math           | 3-5    | 61 + 53 of 124  | 61 + 53 of 124   |
-| Math           | 6-8    | 77 + 50 of 129  | 77 + 50 of 129   |
-| Math           | 9-12   | 52 + 106 of 193 | 52 + 106 of 193  |
-| English        | K-2    | 19 + 96 of 287  | 19 + 96 of 287   |
-| English        | 3-5    | 34 + 156 of 253 | 34 + 156 of 253  |
-| English        | 6-8    | 33 + 119 of 211 | 33 + 119 of 211  |
-| English        | 9-12   | 20 + 67 of 135  | 20 + 67 of 135   |
+| Math           | K-2    | 24 + 54 of 82   | 24 + 54 of 82    |
+| Math           | 3-5    | 64 + 51 of 124  | 64 + 51 of 124   |
+| Math           | 6-8    | 77 + 52 of 129  | 77 + 52 of 129   |
+| Math           | 9-12   | 52 + 108 of 193 | 52 + 108 of 193  |
+| English        | K-2    | 36 + 175 of 287 | 36 + 175 of 287  |
+| English        | 3-5    | 48 + 187 of 253 | 48 + 187 of 253  |
+| English        | 6-8    | 52 + 105 of 211 | 52 + 105 of 211  |
+| English        | 9-12   | 28 + 70 of 135  | 28 + 70 of 135   |
 | Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
 | Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 7 + 30 of 54    | 7 + 30 of 54     |
-| Social studies | 3-5    | 6 + 43 of 100   | 6 + 43 of 100    |
-| Social studies | 6-8    | 0 + 44 of 109   | 0 + 44 of 109    |
-| Social studies | 9-12   | 1 + 65 of 266   | 1 + 65 of 266    |
+| Social studies | K-2    | 12 + 29 of 54   | 12 + 29 of 54    |
+| Social studies | 3-5    | 10 + 52 of 100  | 10 + 52 of 100   |
+| Social studies | 6-8    | 0 + 60 of 109   | 0 + 60 of 109    |
+| Social studies | 9-12   | 2 + 190 of 266  | 2 + 190 of 266   |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 26 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
 

@@ -22,10 +22,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 1 + 15 of 39    | 1 + 15 of 39     |
-| Social studies | 3-5    | 2 + 25 of 66    | 2 + 25 of 66     |
-| Social studies | 6-8    | 1 + 21 of 54    | 1 + 21 of 54     |
-| Social studies | 9-12   | 1 + 34 of 106   | 1 + 34 of 106    |
+| Social studies | K-2    | 1 + 18 of 39    | 1 + 18 of 39     |
+| Social studies | 3-5    | 3 + 29 of 66    | 3 + 29 of 66     |
+| Social studies | 6-8    | 1 + 14 of 54    | 1 + 14 of 54     |
+| Social studies | 9-12   | 4 + 52 of 106   | 4 + 52 of 106    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of New Hampshire itself.
 

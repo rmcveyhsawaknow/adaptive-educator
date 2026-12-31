@@ -10,22 +10,22 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today            | With all courses |
 | -------------- | ------ | ---------------- | ---------------- |
-| Math           | K-2    | 24 + 52 of 79    | 24 + 52 of 79    |
-| Math           | 3-5    | 63 + 51 of 115   | 63 + 51 of 115   |
-| Math           | 6-8    | 75 + 54 of 135   | 75 + 54 of 135   |
-| Math           | 9-12   | 164 + 357 of 672 | 164 + 357 of 672 |
-| English        | K-2    | 40 + 83 of 235   | 40 + 83 of 235   |
-| English        | 3-5    | 60 + 157 of 275  | 60 + 157 of 275  |
-| English        | 6-8    | 51 + 117 of 282  | 51 + 117 of 282  |
-| English        | 9-12   | 45 + 74 of 252   | 45 + 74 of 252   |
-| Science        | K-2    | 4 + 20 of 32     | 4 + 20 of 32     |
-| Science        | 3-5    | 13 + 28 of 49    | 13 + 28 of 49    |
-| Science        | 6-8    | 19 + 32 of 73    | 19 + 32 of 73    |
-| Science        | 9-12   | 12 + 42 of 84    | 12 + 42 of 84    |
-| Social studies | K-2    | 12 + 28 of 154   | 12 + 28 of 154   |
-| Social studies | 3-5    | 0 + 53 of 234    | 0 + 53 of 234    |
-| Social studies | 6-8    | 0 + 57 of 176    | 0 + 57 of 176    |
-| Social studies | 9-12   | 1 + 77 of 398    | 1 + 77 of 398    |
+| Math           | K-2    | 24 + 53 of 79    | 24 + 53 of 79    |
+| Math           | 3-5    | 64 + 51 of 115   | 64 + 51 of 115   |
+| Math           | 6-8    | 77 + 56 of 135   | 77 + 56 of 135   |
+| Math           | 9-12   | 171 + 383 of 672 | 171 + 383 of 672 |
+| English        | K-2    | 41 + 89 of 235   | 41 + 89 of 235   |
+| English        | 3-5    | 62 + 161 of 275  | 62 + 161 of 275  |
+| English        | 6-8    | 67 + 109 of 282  | 67 + 109 of 282  |
+| English        | 9-12   | 52 + 79 of 252   | 52 + 79 of 252   |
+| Science        | K-2    | 4 + 26 of 32     | 4 + 26 of 32     |
+| Science        | 3-5    | 15 + 32 of 49    | 15 + 32 of 49    |
+| Science        | 6-8    | 23 + 37 of 73    | 23 + 37 of 73    |
+| Science        | 9-12   | 14 + 47 of 84    | 14 + 47 of 84    |
+| Social studies | K-2    | 25 + 54 of 154   | 25 + 54 of 154   |
+| Social studies | 3-5    | 12 + 151 of 234  | 12 + 151 of 234  |
+| Social studies | 6-8    | 3 + 63 of 176    | 3 + 63 of 176    |
+| Social studies | 9-12   | 12 + 171 of 398  | 12 + 171 of 398  |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 116 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
 

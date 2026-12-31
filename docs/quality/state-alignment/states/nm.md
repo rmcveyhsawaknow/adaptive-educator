@@ -14,18 +14,18 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 64 + 50 of 114  | 64 + 50 of 114   |
 | Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
 | Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2    | 46 + 88 of 240  | 46 + 88 of 240   |
-| English        | 3-5    | 70 + 156 of 289 | 70 + 156 of 289  |
-| English        | 6-8    | 81 + 94 of 298  | 81 + 94 of 298   |
-| English        | 9-12   | 53 + 65 of 236  | 53 + 65 of 236   |
+| English        | K-2    | 46 + 93 of 240  | 46 + 93 of 240   |
+| English        | 3-5    | 70 + 169 of 289 | 70 + 169 of 289  |
+| English        | 6-8    | 81 + 105 of 298 | 81 + 105 of 298  |
+| English        | 9-12   | 53 + 69 of 236  | 53 + 69 of 236   |
 | Science        | K-2    | 8 + 24 of 34    | 8 + 24 of 34     |
 | Science        | 3-5    | 25 + 20 of 46   | 25 + 20 of 46    |
 | Science        | 6-8    | 30 + 29 of 60   | 30 + 29 of 60    |
-| Science        | 9-12   | 33 + 35 of 73   | 33 + 35 of 73    |
-| Social studies | K-2    | 7 + 33 of 81    | 7 + 33 of 81     |
-| Social studies | 3-5    | 3 + 53 of 91    | 3 + 53 of 91     |
-| Social studies | 6-8    | 4 + 63 of 238   | 4 + 63 of 238    |
-| Social studies | 9-12   | 28 + 82 of 379  | 28 + 82 of 379   |
+| Science        | 9-12   | 33 + 36 of 73   | 33 + 36 of 73    |
+| Social studies | K-2    | 9 + 43 of 81    | 9 + 43 of 81     |
+| Social studies | 3-5    | 9 + 45 of 91    | 9 + 45 of 91     |
+| Social studies | 6-8    | 8 + 89 of 238   | 8 + 89 of 238    |
+| Social studies | 9-12   | 38 + 214 of 379 | 38 + 214 of 379  |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 6 of our courses with tests or program standards of New Mexico. What they found stands in the result of each course.
 

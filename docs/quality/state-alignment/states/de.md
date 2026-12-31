@@ -22,9 +22,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | 3-5    | 1 + 17 of 22    | 1 + 17 of 22     |
-| Social studies | 6-8    | 1 + 17 of 23    | 1 + 17 of 23     |
-| Social studies | 9-12   | 1 + 19 of 21    | 1 + 19 of 21     |
+| Social studies | 3-5    | 2 + 16 of 22    | 2 + 16 of 22     |
+| Social studies | 6-8    | 1 + 14 of 23    | 1 + 14 of 23     |
+| Social studies | 9-12   | 2 + 11 of 21    | 2 + 11 of 21     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Delaware. What they found stands in the result of each course.
 

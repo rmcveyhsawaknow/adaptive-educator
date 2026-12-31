@@ -22,10 +22,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
 | Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
 | Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 3 + 31 of 66    | 3 + 31 of 66     |
-| Social studies | 3-5    | 3 + 50 of 100   | 3 + 50 of 100    |
-| Social studies | 6-8    | 6 + 57 of 121   | 6 + 57 of 121    |
-| Social studies | 9-12   | 9 + 63 of 138   | 9 + 63 of 138    |
+| Social studies | K-2    | 7 + 38 of 66    | 7 + 38 of 66     |
+| Social studies | 3-5    | 7 + 52 of 100   | 7 + 52 of 100    |
+| Social studies | 6-8    | 7 + 60 of 121   | 7 + 60 of 121    |
+| Social studies | 9-12   | 15 + 83 of 138  | 15 + 83 of 138   |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Nevada itself.
 

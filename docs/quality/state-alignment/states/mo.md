@@ -10,22 +10,22 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 11 + 65 of 96   | 11 + 65 of 96    |
-| Math           | 3-5    | 19 + 89 of 136  | 19 + 89 of 136   |
-| Math           | 6-8    | 23 + 125 of 193 | 23 + 125 of 193  |
-| Math           | 9-12   | 13 + 112 of 142 | 13 + 112 of 142  |
-| English        | K-2    | 15 + 74 of 404  | 15 + 74 of 404   |
-| English        | 3-5    | 26 + 151 of 430 | 26 + 151 of 430  |
-| English        | 6-8    | 19 + 69 of 123  | 19 + 69 of 123   |
-| English        | 9-12   | 4 + 46 of 76    | 4 + 46 of 76     |
-| Science        | K-2    | 3 + 28 of 38    | 3 + 28 of 38     |
-| Science        | 3-5    | 14 + 31 of 51   | 14 + 31 of 51    |
-| Science        | 6-8    | 19 + 34 of 54   | 19 + 34 of 54    |
-| Science        | 9-12   | 19 + 46 of 71   | 19 + 46 of 71    |
-| Social studies | K-2    | 9 + 28 of 98    | 9 + 28 of 98     |
-| Social studies | 3-5    | 4 + 55 of 158   | 4 + 55 of 158    |
-| Social studies | 6-8    | 7 + 48 of 176   | 7 + 48 of 176    |
-| Social studies | 9-12   | 5 + 48 of 213   | 5 + 48 of 213    |
+| Math           | K-2    | 22 + 66 of 96   | 22 + 66 of 96    |
+| Math           | 3-5    | 51 + 82 of 136  | 51 + 82 of 136   |
+| Math           | 6-8    | 97 + 91 of 193  | 97 + 91 of 193   |
+| Math           | 9-12   | 41 + 93 of 142  | 41 + 93 of 142   |
+| English        | K-2    | 50 + 199 of 404 | 50 + 199 of 404  |
+| English        | 3-5    | 52 + 288 of 430 | 52 + 288 of 430  |
+| English        | 6-8    | 38 + 48 of 123  | 38 + 48 of 123   |
+| English        | 9-12   | 17 + 34 of 76   | 17 + 34 of 76    |
+| Science        | K-2    | 4 + 32 of 38    | 4 + 32 of 38     |
+| Science        | 3-5    | 23 + 25 of 51   | 23 + 25 of 51    |
+| Science        | 6-8    | 26 + 28 of 54   | 26 + 28 of 54    |
+| Science        | 9-12   | 32 + 37 of 71   | 32 + 37 of 71    |
+| Social studies | K-2    | 12 + 45 of 98   | 12 + 45 of 98    |
+| Social studies | 3-5    | 4 + 81 of 158   | 4 + 81 of 158    |
+| Social studies | 6-8    | 10 + 67 of 176  | 10 + 67 of 176   |
+| Social studies | 9-12   | 5 + 61 of 213   | 5 + 61 of 213    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Missouri. What they found stands in the result of each course.
 

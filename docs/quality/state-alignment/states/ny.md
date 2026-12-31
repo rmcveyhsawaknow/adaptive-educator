@@ -10,22 +10,22 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 22 + 55 of 90   | 22 + 55 of 90    |
-| Math           | 3-5    | 62 + 59 of 128  | 62 + 59 of 128   |
-| Math           | 6-8    | 67 + 59 of 127  | 67 + 59 of 127   |
-| Math           | 9-12   | 39 + 123 of 211 | 39 + 123 of 211  |
-| English        | K-2    | 15 + 63 of 156  | 15 + 63 of 156   |
-| English        | 3-5    | 30 + 110 of 184 | 30 + 110 of 184  |
-| English        | 6-8    | 32 + 107 of 225 | 32 + 107 of 225  |
-| English        | 9-12   | 10 + 45 of 112  | 10 + 45 of 112   |
-| Science        | K-2    | 8 + 24 of 34    | 8 + 24 of 34     |
+| Math           | K-2    | 28 + 57 of 90   | 28 + 57 of 90    |
+| Math           | 3-5    | 62 + 66 of 128  | 62 + 66 of 128   |
+| Math           | 6-8    | 75 + 51 of 127  | 75 + 51 of 127   |
+| Math           | 9-12   | 49 + 127 of 211 | 49 + 127 of 211  |
+| English        | K-2    | 26 + 72 of 156  | 26 + 72 of 156   |
+| English        | 3-5    | 38 + 122 of 184 | 38 + 122 of 184  |
+| English        | 6-8    | 45 + 108 of 225 | 45 + 108 of 225  |
+| English        | 9-12   | 15 + 54 of 112  | 15 + 54 of 112   |
+| Science        | K-2    | 8 + 25 of 34    | 8 + 25 of 34     |
 | Science        | 3-5    | 25 + 20 of 46   | 25 + 20 of 46    |
-| Science        | 6-8    | 30 + 29 of 62   | 30 + 29 of 62    |
-| Science        | 9-12   | 33 + 34 of 79   | 33 + 34 of 79    |
-| Social studies | K-2    | 10 + 28 of 105  | 10 + 28 of 105   |
-| Social studies | 3-5    | 0 + 29 of 95    | 0 + 29 of 95     |
-| Social studies | 6-8    | 0 + 40 of 130   | 0 + 40 of 130    |
-| Social studies | 9-12   | 10 + 38 of 241  | 10 + 38 of 241   |
+| Science        | 6-8    | 30 + 30 of 62   | 30 + 30 of 62    |
+| Science        | 9-12   | 34 + 35 of 79   | 34 + 35 of 79    |
+| Social studies | K-2    | 12 + 52 of 105  | 12 + 52 of 105   |
+| Social studies | 3-5    | 1 + 34 of 95    | 1 + 34 of 95     |
+| Social studies | 6-8    | 0 + 62 of 130   | 0 + 62 of 130    |
+| Social studies | 9-12   | 13 + 81 of 241  | 13 + 81 of 241   |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of New York itself.
 

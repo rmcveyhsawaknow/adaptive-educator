@@ -8,24 +8,24 @@ Department of education: [Hawaiʻi State Department of Education](https://hawaii
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 52 of 77   | 24 + 52 of 77    |
-| Math           | 3-5    | 64 + 50 of 114  | 64 + 50 of 114   |
-| Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
-| Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2    | 50 + 100 of 330 | 50 + 100 of 330  |
-| English        | 3-5    | 88 + 170 of 343 | 88 + 170 of 343  |
-| English        | 6-8    | 68 + 100 of 310 | 68 + 100 of 310  |
-| English        | 9-12   | 42 + 70 of 195  | 42 + 70 of 195   |
-| Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
-| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
-| Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 13 + 18 of 50   | 13 + 18 of 50    |
-| Social studies | 3-5    | 6 + 33 of 67    | 6 + 33 of 67     |
-| Social studies | 6-8    | 1 + 41 of 77    | 1 + 41 of 77     |
-| Social studies | 9-12   | 2 + 39 of 95    | 2 + 39 of 95     |
+| Subject        | Grades | Today            | With all courses |
+| -------------- | ------ | ---------------- | ---------------- |
+| Math           | K-2    | 24 + 52 of 77    | 24 + 52 of 77    |
+| Math           | 3-5    | 64 + 50 of 114   | 64 + 50 of 114   |
+| Math           | 6-8    | 77 + 49 of 126   | 77 + 49 of 126   |
+| Math           | 9-12   | 52 + 107 of 192  | 52 + 107 of 192  |
+| English        | K-2    | 57 + 136 of 330  | 57 + 136 of 330  |
+| English        | 3-5    | 100 + 191 of 343 | 100 + 191 of 343 |
+| English        | 6-8    | 80 + 110 of 310  | 80 + 110 of 310  |
+| English        | 9-12   | 57 + 67 of 195   | 57 + 67 of 195   |
+| Science        | K-2    | 8 + 24 of 33     | 8 + 24 of 33     |
+| Science        | 3-5    | 25 + 20 of 45    | 25 + 20 of 45    |
+| Science        | 6-8    | 30 + 29 of 59    | 30 + 29 of 59    |
+| Science        | 9-12   | 33 + 35 of 71    | 33 + 35 of 71    |
+| Social studies | K-2    | 15 + 27 of 50    | 15 + 27 of 50    |
+| Social studies | 3-5    | 7 + 34 of 67     | 7 + 34 of 67     |
+| Social studies | 6-8    | 1 + 39 of 77     | 1 + 39 of 77     |
+| Social studies | 9-12   | 2 + 64 of 95     | 2 + 64 of 95     |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Hawaii itself.
 

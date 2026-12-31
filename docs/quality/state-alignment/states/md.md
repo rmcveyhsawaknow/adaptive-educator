@@ -10,22 +10,22 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject        | Grades | Today             | With all courses  |
 | -------------- | ------ | ----------------- | ----------------- |
-| Math           | K-2    | 17 + 48 of 112    | 17 + 48 of 112    |
-| Math           | 3-5    | 34 + 97 of 198    | 34 + 97 of 198    |
-| Math           | 6-8    | 59 + 88 of 192    | 59 + 88 of 192    |
-| Math           | 9-12   | 21 + 77 of 159    | 21 + 77 of 159    |
-| English        | K-2    | 42 + 94 of 1035   | 42 + 94 of 1035   |
-| English        | 3-5    | 108 + 165 of 1287 | 108 + 165 of 1287 |
-| English        | 6-8    | 74 + 105 of 993   | 74 + 105 of 993   |
-| English        | 9-12   | 37 + 65 of 597    | 37 + 65 of 597    |
-| Science        | K-2    | 8 + 24 of 118     | 8 + 24 of 118     |
-| Science        | 3-5    | 25 + 20 of 162    | 25 + 20 of 162    |
-| Science        | 6-8    | 30 + 29 of 225    | 30 + 29 of 225    |
-| Science        | 9-12   | 33 + 35 of 250    | 33 + 35 of 250    |
-| Social studies | K-2    | 13 + 53 of 161    | 13 + 53 of 161    |
-| Social studies | 3-5    | 1 + 45 of 114     | 1 + 45 of 114     |
-| Social studies | 6-8    | 1 + 39 of 183     | 1 + 39 of 183     |
-| Social studies | 9-12   | 0 + 39 of 279     | 0 + 39 of 279     |
+| Math           | K-2    | 20 + 85 of 112    | 20 + 85 of 112    |
+| Math           | 3-5    | 65 + 122 of 198   | 65 + 122 of 198   |
+| Math           | 6-8    | 95 + 91 of 192    | 95 + 91 of 192    |
+| Math           | 9-12   | 30 + 110 of 159   | 30 + 110 of 159   |
+| English        | K-2    | 126 + 469 of 1035 | 126 + 469 of 1035 |
+| English        | 3-5    | 243 + 876 of 1287 | 243 + 876 of 1287 |
+| English        | 6-8    | 270 + 432 of 993  | 270 + 432 of 993  |
+| English        | 9-12   | 115 + 291 of 597  | 115 + 291 of 597  |
+| Science        | K-2    | 17 + 75 of 118    | 17 + 75 of 118    |
+| Science        | 3-5    | 47 + 77 of 162    | 47 + 77 of 162    |
+| Science        | 6-8    | 67 + 104 of 225   | 67 + 104 of 225   |
+| Science        | 9-12   | 64 + 127 of 250   | 64 + 127 of 250   |
+| Social studies | K-2    | 19 + 82 of 161    | 19 + 82 of 161    |
+| Social studies | 3-5    | 2 + 60 of 114     | 2 + 60 of 114     |
+| Social studies | 6-8    | 1 + 76 of 183     | 1 + 76 of 183     |
+| Social studies | 9-12   | 0 + 137 of 279    | 0 + 137 of 279    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 14 of our courses with tests or program standards of Maryland. What they found stands in the result of each course.
 
