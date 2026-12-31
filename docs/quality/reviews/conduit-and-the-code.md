@@ -1,10 +1,10 @@
 # Review of Conduit and the electrical code
 
 - Verdict: passed
-- Fingerprint: 6308b5bec39fa69a
-- Reviewed: 2026-12-30
+- Fingerprint: 999fd7b2555b3134
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8252778716
 
 ## Points
 
@@ -37,3 +37,4 @@ The state evaluation ([#1392](https://github.com/rmcveyhsawaknow/adaptive-educat
 ## Later changes
 
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The reply on a larger breaker says that it can start a fire. The guide of the CPSC was opened and says so. Points and floors were counted again: the task with the model cannot fill the part of its skill alone. The owner approved the changed safety sentences on 2026-12-30 at 22:45 UTC (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266). The rest of the list stands as signed before (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1114#issuecomment-8198892620). Every change was read. Only one reply changed, so nothing had to be played.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. When the lock comes off the breaker, the test for zero from before does not count any more. In code, the lock was taken off and put back before each single step on the wires: the alarm about the test stops every one. After a new zero, all the rest can be done. Without the lock, the learner reads about the lock. The alarm about the lock now stands before the one about the test, with the same words. The labs with this rule were played in 3D and in flat view with the keyboard on a desktop, with the lock taken off and put back: the alarm comes, a new zero is enough, and the lab can be finished. The test was played there in the right order, and all is right. The owner approved the rule on 2026-12-31 at 11:32 UTC (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8252778716). The rest of the list stands as signed before (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266).

@@ -196,7 +196,7 @@
           },
           "hint": "Off, locked, and then?",
           "feedback": "There is still voltage on the board. Check the breaker.",
-          "until": ["panel"]
+          "until": ["panel", "lock"]
         },
         {
           "id": "meter-again",
@@ -425,7 +425,11 @@
           "given": [
             {
               "target": "board",
-              "check": { "type": "equals", "property": "tight", "value": true },
+              "check": {
+                "type": "equals",
+                "property": "tight",
+                "value": true
+              },
               "feedback": "Something on the board is loose. With the breaker off, your lock on it and the board proved dead, put every part back and tighten every screw. Then test again."
             },
             {
@@ -494,18 +498,6 @@
       }
     },
     {
-      "id": "not-proved-dead-connect-lamp",
-      "name": "Work on a board that nobody tested",
-      "severity": "danger",
-      "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
-      "sources": ["cfr-333"],
-      "rule": {
-        "type": "require-before",
-        "step": "prove-dead",
-        "before": "connect-lamp"
-      }
-    },
-    {
       "id": "no-lock-connect-lamp",
       "name": "Work without your lock on the breaker",
       "severity": "danger",
@@ -519,7 +511,7 @@
       }
     },
     {
-      "id": "not-proved-dead-connect-switch",
+      "id": "not-proved-dead-connect-lamp",
       "name": "Work on a board that nobody tested",
       "severity": "danger",
       "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
@@ -527,7 +519,7 @@
       "rule": {
         "type": "require-before",
         "step": "prove-dead",
-        "before": "connect-switch"
+        "before": "connect-lamp"
       }
     },
     {
@@ -544,7 +536,7 @@
       }
     },
     {
-      "id": "not-proved-dead-choose-wire",
+      "id": "not-proved-dead-connect-switch",
       "name": "Work on a board that nobody tested",
       "severity": "danger",
       "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
@@ -552,7 +544,7 @@
       "rule": {
         "type": "require-before",
         "step": "prove-dead",
-        "before": "choose-wire"
+        "before": "connect-switch"
       }
     },
     {
@@ -568,7 +560,7 @@
       }
     },
     {
-      "id": "not-proved-dead-tighten",
+      "id": "not-proved-dead-choose-wire",
       "name": "Work on a board that nobody tested",
       "severity": "danger",
       "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
@@ -576,7 +568,7 @@
       "rule": {
         "type": "require-before",
         "step": "prove-dead",
-        "before": "tighten"
+        "before": "choose-wire"
       }
     },
     {
@@ -588,6 +580,18 @@
       "rule": {
         "type": "require-before",
         "step": "lock-off",
+        "before": "tighten"
+      }
+    },
+    {
+      "id": "not-proved-dead-tighten",
+      "name": "Work on a board that nobody tested",
+      "severity": "danger",
+      "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
+      "sources": ["cfr-333"],
+      "rule": {
+        "type": "require-before",
+        "step": "prove-dead",
         "before": "tighten"
       }
     }

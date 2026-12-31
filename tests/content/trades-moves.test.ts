@@ -122,6 +122,9 @@ describe('the lock on the breaker', () => {
       expect(session.result).toBeFalsy()
       expect(session.isDone('lock-off')).toBe(false)
       attempt('lock-off')
+      // The zero from before the lock came off says nothing now.
+      expect(session.result).toBeFalsy()
+      for (const id of ['see-dead', 'meter-still-works', 'last-look']) attempt(id)
       expect(session.result?.passed).toBe(true)
     },
   )
@@ -787,6 +790,7 @@ describe('what the second look at the courses found (#1165)', () => {
       return
     }
     redo('lock-off')
+    redo('prove-dead')
     act(piece, 'disconnect')
     attempt(last)
     expect(session.result).toBeFalsy()
@@ -807,8 +811,9 @@ describe('what the second look at the courses found (#1165)', () => {
     const { session, to, act, attempt, redo, last } = await start(course, id)
     to(last)
     redo(id === 'switch-a-light' ? 'lock-off' : 'lock-on')
+    redo('prove-dead')
     act('switch', 'disconnect')
-    session.goOn?.()
+    expect(session.alarm).toBeFalsy()
     attempt('connect-switch')
     attempt('choose-wire')
     attempt(last)
@@ -1768,6 +1773,52 @@ describe('what was still untrue or unnoticed (#1294)', () => {
     expect(task!.alarm).toBeUndefined()
   })
 
+  it.each([
+    ['wire-a-light', 'switch-a-light', 'lock-off', 'prove-dead', 'connect-lamp'],
+    ['wire-a-light', 'wire-an-outlet', 'lock-off', 'prove-dead', 'connect-outlet'],
+    ['wire-a-light', 'wire-to-plan', 'lock-off', 'prove-dead', 'connect-lamp'],
+    ['plan-and-wire-a-room', 'power-for-a-room', 'lock-on', 'prove-dead', 'connect-lamp'],
+    ['plan-and-wire-a-room', 'check-outlets-task', 'lock-on', 'prove-dead', 'connect-left'],
+    [...BREAKER, 'lock-on', 'first-dead', 'connect-kitchen'],
+    [...PANEL, 't-lock', 't-dead', 't-connect'],
+    ['conduit-and-the-code', 'bend-prove-and-pull', 'lock-on', 'dead', 'wires'],
+    ['conduit-and-the-code', 'check-conduit-task', 't-lock-on', 't-dead', 't-wires'],
+  ])('asks for a new zero after the lock came off: %s, %s', async (course, id, lock, dead, work) => {
+    const { session, task, steps, to, act, redo, attempt } = await start(course, id)
+    const place = task ?? session
+    to(work)
+    if (task) session.leave()
+    act('lock', 'pick-up')
+    redo(lock)
+    attempt(work)
+    expect(place.alarm?.name).toMatch(/nobody tested|without|not tested|dead/i)
+    expect(place.alarm?.rule).toMatchObject({ step: dead, before: work })
+    place.goOn()
+    redo(dead)
+    // The rest can be done without another stop.
+    for (const step of steps.slice(steps.findIndex((step) => step.id === work))) {
+      attempt(step.id)
+      expect(place.alarm, step.id).toBeFalsy()
+    }
+    if (!task) expect(session.isDone(steps.at(-1)!.id)).toBe(true)
+  })
+
+  it.each([
+    ['wire-a-light', 'switch-a-light', 'lock-off', 'lamp-cable'],
+    ['wire-a-light', 'wire-an-outlet', 'lock-off', 'socket'],
+    ['plan-and-wire-a-room', 'power-for-a-room', 'lock-on', 'lamp-cable'],
+  ])('asks for a new zero before a repair at the end: %s, %s', async (course, id, lock, piece) => {
+    const { session, to, act, redo, last } = await start(course, id)
+    to(last)
+    redo(lock)
+    act(piece, 'disconnect')
+    expect(session.alarm?.name).toMatch(/on a board that nobody tested/)
+    session.goOn()
+    redo('prove-dead')
+    act(piece, 'disconnect')
+    expect(session.alarm).toBeFalsy()
+  })
+
   it('asks for a new pressure test after a change', async () => {
     const cut = await start('pipes-and-water-systems', 'a-line-for-the-preventer')
     cut.to('found-fall')
@@ -2083,7 +2134,9 @@ describe('the last points of the trades courses (#1416)', () => {
     if (task) session.leave()
     act(piece, 'disconnect')
     expect((task ?? session).alarm?.name).toMatch(/^Work(ing)? without your lock on the breaker$/)
-    if (task) expect(task.dangers).toHaveLength(1)
+    // The learner reads about the lock. Without it, the zero does not count any more either.
+    if (task)
+      expect(task.dangers).toEqual([expect.stringMatching(/no-lock/), expect.stringMatching(/dead/)])
   })
 
   it.each([
