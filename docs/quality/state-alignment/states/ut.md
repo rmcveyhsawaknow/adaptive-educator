@@ -6,33 +6,33 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
-| Math             | K-2                | 62 + 14 of 108, and 11 with a helper | 62 + 14 of 108, and 11 with a helper |
-| Math             | 3-5                | 125 + 15 of 155                      | 125 + 15 of 155                      |
-| Math             | 6-8                | 116 + 14 of 157                      | 116 + 14 of 157                      |
+| Math             | K-2                | 10 + 23 of 108                       | 10 + 23 of 108                       |
+| Math             | 3-5                | 126 + 14 of 155                      | 126 + 14 of 155                      |
+| Math             | 6-8                | 129 + 3 of 157                       | 129 + 3 of 157                       |
 | Math             | 9-12               | 136 + 54 of 259, and 3 with a helper | 136 + 54 of 259, and 3 with a helper |
-| English          | K-2                | 40 + 34 of 139, and 26 with a helper | 40 + 34 of 139, and 26 with a helper |
-| English          | 3-5                | 38 + 38 of 137, and 36 with a helper | 38 + 38 of 137, and 36 with a helper |
-| English          | 6-8                | 20 + 35 of 88, and 16 with a helper  | 20 + 35 of 88, and 16 with a helper  |
-| English          | 9-12               | 6 + 56 of 92                         | 6 + 56 of 92                         |
-| Science          | K-2                | 17 + 12 of 32, and 3 with a helper   | 17 + 12 of 32, and 3 with a helper   |
-| Science          | 3-5                | 25 + 14 of 40, and 1 with a helper   | 25 + 14 of 40, and 1 with a helper   |
-| Science          | 6-8                | 44 + 23 of 89                        | 44 + 23 of 89                        |
-| Science          | 9-12               | 32 + 117 of 217                      | 32 + 117 of 217                      |
-| Social studies   | K-2                | 10 + 20 of 53                        | 10 + 20 of 53                        |
-| Social studies   | 3-5                | 2 + 48 of 77                         | 2 + 48 of 77                         |
+| English          | K-2                | 10 + 18 of 139, and 2 with a helper  | 10 + 18 of 139, and 2 with a helper  |
+| English          | 3-5                | 40 + 35 of 137, and 37 with a helper | 40 + 35 of 137, and 37 with a helper |
+| English          | 6-8                | 28 + 26 of 88, and 17 with a helper  | 28 + 26 of 88, and 17 with a helper  |
+| English          | 9-12               | 9 + 38 of 92, and 23 with a helper   | 9 + 38 of 92, and 23 with a helper   |
+| Science          | K-2                | 2 + 4 of 32                          | 2 + 4 of 32                          |
+| Science          | 3-5                | 16 + 18 of 40, and 1 with a helper   | 16 + 18 of 40, and 1 with a helper   |
+| Science          | 6-8                | 48 + 19 of 89                        | 48 + 19 of 89                        |
+| Science          | 9-12               | 33 + 116 of 217                      | 33 + 116 of 217                      |
+| Social studies   | K-2                | 6 + 15 of 53                         | 6 + 15 of 53                         |
+| Social studies   | 3-5                | 3 + 51 of 77                         | 3 + 51 of 77                         |
 | Social studies   | 6-8                | 0 + 8 of 21                          | 0 + 8 of 21                          |
 | Social studies   | More than one band | 3 + 118 of 165                       | 3 + 118 of 165                       |
 | Computing        | K-2                | 6 + 10 of 28                         | 9 + 14 of 28, and 3 with a helper    |
 | Computing        | 3-5                | 13 + 24 of 40                        | 13 + 24 of 40                        |
 | Computing        | 6-8                | 6 + 12 of 21                         | 6 + 12 of 21                         |
 | Computing        | 9-12               | 2 + 23 of 30                         | 2 + 23 of 30                         |
-| Personal finance | 9-12               | 0 + 8 of 15                          | 0 + 8 of 15                          |
+| Personal finance | 9-12               | 0 + 8 of 15                          | 0 + 13 of 15                         |
 
-Not compared: Arts and Career and technical education. The reviewers compared 12 of our courses with tests or program standards of Utah. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 18 of our courses with tests or program standards of Utah. What they found stands in the result of each course.
 
 ## Standards
 

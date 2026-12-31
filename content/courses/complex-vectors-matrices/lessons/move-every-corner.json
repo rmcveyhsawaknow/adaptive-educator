@@ -5,7 +5,7 @@
   "summary": "Multiply a vector by a matrix to turn, flip or stretch a figure.",
   "skills": ["math.numbers.matrices"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 19,
+  "minutes": 20,
   "steps": [
     {
       "id": "recall",
@@ -187,6 +187,42 @@
       "type": "text",
       "title": "The 1 and the 0 among matrices",
       "body": "- The **zero matrix** O has only zeros: A + O = A, as with the number 0.\n\n- The **identity matrix** $I = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$ moves no point: AI = IA = A, as with the number 1.\n\n- The **inverse** $A^{-1}$ undoes the move of A: $A^{-1}A = AA^{-1} = I$. A square matrix has one exactly when its determinant is **not 0**. When it is 0, the whole plane is pressed onto a line or a point, and nobody can undo that."
+    },
+    {
+      "id": "try-zero-matrix",
+      "type": "check",
+      "title": "Like the number 0",
+      "item": {
+        "id": "zero-matrix",
+        "type": "choice",
+        "skills": ["math.numbers.matrices"],
+        "prompt": "O is the 2 × 2 matrix with only zeros, and A is any 2 × 2 matrix. How is O like the number 0?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A × O = A, as multiplying by 0 changes nothing.",
+            "feedback": "For numbers, 5 × 0 is 0, not 5."
+          },
+          {
+            "id": "b",
+            "text": "A + O = A, and A × O = O."
+          },
+          {
+            "id": "c",
+            "text": "A + O = O, as adding 0 makes everything 0.",
+            "feedback": "5 + 0 is 5."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Try it with numbers: 5 + 0 and 5 × 0.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Adding O changes nothing, and multiplying by O gives O. The matrix I is like the number 1.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "try-inverse",

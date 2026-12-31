@@ -6,26 +6,26 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 55 + 22 of 94, and 8 with a helper    | 55 + 22 of 94, and 8 with a helper    |
-| Math           | 3-5    | 99 + 23 of 125                        | 99 + 23 of 125                        |
-| Math           | 6-8    | 109 + 18 of 134                       | 109 + 18 of 134                       |
+| Math           | K-2    | 10 + 26 of 94                         | 10 + 26 of 94                         |
+| Math           | 3-5    | 100 + 22 of 125                       | 100 + 22 of 125                       |
+| Math           | 6-8    | 119 + 10 of 134                       | 119 + 10 of 134                       |
 | Math           | 9-12   | 132 + 28 of 192, and 3 with a helper  | 132 + 28 of 192, and 3 with a helper  |
-| English        | K-2    | 90 + 23 of 224, and 29 with a helper  | 90 + 23 of 224, and 29 with a helper  |
-| English        | 3-5    | 122 + 38 of 262, and 67 with a helper | 122 + 38 of 262, and 67 with a helper |
-| English        | 6-8    | 99 + 45 of 273, and 37 with a helper  | 99 + 45 of 273, and 37 with a helper  |
-| English        | 9-12   | 46 + 77 of 228                        | 46 + 77 of 228                        |
-| Science        | K-2    | 21 + 6 of 33, and 5 with a helper     | 21 + 6 of 33, and 5 with a helper     |
-| Science        | 3-5    | 38 + 5 of 44, and 1 with a helper     | 38 + 5 of 44, and 1 with a helper     |
-| Science        | 6-8    | 50 + 10 of 60                         | 50 + 10 of 60                         |
+| English        | K-2    | 27 + 11 of 224, and 6 with a helper   | 27 + 11 of 224, and 6 with a helper   |
+| English        | 3-5    | 125 + 34 of 262, and 69 with a helper | 125 + 34 of 262, and 69 with a helper |
+| English        | 6-8    | 120 + 22 of 273, and 39 with a helper | 120 + 22 of 273, and 39 with a helper |
+| English        | 9-12   | 55 + 43 of 228, and 40 with a helper  | 55 + 43 of 228, and 40 with a helper  |
+| Science        | K-2    | 2 + 4 of 33                           | 2 + 4 of 33                           |
+| Science        | 3-5    | 26 + 8 of 44, and 2 with a helper     | 26 + 8 of 44, and 2 with a helper     |
+| Science        | 6-8    | 55 + 5 of 60                          | 55 + 5 of 60                          |
 | Science        | 9-12   | 31 + 37 of 71                         | 31 + 37 of 71                         |
-| Social studies | K-2    | 88 + 83 of 227                        | 88 + 83 of 227                        |
-| Social studies | 3-5    | 67 + 119 of 258, and 1 with a helper  | 67 + 119 of 258, and 1 with a helper  |
+| Social studies | K-2    | 36 + 47 of 227                        | 36 + 47 of 227                        |
+| Social studies | 3-5    | 90 + 132 of 258, and 8 with a helper  | 90 + 132 of 258, and 8 with a helper  |
 | Social studies | 6-8    | 19 + 104 of 205                       | 19 + 104 of 205                       |
-| Social studies | 9-12   | 12 + 150 of 301                       | 12 + 150 of 301                       |
+| Social studies | 9-12   | 12 + 152 of 301                       | 12 + 152 of 301                       |
 | Computing      | K-2    | 13 + 17 of 47                         | 25 + 15 of 47, and 6 with a helper    |
 | Computing      | 3-5    | 12 + 21 of 38                         | 14 + 20 of 38                         |
 | Computing      | 6-8    | 10 + 34 of 50                         | 10 + 34 of 50                         |

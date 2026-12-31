@@ -1,8 +1,8 @@
 # Review of World literature
 
 - Verdict: passed
-- Fingerprint: 886ad0a0b95a15fe
-- Reviewed: 2026-12-30
+- Fingerprint: 6e438273e3f493cb
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ The line breaks in the quotation from “Macbeth” were lost. They are back ([#
 
 - 2026-12-29: corrections after the state evaluation. Every change was read again and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/296#issuecomment-8183680493).
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `one-scene-two-versions`, cards go on stairs and two stages, to scripts and scales. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. It was played with reduced motion, too. A yellow shape that covered the scene was fixed, and the lab was played again.
+- 2026-12-31, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. New: lessons and a test on a letter from Chokan in Ezra Pound’s English and on telling a story, and a helper task. The lines quoted were compared with their page, and all match. The changed lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. The review found that the helper tasks at the end gave far too little time for writing a whole text. They give the real time now. After this change, only the new texts were read. Can wait: in 16 of 26 new questions the right option is the longest one. Every change was read, and every answer and reply to a wrong answer was checked.

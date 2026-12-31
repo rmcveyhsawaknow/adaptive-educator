@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-what-matters",
-  "minutes": 28,
+  "minutes": 31,
   "title": "Show what you can do",
-  "summary": "Fourteen questions and three tasks on particles, weight and finding out what something is.",
+  "summary": "Fourteen questions and four tasks on particles, weight and finding out what something is.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -540,6 +540,226 @@
                 }
               ],
               "until": ["t-weights"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-scale-list",
+      "type": "task",
+      "skills": ["science.matter.conserve-weight"],
+      "prompt": "Turn a list of weights into a graph, and tell what it shows.",
+      "explanation": "Each pair of bars has the same height: 50 and 50, 120 and 120, 90 and 90. So the weight stayed the same when something melted, cooled or was mixed.",
+      "difficulty": 0.2,
+      "points": 1,
+      "goal": "Mia put three things on a scale, before and after a change. This is her list.\n\n- **An ice pop melts in a closed bag.** Before: 50 g. After: 50 g.\n- **Hot soup cools in a closed jar.** Before: 120 g. After: 120 g.\n- **Lemonade powder is stirred into water.** Before, both together: 90 g. After: 90 g.\n\nShow the list in the bar graph. Bars 1 and 2 are the ice pop, before and after. Bars 3 and 4 are the soup, before and after. Bars 5 and 6 are the lemonade, before and after. Look closely at the graph when it is right. Then put the card that tells what the graph shows on the chart “What the graph shows”.",
+      "materials": [
+        {
+          "id": "t-list",
+          "name": "Mia’s weights in grams",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 6,
+            "most": 120,
+            "step": 10
+          }
+        },
+        {
+          "id": "t-shows",
+          "name": "What the graph shows",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-same",
+          "name": "The weight stayed the same in all three tests",
+          "equipment": "card"
+        },
+        {
+          "id": "t-cool",
+          "name": "Things get lighter when they cool",
+          "equipment": "card"
+        },
+        {
+          "id": "t-melt",
+          "name": "Melting adds weight",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-list-stage",
+          "title": "Graph the list",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-list-1",
+              "instruction": "Set Bar 1: the ice pop before.",
+              "action": "set",
+              "target": "t-list",
+              "check": {
+                "type": "range",
+                "property": "bar-1",
+                "min": 50,
+                "max": 50
+              },
+              "feedback": "The list says 50 g before."
+            },
+            {
+              "id": "t-list-2",
+              "instruction": "Set Bar 2: the ice pop after.",
+              "action": "set",
+              "target": "t-list",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 50,
+                "max": 50
+              },
+              "feedback": "The list says 50 g after."
+            },
+            {
+              "id": "t-list-3",
+              "instruction": "Set Bar 3: the soup while it was hot.",
+              "action": "set",
+              "target": "t-list",
+              "check": {
+                "type": "range",
+                "property": "bar-3",
+                "min": 120,
+                "max": 120
+              },
+              "feedback": "The list says 120 g before."
+            },
+            {
+              "id": "t-list-4",
+              "instruction": "Set Bar 4: the soup after it cooled.",
+              "action": "set",
+              "target": "t-list",
+              "check": {
+                "type": "range",
+                "property": "bar-4",
+                "min": 120,
+                "max": 120
+              },
+              "feedback": "The list says 120 g after."
+            },
+            {
+              "id": "t-list-5",
+              "instruction": "Set Bar 5: the water and the powder before.",
+              "action": "set",
+              "target": "t-list",
+              "check": {
+                "type": "range",
+                "property": "bar-5",
+                "min": 90,
+                "max": 90
+              },
+              "feedback": "The list says 90 g before."
+            },
+            {
+              "id": "t-list-6",
+              "instruction": "Set Bar 6: the mix after.",
+              "action": "set",
+              "target": "t-list",
+              "check": {
+                "type": "range",
+                "property": "bar-6",
+                "min": 90,
+                "max": 90
+              },
+              "feedback": "The list says 90 g after."
+            },
+            {
+              "id": "t-look-list",
+              "instruction": "Look closely at the graph when it is right.",
+              "action": "inspect",
+              "target": "t-list",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The bars do not fit the list now. Put them right. Then look closely again.",
+              "given": [
+                {
+                  "target": "t-list",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-1",
+                    "min": 50,
+                    "max": 50
+                  },
+                  "feedback": "The bars do not fit the list now. Put them right. Then look closely again."
+                },
+                {
+                  "target": "t-list",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-2",
+                    "min": 50,
+                    "max": 50
+                  },
+                  "feedback": "The bars do not fit the list now. Put them right. Then look closely again."
+                },
+                {
+                  "target": "t-list",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-3",
+                    "min": 120,
+                    "max": 120
+                  },
+                  "feedback": "The bars do not fit the list now. Put them right. Then look closely again."
+                },
+                {
+                  "target": "t-list",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-4",
+                    "min": 120,
+                    "max": 120
+                  },
+                  "feedback": "The bars do not fit the list now. Put them right. Then look closely again."
+                },
+                {
+                  "target": "t-list",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-5",
+                    "min": 90,
+                    "max": 90
+                  },
+                  "feedback": "The bars do not fit the list now. Put them right. Then look closely again."
+                },
+                {
+                  "target": "t-list",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-6",
+                    "min": 90,
+                    "max": 90
+                  },
+                  "feedback": "The bars do not fit the list now. Put them right. Then look closely again."
+                }
+              ],
+              "until": ["t-list"],
+              "stays": true
+            },
+            {
+              "id": "t-put-shows",
+              "instruction": "Put the card that tells what the graph shows on the chart “What the graph shows”.",
+              "action": "place",
+              "target": "t-same",
+              "to": "t-shows",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Compare the two bars of each test. Did one of them get higher or lower?",
+              "find": true,
               "stays": true
             }
           ]

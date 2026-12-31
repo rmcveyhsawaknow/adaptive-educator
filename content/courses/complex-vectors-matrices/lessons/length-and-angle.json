@@ -5,7 +5,7 @@
   "summary": "You write a complex number with its length and its angle, and see each calculation as a move.",
   "skills": ["math.numbers.complex-numbers"],
   "modalities": ["read", "interact"],
-  "minutes": 20,
+  "minutes": 22,
   "steps": [
     {
       "id": "recall",
@@ -162,6 +162,42 @@
       ]
     },
     {
+      "id": "try-same-number",
+      "type": "check",
+      "title": "Two names, one number",
+      "item": {
+        "id": "why-both-forms",
+        "type": "choice",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "Why do 5(cos 60° + i sin 60°) and 2.5 + 4.33i name the same number, up to rounding?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each number with the length 5 can also be written as 2.5 + 4.33i.",
+            "feedback": "5 itself has the length 5, too."
+          },
+          {
+            "id": "b",
+            "text": "From 0, 5 cos 60° across is 2.5, and 5 sin 60° up is about 4.33. Both ways end at the same point."
+          },
+          {
+            "id": "c",
+            "text": "The numbers 60, 5, 2.5 and 4.33 have the same sum on both sides.",
+            "feedback": "Look at the triangle under the point."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Draw the point. Which right triangle lies under it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Length and angle lead to the same point as steps across and up. The right triangle under the point changes one into the other.",
+        "difficulty": 2.2
+      }
+    },
+    {
       "id": "moves",
       "type": "text",
       "title": "Each calculation is a move",
@@ -207,6 +243,42 @@
         ],
         "explanation": "i has the length 1 and the angle 90°. So multiplying by i turns by 90° and keeps each length.",
         "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-minus-move",
+      "type": "check",
+      "title": "Subtract, and see it",
+      "item": {
+        "id": "minus-move",
+        "type": "choice",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "z = 4 + i is a point on the complex plane. Where is z − (3 − 2i), and how do you get there?",
+        "options": [
+          {
+            "id": "a",
+            "text": "at 7 − i: 3 to the right and 2 down",
+            "feedback": "That is adding 3 − 2i."
+          },
+          {
+            "id": "b",
+            "text": "at 1 − i: 3 to the left and 2 down",
+            "feedback": "Minus −2i goes up."
+          },
+          {
+            "id": "c",
+            "text": "at 1 + 3i: 3 to the left and 2 up"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Subtracting is adding the opposite. What is the opposite of 3 − 2i?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−(3 − 2i) = −3 + 2i. So z slides 3 to the left and 2 up, to 1 + 3i.",
+        "difficulty": 2.1
       }
     },
     {
