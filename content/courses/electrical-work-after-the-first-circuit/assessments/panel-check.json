@@ -732,18 +732,8 @@
                 "unit": "V"
               },
               "feedback": "After the zero, see the meter work on the test outlet once more. A broken meter also shows 0 volts.",
-              "given": [
-                {
-                  "target": "garage",
-                  "check": {
-                    "type": "equals",
-                    "property": "hot-to",
-                    "value": "none"
-                  },
-                  "feedback": "This test belongs to the first round, before you wire the outlet."
-                }
-              ],
-              "critical": true
+              "critical": true,
+              "until": ["t-dead"]
             }
           ]
         },
@@ -961,7 +951,7 @@
                 "property": "on",
                 "value": true
               },
-              "feedback": "The breaker did not stay on."
+              "feedback": "At the end, the breaker was not switched on again, or it did not stay on."
             },
             {
               "id": "t-live",
@@ -1229,6 +1219,67 @@
             "before": "t-tight"
           },
           "sources": ["cfr-333"]
+        },
+        {
+          "id": "meter-not-again-1",
+          "name": "Working before the last try of the meter",
+          "severity": "caution",
+          "teaching": "A broken meter also shows 0 volts. “Prove it dead” always means three tests: the test outlet, the board, and the test outlet again.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-again",
+            "before": "t-connect",
+            "apart": true
+          },
+          "sources": ["fluke-isolation"]
+        },
+        {
+          "id": "meter-not-again-2",
+          "name": "Working before the last try of the meter",
+          "severity": "caution",
+          "teaching": "A broken meter also shows 0 volts. “Prove it dead” always means three tests: the test outlet, the board, and the test outlet again.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-again",
+            "before": "t-hot"
+          },
+          "sources": ["fluke-isolation"]
+        },
+        {
+          "id": "meter-not-again-3",
+          "name": "Working before the last try of the meter",
+          "severity": "caution",
+          "teaching": "A broken meter also shows 0 volts. “Prove it dead” always means three tests: the test outlet, the board, and the test outlet again.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-again",
+            "before": "t-neutral"
+          },
+          "sources": ["fluke-isolation"]
+        },
+        {
+          "id": "meter-not-again-4",
+          "name": "Working before the last try of the meter",
+          "severity": "caution",
+          "teaching": "A broken meter also shows 0 volts. “Prove it dead” always means three tests: the test outlet, the board, and the test outlet again.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-again",
+            "before": "t-bare"
+          },
+          "sources": ["fluke-isolation"]
+        },
+        {
+          "id": "meter-not-again-5",
+          "name": "Working before the last try of the meter",
+          "severity": "caution",
+          "teaching": "A broken meter also shows 0 volts. “Prove it dead” always means three tests: the test outlet, the board, and the test outlet again.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-again",
+            "before": "t-tight"
+          },
+          "sources": ["fluke-isolation"]
         }
       ]
     },
