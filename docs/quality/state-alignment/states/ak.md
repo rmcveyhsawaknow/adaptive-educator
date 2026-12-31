@@ -6,12 +6,12 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 21 + 52 of 94   | 21 + 52 of 94    |
-| Math           | 3-5    | 74 + 47 of 125  | 74 + 47 of 125   |
+| Math           | K-2    | 22 + 62 of 94   | 22 + 62 of 94    |
+| Math           | 3-5    | 81 + 41 of 125  | 81 + 41 of 125   |
 | Math           | 6-8    | 72 + 56 of 134  | 72 + 56 of 134   |
 | Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
 | English        | K-2    | 44 + 90 of 224  | 44 + 90 of 224   |
