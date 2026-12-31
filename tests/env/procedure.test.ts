@@ -1973,6 +1973,9 @@ describe('a later part of an ordered lab', () => {
             : 'That comes later. First: Set the start of power.',
       })
       expect(session.progress.done).toBe(0)
+      // Pressing again costs nothing either.
+      session.check()
+      expect(session.feedback!.kind).toBe('order')
       // A value that no step asks for is a miss.
       world.set('power', 'start', 5)
       session.check()
@@ -2025,6 +2028,50 @@ describe('a later part of an ordered lab', () => {
       expect(session.result!.missed.map(({ step }) => step.id)).toEqual(['wave-start'])
     },
   )
+
+  it('does not let a learner try one value after the other of a wide later range', () => {
+    const { materials } = lab
+    const wide: Step = {
+      ...ask('power', 'start', 7),
+      id: 'power-later',
+      check: { type: 'range', property: 'start', min: 5, max: 9 },
+    }
+    const steps = [ask('power', 'start', 4), wide]
+    const procedure = { ...lab, materials, stages: [{ id: 'one', title: 'One', ordered: true, steps }] }
+    const world = nook({ materials })
+    const { session } = start(procedure, world)
+    const kinds = [9, 8].map((value) => {
+      world.set('power', 'start', value)
+      session.check()
+      return session.feedback!.kind
+    })
+    expect(kinds).toEqual(['order', 'miss'])
+  })
+
+  it('remembers a wrong setting while another one is put right', () => {
+    const materials = [
+      ...lab.materials,
+      { id: 'boat', name: 'Boat', equipment: 'card' },
+      { id: 'lake', name: 'Lake', equipment: 'chart' },
+    ]
+    const put: Step = {
+      id: 'put-boat',
+      instruction: 'Put the boat on the lake.',
+      action: 'place',
+      target: 'boat',
+      to: 'lake',
+      check: { type: 'equals', property: 'placed', value: 1 },
+    }
+    const steps = [ask('power', 'start', 4), ask('wave', 'start', 3), put]
+    const procedure = { ...lab, materials, stages: [{ id: 'one', title: 'One', ordered: true, steps }] }
+    const world = nook({ materials })
+    const { session } = start(procedure, world, { guidance: 'independent' })
+    world.set('wave', 'start', 5)
+    world.set('power', 'start', 4)
+    world.perform('pick-up:boat')
+    world.perform('receive:lake')
+    expect(session.feedback).toEqual({ kind: 'miss', text: 'Look at wave, start.' })
+  })
 
   it('looks at what a step reads, not at the control that was moved', () => {
     const triangle = { points: 3, join: 2, 'start-x1': 0, 'start-y1': 0, 'start-x2': 6, 'start-y2': 0 }

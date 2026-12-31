@@ -139,6 +139,8 @@ export class ProcedureSession {
   #touched = new Set<string>()
   /** The same since a step was done. */
   #worked = new Set<string>()
+  /** What a step read when the learner heard that it fits a later one. Another such value is a wrong try. */
+  #heardLater = new Map<string, string>()
   /** Steps that have to stay as they are, and were right before the deed that is going on. */
   #stayed: Step[] = []
   /** What each thing was on before its last deed. Taking one thing puts another back first, which is a deed too. */
@@ -497,6 +499,8 @@ export class ProcedureSession {
 
   /** The value is right for a later step of this stage, which asks for another value of the same setting. */
   #isForLater(open: Step): boolean {
+    const now = this.#checks!.reading(open)
+    if (!this.#worked.has(open.id) || (this.#heardLater.get(open.id) ?? now) !== now) return false
     const later = this.stage?.steps.find(
       (step) =>
         step !== open &&
@@ -506,6 +510,7 @@ export class ProcedureSession {
         this.#checks!.passes(step),
     )
     if (!later) return false
+    this.#heardLater.set(open.id, now)
     this.#feedback = {
       kind: 'order',
       text:
@@ -600,7 +605,7 @@ export class ProcedureSession {
         if (!goesOn) break
         // One that nobody has worked on is no wrong answer, only left out.
         if (!this.#worked.has(step.id)) break
-        this.#miss(step)
+        if (!this.#isForLater(step)) this.#miss(step)
         this.#changed()
         return speakable(this.#feedback!.text)
       }
@@ -939,7 +944,8 @@ export class ProcedureSession {
   }
 
   #complete(step: Step, byLearner = true) {
-    this.#worked.clear()
+    // The next step with the same control asks for another value, and nobody has worked on that yet.
+    for (const one of this.#steps) if (one === step || isSame(one, step)) this.#worked.delete(one.id)
     this.#tick()
     this.#done.add(step.id)
     if (step.action === 'set') this.#world?.markRight(step.target)
