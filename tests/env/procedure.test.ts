@@ -1955,6 +1955,45 @@ describe('a later part of an ordered lab', () => {
     expect(session.feedback!.text).toBe('That fits. Another setting of the wave graph comes first.')
   })
 
+  it('looks at what a step reads, not at the control that was moved', () => {
+    const triangle = { points: 3, join: 2, 'start-x1': 0, 'start-y1': 0, 'start-x2': 6, 'start-y2': 0 }
+    const board = (id: string) => ({
+      ...graph(id, `${id} board`),
+      values: {
+        ...triangle,
+        'start-x3': 1,
+        'start-y3': 6,
+        'x-from': 0,
+        'x-to': 10,
+        'y-from': 0,
+        'y-to': 10,
+      },
+    })
+    const materials = [board('first'), board('second')]
+    const steps = [ask('first', 'area', 12), ask('second', 'area', 12)]
+    const procedure = { ...lab, materials, stages: [{ id: 'one', title: 'One', ordered: true, steps }] }
+    const world = nook({ materials })
+    const { session } = start(procedure, world, { guidance: 'independent' })
+    world.set('second', 'y3', 4)
+    session.check()
+    expect(session.feedback!.text).toBe('That fits. Another part comes first: the first board.')
+    // A wrong try at the open step is a miss again.
+    world.set('first', 'y3', 5)
+    session.check()
+    expect(session.feedback).toEqual({ kind: 'miss', text: 'Look at first, area.' })
+    world.set('first', 'y3', 4)
+    session.check()
+    session.check()
+    expect(session.result!.missed.map(({ step }) => step.id)).toEqual(['first-area'])
+  })
+
+  it('does not take a look at a later part for work on it', () => {
+    const { world, session } = open('independent')
+    world.perform('inspect:wave')
+    session.check()
+    expect(session.feedback).toEqual({ kind: 'miss', text: 'Look at power, start.' })
+  })
+
   function finish(world: World, session: ProcedureSession) {
     world.set('power', 'start', 4)
     session.check()
