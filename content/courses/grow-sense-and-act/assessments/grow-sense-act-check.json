@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "grow-sense-act-check",
-  "minutes": 30,
+  "minutes": 31,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about offspring, growth, senses and the brain.",
+  "summary": "Twenty-five questions about offspring, growth, senses and the brain.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -750,6 +750,43 @@
       ],
       "explanation": "The brain found something that it had kept, and it sent a signal to the muscles of the face.",
       "difficulty": 0.45
+    },
+    {
+      "id": "check-join-sources",
+      "type": "choice",
+      "skills": ["science.life.sense-to-action"],
+      "prompt": "Two sources (the test in Source 2 is made up):\n\n**Source 1**, a page of a health institute, in short: tiny cells in the ear turn sound into signals, and loud noise can damage them.\n\n**Source 2**, a test at a school: after a very loud concert, students without ear protection missed more soft tones than students with it.\n\nWhat do **both together** tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Everyone who goes to a concert becomes deaf.",
+          "feedback": "Did the test say that? What happened to those with ear protection?"
+        },
+        {
+          "id": "b",
+          "text": "Soft tones never send a signal to the brain.",
+          "feedback": "Who still heard them?"
+        },
+        {
+          "id": "c",
+          "text": "Harmed cells send fewer signals to the brain."
+        },
+        {
+          "id": "d",
+          "text": "Ear protection makes ears better than before.",
+          "feedback": "What was compared with what?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Source 1 tells how it works. What does Source 2 show?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The test shows that something was lost after the noise. The first source gives the reason: the cells that send the signals can be damaged.",
+      "difficulty": 1.2,
+      "sources": ["nidcd-hear"]
     },
     {
       "id": "check-slow-link",

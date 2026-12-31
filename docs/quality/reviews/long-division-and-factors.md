@@ -1,7 +1,7 @@
 # Review of Long division, decimals and shared factors
 
 - Verdict: passed
-- Fingerprint: a6d0b8ea71a600af
+- Fingerprint: 6bae84198bafee90
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -34,3 +34,4 @@ Nothing had to be fixed before release.
 
 - 2026-12-29: Rechecked after [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. Only the lab “Kits for sports day” changed. The look at the sheets now also asks for 12 rows, and the lines for medals and ribbons are looked at again at the end. Tried in the flat view: 10 rows of 6 for the apples, 7 rows of 12 for the bars, and a medal line that is moved to 24 after its step. Each is named, and the look goes through when it is put right. Each changed lab was played to the end in 3D, and in flat view with the keyboard. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1006#issuecomment-8180503165).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lesson says "a number between 0 and 1". The test has more time. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
+- 2026-12-31, [#1724](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1724), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A new question on taking away decimals. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons were played with the keyboard in 3D and in flat view, and on a screen 390 pixels wide. Corrected before the merge: one of the wrong answers with a reply was not the number that this slip gives.
