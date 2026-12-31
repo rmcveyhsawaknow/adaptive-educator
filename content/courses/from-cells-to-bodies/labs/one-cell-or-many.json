@@ -1,0 +1,455 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "one-cell-or-many",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 16,
+    "passScore": 0.7
+  },
+  "minutes": 16,
+  "title": "One cell, many cells or none",
+  "summary": "Use the microscope to find out what is made of cells. Then build a model of a cell from the jobs of its parts.",
+  "skills": ["science.life.cells"],
+  "difficulty": 0.7,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "goal": "You find out what is alive, and then you build a cell. Work from 1 to 5.\n\n1. **Pond water.** Look closely at the microscope. Put the slide “Pond water” on it. Set the power to 100, and turn the focus until the view is sharp. Each slipper shape is a whole living thing, and it is *one* cell. How long is it, in *hundredths* of a millimeter? Set the line “Length”.\n2. **A leaf.** Take the pond water off, and put the slide “Skin of a leaf” on. Set the power to 400, and focus again. At this power, the focus must be exact. Look closely at the view.\n3. **What did you find?** A grain of salt was tested before you came. At 40, 100 and 400, it showed flat sides and sharp corners, but no cells. Lay each of the three cards on “One cell”, “Many cells” or “No cells”.\n4. **Build a cell.** Each chart is a part of a plant cell. Lay the job on the part that does it. One job is left over.\n5. **As a whole.** The mitochondria stop. Lay the card that tells what happens to the cell on “If the mitochondria stop”.",
+  "materials": [
+    {
+      "id": "scope",
+      "name": "Microscope",
+      "equipment": "microscope"
+    },
+    {
+      "id": "pond",
+      "name": "Pond water",
+      "equipment": "slide",
+      "values": {
+        "specimen": 3
+      }
+    },
+    {
+      "id": "leaf",
+      "name": "Skin of a leaf",
+      "equipment": "slide",
+      "values": {
+        "specimen": 5
+      }
+    },
+    {
+      "id": "length",
+      "name": "Length",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "one",
+      "name": "One cell",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "many",
+      "name": "Many cells",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "none",
+      "name": "No cells",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "being",
+      "name": "the slipper shape in the pond",
+      "equipment": "card"
+    },
+    {
+      "id": "plant",
+      "name": "the plant with the leaf",
+      "equipment": "card"
+    },
+    {
+      "id": "salt",
+      "name": "the grain of salt",
+      "equipment": "card"
+    },
+    {
+      "id": "membrane",
+      "name": "Cell membrane",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "nucleus",
+      "name": "Nucleus",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "mito",
+      "name": "Mitochondria",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chloro",
+      "name": "Chloroplasts",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "wall",
+      "name": "Cell wall",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "gate",
+      "name": "decides what comes in and goes out",
+      "equipment": "card"
+    },
+    {
+      "id": "plan",
+      "name": "holds the instructions",
+      "equipment": "card"
+    },
+    {
+      "id": "power",
+      "name": "frees energy from sugar",
+      "equipment": "card"
+    },
+    {
+      "id": "sugar",
+      "name": "makes sugar with light",
+      "equipment": "card"
+    },
+    {
+      "id": "stiff",
+      "name": "gives a stiff shape",
+      "equipment": "card"
+    },
+    {
+      "id": "blood",
+      "name": "carries oxygen to other cells",
+      "equipment": "card"
+    },
+    {
+      "id": "stop",
+      "name": "If the mitochondria stop",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "all-stop",
+      "name": "all parts lack energy, and the cell dies",
+      "equipment": "card"
+    },
+    {
+      "id": "one-stop",
+      "name": "only this part stops, and the rest goes on",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "pond-stage",
+      "title": "A living thing in the pond",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-scope",
+          "instruction": "Look closely at the microscope.",
+          "action": "inspect",
+          "target": "scope",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Choose the microscope, and look closely at it."
+        },
+        {
+          "id": "pond-on",
+          "instruction": "Put the slide “Pond water” on the microscope.",
+          "action": "place",
+          "target": "pond",
+          "to": "scope",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick up the slide. Then place it on the microscope."
+        },
+        {
+          "id": "power-pond",
+          "instruction": "Set the power to 100.",
+          "action": "set",
+          "target": "scope",
+          "check": {
+            "type": "equals",
+            "property": "magnification",
+            "value": "100"
+          },
+          "hint": "The power is a setting of the microscope.",
+          "feedback": "Set the power to 100. Then you see each one as a whole."
+        },
+        {
+          "id": "focus-pond",
+          "instruction": "Turn the focus until the view is sharp.",
+          "action": "set",
+          "target": "scope",
+          "check": {
+            "type": "range",
+            "property": "focus",
+            "min": 40,
+            "max": 60
+          },
+          "hint": "Try the middle of the focus wheel.",
+          "feedback": "Is the view sharp? Try the middle of the wheel."
+        },
+        {
+          "id": "pond-size",
+          "instruction": "How long is one of them, in hundredths of a millimeter? Show it on “Length”.",
+          "action": "set",
+          "target": "length",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 18,
+            "max": 23
+          },
+          "hint": "Divide the width of the view by how many fit across it. 1.8 millimeters are 180 hundredths.",
+          "feedback": "The view is 1.8 millimeters wide. That is 180 hundredths. About how many of them share it?"
+        }
+      ]
+    },
+    {
+      "id": "leaf-stage",
+      "title": "The skin of a leaf",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "pond-off",
+          "instruction": "Take the slide “Pond water” off the microscope.",
+          "action": "pick-up",
+          "target": "pond",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Choose the slide, and pick it up."
+        },
+        {
+          "id": "leaf-on",
+          "instruction": "Put the slide “Skin of a leaf” on the microscope.",
+          "action": "place",
+          "target": "leaf",
+          "to": "scope",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The microscope holds one slide. Put the pond water back first."
+        },
+        {
+          "id": "power-leaf",
+          "instruction": "Set the power to 400.",
+          "action": "set",
+          "target": "scope",
+          "check": {
+            "type": "equals",
+            "property": "magnification",
+            "value": "400"
+          },
+          "hint": "The power is a setting of the microscope.",
+          "feedback": "These cells are smaller. Set the power to 400."
+        },
+        {
+          "id": "focus-leaf",
+          "instruction": "Turn the focus until the view is sharp again.",
+          "action": "set",
+          "target": "scope",
+          "check": {
+            "type": "equals",
+            "property": "focus",
+            "value": 70
+          },
+          "hint": "At high power, only one place is sharp. Go past 60.",
+          "feedback": "The view is still blurred. At this power, only one place is sharp. Go up in small steps."
+        },
+        {
+          "id": "look-leaf",
+          "instruction": "Look closely at the view. How many cells do you see?",
+          "action": "inspect",
+          "target": "scope",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Inspect the microscope."
+        }
+      ]
+    },
+    {
+      "id": "model-stage",
+      "title": "Sort and build",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-being",
+          "instruction": "How many cells does the slipper shape have? Lay its card on a chart.",
+          "action": "place",
+          "target": "being",
+          "to": "one",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is one whole living thing.",
+          "feedback": "The whole living thing was a single cell. It is unicellular."
+        },
+        {
+          "id": "lay-plant",
+          "instruction": "How many cells does the plant have? Lay its card on a chart.",
+          "action": "place",
+          "target": "plant",
+          "to": "many",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What did you see in just a bit of its leaf?",
+          "feedback": "Even a small bit of its leaf had many cells. It is multicellular."
+        },
+        {
+          "id": "lay-salt",
+          "instruction": "How many cells does the grain of salt have? Lay its card on a chart.",
+          "action": "place",
+          "target": "salt",
+          "to": "none",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What did it show at each power?",
+          "feedback": "It showed flat sides at each power, and no cells. So it is not a living thing."
+        },
+        {
+          "id": "job-membrane",
+          "instruction": "What does the cell membrane do? Lay its job on the chart.",
+          "action": "place",
+          "target": "gate",
+          "to": "membrane",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is the thin skin of the cell.",
+          "feedback": "All that comes in or goes out has to pass the membrane."
+        },
+        {
+          "id": "job-nucleus",
+          "instruction": "What does the nucleus do? Lay its job on the chart.",
+          "action": "place",
+          "target": "plan",
+          "to": "nucleus",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does DNA hold?",
+          "feedback": "The nucleus holds the DNA, the instructions for the cell."
+        },
+        {
+          "id": "job-mito",
+          "instruction": "What do the mitochondria do? Lay their job on the chart.",
+          "action": "place",
+          "target": "power",
+          "to": "mito",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "They need sugar.",
+          "feedback": "The mitochondria free the energy that is stored in sugar."
+        },
+        {
+          "id": "job-chloro",
+          "instruction": "What do the chloroplasts do? Lay their job on the chart.",
+          "action": "place",
+          "target": "sugar",
+          "to": "chloro",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "They are green, and only plants have them here.",
+          "feedback": "The chloroplasts use light to make sugar."
+        },
+        {
+          "id": "job-wall",
+          "instruction": "What does the cell wall do? Lay its job on the chart.",
+          "action": "place",
+          "target": "stiff",
+          "to": "wall",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is stiff.",
+          "feedback": "The wall around the membrane is stiff, and keeps the shape."
+        },
+        {
+          "id": "lay-stop",
+          "instruction": "What if the mitochondria stop? Lay the card on “If the mitochondria stop”.",
+          "action": "place",
+          "target": "all-stop",
+          "to": "stop",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do the other parts need for their work?",
+          "feedback": "All the parts need energy. Without it, even the membrane can’t pull in what the cell needs."
+        }
+      ]
+    }
+  ]
+}
