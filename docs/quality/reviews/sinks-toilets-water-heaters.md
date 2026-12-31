@@ -1,10 +1,10 @@
 # Review of Sinks, toilets and water heaters
 
 - Verdict: passed
-- Fingerprint: 2c6f462f9a555520
-- Reviewed: 2026-12-30
+- Fingerprint: 5641c04a4c026334
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8254216055
 
 ## Points
 
@@ -39,3 +39,4 @@ The next evaluation ([#1408](https://github.com/rmcveyhsawaknow/adaptive-educato
 ## Later changes
 
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lab and the test say that the tank has to be full before the power comes on. The page of GE Appliances was opened and says that the tank must be full before the heater is turned on. The last look at the sink counts only with an open stopper. Points and floors were counted again: the task with the model cannot fill the part of its skill alone. The owner approved the changed safety sentences on 2026-12-30 at 22:45 UTC (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266). The rest of the list stands as signed before (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1115#issuecomment-8220652918). Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. In the lab and the test, the last look at the sink counts only while nothing is changed after it. The goals name the order: water on, stopper open, then look. Tried in code: the water off, the stopper closed, or both after the look. Each is noticed, and it can be put right with a new look. The lab and the test were played in 3D and in flat view with the keyboard on a desktop. The owner approved the new order of the sentence on 2026-12-31 at 12:38 UTC (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8254216055). The rest of the list stands as signed before (https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8237050266).
