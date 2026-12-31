@@ -19,8 +19,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 6-8    | 86 + 35 of 232, and 36 with a helper | 86 + 35 of 232, and 36 with a helper |
 | English        | 9-12   | 34 + 56 of 149                       | 34 + 56 of 149                       |
 | Social studies | K-2    | 29 + 38 of 87                        | 29 + 38 of 87                        |
-| Social studies | 3-5    | 23 + 52 of 87                        | 23 + 52 of 87                        |
-| Social studies | 6-8    | 48 + 75 of 159                       | 48 + 75 of 159                       |
+| Social studies | 3-5    | 29 + 43 of 87, and 3 with a helper   | 29 + 43 of 87, and 3 with a helper   |
+| Social studies | 6-8    | 50 + 73 of 159                       | 50 + 73 of 159                       |
 | Social studies | 9-12   | 16 + 48 of 94                        | 16 + 48 of 94                        |
 
 Not compared: Science, Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Arizona itself.

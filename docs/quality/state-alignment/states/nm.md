@@ -24,8 +24,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8                | 30 + 29 of 60                         | 30 + 29 of 60                         |
 | Science        | 9-12               | 33 + 36 of 73                         | 33 + 36 of 73                         |
 | Social studies | K-2                | 12 + 40 of 81                         | 12 + 40 of 81                         |
-| Social studies | 3-5                | 9 + 45 of 91                          | 9 + 45 of 91                          |
-| Social studies | 6-8                | 8 + 89 of 238                         | 8 + 89 of 238                         |
+| Social studies | 3-5                | 21 + 31 of 91, and 2 with a helper    | 21 + 31 of 91, and 2 with a helper    |
+| Social studies | 6-8                | 9 + 88 of 238                         | 9 + 88 of 238                         |
 | Social studies | 9-12               | 38 + 216 of 379                       | 38 + 216 of 379                       |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 6 of our courses with tests or program standards of New Mexico. What they found stands in the result of each course.

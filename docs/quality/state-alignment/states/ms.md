@@ -24,7 +24,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12   | 26 + 217 of 608                       | 26 + 217 of 608                       |
 | Social studies | K-2    | 11 + 42 of 133                        | 11 + 42 of 133                        |
 | Social studies | 3-5    | 5 + 40 of 122                         | 5 + 40 of 122                         |
-| Social studies | 6-8    | 4 + 79 of 245                         | 4 + 79 of 245                         |
+| Social studies | 6-8    | 6 + 77 of 245                         | 6 + 77 of 245                         |
 | Social studies | 9-12   | 8 + 162 of 669                        | 8 + 162 of 669                        |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Mississippi itself.

@@ -23,7 +23,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8    | 14 + 63 of 175                       | 14 + 63 of 175                       |
 | Science        | 9-12   | 18 + 81 of 261                       | 18 + 81 of 261                       |
 | Social studies | K-2    | 7 + 42 of 154                        | 7 + 42 of 154                        |
-| Social studies | 3-5    | 4 + 63 of 167                        | 4 + 63 of 167                        |
+| Social studies | 3-5    | 8 + 57 of 167, and 2 with a helper   | 8 + 57 of 167, and 2 with a helper   |
 | Social studies | 6-8    | 6 + 98 of 210                        | 6 + 98 of 210                        |
 | Social studies | 9-12   | 4 + 113 of 336                       | 4 + 113 of 336                       |
 

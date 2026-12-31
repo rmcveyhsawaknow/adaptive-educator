@@ -23,10 +23,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science          | 3-5                | 38 + 6 of 45, and 1 with a helper     | 38 + 6 of 45, and 1 with a helper     |
 | Science          | 6-8                | 30 + 29 of 59                         | 30 + 29 of 59                         |
 | Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies   | 3-5                | 2 + 16 of 22                          | 2 + 16 of 22                          |
+| Social studies   | 3-5                | 3 + 14 of 22, and 1 with a helper     | 3 + 14 of 22, and 1 with a helper     |
 | Social studies   | 6-8                | 1 + 14 of 23                          | 1 + 14 of 23                          |
 | Social studies   | 9-12               | 2 + 11 of 21                          | 2 + 11 of 21                          |
-| Social studies   | More than one band | 4 + 14 of 19                          | 4 + 14 of 19                          |
+| Social studies   | More than one band | 5 + 13 of 19                          | 5 + 13 of 19                          |
 | Personal finance | 3-5                | 0 + 3 of 4                            | 0 + 3 of 4                            |
 | Personal finance | 6-8                | 0 + 3 of 4                            | 0 + 3 of 4                            |
 | Personal finance | 9-12               | 0 + 3 of 7                            | 0 + 3 of 7                            |
