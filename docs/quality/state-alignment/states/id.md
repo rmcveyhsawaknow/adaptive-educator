@@ -6,17 +6,17 @@ Department of education: [Idaho Department of Education](https://www.sde.idaho.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 198 published courses. "With all courses" counts the 198 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2                | 48 + 34 of 112, and 9 with a helper  | 48 + 34 of 112, and 9 with a helper  |
-| Math           | 3-5                | 114 + 46 of 175                      | 114 + 46 of 175                      |
+| Math           | 3-5                | 136 + 24 of 175                      | 136 + 24 of 175                      |
 | Math           | 6-8                | 99 + 30 of 153                       | 99 + 30 of 153                       |
 | Math           | 9-12               | 104 + 65 of 214, and 3 with a helper | 104 + 65 of 214, and 3 with a helper |
-| English        | K-2                | 67 + 54 of 198, and 9 with a helper  | 67 + 54 of 198, and 9 with a helper  |
-| English        | 3-5                | 83 + 46 of 174, and 20 with a helper | 83 + 46 of 174, and 20 with a helper |
-| English        | 6-8                | 52 + 43 of 165, and 9 with a helper  | 52 + 43 of 165, and 9 with a helper  |
+| English        | K-2                | 64 + 53 of 198, and 8 with a helper  | 64 + 53 of 198, and 8 with a helper  |
+| English        | 3-5                | 37 + 39 of 174, and 11 with a helper | 37 + 39 of 174, and 11 with a helper |
+| English        | 6-8                | 51 + 41 of 165, and 9 with a helper  | 51 + 41 of 165, and 9 with a helper  |
 | English        | 9-12               | 32 + 43 of 111                       | 32 + 43 of 111                       |
 | Science        | K-2                | 8 + 21 of 31                         | 8 + 21 of 31                         |
 | Science        | 3-5                | 23 + 19 of 42                        | 23 + 19 of 42                        |

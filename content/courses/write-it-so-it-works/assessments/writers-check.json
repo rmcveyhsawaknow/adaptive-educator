@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "writers-check",
-  "minutes": 53,
+  "minutes": 58,
   "title": "Show what you can do",
-  "summary": "Forty-eight questions about new texts: plan them, repair them, and choose what works for the reader.",
+  "summary": "Fifty-three questions about new texts: plan them, repair them, and choose what works for the reader.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -347,6 +347,73 @@
       "difficulty": 0.95
     },
     {
+      "id": "check-expl-groups",
+      "type": "match",
+      "skills": ["ela.writing.explain-with-a-plan"],
+      "prompt": "A text explains how a zoo works. Which broader category does each pair of facts belong to? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“The lions get meat on six days.” “The hay comes on Fridays.”",
+          "right": "Feeding"
+        },
+        {
+          "id": "p2",
+          "left": "“A vet looks at each new animal.” “Sick birds have a room of their own.”",
+          "right": "Health"
+        },
+        {
+          "id": "p3",
+          "left": "“Tickets pay for half of it.” “The city gives the rest.”",
+          "right": "Money"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do both facts of a pair have in common?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each category covers both of its facts. The reader finds what belongs together in one place.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-expl-show",
+      "type": "choice",
+      "skills": ["ela.writing.explain-with-a-plan"],
+      "prompt": "You explain how a bicycle brake works. Readers mix up the lever, the cable and the pads. What helps them **most**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a photo of a famous racer on a bicycle",
+          "feedback": "It is nice to look at. Does it show how the parts work together?"
+        },
+        {
+          "id": "b",
+          "text": "a table with the prices of ten different brakes",
+          "feedback": "Is the price what they mix up?"
+        },
+        {
+          "id": "c",
+          "text": "a drawing of the brake with its parts labeled"
+        },
+        {
+          "id": "d",
+          "text": "a line chart of how many bicycles were sold",
+          "feedback": "That shows a change over time. What do they mix up?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is it that they mix up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They mix up parts. A labeled drawing shows each part and where it sits.",
+      "difficulty": 1.1
+    },
+    {
       "id": "check-expl-open",
       "type": "choice",
       "skills": ["ela.writing.explain-with-a-plan"],
@@ -597,34 +664,34 @@
     },
     {
       "id": "check-story-time",
-      "type": "choice",
+      "type": "match",
       "skills": ["ela.writing.shape-a-story"],
-      "prompt": "“In June, we buried the box under the oak. ___, only the oak was still there.” The story jumps ahead. Which words fit?",
-      "options": [
+      "prompt": "Which link fits into each gap of this story? Match.",
+      "pairs": [
         {
-          "id": "a",
-          "text": "At the same time",
-          "feedback": "Then the box would be gone at once."
+          "id": "p1",
+          "left": "In June, we buried a box under the oak. ___, we came back to dig it up.",
+          "right": "Twenty years later"
         },
         {
-          "id": "b",
-          "text": "Twenty years later"
+          "id": "p2",
+          "left": "A storm had thrown the oak down. ___, nobody knew where to dig.",
+          "right": "For that reason"
         },
         {
-          "id": "c",
-          "text": "Under the ground",
-          "feedback": "That tells where, not when."
+          "id": "p3",
+          "left": "We all wanted to go home. ___, Lea took the shovel and began.",
+          "right": "Even so"
         }
       ],
-      "answer": "b",
       "hints": [
         {
-          "text": "We jump ahead. Which one tells how far?",
+          "text": "Is it a jump in time, a cause, or a surprise?",
           "cost": 0.25
         }
       ],
-      "explanation": "It carries the reader over many years in three words.",
-      "difficulty": 0.9
+      "explanation": "The first link jumps over twenty years. The second shows what the storm caused. The third shows that Lea acts against what all of them wanted.",
+      "difficulty": 1.1
     },
     {
       "id": "check-story-reflect",
@@ -882,32 +949,32 @@
       "id": "check-type",
       "type": "choice",
       "skills": ["ela.language.build-sentences"],
-      "prompt": "“When the lights went out, everyone laughed.” What kind of sentence is it?",
+      "prompt": "“The lift was broken. We took the stairs. We still came first.” The broken lift is the **reason**. The stairs and the win should weigh **the same**. Which sentence says that?",
       "options": [
         {
           "id": "a",
-          "text": "simple",
-          "feedback": "Count the verbs that have a subject."
+          "text": "We took the stairs, we still came first, and the lift was broken.",
+          "feedback": "All three weigh the same. Where is the reason?"
         },
         {
           "id": "b",
-          "text": "compound",
-          "feedback": "Can both parts stand alone?"
+          "text": "As the lift was broken, we took the stairs, but we still came first."
         },
         {
           "id": "c",
-          "text": "complex"
+          "text": "Although we took the stairs and still came first, the lift was broken.",
+          "feedback": "What stands out as the main point here?"
         }
       ],
-      "answer": "c",
+      "answer": "b",
       "hints": [
         {
-          "text": "Which part can stand alone? Which one cannot?",
+          "text": "Which idea goes into the part that cannot stand alone?",
           "cost": 0.25
         }
       ],
-      "explanation": "“Everyone laughed” can stand alone. “When the lights went out” cannot.",
-      "difficulty": 0.95
+      "explanation": "The reason is in the dependent clause. Two independent clauses, joined with “but,” carry the two equal ideas. The sentence is compound-complex.",
+      "difficulty": 1.15
     },
     {
       "id": "check-phrase",
@@ -1406,6 +1473,42 @@
       "difficulty": 0.95
     },
     {
+      "id": "check-pause",
+      "type": "choice",
+      "skills": ["ela.language.marks-that-matter"],
+      "prompt": "Old Mr. Reed searches his memory for a name. The reader should **wait with him**. Which sentence does that best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Her name was Ida,” he said at last.",
+          "feedback": "He says it at once. Where can you hear him search?"
+        },
+        {
+          "id": "b",
+          "text": "“Her name (was) Ida,” he said at last.",
+          "feedback": "Parentheses whisper something extra. Is “was” extra?"
+        },
+        {
+          "id": "c",
+          "text": "“Her name was … Ida,” he said at last."
+        },
+        {
+          "id": "d",
+          "text": "“Her, name was Ida,” he said at last.",
+          "feedback": "This comma cuts “her” off from “name.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which mark lets the time stretch?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The three dots make the pause long. We wait until the name comes.",
+      "difficulty": 1.05
+    },
+    {
       "id": "check-parentheses",
       "type": "choice",
       "skills": ["ela.language.marks-that-matter"],
@@ -1528,6 +1631,82 @@
       ],
       "explanation": "“You’re” is short for “you are,” and “dessert” is the sweet one, with two *s*.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-spell-letters",
+      "type": "match",
+      "skills": ["ela.language.one-voice"],
+      "prompt": "Which letters are missing in each word? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "rec ▢ ▢ ve (to get)",
+          "right": "ei"
+        },
+        {
+          "id": "p2",
+          "left": "bel ▢ ▢ ve (to think it is true)",
+          "right": "ie"
+        },
+        {
+          "id": "p3",
+          "left": "di ▢ ▢ ppear (to go out of sight)",
+          "right": "sa"
+        },
+        {
+          "id": "p4",
+          "left": "co ▢ ▢ ittee (a group that decides)",
+          "right": "mm"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Think of the parts, such as “appear.” After the *c*, which vowel comes first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Receive* has *ei* after the *c*, and *believe* has *ie*. *Disappear* is *dis* and *appear*, with one *s*. *Committee* has three pairs: *mm*, *tt* and *ee*.",
+      "difficulty": 1.15
+    },
+    {
+      "id": "check-spell-right",
+      "type": "multi",
+      "skills": ["ela.language.one-voice"],
+      "prompt": "Which words are spelled **right**? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "tomorrow"
+        },
+        {
+          "id": "b",
+          "text": "goverment",
+          "feedback": "Say “to govern.” Which letter is missing?"
+        },
+        {
+          "id": "c",
+          "text": "different"
+        },
+        {
+          "id": "d",
+          "text": "begining",
+          "feedback": "What happens to the *n* of “begin”?"
+        },
+        {
+          "id": "e",
+          "text": "usualy",
+          "feedback": "It is “usual” with “ly.”"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Build each word from its parts.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Government* has the *n* of “govern.” *Beginning* has two *n* in the middle. *Usually* is *usual + ly*.",
+      "difficulty": 1.1
     },
     {
       "id": "check-one-voice",

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-what-matters",
-  "minutes": 18,
+  "minutes": 28,
   "title": "Show what you can do",
-  "summary": "Twelve questions and a task on particles, weight and finding out what something is.",
+  "summary": "Fourteen questions and three tasks on particles, weight and finding out what something is.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -385,6 +385,169 @@
       "difficulty": -0.1
     },
     {
+      "id": "check-soup-cools",
+      "type": "choice",
+      "skills": ["science.matter.conserve-weight"],
+      "prompt": "A closed can of hot soup weighs 430 g. It stands in the snow until the soup is ice cold. The outside of the can is wiped dry. What does it weigh now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a little less, because the heat has weight",
+          "feedback": "Heat is not matter. No particle got out of the can."
+        },
+        {
+          "id": "b",
+          "text": "430 g"
+        },
+        {
+          "id": "c",
+          "text": "a little more, because cold soup is thicker",
+          "feedback": "The soup is still made of the same particles."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Nothing got into the can or out of it. Cooling changes how fast the particles move, and not how much matter there is.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-graph-weights",
+      "type": "task",
+      "skills": ["science.matter.conserve-weight"],
+      "prompt": "Show the weight before and after in a graph.",
+      "explanation": "Melting and mixing do not change how much matter there is. So each pair of bars has the same height: 40 and 40, 90 and 90.",
+      "difficulty": 0.1,
+      "points": 1,
+      "goal": "A closed box holds 40 g of butter. It melts in the sun. Then 60 g of water and 30 g of honey are stirred together in a bowl. Show the weights in grams. Bar 1 is the butter before it melts, and Bar 2 is the butter after. Bar 3 is the water and the honey together before they are mixed, and Bar 4 is the mix. Look closely at the graph when it is right.",
+      "materials": [
+        {
+          "id": "t-weights",
+          "name": "Weights in grams",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 4,
+            "most": 100,
+            "step": 10
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-graph-stage",
+          "title": "Make the graph",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-weight-1",
+              "instruction": "Set Bar 1: the butter before.",
+              "action": "set",
+              "target": "t-weights",
+              "check": {
+                "type": "range",
+                "property": "bar-1",
+                "min": 40,
+                "max": 40
+              },
+              "feedback": "The box held 40 g of butter."
+            },
+            {
+              "id": "t-weight-2",
+              "instruction": "Set Bar 2: the butter after it melted.",
+              "action": "set",
+              "target": "t-weights",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 40,
+                "max": 40
+              },
+              "feedback": "The box was closed. Nothing got in or out."
+            },
+            {
+              "id": "t-weight-3",
+              "instruction": "Set Bar 3: the water and the honey before.",
+              "action": "set",
+              "target": "t-weights",
+              "check": {
+                "type": "range",
+                "property": "bar-3",
+                "min": 90,
+                "max": 90
+              },
+              "feedback": "Bar 3 shows the water and the honey together: 60 g and 30 g."
+            },
+            {
+              "id": "t-weight-4",
+              "instruction": "Set Bar 4: the mix.",
+              "action": "set",
+              "target": "t-weights",
+              "check": {
+                "type": "range",
+                "property": "bar-4",
+                "min": 90,
+                "max": 90
+              },
+              "feedback": "Mixing does not take anything away. Compare Bar 4 with Bar 3."
+            },
+            {
+              "id": "t-look-weights",
+              "instruction": "Look closely at the graph when it is right.",
+              "action": "inspect",
+              "target": "t-weights",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All four bars have to fit the weights when you look.",
+              "given": [
+                {
+                  "target": "t-weights",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-1",
+                    "min": 40,
+                    "max": 40
+                  },
+                  "feedback": "All four bars have to fit the weights when you look."
+                },
+                {
+                  "target": "t-weights",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-2",
+                    "min": 40,
+                    "max": 40
+                  },
+                  "feedback": "All four bars have to fit the weights when you look."
+                },
+                {
+                  "target": "t-weights",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-3",
+                    "min": 90,
+                    "max": 90
+                  },
+                  "feedback": "All four bars have to fit the weights when you look."
+                },
+                {
+                  "target": "t-weights",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-4",
+                    "min": 90,
+                    "max": 90
+                  },
+                  "feedback": "All four bars have to fit the weights when you look."
+                }
+              ],
+              "until": ["t-weights"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
       "id": "jar-of-white",
       "type": "choice",
       "skills": ["science.matter.identify-materials"],
@@ -445,6 +608,176 @@
       ],
       "explanation": "It acts like neither of the two. Its properties are different, so it is most likely a new substance.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-measure-powder",
+      "type": "choice",
+      "skills": ["science.matter.identify-materials"],
+      "prompt": "Ben has 100 g of white grains. He stirs them into 100 g of cool water until no more dissolves. 64 g stay at the bottom. For salt, about 36 g dissolve in this much water, and for sugar about 204 g. What does Ben have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "salt, because 36 g dissolved"
+        },
+        {
+          "id": "b",
+          "text": "sugar, because 64 g is closer to 204 than to 36",
+          "feedback": "64 g is what was left over. How much went into the water? And is 64 closer to 204?"
+        },
+        {
+          "id": "c",
+          "text": "He can’t know without tasting it.",
+          "feedback": "Never taste an unknown powder. The number is all he needs."
+        }
+      ],
+      "answer": "a",
+      "explanation": "100 − 64 = 36. So 36 g dissolved, and this fits salt. All the grains would have dissolved if they were sugar.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-mix-judge",
+      "type": "task",
+      "skills": ["science.matter.identify-materials"],
+      "prompt": "Mix two pairs, and judge what happened.",
+      "explanation": "The foam in beaker 2 is full of a new gas, carbon dioxide. In beaker 1, the baking soda only dissolved.",
+      "difficulty": 0.2,
+      "points": 1,
+      "goal": "Put on the goggles. In beaker 1, pour in water one time and add one spoon of baking soda. In beaker 2, pour in vinegar one time and add one spoon of baking soda. Then judge. Where was something new made? Put the card with the name of this beaker on the chart “Something new”, and nothing else.",
+      "materials": [
+        {
+          "id": "t-goggles",
+          "name": "Safety goggles",
+          "equipment": "safety-goggles"
+        },
+        {
+          "id": "t-beaker-1",
+          "name": "Beaker 1",
+          "equipment": "beaker"
+        },
+        {
+          "id": "t-beaker-2",
+          "name": "Beaker 2",
+          "equipment": "beaker"
+        },
+        {
+          "id": "t-water",
+          "name": "Water",
+          "equipment": "water"
+        },
+        {
+          "id": "t-vinegar",
+          "name": "Vinegar",
+          "equipment": "vinegar"
+        },
+        {
+          "id": "t-soda",
+          "name": "Baking soda",
+          "equipment": "baking-soda"
+        },
+        {
+          "id": "t-new",
+          "name": "Something new",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-name-1",
+          "name": "Beaker 1",
+          "equipment": "card"
+        },
+        {
+          "id": "t-name-2",
+          "name": "Beaker 2",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-mix-stage",
+          "title": "Mix and judge",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-goggles-on",
+              "instruction": "Put on the safety goggles.",
+              "action": "wear",
+              "target": "t-goggles",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-water-one",
+              "instruction": "Pour water into beaker 1.",
+              "action": "use",
+              "target": "t-beaker-1",
+              "with": "t-water",
+              "check": {
+                "type": "range",
+                "property": "volume",
+                "min": 50,
+                "max": 50,
+                "unit": "mL"
+              },
+              "feedback": "Beaker 1 needs water, one time."
+            },
+            {
+              "id": "t-soda-one",
+              "instruction": "Add baking soda to beaker 1.",
+              "action": "use",
+              "target": "t-beaker-1",
+              "with": "t-soda",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Beaker 1 needs a spoon of baking soda."
+            },
+            {
+              "id": "t-vinegar-two",
+              "instruction": "Pour vinegar into beaker 2.",
+              "action": "use",
+              "target": "t-beaker-2",
+              "with": "t-vinegar",
+              "check": {
+                "type": "range",
+                "property": "volume",
+                "min": 50,
+                "max": 50,
+                "unit": "mL"
+              },
+              "feedback": "Beaker 2 needs vinegar, one time."
+            },
+            {
+              "id": "t-soda-two",
+              "instruction": "Add baking soda to beaker 2.",
+              "action": "use",
+              "target": "t-beaker-2",
+              "with": "t-soda",
+              "check": {
+                "type": "equals",
+                "property": "fizz",
+                "value": 1
+              },
+              "feedback": "Beaker 2 needs a spoon of baking soda in the vinegar."
+            },
+            {
+              "id": "t-put-new",
+              "instruction": "Put the name of the beaker in which something new was made on the chart.",
+              "action": "place",
+              "target": "t-name-2",
+              "to": "t-new",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "In only one beaker, gas bubbles came up, and nothing was heated. That is the clue.",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

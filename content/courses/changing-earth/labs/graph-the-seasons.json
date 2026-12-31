@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "graph-the-seasons",
+  "minutes": 8,
+  "title": "Graph the seasons",
+  "summary": "Put the usual weather of a town into a bar graph, and tell others what it shows.",
+  "skills": ["science.earth.climates"],
+  "difficulty": -0.8,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "Elk Falls is a made-up town. For many years, people there counted the days with rain. A usual winter month has 4 of them, a spring month 8, a summer month 14, and a fall month 6.\n\nShow this on the bar graph. Bar 1 is winter, Bar 2 is spring, Bar 3 is summer, and Bar 4 is fall. Look closely at the graph when it is right.\n\nPut the card with the best title on the chart “Title”. Then use the graph: put the card with the best month for a dry street party on the chart “Party”. You can do these things in any order.",
+  "materials": [
+    {
+      "id": "rain",
+      "name": "Bar graph of rainy days",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 20,
+        "step": 1
+      }
+    },
+    {
+      "id": "title-chart",
+      "name": "Title",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "t-good",
+      "name": "Days with rain in a usual month",
+      "equipment": "card"
+    },
+    {
+      "id": "t-one",
+      "name": "The rain of last week",
+      "equipment": "card"
+    },
+    {
+      "id": "t-short",
+      "name": "Elk Falls",
+      "equipment": "card"
+    },
+    {
+      "id": "party-chart",
+      "name": "Party",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-winter",
+      "name": "A month in winter",
+      "equipment": "card"
+    },
+    {
+      "id": "p-summer",
+      "name": "A month in summer",
+      "equipment": "card"
+    },
+    {
+      "id": "p-spring",
+      "name": "A month in spring",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "graph-stage",
+      "title": "Make the graph, and use it",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "rain-1",
+          "instruction": "Set Bar 1 to winter: 4 days.",
+          "action": "set",
+          "target": "rain",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 4,
+            "max": 4
+          },
+          "feedback": "Read the number for winter again. Bar 1 has to end there."
+        },
+        {
+          "id": "rain-2",
+          "instruction": "Set Bar 2 to spring: 8 days.",
+          "action": "set",
+          "target": "rain",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 8,
+            "max": 8
+          },
+          "feedback": "Read the number for spring again. Bar 2 has to end there."
+        },
+        {
+          "id": "rain-3",
+          "instruction": "Set Bar 3 to summer: 14 days.",
+          "action": "set",
+          "target": "rain",
+          "check": {
+            "type": "range",
+            "property": "bar-3",
+            "min": 14,
+            "max": 14
+          },
+          "feedback": "Read the number for summer again. Bar 3 has to end there."
+        },
+        {
+          "id": "rain-4",
+          "instruction": "Set Bar 4 to fall: 6 days.",
+          "action": "set",
+          "target": "rain",
+          "check": {
+            "type": "range",
+            "property": "bar-4",
+            "min": 6,
+            "max": 6
+          },
+          "feedback": "Read the number for fall again. Bar 4 has to end there."
+        },
+        {
+          "id": "look-rain",
+          "instruction": "Look closely at the graph. Do all four bars fit the numbers of Elk Falls?",
+          "action": "inspect",
+          "target": "rain",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "The graph does not fit the table now. Put the bars right. Then look closely again.",
+          "given": [
+            {
+              "target": "rain",
+              "check": {
+                "type": "range",
+                "property": "bar-1",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "The graph does not fit the table now. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "rain",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 8,
+                "max": 8
+              },
+              "feedback": "The graph does not fit the table now. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "rain",
+              "check": {
+                "type": "range",
+                "property": "bar-3",
+                "min": 14,
+                "max": 14
+              },
+              "feedback": "The graph does not fit the table now. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "rain",
+              "check": {
+                "type": "range",
+                "property": "bar-4",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "The graph does not fit the table now. Put the bars right. Then look closely again."
+            }
+          ],
+          "until": ["rain"],
+          "stays": true
+        },
+        {
+          "id": "put-title",
+          "instruction": "Which title tells what the bars count? Put its card on the chart “Title”.",
+          "action": "place",
+          "target": "t-good",
+          "to": "title-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What did the people of Elk Falls count?",
+          "feedback": "A title says what the numbers count. They come from many years, and not from one week.",
+          "find": true
+        },
+        {
+          "id": "put-party",
+          "instruction": "When is rain least likely? Put that card on the chart “Party”.",
+          "action": "place",
+          "target": "p-winter",
+          "to": "party-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Fewer rainy days means a shorter bar.",
+          "feedback": "Look for the shortest bar. In that season, a usual month has the fewest days with rain.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.7
+  }
+}

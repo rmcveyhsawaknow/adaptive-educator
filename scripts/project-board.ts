@@ -2,9 +2,9 @@
 // node scripts/project-board.ts. It can run again at any time and changes only what differs. docs/community-board.md
 // says how it is set up. It uses only Node, because .github/workflows/board.yml runs it without installing packages.
 import { FIELDS, newMilestones, sortIssue, VIEWS, type Sorted, type View } from './board-rules.ts'
-import { loadIssues, readStatus, REPOSITORY } from './wiki-status.ts'
+import { loadIssues, readStatus, REPOSITORY, type Issue } from './wiki-status.ts'
 
-const TITLE = 'Adaptive Educator: community board'
+export const TITLE = 'Adaptive Educator: community board'
 const ABOUT = 'What is being built, for learners, parents, educators, employers and funders.'
 const README = `A free learning app for all ages, planned in the open. Pick the tab that fits you.
 
@@ -61,6 +61,13 @@ export function changesFor(
   })
 }
 
+/**
+ * Issues by other people have no title here. Their feedback is on the board from the start. Their other requests join
+ * when someone with write access files the work.
+ */
+export const belongsOnBoard = ({ title, labels }: Pick<Issue, 'title' | 'labels'>) =>
+  title !== '' || labels.includes('feedback')
+
 /** Whether a tab on the board is this view, grouped as planned. */
 export function hasGroups(
   view: View,
@@ -74,7 +81,7 @@ export function hasGroups(
 const text = (value: string) => JSON.stringify(value)
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
-async function request<T>(token: string, path: string, body: object): Promise<T> {
+export async function request<T>(token: string, path: string, body: object): Promise<T> {
   for (let attempt = 1; ; attempt++) {
     const response = await fetch(`https://api.github.com${path}`, {
       method: 'POST',
@@ -214,8 +221,7 @@ async function syncBoard(token: string): Promise<string> {
 
   const all = await loadIssues()
   const courses = new Map(readStatus(all).courses.map((course) => [course.issue, course]))
-  // Issues by other people have no title here. They join the board when someone with write access files the work.
-  const issues = new Map(all.filter(({ title }) => title).map((issue) => [issue.number, issue]))
+  const issues = new Map(all.filter(belongsOnBoard).map((issue) => [issue.number, issue]))
   const present = new Set((await readItems()).map(({ issue }) => issue))
   const missing = [...issues.values()].filter((issue) => !present.has(issue.number))
   await change(

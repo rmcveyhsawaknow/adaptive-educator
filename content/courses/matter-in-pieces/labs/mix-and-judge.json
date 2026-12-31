@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "mix-and-judge",
+  "minutes": 12,
+  "title": "Mix and judge",
+  "summary": "Mix three pairs of things, compare before and after, and judge if something new was made.",
+  "skills": ["science.matter.identify-materials"],
+  "difficulty": 0.1,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "Put on the goggles. Then mix three pairs. Each beaker gets one liquid and one powder, each of them one time.\n\n- Beaker 1: water and salt\n- Beaker 2: vinegar and baking soda\n- Beaker 3: water and baking soda\n\nLook at each beaker before and after. Where was something new made? Put the card with its name on the chart “Something new”. Put the two other names on the chart “Only mixed”. Last, put the card that tells how you know on the chart “How I know”.",
+  "materials": [
+    {
+      "id": "goggles",
+      "name": "Safety goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "beaker-1",
+      "name": "Beaker 1",
+      "equipment": "beaker"
+    },
+    {
+      "id": "beaker-2",
+      "name": "Beaker 2",
+      "equipment": "beaker"
+    },
+    {
+      "id": "beaker-3",
+      "name": "Beaker 3",
+      "equipment": "beaker"
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "equipment": "water"
+    },
+    {
+      "id": "vinegar",
+      "name": "Vinegar",
+      "equipment": "vinegar"
+    },
+    {
+      "id": "salt",
+      "name": "Salt",
+      "equipment": "white-powder",
+      "values": {
+        "powder": 2
+      }
+    },
+    {
+      "id": "soda",
+      "name": "Baking soda",
+      "equipment": "baking-soda"
+    },
+    {
+      "id": "new-chart",
+      "name": "Something new",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "mixed-chart",
+      "name": "Only mixed",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "know-chart",
+      "name": "How I know",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "name-1",
+      "name": "Beaker 1: water and salt",
+      "equipment": "card"
+    },
+    {
+      "id": "name-2",
+      "name": "Beaker 2: vinegar and baking soda",
+      "equipment": "card"
+    },
+    {
+      "id": "name-3",
+      "name": "Beaker 3: water and baking soda",
+      "equipment": "card"
+    },
+    {
+      "id": "gas-card",
+      "name": "Gas bubbles came up, and nothing was heated",
+      "equipment": "card"
+    },
+    {
+      "id": "gone-card",
+      "name": "The powder can’t be seen any more",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "ready-stage",
+      "title": "Get ready",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "goggles-on",
+          "instruction": "Put on the safety goggles.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are at the safety station."
+        }
+      ]
+    },
+    {
+      "id": "one-stage",
+      "title": "Water and salt",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "water-one",
+          "instruction": "Pour water into beaker 1, one time.",
+          "action": "use",
+          "target": "beaker-1",
+          "with": "water",
+          "check": {
+            "type": "range",
+            "property": "volume",
+            "min": 50,
+            "max": 50,
+            "unit": "mL"
+          },
+          "feedback": "Beaker 1 needs only water, one time. If something else is in it, empty it into the sink first."
+        },
+        {
+          "id": "salt-one",
+          "instruction": "Add one spoon of salt to beaker 1. What do you see?",
+          "action": "use",
+          "target": "beaker-1",
+          "with": "salt",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Use the salt on beaker 1, after the water."
+        }
+      ]
+    },
+    {
+      "id": "two-stage",
+      "title": "Vinegar and baking soda",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "vinegar-two",
+          "instruction": "Pour vinegar into beaker 2, one time.",
+          "action": "use",
+          "target": "beaker-2",
+          "with": "vinegar",
+          "check": {
+            "type": "range",
+            "property": "volume",
+            "min": 50,
+            "max": 50,
+            "unit": "mL"
+          },
+          "feedback": "Beaker 2 needs only vinegar, one time. If something else is in it, empty it into the sink first."
+        },
+        {
+          "id": "soda-two",
+          "instruction": "Add one spoon of baking soda to beaker 2. Watch it closely.",
+          "action": "use",
+          "target": "beaker-2",
+          "with": "soda",
+          "check": {
+            "type": "equals",
+            "property": "fizz",
+            "value": 1
+          },
+          "feedback": "Use the baking soda on beaker 2, after the vinegar."
+        }
+      ]
+    },
+    {
+      "id": "three-stage",
+      "title": "Water and baking soda",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "water-three",
+          "instruction": "Pour water into beaker 3, one time.",
+          "action": "use",
+          "target": "beaker-3",
+          "with": "water",
+          "check": {
+            "type": "range",
+            "property": "volume",
+            "min": 50,
+            "max": 50,
+            "unit": "mL"
+          },
+          "feedback": "Beaker 3 needs only water, one time. If something else is in it, empty it into the sink first."
+        },
+        {
+          "id": "soda-three",
+          "instruction": "Add one spoon of baking soda to beaker 3. Is it the same as in beaker 2?",
+          "action": "use",
+          "target": "beaker-3",
+          "with": "soda",
+          "check": {
+            "type": "equals",
+            "property": "fizz",
+            "value": 0
+          },
+          "feedback": "Baking soda does not foam in plain water. If vinegar got into beaker 3, empty it into the sink. Then start it again with water."
+        }
+      ]
+    },
+    {
+      "id": "judge-stage",
+      "title": "Judge",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-new",
+          "instruction": "Where was something new made? Put its card on the chart “Something new”.",
+          "action": "place",
+          "target": "name-2",
+          "to": "new-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "In one beaker, something came up that was not there before.",
+          "feedback": "In this beaker, the powder went into the liquid, and that was all. Where did you see a clue that something new was made?",
+          "find": true
+        },
+        {
+          "id": "put-salt",
+          "instruction": "Where did the salt go? Put the name of this beaker on the chart “Only mixed”, if nothing new was made.",
+          "action": "place",
+          "target": "name-1",
+          "to": "mixed-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Here belong the beakers in which no gas came up. The powder only went into the water.",
+          "find": true
+        },
+        {
+          "id": "put-soda",
+          "instruction": "What about beaker 3? Put its name on the chart where it belongs.",
+          "action": "place",
+          "target": "name-3",
+          "to": "mixed-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Here belong the beakers in which no gas came up. The powder only went into the water.",
+          "find": true
+        },
+        {
+          "id": "put-know",
+          "instruction": "Which clue tells you that something new was made? Put its card on the chart “How I know”.",
+          "action": "place",
+          "target": "gas-card",
+          "to": "know-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "In all three beakers, you can’t see the powder any more. So this does not tell them apart. What happened in only one of them?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-goggles-take-salt",
+      "name": "Working without goggles",
+      "severity": "caution",
+      "teaching": "Powder and drops can get into your eyes. Put your goggles on first, and keep them on until you are done.",
+      "sources": ["acs-safety"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "salt-one"
+      }
+    },
+    {
+      "id": "no-goggles-pour-vinegar",
+      "name": "Working without goggles",
+      "severity": "caution",
+      "teaching": "Vinegar stings in the eyes. Put your goggles on first, and keep them on until you are done.",
+      "sources": ["acs-safety"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "vinegar-two"
+      }
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.7,
+      "order": 0.1,
+      "safety": 0.2,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "chemistry-bench"
+  },
+  "sources": ["acs-safety", "acs-clues"]
+}

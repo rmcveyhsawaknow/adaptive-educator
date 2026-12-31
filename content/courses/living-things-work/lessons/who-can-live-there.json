@@ -5,7 +5,7 @@
   "summary": "Use evidence to tell who will do well in a place.",
   "skills": ["science.life.habitats"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "steps": [
     {
       "id": "recall",
@@ -185,6 +185,82 @@
       ]
     },
     {
+      "id": "try-forest",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "forest-plants",
+        "type": "match",
+        "skills": ["science.life.habitats"],
+        "prompt": "In a made-up test, someone planted 20 of each kind in a dark, damp forest. The table shows how many were alive after the summer. How did each kind do there?",
+        "image": {
+          "src": "media/plants-in-shade.svg",
+          "alt": "A table of plants that are still alive after a summer. Fern 19 of 20, violet 11 of 20, sunflower 0 of 20."
+        },
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Fern",
+            "right": "It lives there well."
+          },
+          {
+            "id": "b",
+            "left": "Violet",
+            "right": "It lives there less well."
+          },
+          {
+            "id": "c",
+            "left": "Sunflower",
+            "right": "It cannot live there."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Compare the three numbers with 20.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nearly all the ferns lived. About half of the violets lived, so they do less well. No sunflower lived.",
+        "difficulty": -1.1
+      }
+    },
+    {
+      "id": "try-evidence",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "sunflower-evidence",
+        "type": "choice",
+        "skills": ["science.life.habitats"],
+        "prompt": "Theo says: “Sunflowers cannot live in this dark forest. They need a lot of sunlight.” What is the best **evidence** for that?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A sunflower is taller than a fern.",
+            "feedback": "That is true. But does it tell why it dies in the dark?"
+          },
+          {
+            "id": "b",
+            "text": "Theo has never seen a sunflower in a forest.",
+            "feedback": "Maybe he did not look. A count is better."
+          },
+          {
+            "id": "c",
+            "text": "In the forest all 20 died, and 20 of the same kind lived on a sunny field."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one compares two places?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The plants were of the same kind. Only the place was different. So the place made the difference.",
+        "difficulty": -0.9
+      }
+    },
+    {
       "id": "try-pond",
       "type": "check",
       "title": "One pond, two animals",
@@ -230,7 +306,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, you look at body parts and the jobs they do."
+      "body": "Next, you show what you know about lives and places. After that, you look at body parts and the jobs they do."
     }
   ]
 }
