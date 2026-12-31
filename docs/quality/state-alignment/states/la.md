@@ -6,15 +6,15 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 48 + 32 of 87, and 7 with a helper    | 48 + 32 of 87, and 7 with a helper    |
 | Math           | 3-5                | 92 + 37 of 129                        | 92 + 37 of 129                        |
 | Math           | 6-8                | 98 + 28 of 126                        | 98 + 28 of 126                        |
-| Math           | 9-12               | 18 + 40 of 159                        | 18 + 40 of 159                        |
-| English        | K-2                | 50 + 85 of 225, and 2 with a helper   | 50 + 85 of 225, and 2 with a helper   |
+| Math           | 9-12               | 99 + 44 of 159, and 3 with a helper   | 99 + 44 of 159, and 3 with a helper   |
+| English        | K-2                | 83 + 40 of 225, and 19 with a helper  | 83 + 40 of 225, and 19 with a helper  |
 | English        | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
 | English        | 6-8                | 102 + 43 of 272, and 31 with a helper | 102 + 43 of 272, and 31 with a helper |
 | English        | 9-12               | 52 + 68 of 228                        | 52 + 68 of 228                        |
@@ -31,7 +31,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing      | 9-12               | 3 + 35 of 49                          | 3 + 35 of 49                          |
 | Computing      | More than one band | 4 + 17 of 34                          | 4 + 17 of 34                          |
 
-Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 88 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 90 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
 
 ## Standards
 

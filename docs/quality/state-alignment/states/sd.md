@@ -6,15 +6,15 @@ Department of education: [South Dakota Department of Education](https://doe.sd.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                 | With all courses                      |
 | ---------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2    | 51 + 34 of 92, and 7 with a helper    | 51 + 34 of 92, and 7 with a helper    |
 | Math             | 3-5    | 98 + 34 of 132                        | 98 + 34 of 132                        |
 | Math             | 6-8    | 102 + 27 of 129                       | 102 + 27 of 129                       |
-| Math             | 9-12   | 23 + 57 of 227                        | 23 + 57 of 227                        |
-| English          | K-2    | 47 + 133 of 305, and 4 with a helper  | 47 + 133 of 305, and 4 with a helper  |
+| Math             | 9-12   | 101 + 82 of 227, and 3 with a helper  | 101 + 82 of 227, and 3 with a helper  |
+| English          | K-2    | 73 + 75 of 305, and 41 with a helper  | 73 + 75 of 305, and 41 with a helper  |
 | English          | 3-5    | 125 + 53 of 309, and 69 with a helper | 125 + 53 of 309, and 69 with a helper |
 | English          | 6-8    | 120 + 78 of 369, and 36 with a helper | 120 + 78 of 369, and 36 with a helper |
 | English          | 9-12   | 51 + 116 of 280                       | 51 + 116 of 280                       |
@@ -25,11 +25,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2    | 1 + 25 of 183                         | 1 + 25 of 183                         |
 | Social studies   | 3-5    | 1 + 47 of 229                         | 1 + 47 of 229                         |
 | Social studies   | 6-8    | 2 + 65 of 304                         | 2 + 65 of 304                         |
-| Social studies   | 9-12   | 2 + 143 of 653                        | 2 + 143 of 653                        |
+| Social studies   | 9-12   | 2 + 148 of 653                        | 2 + 148 of 653                        |
 | Computing        | K-2    | 1 + 6 of 11                           | 1 + 6 of 11                           |
 | Computing        | 3-5    | 6 + 13 of 19                          | 6 + 13 of 19                          |
 | Computing        | 6-8    | 10 + 9 of 23                          | 10 + 9 of 23                          |
-| Personal finance | 9-12   | 0 + 2 of 11                           | 0 + 2 of 11                           |
+| Personal finance | 9-12   | 0 + 3 of 11                           | 0 + 3 of 11                           |
 
 Not compared: Arts and Career and technical education. No course was compared with a test of South Dakota itself.
 

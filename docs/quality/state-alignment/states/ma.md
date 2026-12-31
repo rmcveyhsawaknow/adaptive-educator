@@ -6,15 +6,15 @@ Department of education: [Massachusetts Department of Elementary and Secondary E
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 44 + 27 of 79, and 7 with a helper    | 44 + 27 of 79, and 7 with a helper    |
 | Math           | 3-5    | 84 + 31 of 115                        | 84 + 31 of 115                        |
-| Math           | 6-8    | 100 + 32 of 135                       | 100 + 32 of 135                       |
-| Math           | 9-12   | 74 + 169 of 672                       | 74 + 169 of 672                       |
-| English        | K-2    | 45 + 84 of 235, and 2 with a helper   | 45 + 84 of 235, and 2 with a helper   |
+| Math           | 6-8    | 101 + 32 of 135                       | 101 + 32 of 135                       |
+| Math           | 9-12   | 325 + 220 of 672, and 9 with a helper | 325 + 220 of 672, and 9 with a helper |
+| English        | K-2    | 76 + 42 of 235, and 18 with a helper  | 76 + 42 of 235, and 18 with a helper  |
 | English        | 3-5    | 117 + 41 of 275, and 66 with a helper | 117 + 41 of 275, and 66 with a helper |
 | English        | 6-8    | 85 + 61 of 282, and 32 with a helper  | 85 + 61 of 282, and 32 with a helper  |
 | English        | 9-12   | 52 + 79 of 252                        | 52 + 79 of 252                        |
@@ -22,10 +22,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 15 + 32 of 49                         | 15 + 32 of 49                         |
 | Science        | 6-8    | 23 + 37 of 73                         | 23 + 37 of 73                         |
 | Science        | 9-12   | 14 + 47 of 84                         | 14 + 47 of 84                         |
-| Social studies | K-2    | 26 + 53 of 154, and 1 with a helper   | 26 + 53 of 154, and 1 with a helper   |
+| Social studies | K-2    | 27 + 46 of 154, and 8 with a helper   | 27 + 46 of 154, and 8 with a helper   |
 | Social studies | 3-5    | 25 + 94 of 234, and 44 with a helper  | 25 + 94 of 234, and 44 with a helper  |
 | Social studies | 6-8    | 5 + 61 of 176                         | 5 + 61 of 176                         |
-| Social studies | 9-12   | 12 + 171 of 398                       | 12 + 171 of 398                       |
+| Social studies | 9-12   | 12 + 179 of 398                       | 12 + 179 of 398                       |
 | Computing      | K-2    | 1 + 14 of 45                          | 1 + 14 of 45                          |
 | Computing      | 3-5    | 10 + 25 of 66, and 1 with a helper    | 10 + 25 of 66, and 1 with a helper    |
 | Computing      | 6-8    | 4 + 32 of 71                          | 4 + 32 of 71                          |

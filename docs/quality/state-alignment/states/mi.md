@@ -6,15 +6,15 @@ Department of education: [Michigan Department of Education](https://www.michigan
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 44 + 26 of 77, and 7 with a helper    | 44 + 26 of 77, and 7 with a helper    |
 | Math           | 3-5                | 84 + 30 of 114                        | 84 + 30 of 114                        |
 | Math           | 6-8                | 99 + 27 of 126                        | 99 + 27 of 126                        |
-| Math           | 9-12               | 23 + 51 of 192                        | 23 + 51 of 192                        |
-| English        | K-2                | 50 + 83 of 224, and 2 with a helper   | 50 + 83 of 224, and 2 with a helper   |
+| Math           | 9-12               | 96 + 60 of 192, and 3 with a helper   | 96 + 60 of 192, and 3 with a helper   |
+| English        | K-2                | 83 + 38 of 224, and 19 with a helper  | 83 + 38 of 224, and 19 with a helper  |
 | English        | 3-5                | 131 + 26 of 262, and 70 with a helper | 131 + 26 of 262, and 70 with a helper |
 | English        | 6-8                | 102 + 43 of 273, and 32 with a helper | 102 + 43 of 273, and 32 with a helper |
 | English        | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 18 + 64 of 106                        | 18 + 64 of 106                        |
 | Social studies | 3-5                | 3 + 78 of 139                         | 3 + 78 of 139                         |
 | Social studies | 6-8                | 1 + 87 of 154                         | 1 + 87 of 154                         |
-| Social studies | 9-12               | 3 + 63 of 143                         | 3 + 63 of 143                         |
+| Social studies | 9-12               | 3 + 66 of 143                         | 3 + 66 of 143                         |
 | Computing      | K-2                | 4 + 6 of 18                           | 4 + 6 of 18                           |
 | Computing      | 3-5                | 9 + 12 of 21                          | 9 + 12 of 21                          |
 | Computing      | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |

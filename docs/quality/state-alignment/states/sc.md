@@ -6,16 +6,16 @@ Department of education: [South Carolina Department of Education](https://ed.sc.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 193 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 205 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 16 + 49 of 90, and 3 with a helper    | 16 + 49 of 90, and 3 with a helper    |
 | Math             | 3-5                | 43 + 44 of 104, and 3 with a helper   | 43 + 44 of 104, and 3 with a helper   |
-| Math             | 6-8                | 61 + 47 of 131                        | 61 + 47 of 131                        |
-| Math             | 9-12               | 11 + 61 of 279                        | 11 + 61 of 279                        |
-| Math             | More than one band | 3 + 15 of 41                          | 3 + 15 of 41                          |
-| English          | K-2                | 27 + 158 of 358, and 2 with a helper  | 27 + 158 of 358, and 2 with a helper  |
+| Math             | 6-8                | 62 + 46 of 131                        | 62 + 46 of 131                        |
+| Math             | 9-12               | 28 + 100 of 279                       | 28 + 100 of 279                       |
+| Math             | More than one band | 11 + 23 of 41                         | 11 + 23 of 41                         |
+| English          | K-2                | 46 + 104 of 358, and 39 with a helper | 46 + 104 of 358, and 39 with a helper |
 | English          | 3-5                | 68 + 120 of 366, and 69 with a helper | 68 + 120 of 366, and 69 with a helper |
 | English          | 6-8                | 49 + 117 of 287, and 40 with a helper | 49 + 117 of 287, and 40 with a helper |
 | English          | 9-12               | 44 + 231 of 371                       | 44 + 231 of 371                       |
@@ -26,12 +26,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2                | 2 + 26 of 44                          | 2 + 26 of 44                          |
 | Social studies   | 3-5                | 0 + 30 of 76                          | 0 + 30 of 76                          |
 | Social studies   | 6-8                | 0 + 59 of 96                          | 0 + 59 of 96                          |
-| Social studies   | 9-12               | 1 + 70 of 151                         | 1 + 70 of 151                         |
+| Social studies   | 9-12               | 1 + 73 of 151                         | 1 + 73 of 151                         |
 | Computing        | K-2                | 4 + 29 of 75                          | 4 + 29 of 75                          |
 | Computing        | 3-5                | 15 + 44 of 108                        | 15 + 44 of 108                        |
 | Computing        | 6-8                | 22 + 47 of 119                        | 22 + 47 of 119                        |
 | Computing        | 9-12               | 6 + 73 of 121                         | 6 + 73 of 121                         |
-| Personal finance | 9-12               | 0 + 16 of 50                          | 0 + 16 of 50                          |
+| Personal finance | 9-12               | 0 + 18 of 50                          | 0 + 18 of 50                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 30 of our courses with tests or program standards of South Carolina. What they found stands in the result of each course.
 
