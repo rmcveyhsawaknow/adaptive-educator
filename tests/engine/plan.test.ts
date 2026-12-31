@@ -793,4 +793,10 @@ it('plans a task for a helper only when nothing else teaches the skill', () => {
   // The first lesson of each skill waits for a helper, so the second comes first.
   expect(lessons(withHelper(['a']))[0]).toMatch(/b$/)
   expect(lessons(withHelper(['a', 'b'])).length).toBeGreaterThan(0)
+  // Exploring a new subject never starts with one.
+  const explored = withHelper(['a'])
+    .plan(state, noon(1), { days: 5 })
+    .items.filter(({ kind }) => kind === 'exploration')
+  expect(explored.length).toBeGreaterThan(0)
+  expect(explored.filter(({ activity }) => activity.endsWith('a'))).toEqual([])
 })

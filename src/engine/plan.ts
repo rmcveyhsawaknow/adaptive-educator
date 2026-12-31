@@ -948,7 +948,9 @@ class Draft {
       const left = course.activities
         .flatMap(({ id }) => this.#byKey.get(keyOf(course.id, id)) ?? [])
         .filter(
-          ({ key, skill }) =>
+          ({ key, skill, activity }) =>
+            // A taste of a subject needs nobody else.
+            !activity.helper &&
             !this.#records.finished?.[key] &&
             !this.#used.has(key) &&
             !this.#skipped.has(key) &&
