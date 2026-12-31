@@ -18,7 +18,8 @@ import type {
   PlacementRecord,
   PlanRecord,
 } from '../../engine/records.ts'
-import { PATHWAY_DOUBTS } from '../../engine/records.ts'
+import { PATHWAY_DOUBTS, ROUTE_ANSWERS } from '../../engine/records.ts'
+import { FAMILIES } from '../../engine/routes.ts'
 import { INTERESTS } from '../../engine/interests.ts'
 import type { GradeBand, Modality } from '../../schema/content.ts'
 import type { AgeGroup } from '../screens/fields/age.ts'
@@ -112,6 +113,7 @@ const planSchema = z.strictObject({
         skill: z.optional(id),
         path: z.optional(id),
         field: z.optional(id),
+        route: z.optional(z.enum(FAMILIES)),
         offer: z.optional(
           z
             .array(
@@ -242,6 +244,7 @@ export const engineRecordsSchema = z.strictObject({
     ),
   ),
   fields: z.optional(z.record(id, z.strictObject({ choice: z.enum(['followed', 'dismissed']) }))),
+  routes: z.optional(z.record(id, z.strictObject({ answer: z.enum(ROUTE_ANSWERS), time }))),
   plan: z.optional(planSchema),
   finished: z.optional(z.record(finishedKey, time)),
 }) satisfies z.ZodMiniType<Partial<EngineRecords>>

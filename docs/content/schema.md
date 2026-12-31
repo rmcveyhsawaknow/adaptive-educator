@@ -25,6 +25,7 @@ content/
   models/<model>.json             a study model, shared by courses
   models/media/<model>/           its shapes and pictures, made by `npm run assets`
   pathways/<pathway>.json         a route toward a trade, technical field or advanced study
+  lab-paths/<theme>.json          a theme with labs for each route
   fields/<field>.json             fields of study (docs/content/fields.md)
   fields/courses/<course>.json    the fields of one course
   industries/<industry>.json      industries that fields lead to
@@ -211,7 +212,20 @@ A pathway leads from the baseline to a kind of work or study. The [recommender](
 
 `kind` is `school-course`, `training`, `apprenticeship`, `certification`, `license`, `college` or `job`. Give every pathway at least one step without a `region`, so a learner outside the US has somewhere to start.
 
+## Lab path
+
+A lab path is a theme that a learner tries by doing, with labs of existing courses for each kind of path. The Path page shows up to six, and the [engine](../adaptive/model.md#17-lab-paths-and-what-a-choice-means-1514) picks one lab for each route at the learner's level. Afterwards the learner says which kind they want more of.
+
+| Field | Meaning |
+| --- | --- |
+| `id`, `title` | The theme in a few words, such as "Light and power" |
+| `summary` | One plain sentence, without formatting, on what the learner gets to do |
+| `routes` | `trade`, `technical` and `advanced`, each with a `pathway` of that family that goes on from here, and 1 to 8 `labs` as `{ "course": "...", "lab": "..." }`, easiest first |
+
+Choose labs that are fun to start with and need no reading beforehand. Cover the levels from grade 4 to college, because a theme is only shown when each route has a lab near the learner. A lab of a draft is left out until its course is published.
+
 ## Rules across files
+
 
 - A pathway has a baseline skill in its first stage, lists no skill twice, and never lists a skill before something it needs. Its taster only uses skills of the pathway, or skills they build on.
 

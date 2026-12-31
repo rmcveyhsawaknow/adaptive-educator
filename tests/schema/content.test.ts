@@ -1044,6 +1044,41 @@ describe('pathways', () => {
     expect(shippedPathway(library.pathways.get('carpentry')!, live)).not.toHaveProperty('project')
   })
 
+  it('checks the labs and pathways of a lab path, and shows it when each route has an open lab', () => {
+    const route = (pathway: string, lab = 'fraction-strips') => ({
+      pathway,
+      labs: [{ course: 'sample-fractions', lab }],
+    })
+    const withLabPath = (trade = route('carpentry')) =>
+      withPathway()
+        .set('pathways/drafting.json', JSON.stringify({ ...pathway, id: 'drafting', family: 'technical' }))
+        .set('pathways/arts.json', JSON.stringify({ ...pathway, id: 'arts', family: 'advanced' }))
+        .set(
+          'lab-paths/shapes.json',
+          JSON.stringify({
+            id: 'shapes',
+            title: 'Shapes',
+            summary: 'Cut and draw.',
+            routes: { trade, technical: route('drafting'), advanced: route('arts') },
+          }),
+        )
+    const { library, problems } = validateContent(withLabPath())
+    expect(problems).toEqual([])
+    expect(buildIndex(library, true).labPaths).toMatchObject([
+      {
+        id: 'shapes',
+        routes: { trade: { pathway: 'carpentry', labs: ['sample-fractions.fraction-strips'] } },
+      },
+    ])
+    // The course is a draft.
+    expect(buildIndex(library, false).labPaths).toEqual([])
+    const messages = (trade: ReturnType<typeof route>) =>
+      validateContent(withLabPath(trade)).problems.map(({ message }) => message)
+    expect(messages(route('arts'))).toEqual(['Pathway "arts" belongs to "advanced"'])
+    expect(messages(route('gold'))).toEqual(['There is no pathways/gold.json'])
+    expect(messages(route('carpentry', 'gone'))).toEqual(['Course "sample-fractions" has no lab "gone"'])
+  })
+
   it('refuses a lab and a lesson with the same id in a course', () => {
     const files = twoLabs(() => {})
     const lesson = files.get(lessonFile)!

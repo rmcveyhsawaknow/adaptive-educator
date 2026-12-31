@@ -1,6 +1,7 @@
 // What the app can offer, in the few fields the engine needs. The app builds it from the published content.
 import type { ActivityType } from './events.ts'
 import type { InterestProfile, ProfileOf } from './interests.ts'
+import type { PathwayFamily } from './routes.ts'
 
 export interface CatalogActivity {
   type: Exclude<ActivityType, 'placement'>
@@ -35,6 +36,7 @@ export interface CatalogSubject {
 export interface CatalogPathway {
   id: string
   title: string
+  family: PathwayFamily
   interests?: InterestProfile
   /** In learning order. */
   skills: readonly string[]

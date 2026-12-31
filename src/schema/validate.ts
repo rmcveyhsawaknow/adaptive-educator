@@ -9,6 +9,7 @@ import {
   lessonSchema,
   MODEL_VIEWS,
   modelSchema,
+  labPathSchema,
   pathwaySchema,
   skillsSchema,
   subjectSchema,
@@ -21,6 +22,7 @@ import {
   type Journey,
   type Lab,
   type Lesson,
+  type LabPath,
   type Pathway,
   type SkillFile,
   type Source,
@@ -72,6 +74,8 @@ export interface ContentLibrary {
   /** Places on the globe, which courses share. */
   journeys: Map<string, Journey>
   pathways: Map<string, Pathway>
+  /** Themes with one lab for each family of pathways. */
+  labPaths: Map<string, LabPath>
   /** Study models, which labs, tasks, lessons and courses name. */
   models: Map<string, StudyModel>
   /** Fields of study, and the industries they lead to. */
@@ -94,7 +98,7 @@ type Path = readonly PropertyKey[]
 type Report = (file: string, path: Path, message: string) => void
 
 const layout =
-  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, journeys/<id>.json, pathways/<id>.json, models/<id>.json, fields/<id>.json, fields/courses/<course>.json, industries/<id>.json, need/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments,examples}/<id>.json or a media/ folder beside them'
+  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, journeys/<id>.json, pathways/<id>.json, lab-paths/<id>.json, models/<id>.json, fields/<id>.json, fields/courses/<course>.json, industries/<id>.json, need/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments,examples}/<id>.json or a media/ folder beside them'
 
 const mediaFile = /^(banks|wings|journeys|models|courses\/[^/]+)\/media\/.+$/
 
@@ -128,6 +132,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     wings: new Map(),
     journeys: new Map(),
     pathways: new Map(),
+    labPaths: new Map(),
     models: new Map(),
     fields: new Map(),
     industries: new Map(),
@@ -209,7 +214,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
       continue
     }
     const top =
-      /^(subjects|skills|banks|wings|journeys|pathways|models|fields|industries|need)\/([^/]+)\.json$/.exec(
+      /^(subjects|skills|banks|wings|journeys|pathways|lab-paths|models|fields|industries|need)\/([^/]+)\.json$/.exec(
         file,
       )
     const part = /^courses\/([^/]+)\/(?:(course)|(lessons|labs|assessments|examples)\/([^/]+))\.json$/.exec(
@@ -231,6 +236,9 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     } else if (top?.[1] === 'pathways') {
       const pathway = read(file, pathwaySchema, top[2])
       if (pathway) library.pathways.set(top[2], pathway)
+    } else if (top?.[1] === 'lab-paths') {
+      const labPath = read(file, labPathSchema, top[2])
+      if (labPath) library.labPaths.set(top[2], labPath)
     } else if (top?.[1] === 'models') {
       const model = read(file, modelSchema, top[2])
       if (model) library.models.set(top[2], model)
@@ -354,6 +362,25 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     if (!found) report(file, ['taster', 'course'], `There is no courses/${course}/course.json`)
     else if (!found[folders[activity.type]].has(activity.id))
       report(file, ['taster', 'activity'], `Course "${course}" has no ${activity.type} "${activity.id}"`)
+  }
+
+  for (const [id, { routes }] of library.labPaths) {
+    const file = `lab-paths/${id}.json`
+    for (const [family, { pathway, labs }] of Object.entries(routes)) {
+      const path = library.pathways.get(pathway)
+      if (!files.has(`pathways/${pathway}.json`))
+        report(file, ['routes', family, 'pathway'], `There is no pathways/${pathway}.json`)
+      else if (path && path.family !== family)
+        report(file, ['routes', family, 'pathway'], `Pathway "${pathway}" belongs to "${path.family}"`)
+      labs.forEach(({ course, lab }, i) => {
+        if (broken.has(course)) return
+        const found = library.courses.get(course)
+        const at = ['routes', family, 'labs', i]
+        if (!found) report(file, [...at, 'course'], `There is no courses/${course}/course.json`)
+        else if (!found.labs.has(lab))
+          report(file, [...at, 'lab'], `Course "${course}" has no lab "${lab}"`)
+      })
+    }
   }
 
   checkFields(library, files, report)

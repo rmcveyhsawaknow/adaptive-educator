@@ -50,7 +50,13 @@ export const catalogOf = ({ subjects, placements, courses, pathways }: ContentIn
     ...(fields && { fields }),
     activities,
   })),
-  pathways: pathways.map(({ id, title, interests, skills }) => ({ id, title, interests, skills })),
+  pathways: pathways.map(({ id, title, family, interests, skills }) => ({
+    id,
+    title,
+    family,
+    interests,
+    skills,
+  })),
 })
 
 export interface Engine {

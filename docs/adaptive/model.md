@@ -225,7 +225,8 @@ For each activity, every track earns its current share as credit. The track with
     - *After the check*, a skill is assumed at 80% confidence or more, and it comes last instead of first. A real gap falls below that, so the lowest gap comes first.
     - Two grades is a judgment, not a measurement. Section 11 compares the 80% with other limits.
 - **Stretch:** the open skill with the highest `Σ weight(d) × (1 + score(d))` over the top two dimensions, leaving out those the learner dismissed. Baseline subjects must be above grade. Other subjects may start up to two grades below, because the learner may be new to them. Difficulty is at most 0.5 above the current estimate. If nothing fits, use any skill within 1.0 of the estimate. A skill of a path the learner follows gets 1 more (section 9). Apart from safety, stretch does not wait for prerequisites to be secure, because proving that takes many answers. The difficulty limit keeps it within reach.
-- **Exploration:** an offer of three subjects, led by those with the least evidence. A trade is always one of them while there is one left to try. For each, the offer is the next new activity of the course whose difficulty is closest to 1.0 below the estimate. The one with the least evidence is suggested, or the best match once interests are known. The learner picks.
+  A skill of a route the learner leans toward gets the lean, which is less than 1 (section 17).
+- **Exploration:** an offer of three subjects, led by those with the least evidence. A trade is always one of them while there is one left to try. For each, the offer is the next new activity of the course whose difficulty is closest to 1.0 below the estimate. The one with the least evidence is suggested, or the best match once interests are known or the learner leans toward a route (section 17). The learner picks.
 
 **After grade 12 (#570).** Stretch and exploration offer a skill after grade 12 only when it is less than 0.5 above the estimate and each prerequisite that something teaches is secure, or proficient with at least an even chance. So a strong learner in grade 10 or an adult who tested well gets there, and a new grade 12 learner first shows the skills below. An even chance is enough because the difficulty limit and the first answers correct a wrong guess quickly (*assumed*). A subject that only starts after grade 12 gets its check at the same moment, not before. Every course stays open to anyone, and asking for the way to such a skill gives the first open step beneath it, down to the basics.
 
@@ -280,6 +281,8 @@ match   = 0.5 × similarity(strengths, pathway strengths) + 0.5 × clarity × si
 ```
 
 Similarity is the cosine after subtracting each profile's average. Unsure strengths are already pulled toward zero, so they count less than sure ones. Clarity does the same for faint or faded interests.
+
+After labs the learner can say which kind of path they want more of. That lean is added to the match of each path of the family (section 17).
 
 **Evidence needed.** At least 4 of the 8 dimensions have a standard deviation under 0.48, and the learner has finished the inventory or made 10 choices.
 
@@ -500,6 +503,85 @@ A floor of 0.6 with a pass score of 0.7 is a good start (*assumed*). In the simu
 - **The way ends.** Any activity about the skills of the lab, about what they build on, or about the safety its lessons need, counts as a step when it is finished after the last try. After three the page says to try again. The lab is open all the time.
 - **Choices.** Picking a lab on the Labs page is a free choice (section 6). It stands against one course of every other subject that was on offer, so a long list of one subject does not weigh more. Labs of the same course count once until the app is opened again.
 - **Limits.** All steps of a lab count for all its skills, so the way back does not know which step went wrong. The result page lists those steps in words. No real learner has tried these rules.
+
+## 17. Lab paths, and what a choice means (#1514)
+
+| | |
+| --- | --- |
+| Inputs | The [lab paths](../content/schema.md#lab-path) of the content, everything section 16 uses, and the learner's answer after each lab path |
+| Cold start | Six lab paths at the learner's grade, and no lean toward any route |
+| Update | When the learner confirms, changes or takes back an answer |
+| Outputs | Up to six lab paths, a lean toward each route, and for any choice what it would change in the next ten activities |
+
+A learner cannot say which kind of work they want before they have done some. So the labs come first, the question second, and the meaning of the answer before the answer counts.
+
+**A lab path** is one theme, such as light and power, with one lab for each **route**: trade, technical and study. These are the three families of section 9, and `advanced` is called study on the screen. Authors choose the theme and up to eight labs for each route. The engine picks one of them for each learner:
+
+- The lab that was tried last, so that progress stays. Otherwise the one nearest to the learner's level whose main skill is less than 1.25 above them, as for a lab that goes further in section 16.
+- A theme is left out while one of its routes has nothing that near. New learners from grade 6 up get six themes, new ones in grade 4 get at least three, and in the first grades there are none yet.
+- **Safety first** holds as in section 7. While a lab's safety skills are not shown, the activity that teaches the first missing one stands in front of it.
+- A theme that was started comes first and one that was answered last. In between, the themes whose labs suit the learner best lead (section 16), and then the day decides. Leans play no part here, because every theme has all three routes.
+- Opening a lab of a lab path is not a free choice in the sense of section 6, because all three are meant to be done.
+
+**The question** comes once a lab of the theme is finished: which kind do you want more of? The answers are the three routes and "all the same to me". Each theme counts once, with its latest answer.
+
+**The lean.** Each answer has the weight `w = 2^(-days / 180)`, so it fades like an interest (section 6). With `n = Σ w`:
+
+```
+share(route) = (Σ w of answers for the route + Σ w of "all the same" / 3) / n
+lean(route)  = 1.5 × n / (n + 1) × (share(route) - 1/3)
+```
+
+The three leans always add up to 0. The highest possible is just under 1, the lowest just above -0.5. `n / (n + 1)` keeps one answer from deciding everything: it has half of the full effect, three have three quarters.
+
+**How choices combine.** Without fading. T is trade, C is technical, S is study and E is "all the same":
+
+| Answers so far | Trade | Technical | Study | In words |
+| --- | --- | --- | --- | --- |
+| T | 0.50 | -0.25 | -0.25 | One answer is already half of the full effect |
+| T T T | 0.75 | -0.38 | -0.38 | The same answer again adds less each time |
+| T S | 0.17 | -0.33 | 0.17 | Two routes share the lead, and the third steps back |
+| T T S | 0.38 | -0.38 | 0.00 | One other answer halves the lead |
+| T C S | 0.00 | 0.00 | 0.00 | One of each says nothing, as at the start |
+| T T T S S S | 0.21 | -0.43 | 0.21 | An even mix keeps two routes open side by side |
+| T T T S S S S S S S | -0.05 | -0.45 | 0.50 | Ten steps on, a change of mind has turned the lead around |
+| T E E E E E E E E E | 0.09 | -0.05 | -0.05 | Nine times "all the same" nearly undo the first answer |
+| T T T T T T T T T T | 0.91 | -0.45 | -0.45 | Even ten equal answers stay below the full effect |
+
+The order of the answers does not matter by itself. Only their age does. An answer from a year ago counts a quarter.
+
+**Where the lean counts:**
+
+| Where | How | What limits it |
+| --- | --- | --- |
+| Pathways (section 9) | `match + 0.4 × lean(family)` | The best of each family is still shown. A path that was turned down stays out |
+| Suggested labs (section 16) | A lean above 0 is added to how well a lab suits | Reach and safety are checked first |
+| Stretch work (section 7) | A skill on a pathway of the route gets the lean added to its value, if it is above 0 | A followed path or a chosen field adds 1, so it goes first. The difficulty limit stays |
+| New things to try (section 7) | The lean is added to the interest match when one of the three is suggested | All three stay on offer, a trade among them |
+
+A trade course is on the trade route. Any other activity is on the technical or the study route when a pathway of that family has its main skill. An item that was planned for a route says so, and leaves the plan of the day when the lean is gone.
+
+**Where it does not count:** core work and reviews, the shares of the three tracks, mastery, strengths, interests, safety, placement, fields and industries (section 14), and what can be opened.
+
+**What a choice means, before it counts (`outlook`).** The planner makes the plan for the next days twice, with and without the choice, and compares the first ten open activities. The confirmation is written from the difference:
+
+1. *Now:* whether some of today's open work changes.
+2. *In your next ten activities:* how many would be different, with up to three of them by name. When none is, it says that.
+3. *Further on:* what the route or path usually leads to, which suggestions come first, and how the answer stands beside the earlier ones.
+4. *What stays:* the basics stay in the plan, everything else stays open, and the choice can be changed.
+
+The same confirmation stands before each choice of a path: a route here, following a pathway or turning it down (section 9), and learning toward a field (section 7). Nothing is saved until the learner confirms.
+
+**An example.** A new grade 8 learner has taken the checks and finished a lab of light and power. Before they confirm "trade", the app works out that 3 of the next 10 activities would be different, among them a formula that trades use and how much concrete to order. "Study" would change 4, with other algebra and a course on color. The rest of the ten is core work, which is the same whatever they choose. If they then choose trade twice more, trade paths and labs lead wherever the evidence is close. If they choose study twice after that, the lead of trade is less than half of what it was, and study comes second. No answer has closed anything.
+
+**Options that were weighed:**
+
+1. **Ask after doing, confirm with the learner's own forecast, and let answers add up and fade.** The learner sees a consequence that is worked out and not promised, and no single press decides much.
+2. Take the lab that went best as the preference. It asks nothing, but doing well is not the same as wanting more of it, and strengths already count that.
+3. One big choice of a route at the start. It is simple and strong. But it comes before the learner has seen the work, and early choices like that tend to stick.
+4. Show the numbers of the model in the confirmation. It is exact, but a number such as 0.38 looks like a score and explains nothing.
+
+**Limits.** The size of the effect (0.4, and `n / (n + 1)`) is *assumed*. No real learner has tried this, so nobody knows yet whether the words make the consequence clear, or whether learners read them. The outlook is a forecast: it takes a skill as learned after two activities, and the plan is made anew after each session. What a route leads to in life is described only in general words, and the pages of the pathways have the sources. The three routes also overlap in life, which "all the same to me" and an even mix leave room for.
 
 ## Sources
 
