@@ -277,6 +277,8 @@ export function simulateWiring(world: World): void {
 
   /** Keeps what steps can check, and what a person would see on the board. */
   function showResult() {
+    // A step can ask in `given` whether the lock was on when the board was tested.
+    for (const id of allOf(world, 'breaker')) world.setValue(id, 'locked', lockOn(id) !== undefined)
     for (const board of allOf(world, 'practice-board')) {
       const { lit } = readCircuit(world, board)
       const parts = connected(world, board)

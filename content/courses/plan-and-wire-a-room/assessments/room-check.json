@@ -769,7 +769,14 @@
                 "unit": "V"
               },
               "feedback": "There is still voltage on the board. Check the breaker.",
-              "until": ["panel"]
+              "until": ["panel"],
+              "given": [
+                {
+                  "target": "panel",
+                  "check": { "type": "equals", "property": "locked", "value": true },
+                  "feedback": "A zero counts only while the breaker is locked. Without your lock, someone can switch it on right after your test. Lock it first, and then test."
+                }
+              ]
             },
             {
               "id": "meter-again",
@@ -1175,7 +1182,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. The test counts only when your lock was on the breaker first.",
           "rule": {
             "type": "require-before",
             "step": "prove-dead",
@@ -1201,7 +1208,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. The test counts only when your lock was on the breaker first.",
           "rule": {
             "type": "require-before",
             "step": "prove-dead",
@@ -1228,7 +1235,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. The test counts only when your lock was on the breaker first.",
           "rule": {
             "type": "require-before",
             "step": "prove-dead",
@@ -1254,7 +1261,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. The test counts only when your lock was on the breaker first.",
           "rule": {
             "type": "require-before",
             "step": "prove-dead",
@@ -1280,7 +1287,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. The test counts only when your lock was on the breaker first.",
           "rule": {
             "type": "require-before",
             "step": "prove-dead",
@@ -1306,7 +1313,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. The test counts only when your lock was on the breaker first.",
           "rule": {
             "type": "require-before",
             "step": "prove-dead",
@@ -1332,7 +1339,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. The test counts only when your lock was on the breaker first.",
           "rule": {
             "type": "require-before",
             "step": "prove-dead",
@@ -1358,7 +1365,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. The test counts only when your lock was on the breaker first.",
           "rule": {
             "type": "require-before",
             "step": "prove-dead",
@@ -1384,7 +1391,7 @@
           "name": "Working on a board that nobody tested",
           "severity": "danger",
           "critical": true,
-          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in. The test counts only when your lock was on the breaker first.",
           "rule": {
             "type": "require-before",
             "step": "prove-dead",

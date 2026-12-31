@@ -779,6 +779,8 @@ describe('what the second look at the courses found (#1165)', () => {
     if (task) {
       attempt(last)
       redo(course === 'wire-a-light' ? 'lock-off' : 'lock-on')
+      // The zero from before the lock does not count for new work.
+      redo('prove-dead')
       act(piece, 'disconnect')
       expect(task.alarm).toBeFalsy()
       for (const step of again) expect(task.passed).not.toContain(step)
@@ -1729,6 +1731,41 @@ describe('what was still untrue or unnoticed (#1294)', () => {
     second.attempt('t-meter-two')
     second.attempt('t-dead-two')
     expect(second.task!.alarm?.name).toBe('Testing the board without your lock on the breaker')
+  })
+
+  it.each([
+    [...BREAKER, 'lock-on', 'first-meter', 'first-dead'],
+    [...BREAKER, 'lock-two', 'second-meter', 'second-dead'],
+    [...BREAKER, 'lock-three', 'third-meter', 'third-dead'],
+  ])('counts no zero without the lock in the lab: %s, %s, %s', async (course, id, lock, meter, dead) => {
+    const { session, to, attempt, last } = await start(course, id)
+    to(lock)
+    attempt(meter)
+    attempt(dead)
+    attempt(lock)
+    expect(session.isDone(meter)).toBe(false)
+    expect(session.isDone(dead)).toBe(false)
+    to(last)
+    attempt(last)
+    expect(session.isDone(last)).toBe(true)
+  })
+
+  it.each([
+    ['plan-and-wire-a-room', 'check-outlets-task', 'lock-on', 'connect-left'],
+    ['wire-a-light', 'wire-to-plan', 'lock-off', 'connect-lamp'],
+  ])('does not count a zero from before the lock: %s, %s', async (course, id, lock, work) => {
+    const { session, task, to, attempt } = await start(course, id)
+    to(lock)
+    session.leave()
+    for (const step of ['check-meter', 'prove-dead', 'meter-again', lock]) attempt(step)
+    expect(task!.alarm).toBeUndefined()
+    attempt(work)
+    expect(task!.alarm?.name).toMatch(/on a board that nobody tested/)
+    expect(task!.alarm?.teaching).toMatch(/your lock was on the breaker first/)
+    expect(task!.dangers).not.toEqual([])
+    task!.goOn()
+    for (const step of ['check-meter', 'prove-dead', 'meter-again', work]) attempt(step)
+    expect(task!.alarm).toBeUndefined()
   })
 
   it('asks for a new pressure test after a change', async () => {
