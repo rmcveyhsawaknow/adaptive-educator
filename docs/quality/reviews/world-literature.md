@@ -1,7 +1,7 @@
 # Review of World literature
 
 - Verdict: passed
-- Fingerprint: b811642eea1db812
+- Fingerprint: 0ace89dcb59470c1
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@ The line breaks in the quotation from “Macbeth” were lost. They are back ([#
 - 2026-12-31, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. New: a check on why a problem matters to a person, and a point on it for the helper. The ten sentences of the sample story were counted. The changed lessons were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.
 - 2027-01-01, [#1555](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1555), rechecked by the Quality team, not the author. Four lessons are new: a whole poem by Rubén Darío in the translation of 1920, a statue and a poem on one subject, old stories made new, and a whole work read alone, which a helper checks. The test `arts-and-echoes-check` is new too. The lines of Lazarus and the facts on the statue were compared with the pages of the Park Service. Every change was read, each new answer was worked out again, and every changed lesson and test was played.
 - 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. A photo of the statue and a drawing of 1886, both from the National Park Service and in the public domain, now stand beside the poem. Two checks, a step on deeper claims and four test tasks are new, and one order question with two right orders was mended. The codes of standard 10 were taken off, since a helper task alone cannot carry them. Every change was read, each new fact, number and answer was checked, and the changed lessons, labs and tests were played.
+- 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. After the fourth evaluation. The order task on a paragraph now names its plan, so that only one order is right. The story task also fits stories in which not the narrator, but somebody else has the problem. Every change was read, each answer was checked again, and the changed lessons, labs and tests were played.
