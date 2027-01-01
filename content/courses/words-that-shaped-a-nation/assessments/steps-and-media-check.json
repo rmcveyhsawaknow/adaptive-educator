@@ -1,0 +1,620 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "steps-and-media-check",
+  "minutes": 22,
+  "title": "Steps, media and your own reading",
+  "summary": "Eleven tasks on how texts unfold, on one event in several media, and on texts that you read without help.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "parts": [
+    {
+      "id": "unfold-and-refine",
+      "title": "How texts unfold",
+      "domains": ["ela.informational.unfold-and-refine"],
+      "floor": 0.25
+    },
+    {
+      "id": "one-event-many-media",
+      "title": "One event, many media",
+      "domains": ["ela.informational.one-event-many-media"],
+      "floor": 0.25
+    },
+    {
+      "id": "long-text-alone",
+      "title": "Reading alone",
+      "domains": ["ela.informational.long-text-alone"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "u-steps",
+      "type": "order",
+      "skills": ["ela.informational.unfold-and-refine"],
+      "prompt": "A made-up speech. Put its steps in the order in which each one makes room for the next.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "A river belongs to all who live beside it."
+        },
+        {
+          "id": "b",
+          "text": "So nobody may use it in a way that harms the others."
+        },
+        {
+          "id": "c",
+          "text": "Since March, the factory has let warm water into it, and the fish are gone."
+        },
+        {
+          "id": "d",
+          "text": "We have written to the owners three times."
+        },
+        {
+          "id": "e",
+          "text": "Therefore we ask the court to stop it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What has to be granted before the facts can count?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Principle, rule, fact, answer to a doubt, conclusion. The same plan as in the Declaration.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "u-joint",
+      "type": "choice",
+      "skills": ["ela.informational.unfold-and-refine"],
+      "prompt": "In the speech on the river, what is “We have written to the owners three times” for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It shows that the writers like to write.",
+          "feedback": "Is this the matter?"
+        },
+        {
+          "id": "b",
+          "text": "It proves that the fish are gone.",
+          "feedback": "The letters do not count fish."
+        },
+        {
+          "id": "c",
+          "text": "It answers the doubt: “Why did you not ask them first?”"
+        },
+        {
+          "id": "d",
+          "text": "It begins a new subject.",
+          "feedback": "What comes right after it?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What might the judge ask?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Like the petitions in the Declaration, it closes the way out before somebody can take it.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "u-word",
+      "type": "choice",
+      "skills": ["ela.informational.unfold-and-refine"],
+      "prompt": "“Is this a *home*? It has walls and a roof. But a *home* is where somebody notices when you come back late. Forty children sleep here, and at night, nobody counts them. We don’t ask for a better house. We ask for a *home*.” (Made up.) How does the word grow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a building at first, and a building at the end.",
+          "feedback": "What does the last sentence ask for?"
+        },
+        {
+          "id": "b",
+          "text": "From a building, it becomes a place where somebody cares that you are there."
+        },
+        {
+          "id": "c",
+          "text": "It means something worse each time.",
+          "feedback": "Is the last *home* something bad?"
+        },
+        {
+          "id": "d",
+          "text": "It is used three times, so that the speech gets longer.",
+          "feedback": "What is new each time?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is there in the second sentence that no wall can give?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At the end, the one word holds the whole request. A reader who had skipped the middle would not understand it.",
+      "difficulty": 3.0
+    },
+    {
+      "id": "u-match",
+      "type": "match",
+      "skills": ["ela.informational.unfold-and-refine"],
+      "prompt": "Match each part of the Declaration with what it does.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "“these truths”",
+          "right": "principle"
+        },
+        {
+          "id": "b",
+          "left": "“let Facts be submitted”",
+          "right": "proof"
+        },
+        {
+          "id": "c",
+          "left": "“most humble terms”",
+          "right": "patience"
+        },
+        {
+          "id": "d",
+          "left": "“We, therefore”",
+          "right": "conclusion"
+        }
+      ],
+      "hints": [
+        {
+          "text": "In which order do they come?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Who knows what a part does can find the way through a long text.",
+      "difficulty": 1.9,
+      "sources": ["na-declaration"]
+    },
+    {
+      "id": "m-absent",
+      "type": "multi",
+      "skills": ["ela.informational.one-event-many-media"],
+      "prompt": "You have only the text of Executive Order 9066. Which **two** things can you **not** learn from it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that it was used above all against people of Japanese ancestry"
+        },
+        {
+          "id": "b",
+          "text": "that the army may name areas",
+          "feedback": "This is what it says."
+        },
+        {
+          "id": "c",
+          "text": "what people had to leave behind"
+        },
+        {
+          "id": "d",
+          "text": "that “any or all persons” may be sent away",
+          "feedback": "These are its words."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What does the order leave unsaid?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Whom it hit and what it cost them stand in other sources. So one needs more than one.",
+      "difficulty": 2.3,
+      "sources": ["na-9066", "nps-manzanar"]
+    },
+    {
+      "id": "m-compare",
+      "type": "choice",
+      "skills": ["ela.informational.one-event-many-media"],
+      "prompt": "Lange’s photos of Manzanar often show hardship, and Adams’ portraits look almost heroic. What is the best conclusion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One of them has forged the pictures.",
+          "feedback": "Both stood in front of real people."
+        },
+        {
+          "id": "b",
+          "text": "Each chose what to show: what was done to people, or how they bore it. Together they tell more."
+        },
+        {
+          "id": "c",
+          "text": "Photos can’t be used in history.",
+          "feedback": "Then we would lose much."
+        },
+        {
+          "id": "d",
+          "text": "Adams had the better camera.",
+          "feedback": "Is this what makes the difference?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did each one put in the light?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A photo is true and chosen at the same time.",
+      "difficulty": 2.7,
+      "sources": ["nps-lange"]
+    },
+    {
+      "id": "m-need",
+      "type": "match",
+      "skills": ["ela.informational.one-event-many-media"],
+      "prompt": "The question: “What was life in the camp like?” Match each need with the source that gives it.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "how many lived in a room",
+          "right": "report"
+        },
+        {
+          "id": "b",
+          "left": "how a face looked in line",
+          "right": "photo"
+        },
+        {
+          "id": "c",
+          "left": "what hurt most",
+          "right": "a voice"
+        },
+        {
+          "id": "d",
+          "left": "who gave the power",
+          "right": "the order"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who counts, who sees, who feels, who commands?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Four needs, four kinds of sources.",
+      "difficulty": 1.8,
+      "sources": ["nps-manzanar"]
+    },
+    {
+      "id": "m-join",
+      "type": "task",
+      "skills": ["ela.informational.one-event-many-media"],
+      "prompt": "Join three media, with no hints.",
+      "explanation": "Each medium gives one thing, and the last card joins them into an answer.",
+      "difficulty": 3.0,
+      "points": 3,
+      "goal": "A question: “What did the new dam mean for the village?” You have a speech (“a gift to the nation”), a photo of a church tower that stands in a lake, and a talk with a woman who had to move. (Made up.) Put the card that fits on each chart. Two cards are left over.",
+      "materials": [
+        {
+          "id": "m-join-c1",
+          "name": "Chart “What the speech stresses”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "m-join-c2",
+          "name": "Chart “What the photo shows”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "m-join-c3",
+          "name": "Chart “What the voice adds”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "m-join-c4",
+          "name": "Chart “What they show together”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "m-join-k2",
+          "name": "Card: In the photo, only the church tower still looks out of the lake.",
+          "equipment": "card"
+        },
+        {
+          "id": "m-join-k4",
+          "name": "Card: So the gift was paid for by people who were not asked.",
+          "equipment": "card"
+        },
+        {
+          "id": "m-join-x2",
+          "name": "Card: The photo is black and white.",
+          "equipment": "card"
+        },
+        {
+          "id": "m-join-k1",
+          "name": "Card: For the minister, the dam was “a gift to the nation.”",
+          "equipment": "card"
+        },
+        {
+          "id": "m-join-k3",
+          "name": "Card: Mrs. Duro says: “I can’t visit my mother’s grave.”",
+          "equipment": "card"
+        },
+        {
+          "id": "m-join-x1",
+          "name": "Card: Dams are built of concrete.",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "m-join-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "m-join-p1",
+              "instruction": "Put the card that fits on the chart “What the speech stresses”.",
+              "action": "place",
+              "target": "m-join-k1",
+              "to": "m-join-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Whose words are these?"
+            },
+            {
+              "id": "m-join-p2",
+              "instruction": "Put the card that fits on the chart “What the photo shows”.",
+              "action": "place",
+              "target": "m-join-k2",
+              "to": "m-join-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What can one see?"
+            },
+            {
+              "id": "m-join-p3",
+              "instruction": "Put the card that fits on the chart “What the voice adds”.",
+              "action": "place",
+              "target": "m-join-k3",
+              "to": "m-join-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What does one life add?"
+            },
+            {
+              "id": "m-join-p4",
+              "instruction": "Put the card that fits on the chart “What they show together”.",
+              "action": "place",
+              "target": "m-join-k4",
+              "to": "m-join-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which sentence answers the question?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "r-alone",
+      "type": "choice",
+      "skills": ["ela.informational.long-text-alone"],
+      "prompt": "Read without help: “It is not that the committee has refused our request; it has done us the greater courtesy of losing it. Twice.” (Written for this course.) What does the writer think?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The committee is very polite.",
+          "feedback": "Is it polite to lose a letter twice?"
+        },
+        {
+          "id": "b",
+          "text": "The committee has said no.",
+          "feedback": "“It is not that …”"
+        },
+        {
+          "id": "c",
+          "text": "The writer has lost the letter.",
+          "feedback": "Who lost it?"
+        },
+        {
+          "id": "d",
+          "text": "The committee does not take them seriously, and the writer is angry."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Is “greater courtesy” meant as it stands there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The praise is irony, and “Twice” gives it away. The cooler the tone, the stronger the blame.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "r-proof",
+      "type": "choice",
+      "skills": ["ela.informational.long-text-alone"],
+      "prompt": "Claim: “The writers of the Declaration want to be judged by others, and not only by friends.” Which words prove it best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“all men are created equal”",
+          "feedback": "An idea. Who is the judge?"
+        },
+        {
+          "id": "b",
+          "text": "“let Facts be submitted to a candid world”"
+        },
+        {
+          "id": "c",
+          "text": "“Standing Armies”",
+          "feedback": "One of the complaints."
+        },
+        {
+          "id": "d",
+          "text": "“without our Consent”",
+          "feedback": "This is what they complain about."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "To whom are the facts given?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They call the whole world as a fair judge.",
+      "difficulty": 1.9,
+      "sources": ["na-declaration"]
+    },
+    {
+      "id": "r-paragraph",
+      "type": "task",
+      "skills": ["ela.informational.long-text-alone"],
+      "prompt": "Write a paragraph with proof, with no hints.",
+      "explanation": "Claim, exact words, what they do, and what is not said.",
+      "difficulty": 3.0,
+      "points": 3,
+      "goal": "From a made-up speech of a principal: “Some of you have asked about the closed library. Let us rather speak of our wonderful new parking lot.” Put the card that fits on each chart. Two cards are left over.",
+      "materials": [
+        {
+          "id": "r-paragraph-c1",
+          "name": "Chart “Claim”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "r-paragraph-c2",
+          "name": "Chart “Proof”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "r-paragraph-c3",
+          "name": "Chart “What the words do”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "r-paragraph-c4",
+          "name": "Chart “What is left out”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "r-paragraph-k2",
+          "name": "Card: She names it, and then goes on: “Let us rather speak of” the parking lot.",
+          "equipment": "card"
+        },
+        {
+          "id": "r-paragraph-k4",
+          "name": "Card: She does not say why the library is closed, or until when.",
+          "equipment": "card"
+        },
+        {
+          "id": "r-paragraph-x2",
+          "name": "Card: I think that reading is important.",
+          "equipment": "card"
+        },
+        {
+          "id": "r-paragraph-k1",
+          "name": "Card: The principal avoids the question about the library.",
+          "equipment": "card"
+        },
+        {
+          "id": "r-paragraph-k3",
+          "name": "Card: “Rather” pushes the subject aside, and “wonderful” is meant to cover the hole.",
+          "equipment": "card"
+        },
+        {
+          "id": "r-paragraph-x1",
+          "name": "Card: The parking lot has 80 places.",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "r-paragraph-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "r-paragraph-p1",
+              "instruction": "Put the card that fits on the chart “Claim”.",
+              "action": "place",
+              "target": "r-paragraph-k1",
+              "to": "r-paragraph-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which sentence could somebody doubt?"
+            },
+            {
+              "id": "r-paragraph-p2",
+              "instruction": "Put the card that fits on the chart “Proof”.",
+              "action": "place",
+              "target": "r-paragraph-k2",
+              "to": "r-paragraph-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look for exact words."
+            },
+            {
+              "id": "r-paragraph-p3",
+              "instruction": "Put the card that fits on the chart “What the words do”.",
+              "action": "place",
+              "target": "r-paragraph-k3",
+              "to": "r-paragraph-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which card looks at single words?"
+            },
+            {
+              "id": "r-paragraph-p4",
+              "instruction": "Put the card that fits on the chart “What is left out”.",
+              "action": "place",
+              "target": "r-paragraph-k4",
+              "to": "r-paragraph-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What would one like to know?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
