@@ -6,20 +6,20 @@ Department of education: [Indiana Department of Education](https://www.in.gov/do
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                | With all courses                     |
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2    | 22 + 17 of 50, and 4 with a helper   | 22 + 17 of 50, and 4 with a helper   |
-| Math           | 3-5    | 45 + 27 of 72                        | 45 + 27 of 72                        |
+| Math           | 3-5    | 44 + 28 of 72                        | 44 + 28 of 72                        |
 | Math           | 6-8    | 50 + 16 of 69                        | 50 + 16 of 69                        |
 | Math           | 9-12   | 107 + 124 of 331                     | 107 + 124 of 331                     |
 | English        | K-2    | 21 + 24 of 89, and 23 with a helper  | 21 + 24 of 89, and 23 with a helper  |
-| English        | 3-5    | 31 + 31 of 94, and 26 with a helper  | 31 + 31 of 94, and 26 with a helper  |
+| English        | 3-5    | 30 + 35 of 94, and 23 with a helper  | 30 + 35 of 94, and 23 with a helper  |
 | English        | 6-8    | 25 + 20 of 82, and 12 with a helper  | 25 + 20 of 82, and 12 with a helper  |
 | English        | 9-12   | 19 + 15 of 55, and 11 with a helper  | 19 + 15 of 55, and 11 with a helper  |
 | Science        | K-2    | 23 + 2 of 33, and 7 with a helper    | 23 + 2 of 33, and 7 with a helper    |
-| Science        | 3-5    | 44 + 0 of 45, and 1 with a helper    | 44 + 0 of 45, and 1 with a helper    |
+| Science        | 3-5    | 40 + 3 of 45, and 1 with a helper    | 40 + 3 of 45, and 1 with a helper    |
 | Science        | 6-8    | 58 + 1 of 59                         | 58 + 1 of 59                         |
 | Science        | 9-12   | 42 + 72 of 200                       | 42 + 72 of 200                       |
 | Social studies | K-2    | 13 + 27 of 73, and 1 with a helper   | 13 + 27 of 73, and 1 with a helper   |

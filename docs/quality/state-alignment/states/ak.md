@@ -6,20 +6,20 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 56 + 21 of 94, and 8 with a helper    | 56 + 21 of 94, and 8 with a helper    |
-| Math           | 3-5    | 103 + 19 of 125                       | 103 + 19 of 125                       |
+| Math           | 3-5    | 101 + 21 of 125                       | 101 + 21 of 125                       |
 | Math           | 6-8    | 117 + 12 of 134                       | 117 + 12 of 134                       |
 | Math           | 9-12   | 147 + 16 of 192, and 3 with a helper  | 147 + 16 of 192, and 3 with a helper  |
 | English        | K-2    | 94 + 18 of 224, and 31 with a helper  | 94 + 18 of 224, and 31 with a helper  |
-| English        | 3-5    | 131 + 27 of 262, and 70 with a helper | 131 + 27 of 262, and 70 with a helper |
+| English        | 3-5    | 129 + 30 of 262, and 68 with a helper | 129 + 30 of 262, and 68 with a helper |
 | English        | 6-8    | 120 + 22 of 273, and 39 with a helper | 120 + 22 of 273, and 39 with a helper |
 | English        | 9-12   | 60 + 25 of 228, and 53 with a helper  | 60 + 25 of 228, and 53 with a helper  |
 | Science        | K-2    | 22 + 3 of 33, and 7 with a helper     | 22 + 3 of 33, and 7 with a helper     |
-| Science        | 3-5    | 41 + 2 of 44, and 1 with a helper     | 41 + 2 of 44, and 1 with a helper     |
+| Science        | 3-5    | 37 + 5 of 44, and 1 with a helper     | 37 + 5 of 44, and 1 with a helper     |
 | Science        | 6-8    | 59 + 1 of 60                          | 59 + 1 of 60                          |
 | Science        | 9-12   | 31 + 37 of 71                         | 31 + 37 of 71                         |
 | Social studies | K-2    | 104 + 62 of 227, and 7 with a helper  | 104 + 62 of 227, and 7 with a helper  |

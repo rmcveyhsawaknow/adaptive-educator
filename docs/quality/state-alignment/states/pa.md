@@ -6,7 +6,7 @@ Department of education: [Pennsylvania Department of Education](https://www.pa.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                | With all courses                     |
 | ---------------- | ------ | ------------------------------------ | ------------------------------------ |
@@ -15,11 +15,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | 6-8    | 28 + 3 of 31                         | 28 + 3 of 31                         |
 | Math             | 9-12   | 34 + 10 of 47, and 2 with a helper   | 34 + 10 of 47, and 2 with a helper   |
 | English          | K-2    | 36 + 14 of 164, and 47 with a helper | 36 + 14 of 164, and 47 with a helper |
-| English          | 3-5    | 64 + 15 of 168, and 55 with a helper | 64 + 15 of 168, and 55 with a helper |
+| English          | 3-5    | 59 + 17 of 168, and 55 with a helper | 59 + 17 of 168, and 55 with a helper |
 | English          | 6-8    | 58 + 24 of 162, and 29 with a helper | 58 + 24 of 162, and 29 with a helper |
 | English          | 9-12   | 23 + 18 of 108, and 39 with a helper | 23 + 18 of 108, and 39 with a helper |
 | Science          | K-2    | 24 + 6 of 65, and 6 with a helper    | 24 + 6 of 65, and 6 with a helper    |
-| Science          | 3-5    | 44 + 11 of 84, and 1 with a helper   | 44 + 11 of 84, and 1 with a helper   |
+| Science          | 3-5    | 41 + 13 of 84, and 1 with a helper   | 41 + 13 of 84, and 1 with a helper   |
 | Science          | 6-8    | 67 + 9 of 121                        | 67 + 9 of 121                        |
 | Science          | 9-12   | 44 + 45 of 157, and 1 with a helper  | 44 + 45 of 157, and 1 with a helper  |
 | Social studies   | K-2    | 23 + 37 of 222, and 1 with a helper  | 23 + 37 of 222, and 1 with a helper  |

@@ -6,16 +6,16 @@ Department of education: [Arizona Department of Education](https://www.azed.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 57 + 14 of 79, and 8 with a helper    | 57 + 14 of 79, and 8 with a helper    |
-| Math           | 3-5    | 116 + 6 of 122                        | 116 + 6 of 122                        |
+| Math           | 3-5    | 114 + 8 of 122                        | 114 + 8 of 122                        |
 | Math           | 6-8    | 124 + 4 of 129                        | 124 + 4 of 129                        |
 | Math           | 9-12   | 172 + 43 of 282, and 3 with a helper  | 172 + 43 of 282, and 3 with a helper  |
 | English        | K-2    | 123 + 38 of 292, and 40 with a helper | 123 + 38 of 292, and 40 with a helper |
-| English        | 3-5    | 153 + 8 of 286, and 80 with a helper  | 153 + 8 of 286, and 80 with a helper  |
+| English        | 3-5    | 150 + 12 of 286, and 78 with a helper | 150 + 12 of 286, and 78 with a helper |
 | English        | 6-8    | 109 + 16 of 232, and 38 with a helper | 109 + 16 of 232, and 38 with a helper |
 | English        | 9-12   | 42 + 15 of 149, and 47 with a helper  | 42 + 15 of 149, and 47 with a helper  |
 | Social studies | K-2    | 35 + 29 of 87, and 3 with a helper    | 35 + 29 of 87, and 3 with a helper    |

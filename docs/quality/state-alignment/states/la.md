@@ -6,21 +6,21 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 65 + 13 of 87, and 9 with a helper    | 65 + 13 of 87, and 9 with a helper    |
-| Math           | 3-5                | 123 + 6 of 129                        | 123 + 6 of 129                        |
+| Math           | 3-5                | 121 + 8 of 129                        | 121 + 8 of 129                        |
 | Math           | 6-8                | 122 + 4 of 126                        | 122 + 4 of 126                        |
 | Math           | 9-12               | 138 + 9 of 159, and 3 with a helper   | 138 + 9 of 159, and 3 with a helper   |
 | English        | K-2                | 101 + 6 of 225, and 37 with a helper  | 101 + 6 of 225, and 37 with a helper  |
-| English        | 3-5                | 146 + 2 of 262, and 79 with a helper  | 146 + 2 of 262, and 79 with a helper  |
+| English        | 3-5                | 143 + 6 of 262, and 77 with a helper  | 143 + 6 of 262, and 77 with a helper  |
 | English        | 6-8                | 126 + 15 of 272, and 37 with a helper | 126 + 15 of 272, and 37 with a helper |
 | English        | 9-12               | 67 + 20 of 228, and 48 with a helper  | 67 + 20 of 228, and 48 with a helper  |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
-| Science        | 3-5                | 43 + 1 of 44                          | 43 + 1 of 44                          |
+| Science        | 3-5                | 39 + 4 of 44                          | 39 + 4 of 44                          |
 | Science        | 6-8                | 53 + 5 of 58                          | 53 + 5 of 58                          |
 | Science        | 9-12               | 29 + 37 of 73                         | 29 + 37 of 73                         |
 | Social studies | K-2                | 15 + 50 of 85                         | 15 + 50 of 85                         |
