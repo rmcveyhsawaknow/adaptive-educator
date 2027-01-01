@@ -5,7 +5,7 @@
   "summary": "You change an explanation about sugar, large molecules and oxygen when a new finding does not fit.",
   "skills": ["science.life.sugar-to-parts", "science.life.energy-and-oxygen"],
   "modalities": ["read", "interact"],
-  "minutes": 18,
+  "minutes": 24,
   "steps": [
     {
       "id": "recall",
@@ -161,6 +161,83 @@
       ]
     },
     {
+      "id": "try-build-bean",
+      "type": "check",
+      "title": "Build it from its parts",
+      "item": {
+        "id": "build-bean",
+        "type": "match",
+        "skills": ["science.life.sugar-to-parts"],
+        "prompt": "Now build a whole explanation: how does a bean make its protein? Match each part with the sentence that does this job.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Claim",
+            "right": "The bean builds protein from sugar and from nitrogen in the soil."
+          },
+          {
+            "id": "b",
+            "left": "Evidence on carbon",
+            "right": "Marked carbon from the air shows up in the protein."
+          },
+          {
+            "id": "c",
+            "left": "Evidence on nitrogen",
+            "right": "In water without nitrate, hardly any new protein forms."
+          },
+          {
+            "id": "d",
+            "left": "Reason",
+            "right": "Sugar holds carbon, hydrogen and oxygen. Amino acids need nitrogen, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The claim answers the question. Evidence is what somebody saw. The reason says why it has to be so.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Read the four sentences one after the other, with “because” before the last one. That is a whole explanation.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-hit-part",
+      "type": "check",
+      "title": "Change the part that is hit",
+      "item": {
+        "id": "hit-bean",
+        "type": "choice",
+        "skills": ["science.life.sugar-to-parts"],
+        "prompt": "New finding: on the roots of some beans live bacteria that turn nitrogen from the **air** into a form that the plant can use. In a made-up test, such beans make protein in sand without any nitrate. Which change does your explanation need?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All four sentences have to go, since the bean does not need the soil.",
+            "feedback": "Does the finding say anything about carbon, or about amino acids?"
+          },
+          {
+            "id": "b",
+            "text": "Only the reason changes: amino acids need no nitrogen.",
+            "feedback": "The bacteria bring just this nitrogen."
+          },
+          {
+            "id": "c",
+            "text": "The claim changes: “… from nitrogen in the soil or, with the help of bacteria, from the air.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go through the four sentences. Which one is no longer true for all beans?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The reason stands, and so does the evidence on carbon. Only the place where the nitrogen comes from was too narrow.",
+        "difficulty": 2.5
+      }
+    },
+    {
       "id": "worked-mud",
       "type": "example",
       "title": "Life without air",
@@ -208,6 +285,47 @@
         ],
         "explanation": "Dead leaf → methane, without oxygen → carbon dioxide, with oxygen → a water plant. Some of it does stay buried for a very long time.",
         "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-build-mud",
+      "type": "check",
+      "title": "With and without oxygen",
+      "item": {
+        "id": "build-mud",
+        "type": "match",
+        "skills": ["science.life.energy-and-oxygen"],
+        "prompt": "Build an explanation for both places: how does the carbon of dead leaves get back into the air, on a forest floor and in the mud of a pond?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Claim",
+            "right": "Carbon goes around in both places, but more slowly without oxygen."
+          },
+          {
+            "id": "b",
+            "left": "Evidence with oxygen",
+            "right": "The heap that was turned got much hotter than the other one."
+          },
+          {
+            "id": "c",
+            "left": "Evidence without oxygen",
+            "right": "From grass in a sealed jar, methane and carbon dioxide rise for weeks."
+          },
+          {
+            "id": "d",
+            "left": "Reason",
+            "right": "With oxygen, living things get far more energy from the same food, so they grow faster."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which sentence says “because”? Which two tell what somebody saw?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The claim covers both places. Each place has its own evidence, and one reason explains the difference.",
+        "difficulty": 2.5
       }
     },
     {
