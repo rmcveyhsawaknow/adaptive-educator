@@ -70,8 +70,8 @@
         "src": "media/citation.svg",
         "alt": "A source entry with its parts: who: National Park Service. Title: 1816, The Year Without Summer. Where: nps.gov. When you read it: January 5, 2027."
       },
-      "body": "At the end of your text stands a **list of sources**. Each entry has the same parts in the same order: **who, title, where, when**. In the text, a short hint is enough: *(National Park Service)*.\n\nThere are fixed forms for this, such as MLA. Ask which one your teacher wants, and then use the same one all the way.",
-      "sources": ["nps-1816"]
+      "body": "At the end of your text stands a **list of sources**. Each entry has the same parts in the same order: **who, title, where, when**. In the text, a short hint is enough: *(National Park Service)*.\n\nA fixed form for this is **MLA**. A printed book: *writer, last name first. Title. Publisher, year.* A web page with no writer: *“Title of the page.” Name of the website, date, address.*\n\n- Reyes, Ana. *Dry Wells*. Hill Press, 2009.\n\n- “The Dry Summer.” *Valley Museum*, 4 May 2021, valley.example.\n\n(Both are made up.) Use one form all the way.",
+      "sources": ["nps-1816", "owl-books", "owl-mla"]
     },
     {
       "id": "worked",
@@ -188,37 +188,39 @@
     {
       "id": "try-cite",
       "type": "check",
-      "title": "What is missing?",
+      "title": "Build an entry",
       "item": {
-        "id": "cite-missing",
-        "type": "choice",
+        "id": "entry-web",
+        "type": "order",
         "skills": ["ela.writing.search-judge-cite"],
-        "prompt": "A list of sources says: “Lopez, Maria. *Cold Fields*.” It is a book from 2009 by the publisher Hill Press. (Made up.) What is **missing**?",
-        "options": [
+        "prompt": "A page of a museum has no writer. Its title is “Frost in June.” Build its entry in the MLA order. (It is made up.)",
+        "entries": [
           {
             "id": "a",
-            "text": "the publisher and the year"
+            "text": "“Frost in June.”"
           },
           {
             "id": "b",
-            "text": "how you liked it",
-            "feedback": "A list of sources tells where to find it, and not your opinion."
+            "text": "*Hill County Museum*,"
           },
           {
             "id": "c",
-            "text": "the number of its pictures",
-            "feedback": "Would that help anyone to find the book?"
+            "text": "12 Mar. 2020,"
+          },
+          {
+            "id": "d",
+            "text": "hillcounty.example."
           }
         ],
-        "answer": "a",
         "hints": [
           {
-            "text": "Who, title, where, when: which ones are there?",
+            "text": "Look at the entry for “The Dry Summer.” What stands first when there is no writer?",
             "cost": 0.25
           }
         ],
-        "explanation": "With publisher and year, others can find the same book.",
-        "difficulty": 0.95
+        "explanation": "The title of the page comes first. Then come the name of the website, the date and the address.",
+        "difficulty": 1.05,
+        "sources": ["owl-books", "owl-mla"]
       }
     },
     {
