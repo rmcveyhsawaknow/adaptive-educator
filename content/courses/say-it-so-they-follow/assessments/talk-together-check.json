@@ -1,0 +1,440 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "talk-together-check",
+  "title": "Talk together: test",
+  "summary": "Thirteen questions on preparing, planning, asking and saying back. Every talk is new.",
+  "minutes": 18,
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "ready",
+      "title": "Come with evidence",
+      "domains": ["ela.speaking.discuss-evidence"],
+      "floor": 0.25
+    },
+    {
+      "id": "group",
+      "title": "Rules, goal and plan",
+      "domains": ["ela.speaking.run-the-group"],
+      "floor": 0.25
+    },
+    {
+      "id": "links",
+      "title": "Link, answer and say back",
+      "domains": ["ela.speaking.link-and-restate"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-check-note",
+      "type": "choice",
+      "skills": ["ela.speaking.discuss-evidence"],
+      "prompt": "A class talks about a new bus stop. Which note can the others **check**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The bus is late very often, and in the winter it is even worse.”",
+          "feedback": "How often? And who counted?"
+        },
+        {
+          "id": "b",
+          "text": "“Late on 14 of 20 days. Count by Class 7b, page 2.”"
+        },
+        {
+          "id": "c",
+          "text": "“Everyone is angry about the bus.”",
+          "feedback": "Who is everyone?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one has a number and the place where it stands?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has a fact, and the others can look it up on page 2.",
+      "difficulty": 0.8
+    },
+    {
+      "id": "t-probe",
+      "type": "choice",
+      "skills": ["ela.speaking.discuss-evidence"],
+      "prompt": "The text says: “On 14 of 20 days, the bus came late. On 12 of these days it was raining.” Zoe says: “The driver is just lazy.” Who uses the text to **test** her idea?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“No, he’s nice. I know him, and he always waits for me when I am late in the morning.”",
+          "feedback": "That may be true. But what does the text say?"
+        },
+        {
+          "id": "b",
+          "text": "“The text says 14 of 20 days.”",
+          "feedback": "A fact from the text. But what does it mean for her idea?"
+        },
+        {
+          "id": "c",
+          "text": "“The text says that it rained on most of those days. Could the rain be the reason?”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who gives the fact and asks what it means for her idea?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rain on 12 of 14 days gives another reason. Zoe now has to think again.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "t-prepared",
+      "type": "multi",
+      "skills": ["ela.speaking.discuss-evidence"],
+      "prompt": "Which of these show that someone comes **prepared**? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "has read both texts"
+        },
+        {
+          "id": "b",
+          "text": "has marked one fact for each side"
+        },
+        {
+          "id": "c",
+          "text": "has decided not to listen to the other side",
+          "feedback": "What is the discussion for, then?"
+        },
+        {
+          "id": "d",
+          "text": "has written down a question that is still open"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What helps the whole group?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Reading, facts for both sides and an open question all move a discussion on.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "t-goal",
+      "type": "choice",
+      "skills": ["ela.speaking.run-the-group"],
+      "prompt": "Which goal can a group **check** after 20 minutes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“We know which two games we will play at the party.”"
+        },
+        {
+          "id": "b",
+          "text": "“We have talked about the party, the music, the food and the games.”",
+          "feedback": "When is that reached? After one word?"
+        },
+        {
+          "id": "c",
+          "text": "“The party will be great.”",
+          "feedback": "Who knows that after 20 minutes?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Can all say yes or no when the time is over?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two games are chosen, or they are not.",
+      "difficulty": 0.8
+    },
+    {
+      "id": "t-jobs",
+      "type": "match",
+      "skills": ["ela.speaking.run-the-group"],
+      "prompt": "Who should do it? Match each need with a job.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“We have only five minutes left!”",
+          "right": "the one who watches the clock"
+        },
+        {
+          "id": "p2",
+          "left": "“What did we say about the price?”",
+          "right": "the one who writes"
+        },
+        {
+          "id": "p3",
+          "left": "“Let’s hear Omar first, then Jin.”",
+          "right": "the one who leads"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it about time, about keeping ideas, or about turns?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each job helps the group in another way. That is why you share them out before you start.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "t-plan",
+      "type": "order",
+      "skills": ["ela.speaking.run-the-group"],
+      "prompt": "A group will show a film on Friday. Put its steps in order, from the **first** to the last.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Agree on who does what."
+        },
+        {
+          "id": "b",
+          "text": "Choose the topic of the film."
+        },
+        {
+          "id": "c",
+          "text": "Shoot the scenes."
+        },
+        {
+          "id": "d",
+          "text": "Cut the scenes, and watch the whole film once."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What has to be there before the next step can begin?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Jobs first, then the topic, then the scenes, and then the cut. You can’t cut what you have not shot.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "t-track",
+      "type": "choice",
+      "skills": ["ela.speaking.run-the-group"],
+      "prompt": "It is Wednesday. The plan says: “Scenes shot by Tuesday.” One of four is missing. What does a good group do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It waits until Friday to talk about it.",
+          "feedback": "What could they still do on Friday?"
+        },
+        {
+          "id": "b",
+          "text": "It says that the plan was silly, throws it away, and starts a new film.",
+          "feedback": "Three of four scenes are there."
+        },
+        {
+          "id": "c",
+          "text": "It shoots the scene today, and moves the cut to Thursday."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is late, and which next date has to change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The group looks at the plan, sees the gap and changes the next step, so that Friday still works.",
+      "difficulty": 1.0
+    },
+    {
+      "id": "t-decide",
+      "type": "choice",
+      "skills": ["ela.speaking.run-the-group"],
+      "prompt": "Six friends choose a trip. Four want the lake, two can’t swim. They talk until they find a boat tour that **all** six like. How did they decide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "by majority",
+          "feedback": "Then the four would have won with the lake."
+        },
+        {
+          "id": "b",
+          "text": "by consensus"
+        },
+        {
+          "id": "c",
+          "text": "one person decided",
+          "feedback": "Who would that be?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Did they count votes, or look for something that all can live with?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They looked until all could agree. That is consensus.",
+      "difficulty": 1.15
+    },
+    {
+      "id": "t-join",
+      "type": "choice",
+      "skills": ["ela.speaking.link-and-restate"],
+      "prompt": "Uma: “Small children are afraid in the big hall.” Finn: “We older ones have nothing to do in the morning.” Kai: “The hall opens at seven.” Which question joins **all three**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Could older students meet the small ones in the hall at seven?”"
+        },
+        {
+          "id": "b",
+          "text": "“Could the hall open at eight, so that everybody can sleep a little longer?”",
+          "feedback": "What would Uma and Finn get from that?"
+        },
+        {
+          "id": "c",
+          "text": "“Finn, why do you come so early?”",
+          "feedback": "That goes to one person only."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who needs help, who has time, and when?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The small ones need someone, the older ones have time, and the hall is open.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "t-detail",
+      "type": "choice",
+      "skills": ["ela.speaking.link-and-restate"],
+      "prompt": "“How do you know that the lake is cleaner?” Which answer helps the group **most**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“It just is.”",
+          "feedback": "Can anyone check that?"
+        },
+        {
+          "id": "b",
+          "text": "“The lake is very big, by the way, and there is a second one behind the hill.”",
+          "feedback": "Is that an answer to the question?"
+        },
+        {
+          "id": "c",
+          "text": "“The town tested it in June and found half as much trash as last year.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one answers the question with something that you can check?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has a source, a time and a result, and it stays on the topic.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-say-back",
+      "type": "choice",
+      "skills": ["ela.speaking.link-and-restate"],
+      "prompt": "Pia: “I would join the choir, but it meets on Fridays, and then I see my dad.” Who says it back **fairly**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“You don’t like to sing, and so you stay at home.”",
+          "feedback": "What does she say at the start?"
+        },
+        {
+          "id": "b",
+          "text": "“You would like to, but not on Fridays.”"
+        },
+        {
+          "id": "c",
+          "text": "“You want the choir to stop.”",
+          "feedback": "Did she say anything like that?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does she want, and what is in the way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She wants to sing. Only the day is a problem, since she sees her dad then.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "t-new-fact",
+      "type": "choice",
+      "skills": ["ela.speaking.link-and-restate"],
+      "prompt": "Noor wants a fire at the class party. Then the group reads: “In dry summers, fires are not allowed in the park.” Who **limits** the own view, with a reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“I never wanted a fire, and nobody here said so.”",
+          "feedback": "That is not true. She did."
+        },
+        {
+          "id": "b",
+          "text": "“I still want it, and I don’t care at all about some rule for dry summers.”",
+          "feedback": "Is there a reason in it?"
+        },
+        {
+          "id": "c",
+          "text": "“Then a fire only if it has rained, since the rule is about dry summers.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who keeps a part of the idea, and says under which condition?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Noor keeps the fire, but only when the rule allows it. She has listened, and everyone can see why she changed her plan.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "t-all-views",
+      "type": "choice",
+      "skills": ["ela.speaking.link-and-restate"],
+      "prompt": "Ed: “School trips should be longer.” Fay: “I get homesick.” Gus: “Longer trips cost more.” Which summary is **fair to all**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Ed wants longer trips. Fay worries about being away, and Gus about the cost.”"
+        },
+        {
+          "id": "b",
+          "text": "“Two are against Ed, so he is wrong, and we should have shorter trips from now on.”",
+          "feedback": "Does the number of people show who is right? And what are their reasons?"
+        },
+        {
+          "id": "c",
+          "text": "“We all want to travel, but it costs too much.”",
+          "feedback": "What did Fay say?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is each person in it, with the reason?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each view and its reason is there. Now the group can look for a way, for example one more night at a low price.",
+      "difficulty": 1.0
+    }
+  ]
+}
