@@ -6,7 +6,7 @@ Department of education: [Illinois State Board of Education](https://www.isbe.ne
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 100 + 6 of 224, and 39 with a helper   | 100 + 6 of 224, and 39 with a helper   |
 | English        | 3-5    | 158 + 0 of 262, and 104 with a helper  | 158 + 0 of 262, and 104 with a helper  |
 | English        | 6-8    | 160 + 11 of 273, and 102 with a helper | 160 + 11 of 273, and 102 with a helper |
-| English        | 9-12   | 113 + 1 of 228, and 110 with a helper  | 113 + 1 of 228, and 110 with a helper  |
+| English        | 9-12   | 114 + 2 of 228, and 110 with a helper  | 114 + 2 of 228, and 110 with a helper  |
 | Science        | K-2    | 52 + 26 of 118, and 14 with a helper   | 52 + 26 of 118, and 14 with a helper   |
 | Science        | 3-5    | 91 + 40 of 161, and 1 with a helper    | 91 + 40 of 161, and 1 with a helper    |
 | Science        | 6-8    | 143 + 39 of 226                        | 143 + 39 of 226                        |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 18 + 14 of 37, and 2 with a helper     | 18 + 14 of 37, and 2 with a helper     |
 | Social studies | 3-5    | 27 + 17 of 51, and 3 with a helper     | 27 + 17 of 51, and 3 with a helper     |
 | Social studies | 6-8    | 35 + 24 of 71, and 3 with a helper     | 35 + 24 of 71, and 3 with a helper     |
-| Social studies | 9-12   | 22 + 36 of 106                         | 22 + 36 of 106                         |
+| Social studies | 9-12   | 24 + 37 of 106, and 1 with a helper    | 24 + 37 of 106, and 1 with a helper    |
 | Computing      | K-2    | 4 + 6 of 23                            | 13 + 2 of 23, and 5 with a helper      |
 | Computing      | 3-5    | 8 + 16 of 26                           | 10 + 13 of 26, and 1 with a helper     |
 | Computing      | 6-8    | 10 + 12 of 29                          | 13 + 12 of 29, and 1 with a helper     |

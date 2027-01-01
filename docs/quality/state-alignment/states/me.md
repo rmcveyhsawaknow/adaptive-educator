@@ -6,7 +6,7 @@ Department of education: [Maine Department of Education](https://www.maine.gov/d
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 3 + 12 of 36, and 1 with a helper     | 3 + 12 of 36, and 1 with a helper     |
 | Social studies | 3-5    | 1 + 13 of 39                          | 1 + 13 of 39                          |
 | Social studies | 6-8    | 0 + 16 of 43                          | 0 + 16 of 43                          |
-| Social studies | 9-12   | 1 + 6 of 46                           | 1 + 6 of 46                           |
+| Social studies | 9-12   | 1 + 8 of 46                           | 1 + 8 of 46                           |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Maine itself.
 

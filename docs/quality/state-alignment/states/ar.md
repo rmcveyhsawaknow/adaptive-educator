@@ -6,7 +6,7 @@ Department of education: [Arkansas Department of Education, Division of Elementa
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 45 + 44 of 109, and 3 with a helper    | 45 + 44 of 109, and 3 with a helper    |
 | Social studies | 3-5                | 26 + 61 of 104, and 3 with a helper    | 26 + 61 of 104, and 3 with a helper    |
 | Social studies | 6-8                | 6 + 65 of 144                          | 6 + 65 of 144                          |
-| Social studies | 9-12               | 16 + 82 of 298                         | 16 + 82 of 298                         |
+| Social studies | 9-12               | 16 + 91 of 298                         | 16 + 91 of 298                         |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Arkansas. What they found stands in the result of each course.
 

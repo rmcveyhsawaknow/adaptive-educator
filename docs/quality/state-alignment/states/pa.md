@@ -6,7 +6,7 @@ Department of education: [Pennsylvania Department of Education](https://www.pa.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                 | With all courses                      |
 | ---------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | K-2    | 36 + 18 of 164, and 49 with a helper  | 36 + 18 of 164, and 49 with a helper  |
 | English          | 3-5    | 78 + 12 of 168, and 78 with a helper  | 78 + 12 of 168, and 78 with a helper  |
 | English          | 6-8    | 77 + 25 of 162, and 60 with a helper  | 77 + 25 of 162, and 60 with a helper  |
-| English          | 9-12   | 47 + 7 of 108, and 49 with a helper   | 47 + 7 of 108, and 49 with a helper   |
+| English          | 9-12   | 47 + 9 of 108, and 49 with a helper   | 47 + 9 of 108, and 49 with a helper   |
 | Science          | K-2    | 24 + 6 of 65, and 6 with a helper     | 24 + 6 of 65, and 6 with a helper     |
 | Science          | 3-5    | 44 + 11 of 84, and 1 with a helper    | 44 + 11 of 84, and 1 with a helper    |
 | Science          | 6-8    | 69 + 9 of 121, and 8 with a helper    | 69 + 9 of 121, and 8 with a helper    |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2    | 23 + 37 of 222, and 1 with a helper   | 23 + 37 of 222, and 1 with a helper   |
 | Social studies   | 3-5    | 25 + 61 of 222, and 1 with a helper   | 25 + 61 of 222, and 1 with a helper   |
 | Social studies   | 6-8    | 32 + 90 of 252, and 9 with a helper   | 32 + 90 of 252, and 9 with a helper   |
-| Social studies   | 9-12   | 34 + 130 of 429, and 18 with a helper | 34 + 130 of 429, and 18 with a helper |
+| Social studies   | 9-12   | 34 + 149 of 429, and 20 with a helper | 34 + 149 of 429, and 20 with a helper |
 | Computing        | K-2    | 4 + 6 of 18                           | 13 + 0 of 18, and 5 with a helper     |
 | Computing        | 3-5    | 9 + 12 of 21                          | 11 + 9 of 21, and 1 with a helper     |
 | Computing        | 6-8    | 10 + 9 of 23                          | 13 + 9 of 23, and 1 with a helper     |

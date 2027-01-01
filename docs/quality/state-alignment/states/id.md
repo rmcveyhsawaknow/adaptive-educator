@@ -6,7 +6,7 @@ Department of education: [Idaho Department of Education](https://www.sde.idaho.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -17,14 +17,14 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2                | 78 + 29 of 198, and 28 with a helper  | 78 + 29 of 198, and 28 with a helper  |
 | English        | 3-5                | 102 + 28 of 174, and 40 with a helper | 102 + 28 of 174, and 40 with a helper |
 | English        | 6-8                | 97 + 25 of 165, and 32 with a helper  | 97 + 25 of 165, and 32 with a helper  |
-| English        | 9-12               | 60 + 24 of 111, and 20 with a helper  | 60 + 24 of 111, and 20 with a helper  |
+| English        | 9-12               | 61 + 23 of 111, and 20 with a helper  | 61 + 23 of 111, and 20 with a helper  |
 | Science        | K-2                | 20 + 3 of 31, and 6 with a helper     | 20 + 3 of 31, and 6 with a helper     |
 | Science        | 3-5                | 40 + 1 of 42, and 1 with a helper     | 40 + 1 of 42, and 1 with a helper     |
 | Science        | 6-8                | 47 + 7 of 54                          | 47 + 7 of 54                          |
 | Science        | 9-12               | 58 + 2 of 71, and 11 with a helper    | 58 + 2 of 71, and 11 with a helper    |
 | Social studies | K-2                | 18 + 15 of 70, and 1 with a helper    | 18 + 15 of 70, and 1 with a helper    |
 | Social studies | 3-5                | 12 + 34 of 122                        | 12 + 34 of 122                        |
-| Social studies | 9-12               | 5 + 36 of 83                          | 5 + 36 of 83                          |
+| Social studies | 9-12               | 6 + 40 of 83                          | 6 + 40 of 83                          |
 | Social studies | More than one band | 9 + 31 of 159                         | 9 + 31 of 159                         |
 | Computing      | K-2                | 4 + 11 of 31                          | 8 + 14 of 31, and 4 with a helper     |
 | Computing      | 3-5                | 2 + 21 of 32                          | 5 + 22 of 32                          |

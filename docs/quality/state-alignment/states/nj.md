@@ -6,7 +6,7 @@ Department of education: [New Jersey Department of Education](https://www.nj.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                 | With all courses                      |
 | ---------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | K-2    | 95 + 67 of 287, and 59 with a helper  | 95 + 67 of 287, and 59 with a helper  |
 | English          | 3-5    | 118 + 50 of 253, and 83 with a helper | 118 + 50 of 253, and 83 with a helper |
 | English          | 6-8    | 122 + 30 of 211, and 59 with a helper | 122 + 30 of 211, and 59 with a helper |
-| English          | 9-12   | 61 + 17 of 135, and 57 with a helper  | 61 + 17 of 135, and 57 with a helper  |
+| English          | 9-12   | 62 + 16 of 135, and 57 with a helper  | 62 + 16 of 135, and 57 with a helper  |
 | Science          | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science          | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
 | Science          | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2    | 18 + 22 of 54, and 1 with a helper    | 18 + 22 of 54, and 1 with a helper    |
 | Social studies   | 3-5    | 15 + 48 of 100                        | 15 + 48 of 100                        |
 | Social studies   | 6-8    | 1 + 59 of 109                         | 1 + 59 of 109                         |
-| Social studies   | 9-12   | 1 + 196 of 266                        | 1 + 196 of 266                        |
+| Social studies   | 9-12   | 3 + 205 of 266                        | 3 + 205 of 266                        |
 | Computing        | K-2    | 3 + 15 of 34                          | 13 + 9 of 34, and 2 with a helper     |
 | Computing        | 3-5    | 8 + 17 of 38                          | 10 + 16 of 38                         |
 | Computing        | 6-8    | 8 + 23 of 47                          | 10 + 26 of 47                         |
