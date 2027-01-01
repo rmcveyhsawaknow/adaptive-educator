@@ -1,0 +1,265 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-map-from-your-feet",
+  "title": "A map from your feet",
+  "summary": "Read a whole manual, and carry it out in your head before you go outside.",
+  "skills": ["ela.informational.science-and-manuals-alone"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "before",
+      "type": "text",
+      "title": "Read it all first",
+      "body": "With a manual, many people read step 1, do it, read step 2, and so on. Then step 4 tells them what they should have done in step 2. Read a manual **to the end** before you begin. While you read, look for three things: what to do, when to do something **else**, and why."
+    },
+    {
+      "id": "text-1",
+      "type": "text",
+      "title": "Field manual: Mapping a site with your feet",
+      "body": "*(Written for this course. The method is a real one.)*\n\n**Purpose.** This procedure enables two people to produce a map of a schoolyard or a small park in approximately one hour, using nothing but a compass, a notebook and their own footsteps. Although it is considerably less accurate than a measuring tape or a satellite receiver, it has one remarkable advantage, which is that it automatically reveals the size of your error.\n\n**1. Determine the length of your step.** Measure a straight line of 100 feet, walk it four times at your ordinary speed, count your steps on each occasion, and calculate the average. Dividing 100 by this average gives you the length of one step in feet. If one of the four results differs from the others by more than three steps, disregard it and repeat the measurement. Do not attempt to take artificial steps of exactly three feet, because nobody is able to maintain them over a long distance, and an honest step of 2.6 feet is more valuable than an imaginary one of 3."
+    },
+    {
+      "id": "check-1",
+      "type": "check",
+      "title": "After step 1",
+      "item": {
+        "id": "pace-length",
+        "type": "numeric",
+        "skills": ["ela.informational.science-and-manuals-alone"],
+        "prompt": "You walk the 100 feet in 40, 41, 39 and 40 steps. How long is one of your steps, in feet?",
+        "answer": 2.5,
+        "mistakes": [
+          {
+            "answer": 0.4,
+            "feedback": "You divided the steps by the feet. It is the other way around."
+          },
+          {
+            "answer": 40,
+            "feedback": "This is the average number of steps."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The average is 40. Then 100 ÷ 40.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 ÷ 40 = 2.5 feet. No count differs by more than three, so all four are used.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "text-2",
+      "type": "text",
+      "title": "Field manual: Mapping a site with your feet (2)",
+      "body": "**2. Walk around the site.** Select a starting point that you will be able to identify again, and mark it. From there, follow the boundary of the site in a series of straight lines. At every corner, before continuing, record the direction of the next line, which you read from the compass in degrees, and afterward the number of steps to the following corner. Keep the compass at a distance from automobiles, fences and other objects containing iron, since these will influence the needle. Continue until you have returned to the starting point, and remember that the final line must be walked and recorded exactly like all the others, even though its destination is already visible.\n\n**3. Draw the map.** Convert all distances from steps into feet, select an appropriate scale, and draw one line after another, each beginning at the end of the previous one."
+    },
+    {
+      "id": "check-2",
+      "type": "check",
+      "title": "After steps 2 and 3",
+      "item": {
+        "id": "pace-last",
+        "type": "choice",
+        "skills": ["ela.informational.science-and-manuals-alone"],
+        "prompt": "You are at the last corner and can see your starting point. What does the manual want?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop here, since you can see from here where the line has to end.",
+            "feedback": "Read the end of step 2."
+          },
+          {
+            "id": "b",
+            "text": "Walk the last line, and write it down like the others."
+          },
+          {
+            "id": "c",
+            "text": "Measure the last line with a tape.",
+            "feedback": "Does the manual use a tape here?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is said about “the final line”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without the last line, you would never see the gap. And the gap is what tells you how good the map is.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "text-3",
+      "type": "text",
+      "title": "Field manual: Mapping a site with your feet (3)",
+      "body": "**4. Examine the gap.** In theory, the final line should end precisely at the starting point, but in practice it never does. The distance between the two points is called the *error of closure*, and it combines everything that went wrong, such as steps that became longer on a downhill section, a needle that was attracted by a fence, or a number that was carelessly recorded. Divide the gap by the total length of the walk. If the result is 5 percent or less, the map is sufficiently accurate for planning paths and flower beds, and you may distribute the error by moving every corner slightly in the direction of the starting point, the first corner least and the last one most, until the outline is closed.\n\nIf the result is greater than 5 percent, do not distribute it. An error of this size is seldom an accumulation of many insignificant ones; ordinarily it has a single cause, such as a corner that was omitted, or a direction that was read from the opposite end of the needle, and distributing it would only conceal it in every line of the map. Return to the site instead, walk around it in the **opposite** direction, and compare the two lists, after turning each direction of the second list around by 180 degrees. The line on which they disagree is the one that has to be measured again."
+    },
+    {
+      "id": "picture",
+      "type": "image",
+      "title": "The gap",
+      "image": {
+        "src": "media/closure.svg",
+        "alt": "An outline with five sides. The end of the last line misses the starting point by a short distance, marked as a gap."
+      },
+      "body": "This is what step 4 is about. The dashed piece is the error of closure."
+    },
+    {
+      "id": "whole-1",
+      "type": "check",
+      "title": "Use the whole manual",
+      "item": {
+        "id": "pace-decide",
+        "type": "choice",
+        "skills": ["ela.informational.science-and-manuals-alone"],
+        "prompt": "Your walk was 1,200 feet long. On the map, the gap is 84 feet. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Move each corner a little, the last one most, until the outline is closed.",
+            "feedback": "How large is the gap in percent?"
+          },
+          {
+            "id": "b",
+            "text": "Throw the map away and buy one.",
+            "feedback": "Is this in the manual?"
+          },
+          {
+            "id": "c",
+            "text": "Go back, walk around the other way, and compare the two lists."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "84 ÷ 1,200",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "That is 7 percent, more than 5. So there is probably one large mistake, and moving the corners would only hide it.",
+        "difficulty": 2.5
+      },
+      "others": [
+        {
+          "id": "pace-easy",
+          "type": "choice",
+          "skills": ["ela.informational.science-and-manuals-alone"],
+          "prompt": "Your gap is 3 percent of the walk. What now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Spread it over all the corners."
+            },
+            {
+              "id": "b",
+              "text": "Walk the whole site again.",
+              "feedback": "When does the manual ask for this?"
+            },
+            {
+              "id": "c",
+              "text": "Leave it open and say nothing.",
+              "feedback": "The manual gives you a way to close it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is 3 more or less than 5?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A small gap is normal. Spread it, the first corner least, and the last one most.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "pace-reverse",
+          "type": "choice",
+          "skills": ["ela.informational.science-and-manuals-alone"],
+          "prompt": "On the first walk, line 3 had the direction 40 degrees. On the walk in the opposite direction, you read 220 degrees for it. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Line 3 is the one with the mistake.",
+              "feedback": "What do you have to do with the second list first?"
+            },
+            {
+              "id": "b",
+              "text": "Line 3 is fine: turned around by 180 degrees, 220 is 40."
+            },
+            {
+              "id": "c",
+              "text": "The compass is broken, since it shows two different numbers for the same line.",
+              "feedback": "Would it then agree so well?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "You walked the same line the other way.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "220 − 180 = 40. Both lists agree, so look at the other lines.",
+          "difficulty": 3.0
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What it tells you, and what it leaves out",
+      "problem": "A careful reader writes three notes before going outside. What could they be?",
+      "work": [
+        "To do: find my step, walk, draw, look at the gap.",
+        "When something else: a count is off by more than three steps; the gap is above 5 percent; there is iron nearby.",
+        "Missing: what to do when a pond or a house is in the way of a line."
+      ],
+      "answer": "The third note is as useful as the first two. No manual thinks of everything, and it is better to find this out at the table than at the pond."
+    },
+    {
+      "id": "whole-2",
+      "type": "check",
+      "title": "Why does it say so?",
+      "item": {
+        "id": "pace-why",
+        "type": "choice",
+        "skills": ["ela.informational.science-and-manuals-alone"],
+        "prompt": "The manual says that an honest step of 2.6 feet is better than “an imaginary one of 3”. Where does the **same idea** come back?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in step 4, where a large error must be looked for and not spread"
+          },
+          {
+            "id": "b",
+            "text": "in step 2, where you keep the compass away from iron",
+            "feedback": "This is about a needle, and not about being honest with numbers."
+          },
+          {
+            "id": "c",
+            "text": "in step 3, where you choose a scale",
+            "feedback": "What does a scale hide?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where else would a number look better than it is?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In both places, the writer warns you not to make the map look more right than it is.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "From now on, nobody asks you anything until you have read to the end."
+    }
+  ]
+}
