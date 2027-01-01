@@ -1,8 +1,8 @@
 # Review of The long story of the Earth
 
 - Verdict: passed
-- Fingerprint: d70aa901154d50f7
-- Reviewed: 2026-12-30
+- Fingerprint: f6fea0ea842b242a
+- Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be corrected in the first review. The points that can wait are in
 
 - 2026-12-30, the corrections of [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). Two test questions are new, on waves and on warm rock. The changed lesson and the test were played again in 3D and in flat view.
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: the lesson “Minutes and millions”, the lab “Two scales, one coast” and a second test. The points of the first round are corrected. The age of a delta now has a source, a page of the U.S. Geological Survey on the Mississippi delta (7,000 years), which was opened. Everything was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and all numbers, answers and replies to wrong answers were checked. No person has tried the helper tasks yet.

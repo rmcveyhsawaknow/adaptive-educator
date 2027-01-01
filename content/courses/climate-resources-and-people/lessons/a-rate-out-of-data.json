@@ -1,0 +1,274 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-rate-out-of-data",
+  "title": "A rate out of data",
+  "summary": "You work out how fast something changes now from measured data, and make a forecast with a range.",
+  "skills": ["science.earth.climate-forecast"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-story-range",
+        "type": "choice",
+        "skills": ["science.earth.climate-forecast"],
+        "prompt": "A forecast shows three bars for three stories of what people will do. What makes a **single** bar wide?",
+        "options": [
+          {
+            "id": "a",
+            "text": "We do not know what people will choose to do in the next decades.",
+            "feedback": "That is the difference *between* the bars."
+          },
+          {
+            "id": "b",
+            "text": "We do not know exactly how strongly the Earth answers."
+          },
+          {
+            "id": "c",
+            "text": "The scientists did not work carefully.",
+            "feedback": "A range is honest work."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Between the bars, or within one bar?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Within a bar, people do the same. The open question is how strongly clouds, ice and sea answer.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "How fast is it now?",
+      "body": "“The air holds more carbon dioxide than it used to.” Everybody has heard this. But to plan, you need two more numbers: how fast does it change **now**, and is the change getting faster? You can find both in the data yourself."
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Twenty years on a mountain",
+      "image": {
+        "src": "media/co2-years.svg",
+        "alt": "Dots for carbon dioxide in the air: 377.7 parts in a million in 2004, 387.6 in 2009, 398.8 in 2014, 411.7 in 2019 and 424.6 in 2024."
+      },
+      "body": "On Mauna Loa, a high mountain in Hawaii, carbon dioxide has been measured since 1958. The dots show the mean of a year, in parts in a million:\n\n- 2004: 377.7\n- 2009: 387.6\n- 2014: 398.8\n- 2019: 411.7\n- 2024: 424.6\n\nLay a ruler along the dots. Do they lie on a straight line?",
+      "sources": ["co2-measured"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "From two dots to a rate",
+      "problem": "How fast did carbon dioxide rise from 2004 to 2014, and how fast from 2014 to 2024?",
+      "work": [
+        "A **rate** is change divided by time.",
+        "2004 to 2014: 398.8 − 377.7 = 21.1 in 10 years. That is 2.1 a year.",
+        "2014 to 2024: 424.6 − 398.8 = 25.8 in 10 years. That is 2.6 a year."
+      ],
+      "answer": "The present rate is about 2.6 parts in a million each year. And it has grown: the rise is getting faster.",
+      "sources": ["co2-measured"]
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Which years do you take?",
+      "body": "- **Too short** a time, such as one year to the next, shows chance: a warm year in the Pacific lets the number jump.\n- **Too long** a time hides that the rate has changed. The mean since 1958 is far below the rate of today.\n\nTen years are a good choice here. Always say which years you have used."
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "gauge-rate",
+        "type": "numeric",
+        "skills": ["science.earth.climate-forecast"],
+        "prompt": "A harbor measures the height of the sea. Compared with 1990, it stood 2 cm higher in 2000, 5 cm higher in 2010 and 9.5 cm higher in 2020. (Made-up numbers.) What is the present rate, from 2010 to 2020, in **millimeters a year**?",
+        "answer": 4.5,
+        "mistakes": [
+          {
+            "answer": 0.45,
+            "feedback": "That is in centimeters."
+          },
+          {
+            "answer": 3.2,
+            "feedback": "That is the mean over 30 years. Take the last ten."
+          },
+          {
+            "answer": 9.5,
+            "feedback": "Take the difference between 2010 and 2020."
+          }
+        ],
+        "hints": [
+          {
+            "text": "9.5 − 5 centimeters in 10 years. One centimeter has 10 millimeters.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9.5 − 5 = 4.5 cm, or 45 mm, in 10 years. That is 4.5 mm a year.",
+        "difficulty": 2.3,
+        "unit": "mm"
+      },
+      "others": [
+        {
+          "id": "simple-rate",
+          "type": "numeric",
+          "skills": ["science.earth.climate-forecast"],
+          "prompt": "A glacier was 3,000 meters long in 2010 and 2,700 meters in 2020. (Made-up numbers.) How many meters a year did it lose?",
+          "answer": 30,
+          "mistakes": [
+            {
+              "answer": 300,
+              "feedback": "That is the loss in 10 years."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Divide the change by the time.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "300 meters in 10 years are 30 meters a year.",
+          "difficulty": 1.8,
+          "unit": "m"
+        },
+        {
+          "id": "which-span",
+          "type": "choice",
+          "skills": ["science.earth.climate-forecast"],
+          "prompt": "The mean temperature of a town was 10.0 °C in 1990, 10.2 in 2000, 10.6 in 2010, 11.2 in 2020 and 11.0 in 2021. (Made-up numbers.) Someone writes: “It now cools by 0.2 degrees a year.” What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That is right, because 2021 has the newest data.",
+              "feedback": "One year up or down is weather."
+            },
+            {
+              "id": "b",
+              "text": "One year is too short. From 2010 to 2020, it warmed by 0.06 degrees a year."
+            },
+            {
+              "id": "c",
+              "text": "That is wrong, because from 1990 to 2021 it never got cooler.",
+              "feedback": "It did, from 2020 to 2021. But what does this tell us?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How long should the time be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A single year jumps up and down by chance. Ten years show the present rate: 0.6 degrees in 10 years.",
+          "difficulty": 2.7
+        }
+      ]
+    },
+    {
+      "id": "forecast",
+      "type": "example",
+      "title": "From the rate to a forecast",
+      "problem": "What will the air hold in 2034? Give a range, and say what it rests on.",
+      "work": [
+        "If the rate stays at 2.6 a year: 424.6 + 26 = about 451.",
+        "If the rate grows as it did before, by 0.5 in ten years, to 3.1 a year: 424.6 + 31 = about 456.",
+        "If people give off less each year, and the rate falls to 1.6: 424.6 + 16 = about 441."
+      ],
+      "answer": "About 441 to 456 parts in a million. The data give the start and the present rate. The story of what people do decides where in the range it will be. A climate model then works out what each number means for heat, rain and sea."
+    },
+    {
+      "id": "try-forecast",
+      "type": "check",
+      "title": "Make a forecast",
+      "item": {
+        "id": "gauge-forecast",
+        "type": "numeric",
+        "skills": ["science.earth.climate-forecast"],
+        "prompt": "The harbor stood 9.5 cm higher in 2020 than in 1990, and the present rate is 4.5 mm a year. If the rate stays the same, how many **centimeters** higher than in 1990 will the sea stand in 2050?",
+        "answer": 23,
+        "mistakes": [
+          {
+            "answer": 13.5,
+            "feedback": "That is only the rise from 2020 on."
+          },
+          {
+            "answer": 144.5,
+            "feedback": "4.5 mm are 0.45 cm."
+          }
+        ],
+        "hints": [
+          {
+            "text": "30 years with 0.45 cm each, on top of the 9.5 cm.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 × 0.45 = 13.5 cm. 9.5 + 13.5 = 23 cm.",
+        "difficulty": 2.4,
+        "unit": "cm"
+      }
+    },
+    {
+      "id": "try-honest",
+      "type": "check",
+      "title": "Say it honestly",
+      "item": {
+        "id": "honest-forecast",
+        "type": "choice",
+        "skills": ["science.earth.climate-forecast"],
+        "prompt": "The rate at the harbor was 2, then 3, then 4.5 mm a year in the three decades. What should the harbor tell the town about the 23 cm for 2050?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“It will be 23 cm.”",
+            "feedback": "The rate has not stayed the same so far."
+          },
+          {
+            "id": "b",
+            "text": "“It will be less than 23 cm, since no rise can go on forever at such a speed.”",
+            "feedback": "The data show the opposite: it gets faster."
+          },
+          {
+            "id": "c",
+            "text": "“We can’t say anything about 2050.”",
+            "feedback": "The data say a lot."
+          },
+          {
+            "id": "d",
+            "text": "“23 cm if the rate stays the same. It has grown so far, so plan for more.”"
+          }
+        ],
+        "answer": "d",
+        "hints": [
+          {
+            "text": "What did the rate do in the last 30 years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The forecast rests on a condition. The data show that the condition may be too good. So 23 cm is rather the lower end.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Data and model together",
+      "problem": "For the same harbor, three climate models give 21 to 28 cm, 24 to 33 cm and 26 to 41 cm for 2050. Each is for another story of what people do. The town wants to build a pier that lasts until 2050. Write three sentences to the town: the present rate, your forecast, and your advice. Think first. Then open the answer and compare.",
+      "work": [
+        "Which numbers come from measuring, and which from models?",
+        "What does it cost to be too low, and what to be too high?"
+      ],
+      "answer": "One answer: “From 2010 to 2020, the sea at our harbor rose by 4.5 mm a year, faster than before. By 2050, it will stand at least 21 cm and perhaps up to 41 cm higher than in 1990, depending on what people give off. A pier that is too low floods every storm, so build for 41 cm, or build it so that it can be raised later.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you make a forecast for one place: how high will the sea stand at a town?"
+    }
+  ]
+}

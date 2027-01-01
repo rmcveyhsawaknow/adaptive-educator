@@ -5,7 +5,7 @@
   "summary": "See how interest helps savers, and what it costs borrowers.",
   "skills": ["social-studies.economics.interest"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 11,
   "steps": [
     {
       "id": "recall",
@@ -90,6 +90,45 @@
         "He pays back the \\$300 and the \\$30."
       ],
       "answer": "He pays back \\$330. The interest is \\$30."
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Use the rate",
+      "item": {
+        "id": "rate-omar-saves",
+        "type": "numeric",
+        "skills": ["social-studies.economics.interest"],
+        "prompt": "Omar puts \\$300 in a savings account. The interest rate is 3% for one year. How many dollars of interest does the bank pay him after the year?",
+        "answer": 9,
+        "unit": "dollars",
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "That is the interest for \\$100. Omar has 3 hundreds."
+          },
+          {
+            "answer": 309,
+            "feedback": "That is all of his money after the year. How much of it is interest?"
+          },
+          {
+            "answer": 900,
+            "feedback": "3% means \\$3 for each \\$100, and not \\$3 for each dollar."
+          },
+          {
+            "answer": 30,
+            "feedback": "That would be a rate of 10%."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How much is it for each \\$100? How many hundreds does he have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3% means \\$3 for each \\$100. Omar has 3 hundreds, and 3 × 3 = 9. So the bank pays him \\$9.",
+        "difficulty": 0.1
+      }
     },
     {
       "id": "try-loan",

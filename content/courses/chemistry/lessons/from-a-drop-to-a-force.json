@@ -1,0 +1,297 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-a-drop-to-a-force",
+  "title": "From a drop to a force",
+  "summary": "You plan a test with drops, judge real-looking data, and infer how strongly molecules attract each other.",
+  "skills": ["science.matter.bonding"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 35,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-high-melt",
+        "type": "choice",
+        "skills": ["science.matter.bonding"],
+        "prompt": "Solid A melts at 80 °C, and solid B at 1,400 °C. What does this tell you about their particles?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The particles of B are larger than those of A.",
+            "feedback": "Size alone does not decide it."
+          },
+          {
+            "id": "b",
+            "text": "The particles of B attract each other more strongly."
+          },
+          {
+            "id": "c",
+            "text": "B has more particles than A.",
+            "feedback": "The amount does not change the melting point."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What must happen when a solid melts?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "To melt, particles have to leave their places. The more strongly they attract each other, the hotter it must be.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A hill of water",
+      "body": "Put drops of water on a coin, one after the other. The water does not run off. It piles up into a small hill, higher than the rim. What holds it up? Nobody can see a molecule pull. But you can count drops, and that is **evidence** about the pull."
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "title": "From large to small",
+      "body": "A test on a large sample can tell you about forces between tiny particles, if you can say **why** both are linked.\n\n- **Melting and boiling points**: strong attraction needs more heat.\n- **Drying**: molecules that hold on weakly leave the surface sooner.\n- **Drops on a coin**: molecules at the surface pull each other together like a skin. A stronger pull holds a higher hill.\n- **Conducting**: this shows free charges, and so which kind of particle it is.",
+      "sources": ["purdue-forces", "acs-water"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Judge a plan and its data",
+      "problem": "Kim compares water and cooking oil. Three coins of the same kind, the same dropper, held 1 cm above. Drops until it runs over: water 31, 34 and 33. Oil 15, 17 and 16. What can Kim say, and how surely?",
+      "work": [
+        "Fair? Only the liquid was changed. Coin, dropper and height were the same.",
+        "Enough? Three tries each, and they lie close together: 31 to 34, and 15 to 17.",
+        "The gap between the liquids, about 17 drops, is far larger than the spread within each one, 2 or 3.",
+        "But a drop of oil need not have the same size as a drop of water. So Kim should also weigh 20 drops of each."
+      ],
+      "answer": "“Water holds about twice as many drops. This suggests that water molecules attract each other more strongly than oil molecules do.” The word *suggests* is right, since the size of a drop is still open. (The data are made up.)",
+      "sources": ["acs-water"]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Plan it",
+      "item": {
+        "id": "plan-coin",
+        "type": "multi",
+        "skills": ["science.matter.bonding"],
+        "prompt": "You want to know whether **warm** water holds fewer drops on a coin than cold water. What belongs in your plan? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The temperature of the water is measured before each try."
+          },
+          {
+            "id": "b",
+            "text": "The coin is dried after each try."
+          },
+          {
+            "id": "c",
+            "text": "Warm water goes on a large coin, and cold water on a small one.",
+            "feedback": "Then you have changed two things."
+          },
+          {
+            "id": "d",
+            "text": "One try for each is enough, if you count carefully.",
+            "feedback": "With one try, you can’t see how much equal tries differ."
+          }
+        ],
+        "answers": ["a", "b"],
+        "hints": [
+          {
+            "text": "What do you change, what stays the same, and how do you know that a gap is not chance?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the temperature may differ. A wet coin would let the next hill run over sooner.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "what-changes",
+          "type": "choice",
+          "skills": ["science.matter.bonding"],
+          "prompt": "You compare how fast three liquids dry. What do you change from dish to dish?",
+          "options": [
+            {
+              "id": "a",
+              "text": "only the liquid"
+            },
+            {
+              "id": "b",
+              "text": "the liquid and the size of the dish",
+              "feedback": "Then you can’t tell which one made the difference."
+            },
+            {
+              "id": "c",
+              "text": "only the dish",
+              "feedback": "Then you test dishes."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "One question, one change.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The liquid is the question. Amount, dish and place stay the same.",
+          "difficulty": 1.7
+        },
+        {
+          "id": "mass-per-drop",
+          "type": "numeric",
+          "skills": ["science.matter.bonding"],
+          "prompt": "20 drops of water weigh 1.0 g, and 20 drops of oil weigh 0.6 g. A coin held 33 drops of water and 16 drops of oil. How many times as much **mass** of water did it hold? Round to one decimal.",
+          "answer": 3.4,
+          "mistakes": [
+            {
+              "answer": 2.1,
+              "feedback": "That is the number of drops. Use the mass."
+            },
+            {
+              "answer": 1.7,
+              "feedback": "That is the mass of one drop. Use both numbers."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Water: 33 × 0.05 g. Oil: 16 × 0.03 g.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1.65 g ÷ 0.48 g = 3.4. With the mass, the gap is even larger, so the first idea holds.",
+          "difficulty": 2.7,
+          "tolerance": 0.06
+        }
+      ]
+    },
+    {
+      "id": "try-infer",
+      "type": "check",
+      "title": "What does it show?",
+      "item": {
+        "id": "infer-drying",
+        "type": "choice",
+        "skills": ["science.matter.bonding"],
+        "prompt": "Equal drops of three clear liquids dry on the same plate at 22 °C. P is gone after 2 minutes, Q after 9, and R after 40. The molecules have about the same size. Which conclusion fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "P attracts the plate most strongly, so it leaves the drop first and moves into the plate.",
+            "feedback": "The plate stays dry. The liquid goes into the air."
+          },
+          {
+            "id": "b",
+            "text": "R is the hottest of the three, so it needs longest to dry.",
+            "feedback": "All were at 22 °C."
+          },
+          {
+            "id": "c",
+            "text": "The molecules of R attract each other most strongly, and those of P most weakly."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a molecule have to do to leave the drop?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It has to tear away from its neighbors. The stronger they hold it, the longer the drop lasts.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-doubt",
+      "type": "check",
+      "title": "How sure can you be?",
+      "item": {
+        "id": "spread-doubt",
+        "type": "choice",
+        "skills": ["science.matter.bonding"],
+        "prompt": "Drops on a coin: liquid X 24, 31 and 27. Liquid Y 26, 29 and 32. A student concludes: “Y attracts itself more strongly.” What do you say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That is right, because the mean of Y is higher than the mean of X.",
+            "feedback": "Compare the gap with the spread."
+          },
+          {
+            "id": "b",
+            "text": "The tries of each liquid differ more than the two means do, so this test can’t tell them apart yet."
+          },
+          {
+            "id": "c",
+            "text": "That is wrong, because X had 31 drops once, and Y only 26 once.",
+            "feedback": "Single tries do not decide it, either way."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Mean of X: 27.3. Mean of Y: 29. How far apart are equal tries?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The means differ by less than 2 drops, but equal tries differ by up to 7. More tries and a steadier hand are needed.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "do-the-test",
+      "title": "Gather your own evidence",
+      "type": "helper",
+      "skills": ["science.matter.bonding"],
+      "difficulty": 2.3,
+      "body": "You need tap water, cooking oil, and a cup of water with one drop of dish soap in it. Work on a tray, and wipe up what is spilled, since oil makes a floor slippery.\n\n1. Write your question and your plan: what do you change, what stays the same, what do you count, and how often?\n2. Say before you start which liquid will hold the most drops, and why.\n3. Do the test, at least three tries for each liquid. Write each number into a table at once.\n4. Work out the mean for each liquid.\n5. Tell your helper what you found, and what it says about the forces between the molecules.",
+      "minutes": 30,
+      "things": [
+        "a coin",
+        "a dropper or a straw",
+        "water, cooking oil and dish soap",
+        "a towel, paper and a pencil"
+      ],
+      "lookFor": [
+        {
+          "id": "one-change",
+          "text": "Changed only the liquid, and named two things that stayed the same",
+          "must": true,
+          "back": "try-plan"
+        },
+        {
+          "id": "own-prediction",
+          "text": "Said before the test what would happen, and why",
+          "back": "idea"
+        },
+        {
+          "id": "table-tries",
+          "text": "Wrote down at least three tries for each liquid",
+          "must": true,
+          "back": "worked"
+        },
+        {
+          "id": "mean-spread",
+          "text": "Compared the gap between the means with how far equal tries differed",
+          "must": true,
+          "back": "try-doubt"
+        },
+        {
+          "id": "linked-forces",
+          "text": "Said which molecules attract each other more strongly, and used the counts as evidence",
+          "must": true,
+          "back": "try-infer"
+        },
+        {
+          "id": "named-limit",
+          "text": "Named one thing that could have made the counts wrong",
+          "back": "worked"
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}
