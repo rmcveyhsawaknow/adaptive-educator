@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "invest-and-values-check",
-  "minutes": 24,
+  "minutes": 27,
   "title": "Show what you know: worth and values",
-  "summary": "Fifteen questions about net worth, plans, values and giving.",
+  "summary": "Seventeen questions about net worth, plans, values and giving.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -460,6 +460,63 @@
       ],
       "explanation": "You can live your values when you earn, spend, save, invest and give.",
       "difficulty": 1.45
+    },
+    {
+      "id": "t-sort-worth",
+      "type": "numeric",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Moe’s list, in no order: a \\$900 bike that is paid, a \\$250 dentist bill, \\$1,400 in savings, \\$600 still to pay on a laptop, and the laptop, worth \\$700. What is his net worth in dollars?",
+      "answer": 2150,
+      "mistakes": [
+        {
+          "answer": 3000,
+          "feedback": "This is what he owns. What does he owe?"
+        },
+        {
+          "answer": 1450,
+          "feedback": "The laptop is his, even if he still owes money for it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Make two lists first: own and owe.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Own: 900 + 1,400 + 700 = 3,000. Owe: 250 + 600 = 850. So 3,000 − 850 = 2,150.",
+      "difficulty": 1.45,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-give-ways",
+      "type": "match",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "People give in different ways. Match each custom with what is special about it.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "The whole village works on one family’s roof.",
+          "right": "gift of work, paid back in work"
+        },
+        {
+          "id": "b",
+          "left": "A faith names a part of your goods to give each year.",
+          "right": "a duty with a fixed rule"
+        },
+        {
+          "id": "c",
+          "left": "Coins go into a box, with no names.",
+          "right": "nobody knows the giver"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who gives, what, and who knows of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All three help people in need. What differs is the rule, the gift, and if anybody sees it.",
+      "difficulty": 0.95
     }
   ]
 }

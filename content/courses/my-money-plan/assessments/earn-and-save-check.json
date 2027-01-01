@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "earn-and-save-check",
-  "minutes": 22,
-  "title": "Show what you know: save",
-  "summary": "Eighteen questions about saving, goals, banks and investing.",
+  "minutes": 16,
+  "title": "Show what you know: goals and saving",
+  "summary": "Thirteen questions about goals and saving.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -124,68 +124,6 @@
       "explanation": "The first \\$5 go to Di in the future.",
       "difficulty": -0.1,
       "sources": ["first"]
-    },
-    {
-      "id": "t-bank",
-      "type": "multi",
-      "skills": ["social-studies.economics.choose-and-save"],
-      "prompt": "What is good about a bank account? Choose all that fit.",
-      "options": [
-        {
-          "id": "a",
-          "text": "The money is safe from fire."
-        },
-        {
-          "id": "b",
-          "text": "The bank may pay interest."
-        },
-        {
-          "id": "c",
-          "text": "You never have to show who you are.",
-          "feedback": "The bank must check it."
-        },
-        {
-          "id": "d",
-          "text": "You can get your money when you need it."
-        }
-      ],
-      "answers": ["a", "b", "d"],
-      "hints": [
-        {
-          "text": "Safe, ready, and a bit more each year.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Look at fees, too, before you choose.",
-      "difficulty": -0.6,
-      "sources": ["insured"]
-    },
-    {
-      "id": "t-save-invest",
-      "type": "match",
-      "skills": ["social-studies.economics.choose-and-save"],
-      "prompt": "Match each case with the better way.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "money for the dentist",
-          "right": "savings"
-        },
-        {
-          "id": "b",
-          "left": "money that can wait for 25 years",
-          "right": "investing"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Soon, or far away?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Savings are safe and ready. Investments may grow more, but can fall.",
-      "difficulty": -0.6,
-      "sources": ["smart"]
     },
     {
       "id": "t-ad-save",
@@ -337,215 +275,128 @@
       "difficulty": -0.1
     },
     {
-      "id": "t-bank-pays",
+      "id": "t-now-later",
       "type": "choice",
       "skills": ["social-studies.economics.choose-and-save"],
-      "prompt": "Why can a bank pay interest to people who save?",
+      "prompt": "Dee has \\$9 and gets \\$3 a week. She can buy a \\$9 ball now. Or she can save for a \\$21 tent for a trip in 4 weeks. Her old ball is fine. What is the best choice, and why?",
       "options": [
         {
           "id": "a",
-          "text": "Others borrow the money and pay for it."
+          "text": "the tent: she needs it for the trip"
         },
         {
           "id": "b",
-          "text": "It prints new money each night.",
-          "feedback": "A bank can’t do this."
+          "text": "the ball: now is always better than later",
+          "feedback": "Later can be better."
         },
         {
           "id": "c",
-          "text": "It sells the coins that they bring.",
-          "feedback": "It keeps count of them."
+          "text": "the tent: she can buy it tomorrow",
+          "feedback": "She needs 4 weeks."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "Who pays the bank?",
+          "text": "What does she have already? What does she need soon?",
           "cost": 0.25
         }
       ],
-      "explanation": "The bank lends your money, and gives you a part of what it earns.",
-      "difficulty": -0.6
+      "explanation": "9 + 4 × 3 = 21. She gives up a ball, and gets a trip.",
+      "difficulty": -0.1
     },
     {
-      "id": "t-compare",
+      "id": "t-less-left",
       "type": "choice",
       "skills": ["social-studies.economics.choose-and-save"],
-      "prompt": "You have \\$15 to start. Bank A: \\$25 to start, pays \\$2 a year on \\$100. Bank B: \\$5 to start, pays \\$1. Bank C: \\$5 to start, pays \\$2, but takes a fee of \\$12 a year. Which one fits?",
+      "prompt": "Ana and Ben each get \\$10 a week. Ana must buy her own lunch. Ben gets lunch at home. Who can save more, and why?",
       "options": [
         {
           "id": "a",
-          "text": "bank A",
-          "feedback": "You need \\$25 to start."
+          "text": "Ana, because she works much harder than Ben does",
+          "feedback": "We do not know this."
         },
         {
           "id": "b",
-          "text": "bank B"
+          "text": "both the same, because they get the same",
+          "feedback": "Ana has less left."
         },
         {
           "id": "c",
-          "text": "bank C",
-          "feedback": "The fee takes more than you earn."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "First deposit, interest, fee: look at all three.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Bank B lets you start, and takes nothing away.",
-      "difficulty": -0.1
-    },
-    {
-      "id": "t-open",
-      "type": "order",
-      "skills": ["social-studies.economics.choose-and-save"],
-      "prompt": "Put the steps to open an account in order.",
-      "entries": [
-        {
-          "id": "a",
-          "text": "Choose a bank."
-        },
-        {
-          "id": "b",
-          "text": "Go there with an adult and your papers."
-        },
-        {
-          "id": "c",
-          "text": "Fill in the form and sign it."
-        },
-        {
-          "id": "d",
-          "text": "Put in the first money."
-        }
-      ],
-      "hints": [
-        {
-          "text": "What must you do before you can go there?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The bank asks for your name, birthday and address. By law, it must know who you are.",
-      "difficulty": -0.1
-    },
-    {
-      "id": "t-goal-invest",
-      "type": "match",
-      "skills": ["social-studies.economics.choose-and-save"],
-      "prompt": "Save or invest? Match.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "a new tire that you may need next week",
-          "right": "save"
-        },
-        {
-          "id": "b",
-          "left": "college for a baby",
-          "right": "invest"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Soon, or in many years?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "What you need soon must be safe. What can wait may grow.",
-      "difficulty": -0.6
-    },
-    {
-      "id": "t-both",
-      "type": "multi",
-      "skills": ["social-studies.economics.choose-and-save"],
-      "prompt": "What is true for saving *and* for investing? Choose all that fit.",
-      "options": [
-        {
-          "id": "a",
-          "text": "You do not spend the money now."
-        },
-        {
-          "id": "b",
-          "text": "It is for something later."
-        },
-        {
-          "id": "c",
-          "text": "You can lose a lot of it in one bad year.",
-          "feedback": "Savings in a bank do not fall."
-        }
-      ],
-      "answers": ["a", "b"],
-      "hints": [
-        {
-          "text": "What do the jar and the tree share?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "They differ in risk, and in how much they may grow.",
-      "difficulty": -0.1
-    },
-    {
-      "id": "t-why-invest",
-      "type": "choice",
-      "skills": ["social-studies.economics.choose-and-save"],
-      "prompt": "Aunt Lu puts \\$50 a month into parts of firms, for when she is old. Why?",
-      "options": [
-        {
-          "id": "a",
-          "text": "She needs the money next week, for her rent and food.",
-          "feedback": "Then she would save it."
-        },
-        {
-          "id": "b",
-          "text": "The worth can never fall.",
-          "feedback": "It can fall."
-        },
-        {
-          "id": "c",
-          "text": "She hopes that it will grow over many years."
+          "text": "Ben, because he has more left"
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "Soon, or in many years?",
+          "text": "What must each one pay?",
           "cost": 0.25
         }
       ],
-      "explanation": "Over a long time, it may grow more than savings. It can also fall.",
+      "explanation": "It is not a question of will. Ana has less left to save.",
       "difficulty": -0.6
     },
     {
-      "id": "t-jar-bank",
+      "id": "t-can-i",
       "type": "choice",
       "skills": ["social-studies.economics.choose-and-save"],
-      "prompt": "Mia has \\$300 in a jar. Why would a bank be better?",
+      "prompt": "Ron wants to save \\$100 by Friday. He gets \\$4 a week. Which question did he forget?",
       "options": [
         {
           "id": "a",
-          "text": "The bank turns her \\$300 into \\$3,000 in one single year.",
-          "feedback": "Interest is only a small sum."
+          "text": "How much?",
+          "feedback": "He says \\$100."
         },
         {
           "id": "b",
-          "text": "It is safe from fire and thieves, and earns a bit."
+          "text": "Can I do it?"
         },
         {
           "id": "c",
-          "text": "She can never take it out again.",
-          "feedback": "She can take it out when she needs it."
+          "text": "By when?",
+          "feedback": "He says Friday."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What can happen to a jar?",
+          "text": "Is it possible?",
           "cost": 0.25
         }
       ],
-      "explanation": "And if the bank fails, the government pays her back.",
+      "explanation": "A goal must be possible. \\$100 would take him 25 weeks.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-sport-steps",
+      "type": "order",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Lou wants to play a hard song on the piano in May. Put his steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "He learns to play the first line."
+        },
+        {
+          "id": "b",
+          "text": "He learns all the lines, one by one."
+        },
+        {
+          "id": "c",
+          "text": "He plays the whole song slowly."
+        },
+        {
+          "id": "d",
+          "text": "He plays the whole song fast."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start small.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Small steps work for music, sport and school, and not only for money.",
       "difficulty": -0.6
     }
   ]
