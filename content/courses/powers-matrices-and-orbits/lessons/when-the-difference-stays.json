@@ -1,0 +1,336 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-the-difference-stays",
+  "title": "When the difference stays",
+  "summary": "Derive the equation of a hyperbola, and use it to find a place.",
+  "skills": ["math.geometry.ellipses-hyperbolas"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ellipse-form",
+        "type": "choice",
+        "skills": ["math.geometry.ellipses-hyperbolas"],
+        "prompt": "Which ellipse has the foci (±3, 0) and crosses the x-axis at ±5?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{x^2}{25} + \\frac{y^2}{16} = 1$"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{x^2}{25} + \\frac{y^2}{9} = 1$",
+            "feedback": "9 is c². Take b² = 25 − 9."
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{x^2}{5} + \\frac{y^2}{4} = 1$",
+            "feedback": "The squares of a and b stand below."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "b² = a² − c²",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "25 − 9 = 16.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Where did it thunder?",
+      "body": "Two friends stand 10 km apart. Both hear the same thunder, but one of them 18 seconds earlier. Sound needs about 3 seconds for a kilometer. So the lightning was about 6 km closer to this friend. Not *where* it was, but on which **curve**, this tells them."
+    },
+    {
+      "id": "definition",
+      "type": "image",
+      "title": "The difference stays the same",
+      "image": {
+        "src": "media/hyperbola.svg",
+        "alt": "A curve in two parts, with two fixed points F₁ and F₂. Dashed lines lead from them to a point P on the right part. Two more dashed lines cross in the middle."
+      },
+      "body": "Take all points whose distances to two foci **differ** by the same number. Here the foci are (−5, 0) and (5, 0), and the difference is 6. The curve has two parts. On the right one, P is closer to F₂, and on the left one closer to F₁. This is a **hyperbola**.",
+      "sources": ["mit-conics"]
+    },
+    {
+      "id": "derive",
+      "type": "example",
+      "title": "Derive its equation",
+      "problem": "Foci (−5, 0) and (5, 0), difference 6. Take the right part, and call the distance to the right focus r.",
+      "work": [
+        "The left distance is r + 6. So $(x + 5)^2 + y^2 = (r + 6)^2$, and $(x - 5)^2 + y^2 = r^2$.",
+        "Subtract: 20x = 12r + 36. So $r = \\frac{5x - 9}{3}$.",
+        "Put it in, times 9: $9(x^2 - 10x + 25) + 9y^2 = 25x^2 - 90x + 81$.",
+        "−90x cancels: $144 = 16x^2 - 9y^2$. Divide by 144."
+      ],
+      "answer": "$\\frac{x^2}{9} - \\frac{y^2}{16} = 1$. The left part gives the same equation, since only x² stands there.",
+      "sources": ["mit-conics"]
+    },
+    {
+      "id": "general",
+      "type": "text",
+      "title": "The general form",
+      "body": "With the foci (±c, 0) and the difference 2a, the same steps give\n\n$\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$, with $b^2 = c^2 - a^2$.\n\nIt crosses the x-axis at ±a, and never the y-axis. Far out, it comes close to the two lines $y = \\pm\\frac{b}{a}x$, its **asymptotes**. Mind the two differences to the ellipse: the minus in the equation, and here c is the **largest** of the three numbers.\n\nIf the foci lie on the y-axis, y² comes first: $\\frac{y^2}{a^2} - \\frac{x^2}{b^2} = 1$.",
+      "sources": ["mit-conics"]
+    },
+    {
+      "id": "try-equation",
+      "type": "check",
+      "title": "Write the equation",
+      "item": {
+        "id": "hyperbola-equation",
+        "type": "choice",
+        "skills": ["math.geometry.ellipses-hyperbolas"],
+        "prompt": "The foci are (±13, 0), and the distances differ by 10. Which equation is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{x^2}{100} - \\frac{y^2}{69} = 1$",
+            "feedback": "The difference is 2a. So a = 5."
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{x^2}{25} - \\frac{y^2}{144} = 1$"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{x^2}{25} - \\frac{y^2}{194} = 1$",
+            "feedback": "b² = c² − a². Subtract."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "a = 5 and c = 13",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "b² = 169 − 25 = 144.",
+        "difficulty": 2.5
+      },
+      "others": [
+        {
+          "id": "hyperbola-cross",
+          "type": "numeric",
+          "skills": ["math.geometry.ellipses-hyperbolas"],
+          "prompt": "Where does $\\frac{x^2}{49} - \\frac{y^2}{4} = 1$ cross the positive x-axis?",
+          "answer": 7,
+          "mistakes": [
+            {
+              "answer": 49,
+              "feedback": "That is a². Take its root."
+            },
+            {
+              "answer": 2,
+              "feedback": "That is b."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Put y = 0.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "x² = 49, so x = 7.",
+          "difficulty": 2.1
+        },
+        {
+          "id": "hyperbola-up",
+          "type": "choice",
+          "skills": ["math.geometry.ellipses-hyperbolas"],
+          "prompt": "The foci are (0, ±10), and the distances differ by 12. Which equation is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{x^2}{36} - \\frac{y^2}{64} = 1$",
+              "feedback": "The foci lie on the y-axis. So y² comes first."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{y^2}{64} - \\frac{x^2}{36} = 1$",
+              "feedback": "a = 6, and a² stands below y²."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{y^2}{36} - \\frac{x^2}{64} = 1$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "a = 6 and c = 10. Which square is positive?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "b² = 100 − 36 = 64, and y² comes first.",
+          "difficulty": 3.0
+        }
+      ]
+    },
+    {
+      "id": "try-foci",
+      "type": "check",
+      "title": "Find the foci",
+      "item": {
+        "id": "hyperbola-foci",
+        "type": "numeric",
+        "skills": ["math.geometry.ellipses-hyperbolas"],
+        "prompt": "$\\frac{x^2}{64} - \\frac{y^2}{225} = 1$. At which positive x does a focus lie?",
+        "answer": 17,
+        "mistakes": [
+          {
+            "answer": 12.7,
+            "feedback": "For a hyperbola, c² = a² + b²."
+          },
+          {
+            "answer": 289,
+            "feedback": "That is c². Take its root."
+          }
+        ],
+        "hints": [
+          {
+            "text": "c² = a² + b²",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "64 + 225 = 289, so c = 17.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-asymptotes",
+      "type": "check",
+      "title": "The two lines",
+      "item": {
+        "id": "hyperbola-lines",
+        "type": "choice",
+        "skills": ["math.geometry.ellipses-hyperbolas"],
+        "prompt": "Which lines does $\\frac{x^2}{16} - \\frac{y^2}{9} = 1$ come close to?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$y = \\pm\\frac{4}{3}x$",
+            "feedback": "The slope is b ÷ a, and b belongs to y."
+          },
+          {
+            "id": "b",
+            "text": "$y = \\pm\\frac{9}{16}x$",
+            "feedback": "Take the roots first."
+          },
+          {
+            "id": "c",
+            "text": "$y = \\pm\\frac{3}{4}x$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "a = 4 and b = 3",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Far out the 1 hardly matters, so y²/9 ≈ x²/16, and y ≈ ±¾x.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Sum or difference?",
+      "item": {
+        "id": "conic-match",
+        "type": "match",
+        "skills": ["math.geometry.ellipses-hyperbolas"],
+        "prompt": "Match each equation with its curve.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "$\\frac{x^2}{9} + \\frac{y^2}{4} = 1$",
+            "right": "ellipse, foci on the x-axis"
+          },
+          {
+            "id": "b",
+            "left": "$\\frac{x^2}{4} + \\frac{y^2}{9} = 1$",
+            "right": "ellipse, foci on the y-axis"
+          },
+          {
+            "id": "c",
+            "left": "$\\frac{x^2}{9} - \\frac{y^2}{4} = 1$",
+            "right": "hyperbola, foci on the x-axis"
+          },
+          {
+            "id": "d",
+            "left": "$\\frac{y^2}{4} - \\frac{x^2}{9} = 1$",
+            "right": "hyperbola, foci on the y-axis"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Plus or minus? For an ellipse, which number is larger? For a hyperbola, which square comes first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Plus gives an ellipse, and minus a hyperbola.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-derive",
+      "type": "check",
+      "title": "Why is it a minus?",
+      "item": {
+        "id": "why-minus",
+        "type": "choice",
+        "skills": ["math.geometry.ellipses-hyperbolas"],
+        "prompt": "The derivations for both curves go through the same steps. Where does the minus before y² come from?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A distance can be negative on the left part of the curve, and so can y.",
+            "feedback": "Distances are never negative."
+          },
+          {
+            "id": "b",
+            "text": "For a hyperbola c is larger than a, so a² − c² is negative."
+          },
+          {
+            "id": "c",
+            "text": "The differences are subtracted from each other twice.",
+            "feedback": "This is not a step of the derivation."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare a and c in both curves.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both give x²/a² + y²/(a² − c²) = 1. For the ellipse a² − c² is positive, and for the hyperbola negative.",
+        "difficulty": 2.55
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "The two friends with the thunder know one hyperbola. How can they find the place itself?",
+      "work": ["What could a third friend add?"],
+      "answer": "A third friend hears it at another time. With each of the two, this gives one more curve. Where the curves cross, there was the lightning. Some systems for finding a position with radio work in this way."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab that comes next, you draw both curves from their foci. Then a test shows what you can do."
+    }
+  ]
+}

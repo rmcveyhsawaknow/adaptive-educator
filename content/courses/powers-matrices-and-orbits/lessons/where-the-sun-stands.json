@@ -1,0 +1,246 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-the-sun-stands",
+  "title": "Where the Sun stands",
+  "summary": "Use the equation of an ellipse for orbits and arches, and move its center.",
+  "skills": ["math.geometry.ellipses-hyperbolas"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-foci",
+        "type": "numeric",
+        "skills": ["math.geometry.ellipses-hyperbolas"],
+        "prompt": "An ellipse has a = 10 and c = 6. What is b?",
+        "answer": 8,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "Take the squares: 100 − 36."
+          },
+          {
+            "answer": 64,
+            "feedback": "That is b²."
+          }
+        ],
+        "hints": [
+          {
+            "text": "b² = a² − c²",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 − 36 = 64, so b = 8.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Not in the middle",
+      "body": "Each planet goes around the Sun on an ellipse. But the Sun does not stand in the center. It stands at one **focus**. At the other focus, there is nothing. So a planet is sometimes nearer and sometimes farther away. This is the first of Kepler’s three laws.",
+      "sources": ["nasa-kepler"]
+    },
+    {
+      "id": "probe",
+      "type": "image",
+      "title": "Nearest and farthest",
+      "image": {
+        "src": "media/probe.svg",
+        "alt": "An ellipse with a planet at the right focus. The right end of the orbit is 2 away from the planet, and the left end 8."
+      },
+      "body": "A probe goes around a planet (made up). Its nearest point is 2, and its farthest one 8 thousand km from the center of the planet.\n\n- The long axis is 2 + 8 = 10. So **a = 5**.\n- The planet is a focus. It is 5 − 2 = 3 away from the center. So **c = 3**.\n- b² = 25 − 9 = 16, so b = 4.\n\nThe orbit is $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$, with the planet at (3, 0)."
+    },
+    {
+      "id": "round",
+      "type": "example",
+      "title": "How round is an orbit?",
+      "problem": "The Earth is about 147 million km from the Sun at its nearest, and 152 at its farthest. Is its orbit long and thin?",
+      "work": [
+        "2a = 147 + 152 = 299, so a = 149.5.",
+        "c = 149.5 − 147 = 2.5",
+        "b = √(149.5² − 2.5²) ≈ 149.48"
+      ],
+      "answer": "No. a and b differ by only about 0.02 million km. It is nearly a circle. But the Sun stands 2.5 million km beside its center.",
+      "sources": ["nasa-kepler"]
+    },
+    {
+      "id": "shift",
+      "type": "text",
+      "title": "Move the center",
+      "body": "If the center is at (h, k) and not at (0, 0), write x − h in place of x, and y − k in place of y, as with a circle:\n\n$\\frac{(x - h)^2}{a^2} + \\frac{(y - k)^2}{b^2} = 1$\n\nThe foci (2, 1) and (8, 1) with the sum 10 have their center halfway, at (5, 1). c = 3, a = 5, b = 4. So it is $\\frac{(x - 5)^2}{25} + \\frac{(y - 1)^2}{16} = 1$.",
+      "sources": ["mit-conics"]
+    },
+    {
+      "id": "try-orbit",
+      "type": "check",
+      "title": "Find the orbit",
+      "item": {
+        "id": "orbit-b",
+        "type": "numeric",
+        "skills": ["math.geometry.ellipses-hyperbolas"],
+        "prompt": "A moon is 9 thousand km from the center of its planet at its nearest, and 41 at its farthest (made up). What is b, half of the short axis, in thousand km? Round to one decimal place.",
+        "answer": 19.2,
+        "mistakes": [
+          {
+            "answer": 25,
+            "feedback": "That is a."
+          },
+          {
+            "answer": 16,
+            "feedback": "That is c, the distance from the center to the planet."
+          }
+        ],
+        "hints": [
+          {
+            "text": "a = 25, and c = 25 − 9",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "b² = 625 − 256 = 369, so b ≈ 19.2.",
+        "difficulty": 2.5,
+        "tolerance": 0.06
+      },
+      "others": [
+        {
+          "id": "orbit-c",
+          "type": "numeric",
+          "skills": ["math.geometry.ellipses-hyperbolas"],
+          "prompt": "An orbit has a = 30, and its nearest point is 24 away from the star. How far is the star from the center of the ellipse?",
+          "answer": 6,
+          "mistakes": [
+            {
+              "answer": 54,
+              "feedback": "That is the farthest distance."
+            }
+          ],
+          "hints": [
+            {
+              "text": "From the center to the end it is 30.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 − 24 = 6.",
+          "difficulty": 2.1
+        },
+        {
+          "id": "orbit-shifted",
+          "type": "choice",
+          "skills": ["math.geometry.ellipses-hyperbolas"],
+          "prompt": "The foci of an ellipse are (0, 2) and (0, 8), and the sum is 10. Which equation is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{x^2}{25} + \\frac{(y - 5)^2}{16} = 1$",
+              "feedback": "The foci lie above each other. So the long axis goes up."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{x^2}{16} + \\frac{(y - 5)^2}{25} = 1$"
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{(x - 5)^2}{16} + \\frac{y^2}{25} = 1$",
+              "feedback": "The center lies halfway between the foci, at (0, 5)."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Center (0, 5), c = 3, a = 5",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "b² = 25 − 9 = 16. The larger number belongs to y.",
+          "difficulty": 3.0
+        }
+      ]
+    },
+    {
+      "id": "try-arch",
+      "type": "check",
+      "title": "Under the arch",
+      "item": {
+        "id": "arch-height",
+        "type": "numeric",
+        "skills": ["math.geometry.ellipses-hyperbolas"],
+        "prompt": "A bridge is the upper half of $\\frac{x^2}{100} + \\frac{y^2}{36} = 1$, in meters, and y = 0 is the water. How high is it 8 meters beside the middle?",
+        "answer": 3.6,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "That is its height in the middle."
+          },
+          {
+            "answer": 12.96,
+            "feedback": "That is y²."
+          }
+        ],
+        "hints": [
+          {
+            "text": "64 ÷ 100 + y² ÷ 36 = 1",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "y² = 36 · 0.36 = 12.96, so y = 3.6.",
+        "difficulty": 2.5,
+        "tolerance": 0.01,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "try-sun",
+      "type": "check",
+      "title": "Where is the Sun?",
+      "item": {
+        "id": "where-sun",
+        "type": "choice",
+        "skills": ["math.geometry.ellipses-hyperbolas"],
+        "prompt": "An orbit around the Sun is drawn as $\\frac{x^2}{169} + \\frac{y^2}{144} = 1$. Where can the Sun be?",
+        "options": [
+          {
+            "id": "a",
+            "text": "at (0, 0)",
+            "feedback": "That is the center. The Sun stands at a focus."
+          },
+          {
+            "id": "b",
+            "text": "at (12, 0)",
+            "feedback": "12 is b."
+          },
+          {
+            "id": "c",
+            "text": "at (5, 0)"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "c² = 169 − 144",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "c = 5. So it stands at (5, 0) or at (−5, 0).",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Two people stand in a room whose walls form an ellipse, one at each focus. They whisper, and hear each other well. People between them hear nothing.\n\nWhy does the sound arrive so strongly?",
+      "work": ["How long is each way from one focus to the wall and on to the other?"],
+      "answer": "Every way from one focus over the wall to the other has the same length, 2a. So all the sound that leaves together also arrives together. The wall also turns each ray toward the other focus.",
+      "sources": ["mit-conics"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When the difference stays”. One small sign makes another curve."
+    }
+  ]
+}

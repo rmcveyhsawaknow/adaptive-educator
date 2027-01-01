@@ -1,0 +1,285 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "solve-it-once-and-for-all",
+  "title": "Solve it once and for all",
+  "summary": "Solve a system with the inverse matrix, also with three unknowns and a computer.",
+  "skills": ["math.numbers.inverse-matrices"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-inverse-matrix",
+        "type": "choice",
+        "skills": ["math.numbers.inverse-matrices"],
+        "prompt": "What is the inverse of $\\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\begin{bmatrix} 1 & -2 \\\\ 0 & 1 \\end{bmatrix}$"
+          },
+          {
+            "id": "b",
+            "text": "$\\begin{bmatrix} -1 & 2 \\\\ 0 & -1 \\end{bmatrix}$",
+            "feedback": "The 2 gets the minus, and not the ones."
+          },
+          {
+            "id": "c",
+            "text": "$\\begin{bmatrix} 1 & 0.5 \\\\ 0 & 1 \\end{bmatrix}$",
+            "feedback": "D = 1. The 2 gets a minus."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "D = 1. The two ones change places.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The 2 becomes −2, and 0 stays 0.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "solve",
+      "type": "text",
+      "title": "The solution in one step",
+      "body": "Ax = b. Multiply both sides by $A^{-1}$ **from the left**:\n\n$A^{-1}Ax = A^{-1}b$, so $x = A^{-1}b$.\n\nThe left side is I × x, and this is x. So find the inverse once. Then each new b needs only one multiplication.",
+      "sources": ["mit-inverse"]
+    },
+    {
+      "id": "theater",
+      "type": "example",
+      "title": "The theater",
+      "problem": "5x + 2y = 52 and 7x + 3y = 74. Find x and y. The next evening the sums are 53 and 75.",
+      "work": [
+        "$A^{-1} = \\begin{bmatrix} 3 & -2 \\\\ -7 & 5 \\end{bmatrix}$, from the last lesson.",
+        "x = 3 · 52 − 2 · 74 = 156 − 148 = 8",
+        "y = −7 · 52 + 5 · 74 = −364 + 370 = 6",
+        "The next evening: x = 159 − 150 = 9, and y = −371 + 375 = 4."
+      ],
+      "answer": "8 and 6 on the first evening, 9 and 4 on the second. Test: 5 · 8 + 2 · 6 = 52, and 7 · 8 + 3 · 6 = 74.",
+      "sources": ["mit-inverse"]
+    },
+    {
+      "id": "three",
+      "type": "example",
+      "title": "Three unknowns, and a computer",
+      "problem": "x + y + z = 20, and y + 2z = 17, and x + z = 14. Solve it with a spreadsheet.",
+      "work": [
+        "$A = \\begin{bmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 2 \\\\ 1 & 0 & 1 \\end{bmatrix}$ goes into nine cells.",
+        "The function MINVERSE gives $A^{-1} = \\begin{bmatrix} 0.5 & -0.5 & 0.5 \\\\ 1 & 0 & -1 \\\\ -0.5 & 0.5 & 0.5 \\end{bmatrix}$.",
+        "The function MMULT multiplies it by the column 20, 17, 14.",
+        "x = 10 − 8.5 + 7 = 8.5, y = 20 − 14 = 6, and z = −10 + 8.5 + 7 = 5.5."
+      ],
+      "answer": "x = 8.5, y = 6, z = 5.5. Test in the first line: 8.5 + 6 + 5.5 = 20. For 3 × 3 and larger, nobody works out the inverse by hand. But the test is still your job."
+    },
+    {
+      "id": "when",
+      "type": "text",
+      "title": "When is it worth it?",
+      "body": "For one small system, adding the equations is quicker. The inverse is worth it when the **same** A comes back with new results again and again: prices stay, sums change. And the computer needs no other idea for 30 unknowns than for 2."
+    },
+    {
+      "id": "try-solve",
+      "type": "check",
+      "title": "Solve it",
+      "item": {
+        "id": "solve-inverse",
+        "type": "numeric",
+        "skills": ["math.numbers.inverse-matrices"],
+        "prompt": "The inverse of $\\begin{bmatrix} 4 & 3 \\\\ 5 & 4 \\end{bmatrix}$ is $\\begin{bmatrix} 4 & -3 \\\\ -5 & 4 \\end{bmatrix}$. Solve 4x + 3y = 17 and 5x + 4y = 22. What is x?",
+        "answer": 2,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "That is y."
+          },
+          {
+            "answer": 134,
+            "feedback": "−3 · 22 is taken away."
+          }
+        ],
+        "hints": [
+          {
+            "text": "4 · 17 − 3 · 22",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "68 − 66 = 2. And y = −85 + 88 = 3.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "solve-easy",
+          "type": "numeric",
+          "skills": ["math.numbers.inverse-matrices"],
+          "prompt": "$A^{-1} = \\begin{bmatrix} 1 & 0 \\\\ -2 & 1 \\end{bmatrix}$ and $b = \\begin{bmatrix} 3 \\\\ 10 \\end{bmatrix}$. What is y?",
+          "answer": 4,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "That is x, from the first row."
+            },
+            {
+              "answer": 16,
+              "feedback": "−2 · 3 is −6."
+            }
+          ],
+          "hints": [
+            {
+              "text": "The second row: −2 · 3 + 1 · 10",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "−6 + 10 = 4.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "solve-hard",
+          "type": "numeric",
+          "skills": ["math.numbers.inverse-matrices"],
+          "prompt": "2x + 3y = 1 and 4x + 8y = 6. Find the inverse, and solve. What is y?",
+          "answer": 2,
+          "mistakes": [
+            {
+              "answer": -2.5,
+              "feedback": "That is x."
+            },
+            {
+              "answer": 8,
+              "feedback": "Divide by the determinant: 4."
+            }
+          ],
+          "hints": [
+            {
+              "text": "D = 16 − 12 = 4. Second row of the inverse: −4 ÷ 4 and 2 ÷ 4.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "y = −1 · 1 + 0.5 · 6 = 2, and x = 2 · 1 − 0.75 · 6 = −2.5.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "try-side",
+      "type": "check",
+      "title": "From which side?",
+      "item": {
+        "id": "which-side",
+        "type": "choice",
+        "skills": ["math.numbers.inverse-matrices"],
+        "prompt": "Which step is right, to solve Ax = b?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$x = b \\times A^{-1}$",
+            "feedback": "A column times a 2 × 2 matrix is not even possible here."
+          },
+          {
+            "id": "b",
+            "text": "$x = \\frac{b}{A}$",
+            "feedback": "There is no division of matrices. Multiply by the inverse."
+          },
+          {
+            "id": "c",
+            "text": "$x = A^{-1} \\times b$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "On which side does A stand in Ax?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A stands on the left, so $A^{-1}$ has to come from the left on both sides.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-three",
+      "type": "check",
+      "title": "With the computer",
+      "item": {
+        "id": "solve-three",
+        "type": "numeric",
+        "skills": ["math.numbers.inverse-matrices"],
+        "prompt": "The inverse from the example is $\\begin{bmatrix} 0.5 & -0.5 & 0.5 \\\\ 1 & 0 & -1 \\\\ -0.5 & 0.5 & 0.5 \\end{bmatrix}$. Now the results are 10, 8 and 6. What is **y**?",
+        "answer": 4,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "You added 0 · 8 wrongly, or took another row."
+          },
+          {
+            "answer": 16,
+            "feedback": "The −1 takes the 6 away."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The second row: 1 · 10 + 0 · 8 − 1 · 6",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 − 6 = 4. And x = 5 − 4 + 3 = 4, z = −5 + 4 + 3 = 2.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-worth",
+      "type": "check",
+      "title": "When is it worth it?",
+      "item": {
+        "id": "inverse-worth",
+        "type": "choice",
+        "skills": ["math.numbers.inverse-matrices"],
+        "prompt": "In which case does the inverse matrix save the most work?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A factory solves the same ten equations each day, with new amounts."
+          },
+          {
+            "id": "b",
+            "text": "You solve x + y = 7 and x − y = 1 once, and never need them again.",
+            "feedback": "Adding both lines gives 2x = 8 at once."
+          },
+          {
+            "id": "c",
+            "text": "Each day there are other prices and other amounts.",
+            "feedback": "Then A changes, and so does its inverse."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What stays the same?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "When A stays, one inverse serves for every day.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A computer gives the inverse of a 3 × 3 matrix. How can you find out in a minute whether you typed the nine numbers correctly?",
+      "work": ["What must come out when you multiply?"],
+      "answer": "Put the solution into the **first** equations as they were given, and not into the matrix on the screen. If you typed a number wrongly, the matrix and its inverse still fit each other, but the solution does not fit your equations."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab that comes next, you build an inverse and solve the theater’s problem for a new evening."
+    }
+  ]
+}
