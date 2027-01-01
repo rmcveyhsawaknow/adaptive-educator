@@ -1,7 +1,7 @@
 # Review of Any triangle, any angle
 
 - Verdict: passed
-- Fingerprint: 4268e5fa2856e3e8
+- Fingerprint: 2f414c3791366ff2
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 - 2027-01-01, [#1768](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1768), rechecked by the Quality team, not the author. After the state evaluation (#1556), there is a second test, `triangles-check`, proofs are put in order, and right triangles, the tangent in the mirror and values from a calculator are practiced. Each proof has only one right order. Every change was read, every new number, answer and reply to a wrong answer was worked out again, the new pictures were looked at, and every changed lesson, lab and test was played.
+- 2027-01-01, [#1556](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1556), rechecked by the Quality team, not the author. The test has a new task, `t-sine-proof`: the sine of a difference follows from the cosine of a sum. Every change was read, each number was worked out again, and every changed lesson, lab and test was played.
