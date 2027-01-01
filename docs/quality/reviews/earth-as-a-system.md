@@ -1,7 +1,7 @@
 # Review of Earth as a system
 
 - Verdict: passed
-- Fingerprint: 3db7316cac9519e5
+- Fingerprint: 6025bf0565818519
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,3 +39,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: the lessons “The story of an atom” and “What has no price”, the lab “Build a model of the Sun” and a second test. The points of the first round are corrected. Everything was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and all numbers, answers and replies to wrong answers were checked. No person has tried the helper tasks yet.
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. Carbon now belongs to the core of a star like the Sun, so each atom has one right place. Every change was read. The changed lessons, labs and tests play to the end, in flat view and in 3D.
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. In the test `suns-and-choices`, no bar starts at its answer any more. In the lab `build-a-sun`, the reply on the evidence is true for every wrong card. Every change was read and compared with the steps around it, and every changed lesson, lab and test was played.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. The goal of "Build a Sun" names the order of its parts and the cards left over. Copper is no longer an example of an atom from a crash, and the new weight in "What has no price" now really changes the winner. The third evaluation found these mistakes. Every change was read and worked out again, and the changed parts were played.
