@@ -6,7 +6,7 @@ Department of education: [Connecticut State Department of Education](https://por
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -28,10 +28,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 3-5                | 57 + 41 of 123, and 10 with a helper   | 57 + 41 of 123, and 10 with a helper   |
 | Social studies   | 6-8                | 67 + 39 of 126, and 4 with a helper    | 67 + 39 of 126, and 4 with a helper    |
 | Social studies   | 9-12               | 26 + 90 of 169, and 8 with a helper    | 26 + 90 of 169, and 8 with a helper    |
-| Computing        | K-2                | 4 + 6 of 18                            | 13 + 0 of 18, and 5 with a helper      |
+| Computing        | K-2                | 4 + 6 of 18                            | 7 + 3 of 18, and 3 with a helper       |
 | Computing        | 3-5                | 9 + 12 of 21                           | 11 + 9 of 21, and 1 with a helper      |
 | Computing        | 6-8                | 10 + 9 of 23                           | 13 + 9 of 23, and 1 with a helper      |
-| Computing        | 9-12               | 6 + 18 of 30                           | 7 + 19 of 30, and 2 with a helper      |
+| Computing        | 9-12               | 6 + 18 of 30                           | 8 + 18 of 30, and 2 with a helper      |
 | Personal finance | 9-12               | 6 + 22 of 34                           | 6 + 22 of 34                           |
 
 Not compared: Arts and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
