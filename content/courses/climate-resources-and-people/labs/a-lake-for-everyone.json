@@ -1,0 +1,239 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-lake-for-everyone",
+  "minutes": 13,
+  "title": "A lake for everyone",
+  "summary": "You let a simulation run a fishery for 30 years, and find a catch that suits the village and the herons.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.earth.model-plans"],
+  "difficulty": 2.4,
+  "goal": "The simulation board has the rules of the lake: it holds 1,000 tons of fish and has room for 2,000. The fish grow by up to 40 percent a year, and less the fuller the lake is. You decide the share that is caught each year. (The lake is made up.) Do the parts in order.\n\n1. **Much.** Set the share that is caught to 30 percent, and run 30 years.\n2. **Balanced.** Set it to 20 percent, and run again.\n3. **What did you see?** In the end, one share leaves 500 tons and a small catch each year. The other one leaves 1,000 tons and a larger catch. Put the card that says why on the chart “My result”.\n4. **For everyone.** At the end, 60 pairs of herons should live here. Each pair needs 20 tons of fish in the lake, so *at least 1,200 tons* have to be left. The village needs *at least 5,000 tons* of catch in all 30 years. Find a share that does both. The board tells you what came and went when you look at it closely.\n5. **A new rule.** Trash in the lake harms young fish. Put the card that says how to change the model on the chart “New rule”.",
+  "materials": [
+    {
+      "id": "lake",
+      "name": "Lake simulation",
+      "equipment": "simulation-board",
+      "values": {
+        "start": 1000,
+        "steps": 30,
+        "grow": 40,
+        "room": 2000,
+        "lose": 25,
+        "open-lose": 1,
+        "lose-min": 0,
+        "lose-max": 60
+      },
+      "names": {
+        "amount": "fish in the lake",
+        "unit": "tons",
+        "step": "year",
+        "grow": "most the fish can grow in a year",
+        "lose": "share that is caught in a year",
+        "room": "most fish the lake has room for"
+      }
+    },
+    {
+      "id": "my-result",
+      "name": "Chart “My result”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "new-rule",
+      "name": "Chart “New rule”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "young-card",
+      "name": "Card: Many fish left have more young, so there is more to catch",
+      "equipment": "card"
+    },
+    {
+      "id": "boats-card",
+      "name": "Card: With a larger share, the village always catches more in the end",
+      "equipment": "card"
+    },
+    {
+      "id": "same-card",
+      "name": "Card: The share does not matter, since fish always grow back",
+      "equipment": "card"
+    },
+    {
+      "id": "grow-card",
+      "name": "Card: Make the growth of 40 percent smaller, and run it again",
+      "equipment": "card"
+    },
+    {
+      "id": "take-card",
+      "name": "Card: Leave the rules as they are, and lower the result by a guess",
+      "equipment": "card"
+    },
+    {
+      "id": "heron-card",
+      "name": "Card: Let the village catch the herons",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "much",
+      "title": "Much",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-thirty",
+          "instruction": "Set the share that is caught to 30 percent.",
+          "action": "set",
+          "target": "lake",
+          "check": {
+            "type": "equals",
+            "property": "lose",
+            "value": 30
+          },
+          "hint": "It is a setting of the board.",
+          "feedback": "Set 30 percent."
+        },
+        {
+          "id": "run-thirty",
+          "instruction": "Switch the simulation on.",
+          "action": "switch-on",
+          "target": "lake",
+          "check": {
+            "type": "range",
+            "property": "end",
+            "min": 500,
+            "max": 520
+          },
+          "hint": "The share has to be 30 percent.",
+          "feedback": "For this run, the share that is caught is 30 percent."
+        }
+      ]
+    },
+    {
+      "id": "balanced",
+      "title": "Balanced",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-twenty",
+          "instruction": "Set the share that is caught to 20 percent.",
+          "action": "set",
+          "target": "lake",
+          "check": {
+            "type": "equals",
+            "property": "lose",
+            "value": 20
+          },
+          "hint": "It is a setting of the board.",
+          "feedback": "Set 20 percent."
+        },
+        {
+          "id": "run-twenty",
+          "instruction": "Switch the simulation on again.",
+          "action": "switch-on",
+          "target": "lake",
+          "check": {
+            "type": "range",
+            "property": "end",
+            "min": 995,
+            "max": 1005
+          },
+          "hint": "The share has to be 20 percent.",
+          "feedback": "For this run, the share that is caught is 20 percent."
+        }
+      ]
+    },
+    {
+      "id": "seen",
+      "title": "What did you see?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-result",
+          "instruction": "Why is there less to catch in the end with 30 percent? Put the card on the chart “My result”.",
+          "action": "place",
+          "target": "young-card",
+          "to": "my-result",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do the next fish come from?",
+          "feedback": "With 30 percent, the catch was larger at first, and smaller later. What is missing in the lake then?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "everyone",
+      "title": "For everyone",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "own-share",
+          "instruction": "Find a share for which at least 1,200 tons are left at the end, and at least 5,000 tons are caught in all. Run it, and then press Check.",
+          "action": "set",
+          "target": "lake",
+          "check": {
+            "type": "range",
+            "property": "total-lose",
+            "min": 5000,
+            "max": 7000
+          },
+          "given": [
+            {
+              "target": "lake",
+              "check": {
+                "type": "range",
+                "property": "end",
+                "min": 1199.5,
+                "max": 2000
+              },
+              "feedback": "Fewer than 1,200 tons are left, or this share has not been run yet. The herons need more fish in the lake."
+            }
+          ],
+          "hint": "It lies between 10 and 20 percent. Look closely at the board after each run.",
+          "feedback": "The village gets less than 5,000 tons in 30 years. Try a slightly larger share."
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "title": "A new rule",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-rule",
+          "instruction": "How do you put the trash into the model? Put the card on the chart “New rule”.",
+          "action": "place",
+          "target": "grow-card",
+          "to": "new-rule",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does the trash do to young fish?",
+          "feedback": "The trash changes how many young fish grow up. Which rule holds this number?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 13,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "build-the-four-stores",
+  "minutes": 14,
+  "title": "Build the four stores",
+  "summary": "You join the stores with arrows, run the model for ten years, and change what people do.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.earth.carbon-model"],
+  "difficulty": 2.4,
+  "goal": "A small made-up planet has 500 units of carbon in the **rock**, 100 in the **air**, 200 on the **land** and 300 in the **sea**. On both bar charts, bar 1 is the rock, bar 2 the air, bar 3 the land, and bar 4 the sea. You can do the steps of each part in any order.\n\n1. **Arrows.** Each chart on the table stands for an arrow of the model. Put the card on it that says what makes the carbon move this way. One card is left over.\n2. **Ten years.** Each year, 11 units go from rock to air, 2 from air to land, 3 from air to sea, and 1 from sea to rock. Set the four bars on “After ten years” to what is in each store then.\n3. **Burn less.** Start again from the beginning. Now only 5 units a year go from rock to air. All other arrows stay the same. Set the four bars on “Ten years, less burning”.\n4. **What do you see?** Put the card that fits your second run on the chart “My result”.",
+  "materials": [
+    {
+      "id": "rock-air",
+      "name": "Chart “Rock to air”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "air-land",
+      "name": "Chart “Air to land”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "air-sea",
+      "name": "Chart “Air to sea”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "sea-rock",
+      "name": "Chart “Sea to rock”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "my-result",
+      "name": "Chart “My result”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "burn-card",
+      "name": "Card: People burn coal and oil",
+      "equipment": "card"
+    },
+    {
+      "id": "tree-card",
+      "name": "Card: Trees grow",
+      "equipment": "card"
+    },
+    {
+      "id": "dissolve-card",
+      "name": "Card: A gas dissolves in cold water",
+      "equipment": "card"
+    },
+    {
+      "id": "shell-card",
+      "name": "Card: Shells sink and turn into limestone",
+      "equipment": "card"
+    },
+    {
+      "id": "rot-card",
+      "name": "Card: Dead leaves rot",
+      "equipment": "card"
+    },
+    {
+      "id": "still-card",
+      "name": "Card: The air stays the same, but the sea still takes in carbon",
+      "equipment": "card"
+    },
+    {
+      "id": "all-still-card",
+      "name": "Card: No store changes any more",
+      "equipment": "card"
+    },
+    {
+      "id": "air-falls-card",
+      "name": "Card: The air loses carbon, because less is burned",
+      "equipment": "card"
+    },
+    {
+      "id": "run-one",
+      "name": "After ten years",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 500,
+        "step": 10
+      }
+    },
+    {
+      "id": "run-two",
+      "name": "Ten years, less burning",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 500,
+        "step": 10
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "arrows",
+      "title": "Arrows",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-burn",
+          "instruction": "What moves carbon from rock to air? Put a card on the chart “Rock to air”.",
+          "action": "place",
+          "target": "burn-card",
+          "to": "rock-air",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What comes out of the ground and ends as a gas?",
+          "feedback": "The carbon has to come out of the rock and end in the air.",
+          "find": true
+        },
+        {
+          "id": "put-tree",
+          "instruction": "What moves carbon from air to land? Put a card on the chart “Air to land”.",
+          "action": "place",
+          "target": "tree-card",
+          "to": "air-land",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What takes carbon dioxide out of the air and makes wood?",
+          "feedback": "Rotting leaves go the other way: from land to air.",
+          "find": true
+        },
+        {
+          "id": "put-dissolve",
+          "instruction": "What moves carbon from air to sea? Put a card on the chart “Air to sea”.",
+          "action": "place",
+          "target": "dissolve-card",
+          "to": "air-sea",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What happens where air touches water?",
+          "feedback": "The carbon has to leave the air and end in the water.",
+          "find": true
+        },
+        {
+          "id": "put-shell",
+          "instruction": "What moves carbon from sea to rock? Put a card on the chart “Sea to rock”.",
+          "action": "place",
+          "target": "shell-card",
+          "to": "sea-rock",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What ends as limestone?",
+          "feedback": "The carbon has to leave the sea and end as stone.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "ten-years",
+      "title": "Ten years",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "ten-rock",
+          "instruction": "After ten years: Set bar 1 to the rock.",
+          "action": "set",
+          "target": "run-one",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 400
+          },
+          "hint": "500, minus 11 a year, plus 1 a year.",
+          "feedback": "Each year, 11 leave the rock, and 1 arrives. So it loses 10 a year."
+        },
+        {
+          "id": "ten-air",
+          "instruction": "After ten years: Set bar 2 to the air.",
+          "action": "set",
+          "target": "run-one",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 160
+          },
+          "hint": "100, plus 11 a year, minus 2 and 3 a year.",
+          "feedback": "Each year, 11 arrive in the air, and 5 leave. So it gains 6 a year."
+        },
+        {
+          "id": "ten-land",
+          "instruction": "After ten years: Set bar 3 to the land.",
+          "action": "set",
+          "target": "run-one",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 220
+          },
+          "hint": "200, plus 2 a year.",
+          "feedback": "The land gains 2 a year."
+        },
+        {
+          "id": "ten-sea",
+          "instruction": "After ten years: Set bar 4 to the sea.",
+          "action": "set",
+          "target": "run-one",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 320
+          },
+          "hint": "300, plus 3 a year, minus 1 a year.",
+          "feedback": "Each year, 3 arrive in the sea, and 1 leaves. So it gains 2 a year."
+        }
+      ]
+    },
+    {
+      "id": "less",
+      "title": "Burn less",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "less-rock",
+          "instruction": "With less burning: Set bar 1 to the rock.",
+          "action": "set",
+          "target": "run-two",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 460
+          },
+          "hint": "500, minus 5 a year, plus 1 a year.",
+          "feedback": "Each year, 5 leave the rock, and 1 arrives. So it loses 4 a year."
+        },
+        {
+          "id": "less-air",
+          "instruction": "With less burning: Set bar 2 to the air.",
+          "action": "set",
+          "target": "run-two",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 100
+          },
+          "hint": "100, plus 5 a year, minus 2 and 3 a year.",
+          "feedback": "5 arrive, and 2 + 3 leave."
+        },
+        {
+          "id": "less-land",
+          "instruction": "With less burning: Set bar 3 to the land.",
+          "action": "set",
+          "target": "run-two",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 220
+          },
+          "hint": "Has the arrow to the land changed?",
+          "feedback": "The land still gains 2 a year."
+        },
+        {
+          "id": "less-sea",
+          "instruction": "With less burning: Set bar 4 to the sea.",
+          "action": "set",
+          "target": "run-two",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 320
+          },
+          "hint": "Have the arrows of the sea changed?",
+          "feedback": "The sea still gains 2 a year."
+        }
+      ]
+    },
+    {
+      "id": "see",
+      "title": "What do you see?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-result",
+          "instruction": "Which card fits your second run? Put it on the chart “My result”.",
+          "action": "place",
+          "target": "still-card",
+          "to": "my-result",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare each bar with the start: 500, 100, 200, 300.",
+          "feedback": "Compare with the start: air 100, land 200, sea 300.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["carbon-cycle"]
+}

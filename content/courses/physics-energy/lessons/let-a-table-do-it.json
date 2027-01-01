@@ -1,0 +1,272 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "let-a-table-do-it",
+  "title": "Let a table do it",
+  "summary": "You make a table that works out step by step how the energy in a battery changes.",
+  "skills": ["science.energy.energy-conversion"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-forever",
+        "type": "choice",
+        "skills": ["science.energy.energy-conversion"],
+        "prompt": "A battery is charged with 100 units of energy, and 85 units come out later. Where are the other 15?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They are lost for good, since a battery uses up a part of all energy.",
+            "feedback": "Energy is never used up. Where can it go?"
+          },
+          {
+            "id": "b",
+            "text": "They have turned into heat in the battery and the wires."
+          },
+          {
+            "id": "c",
+            "text": "They are still in the battery and come out next time.",
+            "feedback": "A battery gets warm. Some energy leaves it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you feel when a phone charges fast?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The energy is still there, but as heat that nobody can use any more.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Does the light last until morning?",
+      "body": "A bus stop has a solar panel, a battery and a lamp. Nobody wants to stand there all night to see when the lamp goes out. But if you know what flows in and out in each hour, you can **work it out**: hour by hour, in a table. This is what a computer does in a simulation."
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "One rule, again and again",
+      "body": "Draw a line around the battery. That is your **system**. In each step:\n\n**energy afterwards = energy before + energy in − energy out**\n\nIf you know what flows in and what flows out, only one number is unknown. A spreadsheet repeats this line as often as you like. In a spreadsheet, the cell for hour 2 says: take the cell above, add the cell for “in”, and take away the cell for “out”."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Three hours in the evening",
+      "problem": "At 5 p.m., the battery holds 40 Wh. The panel still gives 10 Wh in the first hour, 4 in the second, and 0 in the third. The lamp takes 12 Wh each hour. Work out the energy after each hour.",
+      "work": [
+        "After hour 1: 40 + 10 − 12 = 38.",
+        "After hour 2: 38 + 4 − 12 = 30.",
+        "After hour 3: 30 + 0 − 12 = 18.",
+        "From now on, 12 leave each hour, and nothing comes in: 18 → 6 → empty."
+      ],
+      "answer": "The lamp goes out in the fifth hour, soon after 9 p.m. The table shows it before anyone builds the bus stop."
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "Work out the table",
+      "item": {
+        "id": "battery-three",
+        "type": "numeric",
+        "skills": ["science.energy.energy-conversion"],
+        "prompt": "A battery holds 60 Wh. In the next three hours, 5, 20 and 30 Wh come in, and 15 Wh go out in **each** hour. How many watt-hours does it hold after three hours?",
+        "answer": 70,
+        "mistakes": [
+          {
+            "answer": 100,
+            "feedback": "15 go out in each of the three hours."
+          },
+          {
+            "answer": 115,
+            "feedback": "Take away what goes out."
+          },
+          {
+            "answer": 10,
+            "feedback": "You left out what comes in."
+          }
+        ],
+        "hints": [
+          {
+            "text": "60 + 5 − 15 = 50 after the first hour.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60 → 50 → 55 → 70. Or all at once: 60 + 55 − 45 = 70.",
+        "difficulty": 2.3,
+        "unit": "Wh"
+      },
+      "others": [
+        {
+          "id": "battery-one",
+          "type": "numeric",
+          "skills": ["science.energy.energy-conversion"],
+          "prompt": "A battery holds 25 Wh. In one hour, 8 Wh come in, and 11 Wh go out. How many watt-hours are in it then?",
+          "answer": 22,
+          "mistakes": [
+            {
+              "answer": 44,
+              "feedback": "11 go out."
+            },
+            {
+              "answer": 28,
+              "feedback": "8 come in, and 11 go out."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Before + in − out.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "25 + 8 − 11 = 22.",
+          "difficulty": 1.8,
+          "unit": "Wh"
+        },
+        {
+          "id": "battery-full",
+          "type": "numeric",
+          "skills": ["science.energy.energy-conversion"],
+          "prompt": "A battery can hold at most 80 Wh and holds 70 now. In each of the next two hours, 25 Wh come in and 10 go out. How many watt-hours go to waste, because the battery is full?",
+          "answer": 20,
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "That is what is left over in two hours. Some of it still fits."
+            },
+            {
+              "answer": 10,
+              "feedback": "That is what still fits."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Hour 1: 70 + 25 − 10 = 85, but only 80 fit.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Hour 1: 85, so 5 are wasted. Hour 2: 80 + 25 − 10 = 95, so 15 are wasted. Together 20.",
+          "difficulty": 2.8,
+          "unit": "Wh"
+        }
+      ]
+    },
+    {
+      "id": "try-loss",
+      "type": "check",
+      "title": "Find the hidden flow",
+      "item": {
+        "id": "hidden-loss",
+        "type": "numeric",
+        "skills": ["science.energy.energy-conversion"],
+        "prompt": "By the table, a battery should hold 50 Wh in the morning. It held 70 Wh in the evening, the lamp took 20 Wh, and nothing came in. The meter shows only 46 Wh. How many watt-hours went somewhere else?",
+        "answer": 4,
+        "mistakes": [
+          {
+            "answer": 24,
+            "feedback": "20 of these went to the lamp."
+          },
+          {
+            "answer": 46,
+            "feedback": "That is what is left."
+          }
+        ],
+        "hints": [
+          {
+            "text": "70 − 20 − ? = 46.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "70 − 20 = 50, and 50 − 46 = 4. The energy is not gone: battery and wires turned it into heat. So the table needs one more column, “heat”.",
+        "difficulty": 2.4,
+        "unit": "Wh"
+      }
+    },
+    {
+      "id": "try-change",
+      "type": "check",
+      "title": "Change the model",
+      "item": {
+        "id": "better-lamp",
+        "type": "numeric",
+        "skills": ["science.energy.energy-conversion"],
+        "prompt": "Use the evening from the worked example again: 40 Wh at 5 p.m., and 10, 4, 0, 0, … Wh come in. A new lamp takes only **6 Wh** each hour. How many hours does it burn in all, until the battery is empty?",
+        "answer": 9,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "That is about the time of the old lamp."
+          },
+          {
+            "answer": 6,
+            "feedback": "The first two hours bring some energy, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "After hour 3: 40 + 14 − 18 = 36. Then 6 leave each hour.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After three hours, 36 Wh are left. 36 ÷ 6 = 6 more hours. Together 9: until 2 a.m. One number was changed, and the same rule worked out the rest.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-limit",
+      "type": "check",
+      "title": "What does it leave out?",
+      "item": {
+        "id": "table-limit",
+        "type": "choice",
+        "skills": ["science.energy.energy-conversion"],
+        "prompt": "The table says: the lamp burns until 2 a.m. In January, it goes out at 11 p.m. What do you do with the model?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trust the table, since the rule about energy is always true.",
+            "feedback": "The rule is true. But are all flows in the table?"
+          },
+          {
+            "id": "b",
+            "text": "Give up the table, since it was wrong once, and nobody can trust such a model again.",
+            "feedback": "Only an input or a flow was wrong. Which one?"
+          },
+          {
+            "id": "c",
+            "text": "Measure in January what comes in and what gets lost, put these numbers in, and run it again."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is the rule wrong, or a number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In winter, the panel gives less, and a cold battery gives back less. The rule stays, and the inputs change.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Make a table for something at home: a phone, a hot water tank, or a room with a heater. Draw the line around your system. Name one flow in and two flows out. Work out three steps with numbers that you estimate.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which flow out is easy to forget?", "What would you measure to check your table?"],
+      "answer": "One example, a phone: “It holds 12 Wh at noon. It gets nothing. The screen takes 1.5 Wh an hour, and the rest of the phone 0.5. After 1 hour: 10. After 2: 8. After 3: 6. The battery sign should show 50 percent then.” If it shows 40 percent, one flow is larger than you thought, or you have forgotten one, such as heat."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now a computer works out the table for you. Use it to heat a house with half as much energy."
+    }
+  ]
+}
