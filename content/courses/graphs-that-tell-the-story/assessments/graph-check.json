@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "graph-check",
-  "minutes": 32,
+  "minutes": 34,
   "title": "Show what you can do",
-  "summary": "Twenty questions and two tasks about picture graphs, bar graphs, how many more, and line plots.",
+  "summary": "Twenty questions and three tasks about picture graphs, bar graphs, how many more, and line plots.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -204,22 +204,25 @@
       "explanation": "35 is 3 counters and a half. 20 is 2 counters. 15 is 1 counter and a half.",
       "difficulty": -1,
       "points": 1,
-      "goal": "A class counted fruit: 35 plums, 20 pears and 15 figs. Make a picture graph. One round counter stands for **10 pieces of fruit**, and a card “Half” stands for **5**. Lay the counters and halves in the rows “Plums”, “Pears” and “Figs”.",
+      "goal": "A class counted fruit: 35 plums, 20 pears and 15 figs. Make a picture graph. One round counter stands for **10 pieces of fruit**, and a card “Half” stands for **5**. Lay the counters and halves in the rows “Plums”, “Pears” and “Figs”. One card “Half” is left over, and so are two counters.",
       "materials": [
         {
           "id": "t-plums",
           "name": "Row “Plums”",
-          "equipment": "tray"
+          "equipment": "tray",
+          "only": true
         },
         {
           "id": "t-pears",
           "name": "Row “Pears”",
-          "equipment": "tray"
+          "equipment": "tray",
+          "only": true
         },
         {
           "id": "t-figs",
           "name": "Row “Figs”",
-          "equipment": "tray"
+          "equipment": "tray",
+          "only": true
         },
         {
           "id": "t-counter",
@@ -409,6 +412,86 @@
       ],
       "explanation": "10 lines reach 50, so 45 fits, and the bars are easy to tell apart.",
       "difficulty": -0.8
+    },
+    {
+      "id": "check-make-bar-graph",
+      "type": "task",
+      "skills": ["math.data.scaled-bar-graphs"],
+      "prompt": "Make a bar graph, with no hints.",
+      "explanation": "60 ends on a line. 35, 15 and 45 end halfway between two lines.",
+      "difficulty": -0.7,
+      "points": 1,
+      "goal": "A school lent out books: 35 on Monday, 60 on Tuesday, 15 on Wednesday and 45 on Thursday. Make the bar graph on the chart “Books.” The lines jump by **10**. Bar 1 is Monday, bar 2 is Tuesday, bar 3 is Wednesday, and bar 4 is Thursday.",
+      "materials": [
+        {
+          "id": "t-books",
+          "name": "Chart “Books”",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 4,
+            "most": 70,
+            "step": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-bars",
+          "title": "Set the bars",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-bar-1",
+              "instruction": "Set the bar for Monday.",
+              "action": "set",
+              "target": "t-books",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 35
+              },
+              "feedback": "35 is halfway between 30 and 40."
+            },
+            {
+              "id": "t-bar-2",
+              "instruction": "Set the bar for Tuesday.",
+              "action": "set",
+              "target": "t-books",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 60
+              },
+              "feedback": "60 is on the line for 60."
+            },
+            {
+              "id": "t-bar-3",
+              "instruction": "Set the bar for Wednesday.",
+              "action": "set",
+              "target": "t-books",
+              "check": {
+                "type": "equals",
+                "property": "bar-3",
+                "value": 15
+              },
+              "feedback": "15 is halfway between 10 and 20."
+            },
+            {
+              "id": "t-bar-4",
+              "instruction": "Set the bar for Thursday.",
+              "action": "set",
+              "target": "t-books",
+              "check": {
+                "type": "equals",
+                "property": "bar-4",
+                "value": 45
+              },
+              "feedback": "45 is halfway between 40 and 50."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-zero",
@@ -816,17 +899,20 @@
         {
           "id": "t-m0",
           "name": "Mark 3",
-          "equipment": "tray"
+          "equipment": "tray",
+          "only": true
         },
         {
           "id": "t-m1",
           "name": "Mark 3 1/4",
-          "equipment": "tray"
+          "equipment": "tray",
+          "only": true
         },
         {
           "id": "t-m2",
           "name": "Mark 3 1/2",
-          "equipment": "tray"
+          "equipment": "tray",
+          "only": true
         },
         {
           "id": "t-gap",
@@ -837,7 +923,8 @@
         {
           "id": "t-m4",
           "name": "Mark 4",
-          "equipment": "tray"
+          "equipment": "tray",
+          "only": true
         },
         {
           "id": "t-c34",

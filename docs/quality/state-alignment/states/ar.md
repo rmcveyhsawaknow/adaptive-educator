@@ -1,30 +1,30 @@
 # Arkansas
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Arkansas. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Arkansas. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Arkansas Department of Education, Division of Elementary and Secondary Education](https://dese.ade.arkansas.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 221 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 44 + 22 of 77, and 7 with a helper    | 44 + 22 of 77, and 7 with a helper    |
-| Math           | 3-5                | 81 + 15 of 97                         | 81 + 15 of 97                         |
-| Math           | 6-8                | 98 + 15 of 116                        | 98 + 15 of 116                        |
+| Math           | K-2                | 43 + 23 of 77, and 7 with a helper    | 43 + 23 of 77, and 7 with a helper    |
+| Math           | 3-5                | 86 + 10 of 97                         | 86 + 10 of 97                         |
+| Math           | 6-8                | 96 + 17 of 116                        | 96 + 17 of 116                        |
 | Math           | 9-12               | 103 + 70 of 264                       | 103 + 70 of 264                       |
 | Math           | More than one band | 66 + 32 of 101, and 1 with a helper   | 66 + 32 of 101, and 1 with a helper   |
-| English        | K-2                | 88 + 36 of 221, and 31 with a helper  | 88 + 36 of 221, and 31 with a helper  |
-| English        | 3-5                | 114 + 45 of 206, and 30 with a helper | 114 + 45 of 206, and 30 with a helper |
+| English        | K-2                | 91 + 33 of 221, and 31 with a helper  | 91 + 33 of 221, and 31 with a helper  |
+| English        | 3-5                | 119 + 40 of 206, and 30 with a helper | 119 + 40 of 206, and 30 with a helper |
 | English        | 6-8                | 114 + 44 of 279, and 38 with a helper | 114 + 44 of 279, and 38 with a helper |
 | English        | 9-12               | 73 + 114 of 331, and 82 with a helper | 73 + 114 of 331, and 82 with a helper |
-| Science        | K-2                | 22 + 6 of 36, and 7 with a helper     | 22 + 6 of 36, and 7 with a helper     |
+| Science        | K-2                | 24 + 3 of 36, and 8 with a helper     | 24 + 3 of 36, and 8 with a helper     |
 | Science        | 3-5                | 42 + 2 of 45, and 1 with a helper     | 42 + 2 of 45, and 1 with a helper     |
-| Science        | 6-8                | 62 + 5 of 67                          | 62 + 5 of 67                          |
+| Science        | 6-8                | 66 + 1 of 67                          | 66 + 1 of 67                          |
 | Science        | 9-12               | 91 + 137 of 258                       | 91 + 137 of 258                       |
-| Social studies | K-2                | 37 + 52 of 109, and 3 with a helper   | 37 + 52 of 109, and 3 with a helper   |
-| Social studies | 3-5                | 24 + 63 of 104, and 3 with a helper   | 24 + 63 of 104, and 3 with a helper   |
+| Social studies | K-2                | 41 + 48 of 109, and 3 with a helper   | 41 + 48 of 109, and 3 with a helper   |
+| Social studies | 3-5                | 25 + 62 of 104, and 3 with a helper   | 25 + 62 of 104, and 3 with a helper   |
 | Social studies | 6-8                | 5 + 65 of 144                         | 5 + 65 of 144                         |
 | Social studies | 9-12               | 11 + 94 of 298                        | 11 + 94 of 298                        |
 

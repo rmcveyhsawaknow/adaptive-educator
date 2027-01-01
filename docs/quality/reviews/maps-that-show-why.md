@@ -1,7 +1,7 @@
 # Review of Maps that show why
 
 - Verdict: passed
-- Fingerprint: f4925ca9649728d5
+- Fingerprint: 5ca065d10c12a524
 - Reviewed: 2026-12-31
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -18,7 +18,7 @@
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
-- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. The three satellite photos come from NASA and are in the public domain. All other pictures are our own
 
 ## Found and fixed
 
@@ -41,3 +41,4 @@
 - 2026-12-31, [#1549](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1549), rechecked by the Quality team, not the author. Deepened for the state standards: a key, a picture from the side, how a culture changes, and the lab “A key and a side view”, in which every card was put on every wrong place in code. The review asked for another sign than the red cross, which is a protected emblem. The key now has a white cross on green. The review asked for right options that do not stand out by their length, and they are shorter now. The changed lessons, labs and tests were played with the keyboard, in 3D and in flat view on a desktop. Can wait: there is no picture from a satellite, so D2.Geo.2 stays partly open. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1549](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1549), rechecked by the Quality team, not the author. Corrected: the goal of the lab “A town and the world” names the order of the steps. New: the lesson “Map a place that you know”, with a task that a helper checks. The steps and squares of the example were worked out. The task asks to leave out the address and the name. Everything the helper ticks is asked of the learner. The lesson and the lab were played with the keyboard, in 3D and in flat view on a desktop. Can wait: no person has tried the task with a helper. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1549](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1549), rechecked by the Quality team, not the author. Corrected: in the lab “A key and a side view”, the steps for the four stops now say the height. At the levels “guided” and “hinted” the page shows only the step, and not the goal. The lab was played with the keyboard, in 3D and in flat view on a desktop. Nothing else changed. Every changed step, hint and reply was read and compared with the goal and with the value that the lab checks.
+- 2026-12-31, [#1549](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1549), rechecked by the Quality team, not the author. New: a real satellite photo of the Nile in a lesson, a check with three places on it, and a test question about a green patch in the desert. The photos were looked at: letters, texts and descriptions fit. The page of the photo names NASA and says public domain. The changed lesson, the lab and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.

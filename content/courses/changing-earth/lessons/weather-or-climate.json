@@ -5,7 +5,7 @@
   "summary": "Compare what it is usually like in three far-away places.",
   "skills": ["science.earth.climates"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "steps": [
     {
       "id": "hook",
@@ -40,6 +40,13 @@
         "alt": "Bars for a year of rain and snow: Aswan 4 millimeters, Ulaanbaatar 278, Colombo 2,371."
       },
       "body": "Temperature is only half of it. How much rain or snow falls in a year? Aswan gets almost nothing. In Colombo, the rain of one year would be deeper than a tall grown-up.",
+      "sources": ["jma-normals"]
+    },
+    {
+      "id": "two-sources",
+      "type": "text",
+      "title": "Put two sources together",
+      "body": "One source seldom tells you everything. A table may give only the temperature. A graph may give only the rain. So read both, and put them together.\n\nTake Aswan. From the table: 16 °C in January, 35 °C in July. From the bars: 4 mm of rain in a year. Together: *Aswan has mild winters and very hot summers, and it is dry all year.*",
       "sources": ["jma-normals"]
     },
     {
@@ -157,6 +164,47 @@
           "difficulty": -0.8
         }
       ]
+    },
+    {
+      "id": "try-two-sources",
+      "type": "check",
+      "title": "Two sources, one place",
+      "item": {
+        "id": "ulaanbaatar-two",
+        "type": "choice",
+        "skills": ["science.earth.climates"],
+        "prompt": "Put two sources together.\n\n**Source 1** is the table with the temperatures.\n\n**Source 2** is a travel book. It says: “In Ulaanbaatar, only about 278 mm of rain and snow fall in a whole year. Colombo gets more than eight times as much.”\n\nWhat is the climate of Ulaanbaatar like?",
+        "options": [
+          {
+            "id": "a",
+            "text": "very cold winters and a lot of snow and rain",
+            "feedback": "Source 1 fits. What does source 2 say about rain and snow?"
+          },
+          {
+            "id": "b",
+            "text": "very cold winters, and little rain or snow"
+          },
+          {
+            "id": "c",
+            "text": "warm in every month, and little rain or snow",
+            "feedback": "Source 2 fits. What does source 1 say about January?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which source tells you about the cold? Which one tells you about rain and snow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The table gives the temperature: −21 °C in January and 19 °C in July. The book gives the rain and snow: only a little. You need both sources to tell what the climate is like.",
+        "sources": ["jma-normals"],
+        "difficulty": -0.4,
+        "image": {
+          "src": "media/two-months.svg",
+          "alt": "Source 1. A table of the usual temperature. Aswan: 16 in January, 35 in July. Ulaanbaatar: minus 21 and 19. Colombo: 27 and 28."
+        }
+      }
     },
     {
       "id": "try-darwin",
