@@ -1,7 +1,7 @@
 # Review of Words that shaped a nation
 
 - Verdict: passed
-- Fingerprint: 12aa324362e7c019
+- Fingerprint: 4bb5240f6d39e2ee
 - Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ One sentence on the Fourteenth Amendment in `a-chain-of-sentences` was corrected
 - 2026-12-30, [#1416](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1416), rechecked by the Quality team, not the author. In the lab `a-date-in-infamy`, the step `put-plan` now holds both places of the speech, with the same quotes as the goal. The goal is not on the screen at every level, so this was missing. The lab was played again in 3D and in flat view. The longer step was looked at on the panel at the level with hints and “Show me where”, and the lab was also played at the size of a phone.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `a-date-in-infamy`, cards go to scenes such as a megaphone, gears and a newspaper. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. New: checks on words that work together, on words of the law, and on whether support is true and enough, with two more questions in the test. Its summary names the right number of questions. The changed lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.
+- 2026-12-31, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. Corrected: a reply on the words “indictment” and “alleged”. The changed lesson was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.

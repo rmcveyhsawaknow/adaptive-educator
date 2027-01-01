@@ -1,8 +1,8 @@
 # Review of Equations with roots, fractions and powers
 
 - Verdict: passed
-- Fingerprint: 38a6ae34d1f7ff83
-- Reviewed: 2026-12-31
+- Fingerprint: 6ce01dc8fb5c3724
+- Reviewed: 2027-01-01
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -41,3 +41,4 @@
 - 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. New: sketch-with-few-points (lab), sketch-and-prove (test, 11). Taught, practiced by every learner and tested: HSA.SSE.A.1.b, HSA.SSE.B.4, HSA.APR.B.2, B.3, HSF.IF.C.7.c, HSF.IF.C.7.d, HSF.BF.B.4.a, HSN.RN.B.3, HSF.TF.C.8. The review asked for the true path of the curve in the lab: it already falls when it passes point D. This is done. Every new and changed step was read, every number, answer and reply was worked out again, and new sources and pictures were opened. The changed lessons, labs and tests were played in flat view with the keyboard on a desktop, the new ones in 3D, too.
 - 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. Second round for the standards that the evaluation left open. New: the parts of an expression, why a product is irrational, cosine and sine from the tangent, and three questions in the second test. The changed lessons, labs and tests were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. Corrected in the lab with few points. The reply to a look before every point is right now says “Not every point is at its place yet”. The old one said that a point had moved away, which was often not true. The lab was played with the keyboard, in 3D and in flat view on a desktop. Nothing else changed. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2027-01-01, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. Corrected: the second test has parts now, each with a lowest share that a learner needs, so nobody passes with one part all wrong. The goal and a reply of the lab are true now. New: a check and a test question on the angle in radians as a way along the circle. The lesson, the lab and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and the numbers, answers and replies in it were worked out again.

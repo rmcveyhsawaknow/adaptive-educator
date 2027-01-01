@@ -1,8 +1,8 @@
 # Review of Money for life and the economy
 
 - Verdict: passed
-- Fingerprint: cd2d1bbc23109b0c
-- Reviewed: 2026-12-30
+- Fingerprint: ac0629821bf11681
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -35,3 +35,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-28: three industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
 - 2026-12-29: corrections after the state evaluation (#1064, #1065). Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/307#issuecomment-8183027932).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the floor for choices at the margin changed. It is 0.25. No question or text changed, so nothing had to be played.
+- 2026-12-31, [#1551](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1551), rechecked by the Quality team, not the author. New: a lesson on what moves when trade opens or closes, and a test. The numbers of the steel example were added up again. The lesson and the test were played with the keyboard, in 3D and in flat view on a desktop. Can wait: in 7 of 12 new questions the right option is the longest one. Every change was read, and every answer and reply to a wrong answer was checked.

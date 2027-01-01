@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-table-of-voices",
+  "title": "A table of voices",
+  "summary": "You collect a set of sources that covers more than one side, and take from each one what it can give.",
+  "skills": ["social-studies.history.weigh-old-sources"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-fit",
+        "type": "choice",
+        "skills": ["social-studies.history.weigh-old-sources"],
+        "prompt": "You ask: “What did people in the camps fear?” Which kind of source comes closest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a law about the camps, passed in Washington",
+            "feedback": "It tells what lawmakers wanted."
+          },
+          {
+            "id": "b",
+            "text": "a letter that someone wrote while living in one of them"
+          },
+          {
+            "id": "c",
+            "text": "a painting that an artist made a hundred years later",
+            "feedback": "It shows how people imagined it later."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who was there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The question decides which source is close. But is *one* letter enough?",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One good source is not enough",
+      "body": "A letter from a camp can be true from the first word to the last and still tell only one story. Historians set a **table of voices**: they invite people who saw the same thing from different places, also those with whom they disagree."
+    },
+    {
+      "id": "seats",
+      "type": "text",
+      "title": "Who gets a seat?",
+      "body": "Before you search, plan the seats:\n\n1. Someone who *had power* over what happened\n2. Someone who *lived with* it\n3. Someone who *watched* it from outside\n4. Something that nobody wrote to persuade: a *list, a bill, a map, a find in the ground*\n5. A *historian* who has compared many of these\n\nIf a seat stays empty, write down why. An empty seat is a finding, too."
+    },
+    {
+      "id": "take",
+      "type": "text",
+      "title": "Take something from each",
+      "body": "For each source, note three things: *what it says about your question*, *what it can’t know or would hide*, and *which other source it meets*. A source that you only collect, but don’t use, is only decoration."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Whose removal?",
+      "problem": "You ask: “How did the removal of the Cherokee happen, and who wanted it?” Set the table with sources from this hall.",
+      "work": [
+        "Power: Jackson’s message of 1830. *Takes*: the reasons he gave. *Would hide*: what it did to people.",
+        "Lived with it: the letter of Chief John Ross, 1836. *Takes*: the nation had not agreed to the treaty.",
+        "Not written to persuade: the text of the law. *Takes*: what was allowed, and that treaties were planned.",
+        "Historians: the museum and the park service. *Take*: nearly 16,000 people were forced west, and nobody knows how many died.",
+        "Empty: enslaved people who were taken along. Look for them."
+      ],
+      "answer": "Four voices, and one empty seat. Jackson and Ross disagree, and this is good: at the point where they clash, the question gets interesting.",
+      "sources": ["jackson", "ross", "removal-act", "trail", "removal"]
+    },
+    {
+      "id": "try-missing",
+      "type": "check",
+      "title": "Which seat is empty?",
+      "item": {
+        "id": "empty-seat",
+        "type": "choice",
+        "skills": ["social-studies.history.weigh-old-sources"],
+        "prompt": "You ask: “Was the strike in a made-up mill in 1892 violent?” You have the owner’s letter, a report by the police, and a newspaper that belonged to the owner’s brother. What do you add first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a second newspaper that printed the same report the next day",
+            "feedback": "It repeats a voice that you already have."
+          },
+          {
+            "id": "b",
+            "text": "the words of a striker, and a hospital list from that week"
+          },
+          {
+            "id": "c",
+            "text": "a history of all mills in the country, from their beginning until today",
+            "feedback": "It is wide, but says little about this week."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Whom have you not heard yet?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All three stood near the owner. A striker brings another view, and the list was not made to persuade anyone.",
+        "difficulty": 2.2
+      },
+      "others": [
+        {
+          "id": "seat-names",
+          "type": "match",
+          "skills": ["social-studies.history.weigh-old-sources"],
+          "prompt": "Match each source on a flood of 1910 with its seat at the table.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "The mayor’s speech",
+              "right": "had power"
+            },
+            {
+              "id": "b",
+              "left": "A diary from a wet house",
+              "right": "lived with it"
+            },
+            {
+              "id": "c",
+              "left": "A letter by a traveler",
+              "right": "watched it"
+            },
+            {
+              "id": "d",
+              "left": "A bill for 300 blankets",
+              "right": "not made to persuade"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Where did each person stand?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Four seats, four views. Now they can check each other.",
+          "difficulty": 1.7
+        },
+        {
+          "id": "best-set",
+          "type": "multi",
+          "skills": ["social-studies.history.weigh-old-sources"],
+          "prompt": "You ask: “Did a new school law of 1870 help children in a made-up state?” You can only take three sources. Which three cover the widest range? Pick every right answer.",
+          "options": [
+            {
+              "id": "a",
+              "text": "a speech by the man who wrote the law"
+            },
+            {
+              "id": "b",
+              "text": "a second speech by the same man, one week later",
+              "feedback": "It adds little to the first."
+            },
+            {
+              "id": "c",
+              "text": "the memories of a girl who had to work and could not go"
+            },
+            {
+              "id": "d",
+              "text": "lists of how many children came to school in ten counties"
+            },
+            {
+              "id": "e",
+              "text": "a poem in praise of schools, without a date or a name",
+              "feedback": "You can’t tell whose voice it is."
+            }
+          ],
+          "answers": ["a", "c", "d"],
+          "hints": [
+            {
+              "text": "Power, life, and numbers.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three seats: the maker, a child who was left out, and a list that nobody made to persuade. The three can now contradict each other.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "try-take",
+      "type": "check",
+      "title": "Take what it can give",
+      "item": {
+        "id": "take-from",
+        "type": "match",
+        "skills": ["social-studies.history.weigh-old-sources"],
+        "prompt": "Your question: “How did cotton change the South?” Match each source with what you can take from it.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "A record of the sale of people",
+            "right": "who was moved"
+          },
+          {
+            "id": "b",
+            "left": "Northup’s book",
+            "right": "how the days felt"
+          },
+          {
+            "id": "c",
+            "left": "An owner’s letter",
+            "right": "what owners wanted"
+          },
+          {
+            "id": "d",
+            "left": "A count every ten years",
+            "right": "how fast it grew"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What did each one see?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No source gives all four. Side by side, they tell a story that none of them tells alone.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-clash",
+      "type": "check",
+      "title": "When voices clash",
+      "item": {
+        "id": "voices-clash",
+        "type": "choice",
+        "skills": ["social-studies.history.weigh-old-sources"],
+        "prompt": "On your table, an owner writes “They sing at work, so they are happy.” Frederick, who had been enslaved there (a made-up person), writes: “We sang when we were most unhappy.” What do you do with the two?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Drop both, because sources that contradict each other are useless.",
+            "feedback": "The clash itself tells you something."
+          },
+          {
+            "id": "b",
+            "text": "Take the middle: they were partly happy and partly unhappy, since the truth always lies between two people who disagree.",
+            "feedback": "The truth does not have to lie in the middle."
+          },
+          {
+            "id": "c",
+            "text": "Keep both. The owner shows what he *wanted* to see, and Frederick knows what the songs meant."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who could know what the songs meant?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both are evidence, but for different things. A set with a range of views lets you see that.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Choose a question from this hall. Plan five seats, name a source for each one if you can, and say which seat stays empty.\n\nThink first. Then open the answer and compare.",
+      "work": [
+        "Is there anyone who would disagree with you?",
+        "Is there something that nobody wrote to persuade?"
+      ],
+      "answer": "One answer, on “Who ended slavery?”: “Power: the Proclamation. Lived with it: Hannah Johnson’s letter. Not made to persuade: the lists of soldiers and their pay. Historian: the National Park Service on Fort Monroe. Empty: a letter by someone who fled and could not write. Perhaps someone wrote down their words later.”",
+      "sources": ["proclamation", "johnson", "soldiers", "fortress"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now to the lab. You build a question, set its table, and draw how the causes pushed each other."
+    }
+  ],
+  "place": {
+    "variant": "we-the-people",
+    "bay": "cotton"
+  }
+}

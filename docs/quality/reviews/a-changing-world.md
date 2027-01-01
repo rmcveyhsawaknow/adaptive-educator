@@ -1,8 +1,8 @@
 # Review of A changing world
 
 - Verdict: passed
-- Fingerprint: a51de4c6fa71ded0
-- Reviewed: 2026-12-30
+- Fingerprint: 69983aac5f4c521b
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -36,3 +36,4 @@
 
 - 2026-12-29: corrections after the state evaluation. Every change was read again and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/305#issuecomment-8183681740).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The model case says what the low average age at death shows and what it does not. That is right: most of it comes from babies and small children. The floor for turning points is 0.2. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
+- 2026-12-31, [#1551](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1551), rechecked by the Quality team, not the author. New: a lesson on giving each historian a job, a test, and a helper lesson where learners write their own case. Everything the helper ticks is asked of the learner and taught before. The lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. Can wait: no person has tried the helper task yet. Every change was read, and every answer and reply to a wrong answer was checked.

@@ -1,8 +1,8 @@
 # Review of Read a region: maps, people, places
 
 - Verdict: passed
-- Fingerprint: aa47ae102e21304a
-- Reviewed: 2026-12-30
+- Fingerprint: ab3e6978f8dc8c61
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -22,10 +22,10 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
+| Place                                              | What was wrong                                      | Level     | Fixed in                                                                |
+| -------------------------------------------------- | --------------------------------------------------- | --------- | ----------------------------------------------------------------------- |
 | Lesson `the-grass-the-plow-the-wind`, step `chain` | No cited page said that farmers plowed up the grass | Fix first | [#1368](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1368) |
-| Lesson `lines-on-the-land`, step `grid` | The cited page did not explain the round fields | Can wait | [#1368](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1368) |
+| Lesson `lines-on-the-land`, step `grid`            | The cited page did not explain the round fields     | Can wait  | [#1368](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1368) |
 
 The first verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1102#issuecomment-8202039429), the last one [here](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1102#issuecomment-8214523697).
 
@@ -36,3 +36,4 @@ The state evaluation ([#1371](https://github.com/rmcveyhsawaknow/adaptive-educat
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No geography teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+- 2026-12-31, [#1551](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1551), rechecked by the Quality team, not the author. New: lessons on culture and money in the land, on gains and costs, and on four scales, the lab “Make the map”, and a test with a map task. The facts about the marshes of Iraq and the strip farms in Poland were compared with three pages of NASA, and they match. In the lab, the ways of all homes were counted again. The lessons, the lab and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.

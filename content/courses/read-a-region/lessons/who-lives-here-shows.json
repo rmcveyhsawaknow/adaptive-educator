@@ -1,0 +1,275 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-lives-here-shows",
+  "title": "Who lives here shows",
+  "summary": "You read culture and money in the shape of the land, and tell them apart from nature.",
+  "skills": ["geography.maps.explain-region"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-same-rain",
+        "type": "choice",
+        "skills": ["geography.maps.explain-region"],
+        "prompt": "On both banks of a river, rain, soil and heat are the same. But one bank is forest, and the other one is fields. What can *not* explain the difference?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the laws on each side of the river, such as who may own land",
+            "feedback": "They can differ, so they can explain it."
+          },
+          {
+            "id": "b",
+            "text": "the climate, because it is the same on both banks"
+          },
+          {
+            "id": "c",
+            "text": "the prices that farmers get on each side",
+            "feedback": "They can differ, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for what is the same on both sides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What is the same on both sides can’t explain a difference. So look at politics, money and culture.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same rain, other fields",
+      "body": "Seen from space, some farmland looks like a barcode: hundreds of strips, some only a few tens of meters wide. Elsewhere, it is a chessboard. The plants are often the same. What is different?"
+    },
+    {
+      "id": "strips",
+      "type": "image",
+      "title": "Two ways to share land",
+      "image": {
+        "src": "media/strips.svg",
+        "alt": "Drawing A: long narrow fields on both sides of a road with houses close together. Drawing B: four large square fields with two houses far apart."
+      },
+      "body": "**A** is like farmland near Sułoszowa in southern Poland. Each family got a piece of land that touched the road and the stream. Later, parents divided it among their children, again and again. So the strips became narrower. Where French settlers came to North America, there are “long lots” as well.\n\n**B** is like the Great Plains. The government had the land measured in squares *before* most settlers came.",
+      "sources": ["strip-farms", "plains-grid"]
+    },
+    {
+      "id": "culture",
+      "type": "text",
+      "title": "Culture on the ground",
+      "body": "**Culture** is how a group lives and what it passes on: language, religion, food, and also *who inherits*. You can see it from above:\n\n- in the **shape** of fields and villages\n- in **buildings**: churches, mosques, temples\n- in what is **missing**: no pigs, or no vines\n\nIn A, neighbors live side by side. In B, the next house is far away. So the way in which land is shared also changes how people meet."
+    },
+    {
+      "id": "three-links",
+      "type": "text",
+      "title": "Three links to test",
+      "body": "You know the first two. Now all three are together:\n\n- **Politics:** Which law or border is here?\n- **Money:** What is worth doing at this place, and what does it cost to bring it to buyers?\n- **Culture:** Who lives here, and what have they brought with them?\n\nOne picture often has more than one. A photo from the ground, old maps and the words of the people tell you which."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Greenhouses at the airport",
+      "problem": "Pictures from space show hundreds of greenhouses near a made-up airport. The climate is dry, and 300 kilometers away, with more rain, there are none. Explain it with the three links.",
+      "work": [
+        "Nature: more rain would help elsewhere. So nature speaks *against* this place.",
+        "Money: cut flowers must reach the buyers in two days. Here, the airport is near.",
+        "Politics: the state asks for no tax on goods that leave by plane.",
+        "Culture: does the picture show who works there, or why people buy flowers? No. For this, ask people."
+      ],
+      "answer": "The airport explains the place, and the tax rule helps. It is a link between *location* and *money*: the time to the buyers counts more than the rain."
+    },
+    {
+      "id": "try-culture",
+      "type": "check",
+      "title": "What do the strips tell?",
+      "item": {
+        "id": "strips-tell",
+        "type": "choice",
+        "skills": ["geography.maps.explain-region"],
+        "prompt": "A photo from a plane shows a valley: on the west side long, thin strips that begin at the houses, on the east side large squares. Soil and rain are the same. An old map says that two groups settled here in different centuries. Which explanation fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The strips lie where the ground is wetter, so they had to be narrow, while the squares lie where it is dry enough to plow in any direction one likes.",
+            "feedback": "Soil and rain are the same."
+          },
+          {
+            "id": "b",
+            "text": "The west was settled by a group that shared land by its access to the road and divided it among children, and the east was measured first."
+          },
+          {
+            "id": "c",
+            "text": "The farmers of the west are poorer, and so they can only afford thin fields.",
+            "feedback": "Nothing here tells what they earn."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the old map add to the photo?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The photo shows the pattern. The old map gives the cause: two groups with different customs for sharing land.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "which-link",
+          "type": "match",
+          "skills": ["geography.maps.explain-region"],
+          "prompt": "Match each trace with its link.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "A mosque and halal shops on one street",
+              "right": "culture"
+            },
+            {
+              "id": "b",
+              "left": "A border fence between two fields",
+              "right": "politics"
+            },
+            {
+              "id": "c",
+              "left": "Packing halls beside the highway",
+              "right": "money"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Who lives here? Which law? What pays?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three traces, three links. Often one place has all of them.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "two-links",
+          "type": "choice",
+          "skills": ["geography.maps.explain-region"],
+          "prompt": "In a dry land, vines grow on one side of a border only. On the other side, the soil is the same. The religion of most people there forbids wine, and the state sells no permits for it. Which answer is best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is culture alone, because religion is the deepest cause of what people do.",
+              "feedback": "The permits are a fact, too."
+            },
+            {
+              "id": "b",
+              "text": "It is politics alone, because only a law can stop a farmer.",
+              "feedback": "Where does this law come from?"
+            },
+            {
+              "id": "c",
+              "text": "Culture and politics work together here: the belief of most people stands behind the law, and the law binds everyone."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Do the two causes exclude each other?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Links often hold hands. A strong explanation says how one works through the other.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "try-money",
+      "type": "check",
+      "title": "Follow the money",
+      "item": {
+        "id": "money-place",
+        "type": "choice",
+        "skills": ["geography.maps.explain-region"],
+        "prompt": "Night pictures show new light at a crossing of two highways, far from every town. Photos show long halls with trucks. Land costs little there, and three cities can be reached in two hours. What explains the place?",
+        "options": [
+          {
+            "id": "a",
+            "text": "People there have a custom of building long halls.",
+            "feedback": "Nothing points to an old custom."
+          },
+          {
+            "id": "b",
+            "text": "A company saves time and money, since it reaches the buyers of three cities from one cheap place."
+          },
+          {
+            "id": "c",
+            "text": "A law has moved the people of the three cities to the crossing, and the halls are their new homes until houses are built.",
+            "feedback": "The pictures show trucks and halls, no homes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is near, and what is cheap?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Location turns into money: near the roads, not near the people. That is why such halls stand in the middle of nowhere.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-photo",
+      "type": "check",
+      "title": "What can this picture not say?",
+      "item": {
+        "id": "photo-limit",
+        "type": "choice",
+        "skills": ["geography.maps.explain-region"],
+        "prompt": "A satellite picture shows that a village has twice as many houses as ten years ago. Someone says: “The people there became rich.” What do you need to test this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a sharper picture from space, on which every roof can be counted",
+            "feedback": "More roofs still don’t say why."
+          },
+          {
+            "id": "b",
+            "text": "the same picture again, taken in another month",
+            "feedback": "The number of houses stays the same."
+          },
+          {
+            "id": "c",
+            "text": "figures on incomes, and people who tell why they came or built"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Perhaps families fled there from a war. Could you see this from above?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A picture from above shows *what* and *where*. For *why*, you need numbers and voices from the ground.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Think of a street or a field that you know. Which trace of culture, money or politics does it show? What would a stranger get wrong if they saw only a photo?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Look at shapes, signs, shops, fences.", "Say which link it is, and how you know."],
+      "answer": "One answer: “On our street, three shops have signs in Vietnamese. That is culture. They are here, because the rents were low when the families came, and that is money. A stranger might think that only Vietnamese families live here. But most people on our street speak Spanish at home.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You can read a map now. In the next lab, you make one."
+    }
+  ]
+}

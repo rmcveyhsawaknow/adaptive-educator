@@ -1,0 +1,187 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "write-your-case",
+  "title": "Write your case",
+  "summary": "You write an argument with several historians in it, and someone you know tests it.",
+  "skills": [
+    "social-studies.history.historical-argument",
+    "social-studies.history.historical-interpretations"
+  ],
+  "modalities": ["read", "interact"],
+  "minutes": 50,
+  "steps": [
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Choose a question",
+      "body": "Take one of these, or one of your own:\n\n- Why did factories begin in Britain?\n- Was the change after 1868 good for the people of Japan?\n- Could the war of 1914 have been stopped in July?\n\nYou need at least **two historians or sources that do not say the same**, and one fact with a number or a date."
+    },
+    {
+      "id": "sample",
+      "type": "example",
+      "title": "A plan before you write",
+      "problem": "Question: “Was the change after 1868 good for the people of Japan?”",
+      "work": [
+        "*Claim*: It made Japan strong quickly, but farmers paid for it.",
+        "*Support*: the farmers’ heavy taxes, from the lesson “Japan chooses”.",
+        "*Object*: a historian could say that children now went to school.",
+        "*Answer*: their parents still paid at once, and the gain came a generation later.",
+        "*Limit*: it says little about women in the silk mills."
+      ],
+      "answer": "Five short lines. Now each paragraph has a job, before the first full sentence is written.",
+      "sources": ["whe-meiji", "afe-meiji"]
+    },
+    {
+      "id": "check-plan",
+      "type": "check",
+      "title": "Check a plan",
+      "item": {
+        "id": "plan-gap",
+        "type": "choice",
+        "skills": ["social-studies.history.historical-argument"],
+        "prompt": "A plan says: “Claim: ideas began the factories. Support: Mokyr. Support: Mokyr’s second book. Support: clubs of inventors. End.” What is missing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a longer list of the clubs, with all their members and the years of their meetings",
+            "feedback": "More of the same does not help."
+          },
+          {
+            "id": "b",
+            "text": "a historian who sees it in another way, and an answer to him or her"
+          },
+          {
+            "id": "c",
+            "text": "a picture of one of the clubs, so that readers can imagine it better",
+            "feedback": "Nice, but not needed for the argument."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Has anyone been allowed to disagree?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without an objection, the reader will think of one, and you will not be there to answer it.",
+        "difficulty": 2.2
+      },
+      "others": [
+        {
+          "id": "plan-voice",
+          "type": "choice",
+          "skills": ["social-studies.history.historical-argument"],
+          "prompt": "Which line of a plan is a *claim*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The war of 1914",
+              "feedback": "This is a topic. What do you say about it?"
+            },
+            {
+              "id": "b",
+              "text": "The war could have been stopped as late as July 28."
+            },
+            {
+              "id": "c",
+              "text": "When did the war begin, and who took part in it from the first day on?",
+              "feedback": "This is a question."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which line could someone disagree with?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A claim is a sentence that someone could deny.",
+          "difficulty": 1.7
+        },
+        {
+          "id": "plan-limit",
+          "type": "choice",
+          "skills": ["social-studies.history.historical-argument"],
+          "prompt": "A plan ends: “Limit: my sources are all from London.” What does the writer have to do with this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "keep silent about it, since a reader could then trust the case less than before",
+              "feedback": "A reader who finds out alone will trust it even less."
+            },
+            {
+              "id": "b",
+              "text": "make the claim smaller, such as “in London”, or look for a source from another place"
+            },
+            {
+              "id": "c",
+              "text": "write the same sentence at the end of each paragraph",
+              "feedback": "Once is enough, but the claim has to follow it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What can sources from London show?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A limit is not an excuse. It changes how far the claim may go.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "write-case",
+      "title": "Write it, and have it tested",
+      "type": "helper",
+      "skills": [
+        "social-studies.history.historical-argument",
+        "social-studies.history.historical-interpretations"
+      ],
+      "difficulty": 2.6,
+      "body": "1. Write your plan in five lines.\n2. Write the case, about one page. Each historian gets a job.\n3. Let it rest. Read it aloud, and take out each name that has no job.\n4. Give it to your helper. The helper asks: “What do *you* say? Who would disagree? What do you answer?”\n5. Mend what the helper did not find, and show it again.",
+      "minutes": 46,
+      "things": ["paper and a pencil, or a screen to write on", "your notes from this course"],
+      "lookFor": [
+        {
+          "id": "claim-seen",
+          "text": "You wrote your own answer to the question in one sentence, with a limit such as a time, a place or a group.",
+          "must": true,
+          "back": "choose"
+        },
+        {
+          "id": "two-views",
+          "text": "You named two or more historians or sources that do not say the same, and said what evidence each one has.",
+          "must": true,
+          "back": "choose"
+        },
+        {
+          "id": "jobs",
+          "text": "Each of them did a job: support, add, object or limit.",
+          "back": "sample"
+        },
+        {
+          "id": "objection",
+          "text": "You gave the strongest objection fairly, so that the person who made it would nod.",
+          "must": true,
+          "back": "check-plan"
+        },
+        {
+          "id": "answered",
+          "text": "You answered it: you gave way on one point and held another one, or changed your claim.",
+          "back": "sample"
+        },
+        {
+          "id": "mended",
+          "text": "You changed at least one place after the helper’s questions.",
+          "back": "check-plan"
+        }
+      ]
+    }
+  ],
+  "place": {
+    "variant": "a-changing-world",
+    "bay": "workroom"
+  }
+}

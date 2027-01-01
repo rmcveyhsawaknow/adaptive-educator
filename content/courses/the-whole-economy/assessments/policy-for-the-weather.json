@@ -1,0 +1,252 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "policy-for-the-weather",
+  "minutes": 18,
+  "title": "A policy for the weather",
+  "summary": "Nine questions: read the state of an economy from its numbers, choose a policy for it, and judge what the choice costs.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "w-real-nominal",
+      "type": "choice",
+      "skills": ["social-studies.economics.measure-economy"],
+      "prompt": "In Westmoor, GDP in dollars grew by 9% last year. Prices rose by 7%, and the population by 3%. (The numbers are made up.) How is the country doing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "very well, since 9% is a high rate of growth for any country in any year",
+          "feedback": "Most of it is only higher prices."
+        },
+        {
+          "id": "b",
+          "text": "worse for each person: real growth of about 2% is shared by 3% more people"
+        },
+        {
+          "id": "c",
+          "text": "exactly as before, since prices and people cancel out all growth",
+          "feedback": "7 + 3 is more than 9."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Real growth: about 9 − 7 = 2%. The population grew faster, so there is a little less for each person.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "w-judge-country",
+      "type": "choice",
+      "skills": ["social-studies.economics.measure-economy"],
+      "prompt": "Two countries. (The numbers are made up.) **Arla**: real growth 1%, inflation 2%, unemployment 4%. **Borg**: real growth 5%, inflation 14%, unemployment 3%. Which judgment fits the numbers best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Borg is better off in every way, because it grows five times as fast and has fewer people without a job than Arla has.",
+          "feedback": "And what about its prices?"
+        },
+        {
+          "id": "b",
+          "text": "Arla is in a recession, because it grows by 1% only.",
+          "feedback": "It grows slowly, but it grows."
+        },
+        {
+          "id": "c",
+          "text": "Arla grows slowly but steadily. Borg grows fast, but its prices run away, so it may have to brake hard."
+        }
+      ],
+      "answer": "c",
+      "explanation": "You read several numbers together: growth, prices and jobs. Borg’s numbers show a boom that runs hot.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "w-weather",
+      "type": "match",
+      "skills": ["social-studies.economics.measure-economy"],
+      "prompt": "Match each made-up country with its weather.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Growth −4%, inflation 4% to 1%",
+          "right": "slump in demand"
+        },
+        {
+          "id": "b",
+          "left": "Growth 7%, inflation 3% to 9%",
+          "right": "boom runs hot"
+        },
+        {
+          "id": "c",
+          "left": "Growth −2%, inflation 2% to 11%",
+          "right": "supply shock"
+        }
+      ],
+      "explanation": "Look at both: does output rise or fall, and do prices speed up or slow down?",
+      "difficulty": 2.4
+    },
+    {
+      "id": "w-boom",
+      "type": "choice",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "Growth is 6%, unemployment 3%, and inflation has climbed from 2% to 7%. (The numbers are made up.) The central bank’s rate is 3%. Which policy fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the rate above 7%, and put off some public building."
+        },
+        {
+          "id": "b",
+          "text": "Raise the rate to 5%, so that loans are dearer than inflation for the first time.",
+          "feedback": "5% is still below 7%. In real terms, loans would still cost less than nothing."
+        },
+        {
+          "id": "c",
+          "text": "Cut the sales tax, so that all goods in the shops get cheaper at once.",
+          "feedback": "Then people buy more, and demand is too strong already."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Demand has to slow down. The rate must be above inflation, and less public spending helps in the same direction.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "w-boom-cost",
+      "type": "choice",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "A government brakes a boom with a higher rate and less spending. Which cost should it name honestly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "none, since lower prices are good for everyone in the country",
+          "feedback": "Who builds houses? Who needs a loan?"
+        },
+        {
+          "id": "b",
+          "text": "a higher inflation in the next year",
+          "feedback": "Braking brings it down."
+        },
+        {
+          "id": "c",
+          "text": "some people will lose work, first in building and in other trades that live on loans"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Braking works *through* less spending. So someone sells less. A fair plan says who, and helps.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "w-shock",
+      "type": "choice",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "A drought halves the harvest. Output falls, unemployment rises to 7%, and inflation to 9%. (The numbers are made up.) A minister says: “We send every family \\$800. Then they can buy again, and all is well.” What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Right. In every downturn, more spending brings back what was lost.”",
+          "feedback": "This holds for a slump in demand."
+        },
+        {
+          "id": "b",
+          "text": "“There is less food. With more money, all bid for the same food, and prices rise further. Import food, and help the poorest.”"
+        },
+        {
+          "id": "c",
+          "text": "“Wrong. In a drought, a state should take money from all families, since then nobody can buy too much.”",
+          "feedback": "This would cost still more jobs, and it hurts the poorest."
+        }
+      ],
+      "answer": "b",
+      "explanation": "The cause is too few goods. Bringing in goods helps with both problems, and aid for some costs less than aid for all.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "w-shock-tradeoff",
+      "type": "choice",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "In the same drought, the central bank must choose. What happens if it *raises* its rate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prices calm down, and jobs come back at the same time.",
+          "feedback": "Dear loans do not create jobs."
+        },
+        {
+          "id": "b",
+          "text": "Neither prices nor jobs change, since rates work only in a boom.",
+          "feedback": "Rates change spending at any time."
+        },
+        {
+          "id": "c",
+          "text": "Prices rise more slowly, but even more people lose work."
+        }
+      ],
+      "answer": "c",
+      "explanation": "In a supply shock, one tool can’t serve both goals. It helps with prices and hurts jobs.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "w-slump",
+      "type": "choice",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "Growth is −4%, unemployment 9%, and inflation 0%. The bank’s rate is already 0.25%. (The numbers are made up.) Which policy fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Balance the budget at once with higher taxes, since debt is always dangerous in bad times.",
+          "feedback": "This takes spending away when there is too little."
+        },
+        {
+          "id": "b",
+          "text": "Wait for the bank to cut its rate by two more points.",
+          "feedback": "It is almost at zero."
+        },
+        {
+          "id": "c",
+          "text": "Public repairs and help for families without work, paid with debt for now."
+        }
+      ],
+      "answer": "c",
+      "explanation": "A slump in demand, and the rate can hardly go lower. So the budget has to push, and debt is the cost.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "w-evaluate",
+      "type": "match",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "Match each plan with the best judgment.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Tax cut in a hot boom",
+          "right": "wrong way"
+        },
+        {
+          "id": "b",
+          "left": "New dam against a short slump",
+          "right": "too late"
+        },
+        {
+          "id": "c",
+          "left": "Jobless pay in a slump",
+          "right": "fits and is quick"
+        }
+      ],
+      "explanation": "Three tests: the right direction, the right time, and the people who need it. A dam takes years to plan.",
+      "difficulty": 2.6
+    }
+  ],
+  "parts": [
+    {
+      "id": "read",
+      "title": "Read the numbers",
+      "domains": ["social-studies.economics.measure-economy"],
+      "floor": 0.3
+    },
+    {
+      "id": "choose",
+      "title": "Choose and judge",
+      "domains": ["social-studies.economics.fiscal-monetary"],
+      "floor": 0.3
+    }
+  ]
+}
