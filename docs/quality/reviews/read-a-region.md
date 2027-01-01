@@ -1,7 +1,7 @@
 # Review of Read a region: maps, people, places
 
 - Verdict: passed
-- Fingerprint: 9d14ce794342d579
+- Fingerprint: 4c14c21684129d42
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@ The state evaluation ([#1371](https://github.com/rmcveyhsawaknow/adaptive-educat
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 - 2026-12-31, [#1551](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1551), rechecked by the Quality team, not the author. New: lessons on culture and money in the land, on gains and costs, and on four scales, the lab “Make the map”, and a test with a map task. The facts about the marshes of Iraq and the strip farms in Poland were compared with three pages of NASA, and they match. In the lab, the ways of all homes were counted again. The lessons, the lab and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.
 - 2027-01-01, [#1551](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1551), rechecked by the Quality team, not the author. Corrected after the evaluation: moving any piece ends the look at the finished map, in the lab and in the test, so the map has to be looked at again. Two replies no longer fit only one wrong card, and the example on the tax gift says why no job is new for the region. The changed lessons were played with the keyboard in flat view on a desktop. The changed lab and test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every changed number, answer and reply to a wrong answer was worked out again.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. In the lab, the chart is called "A layer that is not needed", and the goal says what a layer is. Every change was read. The changed lessons, labs and tests play to the end, in flat view and in 3D.
