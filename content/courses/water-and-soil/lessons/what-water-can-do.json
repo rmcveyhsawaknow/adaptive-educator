@@ -1,0 +1,280 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-water-can-do",
+  "title": "What water can do",
+  "summary": "Name the properties of water, and tell what each one does to rock, sand and weather.",
+  "skills": ["science.ecology.watersheds"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Stronger than rock",
+      "body": "Put a full, closed bottle of water into a freezer, and it bursts. The same thing breaks mountains apart. Hardly any other liquid does this. Water has several such odd properties. Together, they have shaped nearly every landscape that you know."
+    },
+    {
+      "id": "ice",
+      "type": "image",
+      "title": "It gets larger when it freezes",
+      "image": {
+        "src": "media/ice-in-a-crack.svg",
+        "alt": "Three blocks of rock. Water fills a crack. Then it freezes and pushes both sides apart. At last, the crack is wide and deep."
+      },
+      "body": "Nearly all liquids shrink when they get solid. Water grows by about **9%**. In a crack, the ice pushes the rock apart. Then it melts, and more water runs in. This is called **ice wedging**.\n\nAt Bryce Canyon in Utah, the temperature crosses the freezing point in more than 170 nights a year. So the same crack is hit again and again.\n\nIce takes up more room, so it is less dense, and it **floats**. Lakes freeze from the top.",
+      "sources": ["brca-hoodoos", "mit-surface"]
+    },
+    {
+      "id": "heat",
+      "type": "image",
+      "title": "It warms up slowly",
+      "image": {
+        "src": "media/one-kilogram.svg",
+        "alt": "Two bars: to warm 1 kilogram by 1 degree Celsius, water needs about 4.2 kilojoules, and sand about 0.8."
+      },
+      "body": "A kilogram of water needs about five times as much energy as a kilogram of dry sand to warm up by one degree. It gives back as much when it cools. This is its high **heat capacity**.\n\nSo a coast has milder summers and winters than a place far from the sea. And the ocean has taken up about 90% of the extra heat of the warming Earth.",
+      "sources": ["mit-surface", "nasa-ocean-heat"]
+    },
+    {
+      "id": "dissolve",
+      "type": "text",
+      "title": "It dissolves, and it carries",
+      "body": "- **It dissolves** more substances than any other liquid. Rain takes up carbon dioxide from the air and becomes a weak acid. This acid slowly dissolves the mineral that holds many rocks together. So caves form, and cliffs crumble.\n- **It flows, and it carries.** Fast water picks up sand and stones. Where it slows down, it drops them, the heaviest first. So rivers cut valleys and build up sandbanks.\n- **It changes how rock melts.** Deep in the Earth, hot rock that holds water melts at a lower temperature than dry rock. Many volcanoes exist only for this reason.",
+      "sources": ["mit-surface", "nps-weathering", "para-melts"]
+    },
+    {
+      "id": "bryce",
+      "type": "example",
+      "title": "Two properties, one cliff",
+      "problem": "The rocks of Bryce Canyon are held together by calcium carbonate. Some layers hold more of it than others. Why do the towers there get such odd shapes?",
+      "work": [
+        "Ice wedging breaks walls apart along their cracks. That leaves single towers.",
+        "Rain is slightly acid. It dissolves the calcium carbonate that holds the grains together.",
+        "Some layers dissolve faster than others. So the tower gets thick and thin places."
+      ],
+      "answer": "Two properties work together: water grows when it freezes, and it dissolves. Neither alone would make these shapes.",
+      "sources": ["brca-hoodoos"]
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "title": "What does it do?",
+      "item": {
+        "id": "property-effect",
+        "type": "match",
+        "skills": ["science.ecology.watersheds"],
+        "prompt": "Match each property of water with what it does.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "grows when it freezes",
+            "right": "splits rock along a crack"
+          },
+          {
+            "id": "b",
+            "left": "dissolves minerals",
+            "right": "makes caves in limestone"
+          },
+          {
+            "id": "c",
+            "left": "warms up slowly",
+            "right": "keeps coasts mild"
+          },
+          {
+            "id": "d",
+            "left": "carries grains when it is fast",
+            "right": "cuts a valley"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Think of ice, caves, summers by the sea, and rivers.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each property leaves its own trace on the land.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-volume",
+      "type": "check",
+      "title": "How much larger?",
+      "item": {
+        "id": "ice-volume",
+        "type": "numeric",
+        "skills": ["science.ecology.watersheds"],
+        "prompt": "A hollow in a rock is filled with 400 milliliters of water. It freezes and grows by 9%. How many milliliters of ice are there?",
+        "answer": 436,
+        "mistakes": [
+          {
+            "answer": 36,
+            "feedback": "That is how much it grows. Add it to the 400."
+          },
+          {
+            "answer": 409,
+            "feedback": "9% of 400 is 36."
+          }
+        ],
+        "hints": [
+          {
+            "text": "9% of 400, and then add",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "400 × 1.09 = 436. The extra 36 milliliters have to go somewhere.",
+        "difficulty": 2.4
+      },
+      "others": [
+        {
+          "id": "which-bottle",
+          "type": "choice",
+          "skills": ["science.ecology.watersheds"],
+          "prompt": "Which closed bottle is most likely to burst in a freezer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a half-full bottle of water",
+              "feedback": "The ice has room to grow."
+            },
+            {
+              "id": "b",
+              "text": "a full bottle of water"
+            },
+            {
+              "id": "c",
+              "text": "an empty bottle",
+              "feedback": "There is no water to freeze."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the ice have no room?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nine percent more do not fit into a full bottle.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "which-climate",
+          "type": "choice",
+          "skills": ["science.ecology.watersheds"],
+          "prompt": "Three cliffs of the same wet rock. A: always between −20 and −5 °C. B: between −4 and 6 °C, nearly every night below 0. C: always between 10 and 30 °C. Which one breaks up fastest by ice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A, as it is the coldest",
+              "feedback": "There the water stays frozen."
+            },
+            {
+              "id": "b",
+              "text": "B, as it freezes and melts again and again"
+            },
+            {
+              "id": "c",
+              "text": "C, as water moves most easily there",
+              "feedback": "There it never freezes."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does ice wedging need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each time it melts, more water runs into the crack. So the change counts, and not the cold.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "try-heat",
+      "type": "check",
+      "title": "Sea and sand",
+      "item": {
+        "id": "sea-breeze",
+        "type": "choice",
+        "skills": ["science.ecology.watersheds"],
+        "prompt": "On a sunny morning, the sand of a beach is hot at 11 a.m., and the sea beside it is still cool. Both get the same sunshine. What is the main reason?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sand is darker, so the sun shines on it longer.",
+            "feedback": "Both lie in the same sun."
+          },
+          {
+            "id": "b",
+            "text": "Water throws nearly all sunlight back into the sky.",
+            "feedback": "It takes up most of it."
+          },
+          {
+            "id": "c",
+            "text": "Water needs about five times as much energy for each kilogram and degree."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look at the two bars.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Also, the sunlight reaches deep into the water, and waves mix it. So the heat is spread over much more water.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Where does the load go?",
+      "item": {
+        "id": "load-drops",
+        "type": "choice",
+        "skills": ["science.ecology.watersheds"],
+        "prompt": "A river comes out of a steep valley into a flat plain. It carries stones, sand and mud. What does it drop first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the mud, as it is lightest",
+            "feedback": "Light grains stay in the water longest."
+          },
+          {
+            "id": "b",
+            "text": "the stones, as slower water can’t carry them any more"
+          },
+          {
+            "id": "c",
+            "text": "all at the same place, as the water slows down for all",
+            "feedback": "Heavy things need faster water."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What needs the fastest water?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Stones first, then sand, and the mud only in still water. So you can read the speed of an old river from its grains.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "If water shrank when it freezes, as most liquids do, ice would sink.\n\nWhat would happen to a lake in winter, and to its fish?",
+      "work": ["Where would the ice collect? What protects the water in a real lake?"],
+      "answer": "Ice would sink, and the lake would fill up from the bottom. In many winters it could freeze solid. Real ice floats like a lid and keeps the cold air off, so the fish live on below it."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Plan a test of water”. You know now what water does. But how do you find out how *much*?"
+    }
+  ]
+}
