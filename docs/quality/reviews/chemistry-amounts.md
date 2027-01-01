@@ -1,7 +1,7 @@
 # Review of Chemistry: amounts and nuclei
 
 - Verdict: passed
-- Fingerprint: 650edd2fb6bf6cc3
+- Fingerprint: 3bea25187026a0ad
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: corrections after the state evaluation (#1064, #1065). Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/301#issuecomment-8183026354).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. In the lab, the last look has to stay true, so one more spoon opens it again. The lesson compares the energy of a decay with a fission and with burning. The order is right: some million electronvolts, about 200 million, and a few. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: the lesson “Energy out of a nucleus”, the lab “Three changes of a nucleus” and a second test. The energies were compared with HyperPhysics. Everything was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and all numbers, answers and replies to wrong answers were checked. No person has tried the helper tasks yet.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. In beta decay, the electron shares the energy with an antineutrino. The lesson says so, and the test question says that it is left out of the drawings. Every change was read. The changed lessons, labs and tests play to the end, in flat view and in 3D.

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "school-check",
-  "minutes": 23,
+  "minutes": 25,
   "title": "Show what you know: a school",
-  "summary": "Thirteen questions about aid, the FAFSA and student loans.",
+  "summary": "Fourteen questions about aid, the FAFSA and student loans.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -268,7 +268,7 @@
       "id": "t-doors",
       "type": "match",
       "skills": ["social-studies.economics.pay-for-training"],
-      "prompt": "What does one FAFSA open? Match each kind of aid with what it is.",
+      "prompt": "Match each kind of aid with what it is.",
       "pairs": [
         {
           "id": "a",
@@ -424,6 +424,46 @@
       "explanation": "220 × 120 = 26,400, and 150 × 240 = 36,000. The gap is 9,600. The lower payment gives room now, and costs more later.",
       "difficulty": 3.1,
       "unit": "dollars"
+    },
+    {
+      "id": "t-skip",
+      "type": "multi",
+      "skills": ["social-studies.economics.pay-for-training"],
+      "prompt": "Ravi does not want to fill in the FAFSA. What can he lose? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a Pell Grant"
+        },
+        {
+          "id": "b",
+          "text": "a loan from his own bank",
+          "feedback": "The bank has forms of its own."
+        },
+        {
+          "id": "c",
+          "text": "a job in the library, paid by work-study"
+        },
+        {
+          "id": "d",
+          "text": "a gift from his state that uses the same form"
+        },
+        {
+          "id": "e",
+          "text": "his place at the school",
+          "feedback": "Schools take students without a FAFSA."
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Which money is given by the government, or asks for the same form?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One free form stands before federal gifts, federal loans and work-study, and before the aid of many states and schools.",
+      "difficulty": 2.1,
+      "sources": ["aid", "fafsa-help"]
     }
   ]
 }

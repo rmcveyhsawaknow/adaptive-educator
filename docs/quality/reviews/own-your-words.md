@@ -1,7 +1,7 @@
 # Review of Own your words
 
 - Verdict: passed
-- Fingerprint: 1f607cf7e8fe1f03
+- Fingerprint: be078445899ee310
 - Reviewed: 2027-01-01
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,7 @@ Five smaller points are in the [comment](https://github.com/rmcveyhsawaknow/adap
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2027-01-01, [#1791](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1791), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. What a hint or a comparison does to the tone: a new question in "Living things and hints", and one in the test. Every change was read, and each reply was checked against its wrong answer. The changed lessons and tests were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide.

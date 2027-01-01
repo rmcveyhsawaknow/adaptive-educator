@@ -192,22 +192,22 @@
         "id": "tests-match",
         "type": "match",
         "skills": ["ela.speaking.weigh-a-talk"],
-        "prompt": "“Our town should build a skate park.” Each speaker adds a reason. Which problem does each one have? Match.",
+        "prompt": "“Our town should build a skate park.” Each speaker adds a reason. Which question shows what is wrong with it? Match.",
         "pairs": [
           {
             "id": "p1",
             "left": "“My cousin would use it. So everyone would.”",
-            "right": "not enough: it is only one case"
+            "right": "What about all the other people?"
           },
           {
             "id": "p2",
             "left": "“The mayor has a nice voice.”",
-            "right": "not relevant: it has nothing to do with the claim"
+            "right": "What does that have to do with a skate park?"
           },
           {
             "id": "p3",
             "left": "“We built a pool, and then it rained. So a skate park would bring sunshine.”",
-            "right": "not sound: one does not follow from the other"
+            "right": "Did the pool make the weather?"
           }
         ],
         "hints": [
@@ -216,7 +216,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "Each reason fails another test. So name the test when you answer a speaker.",
+        "explanation": "The first is not enough: it is one case. The second is not relevant. The third is not sound: one thing does not follow from the other.",
         "difficulty": 1.0
       }
     },
@@ -257,10 +257,40 @@
       }
     },
     {
-      "id": "why",
-      "type": "text",
-      "title": "Think about it",
-      "body": "Why do speakers put in things that do not belong? Think of Mr. Brandt and his cake."
+      "id": "try-apart",
+      "type": "check",
+      "title": "Take a talk apart",
+      "item": {
+        "id": "apart-match",
+        "type": "match",
+        "skills": ["ela.speaking.weigh-a-talk"],
+        "prompt": "“We should plant trees along Mill Street. They would make the street cooler. In the park, we measured 27 °C under the trees and 33 °C beside them.” (Made up.) What is each part? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“We should plant trees along Mill Street.”",
+            "right": "the claim"
+          },
+          {
+            "id": "p2",
+            "left": "“They would make the street cooler.”",
+            "right": "the reason"
+          },
+          {
+            "id": "p3",
+            "left": "“27 °C under the trees and 33 °C beside them”",
+            "right": "the evidence"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the speaker want? Why? And how do they know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The claim says what to do, the reason says why, and the evidence shows that the reason is true.",
+        "difficulty": 0.95
+      }
     },
     {
       "id": "next",

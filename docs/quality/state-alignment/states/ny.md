@@ -6,27 +6,27 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today                                 | With all courses                      |
-| -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 66 + 13 of 90, and 8 with a helper    | 66 + 13 of 90, and 8 with a helper    |
-| Math           | 3-5                | 123 + 4 of 128, and 1 with a helper   | 123 + 4 of 128, and 1 with a helper   |
-| Math           | 6-8                | 121 + 5 of 127                        | 121 + 5 of 127                        |
-| Math           | 9-12               | 143 + 41 of 211                       | 143 + 41 of 211                       |
-| English        | K-2                | 54 + 21 of 156, and 29 with a helper  | 54 + 21 of 156, and 29 with a helper  |
-| English        | 3-5                | 73 + 19 of 184, and 68 with a helper  | 73 + 19 of 184, and 68 with a helper  |
-| English        | 6-8                | 101 + 47 of 225, and 62 with a helper | 101 + 47 of 225, and 62 with a helper |
-| English        | 9-12               | 19 + 21 of 112, and 47 with a helper  | 19 + 21 of 112, and 47 with a helper  |
-| Science        | K-2                | 23 + 3 of 34, and 7 with a helper     | 23 + 3 of 34, and 7 with a helper     |
-| Science        | 3-5                | 44 + 0 of 46, and 1 with a helper     | 44 + 0 of 46, and 1 with a helper     |
-| Science        | 6-8                | 59 + 1 of 62                          | 59 + 1 of 62                          |
-| Science        | 9-12               | 46 + 15 of 79, and 8 with a helper    | 46 + 15 of 79, and 8 with a helper    |
-| Social studies | K-2                | 18 + 47 of 105                        | 18 + 47 of 105                        |
-| Social studies | 3-5                | 3 + 31 of 95                          | 3 + 31 of 95                          |
-| Social studies | 6-8                | 0 + 62 of 130                         | 0 + 62 of 130                         |
-| Social studies | 9-12               | 18 + 78 of 241, and 2 with a helper   | 18 + 78 of 241, and 2 with a helper   |
-| Social studies | More than one band | 0 + 8 of 15                           | 0 + 8 of 15                           |
+| Subject        | Grades             | Today                                | With all courses                     |
+| -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
+| Math           | K-2                | 66 + 13 of 90, and 8 with a helper   | 66 + 13 of 90, and 8 with a helper   |
+| Math           | 3-5                | 123 + 4 of 128, and 1 with a helper  | 123 + 4 of 128, and 1 with a helper  |
+| Math           | 6-8                | 107 + 9 of 127                       | 107 + 9 of 127                       |
+| Math           | 9-12               | 161 + 49 of 211                      | 161 + 49 of 211                      |
+| English        | K-2                | 51 + 18 of 156, and 27 with a helper | 51 + 18 of 156, and 27 with a helper |
+| English        | 3-5                | 30 + 19 of 184, and 23 with a helper | 30 + 19 of 184, and 23 with a helper |
+| English        | 6-8                | 23 + 27 of 225, and 18 with a helper | 23 + 27 of 225, and 18 with a helper |
+| English        | 9-12               | 19 + 21 of 112, and 47 with a helper | 19 + 21 of 112, and 47 with a helper |
+| Science        | K-2                | 23 + 3 of 34, and 7 with a helper    | 23 + 3 of 34, and 7 with a helper    |
+| Science        | 3-5                | 40 + 3 of 46, and 1 with a helper    | 40 + 3 of 46, and 1 with a helper    |
+| Science        | 6-8                | 59 + 1 of 62                         | 59 + 1 of 62                         |
+| Science        | 9-12               | 46 + 15 of 79, and 8 with a helper   | 46 + 15 of 79, and 8 with a helper   |
+| Social studies | K-2                | 18 + 47 of 105                       | 18 + 47 of 105                       |
+| Social studies | 3-5                | 3 + 31 of 95                         | 3 + 31 of 95                         |
+| Social studies | 6-8                | 0 + 62 of 130                        | 0 + 62 of 130                        |
+| Social studies | 9-12               | 18 + 78 of 241, and 2 with a helper  | 18 + 78 of 241, and 2 with a helper  |
+| Social studies | More than one band | 0 + 8 of 15                          | 0 + 8 of 15                          |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of New York itself.
 

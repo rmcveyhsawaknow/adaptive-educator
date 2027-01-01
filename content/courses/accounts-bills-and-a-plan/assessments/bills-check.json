@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "bills-check",
-  "minutes": 32,
+  "minutes": 36,
   "title": "Show what you know: checks, bills and records",
-  "summary": "Eighteen questions about checks, registers, statements, bills and records.",
+  "summary": "Twenty questions about checks, registers, statements, bills and records.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -573,6 +573,82 @@
       "explanation": "A bounced check costs fees and trust. A register shows you in time that \\$50 are missing.",
       "difficulty": 2.2,
       "sources": ["overdraft"]
+    },
+    {
+      "id": "t-whole-check",
+      "type": "match",
+      "skills": ["social-studies.economics.bills-and-records"],
+      "prompt": "Lin Park owes her landlord, Omar Diaz, \\$905.30 for June. She pays on June 1, 2027. Fill in her check: match each line with what she writes.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "date",
+          "right": "June 1, 2027"
+        },
+        {
+          "id": "b",
+          "left": "pay to the order of",
+          "right": "Omar Diaz"
+        },
+        {
+          "id": "c",
+          "left": "box with the \\$ sign",
+          "right": "905.30"
+        },
+        {
+          "id": "d",
+          "left": "line for words",
+          "right": "Nine hundred five and 30/100"
+        },
+        {
+          "id": "e",
+          "left": "signature",
+          "right": "Lin Park"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who pays, and who is paid?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The name of the landlord goes on the line “pay to the order of”. Lin signs, because it is her account.",
+      "difficulty": 1.7,
+      "sources": ["check-it-out"]
+    },
+    {
+      "id": "t-three-pages",
+      "type": "multi",
+      "skills": ["social-studies.economics.bills-and-records"],
+      "prompt": "Ada’s records show only what she spends. She also saves for a car, and has a small fund. What should she add to see everything? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the sum saved for the car, and what is missing"
+        },
+        {
+          "id": "b",
+          "text": "what she put into the fund, and what it is worth today"
+        },
+        {
+          "id": "c",
+          "text": "the prices of all cars in her town",
+          "feedback": "This is not about her money."
+        },
+        {
+          "id": "d",
+          "text": "a look each month at the plan and at what she did"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What does she want to know about the car money and about the fund?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A good system follows spending, saving and investing, and compares the plan with what really happened.",
+      "difficulty": 1.7
     }
   ]
 }

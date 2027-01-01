@@ -53,7 +53,7 @@
       "id": "point",
       "type": "text",
       "title": "First the point",
-      "body": "Write the point of your talk in **one sentence**: *Open the tunnel from May to September, and shut it with a gate in winter.*\n\nThen test each fact: Does it help this sentence? The prize for the apple cake does not. The length of the tunnel maybe. The count of the bats does."
+      "body": "Write the point of your talk in **one sentence**: *Open the tunnel from May to September, and shut it with a gate in winter.*\n\nThen test each fact: Does it help this sentence? The prize for the apple cake does not. The length of the tunnel maybe. The count of the bats does.\n\nIn the end, turn it around: If all my reasons are true, does my point **follow** from them? “The tunnel is old, and it is long” may be true. But it does not follow that we should open it."
     },
     {
       "id": "order",
@@ -263,10 +263,40 @@
       }
     },
     {
-      "id": "why",
-      "type": "text",
-      "title": "Think about it",
-      "body": "Think of a talk that you still remember. What is the one thing that stuck?"
+      "id": "try-follow",
+      "type": "check",
+      "title": "Does it follow?",
+      "item": {
+        "id": "follows-plan",
+        "type": "choice",
+        "skills": ["ela.speaking.plan-a-talk"],
+        "prompt": "Three plans for a talk. In which one does the point **follow** from the reasons?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Our gym is always full, and the town hall stands empty at noon. So let’s use the hall for sports at noon."
+          },
+          {
+            "id": "b",
+            "text": "Our gym is old, its doors are green, and its roof is flat. So let’s all play more soccer on the weekend.",
+            "feedback": "Say the reasons and then the point. What is missing between them?"
+          },
+          {
+            "id": "c",
+            "text": "Many people like our gym. So each school in the country needs two of them.",
+            "feedback": "Can this one gym tell you about each school?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Say: “If this is true, then …” Does the end fit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One place is too full, and another one is free at the same time. The point solves just this.",
+        "difficulty": 1.1
+      }
     },
     {
       "id": "next",

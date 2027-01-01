@@ -149,6 +149,37 @@
       }
     },
     {
+      "id": "try-rates",
+      "type": "check",
+      "title": "Which one pays more?",
+      "item": {
+        "id": "rates-all",
+        "type": "numeric",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "You save \\$100 for a year. Bank A pays \\$1 of interest. Bank B pays \\$3, and takes no fee. How many dollars more do you get at bank B?",
+        "answer": 2,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "This is all that bank B pays."
+          },
+          {
+            "answer": 4,
+            "feedback": "Do not add them. Compare them."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Compare the two sums of interest.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 − 1 = 2. So look at the first deposit, the fee, the way *and* the interest.",
+        "difficulty": -0.6,
+        "unit": "dollars"
+      }
+    },
+    {
       "id": "worked",
       "type": "example",
       "title": "Where does Ruby go?",
