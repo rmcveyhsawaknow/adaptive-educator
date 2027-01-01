@@ -2854,6 +2854,44 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
     expect(session.feedback?.kind).toBe('order')
   })
 
+  it('says so when another animal was taken out of the meadow', async () => {
+    const { session, world } = await startLab('food-webs-and-healthy-places', 'model-a-meadow')
+    world.pointAt('web')
+    const takeOut = (animal: string) =>
+      world.perform(world.actionsFor('web').find(({ deed }) => deed.property === animal)!.id)
+    takeOut('mice')
+    session.check()
+    expect(session.feedback).toMatchObject({
+      kind: 'order',
+      text: expect.stringMatching(
+        /^What you changed is not what is asked for yet\. Next: Take out/,
+      ) as string,
+    })
+    takeOut('grasshoppers')
+    session.check()
+    expect(session.isDone('no-hoppers')).toBe(true)
+  })
+
+  it('takes an empty press for work that goes on, and a letter too few for a wrong spelling', async () => {
+    const { session, world, upTo } = await startLab('find-out-and-write', 'set-the-type')
+    upTo('spell-stopping')
+    world.pointAt('word')
+    const lay = (letters: string[]) => {
+      for (const id of letters) {
+        world.perform(`pick-up:letter-${id}`)
+        world.perform('receive:word')
+      }
+    }
+    lay(['s'])
+    world.perform('pick-up:letter-s')
+    world.perform('put-back:letter-s')
+    session.check()
+    expect(session.feedback?.text).toMatch(/^Not finished yet/)
+    lay(['s', 't', 'o', 'p', 'i', 'n', 'g'])
+    session.check()
+    expect(session.feedback?.kind).toBe('miss')
+  })
+
   it('counts every card in a row, also one with a hyphen in its id', async () => {
     const { session, world, upTo } = await startLab('read-short-words', 'build-words')
     upTo('build-rainbow')

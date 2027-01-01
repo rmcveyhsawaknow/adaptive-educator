@@ -139,6 +139,8 @@ export class ProcedureSession {
   #touched = new Set<string>()
   /** The same since a step was done, each with the things and settings that were moved. */
   #worked = new Map<string, Set<string>>()
+  /** The thing with the setting that was changed since a step was done and since the last check. */
+  #moved: string | undefined
   /** What a step read when the learner heard that it fits a later one. Another such value is a wrong try. */
   #heardLater = new Map<string, string>()
   /** Steps that have to stay as they are, and were right before the deed that is going on. */
@@ -479,23 +481,30 @@ export class ProcedureSession {
       else if (isAgain || !this.#isForLater(wrong)) this.#miss(wrong)
     }
     this.#touched.clear()
+    this.#moved = undefined
     this.#changed()
   }
 
-  /** For a check when nothing was set since the last step that is done. */
+  /** For a check when nothing that is open was set since the last step that is done. */
   #whatIsLeft({ target, find, instruction }: Step): string {
-    const nothing = 'There is nothing new to check yet.'
+    const nothing = this.#moved
+      ? 'What you changed is not what is asked for yet.'
+      : 'There is nothing new to check yet.'
     if (this.#guidance !== 'independent') return `${nothing} Next: ${instruction}`
     // The name of what the learner has to find would give it away.
-    return `${nothing} ${find ? 'Something else is still to be done.' : `Work on the ${this.#nameOf(target)} next.`}`
+    if (find) return `${nothing} Something else is still to be done.`
+    const name = this.#nameOf(target)
+    return `${nothing} ${this.#moved === target ? `Try another setting of the ${name}.` : `Work on the ${name} next.`}`
   }
 
-  /** A row of cards that has fewer than it needs. */
+  /** A row of cards that has fewer than it needs, or one for a word that is empty. */
   #isBegun({ target, check }: Step): boolean {
-    if (check.type !== 'equals' || check.property !== 'order' || typeof check.value !== 'string')
-      return false
+    if (check.type !== 'equals' || typeof check.value !== 'string') return false
     const world = this.#world!
     const [unit = target] = this.#checks!.units(target)
+    // A word with a letter too few is a wrong spelling, and "more belongs there" would give that away.
+    if (check.property === 'spells') return world.value(unit, 'spells') === 'none'
+    if (check.property !== 'order') return false
     // A wrong card can have a hyphen in its id, so the order itself does not say how many there are.
     const laid = world.things.filter(({ id }) => {
       const place = world.placeOf(id)
@@ -725,6 +734,8 @@ export class ProcedureSession {
     this.#checkLimits()
     const steps = this.#openSteps()
     this.#noteTouched(deed, steps)
+    if (['set', 'switch-on', 'switch-off'].includes(deed.action) && deed.property !== 'running')
+      this.#moved = this.#checks!.material(deed.target)
     for (const id of [deed.to, deed.target, from]) {
       const target = id === undefined ? undefined : this.#checks!.material(id)
       if (!target || !steps.some((step) => isSetting(step) && step.target === target)) continue
@@ -994,6 +1005,7 @@ export class ProcedureSession {
         [...(this.#worked.get(one.id) ?? [])].every((id) => moved.has(id))
       )
         for (const ids of [this.#worked, this.#touched, this.#touchedLast]) ids.delete(one.id)
+    this.#moved = undefined
     // What was changed last has its answer now.
     if (isSetting(step)) {
       this.#touchedLast.clear()
