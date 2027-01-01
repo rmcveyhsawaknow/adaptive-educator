@@ -6,7 +6,7 @@ Department of education: [North Dakota Department of Public Instruction](https:/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -15,8 +15,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | 6-8                | 67 + 8 of 79                         | 67 + 8 of 79                         |
 | Math             | 9-12               | 167 + 22 of 197, and 3 with a helper | 167 + 22 of 197, and 3 with a helper |
 | English          | K-2                | 51 + 64 of 202, and 34 with a helper | 51 + 64 of 202, and 34 with a helper |
-| English          | 3-5                | 73 + 79 of 211, and 49 with a helper | 73 + 79 of 211, and 49 with a helper |
-| English          | 6-8                | 42 + 28 of 123, and 47 with a helper | 42 + 28 of 123, and 47 with a helper |
+| English          | 3-5                | 73 + 78 of 211, and 49 with a helper | 73 + 78 of 211, and 49 with a helper |
+| English          | 6-8                | 31 + 30 of 123, and 47 with a helper | 31 + 30 of 123, and 47 with a helper |
 | English          | 9-12               | 30 + 22 of 101, and 48 with a helper | 30 + 22 of 101, and 48 with a helper |
 | Science          | K-2                | 23 + 3 of 33, and 6 with a helper    | 23 + 3 of 33, and 6 with a helper    |
 | Science          | 3-5                | 41 + 1 of 42                         | 41 + 1 of 42                         |
@@ -25,10 +25,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2                | 2 + 2 of 19                          | 2 + 2 of 19                          |
 | Social studies   | 3-5                | 4 + 12 of 33, and 1 with a helper    | 4 + 12 of 33, and 1 with a helper    |
 | Social studies   | More than one band | 8 + 42 of 147, and 1 with a helper   | 8 + 42 of 147, and 1 with a helper   |
-| Computing        | K-2                | 34 + 14 of 79, and 7 with a helper   | 38 + 13 of 79, and 4 with a helper   |
-| Computing        | 3-5                | 15 + 37 of 79, and 2 with a helper   | 35 + 23 of 79, and 2 with a helper   |
-| Computing        | 6-8                | 9 + 45 of 82                         | 24 + 39 of 82, and 3 with a helper   |
-| Computing        | 9-12               | 2 + 21 of 50                         | 5 + 23 of 50                         |
+| Computing        | K-2                | 34 + 14 of 79, and 7 with a helper   | 34 + 14 of 79, and 7 with a helper   |
+| Computing        | 3-5                | 15 + 37 of 79, and 2 with a helper   | 15 + 37 of 79, and 2 with a helper   |
+| Computing        | 6-8                | 9 + 45 of 82                         | 9 + 45 of 82                         |
+| Computing        | 9-12               | 2 + 21 of 50                         | 2 + 21 of 50                         |
 | Personal finance | K-2                | 24 + 9 of 48, and 4 with a helper    | 24 + 9 of 48, and 4 with a helper    |
 | Personal finance | 3-5                | 26 + 16 of 57, and 1 with a helper   | 26 + 16 of 57, and 1 with a helper   |
 | Personal finance | 6-8                | 45 + 16 of 69, and 4 with a helper   | 45 + 16 of 69, and 4 with a helper   |

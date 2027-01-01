@@ -6,7 +6,7 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -16,8 +16,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | 9-12               | 188 + 31 of 259, and 3 with a helper | 188 + 31 of 259, and 3 with a helper |
 | English          | K-2                | 41 + 33 of 139, and 27 with a helper | 41 + 33 of 139, and 27 with a helper |
 | English          | 3-5                | 48 + 27 of 137, and 47 with a helper | 48 + 27 of 137, and 47 with a helper |
-| English          | 6-8                | 33 + 14 of 88, and 32 with a helper  | 33 + 14 of 88, and 32 with a helper  |
-| English          | 9-12               | 17 + 15 of 92, and 50 with a helper  | 17 + 15 of 92, and 50 with a helper  |
+| English          | 6-8                | 26 + 21 of 88, and 32 with a helper  | 26 + 21 of 88, and 32 with a helper  |
+| English          | 9-12               | 15 + 17 of 92, and 50 with a helper  | 15 + 17 of 92, and 50 with a helper  |
 | Science          | K-2                | 18 + 9 of 32, and 5 with a helper    | 18 + 9 of 32, and 5 with a helper    |
 | Science          | 3-5                | 27 + 12 of 40, and 1 with a helper   | 27 + 12 of 40, and 1 with a helper   |
 | Science          | 6-8                | 54 + 21 of 89, and 13 with a helper  | 54 + 21 of 89, and 13 with a helper  |
@@ -26,10 +26,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 3-5                | 3 + 54 of 77                         | 3 + 54 of 77                         |
 | Social studies   | 6-8                | 0 + 8 of 21                          | 0 + 8 of 21                          |
 | Social studies   | More than one band | 3 + 119 of 165                       | 3 + 119 of 165                       |
-| Computing        | K-2                | 15 + 6 of 28, and 5 with a helper    | 16 + 5 of 28, and 5 with a helper    |
-| Computing        | 3-5                | 13 + 24 of 40                        | 17 + 20 of 40, and 1 with a helper   |
-| Computing        | 6-8                | 6 + 12 of 21                         | 8 + 13 of 21                         |
-| Computing        | 9-12               | 2 + 23 of 30                         | 4 + 23 of 30, and 1 with a helper    |
+| Computing        | K-2                | 15 + 6 of 28, and 5 with a helper    | 15 + 6 of 28, and 5 with a helper    |
+| Computing        | 3-5                | 13 + 24 of 40                        | 13 + 24 of 40                        |
+| Computing        | 6-8                | 6 + 12 of 21                         | 6 + 12 of 21                         |
+| Computing        | 9-12               | 2 + 23 of 30                         | 2 + 23 of 30                         |
 | Personal finance | 9-12               | 0 + 13 of 15                         | 0 + 13 of 15                         |
 
 Not compared: Arts and Career and technical education. The reviewers compared 20 of our courses with tests or program standards of Utah. What they found stands in the result of each course.

@@ -6,7 +6,7 @@ Department of education: [Nebraska Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -16,7 +16,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 9-12   | 61 + 62 of 141                        | 61 + 62 of 141                        |
 | English        | K-2    | 58 + 67 of 264, and 52 with a helper  | 58 + 67 of 264, and 52 with a helper  |
 | English        | 3-5    | 75 + 59 of 233, and 83 with a helper  | 75 + 59 of 233, and 83 with a helper  |
-| English        | 6-8    | 89 + 51 of 215, and 63 with a helper  | 89 + 51 of 215, and 63 with a helper  |
+| English        | 6-8    | 77 + 47 of 215, and 63 with a helper  | 77 + 47 of 215, and 63 with a helper  |
 | English        | 9-12   | 43 + 33 of 139, and 54 with a helper  | 43 + 33 of 139, and 54 with a helper  |
 | Science        | K-2    | 26 + 5 of 42, and 10 with a helper    | 26 + 5 of 42, and 10 with a helper    |
 | Science        | 3-5    | 53 + 3 of 58, and 2 with a helper     | 53 + 3 of 58, and 2 with a helper     |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5    | 14 + 98 of 164                        | 14 + 98 of 164                        |
 | Social studies | 6-8    | 23 + 77 of 145, and 6 with a helper   | 23 + 77 of 145, and 6 with a helper   |
 | Social studies | 9-12   | 8 + 55 of 91, and 4 with a helper     | 8 + 55 of 91, and 4 with a helper     |
-| Computing      | 9-12   | 2 + 18 of 31, and 2 with a helper     | 5 + 17 of 31, and 4 with a helper     |
+| Computing      | 9-12   | 2 + 18 of 31, and 2 with a helper     | 2 + 18 of 31, and 2 with a helper     |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 3 of our courses with tests or program standards of Nebraska. What they found stands in the result of each course.
 

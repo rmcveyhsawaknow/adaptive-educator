@@ -6,7 +6,7 @@ Department of education: [Maine Department of Education](https://www.maine.gov/d
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -16,7 +16,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 9-12   | 193 + 1 of 197, and 3 with a helper   | 193 + 1 of 197, and 3 with a helper   |
 | English        | K-2    | 93 + 9 of 186, and 24 with a helper   | 93 + 9 of 186, and 24 with a helper   |
 | English        | 3-5    | 126 + 12 of 191, and 53 with a helper | 126 + 12 of 191, and 53 with a helper |
-| English        | 6-8    | 42 + 7 of 68, and 19 with a helper    | 42 + 7 of 68, and 19 with a helper    |
+| English        | 6-8    | 41 + 8 of 68, and 19 with a helper    | 41 + 8 of 68, and 19 with a helper    |
 | English        | 9-12   | 26 + 4 of 55, and 20 with a helper    | 26 + 4 of 55, and 20 with a helper    |
 | Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science        | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |

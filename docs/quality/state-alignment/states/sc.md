@@ -6,7 +6,7 @@ Department of education: [South Carolina Department of Education](https://ed.sc.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -16,8 +16,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | 9-12               | 82 + 66 of 279                         | 82 + 66 of 279                         |
 | Math             | More than one band | 19 + 17 of 41                          | 19 + 17 of 41                          |
 | English          | K-2                | 59 + 81 of 358, and 58 with a helper   | 59 + 81 of 358, and 58 with a helper   |
-| English          | 3-5                | 85 + 101 of 366, and 93 with a helper  | 85 + 101 of 366, and 93 with a helper  |
-| English          | 6-8                | 88 + 106 of 287, and 86 with a helper  | 88 + 106 of 287, and 86 with a helper  |
+| English          | 3-5                | 85 + 100 of 366, and 93 with a helper  | 85 + 100 of 366, and 93 with a helper  |
+| English          | 6-8                | 77 + 104 of 287, and 85 with a helper  | 77 + 104 of 287, and 85 with a helper  |
 | English          | 9-12               | 78 + 131 of 371, and 154 with a helper | 78 + 131 of 371, and 154 with a helper |
 | Science          | K-2                | 48 + 23 of 115, and 21 with a helper   | 48 + 23 of 115, and 21 with a helper   |
 | Science          | 3-5                | 84 + 34 of 157, and 1 with a helper    | 84 + 34 of 157, and 1 with a helper    |
@@ -27,10 +27,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 3-5                | 0 + 30 of 76                           | 0 + 30 of 76                           |
 | Social studies   | 6-8                | 0 + 59 of 96                           | 0 + 59 of 96                           |
 | Social studies   | 9-12               | 5 + 72 of 151                          | 5 + 72 of 151                          |
-| Computing        | K-2                | 25 + 19 of 75, and 18 with a helper    | 28 + 19 of 75, and 15 with a helper    |
-| Computing        | 3-5                | 23 + 39 of 108, and 4 with a helper    | 50 + 32 of 108, and 9 with a helper    |
-| Computing        | 6-8                | 22 + 49 of 119                         | 34 + 46 of 119, and 2 with a helper    |
-| Computing        | 9-12               | 6 + 73 of 121                          | 10 + 78 of 121, and 4 with a helper    |
+| Computing        | K-2                | 25 + 19 of 75, and 18 with a helper    | 25 + 19 of 75, and 18 with a helper    |
+| Computing        | 3-5                | 23 + 39 of 108, and 4 with a helper    | 23 + 39 of 108, and 4 with a helper    |
+| Computing        | 6-8                | 22 + 49 of 119                         | 22 + 49 of 119                         |
+| Computing        | 9-12               | 6 + 73 of 121                          | 6 + 73 of 121                          |
 | Personal finance | 9-12               | 27 + 9 of 50                           | 27 + 9 of 50                           |
 
 Not compared: Arts and Career and technical education. The reviewers compared 35 of our courses with tests or program standards of South Carolina. What they found stands in the result of each course.

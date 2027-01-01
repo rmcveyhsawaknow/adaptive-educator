@@ -6,7 +6,7 @@ Department of education: [Alabama State Department of Education](https://www.ala
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                  | With all courses                       |
 | ---------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -15,8 +15,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | 6-8    | 269 + 39 of 314                        | 269 + 39 of 314                        |
 | Math             | 9-12   | 181 + 91 of 352                        | 181 + 91 of 352                        |
 | English          | K-2    | 100 + 135 of 356, and 30 with a helper | 100 + 135 of 356, and 30 with a helper |
-| English          | 3-5    | 118 + 82 of 279, and 56 with a helper  | 118 + 82 of 279, and 56 with a helper  |
-| English          | 6-8    | 24 + 80 of 148, and 40 with a helper   | 24 + 80 of 148, and 40 with a helper   |
+| English          | 3-5    | 118 + 81 of 279, and 56 with a helper  | 118 + 81 of 279, and 56 with a helper  |
+| English          | 6-8    | 24 + 78 of 148, and 40 with a helper   | 24 + 78 of 148, and 40 with a helper   |
 | English          | 9-12   | 19 + 84 of 161, and 52 with a helper   | 19 + 84 of 161, and 52 with a helper   |
 | Science          | K-2    | 20 + 4 of 31, and 5 with a helper      | 20 + 4 of 31, and 5 with a helper      |
 | Science          | 3-5    | 36 + 7 of 47                           | 36 + 7 of 47                           |
@@ -26,10 +26,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 3-5    | 1 + 37 of 129                          | 1 + 37 of 129                          |
 | Social studies   | 6-8    | 4 + 70 of 202                          | 4 + 70 of 202                          |
 | Social studies   | 9-12   | 11 + 161 of 611                        | 11 + 161 of 611                        |
-| Computing        | K-2    | 8 + 9 of 35, and 6 with a helper       | 11 + 7 of 35, and 5 with a helper      |
-| Computing        | 3-5    | 16 + 30 of 67                          | 27 + 28 of 67, and 2 with a helper     |
-| Computing        | 6-8    | 11 + 57 of 97, and 1 with a helper     | 20 + 52 of 97, and 3 with a helper     |
-| Computing        | 9-12   | 4 + 30 of 45                           | 5 + 32 of 45                           |
+| Computing        | K-2    | 8 + 9 of 35, and 6 with a helper       | 8 + 9 of 35, and 6 with a helper       |
+| Computing        | 3-5    | 16 + 30 of 67                          | 16 + 30 of 67                          |
+| Computing        | 6-8    | 11 + 57 of 97, and 1 with a helper     | 11 + 57 of 97, and 1 with a helper     |
+| Computing        | 9-12   | 4 + 30 of 45                           | 4 + 30 of 45                           |
 | Personal finance | 9-12   | 7 + 21 of 32, and 1 with a helper      | 7 + 21 of 32, and 1 with a helper      |
 
 Not compared: Arts and Career and technical education. The reviewers compared 20 of our courses with tests or program standards of Alabama. What they found stands in the result of each course.

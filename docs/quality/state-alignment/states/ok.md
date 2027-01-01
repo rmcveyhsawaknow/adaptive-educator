@@ -6,7 +6,7 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -16,7 +16,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | More than one band | 142 + 101 of 268                      | 142 + 101 of 268                      |
 | English          | K-2                | 46 + 49 of 182, and 30 with a helper  | 46 + 49 of 182, and 30 with a helper  |
 | English          | 3-5                | 48 + 83 of 175, and 31 with a helper  | 48 + 83 of 175, and 31 with a helper  |
-| English          | 6-8                | 37 + 89 of 162, and 29 with a helper  | 37 + 89 of 162, and 29 with a helper  |
+| English          | 6-8                | 37 + 84 of 162, and 29 with a helper  | 37 + 84 of 162, and 29 with a helper  |
 | English          | 9-12               | 38 + 103 of 210, and 56 with a helper | 38 + 103 of 210, and 56 with a helper |
 | Science          | K-2                | 41 + 10 of 69, and 9 with a helper    | 41 + 10 of 69, and 9 with a helper    |
 | Science          | 3-5                | 52 + 8 of 99, and 1 with a helper     | 52 + 8 of 99, and 1 with a helper     |
@@ -26,10 +26,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 3-5                | 2 + 29 of 69                          | 2 + 29 of 69                          |
 | Social studies   | 6-8                | 1 + 52 of 127                         | 1 + 52 of 127                         |
 | Social studies   | 9-12               | 3 + 119 of 265                        | 3 + 119 of 265                        |
-| Computing        | K-2                | 34 + 10 of 57, and 13 with a helper   | 36 + 10 of 57, and 11 with a helper   |
-| Computing        | 3-5                | 13 + 45 of 66, and 3 with a helper    | 21 + 36 of 66, and 8 with a helper    |
-| Computing        | 6-8                | 16 + 36 of 66                         | 29 + 34 of 66                         |
-| Computing        | 9-12               | 6 + 37 of 54                          | 12 + 36 of 54, and 3 with a helper    |
+| Computing        | K-2                | 34 + 10 of 57, and 13 with a helper   | 34 + 10 of 57, and 13 with a helper   |
+| Computing        | 3-5                | 13 + 45 of 66, and 3 with a helper    | 13 + 45 of 66, and 3 with a helper    |
+| Computing        | 6-8                | 16 + 36 of 66                         | 16 + 36 of 66                         |
+| Computing        | 9-12               | 6 + 37 of 54                          | 6 + 37 of 54                          |
 | Personal finance | More than one band | 19 + 17 of 39                         | 19 + 17 of 39                         |
 
 Not compared: Arts and Career and technical education. The reviewers compared 28 of our courses with tests or program standards of Oklahoma. What they found stands in the result of each course.

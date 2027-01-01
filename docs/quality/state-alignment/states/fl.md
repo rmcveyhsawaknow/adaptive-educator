@@ -6,7 +6,7 @@ Department of education: [Florida Department of Education](https://www.fldoe.org
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -15,8 +15,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 6-8                | 84 + 24 of 114                       | 84 + 24 of 114                       |
 | Math           | 9-12               | 121 + 99 of 337, and 4 with a helper | 121 + 99 of 337, and 4 with a helper |
 | English        | K-2                | 12 + 20 of 79, and 19 with a helper  | 12 + 20 of 79, and 19 with a helper  |
-| English        | 3-5                | 26 + 22 of 78, and 25 with a helper  | 26 + 22 of 78, and 25 with a helper  |
-| English        | 6-8                | 20 + 31 of 72, and 19 with a helper  | 20 + 31 of 72, and 19 with a helper  |
+| English        | 3-5                | 26 + 20 of 78, and 25 with a helper  | 26 + 20 of 78, and 25 with a helper  |
+| English        | 6-8                | 15 + 24 of 72, and 19 with a helper  | 15 + 24 of 72, and 19 with a helper  |
 | English        | 9-12               | 24 + 50 of 96, and 19 with a helper  | 24 + 50 of 96, and 19 with a helper  |
 | English        | More than one band | 0 + 1 of 4, and 2 with a helper      | 0 + 1 of 4, and 2 with a helper      |
 | Science        | K-2                | 12 + 19 of 68, and 1 with a helper   | 12 + 19 of 68, and 1 with a helper   |

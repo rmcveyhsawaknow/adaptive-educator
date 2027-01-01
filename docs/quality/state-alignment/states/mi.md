@@ -6,7 +6,7 @@ Department of education: [Michigan Department of Education](https://www.michigan
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -16,7 +16,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 9-12               | 189 + 0 of 192, and 3 with a helper    | 189 + 0 of 192, and 3 with a helper    |
 | English        | K-2                | 100 + 6 of 224, and 39 with a helper   | 100 + 6 of 224, and 39 with a helper   |
 | English        | 3-5                | 158 + 0 of 262, and 104 with a helper  | 158 + 0 of 262, and 104 with a helper  |
-| English        | 6-8                | 160 + 11 of 273, and 102 with a helper | 160 + 11 of 273, and 102 with a helper |
+| English        | 6-8                | 141 + 11 of 273, and 102 with a helper | 141 + 11 of 273, and 102 with a helper |
 | English        | 9-12               | 116 + 0 of 228, and 110 with a helper  | 116 + 0 of 228, and 110 with a helper  |
 | English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science        | K-2                | 23 + 4 of 35, and 7 with a helper      | 23 + 4 of 35, and 7 with a helper      |
@@ -27,10 +27,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5                | 9 + 72 of 139                          | 9 + 72 of 139                          |
 | Social studies | 6-8                | 5 + 83 of 154                          | 5 + 83 of 154                          |
 | Social studies | 9-12               | 6 + 64 of 143, and 3 with a helper     | 6 + 64 of 143, and 3 with a helper     |
-| Computing      | K-2                | 12 + 0 of 18, and 6 with a helper      | 13 + 0 of 18, and 5 with a helper      |
-| Computing      | 3-5                | 9 + 12 of 21                           | 11 + 9 of 21, and 1 with a helper      |
-| Computing      | 6-8                | 10 + 9 of 23                           | 13 + 9 of 23, and 1 with a helper      |
-| Computing      | 9-12               | 9 + 33 of 58                           | 15 + 32 of 58, and 7 with a helper     |
+| Computing      | K-2                | 12 + 0 of 18, and 6 with a helper      | 12 + 0 of 18, and 6 with a helper      |
+| Computing      | 3-5                | 9 + 12 of 21                           | 9 + 12 of 21                           |
+| Computing      | 6-8                | 10 + 9 of 23                           | 10 + 9 of 23                           |
+| Computing      | 9-12               | 9 + 33 of 58                           | 9 + 33 of 58                           |
 
 Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Michigan itself.
 
