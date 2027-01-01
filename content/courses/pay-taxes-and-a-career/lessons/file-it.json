@@ -5,7 +5,7 @@
   "summary": "Know who has to file, which papers to use, when each step is due, and where help is free.",
   "skills": ["social-studies.economics.income-taxes"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 19,
   "steps": [
     {
       "id": "hook",
@@ -131,6 +131,84 @@
       "sources": ["must-file", "standard", "own-return", "dependent", "tax-number"]
     },
     {
+      "id": "try-dependent",
+      "type": "check",
+      "title": "Who is a dependent?",
+      "item": {
+        "id": "dependent-who",
+        "type": "multi",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Mr. Ito lives with four people. Who can be his *dependent*? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "his daughter, 9, whom he looks after"
+          },
+          {
+            "id": "b",
+            "text": "his sister, 30, who earns \\$48,000",
+            "feedback": "She pays for herself."
+          },
+          {
+            "id": "c",
+            "text": "his son, 20, a full-time student whom he supports"
+          },
+          {
+            "id": "d",
+            "text": "a friend who rents a room",
+            "feedback": "He pays rent, and looks after himself."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Whom does Mr. Ito support?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A dependent is a person whom you support, mostly a child. You may get credits for them. The dependents can’t count for themselves.",
+        "difficulty": 1.8,
+        "sources": ["dependent"]
+      }
+    },
+    {
+      "id": "try-schedule",
+      "type": "check",
+      "title": "Which pages?",
+      "item": {
+        "id": "schedule-which",
+        "type": "match",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "All three fill in Form 1040. Match each person with the extra page that they need.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Lea has a small firm that cleans windows.",
+            "right": "Schedule C"
+          },
+          {
+            "id": "b",
+            "left": "Tom has \\$4,000 of interest from three banks.",
+            "right": "Schedule B"
+          },
+          {
+            "id": "c",
+            "left": "Amy has one W-2, and nothing else.",
+            "right": "no extra page"
+          }
+        ],
+        "hints": [
+          {
+            "text": "C is for a business. B is for a lot of interest.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The 1040 is the same for all. A schedule is added only when there is something to put on it.",
+        "difficulty": 2.3,
+        "sources": ["must-file"]
+      }
+    },
+    {
       "id": "worked",
       "type": "example",
       "title": "Should she file?",
@@ -229,6 +307,43 @@
         "explanation": "Employees pay little by little. People who work for themselves have to do it on their own, in four parts.",
         "difficulty": 1.8,
         "sources": ["april", "quarterly"]
+      }
+    },
+    {
+      "id": "try-property-tax",
+      "type": "check",
+      "title": "And the house?",
+      "item": {
+        "id": "property-when",
+        "type": "choice",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Ben buys a house in May. When does he pay property tax?",
+        "options": [
+          {
+            "id": "a",
+            "text": "on each payday, together with the income tax",
+            "feedback": "This is how income tax is paid."
+          },
+          {
+            "id": "b",
+            "text": "once or twice a year, on the days that the county sets"
+          },
+          {
+            "id": "c",
+            "text": "only once, on the day when he buys the house",
+            "feedback": "This tax comes back each year."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is it a tax on buying, or on owning?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Property tax is due each year for as long as he owns the house. Often the lender collects a part of it each month.",
+        "difficulty": 1.8,
+        "sources": ["property"]
       }
     },
     {
@@ -356,7 +471,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, the last lab: “A year on the table”. Then the final check."
+      "body": "Next, the last lab: “A year on the table”. Then two checks."
     }
   ]
 }
