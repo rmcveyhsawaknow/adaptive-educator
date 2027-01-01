@@ -1,0 +1,255 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-label-desk",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "minutes": 15,
+  "title": "The label desk",
+  "summary": "Six gaps are left before the museum opens. Choose the card that belongs in each place.",
+  "skills": [
+    "ela.vocabulary.words-in-place",
+    "ela.vocabulary.old-roots",
+    "ela.vocabulary.check-the-entry",
+    "ela.vocabulary.linked-words",
+    "ela.vocabulary.said-and-meant",
+    "ela.vocabulary.connotation"
+  ],
+  "difficulty": 1,
+  "place": {
+    "bay": "desk"
+  },
+  "goal": "The museum opens at four, and six places are still empty. (The museum and the log are made up.) Bring one card to each place, in any order. The old ship, “Missing word,” gets the word for this gap: “After the storm, divers ___ the bell from the wreck.” The open book, “Right entry,” gets the entry that fits here: “We lowered the lead to find out how deep the sea was.” The question mark, “Doubt,” gets the word for the look of a visitor who does not believe a story. The chain, “Same link,” gets the pair that belongs together in the same way as “hull and ship.” The masks, “Irony,” get the line from the log that says the opposite of what the keeper feels. The scales, “Fair label,” get the label that only tells what happened, with no blame and no praise. The other cards stay on the desk.",
+  "materials": [
+    {
+      "id": "ship",
+      "name": "Old ship “Missing word”",
+      "equipment": "scene-old-ship",
+      "only": true
+    },
+    {
+      "id": "entry-place",
+      "name": "Open book “Right entry”",
+      "equipment": "scene-open-book",
+      "only": true
+    },
+    {
+      "id": "question",
+      "name": "Question mark “Doubt”",
+      "equipment": "scene-question",
+      "only": true
+    },
+    {
+      "id": "chain",
+      "name": "Chain “Same link”",
+      "equipment": "scene-chain",
+      "only": true
+    },
+    {
+      "id": "masks",
+      "name": "Masks “Irony”",
+      "equipment": "scene-masks",
+      "only": true
+    },
+    {
+      "id": "scales",
+      "name": "Scales “Fair label”",
+      "equipment": "scene-scales",
+      "only": true
+    },
+    {
+      "id": "w-receded",
+      "name": "Word: receded",
+      "equipment": "card"
+    },
+    {
+      "id": "e-lead-go",
+      "name": "Entry: lead (LEED), verb: go in front",
+      "equipment": "card"
+    },
+    {
+      "id": "p-storm",
+      "name": "Pair: storm and wreck",
+      "equipment": "card"
+    },
+    {
+      "id": "l-knock",
+      "name": "Log: The wind knocked, and I did not open.",
+      "equipment": "card"
+    },
+    {
+      "id": "w-salvaged",
+      "name": "Word: salvaged",
+      "equipment": "card"
+    },
+    {
+      "id": "f-pig",
+      "name": "Label: The keeper was too bullheaded to let any boat leave.",
+      "equipment": "card"
+    },
+    {
+      "id": "w-incredulous",
+      "name": "Word: incredulous",
+      "equipment": "card"
+    },
+    {
+      "id": "p-gull",
+      "name": "Pair: gull and bird",
+      "equipment": "card"
+    },
+    {
+      "id": "e-lead-metal",
+      "name": "Entry: lead (LED), noun: a heavy weight on a line",
+      "equipment": "card"
+    },
+    {
+      "id": "l-fine",
+      "name": "Log: The roof is gone. What a fine view of the stars!",
+      "equipment": "card"
+    },
+    {
+      "id": "f-no",
+      "name": "Label: The keeper let no boat leave in a storm.",
+      "equipment": "card"
+    },
+    {
+      "id": "w-beneficial",
+      "name": "Word: beneficial",
+      "equipment": "card"
+    },
+    {
+      "id": "p-wall",
+      "name": "Pair: wall and house",
+      "equipment": "card"
+    },
+    {
+      "id": "e-lead-clue",
+      "name": "Entry: lead (LEED), noun: a clue",
+      "equipment": "card"
+    },
+    {
+      "id": "l-blanket",
+      "name": "Log: The snow lay on the roof like a blanket.",
+      "equipment": "card"
+    },
+    {
+      "id": "f-hero",
+      "name": "Label: The heroic keeper bravely saved every boat.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "model",
+      "title": "The label desk",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-word",
+          "instruction": "“After the storm, divers ___ the bell from the wreck.” Which “Word” card fills the gap? Bring it to the old ship, “Missing word.”",
+          "action": "place",
+          "target": "w-salvaged",
+          "to": "ship",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What did the divers do with the bell?",
+          "feedback": "This card does not belong here. One “Word” card should tell what the divers did: they saved the bell from the wreck.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-entry",
+          "instruction": "“We lowered the lead from the bow to find out how deep the sea was.” Which “Entry” card fits *lead* here? Bring it to the open book, “Right entry.”",
+          "action": "place",
+          "target": "e-lead-metal",
+          "to": "entry-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It stands after *the*, and you can lower it into the water.",
+          "feedback": "This card does not belong here. One “Entry” card should fit a thing that you can lower into the water.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-doubt",
+          "instruction": "“The visitor heard the story of the sea monster and gave us an ___ look.” The visitor did not believe it. Which “Word” card fills the gap? Bring it to the question mark, “Doubt.”",
+          "action": "place",
+          "target": "w-incredulous",
+          "to": "question",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which word has a part that means *believe*?",
+          "feedback": "This card does not belong here. One “Word” card should say that somebody does not believe a thing. Look for the part *cred*.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-pair",
+          "instruction": "“*Hull* and *ship*” belong together. Which “Pair” card has the **same link**? Bring it to the chain, “Same link.”",
+          "action": "place",
+          "target": "p-wall",
+          "to": "chain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "“A hull is ___ a ship.” Try this sentence with each pair.",
+          "feedback": "This card does not belong here. One “Pair” card should have the same link as hull and ship: first the part, and then the whole.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-irony",
+          "instruction": "In which “Log” card does the keeper say the **opposite** of what he feels? Bring it to the masks, “Irony.”",
+          "action": "place",
+          "target": "l-fine",
+          "to": "masks",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "In which one does the text not fit what happened?",
+          "feedback": "This card does not belong here. One “Log” card should say something that does not fit what happened, so that you see through it.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-fair",
+          "instruction": "Which “Label” card tells only what happened, with **no blame and no praise**? Bring it to the scales, “Fair label.”",
+          "action": "place",
+          "target": "f-no",
+          "to": "scales",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for words that make you like or dislike the keeper.",
+          "feedback": "This card does not belong here. One “Label” card should give the fact, with no word that blames or praises the keeper.",
+          "find": true,
+          "stays": true
+        }
+      ]
+    }
+  ]
+}

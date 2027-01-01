@@ -1,0 +1,677 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "say-it-exactly",
+  "title": "Say it exactly",
+  "summary": "Twenty questions on pairs of words, on what is meant, and on words for school. Every text is new.",
+  "minutes": 27,
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "links",
+      "title": "How words belong together",
+      "domains": ["ela.vocabulary.linked-words"],
+      "floor": 0.25
+    },
+    {
+      "id": "meant",
+      "title": "Said and meant",
+      "domains": ["ela.vocabulary.said-and-meant"],
+      "floor": 0.25
+    },
+    {
+      "id": "feeling",
+      "title": "Words and their feelings",
+      "domains": ["ela.vocabulary.connotation"],
+      "floor": 0.2
+    },
+    {
+      "id": "school",
+      "title": "Words for school",
+      "domains": ["ela.vocabulary.words-for-school"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-links",
+      "type": "match",
+      "skills": ["ela.vocabulary.linked-words"],
+      "prompt": "How do the two words belong together? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "frost – icy road",
+          "right": "cause and effect"
+        },
+        {
+          "id": "p2",
+          "left": "chapter – novel",
+          "right": "part and whole"
+        },
+        {
+          "id": "p3",
+          "left": "oak – tree",
+          "right": "kind and group"
+        },
+        {
+          "id": "p4",
+          "left": "ancient – modern",
+          "right": "opposites"
+        },
+        {
+          "id": "p5",
+          "left": "begin – start",
+          "right": "nearly the same"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Make a short sentence with both words.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Frost makes roads icy. A chapter is part of a novel. An oak is a kind of tree. Ancient and modern are opposites. Begin and start mean nearly the same.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-analogy",
+      "type": "choice",
+      "skills": ["ela.vocabulary.linked-words"],
+      "prompt": "*Strings* are to *guitar* as *wheels* are to ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "round and turning",
+          "feedback": "That says what wheels are like. How do strings and guitar belong together?"
+        },
+        {
+          "id": "b",
+          "text": "road",
+          "feedback": "Wheels roll on it. But strings are ___ a guitar."
+        },
+        {
+          "id": "c",
+          "text": "bicycle"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "“Strings are ___ a guitar.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Strings are part of a guitar, and wheels are part of a bicycle.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "t-cause-analogy",
+      "type": "choice",
+      "skills": ["ela.vocabulary.linked-words"],
+      "prompt": "*Germ* is to *illness* as *joke* is to ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "laughter"
+        },
+        {
+          "id": "b",
+          "text": "comedian",
+          "feedback": "That is the one who tells it. What does a germ do?"
+        },
+        {
+          "id": "c",
+          "text": "sad",
+          "feedback": "That is close to an opposite. What does a germ do?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "“A germ can ___ an illness.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A germ can cause an illness, and a joke can cause laughter.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-use-link",
+      "type": "choice",
+      "skills": ["ela.vocabulary.linked-words"],
+      "prompt": "“Copper, tin and other **alloys**,” writes a student. The teacher writes beside it: “Copper is not an alloy. *Bronze* is, since it is a mix of two metals.” What do the notes tell you about *alloy*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An alloy is any metal that you can find in the ground.",
+          "feedback": "Copper is a metal, and it is not an alloy."
+        },
+        {
+          "id": "b",
+          "text": "An alloy is a mix of metals, and bronze is one kind."
+        },
+        {
+          "id": "c",
+          "text": "Alloy is another word for copper.",
+          "feedback": "The teacher says that copper is no alloy."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How do *bronze* and *alloy* belong together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Bronze is one kind of alloy, and the reason is that it is a mix of metals.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-group",
+      "type": "choice",
+      "skills": ["ela.vocabulary.linked-words"],
+      "prompt": "“The shop sold hammers, saws and other **implements**.” What are *implements*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "things made of wood",
+          "feedback": "A saw has a blade. Look at the words *and other*."
+        },
+        {
+          "id": "b",
+          "text": "shops that sell hammers",
+          "feedback": "Look at the words *and other*."
+        },
+        {
+          "id": "c",
+          "text": "tools"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "To which group do hammers and saws belong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*And other* tells you that hammers and saws are implements. So the word means *tools*.",
+      "difficulty": 0.8
+    },
+    {
+      "id": "t-person",
+      "type": "choice",
+      "skills": ["ela.vocabulary.said-and-meant"],
+      "prompt": "“The old stairs groaned under every visitor, and at five o’clock they sighed with relief.” What does this tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The stairs creak, and it is quiet after five."
+        },
+        {
+          "id": "b",
+          "text": "The stairs are quite new, and nobody uses them.",
+          "feedback": "Read the word before *stairs*. And who walks on them?"
+        },
+        {
+          "id": "c",
+          "text": "A visitor was ill on the stairs.",
+          "feedback": "Who groans in this sentence?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do the stairs really do when people walk on them? What happens at five?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Old stairs creak. When the last visitor has gone, they are quiet, as if they could rest at last.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "t-allusion",
+      "type": "choice",
+      "skills": ["ela.vocabulary.said-and-meant"],
+      "prompt": "“Our library is a fortress, with cameras on every wall. But its *Achilles’ heel* is a window in the cellar.” What do you learn about the window?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is the oldest window in the library.",
+          "feedback": "The hint is at a story. What was special about the heel?"
+        },
+        {
+          "id": "b",
+          "text": "It is the one weak place."
+        },
+        {
+          "id": "c",
+          "text": "It has the shape of a foot.",
+          "feedback": "The hint is at a story, and not at a real heel."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where could Achilles be hurt?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Achilles could be hurt only at the heel. The window is the only place where someone could get in.",
+      "difficulty": 1.35,
+      "sources": ["mw-achilles"]
+    },
+    {
+      "id": "t-irony",
+      "type": "choice",
+      "skills": ["ela.vocabulary.said-and-meant"],
+      "prompt": "Lin’s train is two hours late. It is cold, and the café is closed. Lin says: “This is just how I wanted to spend my evening.” What does Lin mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lin likes cold train stations.",
+          "feedback": "Does what Lin says fit what happens?"
+        },
+        {
+          "id": "b",
+          "text": "Lin had planned to come two hours early.",
+          "feedback": "Nobody says so."
+        },
+        {
+          "id": "c",
+          "text": "Lin does not like this at all."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Does what Lin says fit what happens?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A cold station and a late train are nothing to wish for. Lin says the opposite of what is meant. That is irony.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "t-pun",
+      "type": "choice",
+      "skills": ["ela.vocabulary.said-and-meant"],
+      "prompt": "“The past, the present and the future walked into a room. It was *tense*.” Which two meanings make the joke?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a form of a verb, and a room full of stress"
+        },
+        {
+          "id": "b",
+          "text": "a kind of tent, and a room that is full of people",
+          "feedback": "No meaning of *tense* has to do with a tent."
+        },
+        {
+          "id": "c",
+          "text": "an old story, and a new one",
+          "feedback": "Which word plays with two meanings?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Past, present and future: what are they called in grammar? And how can a room feel?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In grammar, past, present and future are *tenses*. A room can be *tense* when everybody is under stress.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "t-tone",
+      "type": "choice",
+      "skills": ["ela.vocabulary.said-and-meant"],
+      "prompt": "“The town *woke up*. Paint *danced* over the old walls, and music *leaned out* of every window.” What is the tone?",
+      "options": [
+        {
+          "id": "a",
+          "text": "sad",
+          "feedback": "Which feeling do *danced* and *woke up* carry?"
+        },
+        {
+          "id": "b",
+          "text": "happy"
+        },
+        {
+          "id": "c",
+          "text": "angry",
+          "feedback": "Which feeling do *danced* and *woke up* carry?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What kind of person dances and leans out of the window?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The town, the paint and the music act like cheerful people. That makes the tone happy.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-comparison",
+      "type": "choice",
+      "skills": ["ela.vocabulary.said-and-meant"],
+      "prompt": "“Reading his report was like walking through deep mud in good shoes.” What does the comparison say about the report?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is about farming.",
+          "feedback": "The mud is only in the comparison."
+        },
+        {
+          "id": "b",
+          "text": "It is short, clear and quick to read.",
+          "feedback": "How fast do you walk in deep mud?"
+        },
+        {
+          "id": "c",
+          "text": "It is slow, hard and no pleasure."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How do you move in deep mud? How do you feel about your shoes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You move slowly, each step is hard, and you are sorry that you began. The tone is mocking.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "t-label-word",
+      "type": "choice",
+      "skills": ["ela.vocabulary.connotation"],
+      "prompt": "A **neutral** label should say that a captain did not turn back. Which one is neutral?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The captain pigheadedly sailed on.",
+          "feedback": "This blames the captain."
+        },
+        {
+          "id": "b",
+          "text": "The captain sailed on."
+        },
+        {
+          "id": "c",
+          "text": "The captain bravely sailed on.",
+          "feedback": "This praises the captain."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one gives only the fact?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Pigheadedly* blames, and *bravely* praises. The plain sentence only says what happened.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "t-order-words",
+      "type": "choice",
+      "skills": ["ela.vocabulary.connotation"],
+      "prompt": "Three people write about one long speech. **1:** “It was *detailed*.” **2:** “It was *long-winded*.” **3:** “It was *long*.” Who liked it, and who did not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Writer 1 liked it, and writer 2 did not."
+        },
+        {
+          "id": "b",
+          "text": "Writer 2 liked it, and writer 3 did not.",
+          "feedback": "*Long-winded* says that someone uses far too many words."
+        },
+        {
+          "id": "c",
+          "text": "Nobody says anything about liking it.",
+          "feedback": "Two of the words carry a feeling."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which word praises, and which one blames?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Detailed* is praise: it told a lot. *Long-winded* blames. *Long* is only a fact.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-swap",
+      "type": "choice",
+      "skills": ["ela.vocabulary.connotation"],
+      "prompt": "“The visitors **demanded** to see the bell.” The guide says: “They were very friendly about it.” Which word should replace *demanded*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "insisted",
+          "feedback": "This is still quite strong. The visitors were friendly."
+        },
+        {
+          "id": "b",
+          "text": "ordered",
+          "feedback": "This is as strong as *demanded*."
+        },
+        {
+          "id": "c",
+          "text": "asked"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which word sounds friendly?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Demanded*, *insisted* and *ordered* all put pressure on someone. Friendly people ask.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-tasks",
+      "type": "match",
+      "skills": ["ela.vocabulary.words-for-school"],
+      "prompt": "What does each task want from you? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“Analyze the ad.”",
+          "right": "show how its parts work on people"
+        },
+        {
+          "id": "p2",
+          "left": "“Infer the weather from the photo.”",
+          "right": "find it out from clues"
+        },
+        {
+          "id": "p3",
+          "left": "“Justify your answer.”",
+          "right": "give reasons for it"
+        },
+        {
+          "id": "p4",
+          "left": "“Summarize the chapter.”",
+          "right": "say its main points in short"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you do with parts, with clues, with reasons and with main points?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Analyze: look at the parts. Infer: use clues. Justify: give reasons. Summarize: say the main points.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-academic",
+      "type": "choice",
+      "skills": ["ela.vocabulary.words-for-school"],
+      "prompt": "“Half of the seeds got light, and half did not. Everything else was the same. Only the seeds with light grew green. So light was the ___.” Which word fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "summary",
+          "feedback": "A summary tells the main points of a text."
+        },
+        {
+          "id": "b",
+          "text": "deciding factor"
+        },
+        {
+          "id": "c",
+          "text": "approximate number",
+          "feedback": "The text gives no number that is close to another one."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What led to the result?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Light made the difference. A factor is something that leads to a result, and here it decided.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-significant",
+      "type": "choice",
+      "skills": ["ela.vocabulary.words-for-school"],
+      "prompt": "Which sentence uses **significant** well?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The change was significant: the number of visitors went from 40 to 400.”"
+        },
+        {
+          "id": "b",
+          "text": "“The change was significant: 400 visitors came, and the year before it was 401.”",
+          "feedback": "Is one visitor out of 400 large enough to matter?"
+        },
+        {
+          "id": "c",
+          "text": "“The significant asked for a ticket.”",
+          "feedback": "*Significant* describes something. It is not a person."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which change is large enough to matter?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From 40 to 400 is ten times as many. One visitor less is hardly a change.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-ebb",
+      "type": "choice",
+      "skills": ["ela.vocabulary.words-for-school"],
+      "prompt": "“The current runs away from the shore from noon to six.” Which word belongs on the label?",
+      "options": [
+        {
+          "id": "a",
+          "text": "flood",
+          "feedback": "That is the current toward the shore."
+        },
+        {
+          "id": "b",
+          "text": "range",
+          "feedback": "That is a height."
+        },
+        {
+          "id": "c",
+          "text": "ebb"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is it the current toward the shore, or away from it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The current away from the shore is the ebb.",
+      "difficulty": 0.45,
+      "sources": ["noaa-tides"]
+    },
+    {
+      "id": "t-range",
+      "type": "choice",
+      "skills": ["ela.vocabulary.words-for-school"],
+      "prompt": "A label says: “At new moon we have a *spring tide*.” What do you expect for the **range**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is larger than usual."
+        },
+        {
+          "id": "b",
+          "text": "It is smaller than usual.",
+          "feedback": "At new moon, moon and sun pull together."
+        },
+        {
+          "id": "c",
+          "text": "There is none, since it is not spring.",
+          "feedback": "The name has nothing to do with the season."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to high water and low water at a spring tide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At a new or full moon, high water is higher and low water is lower. So the range is larger.",
+      "difficulty": 0.95,
+      "sources": ["noaa-tides"]
+    },
+    {
+      "id": "t-worth",
+      "type": "choice",
+      "skills": ["ela.vocabulary.words-for-school"],
+      "prompt": "You read about bees: “The *evidence* shows that a *drone* has no stinger.” In history class, you will need one of these words again. Which one, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "*drone*, since bees are important",
+          "feedback": "They are. But will you write about drones in history?"
+        },
+        {
+          "id": "b",
+          "text": "*evidence*, since history also has to prove what it says"
+        },
+        {
+          "id": "c",
+          "text": "both, since each new word is worth the same",
+          "feedback": "Which one will you meet in every subject?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which word belongs to one subject, and which one to all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Evidence* is a word for every subject. *Drone* belongs to bees, and you can look it up when you need it.",
+      "difficulty": 0.95
+    }
+  ]
+}
