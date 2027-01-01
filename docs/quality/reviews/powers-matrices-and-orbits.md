@@ -1,7 +1,7 @@
 # Review of Powers, matrices and orbits
 
 - Verdict: passed
-- Fingerprint: 093dcaa55628c143
+- Fingerprint: 6d591f5d6fdcd775
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -35,3 +35,4 @@
 
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+- 2027-01-01, [#1770](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1770), rechecked by the Quality team, not the author. After the state evaluation (#1556), the learner finds an inverse whose determinant is not 1, solves a 3 by 3 system with a spreadsheet, and puts the derivations for ellipse and hyperbola in order. Each derivation has only one right order. Every change was read, every new number, answer and reply to a wrong answer was worked out again, the new pictures were looked at, and every changed lesson, lab and test was played.
