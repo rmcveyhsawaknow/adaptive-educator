@@ -27,8 +27,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 6-8    | 2 + 75 of 183                            | 2 + 75 of 183                            |
 | Social studies   | 9-12   | 2 + 141 of 279                           | 2 + 141 of 279                           |
 | Computing        | K-2    | 10 + 21 of 54                            | 32 + 7 of 54, and 15 with a helper       |
-| Computing        | 3-5    | 16 + 42 of 65                            | 19 + 40 of 65, and 4 with a helper       |
-| Computing        | 6-8    | 11 + 43 of 66                            | 18 + 46 of 66                            |
+| Computing        | 3-5    | 16 + 42 of 65                            | 21 + 36 of 65, and 6 with a helper       |
+| Computing        | 6-8    | 11 + 43 of 66                            | 19 + 45 of 66                            |
 | Computing        | 9-12   | 6 + 41 of 64                             | 11 + 46 of 64, and 4 with a helper       |
 | Personal finance | 3-5    | 4 + 9 of 14                              | 4 + 9 of 14                              |
 | Personal finance | 6-8    | 7 + 10 of 18                             | 7 + 10 of 18                             |

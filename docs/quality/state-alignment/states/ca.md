@@ -29,8 +29,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 9-12               | 0 + 92 of 178                          | 0 + 92 of 178                          |
 | Social studies | More than one band | 0 + 5 of 5                             | 0 + 5 of 5                             |
 | Computing      | K-2                | 3 + 8 of 20                            | 13 + 2 of 20, and 4 with a helper      |
-| Computing      | 3-5                | 9 + 13 of 23                           | 11 + 12 of 23                          |
-| Computing      | 6-8                | 9 + 11 of 24                           | 12 + 12 of 24                          |
+| Computing      | 3-5                | 9 + 13 of 23                           | 12 + 10 of 23, and 1 with a helper     |
+| Computing      | 6-8                | 9 + 11 of 24                           | 12 + 11 of 24, and 1 with a helper     |
 | Computing      | 9-12               | 6 + 37 of 60                           | 11 + 41 of 60, and 3 with a helper     |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 45 of our courses with tests or program standards of California. What they found stands in the result of each course.

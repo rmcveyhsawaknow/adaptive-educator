@@ -27,8 +27,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8    | 35 + 24 of 71, and 3 with a helper     | 35 + 24 of 71, and 3 with a helper     |
 | Social studies | 9-12   | 24 + 37 of 106, and 1 with a helper    | 24 + 37 of 106, and 1 with a helper    |
 | Computing      | K-2    | 4 + 6 of 23                            | 13 + 2 of 23, and 5 with a helper      |
-| Computing      | 3-5    | 8 + 16 of 26                           | 10 + 14 of 26                          |
-| Computing      | 6-8    | 10 + 12 of 29                          | 13 + 13 of 29                          |
+| Computing      | 3-5    | 8 + 16 of 26                           | 10 + 13 of 26, and 1 with a helper     |
+| Computing      | 6-8    | 10 + 12 of 29                          | 13 + 12 of 29, and 1 with a helper     |
 | Computing      | 9-12   | 9 + 37 of 71                           | 15 + 39 of 71, and 3 with a helper     |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Illinois. What they found stands in the result of each course.
