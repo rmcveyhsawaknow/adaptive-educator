@@ -1,10 +1,10 @@
 # Review of Messages, codes and your name online
 
 - Verdict: passed
-- Fingerprint: 84d737ef1065a627
+- Fingerprint: dfc2e134f938533b
 - Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
-- Owner sign-off: not a trades course. Ryan approved the [safety sentences of the course](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1688#issuecomment-8268863943) on 2027-01-01. The review compared them word for word with the course
+- Owner sign-off: not a trades course. Ryan approved the [safety sentences of the course](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1688#issuecomment-8268863943) on 2027-01-01. The review compared them word for word with the course. Ryan also approved the [new passages on how to prevent cyberbullying](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1688#issuecomment-8281250029) on 2027-01-01
 
 ## Points
 
@@ -37,3 +37,7 @@
 - The read-aloud voice was not listened to.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2027-01-01: changed in [#1835](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1835) after the evaluation. New are the lesson `name-the-maker` on how to cite photos, sound and video, and checks and test questions for all learners on licenses, footprints, rules and cyberbullying. The safety passages in `when-it-turns-mean` and in the test were compared word for word with the list that Ryan approved. The helper task now asks for a shared document and two messages, and was read on a phone screen. Every change was read, each new source was opened, and the changed activities were played in 3D and in flat view with the keyboard on a desktop.

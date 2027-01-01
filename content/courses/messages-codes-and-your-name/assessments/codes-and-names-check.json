@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "codes-and-names-check",
-  "minutes": 45,
+  "minutes": 58,
   "title": "Show what you can do",
-  "summary": "Thirty-three questions and tasks about codes, messages, your name online, rules, rights and work with many people.",
+  "summary": "Forty-three questions and tasks about codes, messages, your name online, rules, rights and work with many people.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -98,6 +98,38 @@
         }
       ],
       "explanation": "$64 + 16 + 2 + 1 = 83$.",
+      "difficulty": 0.5,
+      "sources": ["etsu"]
+    },
+    {
+      "id": "t-bits-work",
+      "type": "match",
+      "skills": ["computing.data.number-bases"],
+      "prompt": "A phone records a song. What happens to the bits?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "store",
+          "right": "They are still there the next morning."
+        },
+        {
+          "id": "p2",
+          "left": "send",
+          "right": "They go to a speaker across the room as radio signals."
+        },
+        {
+          "id": "p3",
+          "left": "change",
+          "right": "The song gets louder, so each number in it is made larger."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Does the pattern stay, travel, or become another one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pattern is kept, passed on, or worked out anew. In all three cases it is made of 0 and 1.",
       "difficulty": 0.5,
       "sources": ["etsu"]
     },
@@ -583,6 +615,38 @@
       "sources": ["case-western", "nsw-footprint"]
     },
     {
+      "id": "t-on-others",
+      "type": "choice",
+      "skills": ["computing.design.online-identity"],
+      "prompt": "Sam writes on a public page: “Nora Lind taught me to swim. She is so patient!” Two years later, a pool looks for a helper and searches for Nora’s name. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A post by Sam is a part of Nora’s footprint, and here it can help her."
+        },
+        {
+          "id": "b",
+          "text": "Only what Nora writes herself can be found.",
+          "feedback": "Her name stands in Sam’s post."
+        },
+        {
+          "id": "c",
+          "text": "The post has an effect on Sam only.",
+          "feedback": "The pool reads about Nora."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who wrote it? Whom is it about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What you write about others follows *them*. A kind post can help, and a mean one can harm.",
+      "difficulty": 1,
+      "sources": ["case-western", "nsw-footprint"]
+    },
+    {
       "id": "t-manage",
       "type": "choice",
       "skills": ["computing.design.online-identity"],
@@ -714,31 +778,31 @@
       "id": "t-harm-all",
       "type": "choice",
       "skills": ["computing.design.against-bullying"],
-      "prompt": "Ray writes cruel things about a boy for weeks. Whom does it harm in the end?",
+      "prompt": "For weeks, Ray has written cruel things about a boy. “It only hurts him,” says Ray. Which harm is done to **Ray himself**?",
       "options": [
         {
           "id": "a",
-          "text": "only the boy",
-          "feedback": "What about those who read it, and Ray?"
+          "text": "He is afraid of each new message, and sleeps badly.",
+          "feedback": "That is the harm to the boy."
         },
         {
           "id": "b",
-          "text": "no one, if the boy never reads it",
-          "feedback": "Others read it and treat him differently."
+          "text": "He reads it all and fears that he could be next.",
+          "feedback": "That is the harm to those who watch."
         },
         {
           "id": "c",
-          "text": "the boy, those who watch, and Ray himself"
+          "text": "He has to see the principal, and his friends no longer trust him."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "Who else is part of it?",
+          "text": "What changes in the life of Ray?",
           "cost": 0.25
         }
       ],
-      "explanation": "The boy suffers. Those who watch may feel unsafe. Ray can get into trouble at school and with the law, and lose the trust of others.",
+      "explanation": "The boy is hurt the most. But those who watch are harmed, too, and so is the one who does it.",
       "difficulty": 1.5,
       "sources": ["nctsn-effects", "louisiana"]
     },
@@ -774,6 +838,38 @@
       "difficulty": 1
     },
     {
+      "id": "t-prevent",
+      "type": "choice",
+      "skills": ["computing.design.against-bullying"],
+      "prompt": "In the chat of a team, someone jokes about the old shoes of Nils. Three people laugh. It was only once so far. What helps most, so that it does **not** become bullying?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All wait and see if it happens again tomorrow.",
+          "feedback": "Each laugh makes the next joke easier."
+        },
+        {
+          "id": "b",
+          "text": "They answer with jokes about the one who began.",
+          "feedback": "Then there are two targets."
+        },
+        {
+          "id": "c",
+          "text": "One who feels safe to do so writes, “Leave it, that is not funny,” and the others do not join in or pass it on."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the one who jokes want from the others?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without people who laugh and share, it ends early.",
+      "difficulty": 1,
+      "sources": ["ucla-cyberbullying"]
+    },
+    {
       "id": "t-aup",
       "type": "choice",
       "skills": ["computing.design.against-bullying"],
@@ -803,6 +899,38 @@
       ],
       "explanation": "A policy says how to use the network, so that people and their data are safe.",
       "difficulty": 0.5,
+      "sources": ["chicago-policy"]
+    },
+    {
+      "id": "t-speak-up",
+      "type": "choice",
+      "skills": ["computing.design.against-bullying"],
+      "prompt": "Two younger students share one account on a school computer, “because it is faster.” You want to help them use it safely. What is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Explain why each account belongs to one person, and show them how to switch quickly."
+        },
+        {
+          "id": "b",
+          "text": "Change their password, so that they learn a lesson.",
+          "feedback": "You have no permission to do that."
+        },
+        {
+          "id": "c",
+          "text": "Write on the class page that they break the rules.",
+          "feedback": "That shames them, and does not help."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would make them want to keep the rule?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They learn the reason and a good way. To stand up for a rule means to help others keep it.",
+      "difficulty": 1,
       "sources": ["chicago-policy"]
     },
     {
@@ -902,6 +1030,38 @@
       "sources": ["law-damages"]
     },
     {
+      "id": "t-consequence",
+      "type": "match",
+      "skills": ["computing.design.rights-and-licenses"],
+      "prompt": "What can follow?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "The story does not count for the contest, and people trust her less.",
+          "right": "Nell sends in a story by her cousin under her own name."
+        },
+        {
+          "id": "p2",
+          "left": "He may have to pay the maker of the music.",
+          "right": "Abe sells a game with a song that he had no right to use."
+        },
+        {
+          "id": "p3",
+          "left": "She can be charged with a crime.",
+          "right": "Rae gets into the computer of a shop without permission."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it about honesty, about a work, or about a computer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first is plagiarism, the second is copyright infringement, and the third is against the law on entering computers.",
+      "difficulty": 1,
+      "sources": ["csu-plagiarism", "law-damages", "law-computers"]
+    },
+    {
       "id": "t-fair",
       "type": "choice",
       "skills": ["computing.design.rights-and-licenses"],
@@ -966,6 +1126,102 @@
       "sources": ["stanford-open", "capitol-tech"]
     },
     {
+      "id": "t-licenses",
+      "type": "choice",
+      "skills": ["computing.design.rights-and-licenses"],
+      "prompt": "A school has a teacher who can program. She wants to fit a timetable program to the school. Which license allows it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Free for schools. You may not look into the program or change it.”",
+          "feedback": "It costs nothing, but it is not open source."
+        },
+        {
+          "id": "b",
+          "text": "“You may read and change the code. If you share your version, share its code under this license.”"
+        },
+        {
+          "id": "c",
+          "text": "“30 dollars a year for 20 devices. The code belongs to us.”",
+          "feedback": "She would pay, and still could not change it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where may she see the code and change it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "That is open source, with the rule of the GPL. “Free” is about the price, and “open” is about the code.",
+      "difficulty": 1,
+      "sources": ["wvu-licenses", "stanford-open"]
+    },
+    {
+      "id": "t-makers",
+      "type": "choice",
+      "skills": ["computing.design.rights-and-licenses"],
+      "prompt": "Two small firms make drawing programs. Firm A keeps its code closed, and firm B has opened it. Users find the same mistake in both. What is different **for the makers**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Firm A may not repair its program.",
+          "feedback": "It is the only one that may."
+        },
+        {
+          "id": "b",
+          "text": "Firm A must repair it alone. Firm B may get the repair from a stranger, but earns less from licenses."
+        },
+        {
+          "id": "c",
+          "text": "Firm B has to pay each stranger who reads the code.",
+          "feedback": "Anyone may read it for nothing."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who can see the code of each firm?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Closed code brings in money with each license, and all the work stays with the firm. Open code brings help.",
+      "difficulty": 1.5,
+      "sources": ["capitol-tech", "stanford-open"]
+    },
+    {
+      "id": "t-cc-photo",
+      "type": "choice",
+      "skills": ["computing.design.rights-and-licenses"],
+      "prompt": "Under a photo of a bridge stands “CC BY.” Vic wants it on the cover of the school paper. What may he do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, before he has paid.",
+          "feedback": "This license asks for no money."
+        },
+        {
+          "id": "b",
+          "text": "Use it, and name the maker."
+        },
+        {
+          "id": "c",
+          "text": "Use it, and write his own name under it.",
+          "feedback": "Then he would take the credit."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does “BY” ask for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "BY means that the maker must be named.",
+      "difficulty": 1,
+      "sources": ["cc"]
+    },
+    {
       "id": "t-cite",
       "type": "order",
       "skills": ["computing.design.rights-and-licenses"],
@@ -1000,6 +1256,75 @@
       ],
       "explanation": "Maker, date, title, what it is, site with link.",
       "difficulty": 1,
+      "sources": ["miami-cite"]
+    },
+    {
+      "id": "t-cite-sound",
+      "type": "choice",
+      "skills": ["computing.design.rights-and-licenses"],
+      "prompt": "A tool writes for a film on a video site: “*Reed, J. (2024). Ice on the lake [Video]. ViewTube. viewtube.example/31*.” On the page stands: “Uploaded by *Lake School*, January 9, 2024. J. Reed tells us about the ice.” What do you repair?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, since a name, a year and a link are there.",
+          "feedback": "Is it the right name? Is the date complete?"
+        },
+        {
+          "id": "b",
+          "text": "I take out *[Video]*, since everyone can see that it is a film.",
+          "feedback": "A reader of the list cannot see it."
+        },
+        {
+          "id": "c",
+          "text": "I put *Lake School* in the place of the maker, and write the full date."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who uploaded it? On which day?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The maker of a film on a video site is the one who uploaded it. J. Reed only speaks in it.",
+      "difficulty": 1,
+      "sources": ["miami-cite"]
+    },
+    {
+      "id": "t-sound-parts",
+      "type": "match",
+      "skills": ["computing.design.rights-and-licenses"],
+      "prompt": "A citation of a podcast: “*Mori, E. (Host). (2026, April 1). The last ferry (No. 7) [Audio podcast episode]. In Harbor Talk. harbortalk.example*.” What is what?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "the maker",
+          "right": "Mori, E."
+        },
+        {
+          "id": "p2",
+          "left": "the episode",
+          "right": "The last ferry"
+        },
+        {
+          "id": "p3",
+          "left": "the show",
+          "right": "Harbor Talk"
+        },
+        {
+          "id": "p4",
+          "left": "the kind",
+          "right": "Audio podcast episode"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What stands at the front? What stands after “In”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The episode is one part of the show, so both are named.",
+      "difficulty": 0.5,
       "sources": ["miami-cite"]
     },
     {
