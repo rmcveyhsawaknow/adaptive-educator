@@ -1,7 +1,7 @@
 # Review of Hard texts in history and science
 
 - Verdict: passed
-- Fingerprint: e28185bce89e5586
+- Fingerprint: 39a812a1e9f44c94
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,3 +37,4 @@
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 - 2027-01-01, [#1805](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1805), rechecked by the Quality team, not the author. The course was changed after the evaluation of its standards: two statements about what the sources say are now exact, the lab `method-seven` asks for a look at the smooth sand before each new run, and the test has five more tasks. The quotes from the U.S. Geological Survey and Federalist No. 10 were compared with the pages. Every change was read, each new number and answer was worked out again, and every changed lesson, lab and test was played.
+- 2027-01-01, [#1805](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1805), rechecked by the Quality team, not the author. The codes of standard 10 were taken off, since "Whole texts, alone" carries them. Two sentences on history and science, a hint and the goal of one test task are more exact. Every change was read, each new fact, number and answer was checked, and the changed lessons, labs and tests were played.

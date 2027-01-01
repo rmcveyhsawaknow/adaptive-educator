@@ -1,7 +1,7 @@
 # Review of Talk, listen, decide
 
 - Verdict: passed
-- Fingerprint: 54d76777537031c2
+- Fingerprint: 9b4acf2394c6b896
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -35,3 +35,4 @@
 - No helper has tried the two helper lessons yet.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+- 2027-01-01, [#1807](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1807), rechecked by the Quality team, not the author. A first round found three points, all mended: a graph that could not be read as exactly as its question asked (the numbers now stand at the dots), a test question whose answer stood in another one, and a sentence that said more than the graph shows. Every change was read, each new fact, number and answer was checked, and the changed lessons, labs and tests were played.
