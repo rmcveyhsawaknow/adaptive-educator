@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "powers-matrices-and-orbits-check",
-  "minutes": 45,
+  "minutes": 50,
   "title": "Show what you can do",
-  "summary": "Twenty-three tasks about identities, powers, matrices and curves with two centers.",
+  "summary": "Twenty-four tasks about identities, powers, matrices and curves with two centers.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -247,7 +247,7 @@
       ],
       "hints": [
         {
-          "text": "10 · (2x)³ · 1²",
+          "text": "The row 1, 5, 10, 10, 5, 1 gives how often. And the 2 gets a power, too.",
           "cost": 0.25
         }
       ],
@@ -355,7 +355,7 @@
       ],
       "hints": [
         {
-          "text": "6 · 4 − 5 · 3",
+          "text": "One product minus the other. Which two numbers stand on the same slope?",
           "cost": 0.25
         }
       ],
@@ -364,33 +364,38 @@
     },
     {
       "id": "t-inverse",
-      "type": "choice",
+      "type": "match",
       "skills": ["math.numbers.inverse-matrices"],
-      "prompt": "What is the inverse of $\\begin{bmatrix} 7 & 4 \\\\ 5 & 3 \\end{bmatrix}$?",
-      "options": [
+      "prompt": "Build the inverse of $\\begin{bmatrix} 6 & 2 \\\\ 7 & 3 \\end{bmatrix}$. Match each place with its number.",
+      "pairs": [
         {
           "id": "a",
-          "text": "$\\begin{bmatrix} -7 & 4 \\\\ 5 & -3 \\end{bmatrix}$",
-          "feedback": "7 and 3 change places, and 4 and 5 get the minus."
+          "left": "top left",
+          "right": "0.75"
         },
         {
           "id": "b",
-          "text": "$\\begin{bmatrix} 3 & -4 \\\\ -5 & 7 \\end{bmatrix}$"
+          "left": "top right",
+          "right": "−0.5"
         },
         {
           "id": "c",
-          "text": "$\\begin{bmatrix} 3 & 4 \\\\ 5 & 7 \\end{bmatrix}$",
-          "feedback": "4 and 5 need the other sign."
+          "left": "bottom left",
+          "right": "−1.75"
+        },
+        {
+          "id": "d",
+          "left": "bottom right",
+          "right": "1.5"
         }
       ],
-      "answer": "b",
       "hints": [
         {
-          "text": "D = 1",
+          "text": "Work out the determinant first. What do you do with it at the end?",
           "cost": 0.25
         }
       ],
-      "explanation": "Change places, change signs, divide by 1. Test: 3 · 7 − 4 · 5 = 1.",
+      "explanation": "D = 18 − 14 = 4. From 3, −2, −7 and 6 you get 0.75, −0.5, −1.75 and 1.5.",
       "difficulty": 2.5
     },
     {
@@ -407,7 +412,7 @@
       ],
       "hints": [
         {
-          "text": "−4 · 19 + 3 · 27",
+          "text": "The lower row of the inverse gives y.",
           "cost": 0.25
         }
       ],
@@ -449,30 +454,27 @@
       "id": "t-three",
       "type": "numeric",
       "skills": ["math.numbers.inverse-matrices"],
-      "prompt": "A computer gives $A^{-1} = \\begin{bmatrix} 1 & -1 & 0 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 1 \\end{bmatrix}$ for a system with the results 12, 9 and 2. What is the **second** unknown?",
-      "answer": 5,
+      "prompt": "Use a spreadsheet or a calculator that knows matrices. Solve 4x + y − z = 17, x − 3y + 2z = −4.5 and 2x + 5y + 3z = 14. What is **x**? Type a decimal.",
+      "answer": 3.5,
       "mistakes": [
         {
-          "answer": 3,
-          "feedback": "That is the first one."
-        },
-        {
           "answer": 2,
-          "feedback": "That is the third one."
+          "feedback": "That is y."
         },
         {
-          "answer": 7,
-          "feedback": "−2 · 2 is −4."
+          "answer": -1,
+          "feedback": "That is z."
         }
       ],
       "hints": [
         {
-          "text": "0 · 12 + 1 · 9 − 2 · 2",
+          "text": "Enter the nine numbers of the matrix and the three results. Mind the minus signs.",
           "cost": 0.25
         }
       ],
-      "explanation": "9 − 4 = 5.",
-      "difficulty": 2.9
+      "explanation": "x = 3.5, y = 2 and z = −1. Test in the first line: 14 + 2 + 1 = 17.",
+      "difficulty": 2.9,
+      "tolerance": 0.01
     },
     {
       "id": "t-ellipse",
@@ -511,34 +513,83 @@
     },
     {
       "id": "t-ellipse-derive",
-      "type": "choice",
+      "type": "order",
       "skills": ["math.geometry.ellipses-hyperbolas"],
-      "prompt": "Foci (−6, 0) and (6, 0), sum 20. r is the distance to the right focus. Which two lines start the derivation?",
-      "options": [
+      "prompt": "The foci are (−6, 0) and (6, 0), and the sum of the distances is 20. Derive the equation. Put the lines in order.",
+      "entries": [
         {
           "id": "a",
-          "text": "$(x + 6)^2 + y^2 = 20 - r^2$ and $(x - 6)^2 + y^2 = r^2$",
-          "feedback": "The whole left distance, 20 − r, has to be squared."
+          "text": "The distances are r and 20 − r."
         },
         {
           "id": "b",
-          "text": "$(x + 6)^2 + y^2 = (20 - r)^2$ and $(x - 6)^2 + y^2 = r^2$"
+          "text": "(x + 6)² + y² = (20 − r)², and (x − 6)² + y² = r²"
         },
         {
           "id": "c",
-          "text": "$(x + 6)^2 + y^2 = (r + 20)^2$ and $(x - 6)^2 + y^2 = r^2$",
-          "feedback": "That would be a difference of 20, and not a sum."
+          "text": "24x = 400 − 40r, so r = 10 − 0.6x"
+        },
+        {
+          "id": "d",
+          "text": "x² − 12x + 36 + y² = 100 − 12x + 0.36x²"
+        },
+        {
+          "id": "e",
+          "text": "0.64x² + y² = 64"
+        },
+        {
+          "id": "f",
+          "text": "x² ÷ 100 + y² ÷ 64 = 1"
         }
       ],
-      "answer": "b",
       "hints": [
         {
-          "text": "The two distances are r and 20 − r.",
+          "text": "Where does r get its formula, and where is it put in?",
           "cost": 0.25
         }
       ],
-      "explanation": "Each distance is squared with Pythagoras.",
+      "explanation": "Names, squares, subtract, put in, gather, and divide by 64.",
       "difficulty": 2.6
+    },
+    {
+      "id": "t-hyperbola-derive",
+      "type": "order",
+      "skills": ["math.geometry.ellipses-hyperbolas"],
+      "prompt": "The foci are (−10, 0) and (10, 0), and the difference of the distances is 12. Derive the equation for the right part. Put the lines in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The distances are r and r + 12."
+        },
+        {
+          "id": "b",
+          "text": "(x + 10)² + y² = (r + 12)², and (x − 10)² + y² = r²"
+        },
+        {
+          "id": "c",
+          "text": "40x = 24r + 144, so r = (5x − 18) ÷ 3"
+        },
+        {
+          "id": "d",
+          "text": "9(x² − 20x + 100) + 9y² = 25x² − 180x + 324"
+        },
+        {
+          "id": "e",
+          "text": "16x² − 9y² = 576"
+        },
+        {
+          "id": "f",
+          "text": "x² ÷ 36 − y² ÷ 64 = 1"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where does r get its formula, and where is it put in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Names, squares, subtract, put in, gather, and divide by 576.",
+      "difficulty": 2.65
     },
     {
       "id": "t-orbit",

@@ -5,7 +5,7 @@
   "summary": "Get two more formulas from the first one, and use all of them.",
   "skills": ["math.functions.angle-sums"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -47,7 +47,7 @@
       "id": "hook",
       "type": "text",
       "title": "Turn a sine into a cosine",
-      "body": "You have no formula for sin(s + t) yet. But in a right triangle, the sine of one angle is the cosine of the other one: $\\sin x = \\cos\\left(\\frac{\\pi}{2} - x\\right)$. So write the sine as a cosine, and use what you have."
+      "body": "You have no formula for sin(s + t) yet. But in a right triangle, the sine of one angle is the cosine of the other one: $\\sin x = \\cos\\left(\\frac{\\pi}{2} - x\\right)$. Is this true for **every** angle? Yes: the formula for a difference gives $\\cos\\frac{\\pi}{2}\\cos x + \\sin\\frac{\\pi}{2}\\sin x = 0 \\cdot \\cos x + 1 \\cdot \\sin x$. So write the sine as a cosine, and use what you have."
     },
     {
       "id": "sine-sum",
@@ -263,39 +263,77 @@
       }
     },
     {
-      "id": "try-sine-proof",
+      "id": "try-tangent-proof",
       "type": "check",
-      "title": "Another step",
+      "title": "Put the tangent proof together",
       "item": {
-        "id": "sine-proof",
-        "type": "choice",
+        "id": "tangent-order",
+        "type": "order",
         "skills": ["math.functions.angle-sums"],
-        "prompt": "How does the proof for sin(s + t) begin?",
-        "options": [
+        "prompt": "Where does the formula for tan(s + t) come from? Put the steps in order.",
+        "entries": [
           {
             "id": "a",
-            "text": "It writes the sine as the cosine of $\\frac{\\pi}{2} - (s + t)$."
+            "text": "Write tan(s + t) as sin(s + t) over cos(s + t)."
           },
           {
             "id": "b",
-            "text": "It writes the sine as the cosine of −(s + t), and uses that it is even.",
-            "feedback": "The cosine is even. So this would be cos(s + t)."
+            "text": "Put in the formulas for both sums."
           },
           {
             "id": "c",
-            "text": "It draws a new circle with the radius s + t.",
-            "feedback": "No new picture is needed."
+            "text": "Divide the top and the bottom by cos s cos t."
+          },
+          {
+            "id": "d",
+            "text": "Write each sine over its cosine as a tangent."
           }
         ],
-        "answer": "a",
         "hints": [
           {
-            "text": "Which formula do you already have?",
+            "text": "Begin with what a tangent is.",
             "cost": 0.25
           }
         ],
-        "explanation": "There is a formula for the cosine of a difference. So the sine is turned into such a cosine.",
+        "explanation": "Sine over cosine, both formulas, one division, and only tangents are left.",
         "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-sine-proof",
+      "type": "check",
+      "title": "Put the sine proof together",
+      "item": {
+        "id": "sine-order",
+        "type": "order",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "Where does sin(s + t) = sin s cos t + cos s sin t come from? Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Write sin(s + t) as the cosine of π/2 − (s + t)."
+          },
+          {
+            "id": "b",
+            "text": "Group the angle as (π/2 − s) − t, a difference."
+          },
+          {
+            "id": "c",
+            "text": "Use the formula for the cosine of a difference."
+          },
+          {
+            "id": "d",
+            "text": "Turn the cosine and the sine of π/2 − s back into sin s and cos s."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which formula do you have already? First make the sine fit it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sine becomes a cosine, its angle becomes a difference, the known formula does the work, and at the end you turn back.",
+        "difficulty": 2.55
       }
     },
     {

@@ -5,7 +5,7 @@
   "summary": "Choose the right tool, and use it for land, ships and forces.",
   "skills": ["math.geometry.any-triangle"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -124,6 +124,78 @@
         ],
         "explanation": "Two angles lead to the law of sines. Two sides with the angle between them, or three sides, lead to the law of cosines.",
         "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-right",
+      "type": "check",
+      "title": "And with a right angle?",
+      "item": {
+        "id": "right-sines",
+        "type": "numeric",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "A ramp makes a right triangle: C = 90°, A = 20°, and the ramp itself, c, is 9 meters long. Use the law of sines, with sin 20° ≈ 0.342 and sin 90° = 1. How many meters does it rise, which is a? Round to one decimal place.",
+        "answer": 3.1,
+        "mistakes": [
+          {
+            "answer": 26.3,
+            "feedback": "You divided by sin 20°. a lies opposite the small angle, so it is short."
+          },
+          {
+            "answer": 9,
+            "feedback": "That is the ramp itself."
+          },
+          {
+            "answer": 8.5,
+            "feedback": "That is the third side, along the ground."
+          }
+        ],
+        "hints": [
+          {
+            "text": "$\\frac{a}{\\sin 20°} = \\frac{9}{\\sin 90°}$",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "a = 9 × 0.342 ÷ 1 ≈ 3.1.",
+        "difficulty": 2.3,
+        "tolerance": 0.06,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "title": "Why does it fit?",
+      "item": {
+        "id": "right-laws",
+        "type": "match",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "With C = 90°, both laws turn into something you know. Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a ÷ sin A = c ÷ sin 90°",
+            "right": "sin A = a ÷ c"
+          },
+          {
+            "id": "b",
+            "left": "c² = a² + b² − 2ab cos 90°",
+            "right": "c² = a² + b²"
+          },
+          {
+            "id": "c",
+            "left": "½ ab sin 90°",
+            "right": "½ ab"
+          }
+        ],
+        "hints": [
+          {
+            "text": "sin 90° = 1, and cos 90° = 0.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The laws hold in right triangles as well. There, they are the old rules: opposite over longest side, Pythagoras, and half of base times height.",
+        "difficulty": 2.35
       }
     },
     {

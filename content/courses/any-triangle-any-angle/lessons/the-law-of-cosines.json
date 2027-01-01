@@ -5,7 +5,7 @@
   "summary": "Repair the theorem of Pythagoras, so that it works for every triangle.",
   "skills": ["math.geometry.any-triangle"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -209,6 +209,47 @@
         "explanation": "60 = −120 cos C, so cos C = −0.5, and the angle is 120°.",
         "difficulty": 2.35,
         "tolerance": 0.001
+      }
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Put the proof together",
+      "item": {
+        "id": "cosines-order",
+        "type": "order",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "Why is $c^2 = a^2 + b^2 - 2ab\\cos C$? Put the steps of the proof in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Put the corner C at (0, 0) and B at (a, 0)."
+          },
+          {
+            "id": "b",
+            "text": "Then A lies b away from C, at (b cos C, b sin C)."
+          },
+          {
+            "id": "c",
+            "text": "Write c², the square of the distance from A to B, with these points."
+          },
+          {
+            "id": "d",
+            "text": "Multiply out the squares."
+          },
+          {
+            "id": "e",
+            "text": "Use cos² C + sin² C = 1 to turn two of the parts into b²."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First the points, then their distance, and then the algebra.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The points give the distance, and the squares of cosine and sine join to 1. What is left is the law.",
+        "difficulty": 2.35
       }
     },
     {
