@@ -1,0 +1,1022 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "the-right-word-check",
+  "minutes": 34,
+  "title": "Show what you can do",
+  "summary": "Twenty-one tasks on meaning, families, shades, figures, usage, hyphens, spelling and the shape of a sentence.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "find-and-check",
+      "title": "Find it",
+      "domains": ["ela.vocabulary.find-and-check"],
+      "floor": 0.25
+    },
+    {
+      "id": "nuance-and-figure",
+      "title": "Choose it",
+      "domains": ["ela.vocabulary.nuance-and-figure"],
+      "floor": 0.25
+    },
+    {
+      "id": "words-that-stay",
+      "title": "Words that stay",
+      "domains": ["ela.vocabulary.words-that-stay"],
+      "floor": 0.25
+    },
+    {
+      "id": "look-up-and-decide",
+      "title": "Decide it",
+      "domains": ["ela.language.look-up-and-decide"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-guess",
+      "type": "choice",
+      "skills": ["ela.vocabulary.find-and-check"],
+      "prompt": "“The king was *magnanimous*. He had won, and he could have thrown them into prison. Instead, he gave them back their horses and sent them home.” What does *magnanimous* mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "proud of a victory",
+          "feedback": "What does he do with the losers?"
+        },
+        {
+          "id": "b",
+          "text": "generous to people who are weaker"
+        },
+        {
+          "id": "c",
+          "text": "afraid of an enemy",
+          "feedback": "He had won."
+        },
+        {
+          "id": "d",
+          "text": "rich, with many horses",
+          "feedback": "He gives horses back. That says more."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does “instead” tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He could punish, and he gives. That is *generous*, and it is so to people whom he has beaten.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-check",
+      "type": "choice",
+      "skills": ["ela.vocabulary.find-and-check"],
+      "prompt": "“A *cursory* look at the bill was enough. An hour later, at home, he found the three mistakes.” A friend says that *cursory* means “careful.” What speaks against it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the word “bill”",
+          "feedback": "You can look at a bill with care."
+        },
+        {
+          "id": "b",
+          "text": "the word “enough”",
+          "feedback": "This would even fit “careful.”"
+        },
+        {
+          "id": "c",
+          "text": "the word “home,” since nobody reads a bill there, but only in the shop",
+          "feedback": "A place says nothing about the look."
+        },
+        {
+          "id": "d",
+          "text": "With a careful look, he would have seen the mistakes at once."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Put “careful” in, and read the second sentence.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A *cursory* look is quick, and not careful. The second sentence proves it.",
+      "difficulty": 3.0
+    },
+    {
+      "id": "t-family",
+      "type": "task",
+      "skills": ["ela.vocabulary.find-and-check"],
+      "prompt": "Build three forms of one word family.",
+      "explanation": "*Deceive, deception, deceptive*: the same way as *receive, reception, receptive*.",
+      "difficulty": 2.7,
+      "points": 3,
+      "goal": "Build three forms of *deceive* in the press “Word,” one after the other. Look closely at the press each time a word is done, and clear it before the next word.\n\n1. “Don’t let the nice photo ___ you.” Build the verb.\n2. “The photo was a ___.” Build the noun.\n3. “The photo was ___: the room is tiny.” Build the adjective.",
+      "materials": [
+        {
+          "id": "tp",
+          "name": "Press “Word”",
+          "equipment": "row",
+          "values": {
+            "press": 1
+          }
+        },
+        {
+          "id": "tre",
+          "name": "Block “re”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "tcept",
+          "name": "Block “cept”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "tive",
+          "name": "Block “ive”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "tde",
+          "name": "Block “de”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "tion",
+          "name": "Block “ion”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "tceive",
+          "name": "Block “ceive”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-family-stage",
+          "title": "Print it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "tf-verb",
+              "instruction": "“Don’t let the nice photo ___ you.” Build the verb. Then look closely at the press.",
+              "action": "inspect",
+              "target": "tp",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "tde-tceive"
+              },
+              "feedback": "The gap needs a verb, such as *fool*. It ends like *receive*."
+            },
+            {
+              "id": "tf-noun",
+              "instruction": "Clear the press. “The photo was a ___.” Build the noun. Then look closely at the press.",
+              "action": "inspect",
+              "target": "tp",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "tde-tcept-tion"
+              },
+              "feedback": "After *a*, you need a noun. It ends like *reception*."
+            },
+            {
+              "id": "tf-adj",
+              "instruction": "Clear the press. “The photo was ___: the room is tiny.” Build the adjective. Then look closely at the press.",
+              "action": "inspect",
+              "target": "tp",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "tde-tcept-tive"
+              },
+              "feedback": "The adjective of this family ends in *-ive*."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-form",
+      "type": "choice",
+      "skills": ["ela.vocabulary.find-and-check"],
+      "prompt": "“We have no car, and we cook at home. We live very ___.” Which form fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "economic",
+          "feedback": "How do they live? This needs another job."
+        },
+        {
+          "id": "b",
+          "text": "economy",
+          "feedback": "A noun can’t stand here."
+        },
+        {
+          "id": "c",
+          "text": "economically"
+        },
+        {
+          "id": "d",
+          "text": "economics",
+          "feedback": "This is what you can study."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "It tells **how** they live.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An adverb, and from *economical*: they waste nothing.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-entry",
+      "type": "choice",
+      "skills": ["ela.vocabulary.find-and-check"],
+      "prompt": "**table** and **dress** have several meanings, and so has this one: **novel** *noun* a long story in a book. • *adjective* new, and not like anything before. — “The team found a *novel* way to clean the tank.” What does it mean, and how do you know?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a way from a book, since a novel is a book, and somebody has read it there",
+          "feedback": "What job does it do before *way*?"
+        },
+        {
+          "id": "b",
+          "text": "a new way, since it stands before the noun *way* as an adjective"
+        },
+        {
+          "id": "c",
+          "text": "a long way, since novels are long",
+          "feedback": "Is there anything about length in the second part?"
+        },
+        {
+          "id": "d",
+          "text": "It can’t be known without more sentences.",
+          "feedback": "Look at its job."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which job does it do here?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Before a noun, it is an adjective. So the second part of the entry holds.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "t-books",
+      "type": "match",
+      "skills": ["ela.vocabulary.find-and-check"],
+      "prompt": "Match each question with the best place to look.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Three words for *walk*, please.",
+          "right": "thesaurus"
+        },
+        {
+          "id": "b",
+          "left": "Does our paper write *ten* or *10*?",
+          "right": "style guide"
+        },
+        {
+          "id": "c",
+          "left": "How is *colonel* said?",
+          "right": "dictionary"
+        },
+        {
+          "id": "d",
+          "left": "What is *tort* in a trial?",
+          "right": "law book"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each book settle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The thesaurus gives words, the style guide settles customs, the dictionary tells how to say a word, and the dictionary of law knows the words of a trial.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-strength",
+      "type": "order",
+      "skills": ["ela.vocabulary.nuance-and-figure"],
+      "prompt": "Put these in order, from the **weakest** to the **strongest**.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "I have my doubts about the plan."
+        },
+        {
+          "id": "b",
+          "text": "I dislike the plan."
+        },
+        {
+          "id": "c",
+          "text": "I hate the plan."
+        },
+        {
+          "id": "d",
+          "text": "I loathe the plan with all my heart."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who could still change their mind easily?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From a small “no” to the strongest word, with a whole heart behind it.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-nuance",
+      "type": "choice",
+      "skills": ["ela.vocabulary.nuance-and-figure"],
+      "prompt": "A paper writes: “The workers *demanded* more pay.” Another writes: “The workers *asked for* more pay.” What is the difference?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first is false, and the second is true.",
+          "feedback": "Both can be true."
+        },
+        {
+          "id": "b",
+          "text": "The first is about more money.",
+          "feedback": "The sum is not named."
+        },
+        {
+          "id": "c",
+          "text": "The first makes them sound harder, and the second more polite."
+        },
+        {
+          "id": "d",
+          "text": "There is none, since both are about the same workers and the same money.",
+          "feedback": "Nothing is said about an answer."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who takes, and who begs?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same event, and another picture of the same people. That is what connotation does.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-fair",
+      "type": "multi",
+      "skills": ["ela.vocabulary.nuance-and-figure"],
+      "prompt": "You write a **neutral** report. Which **two** words have to go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The *stubborn* clerk"
+        },
+        {
+          "id": "b",
+          "text": "said on Monday",
+          "feedback": "Plain."
+        },
+        {
+          "id": "c",
+          "text": "that the office was closed.",
+          "feedback": "A fact."
+        },
+        {
+          "id": "d",
+          "text": "The *poor* visitors"
+        }
+      ],
+      "answers": ["a", "d"],
+      "hints": [
+        {
+          "text": "Which words praise, blame or pity?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Stubborn* blames, and *poor* pities. “The clerk” and “the visitors” are enough.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "t-figure",
+      "type": "choice",
+      "skills": ["ela.vocabulary.nuance-and-figure"],
+      "prompt": "“The old truck coughed twice, cleared its throat, and refused.” What does the figure do here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes the truck a moody old person, so that we smile and know at once that it won’t start."
+        },
+        {
+          "id": "b",
+          "text": "It says that the truck had been painted.",
+          "feedback": "Is there anything about color?"
+        },
+        {
+          "id": "c",
+          "text": "It compares the truck to another truck.",
+          "feedback": "Who coughs and refuses?"
+        },
+        {
+          "id": "d",
+          "text": "It tells us exactly which part of the engine is broken, so that a mechanic can bring the right tools.",
+          "feedback": "A mechanic would want more."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who coughs, and who refuses?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Personification: a thing acts like a person. Here it is funny, and it still tells us what happened.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-over",
+      "type": "choice",
+      "skills": ["ela.vocabulary.nuance-and-figure"],
+      "prompt": "“Two inches of rain in the tent? We got a little damp.” Which figure is this, and what does it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a hyperbole: it makes the rain much larger than it was, to show how brave they are",
+          "feedback": "Are the words larger or smaller than the facts?"
+        },
+        {
+          "id": "b",
+          "text": "a simile: it compares rain and tent",
+          "feedback": "Where is *like* or *as*?"
+        },
+        {
+          "id": "c",
+          "text": "no figure: they really got a little damp",
+          "feedback": "Two inches, inside!"
+        },
+        {
+          "id": "d",
+          "text": "an understatement: the words are much too small, and that is the joke"
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Compare the words with the facts.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Much water, small words. The gap makes us laugh.",
+      "difficulty": 3.0
+    },
+    {
+      "id": "t-plan",
+      "type": "choice",
+      "skills": ["ela.vocabulary.words-that-stay"],
+      "prompt": "You have learned ten words on January 3. Which plan makes them stay?",
+      "options": [
+        {
+          "id": "a",
+          "text": "January 3, 3 and 3: three times on one evening",
+          "feedback": "And in February?"
+        },
+        {
+          "id": "b",
+          "text": "January 4, 7, 14 and February 14, from memory each time"
+        },
+        {
+          "id": "c",
+          "text": "June 3, once, for a whole hour",
+          "feedback": "By then they are gone."
+        },
+        {
+          "id": "d",
+          "text": "every day, reading the cards with the meaning in sight, for a month",
+          "feedback": "Do you have to fetch anything?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "More and more days between, and always covered.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You fetch each word just before it is gone. That is what makes it stay.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-worth",
+      "type": "multi",
+      "skills": ["ela.vocabulary.words-that-stay"],
+      "prompt": "A text on bread for bakers: which **two** words do you learn first, if you want to read **many kinds** of texts?",
+      "options": [
+        {
+          "id": "a",
+          "text": "proportion"
+        },
+        {
+          "id": "b",
+          "text": "autolyse",
+          "feedback": "A step in making dough. Bakers need it."
+        },
+        {
+          "id": "c",
+          "text": "subsequently"
+        },
+        {
+          "id": "d",
+          "text": "banneton",
+          "feedback": "A basket for dough. Good to know in a bakery."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which ones could stand in a text on space?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "These two turn up in every subject. The other two are field words.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-use",
+      "type": "choice",
+      "skills": ["ela.vocabulary.words-that-stay"],
+      "prompt": "*Derive* means “to get something from a source.” In which sentence is it used well?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He derives every morning to work.",
+          "feedback": "That is *drives*."
+        },
+        {
+          "id": "b",
+          "text": "We derive that the soup is good.",
+          "feedback": "*Derive* wants *from*."
+        },
+        {
+          "id": "c",
+          "text": "The derive of the name is Greek.",
+          "feedback": "A noun is needed after *the*."
+        },
+        {
+          "id": "d",
+          "text": "The town derives its name from a river."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Something comes **from** something.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It stands with its neighbor *from*, and it means what it should.",
+      "difficulty": 3.0
+    },
+    {
+      "id": "t-disputed",
+      "type": "choice",
+      "skills": ["ela.language.look-up-and-decide"],
+      "prompt": "In your text for the school paper stands: “The committee *are* tired.” A reader writes: “A committee is ONE thing. *Is*!” You find: guide A wants *is*. Guide B says that *are* is common in Britain, when one thinks of the members. The school paper uses guide A. What do you answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“You are wrong. In Britain they say so, and the language comes from there, after all.”",
+          "feedback": "For whom is the paper?"
+        },
+        {
+          "id": "b",
+          "text": "“I leave it, as both are right somewhere.”",
+          "feedback": "Which guide holds here?"
+        },
+        {
+          "id": "c",
+          "text": "“Our guide asks for *is*, so I change it. In Britain, you would often read *are*.”"
+        },
+        {
+          "id": "d",
+          "text": "“I never use the word *committee* again.”",
+          "feedback": "A bit much."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which guide holds for this paper?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is no plain mistake, and it is still settled here. A good answer says both.",
+      "difficulty": 3.1
+    },
+    {
+      "id": "t-settle",
+      "type": "order",
+      "skills": ["ela.language.look-up-and-decide"],
+      "prompt": "You are not sure if a comma belongs before *and* in a list. Put your steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Find out which style guide holds for this text."
+        },
+        {
+          "id": "b",
+          "text": "Look the point up in it."
+        },
+        {
+          "id": "c",
+          "text": "Decide as it says."
+        },
+        {
+          "id": "d",
+          "text": "Check that you do it the same way in the whole text."
+        }
+      ],
+      "hints": [
+        {
+          "text": "You can’t follow a guide before you know which one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Which guide, what it says, do it, and do it everywhere.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-hyphen",
+      "type": "task",
+      "skills": ["ela.language.look-up-and-decide"],
+      "prompt": "Print two lines. One needs a hyphen, and one does not.",
+      "explanation": "*An old-car seller* sells old cars. *An old car seller* is old himself, or so it reads.",
+      "difficulty": 2.7,
+      "points": 2,
+      "goal": "Print two lines in the press “Line,” one after the other. Look closely at the press each time a line is done, and clear it before the next one.\n\n1. Mia sells **old cars**. The cars are old, and not Mia. She is an …\n2. Bo is 80, and he sells cars. Bo is an …",
+      "materials": [
+        {
+          "id": "tl",
+          "name": "Press “Line”",
+          "equipment": "row",
+          "values": {
+            "press": 1
+          }
+        },
+        {
+          "id": "hseller",
+          "name": "Block “seller”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "hold",
+          "name": "Block “old”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "hline",
+          "name": "Hyphen “-”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "hcar",
+          "name": "Block “car”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-hyphen-stage",
+          "title": "Print it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "th-one",
+              "instruction": "Mia sells old cars. She is an … Print the words. Then look closely at the press.",
+              "action": "inspect",
+              "target": "tl",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "hold-hline-hcar-hseller"
+              },
+              "feedback": "*Old* and *car* work together here. Something has to join them."
+            },
+            {
+              "id": "th-two",
+              "instruction": "Clear the press. Bo is 80, and he sells cars. He is an … Print the words. Then look closely at the press.",
+              "action": "inspect",
+              "target": "tl",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "hold-hcar-hseller"
+              },
+              "feedback": "Here *old* belongs to the person. Nothing joins it to the car."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-spell",
+      "type": "task",
+      "skills": ["ela.language.look-up-and-decide"],
+      "prompt": "Spell two words with the letters.",
+      "explanation": "*Occurred* has two c and two r. *Recommend* has one c and two m.",
+      "difficulty": 2.6,
+      "points": 2,
+      "goal": "Spell two words in the press “Word,” one after the other. Look closely at the press each time a word is done, and clear it before the next one.\n\n1. “The crash ___ at noon.” It means *happened*. It has eight letters and begins with *o*.\n2. “Try the soup. I ___ it!” It means *to say that something is good*. It has nine letters and begins with *r*.",
+      "materials": [
+        {
+          "id": "ts",
+          "name": "Press “Word”",
+          "equipment": "row",
+          "values": {
+            "press": 1
+          }
+        },
+        {
+          "id": "letter-c",
+          "name": "Letter c",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 3
+          }
+        },
+        {
+          "id": "letter-d",
+          "name": "Letter d",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 4
+          }
+        },
+        {
+          "id": "letter-e-2",
+          "name": "One more letter e",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 5
+          }
+        },
+        {
+          "id": "letter-m-2",
+          "name": "One more letter m",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 13
+          }
+        },
+        {
+          "id": "letter-o",
+          "name": "Letter o",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 15
+          }
+        },
+        {
+          "id": "letter-r-2",
+          "name": "One more letter r",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 18
+          }
+        },
+        {
+          "id": "letter-c-2",
+          "name": "One more letter c",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 3
+          }
+        },
+        {
+          "id": "letter-e",
+          "name": "Letter e",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 5
+          }
+        },
+        {
+          "id": "letter-m",
+          "name": "Letter m",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 13
+          }
+        },
+        {
+          "id": "letter-n",
+          "name": "Letter n",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 14
+          }
+        },
+        {
+          "id": "letter-r",
+          "name": "Letter r",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 18
+          }
+        },
+        {
+          "id": "letter-u",
+          "name": "Letter u",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 21
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-spell-stage",
+          "title": "Print it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "ts-one",
+              "instruction": "“The crash ___ at noon.” Spell the word. Then look closely at the press.",
+              "action": "inspect",
+              "target": "ts",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "occurred"
+              },
+              "feedback": "*Happened*, with eight letters. Count the doubles: there are two pairs."
+            },
+            {
+              "id": "ts-two",
+              "instruction": "Clear the press. “Try the soup. I ___ it!” Spell the word. Then look closely at the press.",
+              "action": "inspect",
+              "target": "ts",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "recommend"
+              },
+              "feedback": "One pair only, and it is not the c."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-mistakes",
+      "type": "multi",
+      "skills": ["ela.language.look-up-and-decide"],
+      "prompt": "You read a friend’s letter for a job. Which **two** lines have a mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I have a six month old certificate."
+        },
+        {
+          "id": "b",
+          "text": "I am a highly trained welder.",
+          "feedback": "Look at *-ly*."
+        },
+        {
+          "id": "c",
+          "text": "I can start on the twenty third of May."
+        },
+        {
+          "id": "d",
+          "text": "My work is well known in the valley.",
+          "feedback": "It stands behind the noun."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Look for words that work together, and for a number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*A six-month-old certificate*, and *the twenty-third of May*.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "t-rhythm",
+      "type": "choice",
+      "skills": ["ela.language.look-up-and-decide"],
+      "prompt": "“The lawyers talked about the contract, the dates, the payments, the insurance, the weather and, for a while, about golf. I slept.” What does the last sentence do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It gives one more topic of the talk.",
+          "feedback": "Did they talk about sleep?"
+        },
+        {
+          "id": "b",
+          "text": "It shows that the writer can’t build long sentences, and had to stop here.",
+          "feedback": "Look at the one before."
+        },
+        {
+          "id": "c",
+          "text": "It ends the long list with a small blow, and tells what the talk was worth."
+        },
+        {
+          "id": "d",
+          "text": "It explains the contract.",
+          "feedback": "Not at all."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Long, and then two words.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The long sentence is as boring as the meeting. The short one says so without saying so.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-build",
+      "type": "order",
+      "skills": ["ela.language.look-up-and-decide"],
+      "prompt": "Build a sentence that keeps its surprise for the **end**. Put the parts in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Behind the last door,"
+        },
+        {
+          "id": "b",
+          "text": "in a room without windows,"
+        },
+        {
+          "id": "c",
+          "text": "sat, quite calmly,"
+        },
+        {
+          "id": "d",
+          "text": "my grandmother."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Whom should the reader wait for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Place, more place, what somebody does, and only then who it is.",
+      "difficulty": 2.8
+    }
+  ]
+}

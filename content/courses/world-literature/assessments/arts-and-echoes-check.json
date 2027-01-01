@@ -1,0 +1,612 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "arts-and-echoes-check",
+  "minutes": 22,
+  "title": "Two arts, old stories and your own reading",
+  "summary": "Eleven tasks on works in two arts, on old stories made new, and on texts that you read without help.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "across-the-arts",
+      "title": "Two arts",
+      "domains": ["ela.literature.across-the-arts"],
+      "floor": 0.25
+    },
+    {
+      "id": "old-story-made-new",
+      "title": "Old stories made new",
+      "domains": ["ela.literature.old-story-made-new"],
+      "floor": 0.25
+    },
+    {
+      "id": "whole-work-alone",
+      "title": "Reading alone",
+      "domains": ["ela.literature.whole-work-alone"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "a-both",
+      "type": "multi",
+      "skills": ["ela.literature.across-the-arts"],
+      "prompt": "A bronze figure shows a runner who leans forward, with one foot in the air. A poem on the same race says: “My lungs were two torn paper bags.” (Both made up.) Which **two** sentences are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The figure shows the movement of the body in one moment."
+        },
+        {
+          "id": "b",
+          "text": "The poem shows how the runner looked from the outside.",
+          "feedback": "Whose lungs are they?"
+        },
+        {
+          "id": "c",
+          "text": "The poem lets us feel the race from the inside."
+        },
+        {
+          "id": "d",
+          "text": "The figure tells who won.",
+          "feedback": "Where would one see it?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Outside and inside.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each art stands in another place: one beside the runner, and the other within.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "a-absent",
+      "type": "choice",
+      "skills": ["ela.literature.across-the-arts"],
+      "prompt": "A painting of a harvest shows golden fields, a blue sky and a laughing child. A song of the workers in the same valley has the line: “The sun has a whip in its hand.” (Made up.) What is **absent** in the painting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the sun",
+          "feedback": "The sky is blue and the field is golden."
+        },
+        {
+          "id": "b",
+          "text": "the field",
+          "feedback": "It is in the middle."
+        },
+        {
+          "id": "c",
+          "text": "how hard the work is"
+        },
+        {
+          "id": "d",
+          "text": "the color blue in the sky",
+          "feedback": "Look at the sky."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the whip stand for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both show the same valley. The painter put its beauty in the light, and the singers their pain. What one leaves out tells us where the artist stands.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "a-art",
+      "type": "choice",
+      "skills": ["ela.literature.across-the-arts"],
+      "prompt": "A novel spends ten pages on what a mother thinks while she signs a letter. A film shows only her hand, which stops before the last letter of her name. What does the film do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It leaves out her doubt.",
+          "feedback": "Why does the hand stop?"
+        },
+        {
+          "id": "b",
+          "text": "It turns her doubt into something that we can see in two seconds."
+        },
+        {
+          "id": "c",
+          "text": "It explains her doubt in all its parts.",
+          "feedback": "That is what the novel does."
+        },
+        {
+          "id": "d",
+          "text": "It changes the story, as she does not sign the letter in the film.",
+          "feedback": "We do not know this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a hand say that stops?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The novel can go through her thoughts one by one. The film has to find a picture for them, and trusts us to read it.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "a-compare",
+      "type": "order",
+      "skills": ["ela.literature.across-the-arts"],
+      "prompt": "Put the comparison together. A photo and a letter show the same flood of 1937. (Made up.)",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Photo and letter both show the town on the day after the flood."
+        },
+        {
+          "id": "b",
+          "text": "The photo shows all of it at once: water up to the signs of the shops."
+        },
+        {
+          "id": "c",
+          "text": "In the letter, however, there is only one kitchen, with “a spoon on the ceiling lamp.”"
+        },
+        {
+          "id": "d",
+          "text": "So the photo gives the size of the loss."
+        },
+        {
+          "id": "e",
+          "text": "The letter makes it a loss of somebody."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What both share, each one, and then what each gives.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The comparison ends with what each art alone could give.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "o-source",
+      "type": "choice",
+      "skills": ["ela.literature.old-story-made-new"],
+      "prompt": "A new story: “The rabbit had a sports car and a bad conscience. The turtle had a bus pass.” Which old story is behind it, and how do you know?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cinderella, as there is a car",
+          "feedback": "Where are the shoe and the prince?"
+        },
+        {
+          "id": "b",
+          "text": "the race of the hare and the tortoise, since a fast animal and a slow one stand side by side"
+        },
+        {
+          "id": "c",
+          "text": "Icarus, since the car is as fast as he was, and the one who is too fast falls out of the sky",
+          "feedback": "Who flies, and who warns?"
+        },
+        {
+          "id": "d",
+          "text": "none, as there were no buses in old stories",
+          "feedback": "Can a story change its clothes?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Two animals, one fast and one slow.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pair gives it away. And since we know who wins, we already smile at the sports car.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "o-moves",
+      "type": "match",
+      "skills": ["ela.literature.old-story-made-new"],
+      "prompt": "In an old tale, a girl goes alone through the woods to her sick grandmother and meets a wolf. In a new one, a boy crosses the city at night to bring medicine to his grandfather. Match what the writer does.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a sick grandparent",
+          "right": "kept"
+        },
+        {
+          "id": "b",
+          "left": "woods become a city",
+          "right": "new place"
+        },
+        {
+          "id": "c",
+          "left": "a girl becomes a boy",
+          "right": "new hero"
+        },
+        {
+          "id": "d",
+          "left": "no wolf, but we wait for him",
+          "right": "left open"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is the same, what is changed, and what is missing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Since we know the old tale, we see a wolf at every corner, although none is there.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "o-meaning",
+      "type": "choice",
+      "skills": ["ela.literature.old-story-made-new"],
+      "prompt": "In the old story, King Midas wishes that all he touches turns to gold, and then he can’t eat. He begs to lose the gift. A new poem ends: “He liked his own reflection in the bread.” (Made up.) How does this change the meaning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It does not, as the bread is still gold.",
+          "feedback": "What did Midas feel in the old story?"
+        },
+        {
+          "id": "b",
+          "text": "It shows that gold is useful.",
+          "feedback": "Can he eat it?"
+        },
+        {
+          "id": "c",
+          "text": "It makes the story happier, since he likes what he sees in it.",
+          "feedback": "He will starve. He only does not see it."
+        },
+        {
+          "id": "d",
+          "text": "This king loves himself too much to notice what he has lost."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Does this king understand what has happened to him?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same wish, and another man. The poem does not warn of gold, but of people who see only themselves.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "o-build",
+      "type": "task",
+      "skills": ["ela.literature.old-story-made-new"],
+      "prompt": "Build an analysis, with no hints.",
+      "explanation": "Source, what is kept, what is changed, and what the change means.",
+      "difficulty": 2.8,
+      "points": 3,
+      "goal": "Here are two lines of a made-up poem: “The third little pig has sold his bricks. / He rents the straw house out, and sleeps in the wolf’s old coat.” Put the card that fits on each chart. Two cards are left over.",
+      "materials": [
+        {
+          "id": "o-build-c1",
+          "name": "Chart “Source”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "o-build-c2",
+          "name": "Chart “Kept”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "o-build-c3",
+          "name": "Chart “Changed”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "o-build-c4",
+          "name": "Chart “Meaning”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "o-build-k2",
+          "name": "Card: Straw, bricks, wolf and pig are all still there.",
+          "equipment": "card"
+        },
+        {
+          "id": "o-build-k4",
+          "name": "Card: So the one who was in danger has become the danger for others.",
+          "equipment": "card"
+        },
+        {
+          "id": "o-build-x2",
+          "name": "Card: The poem has two lines, and they do not rhyme.",
+          "equipment": "card"
+        },
+        {
+          "id": "o-build-k1",
+          "name": "Card: The poem builds on the tale of the three little pigs and the wolf.",
+          "equipment": "card"
+        },
+        {
+          "id": "o-build-k3",
+          "name": "Card: But now the pig earns money with the house that can’t stand, and wears the wolf’s coat.",
+          "equipment": "card"
+        },
+        {
+          "id": "o-build-x1",
+          "name": "Card: Pigs are very clever animals.",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "o-build-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "o-build-p1",
+              "instruction": "Put the card that fits on the chart “Source”.",
+              "action": "place",
+              "target": "o-build-k1",
+              "to": "o-build-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which old tale is it?"
+            },
+            {
+              "id": "o-build-p2",
+              "instruction": "Put the card that fits on the chart “Kept”.",
+              "action": "place",
+              "target": "o-build-k2",
+              "to": "o-build-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What do we recognize?"
+            },
+            {
+              "id": "o-build-p3",
+              "instruction": "Put the card that fits on the chart “Changed”.",
+              "action": "place",
+              "target": "o-build-k3",
+              "to": "o-build-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What is new?"
+            },
+            {
+              "id": "o-build-p4",
+              "instruction": "Put the card that fits on the chart “Meaning”.",
+              "action": "place",
+              "target": "o-build-k4",
+              "to": "o-build-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What does the coat tell us?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "w-alone",
+      "type": "choice",
+      "skills": ["ela.literature.whole-work-alone"],
+      "prompt": "Read without help: “I had not thought of the house in years; the house, it appeared, had thought of me. Its one lit window followed me up the lane like the eye of a dog that has been beaten and still hopes.” (Written for this course.) How does the narrator feel about coming back?",
+      "options": [
+        {
+          "id": "a",
+          "text": "glad, since somebody has left a light on for them on the porch",
+          "feedback": "Look at the dog."
+        },
+        {
+          "id": "b",
+          "text": "guilty: the house waited, and the narrator had forgotten it"
+        },
+        {
+          "id": "c",
+          "text": "afraid of a dog in the lane",
+          "feedback": "There is no dog. What is compared with it?"
+        },
+        {
+          "id": "d",
+          "text": "bored, as nothing has changed",
+          "feedback": "Does a bored person write like this?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a beaten dog that still hopes do to the person who looks at it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“I had not thought” stands against “had thought of me.” The dog makes it worse: it hopes, although it was treated badly.",
+      "difficulty": 3.0
+    },
+    {
+      "id": "w-proof",
+      "type": "choice",
+      "skills": ["ela.literature.whole-work-alone"],
+      "prompt": "Claim: “The narrator blames himself for the house.” Which words from the text above are the best **short** proof? “I had not thought of the house in years; the house, it appeared, had thought of me.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "“up the lane”",
+          "feedback": "This is only the way."
+        },
+        {
+          "id": "b",
+          "text": "“it appeared”",
+          "feedback": "This says that it seemed so."
+        },
+        {
+          "id": "c",
+          "text": "“the house”",
+          "feedback": "Which house is clear."
+        },
+        {
+          "id": "d",
+          "text": "“had thought of me”"
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Which words turn the blame on the narrator?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In four words, the house does what the narrator should have done.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "w-paragraph",
+      "type": "task",
+      "skills": ["ela.literature.whole-work-alone"],
+      "prompt": "Write a paragraph with proof, with no hints.",
+      "explanation": "Claim, exact words, how they carry it, and what this does to us.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "From a made-up story: “Grandma counted the plates twice. There were six of us now. She put the seventh back, and then she took it out again.” Put the card that fits on each chart. Two cards are left over.",
+      "materials": [
+        {
+          "id": "w-paragraph-c1",
+          "name": "Chart “Claim”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "w-paragraph-c2",
+          "name": "Chart “Proof”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "w-paragraph-c3",
+          "name": "Chart “How it carries the claim”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "w-paragraph-c4",
+          "name": "Chart “What it does to the reader”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "w-paragraph-k2",
+          "name": "Card: She puts the seventh plate back, “and then she took it out again.”",
+          "equipment": "card"
+        },
+        {
+          "id": "w-paragraph-k4",
+          "name": "Card: Nobody says who is missing, and so we look at the plate with her.",
+          "equipment": "card"
+        },
+        {
+          "id": "w-paragraph-x2",
+          "name": "Card: I also like to help in the kitchen.",
+          "equipment": "card"
+        },
+        {
+          "id": "w-paragraph-k1",
+          "name": "Card: The grandmother can’t accept that somebody is gone.",
+          "equipment": "card"
+        },
+        {
+          "id": "w-paragraph-k3",
+          "name": "Card: Her head knows that they are six, and her hands still set a place for seven.",
+          "equipment": "card"
+        },
+        {
+          "id": "w-paragraph-x1",
+          "name": "Card: The family has seven plates.",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "w-paragraph-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "w-paragraph-p1",
+              "instruction": "Put the card that fits on the chart “Claim”.",
+              "action": "place",
+              "target": "w-paragraph-k1",
+              "to": "w-paragraph-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which sentence could somebody doubt?"
+            },
+            {
+              "id": "w-paragraph-p2",
+              "instruction": "Put the card that fits on the chart “Proof”.",
+              "action": "place",
+              "target": "w-paragraph-k2",
+              "to": "w-paragraph-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look for exact words in quotation marks."
+            },
+            {
+              "id": "w-paragraph-p3",
+              "instruction": "Put the card that fits on the chart “How it carries the claim”.",
+              "action": "place",
+              "target": "w-paragraph-k3",
+              "to": "w-paragraph-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which card explains the quote?"
+            },
+            {
+              "id": "w-paragraph-p4",
+              "instruction": "Put the card that fits on the chart “What it does to the reader”.",
+              "action": "place",
+              "target": "w-paragraph-k4",
+              "to": "w-paragraph-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What does it do to us?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

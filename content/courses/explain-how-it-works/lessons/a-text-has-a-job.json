@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-text-has-a-job",
+  "title": "A text has a job",
+  "summary": "Fit form and style to task, purpose and reader. Then plan, rewrite, and try another way.",
+  "skills": ["ela.writing.drafts-and-shared-pages"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-last",
+        "type": "choice",
+        "skills": ["ela.writing.build-an-explanation"],
+        "prompt": "What should the last paragraph of an explanation do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "bring one more new fact, so that the reader learns something at the end",
+            "feedback": "A new fact needs an explanation, and there is no room left."
+          },
+          {
+            "id": "b",
+            "text": "bring the main idea together, and say what it means"
+          },
+          {
+            "id": "c",
+            "text": "repeat the first paragraph word for word",
+            "feedback": "The reader has moved on since then."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "The reader goes out by this door.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It follows from the text, and goes one step on.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The right text for the wrong person",
+      "body": "A clockmaker hangs a page of four thousand words beside a clock in a museum. Every sentence is right. Nobody reads it. It was a good text for the wrong job."
+    },
+    {
+      "id": "job",
+      "type": "image",
+      "title": "Task, purpose, reader",
+      "image": {
+        "src": "media/task-reader.svg",
+        "alt": "Table. Visitor with one minute: two sentences and a drawing. Person who repairs clocks: numbers, sizes, field words. Child: one idea, known words."
+      },
+      "body": "Before you write, say it in one line: “*I write a sign* (task) *for visitors who have one minute* (reader), *so that they see why the clock lasts for days* (purpose).” It decides what you tell (**development**), in which order (**organization**), and how you sound (**style**)."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Plan, write, rewrite",
+      "body": "**Plan**: one line for each part. **First draft**: quickly, without stopping. **Rewrite**: read as your reader would. Look for the one thing that matters most to *them*. First the big things: is a step missing? Is something in the wrong place? Then sentences. Commas come last. Whoever begins with the commas polishes sentences that will be thrown out."
+    },
+    {
+      "id": "another",
+      "type": "text",
+      "title": "When mending does not help",
+      "body": "Sometimes a text stays bad, however often you mend it. Then **try another approach**. Begin with the end. Tell it as the path of one drop of water. Turn it into questions and answers. Put half of it into a figure. Write ten lines of each, and compare. This is not lost time: you will know the subject better than before."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Another approach",
+      "problem": "A draft on the Johnstown flood goes from 1834 to 1889, year by year. Readers fall asleep in 1840. What could the writer do?",
+      "work": [
+        "Mend? Cutting some years helps a little. But the reader still does not know what it is all for.",
+        "Another approach: begin on May 31, 1889, at 11 in the morning. An engineer hurries to the next village to warn the valley.",
+        "Then ask: how could it come to this? Now go back to the pipes, the screens and the lowered top.",
+        "Each year that stays now answers a question."
+      ],
+      "answer": "The facts are the same. But they are in an order in which the reader wants to know them.",
+      "sources": ["nps-dam", "nps-faq"]
+    },
+    {
+      "id": "try-fit",
+      "type": "check",
+      "title": "Fit it to the job",
+      "item": {
+        "id": "fit-match",
+        "type": "match",
+        "skills": ["ela.writing.drafts-and-shared-pages"],
+        "prompt": "You know how to grow tomatoes. Which form fits each job?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a friend stands in the garden and asks",
+            "right": "three spoken steps"
+          },
+          {
+            "id": "b",
+            "left": "a neighbor waters them for a week",
+            "right": "list on the door"
+          },
+          {
+            "id": "c",
+            "left": "a science fair judges your test",
+            "right": "report with graph"
+          },
+          {
+            "id": "d",
+            "left": "a child wonders what a seed is",
+            "right": "picture story"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How much time do they have, and what do they have to do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One subject, four texts. The job decides.",
+        "difficulty": 2.4
+      },
+      "others": [
+        {
+          "id": "fit-easy",
+          "type": "choice",
+          "skills": ["ela.writing.drafts-and-shared-pages"],
+          "prompt": "For a sign in a museum, what is most important?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is short, and clear at first sight."
+            },
+            {
+              "id": "b",
+              "text": "It names all sources in full.",
+              "feedback": "This belongs in the book of the museum."
+            },
+            {
+              "id": "c",
+              "text": "It uses as many field words as it can.",
+              "feedback": "Visitors have one minute."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How long does a visitor stand there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One minute. So: one idea.",
+          "difficulty": 1.7
+        },
+        {
+          "id": "fit-hard",
+          "type": "choice",
+          "skills": ["ela.writing.drafts-and-shared-pages"],
+          "prompt": "You rewrite a school report on the flood for the people who look after old dams today. What do you change above all?",
+          "options": [
+            {
+              "id": "a",
+              "text": "I make it longer, as they are experts.",
+              "feedback": "Experts have little time, too."
+            },
+            {
+              "id": "b",
+              "text": "I use more exciting words, and tell more about the people who died, so that these readers feel how dangerous an old dam can be.",
+              "feedback": "They know the danger. What do they need?"
+            },
+            {
+              "id": "c",
+              "text": "I begin with what was not checked, and add the sizes and dates that they can compare with their own dam."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do these readers have to **do**?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They look after dams. So they want to know which signs were missed, and how large things were.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "try-first",
+      "type": "check",
+      "title": "What first?",
+      "item": {
+        "id": "revise-order",
+        "type": "order",
+        "skills": ["ela.writing.drafts-and-shared-pages"],
+        "prompt": "You have a first draft and one hour. Put the work in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Read it through as your reader would, and mark where you get lost."
+          },
+          {
+            "id": "b",
+            "text": "Add the step that is missing, and move parts that come too early."
+          },
+          {
+            "id": "c",
+            "text": "Cut and mend the sentences that are left."
+          },
+          {
+            "id": "d",
+            "text": "Check spelling and commas."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which work would be wasted if you did it too early?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From large to small. Otherwise, you polish what you throw out.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-another",
+      "type": "check",
+      "title": "Mend, or try another way?",
+      "item": {
+        "id": "another-way",
+        "type": "choice",
+        "skills": ["ela.writing.drafts-and-shared-pages"],
+        "prompt": "You have rewritten your text on electric circuits three times. Readers still say: “I don’t see what moves.” What now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "I rewrite it a fourth time, make each sentence shorter, and take out the last of the hard words.",
+            "feedback": "You have mended three times. Is it the sentences?"
+          },
+          {
+            "id": "b",
+            "text": "I try another approach: I follow one charge around the circuit, with a drawing for each stop."
+          },
+          {
+            "id": "c",
+            "text": "I change the topic.",
+            "feedback": "The readers want to understand this one."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do they say that they can’t **see**?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The problem is the approach. A path with drawings shows what moves.",
+        "difficulty": 2.7
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Take something that you have written for school. Say its task, purpose and reader in one line. Then name one change that matters most for this reader, and one quite different way in which you could have written it.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does this reader have to do with your text?"],
+      "answer": "One example: “A report (task) for my science teacher (reader), to show that plants need light (purpose). Most important: my teacher can’t see how long the plant stood in the dark. Another way: as a diary of the plant, with one photo for each day.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Most texts at work are written by several people, on one page that is never finished."
+    }
+  ]
+}

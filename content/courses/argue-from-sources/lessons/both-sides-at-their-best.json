@@ -5,7 +5,7 @@
   "summary": "Give each side its strongest evidence and name its limits, for the reader who sits in front of you.",
   "skills": ["ela.writing.both-sides-with-limits"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 20,
   "steps": [
     {
       "id": "recall",
@@ -80,6 +80,12 @@
       "type": "text",
       "title": "Who is reading?",
       "body": "The same case needs another order for another reader. Ask four things. What does this reader **know** already? What does the reader **worry** about? What is **important** to them? And what might they believe **before** they have read a line? A family that lost its job at the mill worries about work, and not about fish counts. So begin with work. Do not change the facts. Change what comes first, and what you explain."
+    },
+    {
+      "id": "values",
+      "type": "text",
+      "title": "What your reader holds dear",
+      "body": "Two of the four questions are easy to forget. What is **important** to this reader? That is a *value*: safety, thrift, freedom, being fair, keeping what is old. And what does the reader believe **before** reading? That is a *bias*, a judgment made ahead of time: “City people never understand us.” “New things break.”\n\nDo not mock a value. Show how your claim serves it: to a thrifty reader, show what will be saved. And do not pass over a bias. Name it with respect, and bring a fact that does not fit it: “You may think that this idea comes from the city. It was Dale Hart, a farmer in our valley, who tried it first.” (Made up.)"
     },
     {
       "id": "worked",
@@ -222,7 +228,7 @@
           {
             "id": "d",
             "left": "The elders asked for it.",
-            "right": "one group"
+            "right": "one side’s voice"
           }
         ],
         "hints": [
@@ -270,6 +276,83 @@
         ],
         "explanation": "It respects what they know, and begins with their worry. The fish come later, and with the same facts.",
         "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-values",
+      "type": "check",
+      "title": "Value or bias?",
+      "item": {
+        "id": "values-match",
+        "type": "match",
+        "skills": ["ela.writing.both-sides-with-limits"],
+        "prompt": "You want people to share tools in a tool library. What does each reader’s sentence show?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“I never throw money away.”",
+            "right": "value: thrift"
+          },
+          {
+            "id": "b",
+            "left": "“Shared things always get broken.”",
+            "right": "bias: sharing"
+          },
+          {
+            "id": "c",
+            "left": "“I want to help my neighbors.”",
+            "right": "value: helping"
+          },
+          {
+            "id": "d",
+            "left": "“Young people never bring things back.”",
+            "right": "bias: the young"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does the sentence say what the person **wants**, or what the person is sure of without looking?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Serve the values: shared tools save money and help neighbors. Meet the two biases with a count: how many tools came back whole last year?",
+        "difficulty": 2.7
+      }
+    },
+    {
+      "id": "try-meet",
+      "type": "check",
+      "title": "Meet the bias",
+      "item": {
+        "id": "values-meet",
+        "type": "choice",
+        "skills": ["ela.writing.both-sides-with-limits"],
+        "prompt": "Your reader thinks: “Young people never bring things back.” Which sentence meets this best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“That is an unfair thing to say, and people like you are the reason why nothing ever changes in this town.”",
+            "feedback": "Will this reader read on?"
+          },
+          {
+            "id": "b",
+            "text": "“Tool libraries are a good idea.”",
+            "feedback": "Does this touch what the reader fears?"
+          },
+          {
+            "id": "c",
+            "text": "“You may worry that tools will not come back. Last year, 212 were lent to students, and 209 came back.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Name the worry, and then bring a fact that does not fit it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The reader feels heard, and gets a number to think about.",
+        "difficulty": 2.8
       }
     },
     {

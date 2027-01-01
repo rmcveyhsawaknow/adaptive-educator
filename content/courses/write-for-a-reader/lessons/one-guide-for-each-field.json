@@ -1,0 +1,331 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-guide-for-each-field",
+  "title": "One guide for each field",
+  "summary": "Choose the style guide that fits a field, and edit a text until it follows the guide.",
+  "skills": ["ela.language.style-of-a-field"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-style",
+        "type": "choice",
+        "skills": ["ela.language.rules-and-choices"],
+        "prompt": "Two guides disagree: one writes “ten,” and the other “10.” What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "use “ten” and “10” by turns, so that both are right",
+            "feedback": "A reader stumbles over each change."
+          },
+          {
+            "id": "b",
+            "text": "ask which guide is older",
+            "feedback": "Does age decide for whom you write?"
+          },
+          {
+            "id": "c",
+            "text": "follow the guide of the people for whom you write"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who reads it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A style guide makes the choice for everybody who writes for the same readers.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same student, same day",
+      "body": "At nine, a student hands in a lab report. It says “5 cm” and “(Ruiz, 2024).” At eleven, she hands in a history essay. It says “five steps” and has a small number behind a quote. Did she forget in two hours how one writes? No. She wrote for two **fields**, and each field has its own **style guide**."
+    },
+    {
+      "id": "why-differ",
+      "type": "text",
+      "title": "Why fields differ",
+      "body": "A style follows from what readers *need*. Whoever reads science asks: how **new** is this? So the year stands right behind the name. Whoever reads history asks: **where** exactly does it say so? So there is a note with the page. And when you measure, “5 cm” is quicker to compare than “five centimeters.”\n\nReal guides have names that you will meet: *MLA*, *APA*, *Chicago*. The guide of the American Psychological Association is APA. Ask in each class which one it uses. They have hundreds of pages. Nobody knows them by heart: one looks things up.",
+      "sources": ["apa-they"]
+    },
+    {
+      "id": "two-guides",
+      "type": "image",
+      "title": "Two small guides",
+      "image": {
+        "src": "media/two-guides.svg",
+        "alt": "A table of two guides. Science: name and year in the text, figures with units. History: a small number and a note with the page, words up to one hundred."
+      },
+      "body": "These two guides were made for this course. They are as short as possible, and each has just four rules. Real ones differ on the same kinds of points."
+    },
+    {
+      "id": "two-entries",
+      "type": "text",
+      "title": "One book, written twice",
+      "body": "Here is a made-up book in both ways:\n\n- **Guide S, in the list at the end:** Ruiz, A. (2024). *Rivers at night*. Harbor Press.\n- **Guide H, in a note:** Ana Ruiz, *Rivers at Night* (Harbor Press, 2024), page 12.\n\nLook closely. In S, the *last* name comes first, since the list is sorted by it. The first name is only a letter. The title has one capital letter at the start. In H, the name stands as one says it, and the page is there. Each comma and each parenthesis is a part of the style."
+    },
+    {
+      "id": "how-edit",
+      "type": "text",
+      "title": "How to edit for a style",
+      "body": "Don’t try to see everything at once. Write the rules of the guide on a card, and go through your text **once for each rule**:\n\n1. all sources in the text\n2. all entries or notes, part by part\n3. all numbers and dates\n4. headings and titles\n\nLeave alone what the guide does not rule. At the end, check that each name in the text also stands in the list, and the other way around."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "From an essay to a report",
+      "problem": "A line from a history essay, by guide H: “In three nights, the river rose by nine centimeters.¹” Note 1: “Ana Ruiz, *Rivers at Night* (Harbor Press, 2024), page 12.” Now it goes into a science report. Edit it for guide S.",
+      "work": [
+        "*Source in the text:* the small number goes. Name and year come: (Ruiz, 2024).",
+        "*Entry:* Ruiz, A. (2024). *Rivers at night*. Harbor Press.",
+        "*Numbers:* with a unit, a figure: 9 cm. “Three nights” is not a measured unit in this guide, so I look it up. Guide S speaks only of numbers with units, so I leave it.",
+        "*Check:* Ruiz stands in the text and in the list."
+      ],
+      "answer": "“In three nights, the river rose by 9 cm (Ruiz, 2024).” Not one fact has changed, but now a scientist finds at once what they look for."
+    },
+    {
+      "id": "try-field",
+      "type": "check",
+      "title": "Which guide?",
+      "item": {
+        "id": "field-choose",
+        "type": "choice",
+        "skills": ["ela.language.style-of-a-field"],
+        "prompt": "Your class puts out a leaflet for the town on how to save water. Nobody has named a guide. What do you do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "I use the guide of my science class, as water belongs to science, and add the years of all sources.",
+            "feedback": "Who will read it?"
+          },
+          {
+            "id": "b",
+            "text": "I ask whether the town has a guide for its leaflets, since its readers know that style."
+          },
+          {
+            "id": "c",
+            "text": "I write without any style, since a leaflet is not a paper.",
+            "feedback": "Is “10” beside “ten” easier to read there?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who are the readers, and who puts it out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The style belongs to the place where the text appears. Cities, newspapers and companies have their own guides.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "field-easy",
+          "type": "choice",
+          "skills": ["ela.language.style-of-a-field"],
+          "prompt": "Guide S says: “Figures with units.” Which line follows it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The plant grew by seven centimeters.",
+              "feedback": "Figures, please."
+            },
+            {
+              "id": "b",
+              "text": "The plant grew by 7 cm."
+            },
+            {
+              "id": "c",
+              "text": "The plant grew by 7.",
+              "feedback": "By 7 of what?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "A figure, and its unit.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "7 is the figure and cm the unit.",
+          "difficulty": 1.7
+        },
+        {
+          "id": "field-hard",
+          "type": "choice",
+          "skills": ["ela.language.style-of-a-field"],
+          "prompt": "An essay on the history of medicine goes to a journal. Its guide asks for name and year, although the essay is about history. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "I use notes with pages, since this is how history is written.",
+              "feedback": "Who has made the choice here?"
+            },
+            {
+              "id": "b",
+              "text": "I use both, notes and years, so that every reader finds what they like best.",
+              "feedback": "Now it follows no guide at all."
+            },
+            {
+              "id": "c",
+              "text": "I follow the guide of the journal, and add pages only if it allows them."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Field, or place where it appears?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The guide of the place wins. It has chosen for all its writers, also for those from other fields.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "try-entry-s",
+      "type": "check",
+      "title": "Build an entry by guide S",
+      "item": {
+        "id": "entry-science",
+        "type": "order",
+        "skills": ["ela.language.style-of-a-field"],
+        "prompt": "A made-up book: *Cold Light*, by Omar Lind, Gate Press, 2022. Build the entry for the list at the end, by **guide S**.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Lind, O."
+          },
+          {
+            "id": "b",
+            "text": "(2022)."
+          },
+          {
+            "id": "c",
+            "text": "Cold light."
+          },
+          {
+            "id": "d",
+            "text": "Gate Press."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Name, year, title, publisher.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Lind, O. (2022). *Cold light*. Gate Press. The year stands right behind the name, since science asks how new it is.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-entry-h",
+      "type": "check",
+      "title": "The same book by guide H",
+      "item": {
+        "id": "entry-history",
+        "type": "order",
+        "skills": ["ela.language.style-of-a-field"],
+        "prompt": "The same book, page 40. Build the note by **guide H**.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Omar Lind,"
+          },
+          {
+            "id": "b",
+            "text": "Cold Light"
+          },
+          {
+            "id": "c",
+            "text": "(Gate Press,"
+          },
+          {
+            "id": "d",
+            "text": "2022),"
+          },
+          {
+            "id": "e",
+            "text": "page 40."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Name as one says it, title, publisher, year, page.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Omar Lind, *Cold Light* (Gate Press, 2022), page 40. The page comes last, and it is what a historian needs most.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-edit",
+      "type": "check",
+      "title": "Edit for guide S",
+      "item": {
+        "id": "edit-for-science",
+        "type": "multi",
+        "skills": ["ela.language.style-of-a-field"],
+        "prompt": "This line has to follow guide S: “The ice was four centimeters thick.³” (Note 3: Omar Lind, *Cold Light* (Gate Press, 2022), page 40.) What do you change? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The small 3 goes, and “(Lind, 2022)” comes before the period."
+          },
+          {
+            "id": "b",
+            "text": "“four centimeters” becomes “4 cm”."
+          },
+          {
+            "id": "c",
+            "text": "“thick” becomes “deep”.",
+            "feedback": "Does the guide rule this word?"
+          },
+          {
+            "id": "d",
+            "text": "The note becomes an entry in the list: “Lind, O. (2022). …”"
+          },
+          {
+            "id": "e",
+            "text": "“The ice” becomes “Ice”.",
+            "feedback": "The guide says nothing about this."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Once through the text for each rule.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“The ice was 4 cm thick (Lind, 2022).” Three rules, three changes. All else stays.",
+        "difficulty": 2.7
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Take one sentence with a fact from a book that lies near you. Write it once by guide S, and once by guide H, each with its entry or note.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Have you checked each comma against the sample?"],
+      "answer": "One example, with a made-up book. S: “A bee visits up to 50 flowers on one flight (Amadi, 2021).” Amadi, B. (2021). *Small wings*. Field Press. H: “A bee visits up to fifty flowers on one flight.¹” ¹ Bea Amadi, *Small Wings* (Field Press, 2021), page 8."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Cut, move, add.” Style comes last. Before it, the big things have to be right."
+    }
+  ]
+}

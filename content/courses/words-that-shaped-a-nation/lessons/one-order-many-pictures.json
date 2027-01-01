@@ -1,0 +1,300 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-order-many-pictures",
+  "title": "One order, many pictures",
+  "summary": "Compare what an order, photos and voices tell of the same event, and join them to answer a question.",
+  "skills": ["ela.informational.one-event-many-media"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-steps",
+        "type": "choice",
+        "skills": ["ela.informational.unfold-and-refine"],
+        "prompt": "Why does the Declaration speak of all governments before it speaks of the king?",
+        "options": [
+          {
+            "id": "a",
+            "text": "to be polite to him",
+            "feedback": "Is the list polite?"
+          },
+          {
+            "id": "b",
+            "text": "because the king was not important enough to come first",
+            "feedback": "He is in the whole list."
+          },
+          {
+            "id": "c",
+            "text": "so that the facts can count as proof of something"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Principle first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Once the reader has granted the principle, the facts speak.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two words in an order",
+      "body": "In February 1942, two months after the attack on Pearl Harbor, President Roosevelt signed Executive Order 9066. It lets the army name areas from which “any or all persons may be excluded.” Read it as often as you like: nowhere does it say *whom* it is about. By November, about 120,000 people of Japanese ancestry had been taken from their homes. About two thirds of those held at Manzanar were citizens by birth.",
+      "sources": ["na-9066", "nps-manzanar"]
+    },
+    {
+      "id": "photos",
+      "type": "text",
+      "title": "What the camera saw",
+      "body": "The government hired the photographer **Dorothea Lange** to take pictures of it. She was there from the beginning: families with tags, lines in front of the mess hall, half-built barracks. The National Park Service says that she “more often catches the semi-tragic atmosphere.” Later came **Ansel Adams**. His portraits “seem almost heroic.” The same camp, and the same people. But one shows what was done to them, and the other how they held their heads up.",
+      "sources": ["nps-lange", "nps-photos"]
+    },
+    {
+      "id": "voices",
+      "type": "text",
+      "title": "What the voices say",
+      "body": "Somebody who was there tells what no photo shows. William Hohri: “We had about one week to dispose of what we owned, except what we could pack and carry.” Rosie Kakuuchi: “one of the hardest things to endure was the communal latrines, with no partitions.” (*Communal latrines* are toilets for all, side by side.) And **Toyo Miyatake**, himself a prisoner, smuggled a lens into the camp, built a camera, and took about 1,500 pictures.",
+      "sources": ["nps-manzanar", "nps-photos"]
+    },
+    {
+      "id": "four-views",
+      "type": "image",
+      "title": "What each one can show",
+      "image": {
+        "src": "media/four-views.svg",
+        "alt": "A table of four media: the order, photos by Lange, words of people who were there, and a report of today, with what each shows and what is absent."
+      },
+      "body": "Compare **which details each one stresses**. The order stresses safety, and does not say who will pay for it. The photo stresses faces, and not reasons. The voice gives one life, and no numbers. The report gives numbers, and no face. Then ask how far you can **trust** each: who made it, for whom, and what could they not show? Lange worked for the office that ran the camps.",
+      "sources": ["na-9066", "nps-lange", "nps-manzanar"]
+    },
+    {
+      "id": "join",
+      "type": "text",
+      "title": "Join them for a question",
+      "body": "Now ask **one question**, and let all of them answer: *What did “any or all persons may be excluded” mean for people?* The order gives the power. The report says to whom it was done, and how many they were. The voice says what had to be left behind, in one week. The photo shows the line in front of the mess hall. Where two do not agree, say so: the order speaks of *any* persons, and yet it was used mostly against one group.",
+      "sources": ["na-9066", "nps-manzanar"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A mill closes",
+      "problem": "A question: “What did the closing of the mill mean for the town?” You have a letter of the company (“a necessary step”), a photo of an empty street, and a talk with a worker (“I still wake up at four”). (Made up.)",
+      "work": [
+        "The letter stresses the reason, and leaves out the people. It is written by the owner.",
+        "The photo shows emptiness. But was it taken on a Sunday?",
+        "The worker gives one life. Is it like that for others?",
+        "Join them: the company calls it a step. For the worker, it is a clock that goes on ticking inside. The photo fits this, if it was not a Sunday."
+      ],
+      "answer": "“In the letter, it is ‘a necessary step.’ In the life of one worker, it is waking up at four, with nowhere to go. How many there were, none of the three tells. For this, I need the list of the workers.”"
+    },
+    {
+      "id": "try-stress",
+      "type": "check",
+      "title": "Who stresses what?",
+      "item": {
+        "id": "stress-match",
+        "type": "match",
+        "skills": ["ela.informational.one-event-many-media"],
+        "prompt": "Match each source with what it stresses.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Order 9066",
+            "right": "power to remove"
+          },
+          {
+            "id": "b",
+            "left": "words of Hohri",
+            "right": "one lost week"
+          },
+          {
+            "id": "c",
+            "left": "portraits by Adams",
+            "right": "pride"
+          },
+          {
+            "id": "d",
+            "left": "pictures by Lange",
+            "right": "hardship"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who wrote or took it, and for whom?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Four sources on one event, and each puts something else in the light.",
+        "difficulty": 2.5,
+        "sources": ["na-9066", "nps-manzanar", "nps-lange"]
+      }
+    },
+    {
+      "id": "try-join",
+      "type": "check",
+      "title": "Join the sources",
+      "item": {
+        "id": "join-best",
+        "type": "choice",
+        "skills": ["ela.informational.one-event-many-media"],
+        "prompt": "Which sentence **joins** the sources to answer: “What did the order mean for people?”",
+        "options": [
+          {
+            "id": "a",
+            "text": "The order was signed in February 1942, and there are also many photos.",
+            "feedback": "What does this say about people?"
+          },
+          {
+            "id": "b",
+            "text": "The order speaks of “any or all persons,” but about 120,000 people of Japanese ancestry had to go, often with a week to give away what they owned."
+          },
+          {
+            "id": "c",
+            "text": "Rosie Kakuuchi did not like the toilets.",
+            "feedback": "One voice, and a smaller matter than it was."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one uses the order, the number and a voice?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The order, a number and a life, in one sentence that answers the question.",
+        "difficulty": 2.8,
+        "sources": ["na-9066", "nps-manzanar"]
+      },
+      "others": [
+        {
+          "id": "join-easy",
+          "type": "choice",
+          "skills": ["ela.informational.one-event-many-media"],
+          "prompt": "Which source tells you best how many people were at Manzanar at the same time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a portrait by Adams",
+              "feedback": "One face."
+            },
+            {
+              "id": "b",
+              "text": "a voice of one person who lived there for three years",
+              "feedback": "They saw only their own block."
+            },
+            {
+              "id": "c",
+              "text": "the report of the park: 10,046 in September 1942"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who counts?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Numbers come from lists. Faces and voices tell you what the number means.",
+          "difficulty": 1.9,
+          "sources": ["nps-manzanar"]
+        },
+        {
+          "id": "join-hard",
+          "type": "choice",
+          "skills": ["ela.informational.one-event-many-media"],
+          "prompt": "Lange’s pictures were paid for by the office that ran the camps. How should you use them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "not at all, as they must be false",
+              "feedback": "What can one see in them all the same?"
+            },
+            {
+              "id": "b",
+              "text": "without any doubt, as a photo can’t lie, and a photographer who is paid works with more care",
+              "feedback": "Who chose the place and the moment?"
+            },
+            {
+              "id": "c",
+              "text": "as good proof of what stood before her camera, and with the question what she could not show"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Trust is not yes or no.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She saw much, and showed hardship. Still ask who paid, and what is missing. The pictures that Miyatake took as a prisoner are one answer to this.",
+          "difficulty": 3.0,
+          "sources": ["nps-photos", "nps-lange"]
+        }
+      ]
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Build the answer",
+      "item": {
+        "id": "media-order",
+        "type": "order",
+        "skills": ["ela.informational.one-event-many-media"],
+        "prompt": "Build a paragraph out of several media. The question: “What did the order mean for people?”",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Executive Order 9066 never says whom it is about."
+          },
+          {
+            "id": "b",
+            "text": "It speaks only of “any or all persons.”"
+          },
+          {
+            "id": "c",
+            "text": "In fact, about 120,000 people of Japanese ancestry were sent away."
+          },
+          {
+            "id": "d",
+            "text": "One of them, William Hohri, remembers “about one week” to give up what the family owned."
+          },
+          {
+            "id": "e",
+            "text": "So behind the two cool words stood a house, a shop and a week."
+          }
+        ],
+        "hints": [
+          {
+            "text": "From the order to the number, to one life, and then the answer.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each medium gives what only it can give, and the last sentence joins them.",
+        "difficulty": 2.7,
+        "sources": ["na-9066", "nps-manzanar"]
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Choose an event in your town or your family: a storm, a move, a closing. Find three sources of different kinds, such as a photo, a voice and a paper. Write down what each one stresses, what is absent, and one sentence that joins all three.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Who made each of them, and for whom?"],
+      "answer": "One example: “My grandparents’ move: the ticket (date and price), a photo (all in their best clothes, nobody smiles), my grandmother (‘I had the key in my shoe for a year’). Joined: for $38 each, they left a house whose key she could not give back.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you take apart a speech that came two months before this order. It has only a few minutes of words, and each one was weighed."
+    }
+  ]
+}
