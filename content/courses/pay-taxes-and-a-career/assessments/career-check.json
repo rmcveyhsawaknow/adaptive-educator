@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "career-check",
-  "minutes": 30,
-  "title": "Show what you know: jobs and careers",
-  "summary": "Fifteen questions about pay packages, training, changes and applying.",
+  "minutes": 29,
+  "title": "Show what you know: pay and training",
+  "summary": "Sixteen questions about pay packages, why pay differs, and training.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -161,7 +161,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The pass costs \\$720 a year, so the real gap is \\$780. For that, she wins about 500 hours.",
+      "explanation": "The pass costs \\$720 a year, so the real gap is \\$780. The other way takes two hours a day, and her walk 20 minutes. She wins 100 minutes a day, or about 400 hours in 240 workdays.",
       "difficulty": 2.45
     },
     {
@@ -320,160 +320,207 @@
       "difficulty": 2.45
     },
     {
-      "id": "t-change",
-      "type": "match",
-      "skills": ["social-studies.economics.earning-paths"],
-      "prompt": "Match each event with its likely effect.",
-      "pairs": [
+      "id": "t-find",
+      "type": "multi",
+      "skills": ["social-studies.economics.pay-package"],
+      "prompt": "Before an interview, you want to know the benefits at a hospital, a bank and a city office. Which are good ways? Choose all that fit.",
+      "options": [
         {
           "id": "a",
-          "left": "A recession begins.",
-          "right": "hotels cut hours and jobs"
+          "text": "the page about jobs on each one’s own site"
         },
         {
           "id": "b",
-          "left": "A robot starts to paint the cars.",
-          "right": "fewer painters, more robot technicians"
+          "text": "the logo on the building",
+          "feedback": "It tells you nothing about benefits."
         },
         {
           "id": "c",
-          "left": "Thousands learn the same new skill.",
-          "right": "pay for this skill stops rising"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Is it about demand, technology, or the number of workers?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A recession cuts demand. Technology moves tasks. Many new workers hold down pay.",
-      "difficulty": 2.0
-    },
-    {
-      "id": "t-gig",
-      "type": "numeric",
-      "skills": ["social-studies.economics.earning-paths"],
-      "prompt": "In a week, a courier works 25 hours and gets \\$550. Costs are \\$110, and \\$65 go aside for tax. How many dollars are left for each hour?",
-      "answer": 15,
-      "mistakes": [
-        {
-          "answer": 22,
-          "feedback": "This is before the costs and the tax."
+          "text": "a question to the person who hires"
         },
         {
-          "answer": 17.6,
-          "feedback": "Take off the tax as well."
+          "id": "d",
+          "text": "job ads that list the benefits"
         }
       ],
+      "answers": ["a", "c", "d"],
       "hints": [
         {
-          "text": "What is left of the 550? Divide it by 25.",
+          "text": "Who knows, and where do they write it?",
           "cost": 0.25
         }
       ],
-      "explanation": "550 − 110 − 65 = 375, and 375 ÷ 25 = 15.",
+      "explanation": "The employer knows best. Ads, its own site and the person who hires all pass it on.",
       "difficulty": 2.0,
-      "unit": "dollars"
+      "sources": ["benefits"]
     },
     {
-      "id": "t-own",
+      "id": "t-hsa",
       "type": "choice",
-      "skills": ["social-studies.economics.earning-paths"],
-      "prompt": "Which person is best prepared to live from a small business alone?",
+      "skills": ["social-studies.economics.pay-package"],
+      "prompt": "Two jobs pay the same. Job 1 has a health plan with a low deductible. Job 2 has a high deductible, and pays \\$900 a year into a health savings account. For whom is job 2 likely the better deal?",
       "options": [
         {
           "id": "a",
-          "text": "one with an idea, no savings and a new car loan",
-          "feedback": "One bad month would be enough to fail."
+          "text": "someone healthy who can save for a bad year"
         },
         {
           "id": "b",
-          "text": "one who wants fixed hours and sick pay",
-          "feedback": "A business owner has neither."
+          "text": "someone who needs costly care each month and has no savings",
+          "feedback": "They would pay the high deductible each year."
         },
         {
           "id": "c",
-          "text": "one with regular customers and savings for six months"
+          "text": "nobody, since the \\$900 are gone by December",
+          "feedback": "What is not used stays theirs."
         }
       ],
-      "answer": "c",
+      "answer": "a",
       "hints": [
         {
-          "text": "Who can live through three slow months?",
+          "text": "Who seldom pays the deductible, and who pays it each year?",
           "cost": 0.25
         }
       ],
-      "explanation": "Customers show that the idea works, and savings carry the owner through slow months.",
-      "difficulty": 2.45
+      "explanation": "The account grows free of tax if it is not needed. Whoever needs much care pays the high deductible again and again.",
+      "difficulty": 2.45,
+      "sources": ["hsa"]
     },
     {
-      "id": "t-letter",
+      "id": "t-jobless",
       "type": "choice",
       "skills": ["social-studies.economics.earning-paths"],
-      "prompt": "What should a cover letter do?",
+      "prompt": "In 2025, 4.3% of people with a high school diploma who looked for work had none. With a bachelor’s degree, it was 2.8%. What does this show?",
       "options": [
         {
           "id": "a",
-          "text": "repeat the whole résumé",
-          "feedback": "The manager has it already."
+          "text": "A degree means that you always have a job.",
+          "feedback": "2.8% have none."
         },
         {
           "id": "b",
-          "text": "show why you fit this one job"
+          "text": "More schooling goes with less time out of work."
         },
         {
           "id": "c",
-          "text": "ask for the highest pay",
-          "feedback": "It is too early for this."
+          "text": "Schooling has nothing to do with jobs.",
+          "feedback": "The two numbers differ."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Who reads it, and what does that person want to know?",
+          "text": "Which group is out of work more often?",
           "cost": 0.25
         }
       ],
-      "explanation": "It links your skills with what the ad asks for.",
+      "explanation": "More schooling, on average, brings higher pay and a smaller risk of being without a job.",
       "difficulty": 1.55,
-      "sources": ["cover"]
+      "sources": ["bls-pays"]
     },
     {
-      "id": "t-plan",
-      "type": "order",
+      "id": "t-differ",
+      "type": "match",
       "skills": ["social-studies.economics.earning-paths"],
-      "prompt": "Mei wants to become a licensed nurse. Put the steps of her plan in order.",
-      "entries": [
+      "prompt": "Match each pair with the reason why the first one earns more.",
+      "pairs": [
         {
           "id": "a",
-          "text": "Find out what the state asks for."
+          "left": "a window washer on towers, and one on shops",
+          "right": "risk"
         },
         {
           "id": "b",
-          "text": "Finish the science classes at school."
+          "left": "a nurse with an extra license, and one without",
+          "right": "skill and schooling"
         },
         {
           "id": "c",
-          "text": "Take the nursing program."
+          "left": "a driver in New York, and one in a small town",
+          "right": "place"
         },
         {
           "id": "d",
-          "text": "Pass the license exam."
-        },
-        {
-          "id": "e",
-          "text": "Start work, and check the plan each year."
+          "left": "a teacher in year 20, and one in year 1",
+          "right": "experience"
         }
       ],
       "hints": [
         {
-          "text": "What does each step need first?",
+          "text": "What is different within each pair?",
           "cost": 0.25
         }
       ],
-      "explanation": "She needs to know the rules first. The classes open the program, the program opens the exam, and the exam opens the job.",
-      "difficulty": 2.0
+      "explanation": "The job title is the same. Risk, skill, place and experience make the difference.",
+      "difficulty": 2.0,
+      "sources": ["bls-differ"]
+    },
+    {
+      "id": "t-gap-why",
+      "type": "multi",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "Which are real reasons why women or Hispanic workers earn less *on average*? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "unfair treatment by some employers"
+        },
+        {
+          "id": "b",
+          "text": "more hours of care for children or parents without pay"
+        },
+        {
+          "id": "c",
+          "text": "a federal law that sets lower wages for them",
+          "feedback": "The law forbids this."
+        },
+        {
+          "id": "d",
+          "text": "fewer chances in school and at the start"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What do researchers name? What does the law say?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Averages hide many causes. Some are about chances and care, and some are plain discrimination, which is illegal.",
+      "difficulty": 2.45,
+      "sources": ["gap-ok", "gap-ct", "title-seven"]
+    },
+    {
+      "id": "t-serve",
+      "type": "choice",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "What do an apprenticeship and the military have in common, and what not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both cost a lot at the start, but only one leads to a job.",
+          "feedback": "Neither costs much, and both lead to work."
+        },
+        {
+          "id": "b",
+          "text": "Both pay while you learn, but only the military binds you for years by contract."
+        },
+        {
+          "id": "c",
+          "text": "Both take place only in a classroom, and you pay a fee for each year that you learn.",
+          "feedback": "Both teach mostly at work."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who pays whom? Who can leave?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In both, you earn while you learn. A soldier signs for years and goes where he is sent. An apprentice can quit.",
+      "difficulty": 2.0,
+      "sources": ["apprentice", "military"]
     }
   ],
   "parts": [

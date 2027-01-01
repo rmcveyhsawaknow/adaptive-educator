@@ -5,7 +5,7 @@
   "summary": "Write, sign over and stop a check, and know when to use a money order or a cashier’s check.",
   "skills": ["social-studies.economics.bills-and-records"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -185,8 +185,45 @@
       "id": "stop",
       "type": "text",
       "title": "Stop it, or make it sure",
-      "body": "**Stop payment**: you lost a check, or a seller cheated you. Tell your bank at once, with number, date and sum. If it is not paid yet, the bank stops it, usually for a fee. The order holds for six months.\n\n**Cashier’s check**: you pay the bank first, and the bank itself signs. It can’t bounce, so people ask for it when you buy a car.\n\n**Money order**: you buy it for a small fee at a post office or a store. You need no account. Fill it in at once, and keep the receipt.",
+      "body": "**Stop payment**: you lost a check, or a seller cheated you. Tell your bank at once, with number, date and sum. If it is not paid yet, the bank stops it, usually for a fee. If you only *call*, the order can end after 14 days. So confirm it in writing, and then it holds for six months.\n\n**Cashier’s check**: you pay the bank first, and the bank itself signs. It can’t bounce, so people ask for it when you buy a car.\n\n**Money order**: you buy it for a small fee at a post office or a store. You need no account. Fill it in at once, and keep the receipt.",
       "sources": ["stop", "bank-on-it"]
+    },
+    {
+      "id": "try-stop",
+      "type": "check",
+      "title": "A call is not enough",
+      "item": {
+        "id": "stop-write",
+        "type": "choice",
+        "skills": ["social-studies.economics.bills-and-records"],
+        "prompt": "Kim loses a check and calls her bank. They stop it. What should she still do in the next two weeks?",
+        "options": [
+          {
+            "id": "a",
+            "text": "nothing, because a call is as good as a letter",
+            "feedback": "By law, an order by phone can end after 14 days."
+          },
+          {
+            "id": "b",
+            "text": "confirm the order in writing"
+          },
+          {
+            "id": "c",
+            "text": "close the account and open a new one",
+            "feedback": "This is not needed for one check."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How long can an order by phone last?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In writing, the order holds for six months. Otherwise somebody could cash the check after two weeks.",
+        "difficulty": 1.25,
+        "sources": ["stop"]
+      }
     },
     {
       "id": "try-cousins",

@@ -249,6 +249,10 @@ const SETTINGS: Record<string, Record<string, number>> = {
   'no-overload': { hydro: 200 },
   'freq-again': { hydro: 200, steam: 250, gas: 400 },
   'a-margin': { 'dial-a': 0.2 },
+  // Simulation boards run after they are set: a lake that keeps its fish, and a house that keeps its heat.
+  'own-share': { lose: 15 },
+  'hold-old': { add: 2 },
+  'hold-new': { add: 1 },
 }
 
 /** Parts of a test's model that lie inside. The goal asks to cut it open first, and no step gives a point for that. */
@@ -280,6 +284,9 @@ const FIRST: Record<string, [string, string | number][]> = {
   'test-sink': SINK,
   't-test-sink': SINK,
 }
+
+/** Looks at a town map that come after every piece has been moved to its square, which no step before asks for. */
+const MOVED_FIRST = new Set(['see-map', 't-see'])
 
 /** Moves the points of a graph board, one after the other. */
 export function drawCorners(world: World, board: string, corners: [number, number][]) {
@@ -388,9 +395,19 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
         )
       if (next) world.perform(next.id)
     }
+    if (SETTINGS[step.id] && world.thing(target).equipment === 'simulation-board') {
+      const run = world.actionsFor(target).find(({ deed }) => deed.action === 'switch-on')
+      if (run) world.perform(run.id)
+    }
     if (session.step?.id === step.id) session.check()
     return
   }
+  if (MOVED_FIRST.has(step.id))
+    for (const { target: piece, check } of step.given ?? [])
+      if (check.type === 'equals' && typeof check.value === 'number') {
+        world.pointAt(piece)
+        world.set(piece, check.property, check.value)
+      }
   // A corner that a lab makes crooked is tapped until it is square.
   if (
     action === 'measure' &&

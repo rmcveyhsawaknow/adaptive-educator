@@ -1,0 +1,258 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "your-name-online",
+  "title": "Your name online",
+  "summary": "See how your footprint grows, how long it lasts, and what it can do.",
+  "skills": ["computing.design.online-identity"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-manners",
+        "type": "choice",
+        "skills": ["computing.design.write-for-the-reader"],
+        "prompt": "What does “speak about the matter, not about the person” mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Never use a name.",
+            "feedback": "You may name people kindly."
+          },
+          {
+            "id": "b",
+            "text": "Say what you think of the idea, and do not insult anyone."
+          },
+          {
+            "id": "c",
+            "text": "Write only about facts from a book.",
+            "feedback": "You may have your own view."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "“The leaf looks like oak” or “You are blind”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can disagree with an idea and still respect the person.",
+        "difficulty": 0.5,
+        "sources": ["uw-netiquette"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "They look you up",
+      "body": "A museum looks for young guides for its tree walk. Before it calls Tess, someone types her name into a search page. What will they find?"
+    },
+    {
+      "id": "footprint",
+      "type": "text",
+      "title": "Trail and picture",
+      "body": "All you do online leaves a trail: your **digital footprint**. Some of it you make on purpose: posts, photos, comments. Some of it is made without a thought: pages you visit, places your phone was, things others write about you. Together, they draw a picture of you. That picture is your *digital identity*.",
+      "sources": ["nsw-footprint"]
+    },
+    {
+      "id": "spread",
+      "type": "image",
+      "title": "It stays",
+      "image": {
+        "src": "media/spread.svg",
+        "alt": "You post, friends copy, others find. Delete it at the start, and the copies stay."
+      },
+      "body": "How long does it last? Think: *for good*. You can delete a post. But someone may have taken a screenshot, a search page may keep a copy, and the firm may store it for years. Even a post that only friends can see can be copied.",
+      "sources": ["case-western", "nsw-footprint"]
+    },
+    {
+      "id": "bad",
+      "type": "text",
+      "title": "It can harm",
+      "body": "A footprint can harm. A mean comment from grade 7 can turn up when you look for a job. About 70% of employers look up people who apply. A photo of someone else can hurt *them*. And strangers can put small pieces together: school, team, bus stop.",
+      "sources": ["case-western", "nsw-footprint"]
+    },
+    {
+      "id": "good",
+      "type": "text",
+      "title": "It can help",
+      "body": "It can help, too. A tree map with your name on it shows that you can finish something. Kind answers in a forum show how you treat people. So the aim is not to leave *nothing*. The aim is a trail you would like to be judged by.",
+      "sources": ["case-western", "nsw-footprint"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Tess finds four things under her name. What does each say to the museum?",
+      "work": [
+        "A drawing of an owl on the school page: she likes nature and can draw.",
+        "A comment, “museums are for losers”: that one could cost her the place.",
+        "A team photo with 12 others: harmless, but were they all asked?",
+        "An old account with her birth date and street: too much for strangers."
+      ],
+      "answer": "She keeps the drawing. She deletes the comment, asks the others about the photo, and closes the old account. She knows that the comment may still be saved somewhere."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-forever",
+        "type": "choice",
+        "skills": ["computing.design.online-identity"],
+        "prompt": "Eli deletes a mean post after ten minutes. Is it gone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, deleted is deleted.",
+            "feedback": "Not if someone made a copy."
+          },
+          {
+            "id": "b",
+            "text": "Yes, if fewer than ten people have seen it so far.",
+            "feedback": "One screenshot is enough."
+          },
+          {
+            "id": "c",
+            "text": "No one can be sure."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can others do in ten minutes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In ten minutes, someone may have saved it. So think before you post.",
+        "difficulty": 1,
+        "sources": ["case-western"]
+      },
+      "others": [
+        {
+          "id": "try-made",
+          "type": "choice",
+          "skills": ["computing.design.online-identity"],
+          "prompt": "Which part of a footprint does someone else make?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a photo of you that a friend posts"
+            },
+            {
+              "id": "b",
+              "text": "your own comment under a film",
+              "feedback": "You made that one."
+            },
+            {
+              "id": "c",
+              "text": "the name you give your account",
+              "feedback": "You chose it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who posts it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Others can add to your picture, too.",
+          "difficulty": 0.5,
+          "sources": ["nsw-footprint"]
+        },
+        {
+          "id": "try-pieces",
+          "type": "choice",
+          "skills": ["computing.design.online-identity"],
+          "prompt": "Ruben never posts his address. But he posts a photo of his bus stop, his team shirt and “home alone till 6.” What is the risk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "None, since no address is there.",
+              "feedback": "The pieces tell a lot together."
+            },
+            {
+              "id": "b",
+              "text": "Together, they show where he is, and when."
+            },
+            {
+              "id": "c",
+              "text": "His friends could be bored by so many posts.",
+              "feedback": "That is not the risk."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a stranger know after all three?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Small pieces make a whole picture. Strangers can read it, too.",
+          "difficulty": 1.5,
+          "sources": ["nsw-footprint"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "It can open doors",
+      "item": {
+        "id": "good-print",
+        "type": "multi",
+        "skills": ["computing.design.online-identity"],
+        "prompt": "Which of these are **good** effects a footprint can have? Choose all.",
+        "options": [
+          {
+            "id": "a",
+            "text": "A club finds your drawings and asks you to join."
+          },
+          {
+            "id": "b",
+            "text": "A stranger learns when you are alone.",
+            "feedback": "That is a danger."
+          },
+          {
+            "id": "c",
+            "text": "A teacher sees how patiently you help others."
+          },
+          {
+            "id": "d",
+            "text": "People ask you about the map you made."
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "Which ones would you be glad about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A footprint can open doors and show what you can do.",
+        "difficulty": 1,
+        "sources": ["nsw-footprint"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "In ten years",
+      "problem": "What should people find when they look up your name in ten years?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What have you made that you are proud of?", "What would you not want them to see?"],
+      "answer": "“My trail map, my drawings, and that I helped in the forum. Not the video in which I laugh at my cousin. I will ask for it to be taken down.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you learn to take care of it."
+    }
+  ]
+}

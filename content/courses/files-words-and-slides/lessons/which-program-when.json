@@ -67,7 +67,7 @@
       "id": "both",
       "type": "text",
       "title": "Two can do it",
-      "body": "Some jobs can be done in two programs. You can make a small table in a word processor. But it will not sort itself. Ask: what will I do with it later? Read it, count with it, or show it?"
+      "body": "Some jobs can be done in two programs. You can make a small table in a word processor. It can even sort the rows. But for many numbers, sums and graphs, a spreadsheet is quicker. Ask: what will I do with it later? Read it, count with it, or show it?"
     },
     {
       "id": "worked",
@@ -152,34 +152,76 @@
           "id": "compare-two",
           "type": "choice",
           "skills": ["computing.design.pages-and-slides"],
-          "prompt": "You have the heights of 24 plants. You want to sort them and make a graph. Why is a word processor not the best choice?",
+          "prompt": "You have the heights of 24 plants. Each week you add new ones, and you want the average and a graph each time. A word processor can make a table, too. Why is a spreadsheet still better?",
           "options": [
             {
               "id": "a",
-              "text": "It cannot show numbers at all.",
-              "feedback": "You can type numbers there."
+              "text": "A word processor cannot show numbers at all.",
+              "feedback": "You can type numbers there, and make a table."
             },
             {
               "id": "b",
-              "text": "It has no letters for the names.",
-              "feedback": "Letters are what it does best."
+              "text": "A spreadsheet has nicer letters for the names.",
+              "feedback": "The look of the letters is not the reason."
             },
             {
               "id": "c",
-              "text": "It does not sort and draw them for you."
+              "text": "Its sums and graphs change by themselves when you add a number."
             }
           ],
           "answer": "c",
           "hints": [
             {
-              "text": "What do you want to do with the numbers?",
+              "text": "What happens each week?",
               "cost": 0.25
             }
           ],
-          "explanation": "You can type the numbers in it. But a spreadsheet sorts them and draws the graph.",
+          "explanation": "A spreadsheet is made for numbers that change. The table in a text is good for a few numbers that people read.",
           "difficulty": -0.1
         }
       ]
+    },
+    {
+      "id": "also-jobs",
+      "type": "check",
+      "title": "One more",
+      "item": {
+        "id": "job-tool",
+        "type": "match",
+        "skills": ["computing.design.pages-and-slides"],
+        "prompt": "Match each job with the program that fits best.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "spreadsheet",
+            "right": "add up the points of 12 teams"
+          },
+          {
+            "id": "p2",
+            "left": "presentation software",
+            "right": "show five photos while you talk"
+          },
+          {
+            "id": "p3",
+            "left": "web browser",
+            "right": "look up when the museum opens"
+          },
+          {
+            "id": "p4",
+            "left": "word processor",
+            "right": "write a story of six pages"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each job need most?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sums, a talk, a page on the web, and a long text.",
+        "difficulty": -0.6,
+        "sources": ["maricopa"]
+      }
     },
     {
       "id": "why",

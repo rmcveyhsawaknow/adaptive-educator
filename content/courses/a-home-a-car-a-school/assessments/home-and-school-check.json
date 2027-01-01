@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "home-and-school-check",
-  "minutes": 34,
-  "title": "Show what you know: a home and a school",
-  "summary": "Seventeen questions about renting, buying, mortgages, aid and student loans.",
+  "minutes": 25,
+  "title": "Show what you know: a home",
+  "summary": "Fourteen questions about renting, buying and mortgages.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -90,7 +90,7 @@
       ],
       "hints": [
         {
-          "text": "18,000 ÷ 2,400.",
+          "text": "How often does the yearly gain fit into the fees?",
           "cost": 0.25
         }
       ],
@@ -184,7 +184,7 @@
       ],
       "hints": [
         {
-          "text": "2.44 × 150.",
+          "text": "What is the difference for each \\$1,000? How many thousands are there?",
           "cost": 0.25
         }
       ],
@@ -268,7 +268,7 @@
       ],
       "hints": [
         {
-          "text": "35 + 84 − 61, in thousands.",
+          "text": "First add all that the buyer pays. What comes back?",
           "cost": 0.25
         }
       ],
@@ -277,273 +277,146 @@
       "unit": "dollars"
     },
     {
-      "id": "t-sources",
+      "id": "t-lease-more",
       "type": "match",
-      "skills": ["social-studies.economics.pay-for-training"],
-      "prompt": "Match each student with the source that fits.",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "Match each word with its meaning.",
       "pairs": [
         {
           "id": "a",
-          "left": "has a low family income",
-          "right": "Pell Grant"
+          "left": "sublet",
+          "right": "a renter rents the home on to somebody else"
         },
         {
           "id": "b",
-          "left": "plays the violin very well",
-          "right": "scholarship"
-        },
-        {
-          "id": "c",
-          "left": "can work ten hours a week",
-          "right": "work-study"
+          "left": "eviction",
+          "right": "a court makes a renter leave"
         }
       ],
       "hints": [
         {
-          "text": "Need, talent or time?",
+          "text": "Which one does the renter choose?",
           "cost": 0.25
         }
       ],
-      "explanation": "Ask for all that may fit. Gifts and work come before loans.",
+      "explanation": "Read in the lease if you may sublet. An eviction is costly for both sides, so ask for help early.",
       "difficulty": 2.1,
-      "sources": ["aid"]
+      "sources": ["eviction"]
     },
     {
-      "id": "t-net",
+      "id": "t-rate",
       "type": "numeric",
-      "skills": ["social-studies.economics.pay-for-training"],
-      "prompt": "School X costs \\$31,000 and gives \\$17,500 in gifts. School Y costs \\$16,000 and gives \\$1,500. How many dollars cheaper is X?",
-      "answer": 1000,
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "A 30-year loan costs \\$6.00 a month for each \\$1,000 at 6%, and \\$7.34 at 8%. How many dollars more a month does a loan of \\$150,000 cost at the higher rate?",
+      "answer": 201,
       "mistakes": [
         {
-          "answer": 13500,
-          "feedback": "This is the net price of X."
+          "answer": 1101,
+          "feedback": "This is the whole payment at 8%."
         },
         {
-          "answer": 14500,
-          "feedback": "This is the net price of Y."
-        },
-        {
-          "answer": 15000,
-          "feedback": "Compare the prices after the gifts."
+          "answer": 1.34,
+          "feedback": "This is for one thousand."
         }
       ],
       "hints": [
         {
-          "text": "Take the gifts off for both.",
+          "text": "What is the difference for one thousand?",
           "cost": 0.25
         }
       ],
-      "explanation": "13,500 and 14,500. The gap is 1,000.",
-      "difficulty": 2.6,
+      "explanation": "7.34 − 6.00 = 1.34, and 1.34 × 150 = 201. Over a year this is \\$2,412. So compare rates before you sign.",
+      "difficulty": 3.1,
       "unit": "dollars"
     },
     {
-      "id": "t-community",
-      "type": "numeric",
-      "skills": ["social-studies.economics.pay-for-training"],
-      "prompt": "A student borrows \\$7,500 a year at a university, and \\$1,000 a year at a community college. How many dollars less debt are there after four years if the first two are at the community college?",
-      "answer": 13000,
-      "mistakes": [
-        {
-          "answer": 6500,
-          "feedback": "This is for one year."
-        },
-        {
-          "answer": 17000,
-          "feedback": "This is the debt that is left."
-        },
-        {
-          "answer": 30000,
-          "feedback": "This is the debt without the community college."
-        }
-      ],
-      "hints": [
-        {
-          "text": "What is saved in each of the two years?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "2 × 6,500 = 13,000.",
-      "difficulty": 2.6,
-      "unit": "dollars"
-    },
-    {
-      "id": "t-fafsa",
-      "type": "order",
-      "skills": ["social-studies.economics.pay-for-training"],
-      "prompt": "Put the steps of the FAFSA in order.",
-      "entries": [
+      "id": "t-slice",
+      "type": "match",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "Match each purchase with what is usual.",
+      "pairs": [
         {
           "id": "a",
-          "text": "make an account"
+          "left": "a home, with a mortgage",
+          "right": "down payment of up to 20%"
         },
         {
           "id": "b",
-          "text": "fill in the form and name the schools"
+          "left": "a car, with a loan",
+          "right": "down payment, or your old car as a part"
         },
         {
           "id": "c",
-          "text": "sign and send it"
-        },
-        {
-          "id": "d",
-          "text": "check the summary"
-        },
-        {
-          "id": "e",
-          "text": "compare the offers"
+          "left": "shoes, with a credit card",
+          "right": "no down payment"
         }
       ],
       "hints": [
         {
-          "text": "What comes before the form? What comes from the schools?",
+          "text": "Which loans pay for one large thing?",
           "cost": 0.25
         }
       ],
-      "explanation": "You do this again for each school year.",
+      "explanation": "Homes, cars, boats and machines often need a first slice from your own money. A card does not, but it costs more.",
       "difficulty": 2.1,
-      "sources": ["fafsa-help"]
+      "sources": ["own-home"]
     },
     {
-      "id": "t-contributor",
-      "type": "choice",
-      "skills": ["social-studies.economics.pay-for-training"],
-      "prompt": "Why should Luis ask his mother to make an account a week *before* they fill in the FAFSA?",
-      "options": [
-        {
-          "id": "a",
-          "text": "The form costs less when two people pay for it.",
-          "feedback": "It is free."
-        },
-        {
-          "id": "b",
-          "text": "She has to agree, and it can take days."
-        },
-        {
-          "id": "c",
-          "text": "She has to be accepted by the school, too.",
-          "feedback": "Only Luis goes to school."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "What if she can’t get in on the last day?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Each contributor needs an own account, and has to say yes. Some gifts go to those who come first.",
-      "difficulty": 3.1,
-      "sources": ["fafsa-help"]
-    },
-    {
-      "id": "t-federal",
-      "type": "choice",
-      "skills": ["social-studies.economics.pay-for-training"],
-      "prompt": "Which is true for federal loans, but mostly not for private ones?",
-      "options": [
-        {
-          "id": "a",
-          "text": "You have to pay them back.",
-          "feedback": "This is true for both."
-        },
-        {
-          "id": "b",
-          "text": "You pay interest on them.",
-          "feedback": "This is true for both."
-        },
-        {
-          "id": "c",
-          "text": "The payment can follow your income."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What helps if you earn little?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "This, a fixed rate, and no need for credit are why federal loans come first.",
-      "difficulty": 2.6,
-      "sources": ["student-loans", "direct-loans"]
-    },
-    {
-      "id": "t-unsub",
+      "id": "t-ten-twenty",
       "type": "numeric",
-      "skills": ["social-studies.economics.pay-for-training"],
-      "prompt": "Rae takes \\$5,000 unsubsidized at 6% in her first year. She studies for 4 years, and waits the 6 months after school. How many dollars of simple interest have come up when she starts to pay?",
-      "answer": 1350,
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "A home costs \\$300,000. A loan costs \\$6.00 a month for each \\$1,000. With 10% down, mortgage insurance adds \\$135 a month. How many dollars less a month does the buyer pay with 20% down?",
+      "answer": 315,
       "mistakes": [
         {
-          "answer": 1200,
-          "feedback": "Count the six months after school."
+          "answer": 180,
+          "feedback": "The insurance falls away, too."
         },
         {
-          "answer": 300,
-          "feedback": "This is for one year."
-        },
-        {
-          "answer": 1500,
-          "feedback": "Six months are half a year."
+          "answer": 135,
+          "feedback": "The loan is smaller as well."
         }
       ],
       "hints": [
         {
-          "text": "6% of 5,000, for 4.5 years.",
+          "text": "How large is the loan in each case? What falls away?",
           "cost": 0.25
         }
       ],
-      "explanation": "300 × 4.5 = 1,350.",
-      "difficulty": 3.1,
+      "explanation": "270 × 6 = 1,620, plus 135 is 1,755. 240 × 6 = 1,440. The gap is 315.",
+      "difficulty": 2.6,
       "unit": "dollars"
     },
     {
-      "id": "t-default",
+      "id": "t-own-money",
       "type": "choice",
-      "skills": ["social-studies.economics.pay-for-training"],
-      "prompt": "A borrower pauses the payments on a \\$12,000 unsubsidized loan at 5% for two years. What happens to the debt?",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "Why is a buyer’s *own* \\$40,000 in the home a comfort for the lender?",
       "options": [
         {
           "id": "a",
-          "text": "It stays at \\$12,000, because no payment was missed.",
-          "feedback": "The interest goes on."
+          "text": "Someone who can lose \\$40,000 will try hard to pay."
         },
         {
           "id": "b",
-          "text": "It grows by about \\$1,200."
+          "text": "The lender gets the \\$40,000 if prices rise.",
+          "feedback": "The gain belongs to the owner."
         },
         {
           "id": "c",
-          "text": "It falls, because the government pays.",
-          "feedback": "It does not pay for this kind."
+          "text": "The buyer then pays no interest at all.",
+          "feedback": "Interest is due on the loan."
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "hints": [
         {
-          "text": "5% a year, for two years.",
+          "text": "What would the buyer lose by walking away?",
           "cost": 0.25
         }
       ],
-      "explanation": "0.05 × 12,000 × 2 = 1,200. A pause is a help for a time, and not a gift.",
-      "difficulty": 3.1,
-      "sources": ["direct-loans"]
-    }
-  ],
-  "parts": [
-    {
-      "id": "home",
-      "title": "A home",
-      "domains": ["social-studies.economics.rent-or-buy-a-home"],
-      "floor": 0.5
-    },
-    {
-      "id": "school",
-      "title": "Training",
-      "domains": ["social-studies.economics.pay-for-training"],
-      "floor": 0.5
+      "explanation": "The first slice is a cushion if the home has to be sold. It also gives the buyer a strong reason to keep paying.",
+      "difficulty": 2.6
     }
   ]
 }

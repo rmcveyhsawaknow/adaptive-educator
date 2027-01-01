@@ -6,7 +6,7 @@
   "summary": "Sort works by what you may do, lay a credit line, and let three people try the page.",
   "skills": ["computing.design.use-with-credit", "computing.design.many-views"],
   "difficulty": -0.6,
-  "goal": "Each work is on the tray that fits its license. The credit line on the rack goes: title, maker, site, license, day. The three notes from people who tried the page lead to three changes on the notice board.",
+  "goal": "Each work is on the tray that fits its license. The credit line on the rack goes: title, maker, site, license, day. Three people tried the page. Each one has the change that helps: Grandpa on his armchair, Lin and Kai on their trays.",
   "materials": [
     {
       "id": "ask-tray",
@@ -87,9 +87,21 @@
       "equipment": "word-card"
     },
     {
-      "id": "changes",
-      "name": "Notice board “Changes”",
-      "equipment": "place-notice",
+      "id": "for-grandpa",
+      "name": "Grandpa’s armchair",
+      "equipment": "place-armchair",
+      "only": true
+    },
+    {
+      "id": "for-lin",
+      "name": "Tray “For Lin”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "for-kai",
+      "name": "Tray “For Kai”",
+      "equipment": "tray",
       "only": true
     },
     {
@@ -228,10 +240,10 @@
       "steps": [
         {
           "id": "put-larger",
-          "instruction": "Theo’s grandpa says: “I cannot read this. It is so tiny.” Which change helps? Hang it on the notice board “Changes.”",
+          "instruction": "Theo’s grandpa says: “I cannot read this. It is so tiny.” Which change helps? Lay it on Grandpa’s armchair.",
           "action": "place",
           "target": "larger",
-          "to": "changes",
+          "to": "for-grandpa",
           "check": {
             "type": "range",
             "property": "placed",
@@ -244,10 +256,10 @@
         },
         {
           "id": "put-explain",
-          "instruction": "Lin is learning English. She says: “What is a *pollinator*?” Which change helps? Hang it on the notice board “Changes.”",
+          "instruction": "Lin is learning English. She says: “What is a *pollinator*?” Which change helps? Lay it on the tray “For Lin”.",
           "action": "place",
           "target": "explain",
-          "to": "changes",
+          "to": "for-lin",
           "check": {
             "type": "range",
             "property": "placed",
@@ -260,10 +272,10 @@
         },
         {
           "id": "put-alttext",
-          "instruction": "Kai cannot see. Kai says: “My device reads the page to me, but it says nothing about the pictures.” Which change helps? Hang it on the notice board “Changes.”",
+          "instruction": "Kai cannot see. Kai says: “My device reads the page to me, but it says nothing about the pictures.” Which change helps? Lay it on the tray “For Kai”.",
           "action": "place",
           "target": "alttext",
-          "to": "changes",
+          "to": "for-kai",
           "check": {
             "type": "range",
             "property": "placed",

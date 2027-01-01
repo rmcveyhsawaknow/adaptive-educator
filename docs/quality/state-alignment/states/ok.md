@@ -10,7 +10,7 @@ The first number counts codes that are fully covered, the second counts codes th
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math             | K-2                | 28 + 68 of 123, and 9 with a helper   | 28 + 68 of 123, and 9 with a helper   |
+| Math             | K-2                | 29 + 67 of 123, and 9 with a helper   | 29 + 67 of 123, and 9 with a helper   |
 | Math             | 3-5                | 52 + 73 of 137                        | 52 + 73 of 137                        |
 | Math             | 6-8                | 56 + 38 of 97                         | 56 + 38 of 97                         |
 | Math             | More than one band | 117 + 110 of 268                      | 117 + 110 of 268                      |
@@ -19,7 +19,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | 6-8                | 29 + 72 of 162, and 9 with a helper   | 29 + 72 of 162, and 9 with a helper   |
 | English          | 9-12               | 15 + 132 of 210, and 25 with a helper | 15 + 132 of 210, and 25 with a helper |
 | Science          | K-2                | 41 + 10 of 69, and 9 with a helper    | 41 + 10 of 69, and 9 with a helper    |
-| Science          | 3-5                | 50 + 10 of 99, and 1 with a helper    | 50 + 10 of 99, and 1 with a helper    |
+| Science          | 3-5                | 52 + 8 of 99, and 1 with a helper     | 52 + 8 of 99, and 1 with a helper     |
 | Science          | 6-8                | 66 + 17 of 133                        | 66 + 17 of 133                        |
 | Science          | 9-12               | 48 + 98 of 200                        | 48 + 98 of 200                        |
 | Social studies   | K-2                | 11 + 24 of 55                         | 11 + 24 of 55                         |

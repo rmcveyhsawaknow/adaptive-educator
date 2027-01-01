@@ -1,8 +1,8 @@
 # Review of Solids, volume and design
 
 - Verdict: passed
-- Fingerprint: 4ffe5de31cfc1428
-- Reviewed: 2026-12-31
+- Fingerprint: b5853d260263b8c8
+- Reviewed: 2027-01-01
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -39,3 +39,4 @@
 - 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). Only words changed in three lessons: the weight of the tank itself, the word “sphere,” and 251,500 people in place of 251,000. The numbers were worked out again. The lab did not change.
 - 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. New: why a cone holds one third of a cylinder, why the area of a circle has π in it, the volume of a ball from level cuts, and a second test. Every number was worked out again. The review asked for options of similar length in one question. It is done. The changed lessons, labs and tests were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. New: a check and a test question on why a cylinder has the volume base times height. The lesson and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2027-01-01, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. Corrected: one sentence in the test on the volume of a cone. The test was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and the numbers, answers and replies in it were worked out again.

@@ -11,19 +11,19 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject          | Grades | Today                                  | With all courses                       |
 | ---------------- | ------ | -------------------------------------- | -------------------------------------- |
 | Math             | K-2    | 53 + 27 of 96, and 10 with a helper    | 53 + 27 of 96, and 10 with a helper    |
-| Math             | 3-5    | 109 + 25 of 136                        | 109 + 25 of 136                        |
+| Math             | 3-5    | 111 + 23 of 136                        | 111 + 23 of 136                        |
 | Math             | 6-8    | 174 + 15 of 193                        | 174 + 15 of 193                        |
 | Math             | 9-12   | 115 + 19 of 142, and 2 with a helper   | 115 + 19 of 142, and 2 with a helper   |
 | English          | K-2    | 104 + 90 of 404, and 70 with a helper  | 104 + 90 of 404, and 70 with a helper  |
-| English          | 3-5    | 119 + 155 of 430, and 66 with a helper | 119 + 155 of 430, and 66 with a helper |
+| English          | 3-5    | 121 + 153 of 430, and 66 with a helper | 121 + 153 of 430, and 66 with a helper |
 | English          | 6-8    | 51 + 21 of 123, and 16 with a helper   | 51 + 21 of 123, and 16 with a helper   |
 | English          | 9-12   | 19 + 32 of 76, and 4 with a helper     | 19 + 32 of 76, and 4 with a helper     |
 | Science          | K-2    | 20 + 7 of 38, and 9 with a helper      | 20 + 7 of 38, and 9 with a helper      |
-| Science          | 3-5    | 39 + 10 of 51                          | 39 + 10 of 51                          |
+| Science          | 3-5    | 41 + 8 of 51                           | 41 + 8 of 51                           |
 | Science          | 6-8    | 49 + 5 of 54                           | 49 + 5 of 54                           |
 | Science          | 9-12   | 33 + 36 of 71                          | 33 + 36 of 71                          |
 | Social studies   | K-2    | 16 + 39 of 98, and 2 with a helper     | 16 + 39 of 98, and 2 with a helper     |
-| Social studies   | 3-5    | 15 + 61 of 158, and 9 with a helper    | 15 + 61 of 158, and 9 with a helper    |
+| Social studies   | 3-5    | 16 + 60 of 158, and 9 with a helper    | 16 + 60 of 158, and 9 with a helper    |
 | Social studies   | 6-8    | 11 + 66 of 176                         | 11 + 66 of 176                         |
 | Social studies   | 9-12   | 5 + 61 of 213                          | 5 + 61 of 213                          |
 | Personal finance | 9-12   | 0 + 32 of 73                           | 3 + 56 of 73                           |

@@ -5,7 +5,7 @@
   "summary": "Keep a register, compare it with the bank statement, and avoid overdrafts.",
   "skills": ["social-studies.economics.bills-and-records"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 20,
   "steps": [
     {
       "id": "hook",
@@ -125,10 +125,63 @@
       ]
     },
     {
+      "id": "statement",
+      "type": "image",
+      "title": "The bank’s own list",
+      "image": {
+        "src": "media/statement.svg",
+        "alt": "A bank statement for June. Start 300 dollars. June 5 pay in 500, balance 800. June 9 check 31, minus 120, 680. June 20 bank fee 6, 674. End 674."
+      },
+      "body": "Each month the bank sends a **statement**. It has the balance at the start, each line with its date, the fees and interest, and the balance at the end. A check that nobody has cashed yet is missing from it.",
+      "sources": ["check-it-out"]
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Read the statement",
+      "item": {
+        "id": "statement-parts",
+        "type": "match",
+        "skills": ["social-studies.economics.bills-and-records"],
+        "prompt": "Look at the statement for June. Match each part with what you find there.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "balance at the start",
+            "right": "\\$300"
+          },
+          {
+            "id": "b",
+            "left": "a deposit",
+            "right": "\\$500 on June 5"
+          },
+          {
+            "id": "c",
+            "left": "a line that your register may not have yet",
+            "right": "the fee of \\$6"
+          },
+          {
+            "id": "d",
+            "left": "balance at the end",
+            "right": "\\$674"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which line does the bank know before you do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You write checks and deposits yourself. Fees and interest come from the bank, so you often see them first on the statement.",
+        "difficulty": 1.7,
+        "sources": ["check-it-out"]
+      }
+    },
+    {
       "id": "reconcile",
       "type": "text",
       "title": "Compare once a month",
-      "body": "Each month the bank sends a **statement**: the balance at the start and end, and each line between. To **reconcile** means to make both lists agree.\n\n1. Tick each line that stands in both lists.\n2. Add bank fees and interest to your register.\n3. Take the end balance of the bank. *Take off* checks that are still out. *Add* deposits that are not there yet.\n4. The result should be your own balance.\n\nIf a line is wrong, tell the bank in writing. For card and electronic payments, you have 60 days from the statement.",
+      "body": "To **reconcile** means to make the bank’s list and your own list agree.\n\n1. Tick each line that stands in both lists.\n2. Add bank fees and interest to your register.\n3. Take the end balance of the bank. *Take off* checks that are still out. *Add* deposits that are not there yet.\n4. The result should be your own balance.\n\nSteps 2 and 3 change two different lists, so either one can come first.\n\n**If a line is wrong:** Call the bank at once, and confirm it in writing. Name the date, the sum and what is wrong. For card and electronic payments, you have 60 days from the statement. The bank mostly has 10 business days to look into it.",
       "sources": ["check-it-out", "bank-error"]
     },
     {
@@ -175,7 +228,7 @@
         "id": "reconcile-order",
         "type": "order",
         "skills": ["social-studies.economics.bills-and-records"],
-        "prompt": "Put the steps in order.",
+        "prompt": "You want to know if your register and the bank’s statement agree. Put the steps in order.",
         "entries": [
           {
             "id": "a",
@@ -183,15 +236,15 @@
           },
           {
             "id": "b",
-            "text": "Add the bank’s fees and interest to your register."
+            "text": "Correct both lists: fees in your register, open checks and deposits at the bank."
           },
           {
             "id": "c",
-            "text": "Take off checks that are still out, and add missing deposits."
+            "text": "Compare the two results."
           },
           {
             "id": "d",
-            "text": "Compare the result with your own balance."
+            "text": "If they differ, look for the line that is wrong."
           }
         ],
         "hints": [
@@ -200,16 +253,53 @@
             "cost": 0.25
           }
         ],
-        "explanation": "First you find what matches, then you complete your own list. After that, you correct the bank’s balance and compare.",
+        "explanation": "First you find what matches. Then you add to each list what only the other one knows. After that, both should show the same sum. If not, a line is wrong.",
         "difficulty": 1.7,
         "sources": ["check-it-out"]
+      }
+    },
+    {
+      "id": "try-report",
+      "type": "check",
+      "title": "A line that is not yours",
+      "item": {
+        "id": "report-line",
+        "type": "choice",
+        "skills": ["social-studies.economics.bills-and-records"],
+        "prompt": "Your statement of June shows a card payment of \\$58 at a shop where you have never been. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "I wait for the next statement, since it may go away.",
+            "feedback": "The 60 days are running."
+          },
+          {
+            "id": "b",
+            "text": "I call the bank today, and send a letter with date and sum."
+          },
+          {
+            "id": "c",
+            "text": "I change my register, so that both lists agree.",
+            "feedback": "Then the lists agree, and the money is gone."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How much time do you have, and what does the bank need to know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bank has to look into it, mostly within 10 business days. After 60 days, it may be too late.",
+        "difficulty": 1.7,
+        "sources": ["bank-error"]
       }
     },
     {
       "id": "over",
       "type": "text",
       "title": "Below zero",
-      "body": "If you pay more than you have, the payment may bounce, or the bank pays and charges you. This is an **overdraft**. One coffee can then cost \\$35 more. A bounced check may also bring a fee from the shop.\n\nFor debit cards and cash machines, a bank may charge this fee only if you said *yes* to the service before. You can say no, and then the card is simply refused. Other ways: a message when the balance is low, a small cushion, or a link to your savings account.",
+      "body": "If you pay more than you have, the payment may bounce, or the bank pays and charges you. This is an **overdraft**. One coffee can then cost \\$35 more. A bounced check may also bring a fee from the shop.\n\nFor cash machines and *single* payments with a debit card, a bank may charge this fee only if you said *yes* to the service before. You can say no, and then the card is simply refused. But checks, automatic payments and subscriptions on your card can still bring the fee. Other ways: a message when the balance is low, a small cushion, or a link to your savings account.",
       "sources": ["overdraft", "handbook"]
     },
     {
@@ -245,6 +335,46 @@
         "explanation": "30 − 12 = 18. The second payment takes him below zero, and the third one is made below zero. 2 × 35 = 70.",
         "difficulty": 2.2,
         "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-after",
+      "type": "check",
+      "title": "What an overdraft sets off",
+      "item": {
+        "id": "overdraft-after",
+        "type": "multi",
+        "skills": ["social-studies.economics.bills-and-records"],
+        "prompt": "Jo’s rent check bounces, because \\$20 are missing. What can follow? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a fee from the bank"
+          },
+          {
+            "id": "b",
+            "text": "a fee from the landlord"
+          },
+          {
+            "id": "c",
+            "text": "more interest on Jo’s account",
+            "feedback": "A bounced check brings no interest. It can only cost money."
+          },
+          {
+            "id": "d",
+            "text": "a landlord who trusts Jo less"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Who loses time or money because of the check?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One missing \\$20 can cost two fees and trust. If it happens often, the bank may close the account.",
+        "difficulty": 1.7,
+        "sources": ["overdraft"]
       }
     },
     {
