@@ -8,7 +8,7 @@ import { rankStrengths, STRENGTH_LABELS, type Strength } from '../../engine/stre
 import { button, el, note, type Child } from '../../ui'
 import type { AppContext, Learner, Screen } from '../screen.ts'
 import { basicsBySubject, habitsOf, rankingOf, sureOf } from './dashboard/facts.ts'
-import { bandOf, loadDashboard } from './dashboard/load.ts'
+import { bandOf, loadDashboard, thingsDoneIn } from './dashboard/load.ts'
 import { GRADE_BANDS } from './grade-bands.ts'
 
 const MONTH = 30 * 86_400_000
@@ -36,7 +36,7 @@ export async function report(context: AppContext, learner: Learner): Promise<Scr
     el('section', {}, el('h2', {}, title), text && el('p', {}, text), el('ul', {}, ...lines))
   const line = (title: string, detail: string) => el('li', {}, el('b', {}, title), ` ${detail}`)
 
-  const done = Object.entries(records.finished ?? {})
+  const done = thingsDoneIn(records)
     .flatMap(([key, time]) => {
       const activity = activities.get(key)
       return activity ? [{ title: activity.title, time }] : []

@@ -16,11 +16,11 @@ const lesson: Lesson = JSON.parse(
 const last = lesson.steps.length - 1
 const step = lesson.steps[last] as HelperStep
 
-function start(state?: LessonState) {
+function start(state?: LessonState, task = step) {
   let time = 0
   const events: NewEvent[] = []
   const session = new LessonSession({
-    lesson,
+    lesson: { ...lesson, steps: [...lesson.steps.slice(0, last), task] },
     course: 'sample-fractions',
     state,
     record: (...added) => events.push(...added),
@@ -140,4 +140,31 @@ it('says who can help in words for the age, and never a stranger', () => {
     for (const grownUp of [undefined, true] as const)
       expect(whoHelps({ grownUp }, band)).toContain('you know')
   expect(helperWords(step, '3-5')).toContain('You need: a sheet of paper, a pencil.')
+})
+
+it('can be left out only when the family may say no, and then records no result', () => {
+  const needed = start()
+  needed.session.goTo(last)
+  needed.session.leaveOut()
+  expect(needed.session.waiting).toBe(true)
+
+  const { session, events } = start(undefined, { ...step, optional: true })
+  session.goTo(last)
+  session.tick(['names-whole'])
+  session.leaveOut()
+  session.leaveOut()
+  expect(session.waiting).toBe(false)
+  expect(session.snapshot()).toBeUndefined()
+  expect(events).toMatchObject([{ verb: 'started' }, { verb: 'completed', leftOut: true }])
+  expect(eventSchema.safeParse({ ...events[1], time: 1 }).success).toBe(true)
+  expect(helperWords({ ...step, optional: true }, '3-5')).toContain('the lesson is finished without it')
+  expect(helperWords(step, '3-5')).not.toContain('without it')
+})
+
+it('asks for a grown-up at home only, in every age group', () => {
+  for (const band of ['k-2', '3-5', '6-8', '9-12', 'adult', 'college-career', undefined]) {
+    const words = whoHelps({ grownUp: 'home' }, band)
+    expect(words).toContain('at home')
+    expect(words).not.toMatch(/teacher|class|friend|work/)
+  }
 })

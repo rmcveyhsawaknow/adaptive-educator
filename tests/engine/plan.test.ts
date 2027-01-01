@@ -352,6 +352,25 @@ describe('after a session', () => {
     })
   })
 
+  it('knows a lesson whose task was left out from one that was done', () => {
+    const place = { course: 'math-number', type: 'lesson', activity: 'g5-a' } as const
+    const end = (state: EngineState, leftOut?: true): EngineState => {
+      const changes = learn(state, [{ verb: 'completed', seconds: 60, ...place, leftOut, time: noon(0) }])
+      return { mastery: state.mastery, records: { ...state.records, ...changes.records } }
+    }
+    const key = 'math-number.g5-a'
+    const without = end(withPlan(placedAt(0)), true)
+    // The plan does not bring it back, and nothing is said about how the learner works.
+    expect(without.records.finished).toHaveProperty([key])
+    expect(without.records.leftOut).toEqual([key])
+    expect(without.records.behavior).toBeUndefined()
+    expect(engineRecordsSchema.safeParse(without.records).success).toBe(true)
+    const done = end(without)
+    expect(done.records.leftOut).toEqual([])
+    // Once done, it stays done.
+    expect(end(done, true).records.leftOut).toEqual([])
+  })
+
   it('ends when the day is done, unless the learner wants more', () => {
     let state = withPlan(placedAt(0))
     for (const item of on(state.records.plan!, 0)) state = work(state, item, 1, noon(0) + 1000)

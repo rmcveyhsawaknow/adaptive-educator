@@ -6,7 +6,7 @@ Department of education: [Texas Education Agency](https://tea.texas.gov/), check
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 242 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 244 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                   | With all courses                        |
 | -------------- | ------ | --------------------------------------- | --------------------------------------- |
@@ -28,7 +28,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 9-12   | 10 + 219 of 957, and 19 with a helper   | 10 + 219 of 957, and 19 with a helper   |
 | Computing      | K-2    | 4 + 26 of 61                            | 28 + 21 of 61, and 7 with a helper      |
 | Computing      | 3-5    | 3 + 48 of 88                            | 29 + 38 of 88, and 8 with a helper      |
-| Computing      | 6-8    | 9 + 51 of 110                           | 10 + 71 of 110, and 1 with a helper     |
+| Computing      | 6-8    | 9 + 51 of 110                           | 10 + 72 of 110, and 1 with a helper     |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 137 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
 

@@ -6,7 +6,7 @@ Department of education: [North Dakota Department of Public Instruction](https:/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 242 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 244 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -28,7 +28,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | K-2                | 9 + 25 of 79                         | 32 + 19 of 79, and 4 with a helper   |
 | Computing        | 3-5                | 14 + 37 of 79                        | 35 + 23 of 79, and 2 with a helper   |
 | Computing        | 6-8                | 9 + 45 of 82                         | 15 + 51 of 82                        |
-| Computing        | 9-12               | 2 + 21 of 50                         | 3 + 22 of 50                         |
+| Computing        | 9-12               | 2 + 21 of 50                         | 3 + 25 of 50                         |
 | Personal finance | K-2                | 24 + 9 of 48, and 4 with a helper    | 24 + 9 of 48, and 4 with a helper    |
 | Personal finance | 3-5                | 26 + 16 of 57, and 1 with a helper   | 26 + 16 of 57, and 1 with a helper   |
 | Personal finance | 6-8                | 45 + 16 of 69, and 4 with a helper   | 45 + 16 of 69, and 4 with a helper   |

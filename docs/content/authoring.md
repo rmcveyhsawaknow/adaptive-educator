@@ -100,6 +100,7 @@ Some things need a person to judge: giving a talk, taking part in a discussion, 
 - Never ask for a stranger, a message or a name.
 - Never ask for a recording, with one exception: where the standard itself asks for one (`SL.3.5`), a grown-up at home may record the learner **on the family's own device, outside the app**. Ryan allowed this on 2027-01-01 ([#1553](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1553)). The lesson must say that the app does not record and never gets the recording, that the family may say no, that no name, school or address is spoken, that nothing is put online or sent, and that it can be deleted afterward. It tells the child that it is all right if the course then stays unfinished. The task itself says that **only a grown-up at home** records, not a teacher or a friend, and repeats the rules in one line, because the grown-up may see only that page. Give it a lesson of its own, marked `grownUp`. `record-it-at-home` in the course `listen-ask-answer` is the example.
 - The course is not finished before the helper has checked it, so give it a lesson of its own. The plan of the day prefers other lessons on the same skill. A learner without a helper can do everything else first.
+- When a family may well say no, set `"optional": true`. The app then says that the task may be left out, and the course can be finished without it. Every skill of the course still needs a question or a task that is not optional.
 
 ## Labs
 
