@@ -1,0 +1,263 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "three-last-looks",
+  "title": "Three last looks",
+  "summary": "Check a page three times: capitals, marks and spelling, one after the other.",
+  "skills": ["ela.language.marks-that-matter", "ela.language.one-voice"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-cover",
+        "type": "choice",
+        "skills": ["ela.language.one-voice"],
+        "prompt": "“Her and Tim built a raft.” Which tool finds the spot?",
+        "options": [
+          {
+            "id": "a",
+            "text": "count the nos",
+            "feedback": "Is there a *no* in it?"
+          },
+          {
+            "id": "b",
+            "text": "cover one half"
+          },
+          {
+            "id": "c",
+            "text": "look up *raft*",
+            "feedback": "Is *raft* wrong?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Say it without “and Tim.”",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Her built a raft”? So it is *she*: “She and Tim built a raft.”",
+        "difficulty": 0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Too much at once",
+      "body": "If you look for everything, you find nothing. So look three times, and each time for **one** thing."
+    },
+    {
+      "id": "capitals",
+      "type": "text",
+      "title": "Look 1: capitals",
+      "body": "A capital goes to:\n\n- the first word of a sentence, and the word *I*\n\n- **names** of people, places, days, months and holidays: *Ana, Ohio, Friday, May*\n\n- languages and peoples: *Spanish, Cherokee*\n\n- a title **before** a name: *Mayor Cole*, but *the mayor*\n\n- family words used **as a name**: “I asked Mom,” but “I asked my mom”\n\n- the main words in the **title** of a book or song: *The Wind in the Willows*\n\nSeasons get none: *spring, winter*.",
+      "sources": ["owl-capitals"]
+    },
+    {
+      "id": "marks",
+      "type": "text",
+      "title": "Look 2: marks",
+      "body": "Go from mark to mark. Does each sentence have an end? Does each opening quotation mark have a closing one? Take the commas last. Is there one between whole sentences, with no *and* or *but*? Then it needs a period, a semicolon or a linking word."
+    },
+    {
+      "id": "spelling",
+      "type": "text",
+      "title": "Look 3: spelling",
+      "body": "Read the page **backward**, word by word. Ask at each pair that sounds alike: *their, there* or *they’re*? Mark each word that you are not sure of, and look it up. A spelling checker helps, but it does not know which word you *meant*."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Give this line three looks: “last Spring my Aunt and mayor Cole planted trees, there still small”",
+      "work": [
+        "Capitals: *Last* begins the sentence. *spring* is a season. *my aunt* is no name here. *Mayor Cole* is a title before a name.",
+        "Marks: two whole sentences hang on one comma. The end has no period.",
+        "Spelling: *there* should be *they’re*, for *they are*."
+      ],
+      "answer": "“Last spring, my aunt and Mayor Cole planted trees. They’re still small.”",
+      "sources": ["owl-capitals"]
+    },
+    {
+      "id": "try-capitals",
+      "type": "check",
+      "title": "Look 1",
+      "item": {
+        "id": "look-capitals",
+        "type": "choice",
+        "skills": ["ela.language.marks-that-matter"],
+        "prompt": "Which sentence has all its capitals right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "On monday, Dad and Dr. Ruiz spoke Spanish.",
+            "feedback": "Look at the name of the day."
+          },
+          {
+            "id": "b",
+            "text": "On Monday, my Dad and Dr. Ruiz spoke spanish.",
+            "feedback": "“My dad”: is it a name here? And what about the language?"
+          },
+          {
+            "id": "c",
+            "text": "On Monday, Dad and Dr. Ruiz spoke Spanish."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go through it: the day, the family word, the title, the language.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A day, a title before a name and a language get a capital. So does *Dad*, when it is used like a name.",
+        "difficulty": 1,
+        "sources": ["owl-capitals"]
+      }
+    },
+    {
+      "id": "try-marks",
+      "type": "check",
+      "title": "Look 2",
+      "item": {
+        "id": "look-marks",
+        "type": "choice",
+        "skills": ["ela.language.marks-that-matter"],
+        "prompt": "“The river rose, we carried the books upstairs.” What does look 2 find?",
+        "options": [
+          {
+            "id": "a",
+            "text": "There are two whole sentences with only a comma between them."
+          },
+          {
+            "id": "b",
+            "text": "The sentence needs a question mark.",
+            "feedback": "Does it ask anything?"
+          },
+          {
+            "id": "c",
+            "text": "There is a comma too many after “books,” and it has to go.",
+            "feedback": "Is there any comma after *books*?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Could each half stand alone?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both halves can stand alone. So write “The river rose, **so** we carried …” or use a period.",
+        "difficulty": 1.05
+      },
+      "others": [
+        {
+          "id": "marks-easy",
+          "type": "choice",
+          "skills": ["ela.language.marks-that-matter"],
+          "prompt": "Which line is complete?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Where is the key? asked Ana.",
+              "feedback": "How many quotation marks are there?"
+            },
+            {
+              "id": "b",
+              "text": "“Where is the key?” asked Ana."
+            },
+            {
+              "id": "c",
+              "text": "Where is the key?” asked Ana.",
+              "feedback": "Where does her speech begin?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Quotation marks come in pairs.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One opens before *Where*, and one closes after the question mark.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "marks-hard",
+          "type": "choice",
+          "skills": ["ela.language.marks-that-matter"],
+          "prompt": "Which one needs **no** more work?",
+          "options": [
+            {
+              "id": "a",
+              "text": "When the bell rang; everyone ran outside, it was snowing.",
+              "feedback": "What does the semicolon stand between? And the comma?"
+            },
+            {
+              "id": "b",
+              "text": "When the bell rang everyone ran outside it was snowing.",
+              "feedback": "Where does one whole sentence end?"
+            },
+            {
+              "id": "c",
+              "text": "When the bell rang, everyone ran outside; it was snowing."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Find the part that can’t stand alone. Then find the two that can.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“When the bell rang” can’t stand alone, so a comma follows. The semicolon stands between two whole sentences.",
+          "difficulty": 1.6
+        }
+      ]
+    },
+    {
+      "id": "try-spelling",
+      "type": "check",
+      "title": "Look 3",
+      "item": {
+        "id": "look-spelling",
+        "type": "choice",
+        "skills": ["ela.language.one-voice"],
+        "prompt": "Which word would a spelling checker **miss** in “We past there house on the way to the libary”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "only *libary*",
+            "feedback": "That is no word at all. Would a checker miss it?"
+          },
+          {
+            "id": "b",
+            "text": "*past* and *there*"
+          },
+          {
+            "id": "c",
+            "text": "*house*",
+            "feedback": "Is it wrong?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which wrong words are right in another sentence?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*Past* and *there* are real words, but here it should be *passed* and *their*. The checker finds *libary*, which should be *library*.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next comes a page of your own, for a reader who counts on you."
+    }
+  ]
+}

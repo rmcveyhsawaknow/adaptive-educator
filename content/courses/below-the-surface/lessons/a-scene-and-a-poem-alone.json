@@ -1,0 +1,265 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-scene-and-a-poem-alone",
+  "title": "A scene and a poem, alone",
+  "summary": "Read a scene and a longer poem as a whole, and see what one changed word does to the tone.",
+  "skills": [
+    "ela.literature.characters-and-events",
+    "ela.literature.words-and-tone",
+    "ela.literature.infer-and-cite"
+  ],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-stuck",
+        "type": "choice",
+        "skills": ["ela.literature.infer-and-cite"],
+        "prompt": "You don’t understand a long sentence in a story. What helps first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "skip the rest of the story",
+            "feedback": "Then you will never know how it ends."
+          },
+          {
+            "id": "b",
+            "text": "find who does what, and then add the rest"
+          },
+          {
+            "id": "c",
+            "text": "read it again, but faster and without a stop",
+            "feedback": "Does it get clearer like that?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is at the heart of each sentence?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "When you know who does what, the other pieces find their place.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "stage",
+      "type": "text",
+      "title": "How to read a scene",
+      "body": "A play has no narrator who tells you what people feel. You have only what they **say** and the **stage directions**, which tell what they do. So read a scene twice: once for what happens, and once with the voices in your head. An *aside* is for the audience. The others on stage do not hear it."
+    },
+    {
+      "id": "scene",
+      "type": "text",
+      "title": "The mapmaker’s table",
+      "body": "*(The workshop of ISOLDE, a mapmaker. TAM, her apprentice, grinds ink. A MESSENGER enters. The scene is made up.)*\n\n**MESSENGER.** His Grace has seen your map and finds it handsome. He finds also that the river is on the wrong side of his fields.\n\n**ISOLDE.** The river is where the river is, sir.\n\n**MESSENGER.** His Grace would have it moved.\n\n**TAM** *(aside).* With a spade, or with a pen?\n\n**ISOLDE.** With a pen, Tam; it is cheaper, and nobody gets wet until they go there. *(To the MESSENGER.)* Tell him that he shall have his answer by evening.\n\n*(The MESSENGER bows and goes out. A silence.)*\n\n**TAM.** You told me that a line is a promise.\n\n**ISOLDE.** I did.\n\n**TAM.** Then what is a line that you draw because a man with a horse tells you to?\n\n**ISOLDE** *(taking up the pen, and putting it down again).* A bridge that is not there. *(She rolls up the map.)* Fetch your boots.\n\n**TAM.** Where are we going?\n\n**ISOLDE.** To show His Grace his river. If he can stand on the wrong side of it with dry feet, I shall gladly move it."
+    },
+    {
+      "id": "try-pen",
+      "type": "check",
+      "title": "A small move",
+      "item": {
+        "id": "pen-down",
+        "type": "choice",
+        "skills": ["ela.literature.characters-and-events"],
+        "prompt": "Isolde takes up the pen and puts it down again. What does this stage direction show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She thinks for a moment of giving in, and then decides not to."
+          },
+          {
+            "id": "b",
+            "text": "The pen is broken, and she needs a new one.",
+            "feedback": "What does she do right after that?"
+          },
+          {
+            "id": "c",
+            "text": "She has finished the new map, and now she may go home to rest.",
+            "feedback": "Did she draw anything?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What would she do with the pen? And what does she do instead?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "For a moment, she could draw the wrong line. Tam’s question stops her. The scene turns on this small move.",
+        "difficulty": 1.05
+      }
+    },
+    {
+      "id": "poem",
+      "type": "text",
+      "title": "What the tide took",
+      "body": "The tide came up the shore last night  \nand went through all we own:  \nit took the chair, it took the light,  \nit left the stepping stone.\n\nIt took the letters, line by line,  \nand read them to the sand;  \nit took my name, and left the sign  \nof one wet, open hand.\n\nI do not say the sea is kind.  \nI do not call it thief.  \nIt reads whatever it can find  \nand turns another leaf.\n\nAnd if, tomorrow, I should write  \nmy name where it has been,  \nI’ll write it large, in plain daylight,  \nand let the sea come in.\n\n(This poem was written for this course.)"
+    },
+    {
+      "id": "swap",
+      "type": "text",
+      "title": "Change one word",
+      "body": "The sea “**read** them to the sand.” Try another word: the sea “**washed** them to the sand,” or “**dragged** them to the sand.” *Washed* only reports. *Dragged* makes the sea a brute. *Read* makes it curious, nearly gentle. One word changes the **tone** of the whole stanza: how the speaker seems to feel about the sea.\n\nTo find out what a word does, swap it. What is lost?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What does “thief” do?",
+      "problem": "“I do not say the sea is kind. / I do not call it thief.” What tone do these two lines have?",
+      "work": [
+        "*Kind* would be a friend, and *thief* an enemy. The speaker refuses both.",
+        "Try “I hate the sea”: that would be angry. Try “I love the sea”: that would be warm.",
+        "Two short, calm sentences, built the same way."
+      ],
+      "answer": "The tone is calm and fair. The speaker has lost a lot, and does not blame anyone."
+    },
+    {
+      "id": "try-tone",
+      "type": "check",
+      "title": "Swap a word",
+      "item": {
+        "id": "leaf-tone",
+        "type": "choice",
+        "skills": ["ela.literature.words-and-tone"],
+        "prompt": "The sea “**turns** another leaf,” as if it were reading a book. What would happen to the tone if it “**rips out** another leaf”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, since a leaf is a leaf.",
+            "feedback": "Say both lines aloud. Who do you see?"
+          },
+          {
+            "id": "b",
+            "text": "The calm sea would turn into an angry one."
+          },
+          {
+            "id": "c",
+            "text": "The poem would be funnier, and the sea would seem young.",
+            "feedback": "Is ripping out a page a joke?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How does someone look who turns a page? And someone who rips it out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*Turns* is quiet and patient. *Rips out* is violent. The speaker’s calm would no longer fit.",
+        "difficulty": 1.05
+      },
+      "others": [
+        {
+          "id": "tone-easy",
+          "type": "choice",
+          "skills": ["ela.literature.words-and-tone"],
+          "prompt": "Which word makes the same walk sound **tired**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She marched straight home.",
+              "feedback": "That sounds strong."
+            },
+            {
+              "id": "b",
+              "text": "She skipped home.",
+              "feedback": "That sounds happy."
+            },
+            {
+              "id": "c",
+              "text": "She dragged herself home."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one would you say after a very long day?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "*Dragged herself* shows how heavy each step is.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "tone-hard",
+          "type": "choice",
+          "skills": ["ela.literature.words-and-tone"],
+          "prompt": "The poem ends: “and **let** the sea come in.” What would “and **watch** the sea come in” change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The speaker would no longer choose it, and the end would sound helpless."
+            },
+            {
+              "id": "b",
+              "text": "The sea would not come in any more.",
+              "feedback": "It comes in both times."
+            },
+            {
+              "id": "c",
+              "text": "The end would sound prouder, since watching is hard work.",
+              "feedback": "Who is stronger: someone who allows it, or someone who can only look on?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who decides in each line?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "*Let* gives the speaker a will: the sea may come. *Watch* takes this will away.",
+          "difficulty": 1.6
+        }
+      ]
+    },
+    {
+      "id": "try-end",
+      "type": "check",
+      "title": "The end of the poem",
+      "item": {
+        "id": "tide-end",
+        "type": "choice",
+        "skills": ["ela.literature.infer-and-cite"],
+        "prompt": "What does the last stanza show about the speaker?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The speaker will move away from the sea for good.",
+            "feedback": "Where is the name going to be written?"
+          },
+          {
+            "id": "b",
+            "text": "The speaker believes that the sea has gone, and that it will stay away.",
+            "feedback": "What will come in?"
+          },
+          {
+            "id": "c",
+            "text": "The speaker starts again, and knows that it may be lost again."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is written, how large, and what happens then?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Large, in plain daylight” is brave. “Let the sea come in” says that the speaker knows what will happen.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Choose a whole book that you have never read, and use the same five steps. Before that, the last test: a story, a scene and a poem that you have not seen."
+    }
+  ]
+}
