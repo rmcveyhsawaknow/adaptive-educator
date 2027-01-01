@@ -1,0 +1,956 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "explain-how-it-works-check",
+  "minutes": 44,
+  "title": "Show what you can do",
+  "summary": "Nineteen tasks on order, figures, exact words, style, drafts and shared pages.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "build-an-explanation",
+      "title": "Build it up",
+      "domains": ["ela.writing.build-an-explanation"],
+      "floor": 0.25
+    },
+    {
+      "id": "figures-and-headings",
+      "title": "Headings and figures",
+      "domains": ["ela.writing.figures-and-headings"],
+      "floor": 0.25
+    },
+    {
+      "id": "exact-words-for-a-field",
+      "title": "Exact words and style",
+      "domains": ["ela.writing.exact-words-for-a-field"],
+      "floor": 0.25
+    },
+    {
+      "id": "drafts-and-shared-pages",
+      "title": "Drafts and shared pages",
+      "domains": ["ela.writing.drafts-and-shared-pages"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-reader",
+      "type": "choice",
+      "skills": ["ela.writing.build-an-explanation"],
+      "prompt": "You explain to a neighbor of 80 years how to join a video call. Where do you begin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "with the history of the internet, and how people first learned to talk over it",
+          "feedback": "Does this bring them into the call?"
+        },
+        {
+          "id": "b",
+          "text": "with the message on their phone that has the link in it"
+        },
+        {
+          "id": "c",
+          "text": "with the word *bandwidth*",
+          "feedback": "They have never needed it."
+        },
+        {
+          "id": "d",
+          "text": "with what to do when the call ends",
+          "feedback": "First they have to get in."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does your neighbor see and know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It begins with what the reader has in front of them.",
+      "difficulty": 1.6
+    },
+    {
+      "id": "t-facts",
+      "type": "multi",
+      "skills": ["ela.writing.build-an-explanation"],
+      "prompt": "Your reader wants to know **why bridges have gaps** in the road. Which **two** facts do you take?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bridge was painted green in 1998.",
+          "feedback": "Does paint explain the gap?"
+        },
+        {
+          "id": "b",
+          "text": "Steel gets longer when it is warm."
+        },
+        {
+          "id": "c",
+          "text": "Many people cross it each day.",
+          "feedback": "This would be true without gaps, too."
+        },
+        {
+          "id": "d",
+          "text": "A bridge of 1,000 feet can grow by several inches on a hot day."
+        }
+      ],
+      "answers": ["b", "d"],
+      "hints": [
+        {
+          "text": "Which facts lead to the need for room?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first one gives the cause, and the second one says how much. Together they explain the gap.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-order",
+      "type": "order",
+      "skills": ["ela.writing.build-an-explanation"],
+      "prompt": "Put the explanation in order, so that each step stands on the one before it.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "A refrigerator does not make cold. It carries heat from the inside to the outside."
+        },
+        {
+          "id": "b",
+          "text": "For this, it uses a liquid that easily turns into a gas."
+        },
+        {
+          "id": "c",
+          "text": "When the liquid turns into a gas in the pipes inside, it takes in heat."
+        },
+        {
+          "id": "d",
+          "text": "A pump then presses this gas together in the pipes at the back."
+        },
+        {
+          "id": "e",
+          "text": "There it turns back into a liquid, and gives the heat to the kitchen."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where is the word *liquid* explained? What does “this gas” look back to?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The idea, the means, heat in, the pump, and heat out.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-event",
+      "type": "task",
+      "skills": ["ela.writing.build-an-explanation"],
+      "prompt": "Explain an event, with no hints.",
+      "explanation": "A question, what was there before, the chain, what made it worse, and the idea that joins it.",
+      "difficulty": 2.7,
+      "points": 3,
+      "goal": "In 1911, the town hall of Arlen burned down, and nobody could put it out. (Made up.) Build an explanation: **why was the whole house lost?** Put one card on each chart. Two cards are left over.",
+      "materials": [
+        {
+          "id": "t-event-c1",
+          "name": "Chart “Opening”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-event-c2",
+          "name": "Chart “What was there before”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-event-c3",
+          "name": "Chart “What happened”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-event-c4",
+          "name": "Chart “What made it worse”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-event-c5",
+          "name": "Chart “What it means”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-event-k2",
+          "name": "Card: Ten years earlier, the town had built a wooden floor under the roof, to keep old papers.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-event-k4",
+          "name": "Card: The pump of the town was being repaired, and water had to come in buckets.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-event-x1",
+          "name": "Card: In 1911, many towns had a town hall.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-event-k1",
+          "name": "Card: A small fire in a stove pipe burned down a house of stone. How was this possible?",
+          "equipment": "card"
+        },
+        {
+          "id": "t-event-k3",
+          "name": "Card: So the sparks found dry wood and paper, and in minutes the whole roof was burning.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-event-k5",
+          "name": "Card: Not the spark, but three small choices made the fire so large.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-event-x2",
+          "name": "Card: Fire is the worst thing in the world, and we should all be sad.",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-event-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-event-p1",
+              "instruction": "Put the card that fits on the chart “Opening”.",
+              "action": "place",
+              "target": "t-event-k1",
+              "to": "t-event-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which card asks the question?"
+            },
+            {
+              "id": "t-event-p2",
+              "instruction": "Put the card that fits on the chart “What was there before”.",
+              "action": "place",
+              "target": "t-event-k2",
+              "to": "t-event-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "It is older than the fire."
+            },
+            {
+              "id": "t-event-p3",
+              "instruction": "Put the card that fits on the chart “What happened”.",
+              "action": "place",
+              "target": "t-event-k3",
+              "to": "t-event-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "It goes on from the floor and the papers."
+            },
+            {
+              "id": "t-event-p4",
+              "instruction": "Put the card that fits on the chart “What made it worse”.",
+              "action": "place",
+              "target": "t-event-k4",
+              "to": "t-event-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Why could nobody stop it?"
+            },
+            {
+              "id": "t-event-p5",
+              "instruction": "Put the card that fits on the chart “What it means”.",
+              "action": "place",
+              "target": "t-event-k5",
+              "to": "t-event-c5",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "It brings the parts together."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-hole",
+      "type": "choice",
+      "skills": ["ela.writing.build-an-explanation"],
+      "prompt": "“Salt is put on icy roads in winter. Cars no longer slide.” Which sentence closes the hole between them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Salt is also good on fries.",
+          "feedback": "Does this help the cars?"
+        },
+        {
+          "id": "b",
+          "text": "Winter can be very cold in many places.",
+          "feedback": "This is why there is ice, but what does the salt do?"
+        },
+        {
+          "id": "c",
+          "text": "Trucks bring the salt at night, when there are few cars, so that the roads are ready in the morning.",
+          "feedback": "How it gets there is not the question."
+        },
+        {
+          "id": "d",
+          "text": "Salt water freezes only at a lower temperature, so the ice melts, and the tires touch the road."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "What does salt do to ice?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It gives the step that the reader would have to guess.",
+      "difficulty": 3.1
+    },
+    {
+      "id": "t-ending",
+      "type": "choice",
+      "skills": ["ela.writing.build-an-explanation"],
+      "prompt": "A text has explained how bees, birds and wind carry pollen. Which ending follows from it, and goes one step on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In this text, I told you about bees, birds and wind.",
+          "feedback": "What does it mean?"
+        },
+        {
+          "id": "b",
+          "text": "So bees are the most important animals on Earth, and everybody should have a hive in the garden or on the roof.",
+          "feedback": "The text did not show this."
+        },
+        {
+          "id": "c",
+          "text": "So a plant that can’t walk has others that walk for it. Where they disappear, so will the plant."
+        },
+        {
+          "id": "d",
+          "text": "By the way, some people are allergic to pollen.",
+          "feedback": "A new topic."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "It joins all three in one idea.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It brings the three ways together, and says what would follow.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "t-figure",
+      "type": "match",
+      "skills": ["ela.writing.figures-and-headings"],
+      "prompt": "Which figure carries each part best?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "how hot a town was from 1950 to 2020",
+          "right": "line graph"
+        },
+        {
+          "id": "b",
+          "left": "where the bones of the hand are",
+          "right": "labeled drawing"
+        },
+        {
+          "id": "c",
+          "left": "four schools with size, cost and year",
+          "right": "table"
+        },
+        {
+          "id": "d",
+          "left": "from a tip to an arrest, step by step",
+          "right": "boxes, arrows"
+        }
+      ],
+      "hints": [
+        {
+          "text": "A change, a place, a comparison or a way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each figure has one thing that it does best.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-heading",
+      "type": "choice",
+      "skills": ["ela.writing.figures-and-headings"],
+      "prompt": "A part of a report explains why a river smells in summer. Which heading is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Part 3",
+          "feedback": "Part 3 of what?"
+        },
+        {
+          "id": "b",
+          "text": "The river",
+          "feedback": "What about it?"
+        },
+        {
+          "id": "c",
+          "text": "Interesting facts",
+          "feedback": "Which ones?"
+        },
+        {
+          "id": "d",
+          "text": "Less water, more algae: why it smells in July"
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "What would a reader learn from the heading alone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It already holds the main idea of the part.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-caption",
+      "type": "choice",
+      "skills": ["ela.writing.figures-and-headings"],
+      "prompt": "Beside a graph of the water level on the day of a flood, which sentence does the most work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As Figure 2 shows, the river rose by 8 feet between noon and 2 p.m., faster than the sandbags could be piled up."
+        },
+        {
+          "id": "b",
+          "text": "Figure 2 is a graph.",
+          "feedback": "The reader can see that."
+        },
+        {
+          "id": "c",
+          "text": "See Figure 2.",
+          "feedback": "What should the reader see?"
+        },
+        {
+          "id": "d",
+          "text": "The graph was drawn in blue, with the hours from left to right and the feet from bottom to top, and it goes up and then down again.",
+          "feedback": "What does this mean for the town?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "It should say what to see, and what it means.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names the figure, the change, and why it matters.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-table",
+      "type": "choice",
+      "skills": ["ela.writing.figures-and-headings"],
+      "prompt": "You have these sentences: “Lake A is 12 m deep and has 40 kinds of fish. Lake B is 30 m deep and has 65. Lake C is 55 m deep and has 88.” Your point is that deeper lakes have more kinds. What is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "leave the sentences as they are, since all numbers are in them, and nothing could get lost on the way",
+          "feedback": "Can you see the point at once?"
+        },
+        {
+          "id": "b",
+          "text": "a table with one row for each lake, in order of depth, and one sentence with the point"
+        },
+        {
+          "id": "c",
+          "text": "a photo of each lake",
+          "feedback": "Would you see the kinds of fish?"
+        },
+        {
+          "id": "d",
+          "text": "a pie chart of the three depths",
+          "feedback": "Depths are no parts of a whole."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How can the reader see both numbers grow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In order of depth, both columns grow. And the sentence says what to see.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "t-define",
+      "type": "choice",
+      "skills": ["ela.writing.exact-words-for-a-field"],
+      "prompt": "Which sentence brings in the field word *erosion* best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Erosion is when erosion happens.",
+          "feedback": "It explains the word with itself."
+        },
+        {
+          "id": "b",
+          "text": "There was much erosion (a hard word).",
+          "feedback": "And what does it mean?"
+        },
+        {
+          "id": "c",
+          "text": "In the steep field, erosion, the slow loss of soil to water and wind, had taken two inches in ten years."
+        },
+        {
+          "id": "d",
+          "text": "The soil went away, and for this there is a word that experts use, which you can look up in any good dictionary.",
+          "feedback": "Give it, and explain it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "The word, its meaning, and the case, in one sentence.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The meaning stands just beside the word, and the numbers show it at work.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-find",
+      "type": "task",
+      "skills": ["ela.writing.exact-words-for-a-field"],
+      "prompt": "Find what the words name.",
+      "explanation": "The mainspring is called “Spring” on the model, and the anchor is called “Tick arm”. With the field words, you can now ask a clockmaker.",
+      "difficulty": 2.4,
+      "points": 2,
+      "goal": "A page for clockmakers says: “The **mainspring** drives the clock. The **anchor** holds the last wheel back.” Set the view of the clock to cut open. Then look closely at the mainspring, and after it at the anchor. The model itself uses words for small children.",
+      "materials": [
+        {
+          "id": "t-clock",
+          "name": "Wind-up clock",
+          "equipment": "study-model",
+          "model": "wind-up-clock"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-find-stage",
+          "title": "Find both parts",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Set the view of the clock to cut open.",
+              "action": "set",
+              "target": "t-clock",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The parts inside can be seen only when the clock is cut open."
+            },
+            {
+              "id": "t-see-spring",
+              "instruction": "Look closely at the mainspring.",
+              "action": "inspect",
+              "target": "t-clock-spring",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The mainspring is a strip of steel, rolled up.",
+              "find": true
+            },
+            {
+              "id": "t-see-anchor",
+              "instruction": "Look closely at the anchor.",
+              "action": "inspect",
+              "target": "t-clock-tick-arm",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The anchor is the arm that rocks above the wheel with the pointed teeth.",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-compare",
+      "type": "task",
+      "skills": ["ela.writing.exact-words-for-a-field"],
+      "prompt": "Build a comparison, with no hints.",
+      "explanation": "The word and its meaning, a picture with the same job, what fits, and where it ends.",
+      "difficulty": 2.7,
+      "points": 3,
+      "goal": "Your reader does not know what a **vaccine** does. Put one card on each chart. Two cards are left over.",
+      "materials": [
+        {
+          "id": "t-compare-c1",
+          "name": "Chart “Field word, with its meaning”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-compare-c2",
+          "name": "Chart “Comparison”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-compare-c3",
+          "name": "Chart “What fits”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-compare-c4",
+          "name": "Chart “Where it breaks”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-compare-k2",
+          "name": "Card: It is like a wanted poster: the guards learn the face before the thief comes.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-compare-k4",
+          "name": "Card: But a poster hangs for ever, and the body may forget. Then it needs a new shot.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-compare-x2",
+          "name": "Card: A vaccine utilizes immunological mechanisms.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-compare-k1",
+          "name": "Card: A vaccine shows the body a harmless piece of a germ.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-compare-k3",
+          "name": "Card: When the real germ comes, the body knows it at once.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-compare-x1",
+          "name": "Card: Vaccines are like magic.",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-compare-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-compare-p1",
+              "instruction": "Put the card that fits on the chart “Field word, with its meaning”.",
+              "action": "place",
+              "target": "t-compare-k1",
+              "to": "t-compare-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which card says what it is?"
+            },
+            {
+              "id": "t-compare-p2",
+              "instruction": "Put the card that fits on the chart “Comparison”.",
+              "action": "place",
+              "target": "t-compare-k2",
+              "to": "t-compare-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look for “like”."
+            },
+            {
+              "id": "t-compare-p3",
+              "instruction": "Put the card that fits on the chart “What fits”.",
+              "action": "place",
+              "target": "t-compare-k3",
+              "to": "t-compare-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What do guards and body have in common?"
+            },
+            {
+              "id": "t-compare-p4",
+              "instruction": "Put the card that fits on the chart “Where it breaks”.",
+              "action": "place",
+              "target": "t-compare-k4",
+              "to": "t-compare-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which card turns with “but”?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-style",
+      "type": "choice",
+      "skills": ["ela.writing.exact-words-for-a-field"],
+      "prompt": "Which sentence fits a report on a test in science?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The ice was gone super fast, it was crazy!",
+          "feedback": "How fast?"
+        },
+        {
+          "id": "b",
+          "text": "I feel that the ice melted.",
+          "feedback": "Did it or not?"
+        },
+        {
+          "id": "c",
+          "text": "The ice cube in salt water melted in 4 minutes, and the one in fresh water in 7."
+        },
+        {
+          "id": "d",
+          "text": "Ice, ice, where did you go?",
+          "feedback": "Lovely, for a poem."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was done, and what was measured?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Neutral, exact, and open to a check.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-join",
+      "type": "choice",
+      "skills": ["ela.writing.exact-words-for-a-field"],
+      "prompt": "“The old pipes were made of lead. Lead is a poison. The town replaced all pipes in 2016.” Which version joins them best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The old pipes were made of lead, and lead is a poison, and the town replaced all pipes, and that was in 2016.",
+          "feedback": "Everything hangs on *and*."
+        },
+        {
+          "id": "b",
+          "text": "Because the old pipes were made of lead, which is a poison, the town replaced them all in 2016."
+        },
+        {
+          "id": "c",
+          "text": "Lead pipes, poison, and then new pipes, all in 2016.",
+          "feedback": "Were they all in 2016?"
+        },
+        {
+          "id": "d",
+          "text": "The town replaced all pipes in 2016. However, the old ones were made of lead.",
+          "feedback": "Is this a turn, or a cause?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the cause, and what is the main point?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cause comes first, the small explanation stands between commas, and the act is the main sentence.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "t-job",
+      "type": "match",
+      "skills": ["ela.writing.drafts-and-shared-pages"],
+      "prompt": "You know how a fire alarm works. Which text fits each job?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a sign beside the alarm",
+          "right": "one line, one arrow"
+        },
+        {
+          "id": "b",
+          "left": "the person who repairs it",
+          "right": "parts, sizes, numbers"
+        },
+        {
+          "id": "c",
+          "left": "a talk for small children",
+          "right": "a story, a sound"
+        },
+        {
+          "id": "d",
+          "left": "a paper in a physics class",
+          "right": "field words, graph"
+        }
+      ],
+      "hints": [
+        {
+          "text": "How much time do they have, and what do they have to do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The subject stays, and the job decides the form.",
+      "difficulty": 1.9
+    },
+    {
+      "id": "t-rewrite",
+      "type": "choice",
+      "skills": ["ela.writing.drafts-and-shared-pages"],
+      "prompt": "A reader of your draft says: “I understood each sentence, but not what it is all about.” What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I make the sentences shorter.",
+          "feedback": "Each of them was clear."
+        },
+        {
+          "id": "b",
+          "text": "I check the spelling.",
+          "feedback": "That was not the problem."
+        },
+        {
+          "id": "c",
+          "text": "I write the main idea in one sentence, put it near the beginning, and cut what does not belong to it."
+        },
+        {
+          "id": "d",
+          "text": "I add two more examples to each part, so that the reader has more to hold on to, and then I ask the same reader once more.",
+          "feedback": "More pieces will not show the whole."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is the problem small or large?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The whole is missing, and not a word. So begin with the main idea.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-approach",
+      "type": "choice",
+      "skills": ["ela.writing.drafts-and-shared-pages"],
+      "prompt": "You explain how a law is made. Three drafts, step by step, were all boring to read. What is the best next try?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a fourth draft with the same steps and livelier verbs",
+          "feedback": "Three times the same way did not help."
+        },
+        {
+          "id": "b",
+          "text": "follow one real law, from the girl who asked for it to the day on which it was signed"
+        },
+        {
+          "id": "c",
+          "text": "leave out every second step",
+          "feedback": "Then nobody will understand it."
+        },
+        {
+          "id": "d",
+          "text": "write it in larger letters",
+          "feedback": "Boring stays boring."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is there quite another way to tell it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The steps stay, but now the reader wants to know how it goes on.",
+      "difficulty": 3.1
+    },
+    {
+      "id": "t-comments",
+      "type": "choice",
+      "skills": ["ela.writing.drafts-and-shared-pages"],
+      "prompt": "On your shared page, somebody comments: “The link in line 3 leads to an old page. The new numbers are here.” What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I delete the comment, as it makes the page look bad.",
+          "feedback": "It makes the page better."
+        },
+        {
+          "id": "b",
+          "text": "I answer “Thanks!”, and go on.",
+          "feedback": "The old numbers would still be there."
+        },
+        {
+          "id": "c",
+          "text": "I change line 3 without a word, since the page is mine, and nobody needs to know that there was a mistake in it.",
+          "feedback": "The next reader can’t see that it is new, and the one who helped gets no answer."
+        },
+        {
+          "id": "d",
+          "text": "I check the new page, change the link and the numbers, note the date, and answer."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Look, change, say so.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The page is right, all can see that it is new, and the reader knows that it helped.",
+      "difficulty": 2.5
+    }
+  ]
+}

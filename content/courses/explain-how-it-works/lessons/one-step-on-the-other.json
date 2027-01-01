@@ -1,0 +1,294 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-step-on-the-other",
+  "title": "One step on the other",
+  "summary": "Put an explanation in an order in which each step stands on the one before it.",
+  "skills": ["ela.writing.build-an-explanation"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-reader",
+        "type": "choice",
+        "skills": ["ela.writing.build-an-explanation"],
+        "prompt": "What decides if a fact goes into your explanation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "if it is interesting to me, and not many people know it",
+            "feedback": "You have to leave out some things that you like."
+          },
+          {
+            "id": "b",
+            "text": "if it helps this reader to understand this question"
+          },
+          {
+            "id": "c",
+            "text": "if it is true",
+            "feedback": "True it must be. But not every true fact helps."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the oak case of the clock.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The reader and the question decide.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The joke without its beginning",
+      "body": "“… and so the chicken went home.” Nobody laughs, since something is missing. With explanations, it is the same. “The anchor lets the escape wheel go by one tooth” is clear to you. To a stranger, it is a sentence with two holes."
+    },
+    {
+      "id": "build-up",
+      "type": "image",
+      "title": "Build from the ground",
+      "image": {
+        "src": "media/build-up.svg",
+        "alt": "Four steps, like a pyramid. From below: what the reader knows, the parts, how each part moves the next, and on top: so it keeps time."
+      },
+      "body": "First stand where the reader stands. Then name the **parts**. Then say how one part **moves the next**. Only then comes the **whole**. Test each sentence: does it use a word or an idea that has not come yet? Then something is in the wrong place.",
+      "sources": ["ahs-basics"]
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "An event is a chain",
+      "image": {
+        "src": "media/chain.svg",
+        "alt": "Five boxes with arrows. Pipes out, screens in. Rain, and the water can’t leave. The lake runs over. The dam breaks. 57 minutes later: Johnstown."
+      },
+      "body": "On May 31, 1889, the South Fork Dam in Pennsylvania broke, and more than 2,200 people died. A list of dates is only a *timeline*. An **explanation** says how one thing led to the next. The owners had taken out the pipes, so nobody could lower the lake. Screens that kept the fish in also kept the water in. So when the rain came, it could only run over the top.",
+      "sources": ["nps-dam"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Choose your order",
+      "body": "- **A machine**: parts, then motion, then the whole.\n- **An event**: what was there before, what changed, what happened then, what followed.\n- **A test or a process**: what it is for, what you need, the steps, how you see that it worked.\n- **A complex idea**: a simple case first, then what makes it harder.\n\nIn 11th and 12th grade, a text often has two or three ideas that belong together. Then each new part must use the last one, so that at the end they make **one whole**."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Find the hole",
+      "problem": "A draft: “The barrel turns the wheels. The anchor stops them again and again. So the clock takes days to run down.” A reader asks: “What is a barrel, and why does it turn?” Mend it.",
+      "work": [
+        "The reader knows that a clock is wound up. Begin there.",
+        "“When you turn the key, you roll up a strip of steel, the mainspring.”",
+        "“It sits in a round box with teeth, the barrel. The spring wants to open, and so it turns the barrel.” Now the word has a meaning.",
+        "Then go on with the wheels and the anchor."
+      ],
+      "answer": "The draft was not wrong. It only began two steps too late.",
+      "sources": ["ahs-basics"]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Build it up",
+      "item": {
+        "id": "order-clock",
+        "type": "order",
+        "skills": ["ela.writing.build-an-explanation"],
+        "prompt": "Put the explanation in order, so that nobody has to guess a word.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Turning the key rolls up a strip of steel, the mainspring."
+          },
+          {
+            "id": "b",
+            "text": "The spring wants to open again, and so it turns a row of wheels."
+          },
+          {
+            "id": "c",
+            "text": "If nothing held the last wheel, the spring would be open in seconds."
+          },
+          {
+            "id": "d",
+            "text": "But an arm, the anchor, stops this wheel and lets only one tooth go at a time."
+          },
+          {
+            "id": "e",
+            "text": "So the force of the spring comes out in small steps, and lasts for days."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which sentence explains a word or a thing that the next one uses?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Spring, wheels, the problem, the anchor that solves it, and the whole.",
+        "difficulty": 2.5,
+        "sources": ["ahs-basics"]
+      },
+      "others": [
+        {
+          "id": "order-easy",
+          "type": "order",
+          "skills": ["ela.writing.build-an-explanation"],
+          "prompt": "Put the steps of boiling an egg in order, for someone who has never done it.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "Fill a pot with water until an egg would be covered."
+            },
+            {
+              "id": "b",
+              "text": "Heat the water until it bubbles."
+            },
+            {
+              "id": "c",
+              "text": "Lower the egg in with a spoon."
+            },
+            {
+              "id": "d",
+              "text": "Wait for eight minutes."
+            },
+            {
+              "id": "e",
+              "text": "Cool the egg under cold water."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What has to be there before you can lower the egg in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each step needs the one before it.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "order-hard",
+          "type": "choice",
+          "skills": ["ela.writing.build-an-explanation"],
+          "prompt": "You explain why seasons change. Your reader thinks that summer comes when Earth is closer to the Sun. What is the best order?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the tilt of Earth, then its path, and at the end “by the way, the distance hardly matters”",
+              "feedback": "The reader would read all this with the wrong idea in mind."
+            },
+            {
+              "id": "b",
+              "text": "first a fact that does not fit: when it is summer in Texas, it is winter in Chile. Then the tilt, and how steeply the light falls"
+            },
+            {
+              "id": "c",
+              "text": "the history of astronomy, beginning with the Greeks, then the first telescopes, and at the end what we know today about the path of Earth",
+              "feedback": "Does this clear up the mistake?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What shakes the wrong idea before you build the new one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the distance were the reason, both would have summer at once. Now the reader wants to know the true reason.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "Timeline or explanation?",
+      "item": {
+        "id": "chain-choose",
+        "type": "choice",
+        "skills": ["ela.writing.build-an-explanation"],
+        "prompt": "Which version **explains** the flood?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1875: pipes removed. 1879: dam sold. 1889: dam broke.",
+            "feedback": "Three dates. What has one to do with the other?"
+          },
+          {
+            "id": "b",
+            "text": "Since the pipes had been removed, the owners could not lower the lake. So it rose until it ran over the top of the dam."
+          },
+          {
+            "id": "c",
+            "text": "The dam broke, and it was terrible for everybody in the valley, above all for the people of Johnstown.",
+            "feedback": "This says how bad it was, and not why."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for words that join cause and result.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*Since* and *so* turn dates into an explanation.",
+        "difficulty": 2.5,
+        "sources": ["nps-dam"]
+      }
+    },
+    {
+      "id": "try-missing",
+      "type": "check",
+      "title": "Which step is missing?",
+      "item": {
+        "id": "missing-step",
+        "type": "choice",
+        "skills": ["ela.writing.build-an-explanation"],
+        "prompt": "“The club put screens across the spillway. During the storm, the lake ran over the top of the dam.” Which sentence belongs **in between**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Many rich people from Pittsburgh belonged to the club, and they came to the lake in summer.",
+            "feedback": "True, but does it make the lake rise?"
+          },
+          {
+            "id": "b",
+            "text": "The screens were made to keep the fish in the lake.",
+            "feedback": "This tells why they were there. But why did the lake rise?"
+          },
+          {
+            "id": "c",
+            "text": "Branches and leaves clogged the screens, and the water could not get out."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "A screen has holes. Why did the water not run through?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without this step, the reader has to guess how a screen can make a lake rise.",
+        "difficulty": 2.7,
+        "sources": ["nps-dam"]
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Explain in four sentences why a full bathtub gets cold faster without foam, or choose a thing of your own. Each sentence must use something from the one before it.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which word stands in both sentences?"],
+      "answer": "One example: “Hot water gives off steam. Steam carries heat away from the surface. Foam lies on the surface like a blanket. So with foam, less steam gets out, and the water stays warm longer.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Some steps are easier to see than to read. Next: headings, figures and tables."
+    }
+  ]
+}
