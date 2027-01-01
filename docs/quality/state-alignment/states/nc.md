@@ -6,7 +6,7 @@ Department of education: [North Carolina Department of Public Instruction](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 200 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -17,15 +17,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 66 + 8 of 186, and 46 with a helper   | 66 + 8 of 186, and 46 with a helper   |
 | English        | 3-5    | 93 + 15 of 215, and 81 with a helper  | 93 + 15 of 215, and 81 with a helper  |
 | English        | 6-8    | 116 + 12 of 196, and 32 with a helper | 116 + 12 of 196, and 32 with a helper |
-| English        | 9-12   | 33 + 18 of 131, and 25 with a helper  | 33 + 18 of 131, and 25 with a helper  |
+| English        | 9-12   | 35 + 9 of 131, and 55 with a helper   | 35 + 9 of 131, and 55 with a helper   |
 | Science        | K-2    | 14 + 21 of 49, and 4 with a helper    | 14 + 21 of 49, and 4 with a helper    |
 | Science        | 3-5    | 22 + 43 of 77, and 1 with a helper    | 22 + 43 of 77, and 1 with a helper    |
-| Science        | 6-8    | 28 + 43 of 94                         | 28 + 43 of 94                         |
-| Science        | 9-12   | 4 + 79 of 166                         | 4 + 79 of 166                         |
+| Science        | 6-8    | 28 + 47 of 94                         | 28 + 47 of 94                         |
+| Science        | 9-12   | 33 + 93 of 166, and 6 with a helper   | 33 + 93 of 166, and 6 with a helper   |
 | Social studies | K-2    | 25 + 29 of 75                         | 25 + 29 of 75                         |
 | Social studies | 3-5    | 6 + 33 of 76, and 1 with a helper     | 6 + 33 of 76, and 1 with a helper     |
 | Social studies | 6-8    | 1 + 33 of 80                          | 1 + 33 of 80                          |
-| Social studies | 9-12   | 1 + 38 of 170                         | 1 + 38 of 170                         |
+| Social studies | 9-12   | 3 + 67 of 170                         | 3 + 67 of 170                         |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 49 of our courses with tests or program standards of North Carolina. What they found stands in the result of each course.
 
