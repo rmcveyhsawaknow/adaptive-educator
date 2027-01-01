@@ -1,7 +1,7 @@
 # Review of Physics: energy and electricity
 
 - Verdict: passed
-- Fingerprint: 89f730ed0bf43349
+- Fingerprint: 32b0acf74c305de2
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -42,3 +42,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. One right answer of seven no longer reaches the goal of the part “Magnets and current” (floor 0.15). The points were worked out again. The test was played in 3D and in flat view with the keyboard on a desktop.
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: three lessons (a test of the changing field, a table for the energy in a battery, a wind lift to build), two labs and a second test. The house simulation was tried in code. The safety lines for the fan and for cutting were read. Everything was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and all numbers, answers and replies to wrong answers were checked. No person has tried the helper tasks yet.
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. Two expected mistakes have the right numbers and replies. The lab says when to press Check. The wind wheel no longer needs a cork, and the helper looks at the goal of the task. No safety sentence was changed. Every change was read. The changed lessons, labs and tests play to the end, in flat view and in 3D.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: the learner sets up a spreadsheet for a tank of hot water and lets it run, and sets up one for a cold store in the test. All values were worked out again. The task says which hour a row stands for. Every new step was read, and the cards that are left over were compared with the charts. The changed lessons and the test play to the end, in flat view and in 3D.
