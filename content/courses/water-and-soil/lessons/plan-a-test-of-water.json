@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "plan-a-test-of-water",
+  "title": "Plan a test of water",
+  "summary": "Plan an investigation: what to change, what to keep, how to measure, and how often.",
+  "skills": ["science.ecology.watersheds"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ice",
+        "type": "numeric",
+        "skills": ["science.ecology.watersheds"],
+        "prompt": "A crack holds 200 milliliters of water. By how many milliliters does it grow when it freezes? It grows by 9%.",
+        "answer": 18,
+        "mistakes": [
+          {
+            "answer": 218,
+            "feedback": "That is the whole ice. How much is added?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "0.09 × 200",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "18 milliliters.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who is right?",
+      "body": "“Steep streams carry away more sand,” says Ana. “No, it is the *amount* of water,” says Ben. They pour a bucket over a flat heap, and then two buckets over a steep one. The second time, more sand is gone. Who is right? After this test, nobody knows. They changed two things at once."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "A plan has five parts",
+      "body": "1. **The question**, with one thing that you change: “How does the flow change the amount of sand that is carried away?”\n2. **What you measure**, and with what: the sand in the pool, dried, on a scale.\n3. **What you keep the same**: the slope, the sand, the time.\n4. **How often**: each setting several times.\n5. **What speaks for or against** your idea. Write this down *before* you begin."
+    },
+    {
+      "id": "enough",
+      "type": "text",
+      "title": "How many, and how exact?",
+      "body": "- **At least three settings**, spread wide. With two, you can’t see whether the line bends.\n- **Several repeats.** Real sand never gives the same number twice. The **mean** evens out chance. The **spread**, from the smallest to the largest, shows how far you can trust it.\n- **Exact enough.** If your results differ by 20 grams, a scale that shows 1 gram is fine. A kitchen scale that shows steps of 50 grams is not.\n- **Limits.** Time, money and safety count, too. A plan that takes 40 hours will not be finished."
+    },
+    {
+      "id": "bricks",
+      "type": "example",
+      "title": "A plan, and how it gets better",
+      "problem": "Does freezing break up wet stone faster than dry stone? A first plan: put one wet and one dry piece into the freezer for a night, and look.",
+      "work": [
+        "**Measure**: “look” is no number. Better: weigh the crumbs that fall off.",
+        "**Repeat**: one piece each may be chance. Better: five wet and five dry pieces from the same stone.",
+        "**Long enough**: one night may do nothing. Better: freeze and thaw them 20 times.",
+        "**Keep the same**: size, stone, freezer, number of nights."
+      ],
+      "answer": "Wet pieces lost 6, 9, 7, 8 and 5 grams, and dry ones 0, 1, 0, 0 and 1. The means are 7 and 0.4. The two groups do not even overlap. That is strong evidence. (The numbers are made up.)"
+    },
+    {
+      "id": "try-keep",
+      "type": "check",
+      "title": "What has to stay the same?",
+      "item": {
+        "id": "keep-same",
+        "type": "multi",
+        "skills": ["science.ecology.watersheds"],
+        "prompt": "Question: “Does warm water dissolve more salt than cold water?” What do you have to keep the same? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "the amount of water"
+          },
+          {
+            "id": "b",
+            "text": "the temperature of the water",
+            "feedback": "This is what you change."
+          },
+          {
+            "id": "c",
+            "text": "the kind of salt"
+          },
+          {
+            "id": "d",
+            "text": "how long you stir"
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "What else could change how much salt dissolves?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the temperature may differ. Everything else that could matter stays the same.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-spread",
+      "type": "check",
+      "title": "Can you trust the difference?",
+      "item": {
+        "id": "spread-trust",
+        "type": "choice",
+        "skills": ["science.ecology.watersheds"],
+        "prompt": "Sand carried away, in grams. Gentle slope: 50, 90, 70. Steep slope: 75, 60, 105. The means are 70 and 80. What should you do next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Write that steep slopes carry away more, as a mean of 80 is more than 70.",
+            "feedback": "Look at the spread: 50 to 90, and 60 to 105."
+          },
+          {
+            "id": "b",
+            "text": "Repeat each setting more often, and take slopes that differ more."
+          },
+          {
+            "id": "c",
+            "text": "Write that the slope has no effect.",
+            "feedback": "You can’t know this, either."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare the difference of the means with the spread.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The means differ by 10, and the single tests by up to 45. So this could be chance.",
+        "difficulty": 2.7
+      },
+      "others": [
+        {
+          "id": "spread-mean",
+          "type": "numeric",
+          "skills": ["science.ecology.watersheds"],
+          "prompt": "Three tests with the same setting give 42, 48 and 45 grams. What is the mean?",
+          "answer": 45,
+          "mistakes": [
+            {
+              "answer": 135,
+              "feedback": "Divide by 3."
+            }
+          ],
+          "hints": [
+            {
+              "text": "135 ÷ 3",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "45 grams. The spread is small: from 42 to 48.",
+          "difficulty": 2.0
+        },
+        {
+          "id": "spread-scale",
+          "type": "choice",
+          "skills": ["science.ecology.watersheds"],
+          "prompt": "You expect differences of about 5 grams. Which scale and how many tests fit best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a scale with steps of 10 grams, and 30 tests of each setting",
+              "feedback": "No number of tests makes up for steps that are too coarse."
+            },
+            {
+              "id": "b",
+              "text": "a scale for \\$2,000 with steps of 0.0001 grams, and one test",
+              "feedback": "One test may be chance."
+            },
+            {
+              "id": "c",
+              "text": "a scale with steps of 0.5 grams, and five tests of each setting"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Are the steps finer than the difference? Are there repeats?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Steps of 0.5 grams show a difference of 5. Five repeats show the spread.",
+          "difficulty": 3.1
+        }
+      ]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Put a plan together",
+      "item": {
+        "id": "plan-order",
+        "type": "order",
+        "skills": ["science.ecology.watersheds"],
+        "prompt": "You want to know how the flow changes the amount of sand that is carried away. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Write down the question and what you expect."
+          },
+          {
+            "id": "b",
+            "text": "Run a trial, and see if the sand can be weighed at all."
+          },
+          {
+            "id": "c",
+            "text": "Run each of three flows five times, in mixed order."
+          },
+          {
+            "id": "d",
+            "text": "Work out the mean and the spread for each flow."
+          },
+          {
+            "id": "e",
+            "text": "Say what the numbers support, and how to do it better next time."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The trial comes before the real tests.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A trial saves time: you find out early if the plan does not work.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-better",
+      "type": "check",
+      "title": "Make it better",
+      "item": {
+        "id": "better-plan",
+        "type": "choice",
+        "skills": ["science.ecology.watersheds"],
+        "prompt": "A team always runs the small flow first and the large one last, with the same sand. The sand gets wetter each time. How can they improve the plan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Write in the report that the sand got wetter.",
+            "feedback": "Good to say, but the test is still not fair."
+          },
+          {
+            "id": "b",
+            "text": "Run the large flow more often.",
+            "feedback": "The sand gets wetter still."
+          },
+          {
+            "id": "c",
+            "text": "Use fresh, equally damp sand for each run."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What changes besides the flow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Otherwise nobody knows if the flow or the wet sand made the difference.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Ana tests three slopes, five times each. All 15 runs fit her idea. She says: “Now it is proven for every river in the world.”\n\nWhat would you answer?",
+      "work": ["Is a tray of sand a river?"],
+      "answer": "She has shown it for her sand, her flows and her tray. Real rivers have stones, plants and bends. Her result is a good reason to measure at a real river next, and not the end."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab that comes next, you plan a test with running water, carry it out, and draw the result."
+    }
+  ]
+}

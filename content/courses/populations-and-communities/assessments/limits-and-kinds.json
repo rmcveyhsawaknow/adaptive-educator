@@ -1,0 +1,335 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "limits-and-kinds",
+  "minutes": 24,
+  "title": "Limits and kinds",
+  "summary": "Ten tasks: find a limit and what sets it, count variety, and change an explanation.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "population-growth",
+      "title": "Limits",
+      "domains": ["science.ecology.population-growth"],
+      "floor": 0.25
+    },
+    {
+      "id": "species-interactions",
+      "title": "Kinds",
+      "domains": ["science.ecology.species-interactions"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "lk-mean",
+      "type": "numeric",
+      "skills": ["science.ecology.population-growth"],
+      "prompt": "Counts of seals: 40, 110, 210, 260, 240, 255, 245. From the fourth count on, the number has leveled off. What is K, as the mean of this part?",
+      "answer": 250,
+      "mistakes": [
+        {
+          "answer": 194.3,
+          "feedback": "Leave out the years of climbing."
+        }
+      ],
+      "hints": [
+        {
+          "text": "(260 + 240 + 255 + 245) ÷ 4",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,000 ÷ 4 = 250.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "lk-smallest",
+      "type": "numeric",
+      "skills": ["science.ecology.population-growth"],
+      "prompt": "A cliff has room for 700 nests. The sea has fish for 1,100 pairs, and there is moss to build 450 nests. How many pairs can breed there?",
+      "answer": 450,
+      "mistakes": [
+        {
+          "answer": 700,
+          "feedback": "Is there enough moss for so many?"
+        },
+        {
+          "answer": 750,
+          "feedback": "The mean does not help. What runs out first?"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What runs out first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The moss runs out at 450.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "lk-support",
+      "type": "choice",
+      "skills": ["science.ecology.population-growth"],
+      "prompt": "Somebody claims: “Nest boxes are the limiting factor for the swallows here.” Which result supports this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The swallows like the color of the boxes.",
+          "feedback": "This says nothing about their number."
+        },
+        {
+          "id": "b",
+          "text": "With 20 more boxes, 20 more pairs came. With more insects, none came."
+        },
+        {
+          "id": "c",
+          "text": "In a year with 20 more boxes, the weather was good, and 20 more pairs came.",
+          "feedback": "It could have been the weather."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What changed, and what stayed the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Boxes changed the number, and food did not.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "lk-scale",
+      "type": "numeric",
+      "skills": ["science.ecology.population-growth"],
+      "prompt": "Each of 30 ponds feeds 25 ducks in summer. In winter, all ponds freeze, and the ducks need one river with food for 500. What is K for the whole region over the year?",
+      "answer": 500,
+      "mistakes": [
+        {
+          "answer": 750,
+          "feedback": "That is the sum in summer. What about winter?"
+        },
+        {
+          "answer": 25,
+          "feedback": "That is one pond."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which number is smaller: 30 × 25 or 500?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The ponds would feed 750. But the river sets the limit, at 500.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "lk-real",
+      "type": "choice",
+      "skills": ["science.ecology.population-growth"],
+      "prompt": "In summer, 10,000 to 20,000 elk live in Yellowstone. In winter, fewer than 2,000 stay. What does this tell about the limit for the park?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It depends on the season, and winter allows far fewer."
+        },
+        {
+          "id": "b",
+          "text": "It is 20,000 at all times, as this is the largest count.",
+          "feedback": "Then why do most of them leave?"
+        },
+        {
+          "id": "c",
+          "text": "It can’t exist, as the numbers change.",
+          "feedback": "A limit may change with the season."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Why do most elk leave the park?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Deep snow covers the food. So the park can feed fewer elk in winter.",
+      "difficulty": 2.5,
+      "sources": ["yell-elk"]
+    },
+    {
+      "id": "lk-index",
+      "type": "numeric",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "In a trap, you count 20 moths: 10 of kind A, 6 of kind B and 4 of kind C. What is the diversity index?",
+      "answer": 0.62,
+      "mistakes": [
+        {
+          "answer": 0.38,
+          "feedback": "Take the sum of the squares away from 1."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The shares are 0.5, 0.3 and 0.2.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1 − (0.25 + 0.09 + 0.04) = 0.62.",
+      "difficulty": 2.7,
+      "tolerance": 0.005
+    },
+    {
+      "id": "lk-compare",
+      "type": "choice",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "Wood 1 has 9 kinds of trees, but 95 of 100 trees are spruce. Wood 2 has 7 kinds, and about equally many of each. What do the two numbers say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wood 1 is more varied in both numbers.",
+          "feedback": "How evenly are its kinds shared out?"
+        },
+        {
+          "id": "b",
+          "text": "Wood 1 has more kinds, and wood 2 has the higher index."
+        },
+        {
+          "id": "c",
+          "text": "Both numbers must be equal, as both are woods.",
+          "feedback": "Work out the largest share in each."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Count the kinds. Then look at how even the shares are.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Wood 1 is nearly all spruce, so its index is close to 0.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "lk-revise",
+      "type": "choice",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "Explanation: “The older a field, the more kinds of plants it has.” Fields of 1, 5 and 20 years have 8, 19 and 34 kinds. Now a field of 20 years is counted that gets a lot of fertilizer each year. It has 11. What is the best new version?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Age plays no part, as the last field is old and has few kinds.",
+          "feedback": "The first three fields differ only in age."
+        },
+        {
+          "id": "b",
+          "text": "Older fields have more kinds, and the last count does not matter.",
+          "feedback": "An explanation has to answer a surprise like this."
+        },
+        {
+          "id": "c",
+          "text": "Older fields have more kinds, unless much fertilizer lets a few tall plants win."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What still fits? What is different in the last field?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Age explains the first three. Fertilizer explains the last one.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "lk-order",
+      "type": "order",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "New counts do not fit your explanation. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Work out what your explanation predicts for the new place."
+        },
+        {
+          "id": "b",
+          "text": "Compare this with the new counts."
+        },
+        {
+          "id": "c",
+          "text": "Keep the part that still fits, and add what is missing."
+        },
+        {
+          "id": "d",
+          "text": "Think of a place to count next that could prove the new version wrong."
+        }
+      ],
+      "explanation": "You can only see a surprise when you know what you expected. And each new version needs its own test.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "lk-draw",
+      "type": "task",
+      "skills": ["science.ecology.population-growth"],
+      "prompt": "Show a limit on a graph.",
+      "explanation": "12.5 ÷ 5 = 2.5. So K is about 250 hares.",
+      "difficulty": 2.7,
+      "points": 1,
+      "goal": "The dots are yearly counts of hares, in hundreds. From year 4 on, they have leveled off: 3, 2, 2.5, 3 and 2. Keep the slope of the line at 0, and set its height to the mean of these five counts.",
+      "materials": [
+        {
+          "id": "hares",
+          "name": "Graph of the hares",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 8,
+            "y-from": 0,
+            "y-to": 5,
+            "y-step": 0.5,
+            "lines": 1,
+            "start-start": 1,
+            "dot-1-x": 1,
+            "dot-1-y": 0.5,
+            "dot-2-x": 2,
+            "dot-2-y": 1,
+            "dot-3-x": 3,
+            "dot-3-y": 2,
+            "dot-4-x": 4,
+            "dot-4-y": 3,
+            "dot-5-x": 5,
+            "dot-5-y": 2,
+            "dot-6-x": 6,
+            "dot-6-y": 2.5,
+            "dot-7-x": 7,
+            "dot-7-y": 3,
+            "dot-8-x": 8,
+            "dot-8-y": 2
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "hares-stage",
+          "title": "The limit",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "set-hares",
+              "instruction": "Set the height of the line.",
+              "action": "set",
+              "target": "hares",
+              "check": {
+                "type": "equals",
+                "property": "start",
+                "value": 2.5
+              },
+              "feedback": "Take only years 4 to 8: their sum is 12.5."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
