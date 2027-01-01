@@ -6,24 +6,24 @@ Department of education: [Office of the State Superintendent of Education](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 217 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math             | K-2                | 34 + 17 of 101, and 9 with a helper   | 34 + 17 of 101, and 9 with a helper   |
-| Math             | 3-5                | 96 + 11 of 138                        | 96 + 11 of 138                        |
-| Math             | 6-8                | 123 + 3 of 150                        | 123 + 3 of 150                        |
+| Math             | K-2                | 59 + 12 of 101, and 9 with a helper   | 59 + 12 of 101, and 9 with a helper   |
+| Math             | 3-5                | 104 + 8 of 138                        | 104 + 8 of 138                        |
+| Math             | 6-8                | 125 + 1 of 150                        | 125 + 1 of 150                        |
 | Math             | 9-12               | 153 + 10 of 200, and 3 with a helper  | 153 + 10 of 200, and 3 with a helper  |
-| English          | K-2                | 47 + 11 of 224, and 29 with a helper  | 47 + 11 of 224, and 29 with a helper  |
-| English          | 3-5                | 123 + 6 of 262, and 55 with a helper  | 123 + 6 of 262, and 55 with a helper  |
-| English          | 6-8                | 126 + 15 of 273, and 38 with a helper | 126 + 15 of 273, and 38 with a helper |
+| English          | K-2                | 100 + 4 of 224, and 38 with a helper  | 100 + 4 of 224, and 38 with a helper  |
+| English          | 3-5                | 146 + 2 of 262, and 79 with a helper  | 146 + 2 of 262, and 79 with a helper  |
+| English          | 6-8                | 153 + 11 of 273, and 38 with a helper | 153 + 11 of 273, and 38 with a helper |
 | English          | 9-12               | 70 + 15 of 228, and 49 with a helper  | 70 + 15 of 228, and 49 with a helper  |
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| Science          | K-2                | 15 + 3 of 33, and 6 with a helper     | 15 + 3 of 33, and 6 with a helper     |
-| Science          | 3-5                | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
-| Science          | 6-8                | 58 + 1 of 59                          | 58 + 1 of 59                          |
+| Science          | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
+| Science          | 3-5                | 42 + 2 of 45, and 1 with a helper     | 42 + 2 of 45, and 1 with a helper     |
+| Science          | 6-8                | 59 + 0 of 59                          | 59 + 0 of 59                          |
 | Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies   | K-2                | 11 + 40 of 94, and 1 with a helper    | 11 + 40 of 94, and 1 with a helper    |
+| Social studies   | K-2                | 11 + 48 of 94, and 2 with a helper    | 11 + 48 of 94, and 2 with a helper    |
 | Social studies   | 3-5                | 4 + 56 of 151                         | 4 + 56 of 151                         |
 | Social studies   | 6-8                | 9 + 78 of 215                         | 9 + 78 of 215                         |
 | Social studies   | 9-12               | 1 + 76 of 338                         | 1 + 76 of 338                         |
