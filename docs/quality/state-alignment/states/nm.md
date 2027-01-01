@@ -13,16 +13,16 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | K-2                | 59 + 9 of 77, and 9 with a helper      | 59 + 9 of 77, and 9 with a helper      |
 | Math           | 3-5                | 114 + 0 of 114                         | 114 + 0 of 114                         |
 | Math           | 6-8                | 126 + 0 of 126                         | 126 + 0 of 126                         |
-| Math           | 9-12               | 187 + 2 of 192, and 3 with a helper    | 187 + 2 of 192, and 3 with a helper    |
+| Math           | 9-12               | 188 + 1 of 192, and 3 with a helper    | 188 + 1 of 192, and 3 with a helper    |
 | English        | K-2                | 100 + 13 of 240, and 39 with a helper  | 100 + 13 of 240, and 39 with a helper  |
 | English        | 3-5                | 155 + 20 of 289, and 103 with a helper | 155 + 20 of 289, and 103 with a helper |
 | English        | 6-8                | 160 + 26 of 298, and 102 with a helper | 160 + 26 of 298, and 102 with a helper |
-| English        | 9-12               | 101 + 33 of 236, and 98 with a helper  | 101 + 33 of 236, and 98 with a helper  |
+| English        | 9-12               | 113 + 5 of 236, and 110 with a helper  | 113 + 5 of 236, and 110 with a helper  |
 | English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science        | K-2                | 23 + 2 of 34, and 7 with a helper      | 23 + 2 of 34, and 7 with a helper      |
 | Science        | 3-5                | 44 + 0 of 46, and 1 with a helper      | 44 + 0 of 46, and 1 with a helper      |
 | Science        | 6-8                | 59 + 0 of 60                           | 59 + 0 of 60                           |
-| Science        | 9-12               | 60 + 3 of 73, and 9 with a helper      | 60 + 3 of 73, and 9 with a helper      |
+| Science        | 9-12               | 61 + 2 of 73, and 9 with a helper      | 61 + 2 of 73, and 9 with a helper      |
 | Social studies | K-2                | 12 + 40 of 81, and 3 with a helper     | 12 + 40 of 81, and 3 with a helper     |
 | Social studies | 3-5                | 19 + 29 of 91, and 6 with a helper     | 19 + 29 of 91, and 6 with a helper     |
 | Social studies | 6-8                | 15 + 82 of 238, and 7 with a helper    | 15 + 82 of 238, and 7 with a helper    |

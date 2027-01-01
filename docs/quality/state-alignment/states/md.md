@@ -13,15 +13,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | K-2    | 64 + 34 of 112, and 9 with a helper      | 64 + 34 of 112, and 9 with a helper      |
 | Math             | 3-5    | 154 + 33 of 198                          | 154 + 33 of 198                          |
 | Math             | 6-8    | 165 + 21 of 192                          | 165 + 21 of 192                          |
-| Math             | 9-12   | 109 + 43 of 159                          | 109 + 43 of 159                          |
+| Math             | 9-12   | 111 + 41 of 159                          | 111 + 41 of 159                          |
 | English          | K-2    | 274 + 238 of 1035, and 134 with a helper | 274 + 238 of 1035, and 134 with a helper |
 | English          | 3-5    | 514 + 380 of 1287, and 350 with a helper | 514 + 380 of 1287, and 350 with a helper |
 | English          | 6-8    | 552 + 188 of 993, and 238 with a helper  | 552 + 188 of 993, and 238 with a helper  |
-| English          | 9-12   | 196 + 204 of 597, and 186 with a helper  | 196 + 204 of 597, and 186 with a helper  |
+| English          | 9-12   | 226 + 146 of 597, and 210 with a helper  | 226 + 146 of 597, and 210 with a helper  |
 | Science          | K-2    | 54 + 26 of 118, and 14 with a helper     | 54 + 26 of 118, and 14 with a helper     |
 | Science          | 3-5    | 87 + 41 of 162, and 1 with a helper      | 87 + 41 of 162, and 1 with a helper      |
 | Science          | 6-8    | 139 + 38 of 225                          | 139 + 38 of 225                          |
-| Science          | 9-12   | 128 + 58 of 250, and 16 with a helper    | 128 + 58 of 250, and 16 with a helper    |
+| Science          | 9-12   | 130 + 56 of 250, and 16 with a helper    | 130 + 56 of 250, and 16 with a helper    |
 | Social studies   | K-2    | 25 + 77 of 161, and 2 with a helper      | 25 + 77 of 161, and 2 with a helper      |
 | Social studies   | 3-5    | 8 + 55 of 114                            | 8 + 55 of 114                            |
 | Social studies   | 6-8    | 2 + 75 of 183                            | 2 + 75 of 183                            |

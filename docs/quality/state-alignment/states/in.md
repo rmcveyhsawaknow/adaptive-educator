@@ -17,15 +17,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 21 + 24 of 89, and 23 with a helper   | 21 + 24 of 89, and 23 with a helper   |
 | English        | 3-5    | 31 + 32 of 94, and 28 with a helper   | 31 + 32 of 94, and 28 with a helper   |
 | English        | 6-8    | 40 + 12 of 82, and 30 with a helper   | 40 + 12 of 82, and 30 with a helper   |
-| English        | 9-12   | 24 + 18 of 55, and 13 with a helper   | 24 + 18 of 55, and 13 with a helper   |
+| English        | 9-12   | 27 + 11 of 55, and 17 with a helper   | 27 + 11 of 55, and 17 with a helper   |
 | Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science        | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
 | Science        | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
-| Science        | 9-12   | 76 + 33 of 200, and 9 with a helper   | 76 + 33 of 200, and 9 with a helper   |
+| Science        | 9-12   | 78 + 31 of 200, and 9 with a helper   | 78 + 31 of 200, and 9 with a helper   |
 | Social studies | K-2    | 13 + 27 of 73, and 1 with a helper    | 13 + 27 of 73, and 1 with a helper    |
 | Social studies | 3-5    | 13 + 54 of 141                        | 13 + 54 of 141                        |
 | Social studies | 6-8    | 17 + 61 of 175, and 5 with a helper   | 17 + 61 of 175, and 5 with a helper   |
-| Social studies | 9-12   | 44 + 140 of 676, and 11 with a helper | 44 + 140 of 676, and 11 with a helper |
+| Social studies | 9-12   | 44 + 138 of 676, and 13 with a helper | 44 + 138 of 676, and 13 with a helper |
 | Computing      | K-2    | 4 + 6 of 17                           | 11 + 1 of 17, and 5 with a helper     |
 | Computing      | 3-5    | 8 + 11 of 19                          | 9 + 9 of 19, and 1 with a helper      |
 | Computing      | 6-8    | 7 + 8 of 20                           | 10 + 9 of 20                          |

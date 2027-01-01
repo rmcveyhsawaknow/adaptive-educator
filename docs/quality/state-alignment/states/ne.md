@@ -13,15 +13,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | K-2    | 66 + 36 of 118, and 9 with a helper   | 66 + 36 of 118, and 9 with a helper   |
 | Math           | 3-5    | 93 + 18 of 115                        | 93 + 18 of 115                        |
 | Math           | 6-8    | 96 + 26 of 126                        | 96 + 26 of 126                        |
-| Math           | 9-12   | 58 + 65 of 141                        | 58 + 65 of 141                        |
+| Math           | 9-12   | 61 + 62 of 141                        | 61 + 62 of 141                        |
 | English        | K-2    | 58 + 66 of 264, and 52 with a helper  | 58 + 66 of 264, and 52 with a helper  |
 | English        | 3-5    | 73 + 62 of 233, and 82 with a helper  | 73 + 62 of 233, and 82 with a helper  |
 | English        | 6-8    | 89 + 51 of 215, and 63 with a helper  | 89 + 51 of 215, and 63 with a helper  |
-| English        | 9-12   | 36 + 46 of 139, and 48 with a helper  | 36 + 46 of 139, and 48 with a helper  |
+| English        | 9-12   | 41 + 33 of 139, and 54 with a helper  | 41 + 33 of 139, and 54 with a helper  |
 | Science        | K-2    | 26 + 5 of 42, and 10 with a helper    | 26 + 5 of 42, and 10 with a helper    |
 | Science        | 3-5    | 53 + 3 of 58, and 2 with a helper     | 53 + 3 of 58, and 2 with a helper     |
 | Science        | 6-8    | 71 + 6 of 77                          | 71 + 6 of 77                          |
-| Science        | 9-12   | 104 + 48 of 225, and 22 with a helper | 104 + 48 of 225, and 22 with a helper |
+| Science        | 9-12   | 108 + 44 of 225, and 22 with a helper | 108 + 44 of 225, and 22 with a helper |
 | Social studies | K-2    | 27 + 65 of 142, and 1 with a helper   | 27 + 65 of 142, and 1 with a helper   |
 | Social studies | 3-5    | 14 + 98 of 164                        | 14 + 98 of 164                        |
 | Social studies | 6-8    | 23 + 77 of 145, and 6 with a helper   | 23 + 77 of 145, and 6 with a helper   |

@@ -13,15 +13,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | K-2    | 59 + 9 of 77, and 9 with a helper      | 59 + 9 of 77, and 9 with a helper      |
 | Math           | 3-5    | 114 + 0 of 114                         | 114 + 0 of 114                         |
 | Math           | 6-8    | 126 + 0 of 126                         | 126 + 0 of 126                         |
-| Math           | 9-12   | 187 + 2 of 192, and 3 with a helper    | 187 + 2 of 192, and 3 with a helper    |
+| Math           | 9-12   | 188 + 1 of 192, and 3 with a helper    | 188 + 1 of 192, and 3 with a helper    |
 | English        | K-2    | 100 + 5 of 224, and 39 with a helper   | 100 + 5 of 224, and 39 with a helper   |
 | English        | 3-5    | 155 + 4 of 262, and 103 with a helper  | 155 + 4 of 262, and 103 with a helper  |
 | English        | 6-8    | 160 + 11 of 273, and 102 with a helper | 160 + 11 of 273, and 102 with a helper |
-| English        | 9-12   | 101 + 29 of 228, and 98 with a helper  | 101 + 29 of 228, and 98 with a helper  |
+| English        | 9-12   | 113 + 1 of 228, and 110 with a helper  | 113 + 1 of 228, and 110 with a helper  |
 | Science        | K-2    | 52 + 26 of 118, and 14 with a helper   | 52 + 26 of 118, and 14 with a helper   |
 | Science        | 3-5    | 91 + 40 of 161, and 1 with a helper    | 91 + 40 of 161, and 1 with a helper    |
 | Science        | 6-8    | 143 + 39 of 226                        | 143 + 39 of 226                        |
-| Science        | 9-12   | 130 + 57 of 249, and 17 with a helper  | 130 + 57 of 249, and 17 with a helper  |
+| Science        | 9-12   | 132 + 55 of 249, and 17 with a helper  | 132 + 55 of 249, and 17 with a helper  |
 | Social studies | K-2    | 18 + 14 of 37, and 2 with a helper     | 18 + 14 of 37, and 2 with a helper     |
 | Social studies | 3-5    | 27 + 17 of 51, and 3 with a helper     | 27 + 17 of 51, and 3 with a helper     |
 | Social studies | 6-8    | 35 + 24 of 71, and 3 with a helper     | 35 + 24 of 71, and 3 with a helper     |

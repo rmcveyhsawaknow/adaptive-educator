@@ -13,15 +13,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | K-2                | 63 + 13 of 108, and 11 with a helper | 63 + 13 of 108, and 11 with a helper |
 | Math             | 3-5                | 135 + 5 of 155                       | 135 + 5 of 155                       |
 | Math             | 6-8                | 129 + 3 of 157                       | 129 + 3 of 157                       |
-| Math             | 9-12               | 186 + 33 of 259, and 3 with a helper | 186 + 33 of 259, and 3 with a helper |
+| Math             | 9-12               | 187 + 32 of 259, and 3 with a helper | 187 + 32 of 259, and 3 with a helper |
 | English          | K-2                | 41 + 33 of 139, and 27 with a helper | 41 + 33 of 139, and 27 with a helper |
 | English          | 3-5                | 48 + 27 of 137, and 47 with a helper | 48 + 27 of 137, and 47 with a helper |
 | English          | 6-8                | 33 + 14 of 88, and 32 with a helper  | 33 + 14 of 88, and 32 with a helper  |
-| English          | 9-12               | 10 + 23 of 92, and 49 with a helper  | 10 + 23 of 92, and 49 with a helper  |
+| English          | 9-12               | 17 + 15 of 92, and 50 with a helper  | 17 + 15 of 92, and 50 with a helper  |
 | Science          | K-2                | 18 + 9 of 32, and 5 with a helper    | 18 + 9 of 32, and 5 with a helper    |
 | Science          | 3-5                | 27 + 12 of 40, and 1 with a helper   | 27 + 12 of 40, and 1 with a helper   |
 | Science          | 6-8                | 54 + 21 of 89, and 13 with a helper  | 54 + 21 of 89, and 13 with a helper  |
-| Science          | 9-12               | 65 + 95 of 217, and 22 with a helper | 65 + 95 of 217, and 22 with a helper |
+| Science          | 9-12               | 66 + 92 of 217, and 24 with a helper | 66 + 92 of 217, and 24 with a helper |
 | Social studies   | K-2                | 10 + 19 of 53, and 2 with a helper   | 10 + 19 of 53, and 2 with a helper   |
 | Social studies   | 3-5                | 3 + 54 of 77                         | 3 + 54 of 77                         |
 | Social studies   | 6-8                | 0 + 8 of 21                          | 0 + 8 of 21                          |
