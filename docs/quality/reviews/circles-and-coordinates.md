@@ -1,8 +1,8 @@
 # Review of Circles and coordinates
 
 - Verdict: passed
-- Fingerprint: c9b150e75bfa6378
-- Reviewed: 2026-12-31
+- Fingerprint: 29ebad41d0c1fe28
+- Reviewed: 2027-01-01
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -41,3 +41,4 @@
 - 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. New: draw-both-circles (new lesson, helper), reasons-and-lengths (test, 15). Taught, practiced by every learner and tested: HSG.C.A.1, HSG.C.A.2, HSG.C.A.3, HSG.C.B.5, HSG.GPE.A.2, HSG.GPE.B.5, HSG.GPE.B.7. The review asked for one right order in the steps to the area of a sector, and for wrong options that are as long as the right one. Both are done. Every new and changed step was read, every number, answer and reply was worked out again, and new sources and pictures were opened. The changed lessons, labs and tests were played in flat view with the keyboard on a desktop, the new ones in 3D, too. Can wait: No person has tried the helper task yet.
 - 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. Second round for the standards that the evaluation left open. New: where the equation of a circle comes from, the center from the sum form, parabolas that open down, the area of a rectangle on the grid, and four questions in the second test. The goal of the lab “A round plaza” changed only in words. The changed lessons, labs and tests were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. In the lab “A round plaza on the map”, the flower bed is a stage of its own now, first the arc and then the area, and the goal counts six parts. The lab was played with the keyboard, in 3D and in flat view on a desktop. The review found that the stage before it still had “flower bed” in its title. It is called “Bus stop” now. This last change is in one title only, and it was read, not played again. Nothing else changed. The old and the new lab were compared step by step.
+- 2027-01-01, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. Corrected: the second test has parts now, each with a lowest share that a learner needs, so nobody passes with one part all wrong. The test was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and the numbers, answers and replies in it were worked out again.
