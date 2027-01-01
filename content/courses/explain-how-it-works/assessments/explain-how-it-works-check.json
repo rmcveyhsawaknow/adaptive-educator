@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "explain-how-it-works-check",
-  "minutes": 44,
+  "minutes": 49,
   "title": "Show what you can do",
-  "summary": "Nineteen tasks on order, figures, exact words, style, drafts and shared pages.",
+  "summary": "Twenty-two tasks on order, links, figures, exact words, style, drafts and pages on a screen.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -143,14 +143,122 @@
       "difficulty": 2.5
     },
     {
+      "id": "t-bridge",
+      "type": "choice",
+      "skills": ["ela.writing.exact-words-for-a-field"],
+      "prompt": "Part 1 of your text explains how the fire in the mill grew. Part 2 explains which rules the town made afterward. Which sentence at the beginning of part 2 joins the two?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Part 2 is about the rules.",
+          "feedback": "It names the part. Does it join it?"
+        },
+        {
+          "id": "b",
+          "text": "There are also many other things to say about the town and its mills.",
+          "feedback": "Which ones, and why here?"
+        },
+        {
+          "id": "c",
+          "text": "One locked door had cost the mill. The town did not want to lose another."
+        },
+        {
+          "id": "d",
+          "text": "The fire in the mill grew because one door was locked, as part 1 has explained in detail.",
+          "feedback": "This only looks back."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Back, and ahead.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first sentence takes up part 1 in a few words, and the second one leads to the rules.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "t-screen",
+      "type": "match",
+      "skills": ["ela.writing.drafts-and-shared-pages"],
+      "prompt": "You put an explanation of a lock on a river on a screen. Which tool fits each need?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "The gates open against the water.",
+          "right": "film"
+        },
+        {
+          "id": "b",
+          "left": "The word *sluice* is new to some.",
+          "right": "note to open"
+        },
+        {
+          "id": "c",
+          "left": "The height comes from a list of the port.",
+          "right": "link"
+        },
+        {
+          "id": "d",
+          "left": "Boaters want only the part on opening hours.",
+          "right": "jump"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who needs it, and what for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What moves gets a film, what only some need gets a note, a source gets a link, and a long page gets jumps.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-weave",
+      "type": "choice",
+      "skills": ["ela.writing.drafts-and-shared-pages"],
+      "prompt": "Your page explains why the bees in a garden died: “It was the cold.” Then a test finds a poison in the wax. Which change is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I add a last line: “A test also found something in the wax, but I do not know if this matters.”",
+          "feedback": "What does it do to your main point?"
+        },
+        {
+          "id": "b",
+          "text": "I rewrite the part on the cause, link the test, and read my ending again."
+        },
+        {
+          "id": "c",
+          "text": "I delete the page.",
+          "feedback": "Most of it may still be right."
+        },
+        {
+          "id": "d",
+          "text": "I change *cold* to *poison*, and nothing else, as only the cause was wrong.",
+          "feedback": "Do the sentences around it still fit?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the new fact change: a detail, or the point?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A new cause touches the sentences around it, and the ending. And the reader wants to see where it comes from.",
+      "difficulty": 2.9
+    },
+    {
       "id": "t-event",
       "type": "task",
       "skills": ["ela.writing.build-an-explanation"],
       "prompt": "Explain an event, with no hints.",
-      "explanation": "A question, what was there before, the chain, what made it worse, and the idea that joins it.",
+      "explanation": "A question, what was built before, the chain, what was missing on the day, and the idea that joins it.",
       "difficulty": 2.7,
       "points": 3,
-      "goal": "In 1911, the town hall of Arlen burned down, and nobody could put it out. (Made up.) Build an explanation: **why was the whole house lost?** Put one card on each chart. Two cards are left over.",
+      "goal": "In 1911, the town hall of Arlen burned down, and nobody could put it out. (Made up.) Build an explanation: **why was the whole house lost?** Put the card that fits on each chart. Two cards are left over.",
       "materials": [
         {
           "id": "t-event-c1",
@@ -160,7 +268,7 @@
         },
         {
           "id": "t-event-c2",
-          "name": "Chart “What was there before”",
+          "name": "Chart “What was built before”",
           "equipment": "chart",
           "only": true
         },
@@ -172,7 +280,7 @@
         },
         {
           "id": "t-event-c4",
-          "name": "Chart “What made it worse”",
+          "name": "Chart “What was missing that day”",
           "equipment": "chart",
           "only": true
         },
@@ -239,7 +347,7 @@
             },
             {
               "id": "t-event-p2",
-              "instruction": "Put the card that fits on the chart “What was there before”.",
+              "instruction": "Put the card that fits on the chart “What was built before”.",
               "action": "place",
               "target": "t-event-k2",
               "to": "t-event-c2",
@@ -265,7 +373,7 @@
             },
             {
               "id": "t-event-p4",
-              "instruction": "Put the card that fits on the chart “What made it worse”.",
+              "instruction": "Put the card that fits on the chart “What was missing that day”.",
               "action": "place",
               "target": "t-event-k4",
               "to": "t-event-c4",
@@ -554,7 +662,7 @@
       "explanation": "The mainspring is called “Spring” on the model, and the anchor is called “Tick arm”. With the field words, you can now ask a clockmaker.",
       "difficulty": 2.4,
       "points": 2,
-      "goal": "A page for clockmakers says: “The **mainspring** drives the clock. The **anchor** holds the last wheel back.” Set the view of the clock to cut open. Then look closely at the mainspring, and after it at the anchor. The model itself uses words for small children.",
+      "goal": "A page for clockmakers says: “The **mainspring** drives the clock. The **anchor** holds the last wheel back.” Set the view of the clock to cut open. Then look closely at the mainspring, and after it at the anchor. Look at these two parts only. The model itself uses words for small children.",
       "materials": [
         {
           "id": "t-clock",
@@ -754,7 +862,7 @@
         },
         {
           "id": "c",
-          "text": "The ice cube in salt water melted in 4 minutes, and the one in fresh water in 7."
+          "text": "The ice cube in fresh water melted in 4 minutes, and the one in salt water in 7."
         },
         {
           "id": "d",

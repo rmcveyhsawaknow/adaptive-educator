@@ -5,7 +5,7 @@
   "summary": "Pick the words that are worth it, and learn them so that you still have them in a year.",
   "skills": ["ela.vocabulary.words-that-stay"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -60,6 +60,12 @@
       "type": "text",
       "title": "A card that does work",
       "body": "Put five things on the card: the **word**, its **meaning in your own words**, its **family**, a **sentence** in which you found it, and a **sentence of your own** from your life. “*Comply*: to do what a rule asks. Compliance, compliant. *All shops must comply with the new law.* *My sister never complies with my rules for the bathroom.*”"
+    },
+    {
+      "id": "field",
+      "type": "text",
+      "title": "The words of your field",
+      "body": "Some field words you need, and need exactly: those of a school subject, of a job, of a sport. Their card has a little more on it.\n\n- The **exact** meaning, with its limits. **Tare**: the weight of the empty container, which is taken off. Not any weight, and not what is inside.\n- A sentence in which **no other word** would do: “The bowl weighs 300 g, so set the *tare* before you fill in the flour.”\n- The word that people **mix it up** with: *net weight* is what is left, the flour alone."
     },
     {
       "id": "again",
@@ -122,6 +128,42 @@
       }
     },
     {
+      "id": "try-field",
+      "type": "check",
+      "title": "Exactly this word",
+      "item": {
+        "id": "trw-field",
+        "type": "choice",
+        "skills": ["ela.vocabulary.words-that-stay"],
+        "prompt": "**Net weight**: the weight of the goods alone, without box or jar. **Gross weight**: goods and box together. Which sentence uses a field word exactly?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The empty jar has a net weight of 200 g.",
+            "feedback": "What does *net* leave out?"
+          },
+          {
+            "id": "b",
+            "text": "A can weighs 460 g, and 400 g of it is beans: the net weight."
+          },
+          {
+            "id": "c",
+            "text": "The gross weight is 400 g, since the beans alone weigh this much and the can does not count.",
+            "feedback": "*Gross* counts everything."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one is without the can?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the beans: 400 g net. The whole can weighs 460 g gross. Who mixes the two up pays for tin.",
+        "difficulty": 2.7
+      }
+    },
+    {
       "id": "try-plan",
       "type": "check",
       "title": "A plan that holds",
@@ -133,8 +175,8 @@
         "options": [
           {
             "id": "a",
-            "text": "40 minutes tonight, until they all sit",
-            "feedback": "Tonight they will. And in three months?"
+            "text": "40 minutes tonight, until she knows them all",
+            "feedback": "Tonight she will. And in three months?"
           },
           {
             "id": "b",

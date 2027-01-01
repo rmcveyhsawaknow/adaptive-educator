@@ -5,7 +5,7 @@
   "summary": "Join sentences and parts, change how they are built, and write like someone who knows the subject.",
   "skills": ["ela.writing.exact-words-for-a-field"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -226,6 +226,43 @@
       }
     },
     {
+      "id": "try-bridge",
+      "type": "check",
+      "title": "Join the parts",
+      "item": {
+        "id": "ehw-bridge",
+        "type": "match",
+        "skills": ["ela.writing.exact-words-for-a-field"],
+        "prompt": "A text on the flood has four parts: **1** how the dam was built, **2** how it was changed, **3** the day of the rain, **4** who had to pay. Each sentence stands at the beginning of a part, and ties it to the one before. Where does it belong?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“So the lake had a safe way out. Later owners took it away, piece by piece.”",
+            "right": "part 2"
+          },
+          {
+            "id": "b",
+            "left": "“A dam like this can stand for years, as long as the weather is kind. On May 30, it was not.”",
+            "right": "part 3"
+          },
+          {
+            "id": "c",
+            "left": "“By evening, the water was gone, and the question of guilt began.”",
+            "right": "part 4"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Each sentence looks back first, and then ahead. What does it look back to?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Back to the way out, ahead to the changes. Back to the weak dam, ahead to the rain. Back to the water, ahead to the guilt. Such a sentence does the work of a heading and of a link.",
+        "difficulty": 2.7,
+        "sources": ["nps-dam"]
+      }
+    },
+    {
       "id": "try-voice",
       "type": "check",
       "title": "Which voice fits?",
@@ -308,9 +345,13 @@
       "id": "own-words",
       "type": "example",
       "title": "Your turn",
-      "problem": "Rewrite this for a report: “We put the plant in the closet, and guess what, it got totally yellow, it was kind of sad.” Then read both versions aloud.\n\nWrite or say your own answer first. Then compare.",
-      "work": ["What was done, for how long, and what was seen?", "Which words tell only a feeling?"],
-      "answer": "One answer: “One plant was kept in a dark closet for two weeks. By the end, all of its leaves had turned yellow.” (The two weeks are an example.)"
+      "problem": "Two jobs.\n\n1. Rewrite this for a report: “We put the plant in the closet, and guess what, it got totally yellow, it was kind of sad.”\n2. Your next part explains **why** plants need light. Write the one sentence that stands at its beginning, and that looks back and ahead.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "What was done, for how long, and what was seen?",
+        "Which words tell only a feeling?",
+        "Does your bridge name the last part and the next one?"
+      ],
+      "answer": "One answer: “One plant was kept in a dark closet for two weeks. By the end, all of its leaves had turned yellow.” (The two weeks are an example.) And the bridge: “So the dark alone was enough to take the green away. What does light do in a leaf?”"
     },
     {
       "id": "next",

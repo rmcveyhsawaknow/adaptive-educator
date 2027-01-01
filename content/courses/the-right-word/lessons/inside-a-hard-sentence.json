@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "inside-a-hard-sentence",
+  "title": "Inside a hard sentence",
+  "summary": "Take a long old sentence apart, see what its build does, and find help for your own sentences.",
+  "skills": ["ela.language.look-up-and-decide"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "trw-recall-end",
+        "type": "choice",
+        "skills": ["ela.language.look-up-and-decide"],
+        "prompt": "Which sentence keeps its surprise for the end?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A snake lay in the box, under the towels.",
+            "feedback": "When do you know it?"
+          },
+          {
+            "id": "b",
+            "text": "In the box, under the towels, lay a snake."
+          },
+          {
+            "id": "c",
+            "text": "Under the towels lay a snake, in the box that we had bought.",
+            "feedback": "What comes after the snake?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the last word?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Everything before it makes the reader wait.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Seventy-one words",
+      "body": "Hard texts have hard sentences. “When in the Course of human events, it becomes necessary for one people to dissolve the political bands which have connected them with another, and to assume among the powers of the earth, the separate and equal station to which the Laws of Nature and of Nature’s God entitle them, a decent respect to the opinions of mankind requires that they should declare the causes which impel them to the separation.” So begins the Declaration of Independence. It is **one** sentence.",
+      "sources": ["na-declaration"]
+    },
+    {
+      "id": "method",
+      "type": "text",
+      "title": "Find the spine",
+      "body": "Every sentence, however long, has a **main clause**: the part that could stand alone.\n\n1. Put aside what begins with *when, if, although, which, that, to*. These parts hang on something.\n2. What is left that can stand alone? This is the **spine**.\n3. Say it in your own short words.\n4. Then ask about the **build**: why does this come first, and that last? What is said twice in the same form? Where does the writer make you wait?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Lincoln in two sentences",
+      "problem": "In 1865, Lincoln speaks of how the Civil War began: “Both parties deprecated war; but one of them would *make* war rather than let the nation survive; and the other would *accept* war rather than let it perish. And the war came.” (*Deprecate*: be against.) What does the build do?",
+      "work": [
+        "The spine: *Both parties deprecated war*. It can stand alone.",
+        "Then two parts with the **same form**: “one would make war rather than let … survive”, “the other would accept war rather than let … perish”.",
+        "Because the form is the same, only the words that differ stand out: *make* and *accept*, *survive* and *perish*. There lies the whole quarrel.",
+        "Then four words. No one *starts* the war in them. It *came*."
+      ],
+      "answer": "The long sentence weighs the two sides against each other, like a scale. The short one shows that none of this held the war back.",
+      "sources": ["nps-second"]
+    },
+    {
+      "id": "try-spine",
+      "type": "check",
+      "title": "Find the spine",
+      "item": {
+        "id": "trw-spine",
+        "type": "choice",
+        "skills": ["ela.language.look-up-and-decide"],
+        "prompt": "Look at the sentence from the Declaration once more: “When in the Course of human events, it becomes necessary for one people to dissolve the political bands …, a decent respect to the opinions of mankind requires that they should declare the causes …” Which part is the main clause?",
+        "options": [
+          {
+            "id": "a",
+            "text": "it becomes necessary for one people to dissolve the political bands which have connected them with another",
+            "feedback": "Which word stands in front of it?"
+          },
+          {
+            "id": "b",
+            "text": "a decent respect to the opinions of mankind requires that …"
+          },
+          {
+            "id": "c",
+            "text": "the Laws of Nature and of Nature’s God entitle them",
+            "feedback": "It hangs on *to which*."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Put aside everything that hangs on *when*.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In short: “Whoever breaks away owes the world the reasons.” All that comes before says only *when* this holds.",
+        "difficulty": 2.8,
+        "sources": ["na-declaration"]
+      },
+      "others": [
+        {
+          "id": "trw-spine-easy",
+          "type": "choice",
+          "skills": ["ela.language.look-up-and-decide"],
+          "prompt": "“Although the road was closed, which nobody had told us, we arrived on time.” What is the main clause?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the road was closed",
+              "feedback": "*Although* stands in front of it."
+            },
+            {
+              "id": "b",
+              "text": "we arrived on time"
+            },
+            {
+              "id": "c",
+              "text": "nobody had told us",
+              "feedback": "It hangs on *which*."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which part can stand alone?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "*We arrived on time* needs nothing else.",
+          "difficulty": 2.0
+        },
+        {
+          "id": "trw-spine-hard",
+          "type": "choice",
+          "skills": ["ela.language.look-up-and-decide"],
+          "prompt": "“That the bridge, which three engineers had called unsafe, was opened at all, and that nobody in the office could say who had signed, surprised the judge.” What is the main verb?",
+          "options": [
+            {
+              "id": "a",
+              "text": "was opened",
+              "feedback": "It hangs on the first *that*."
+            },
+            {
+              "id": "b",
+              "text": "had called, since it is what the three engineers did before all the rest",
+              "feedback": "It hangs on *which*."
+            },
+            {
+              "id": "c",
+              "text": "surprised"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "*What* did something to the judge?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two long parts with *that* are the subject. Then comes the verb: *surprised*. In short: this surprised the judge.",
+          "difficulty": 3.1
+        }
+      ]
+    },
+    {
+      "id": "try-wait",
+      "type": "check",
+      "title": "Why wait?",
+      "item": {
+        "id": "trw-wait",
+        "type": "choice",
+        "skills": ["ela.language.look-up-and-decide"],
+        "prompt": "In the Declaration, the long part with *when* comes first, and the main clause late. What does this build do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It hides that the writers do not know what they want to say.",
+            "feedback": "What does the main clause promise?"
+          },
+          {
+            "id": "b",
+            "text": "It is a mistake, since a main clause has to stand at the beginning of a sentence, in every text.",
+            "feedback": "Is there such a rule?"
+          },
+          {
+            "id": "c",
+            "text": "It makes the break sound like a law of history, before *we* have done anything."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who acts in the first part? Is anybody named?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“In the course of human events”, “one people”, “another”: it speaks of any people at any time. Only then does it say what such a people owes. The case of the thirteen states comes later, as an example of the rule.",
+        "difficulty": 2.8,
+        "sources": ["na-declaration"]
+      }
+    },
+    {
+      "id": "help",
+      "type": "text",
+      "title": "Where to find help",
+      "body": "A dictionary helps with words. For **sentences**, there are other places:\n\n- the chapter on sentences in a **style guide** or a book on writing,\n- a **handbook of grammar**, by its index at the back,\n- the pages of the **writing center** of a college, which are free.\n\nYou find the right page only if you know its keyword. An example, written for this course:\n\n**Emphasis.** Readers remember the end of a sentence best. Put there what counts. Move time and place to the front.\n\n**Parallel structure.** Give ideas of equal weight the same form: *to plan, to build and to sell*.\n\n**Variety.** Do not begin each sentence in the same way. Turn one around, or join two."
+    },
+    {
+      "id": "try-index",
+      "type": "check",
+      "title": "Which page?",
+      "item": {
+        "id": "trw-index",
+        "type": "match",
+        "skills": ["ela.language.look-up-and-decide"],
+        "prompt": "Under which keyword do you look for help?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Seven of my eight sentences begin with *I*.",
+            "right": "variety"
+          },
+          {
+            "id": "b",
+            "left": "“She likes running, to swim and bikes.”",
+            "right": "parallel"
+          },
+          {
+            "id": "c",
+            "left": "My main point gets lost in the middle.",
+            "right": "emphasis"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Three entries stand in the text above.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Begin in different ways: variety. Same form: parallel structure. The best place for what counts: emphasis.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-apply",
+      "type": "check",
+      "title": "Use the entry",
+      "item": {
+        "id": "trw-apply",
+        "type": "choice",
+        "skills": ["ela.language.look-up-and-decide"],
+        "prompt": "You have read the entry on **emphasis**. Your sentence is: “The old bridge broke at last on Tuesday evening in the rain, near the mill.” What counts is that it **broke**. Which version follows the entry?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The old bridge broke, and this was on Tuesday evening, in the rain, near the mill.",
+            "feedback": "What stands at the end?"
+          },
+          {
+            "id": "b",
+            "text": "On Tuesday evening, in the rain near the mill, the old bridge broke."
+          },
+          {
+            "id": "c",
+            "text": "Near the mill, the old bridge broke at last on Tuesday evening in the rain.",
+            "feedback": "Time and weather have the last word."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the entry say about the end, and about time and place?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Time and place go to the front. The last word is *broke*.",
+        "difficulty": 2.8
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Take a sentence of more than 30 words from one of your schoolbooks or from an old speech. Write down its spine in your own short words, and one thing that its build does. Then look up one keyword on sentences in a guide, and rebuild **one sentence of yours** with it.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "What hangs on *when*, *which* or *that*?",
+        "What does your guide say, and what did you change?"
+      ],
+      "answer": "One example: “Spine: *The Senate kept the law.* The build: three parts with *although* come first, so it sounds as if the law had no chance. I looked up *emphasis* in our style guide. Mine was: *We lost in the end because of the rain.* Now: *Because of the rain, in the end, we lost.*”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Two sets of tasks: one on words, and one on marks and sentences. Some have a press, and you build the line yourself."
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "arts-and-echoes-check",
-  "minutes": 22,
+  "minutes": 29,
   "title": "Two arts, old stories and your own reading",
-  "summary": "Eleven tasks on works in two arts, on old stories made new, and on texts that you read without help.",
+  "summary": "Fifteen tasks on works in two arts, on old stories made new, and on texts that you read without help.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -156,16 +156,12 @@
         },
         {
           "id": "d",
-          "text": "So the photo gives the size of the loss."
-        },
-        {
-          "id": "e",
-          "text": "The letter makes it a loss of somebody."
+          "text": "So the photo gives the size of the loss, and the letter makes it a loss of somebody."
         }
       ],
       "hints": [
         {
-          "text": "What both share, each one, and then what each gives.",
+          "text": "What both share, then the photo, then the letter, and what each gives.",
           "cost": 0.25
         }
       ],
@@ -281,6 +277,160 @@
       "difficulty": 2.9
     },
     {
+      "id": "a-harbor",
+      "type": "multi",
+      "skills": ["ela.literature.across-the-arts"],
+      "prompt": "In 1886, Charles Graham drew the evening on which New York celebrated the new statue. Three years before, Emma Lazarus had written: “Here at our sea-washed, sunset gates shall stand / A mighty woman with a torch, whose flame / Is the imprisoned lightning, and her name / Mother of Exiles.” Which **two** sentences compare drawing and poem rightly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drawing puts the feast in the light, and the woman is a small white figure far away."
+        },
+        {
+          "id": "b",
+          "text": "Both bring us so close to her that we can see her face.",
+          "feedback": "Look for her in the drawing."
+        },
+        {
+          "id": "c",
+          "text": "Those who have lost their country are named only in the poem."
+        },
+        {
+          "id": "d",
+          "text": "The poem, too, is mostly about the fireworks over the harbor.",
+          "feedback": "Which light does the poem speak of?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "How large is she in each? Who is there, and who is not?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Graham shows what a city did on one night. Lazarus says what the statue could mean for people who had not arrived yet.",
+      "difficulty": 2.9,
+      "image": {
+        "src": "media/harbor-1886.webp",
+        "alt": "Drawing of New York harbor at night, 1886. Fireworks fill the sky. The statue is small, far out among ships. In front: dark roofs and a tower."
+      },
+      "points": 2,
+      "sources": ["nps-colossus", "nps-gallery"]
+    },
+    {
+      "id": "a-harbor-light",
+      "type": "choice",
+      "skills": ["ela.literature.across-the-arts"],
+      "prompt": "Look at the drawing of 1886 once more. Lazarus calls the torch “imprisoned lightning.” How do the two treat **light**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In both, the torch is the only light.",
+          "feedback": "What is in the sky?"
+        },
+        {
+          "id": "b",
+          "text": "In the drawing, light is a show in the sky. In the poem, it is a force that she holds for others."
+        },
+        {
+          "id": "c",
+          "text": "In neither of them does light matter, since the one is black and white and the other has only words.",
+          "feedback": "What fills half of the picture?"
+        },
+        {
+          "id": "d",
+          "text": "In the drawing it is day, and in the poem it is night.",
+          "feedback": "Look at the sky over the roofs."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where does the light come from in each, and for whom is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same harbor and the same torch. One artist shows what one could see that night, and the other one what it stands for.",
+      "difficulty": 2.8,
+      "image": {
+        "src": "media/harbor-1886.webp",
+        "alt": "Drawing of New York harbor at night, 1886. Fireworks fill the sky. The statue is small, far out among ships. In front: dark roofs and a tower."
+      },
+      "sources": ["nps-colossus", "nps-gallery"]
+    },
+    {
+      "id": "w-themes",
+      "type": "choice",
+      "skills": ["ela.literature.whole-work-alone"],
+      "prompt": "Read without help: “My mother kept the shop open on the day they buried her brother. ‘People need bread,’ she said, and she gave each customer the right change, to the cent. In the evening she counted the money twice, and then she counted it again, and then she sat there, with the lamp off, and went on counting.” (Written for this course.) Claim: “Here, *duty* first hides *grief*, and then becomes it.” Which words carry the claim best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“People need bread”",
+          "feedback": "This shows the duty. Where is the grief?"
+        },
+        {
+          "id": "b",
+          "text": "“My mother kept the shop open on the day they buried her brother”",
+          "feedback": "It gives both facts. Where does the one turn into the other?"
+        },
+        {
+          "id": "c",
+          "text": "“with the lamp off, and went on counting”"
+        },
+        {
+          "id": "d",
+          "text": "“she gave each customer the right change, to the cent”",
+          "feedback": "She does her duty. What has changed by the evening?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "The claim has two ideas, and one turns into the other. At which point?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the dark, nobody can count money. What looks like work has become mourning.",
+      "difficulty": 3.1
+    },
+    {
+      "id": "w-open",
+      "type": "choice",
+      "skills": ["ela.literature.whole-work-alone"],
+      "prompt": "In the same text, what does the writer **leave open**, and what is the proof for it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether she had a brother: “the day they buried her brother.”",
+          "feedback": "This is said."
+        },
+        {
+          "id": "b",
+          "text": "What she feels: nobody says it, and we only see her “went on counting.”"
+        },
+        {
+          "id": "c",
+          "text": "Whether the shop was open: “kept the shop open.”",
+          "feedback": "This is said, too."
+        },
+        {
+          "id": "d",
+          "text": "Whether the narrator is her child: “My mother.”",
+          "feedback": "Two words settle it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does everyone who reads it wonder about, and what does the text never say?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The narrator only watches, and does not explain. So the reader has to do it. An analysis names such a gap, and shows its edges with exact words.",
+      "difficulty": 3.0
+    },
+    {
       "id": "o-build",
       "type": "task",
       "skills": ["ela.literature.old-story-made-new"],
@@ -316,7 +466,7 @@
         },
         {
           "id": "o-build-k2",
-          "name": "Card: Straw, bricks, wolf and pig are all still there.",
+          "name": "Card: A pig, bricks, a straw house and a wolf all turn up again.",
           "equipment": "card"
         },
         {
