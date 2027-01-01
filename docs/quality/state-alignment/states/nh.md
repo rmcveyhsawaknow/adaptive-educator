@@ -6,28 +6,28 @@ Department of education: [New Hampshire Department of Education](https://www.edu
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today                                | With all courses                     |
-| -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2                | 59 + 9 of 77, and 9 with a helper    | 59 + 9 of 77, and 9 with a helper    |
-| Math           | 3-5                | 114 + 0 of 114                       | 114 + 0 of 114                       |
-| Math           | 6-8                | 111 + 5 of 126                       | 111 + 5 of 126                       |
-| Math           | 9-12               | 172 + 17 of 192, and 3 with a helper | 172 + 17 of 192, and 3 with a helper |
-| English        | K-2                | 94 + 1 of 224, and 36 with a helper  | 94 + 1 of 224, and 36 with a helper  |
-| English        | 3-5                | 63 + 8 of 262, and 28 with a helper  | 63 + 8 of 262, and 28 with a helper  |
-| English        | 6-8                | 25 + 12 of 273, and 20 with a helper | 25 + 12 of 273, and 20 with a helper |
-| English        | 9-12               | 70 + 16 of 228, and 48 with a helper | 70 + 16 of 228, and 48 with a helper |
-| English        | More than one band | 0 + 0 of 1                           | 0 + 0 of 1                           |
-| Science        | K-2                | 23 + 2 of 33, and 7 with a helper    | 23 + 2 of 33, and 7 with a helper    |
-| Science        | 3-5                | 40 + 3 of 45, and 1 with a helper    | 40 + 3 of 45, and 1 with a helper    |
-| Science        | 6-8                | 59 + 0 of 59                         | 59 + 0 of 59                         |
-| Science        | 9-12               | 46 + 14 of 71, and 8 with a helper   | 46 + 14 of 71, and 8 with a helper   |
-| Social studies | K-2                | 3 + 17 of 39                         | 3 + 17 of 39                         |
-| Social studies | 3-5                | 6 + 24 of 66, and 1 with a helper    | 6 + 24 of 66, and 1 with a helper    |
-| Social studies | 6-8                | 3 + 12 of 54                         | 3 + 12 of 54                         |
-| Social studies | 9-12               | 4 + 54 of 106                        | 4 + 54 of 106                        |
-| Social studies | More than one band | 9 + 20 of 63                         | 9 + 20 of 63                         |
+| Subject        | Grades             | Today                                  | With all courses                       |
+| -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2                | 59 + 9 of 77, and 9 with a helper      | 59 + 9 of 77, and 9 with a helper      |
+| Math           | 3-5                | 114 + 0 of 114                         | 114 + 0 of 114                         |
+| Math           | 6-8                | 126 + 0 of 126                         | 126 + 0 of 126                         |
+| Math           | 9-12               | 172 + 17 of 192, and 3 with a helper   | 172 + 17 of 192, and 3 with a helper   |
+| English        | K-2                | 100 + 5 of 224, and 39 with a helper   | 100 + 5 of 224, and 39 with a helper   |
+| English        | 3-5                | 154 + 5 of 262, and 103 with a helper  | 154 + 5 of 262, and 103 with a helper  |
+| English        | 6-8                | 160 + 11 of 273, and 102 with a helper | 160 + 11 of 273, and 102 with a helper |
+| English        | 9-12               | 70 + 16 of 228, and 48 with a helper   | 70 + 16 of 228, and 48 with a helper   |
+| English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
+| Science        | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
+| Science        | 3-5                | 44 + 0 of 45, and 1 with a helper      | 44 + 0 of 45, and 1 with a helper      |
+| Science        | 6-8                | 59 + 0 of 59                           | 59 + 0 of 59                           |
+| Science        | 9-12               | 59 + 3 of 71, and 9 with a helper      | 59 + 3 of 71, and 9 with a helper      |
+| Social studies | K-2                | 3 + 17 of 39                           | 3 + 17 of 39                           |
+| Social studies | 3-5                | 6 + 25 of 66, and 1 with a helper      | 6 + 25 of 66, and 1 with a helper      |
+| Social studies | 6-8                | 3 + 12 of 54                           | 3 + 12 of 54                           |
+| Social studies | 9-12               | 4 + 55 of 106                          | 4 + 55 of 106                          |
+| Social studies | More than one band | 9 + 21 of 63                           | 9 + 21 of 63                           |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of New Hampshire itself.
 

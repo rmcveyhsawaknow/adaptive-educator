@@ -1,0 +1,382 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "water-at-work-check",
+  "minutes": 24,
+  "title": "Water at work",
+  "summary": "Ten tasks: say what water does and why, and plan, judge and improve a test.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "ww-ice",
+      "type": "choice",
+      "skills": ["science.ecology.watersheds"],
+      "prompt": "Why does ice break rock apart, and frozen oil would not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ice is harder than any rock, so it grinds the crack wider each time it freezes.",
+          "feedback": "It is much softer than most rocks."
+        },
+        {
+          "id": "b",
+          "text": "Water takes up more room when it freezes, and most liquids take up less."
+        },
+        {
+          "id": "c",
+          "text": "Ice is colder than frozen oil.",
+          "feedback": "Both could be equally cold."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to the volume?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Water grows by about 9% and pushes the sides of the crack apart.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "ww-volume",
+      "type": "numeric",
+      "skills": ["science.ecology.watersheds"],
+      "prompt": "A hole drilled into a rock holds 300 milliliters of water. It freezes and grows by 9%. How many milliliters of ice are there?",
+      "answer": 327,
+      "mistakes": [
+        {
+          "answer": 27,
+          "feedback": "Add this to the 300."
+        }
+      ],
+      "hints": [
+        {
+          "text": "300 × 1.09",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "327 milliliters.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "ww-match",
+      "type": "match",
+      "skills": ["science.ecology.watersheds"],
+      "prompt": "Match each place with the property of water that shaped it.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a cave in limestone",
+          "right": "dissolves minerals"
+        },
+        {
+          "id": "b",
+          "left": "split blocks on a cold summit",
+          "right": "grows when it freezes"
+        },
+        {
+          "id": "c",
+          "left": "mild winters by the sea",
+          "right": "stores much heat"
+        },
+        {
+          "id": "d",
+          "left": "a fan of sand below a valley",
+          "right": "drops its load when it slows"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What did the water do there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One liquid, four ways to work.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "ww-heat",
+      "type": "numeric",
+      "skills": ["science.ecology.watersheds"],
+      "prompt": "It takes 4.2 kilojoules to warm 1 kilogram of water by 1 °C. How many kilojoules does it take to warm 50 kilograms by 3 °C?",
+      "answer": 630,
+      "mistakes": [
+        {
+          "answer": 210,
+          "feedback": "That is for 1 °C."
+        },
+        {
+          "answer": 12.6,
+          "feedback": "That is for 1 kilogram."
+        }
+      ],
+      "hints": [
+        {
+          "text": "4.2 × 50 × 3",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4.2 × 150 = 630.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "ww-vary",
+      "type": "choice",
+      "skills": ["science.ecology.watersheds"],
+      "prompt": "Question: “Does acid water dissolve limestone faster than pure water?” Which plan is fair?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a large piece in acid water, and small crumbs in pure water, both for a week",
+          "feedback": "Crumbs have much more surface."
+        },
+        {
+          "id": "b",
+          "text": "a piece in acid water for a week, and the same piece in pure water for a day",
+          "feedback": "The times differ."
+        },
+        {
+          "id": "c",
+          "text": "five equal pieces in acid water and five in pure water, all for a week at the same temperature"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Count what differs in each plan.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the water differs, and there are repeats.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "ww-improve",
+      "type": "multi",
+      "skills": ["science.ecology.watersheds"],
+      "prompt": "A team pours one cup of water over sand once at each of two slopes, and *guesses* how much sand has moved. What would make the plan better? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Weigh the sand that has moved."
+        },
+        {
+          "id": "b",
+          "text": "Test each slope several times."
+        },
+        {
+          "id": "c",
+          "text": "Add more slopes."
+        },
+        {
+          "id": "d",
+          "text": "Use more water on the steeper slope.",
+          "feedback": "Then two things change at once."
+        }
+      ],
+      "answers": ["a", "b", "c"],
+      "hints": [
+        {
+          "text": "Number, repeats, settings. And what must not change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A number, repeats and more settings help. Changing the water as well would spoil the test.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "ww-judge",
+      "type": "choice",
+      "skills": ["science.ecology.watersheds"],
+      "prompt": "Loss of weight in grams after 20 frosts. Stone P: 12, 14, 13, 13. Stone Q: 4, 21, 2, 25. Both have a mean of 13. What can you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both stones behave in the same way, as a mean of 13 grams is a mean of 13 grams for either.",
+          "feedback": "Look at the single numbers."
+        },
+        {
+          "id": "b",
+          "text": "Stone Q is weaker, as it has the highest number.",
+          "feedback": "It also has the lowest."
+        },
+        {
+          "id": "c",
+          "text": "You can tell well what P does. For Q, you need more tests, and a reason for the spread."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How far do the numbers lie apart?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "P is always close to 13. In Q, some pieces may have had a crack already.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "ww-mean",
+      "type": "numeric",
+      "skills": ["science.ecology.watersheds"],
+      "prompt": "Three runs at the same flow carry away 118, 126 and 122 grams. What is the mean?",
+      "answer": 122,
+      "mistakes": [
+        {
+          "answer": 366,
+          "feedback": "Divide by 3."
+        }
+      ],
+      "hints": [
+        {
+          "text": "366 ÷ 3",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "122 grams.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "ww-chain",
+      "type": "order",
+      "skills": ["science.ecology.watersheds"],
+      "prompt": "How does water turn a cliff into a sandbank? Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Rain runs into cracks in the cliff."
+        },
+        {
+          "id": "b",
+          "text": "It freezes, grows and breaks pieces off."
+        },
+        {
+          "id": "c",
+          "text": "A fast stream carries the pieces away and grinds them down."
+        },
+        {
+          "id": "d",
+          "text": "The stream slows down on flat land and drops the sand."
+        }
+      ],
+      "explanation": "Breaking, carrying, dropping: each step uses another property of water.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "ww-draw",
+      "type": "task",
+      "skills": ["science.ecology.watersheds"],
+      "prompt": "Draw the result of an investigation.",
+      "explanation": "60, 120 and 180 grams: each 2 degrees more bring 60 grams more.",
+      "difficulty": 2.8,
+      "points": 2,
+      "goal": "A stream table ran for 5 minutes at three slopes. At 2 degrees, the runs gave 50, 70 and 60 grams of sand. At 4 degrees, they gave 110, 130 and 120. At 6 degrees, they gave 190, 170 and 180. Put A, B and C at the **mean** for 2, 4 and 6 degrees. The slope goes across, and the sand goes up in tens of grams.",
+      "materials": [
+        {
+          "id": "ww-graph",
+          "name": "Graph of the result",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 8,
+            "y-from": 0,
+            "y-to": 24,
+            "y-step": 2,
+            "points": 3,
+            "start-x1": 0,
+            "start-y1": 22,
+            "start-x2": 1,
+            "start-y2": 22,
+            "start-x3": 3,
+            "start-y3": 22
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "ww-stage",
+          "title": "Draw it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "ww-x1",
+              "instruction": "Set point A across.",
+              "action": "set",
+              "target": "ww-graph",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 2
+              },
+              "feedback": "The slope goes across."
+            },
+            {
+              "id": "ww-y1",
+              "instruction": "Set point A up.",
+              "action": "set",
+              "target": "ww-graph",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 6
+              },
+              "feedback": "Take the mean of the three runs, and divide it by 10."
+            },
+            {
+              "id": "ww-x2",
+              "instruction": "Set point B across.",
+              "action": "set",
+              "target": "ww-graph",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 4
+              },
+              "feedback": "The slope goes across."
+            },
+            {
+              "id": "ww-y2",
+              "instruction": "Set point B up.",
+              "action": "set",
+              "target": "ww-graph",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 12
+              },
+              "feedback": "Take the mean of the three runs, and divide it by 10."
+            },
+            {
+              "id": "ww-x3",
+              "instruction": "Set point C across.",
+              "action": "set",
+              "target": "ww-graph",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 6
+              },
+              "feedback": "The slope goes across."
+            },
+            {
+              "id": "ww-y3",
+              "instruction": "Set point C up.",
+              "action": "set",
+              "target": "ww-graph",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 18
+              },
+              "feedback": "Take the mean of the three runs, and divide it by 10."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

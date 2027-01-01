@@ -6,31 +6,31 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today                                | With all courses                     |
-| -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2                | 51 + 9 of 78, and 17 with a helper   | 51 + 9 of 78, and 17 with a helper   |
-| Math           | 3-5                | 88 + 0 of 88                         | 88 + 0 of 88                         |
-| Math           | 6-8                | 107 + 24 of 132                      | 107 + 24 of 132                      |
-| Math           | 9-12               | 56 + 4 of 60                         | 56 + 4 of 60                         |
-| English        | K-2                | 94 + 1 of 224, and 36 with a helper  | 94 + 1 of 224, and 36 with a helper  |
-| English        | 3-5                | 63 + 8 of 262, and 28 with a helper  | 63 + 8 of 262, and 28 with a helper  |
-| English        | 6-8                | 25 + 12 of 273, and 20 with a helper | 25 + 12 of 273, and 20 with a helper |
-| English        | 9-12               | 70 + 16 of 228, and 48 with a helper | 70 + 16 of 228, and 48 with a helper |
-| English        | More than one band | 0 + 0 of 1                           | 0 + 0 of 1                           |
-| Science        | K-2                | 7 + 1 of 13, and 4 with a helper     | 7 + 1 of 13, and 4 with a helper     |
-| Science        | 3-5                | 15 + 1 of 17, and 1 with a helper    | 15 + 1 of 17, and 1 with a helper    |
-| Science        | 6-8                | 26 + 2 of 28                         | 26 + 2 of 28                         |
-| Science        | 9-12               | 18 + 6 of 29, and 5 with a helper    | 18 + 6 of 29, and 5 with a helper    |
-| Social studies | K-2                | 0 + 8 of 20                          | 0 + 8 of 20                          |
-| Social studies | 3-5                | 2 + 18 of 29                         | 2 + 18 of 29                         |
-| Social studies | 6-8                | 2 + 19 of 35                         | 2 + 19 of 35                         |
-| Social studies | 9-12               | 2 + 19 of 41                         | 2 + 19 of 41                         |
-| Computing      | K-2                | 2 + 3 of 6                           | 4 + 1 of 6                           |
-| Computing      | 3-5                | 0 + 4 of 6                           | 3 + 2 of 6, and 1 with a helper      |
-| Computing      | 6-8                | 3 + 5 of 10                          | 5 + 5 of 10                          |
-| Computing      | 9-12               | 3 + 7 of 11                          | 3 + 7 of 11                          |
+| Subject        | Grades             | Today                                  | With all courses                       |
+| -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2                | 51 + 9 of 78, and 17 with a helper     | 51 + 9 of 78, and 17 with a helper     |
+| Math           | 3-5                | 88 + 0 of 88                           | 88 + 0 of 88                           |
+| Math           | 6-8                | 116 + 16 of 132                        | 116 + 16 of 132                        |
+| Math           | 9-12               | 56 + 4 of 60                           | 56 + 4 of 60                           |
+| English        | K-2                | 100 + 5 of 224, and 39 with a helper   | 100 + 5 of 224, and 39 with a helper   |
+| English        | 3-5                | 154 + 5 of 262, and 103 with a helper  | 154 + 5 of 262, and 103 with a helper  |
+| English        | 6-8                | 160 + 11 of 273, and 102 with a helper | 160 + 11 of 273, and 102 with a helper |
+| English        | 9-12               | 70 + 16 of 228, and 48 with a helper   | 70 + 16 of 228, and 48 with a helper   |
+| English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
+| Science        | K-2                | 7 + 1 of 13, and 4 with a helper       | 7 + 1 of 13, and 4 with a helper       |
+| Science        | 3-5                | 16 + 0 of 17, and 1 with a helper      | 16 + 0 of 17, and 1 with a helper      |
+| Science        | 6-8                | 26 + 2 of 28                           | 26 + 2 of 28                           |
+| Science        | 9-12               | 21 + 4 of 29, and 4 with a helper      | 21 + 4 of 29, and 4 with a helper      |
+| Social studies | K-2                | 0 + 8 of 20                            | 0 + 8 of 20                            |
+| Social studies | 3-5                | 2 + 18 of 29                           | 2 + 18 of 29                           |
+| Social studies | 6-8                | 3 + 18 of 35, and 1 with a helper      | 3 + 18 of 35, and 1 with a helper      |
+| Social studies | 9-12               | 2 + 19 of 41                           | 2 + 19 of 41                           |
+| Computing      | K-2                | 2 + 3 of 6                             | 4 + 1 of 6                             |
+| Computing      | 3-5                | 0 + 4 of 6                             | 3 + 2 of 6, and 1 with a helper        |
+| Computing      | 6-8                | 3 + 5 of 10                            | 5 + 5 of 10                            |
+| Computing      | 9-12               | 3 + 7 of 11                            | 3 + 7 of 11                            |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Wyoming. What they found stands in the result of each course.
 

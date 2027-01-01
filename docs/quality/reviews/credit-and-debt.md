@@ -1,7 +1,7 @@
 # Review of Credit and debt
 
 - Verdict: passed
-- Fingerprint: 32775d3c07f9a943
+- Fingerprint: 0fe23c35ba3aae20
 - Reviewed: 2027-01-01
 - Reviewer: [Money skills review](https://claude.ai/code/session_012bX6k6hFErTq93MFn3LmED). Not the author
 - Owner sign-off: not needed. A money course without tools, body models or safety steps
@@ -37,3 +37,4 @@
 
 - 2026-12-31, [#1755](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1755): corrections and new parts after the state evaluation ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)). The rights of an owner whose car is taken, the credit freeze, a fee in advance for debt relief and the four laws were added, and the order questions now have one right order. The first test became two, and a test about rights is new. Every change was read, every key and number was worked out again, every new source was opened, and every lab piece was tried on every wrong place. The points found in this recheck are in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1671#issuecomment-8268325524), and all are corrected. After that, the lessons and tests were played again in flat view.
 - 2027-01-01, [#1790](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1790): corrections and new parts after the second state evaluation. The debt in the lab `a-loan-and-a-form` is now a loan on a laptop, and two practice questions are new. Every change was read, every new key and number was worked out, and every new source was opened. Nothing had to be corrected. No approved safety sentence changed.
+- 2027-01-01, [#1813](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1813): corrections after the third state evaluation ([list](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8272211273)). The question `try-free-way` and the text on the free report now say that the yearly report comes only through the shared, official way (15 USC 1681j). Every change was read and compared with its source, and the whole course was played again in flat view. Nothing more had to be corrected. No approved safety sentence changed.

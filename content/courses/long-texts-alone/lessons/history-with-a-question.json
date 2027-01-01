@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "history-with-a-question",
+  "title": "History with a question",
+  "summary": "Read two texts on history, and follow the question that holds them together.",
+  "skills": ["ela.informational.longer-facts-alone"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-however",
+        "type": "choice",
+        "skills": ["ela.informational.longer-facts-alone"],
+        "prompt": "You meet the word *however* in a long text. What do you expect?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the same thing once more, in other words",
+            "feedback": "This would be *in other words*."
+          },
+          {
+            "id": "b",
+            "text": "the end of the text",
+            "feedback": "It can stand anywhere."
+          },
+          {
+            "id": "c",
+            "text": "something that does not fit what came before"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of the small words that turn a sentence.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The thought is turning. So slow down a little.",
+        "difficulty": -1.0
+      }
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "Look for the question",
+      "body": "A good text on history is more than a row of years. It follows a **question**: How could this happen? Who decided it? How do we know? Find the question early. Then ask of each part: How does it bring me closer to the answer?\n\nKeep an eye on the years, too. Writers sometimes jump back or ahead."
+    },
+    {
+      "id": "history-one",
+      "type": "text",
+      "title": "The day with two noons",
+      "body": "Before 1883, there was a surprising answer to the question “What time is it?” in the United States, because it depended on where you were standing. Every town set its clocks by the sun. When the sun reached its highest point in the sky, it was noon, but the sun does not reach that point everywhere at the same moment. It gets there earlier in the east and later in the west, and so it could be noon in one city when it was already several minutes past noon in the next one.\n\nFor hundreds of years, this had bothered nobody, since a traveler on a horse did not notice a difference of a few minutes. The railroads, however, changed everything. Trains were fast, and they needed an exact schedule, or passengers would miss their connections, and two trains might even meet on the same track. But whose noon should the schedule use? Many railroad companies simply carried their own time with them, and in the early 1880s there were about eighty different railroad times. Anyone who wanted to change trains needed patience, a reliable watch and a little luck.\n\nIn 1881, the railroad companies asked an expert named William F. Allen to work out a better plan. He divided the country into a few broad zones. Inside each zone, all clocks would show the same time, and from one zone to the next, the difference would be exactly one hour. In October 1883, the majority of the companies agreed to his plan. It was their own decision, and no law had required it.\n\nThe new time began on November 18, 1883. In several cities, the clocks struck noon twice on that day, once by the old time and once by the new, and so people called it “the Day of Two Noons.”\n\nMost Americans found the new system convenient, but not everyone was pleased. A newspaper in Indianapolis complained that people would now have to marry by railroad time and die by railroad time. Behind the joke there was a serious question: Who has the right to decide what time it is, the sun, the people of a town, or a company that runs trains?\n\nIt took the government until 1918 to give an answer. In that year, Congress passed a law that made the time zones official, and it put a government office in charge of their borders. By then, most Americans had already been living by railroad time for almost thirty-five years.",
+      "sources": ["loc-noons"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which question holds this text together, and what are the two answers?",
+      "work": [
+        "It begins with “What time is it?” But this is only the door into the text.",
+        "Later: “Who has the right to decide what time it is?”",
+        "First answer, 1883: the railroad companies. Second answer, 1918: the government made it a law."
+      ],
+      "answer": "The text asks who may decide about the time. First the companies did it by themselves, and the law came much later."
+    },
+    {
+      "id": "try-noons",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "noons-cause",
+        "type": "choice",
+        "skills": ["ela.informational.longer-facts-alone"],
+        "prompt": "Why did the old way of telling time become a problem only when there were **trains**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Before the trains, nobody had a clock.",
+            "feedback": "“Every town set its clocks by the sun.”"
+          },
+          {
+            "id": "b",
+            "text": "The trains made the clocks run more slowly.",
+            "feedback": "Does the text say this?"
+          },
+          {
+            "id": "c",
+            "text": "Trains were fast and needed one exact schedule for many towns."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did a traveler on a horse not notice?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "On a horse, a few minutes did not matter. On one track, they can.",
+        "difficulty": -0.3
+      },
+      "others": [
+        {
+          "id": "noons-sun",
+          "type": "choice",
+          "skills": ["ela.informational.longer-facts-alone"],
+          "prompt": "Why was it not noon at the same time in all towns?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The sun is highest earlier in the east than in the west."
+            },
+            {
+              "id": "b",
+              "text": "Some towns had no clocks.",
+              "feedback": "The text says that each town set its clocks."
+            },
+            {
+              "id": "c",
+              "text": "The railroads wanted it like this.",
+              "feedback": "They had trouble with it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at the end of the first part.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each town set its clocks by its own sun.",
+          "difficulty": -1.0
+        },
+        {
+          "id": "noons-joke",
+          "type": "choice",
+          "skills": ["ela.informational.longer-facts-alone"],
+          "prompt": "What did the newspaper in Indianapolis want to say with its joke?",
+          "options": [
+            {
+              "id": "a",
+              "text": "that companies should not rule over people’s lives"
+            },
+            {
+              "id": "b",
+              "text": "that more people should marry on a train",
+              "feedback": "It is a joke. What is the serious thought behind it?"
+            },
+            {
+              "id": "c",
+              "text": "that the trains were always late",
+              "feedback": "Does it speak of late trains?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Read the sentence that comes right after the joke.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "To marry and to die “by railroad time” sounds as if the railroad decided everything.",
+          "difficulty": 0.1
+        }
+      ]
+    },
+    {
+      "id": "alone",
+      "type": "text",
+      "title": "Now on your own",
+      "body": "The next text is about a voice. Read it to the end without help."
+    },
+    {
+      "id": "history-two",
+      "type": "text",
+      "title": "The song that waited 148 years",
+      "body": "Ask people who made the first recording of a human voice, and many of them will name Thomas Edison, who built his famous talking machine in 1877. But about twenty years earlier, a man in Paris had already caught voices on paper. His name was Édouard-Léon Scott de Martinville, and his work was printing books, not building machines.\n\nIn 1853, he was preparing a book about the human body, and he studied how the ear works. Sound travels through the air and makes a thin skin inside the ear tremble. This gave Scott an idea. If a skin in the ear could tremble, then a skin in a machine could do the same, and perhaps it could write down what it felt.\n\nHe built such a machine. A person spoke or sang into a kind of barrel, which was closed at its end by a thin skin, and on the skin sat a small, light pointer. Under the pointer, a cylinder turned, covered with paper that had been blackened with the soot of a lamp. Whenever the skin trembled, the pointer scratched a wavy white line into the black. Scott called his machine the phonautograph, and he used it to record singing, speeches and musical instruments.\n\nNow comes the strange part: Scott never heard any of his recordings, and he did not even try to, because he had not made them for the ear. He wanted people to **look** at sound, as we look at handwriting, and he hoped that one day they would learn to read it. The idea that a line on paper could be turned back into a voice occurred neither to him nor to the scientists who used his machine.\n\nSo the sheets were put away in archives in Paris, and there they lay for about 150 years. Then a group of American researchers found them, and with modern technology they were able to turn the wavy lines back into sound. In 2008, they played one of the sheets, which Scott had made on April 9, 1860. Out of the crackling came a voice that was slowly singing a French folk song, “Au Clair de la Lune.”\n\nIt is certainly not a beautiful recording, but it is a voice from a time before the telephone and the light bulb, and it reached us because someone had carefully saved something without knowing what it was good for.",
+      "sources": ["loc-sound"]
+    },
+    {
+      "id": "try-sound",
+      "type": "check",
+      "title": "Why not?",
+      "item": {
+        "id": "sound-why",
+        "type": "choice",
+        "skills": ["ela.informational.longer-facts-alone"],
+        "prompt": "Why did Scott never listen to his own recordings?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They were too quiet, and he had lost his hearing.",
+            "feedback": "Does the text say so?"
+          },
+          {
+            "id": "b",
+            "text": "Somebody had taken them away from him.",
+            "feedback": "They were put away later. What did he want them for?"
+          },
+          {
+            "id": "c",
+            "text": "He wanted people to read sound with their eyes."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did he hope that people would learn to do with the lines?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The idea of playing them did not occur to him. For him, the lines were a kind of writing.",
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "try-sound-order",
+      "type": "check",
+      "title": "In order",
+      "item": {
+        "id": "sound-order",
+        "type": "order",
+        "skills": ["ela.informational.longer-facts-alone"],
+        "prompt": "Put these events in the order in which they **happened**.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Scott studies how the ear works."
+          },
+          {
+            "id": "b",
+            "text": "He records a French folk song."
+          },
+          {
+            "id": "c",
+            "text": "Edison builds his talking machine."
+          },
+          {
+            "id": "d",
+            "text": "Researchers play the sheet from 1860."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look for a year for each one. The text does not tell them in this order.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1853, 1860, 1877 and 2008. The text begins with Edison and then jumps back.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "try-sound-title",
+      "type": "check",
+      "title": "The last sentence",
+      "item": {
+        "id": "sound-last",
+        "type": "choice",
+        "skills": ["ela.informational.longer-facts-alone"],
+        "prompt": "“Someone had carefully saved something without knowing what it was good for.” What does the writer want to say with this last sentence?",
+        "options": [
+          {
+            "id": "a",
+            "text": "People should throw away old paper sooner.",
+            "feedback": "What would have happened to the song then?"
+          },
+          {
+            "id": "b",
+            "text": "It can be worth keeping things, even if nobody needs them yet."
+          },
+          {
+            "id": "c",
+            "text": "The archives had known about the song for a long time.",
+            "feedback": "“Without knowing” says the opposite."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would we be missing if the archives had thrown the sheets away?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nobody could play the sheets for about 150 years. If they had been thrown away, the voice would be lost.",
+        "difficulty": 0.0
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Both texts tell of someone who had a new idea. What did the people of their time think of it, as far as the texts tell us?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "On the new time: most found it convenient, but a newspaper complained.",
+        "On Scott’s machine: scientists used it. But nobody thought that the lines could become sound again."
+      ],
+      "answer": "“The new time was used at once, though some people were against it. Scott’s lines were used, too, but nobody saw everything that they could do.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A desert feeds a forest on the other side of an ocean. How can this be?"
+    }
+  ]
+}
