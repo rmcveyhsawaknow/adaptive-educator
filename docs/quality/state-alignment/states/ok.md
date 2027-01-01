@@ -6,7 +6,7 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 242 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 244 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -26,8 +26,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 3-5                | 2 + 29 of 69                          | 2 + 29 of 69                          |
 | Social studies   | 6-8                | 1 + 52 of 127                         | 1 + 52 of 127                         |
 | Social studies   | 9-12               | 3 + 119 of 265                        | 3 + 119 of 265                        |
-| Computing        | K-2                | 13 + 22 of 57                         | 17 + 22 of 57, and 1 with a helper    |
-| Computing        | 3-5                | 13 + 41 of 66                         | 21 + 38 of 66, and 5 with a helper    |
+| Computing        | K-2                | 13 + 22 of 57                         | 36 + 10 of 57, and 11 with a helper   |
+| Computing        | 3-5                | 13 + 41 of 66                         | 21 + 38 of 66, and 6 with a helper    |
 | Computing        | 6-8                | 16 + 36 of 66                         | 27 + 36 of 66                         |
 | Computing        | 9-12               | 6 + 37 of 54                          | 11 + 39 of 54, and 1 with a helper    |
 | Personal finance | More than one band | 19 + 17 of 39                         | 19 + 17 of 39                         |

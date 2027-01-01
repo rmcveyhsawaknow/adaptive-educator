@@ -6,7 +6,7 @@ Department of education: [Massachusetts Department of Elementary and Secondary E
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 242 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 244 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -26,8 +26,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5    | 29 + 82 of 234, and 66 with a helper   | 29 + 82 of 234, and 66 with a helper   |
 | Social studies | 6-8    | 18 + 64 of 176, and 11 with a helper   | 18 + 64 of 176, and 11 with a helper   |
 | Social studies | 9-12   | 35 + 183 of 398, and 26 with a helper  | 35 + 183 of 398, and 26 with a helper  |
-| Computing      | K-2    | 1 + 14 of 45                           | 1 + 15 of 45, and 3 with a helper      |
-| Computing      | 3-5    | 10 + 26 of 66, and 2 with a helper     | 21 + 22 of 66, and 5 with a helper     |
+| Computing      | K-2    | 1 + 14 of 45                           | 12 + 11 of 45, and 4 with a helper     |
+| Computing      | 3-5    | 10 + 26 of 66, and 2 with a helper     | 24 + 20 of 66, and 5 with a helper     |
 | Computing      | 6-8    | 4 + 36 of 71                           | 10 + 41 of 71, and 1 with a helper     |
 | Computing      | 9-12   | 3 + 31 of 65, and 2 with a helper      | 5 + 38 of 65, and 2 with a helper      |
 

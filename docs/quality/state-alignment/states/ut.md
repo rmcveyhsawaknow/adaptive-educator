@@ -6,7 +6,7 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 242 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 244 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -26,8 +26,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 3-5                | 3 + 54 of 77                         | 3 + 54 of 77                         |
 | Social studies   | 6-8                | 0 + 8 of 21                          | 0 + 8 of 21                          |
 | Social studies   | More than one band | 3 + 119 of 165                       | 3 + 119 of 165                       |
-| Computing        | K-2                | 6 + 10 of 28                         | 8 + 10 of 28, and 1 with a helper    |
-| Computing        | 3-5                | 13 + 24 of 40                        | 15 + 23 of 40                        |
+| Computing        | K-2                | 6 + 10 of 28                         | 16 + 5 of 28, and 5 with a helper    |
+| Computing        | 3-5                | 13 + 24 of 40                        | 16 + 22 of 40                        |
 | Computing        | 6-8                | 6 + 12 of 21                         | 8 + 13 of 21                         |
 | Computing        | 9-12               | 2 + 23 of 30                         | 4 + 23 of 30, and 1 with a helper    |
 | Personal finance | 9-12               | 0 + 13 of 15                         | 0 + 13 of 15                         |

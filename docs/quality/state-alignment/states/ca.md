@@ -6,7 +6,7 @@ Department of education: [California Department of Education](https://www.cde.ca
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 242 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 244 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -28,7 +28,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8                | 0 + 40 of 179                          | 0 + 40 of 179                          |
 | Social studies | 9-12               | 0 + 92 of 178                          | 0 + 92 of 178                          |
 | Social studies | More than one band | 0 + 5 of 5                             | 0 + 5 of 5                             |
-| Computing      | K-2                | 3 + 8 of 20                            | 6 + 6 of 20, and 1 with a helper       |
+| Computing      | K-2                | 3 + 8 of 20                            | 13 + 2 of 20, and 4 with a helper      |
 | Computing      | 3-5                | 9 + 13 of 23                           | 11 + 12 of 23                          |
 | Computing      | 6-8                | 9 + 11 of 24                           | 12 + 12 of 24                          |
 | Computing      | 9-12               | 6 + 37 of 60                           | 11 + 41 of 60, and 3 with a helper     |
