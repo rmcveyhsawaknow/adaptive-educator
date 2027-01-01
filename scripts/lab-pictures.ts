@@ -55,7 +55,7 @@ try {
         await page.goto(`${url}#course=${course}&lab=${id}`)
         await page.addStyleTag({
           content:
-            '.scene-box > :not(canvas) { visibility: hidden !important } .scene-box * { border-radius: 0 }',
+            '.scene-box :not(canvas, :has(canvas)) { visibility: hidden !important } .scene-box * { border-radius: 0 }',
         })
         await page.locator('.lab h2', { hasText: title }).waitFor({ timeout: 60_000 })
         await page.locator('[data-scene=ready]').waitFor({ timeout: 90_000 })

@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "argue-with-historians",
+  "minutes": 16,
+  "title": "Argue with historians",
+  "summary": "Seven questions: join interpretations, give each historian a job, and answer the strongest objection.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-voice",
+      "type": "choice",
+      "skills": ["social-studies.history.historical-argument"],
+      "prompt": "Question: “Why did the made-up kingdom of Var lose the war of 1620?” Historian Hale found that its army got no pay for a year. Historian Sato found that its harbor froze that winter. Which text is an *argument* that uses both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Hale found that the army got no pay. Sato found that the harbor froze. Both of them looked at letters from 1620, and both of their books are read to this day.”",
+          "feedback": "Two reports, but no answer to the question."
+        },
+        {
+          "id": "b",
+          "text": "“Var lost because it ran out of money. Hale shows that soldiers went home unpaid. Sato’s frozen harbor explains why: no ships, no customs, no pay.”"
+        },
+        {
+          "id": "c",
+          "text": "“Var lost because of bad luck. Wars are always decided by luck, as every reader of history knows, whatever Hale and Sato may have found.”",
+          "feedback": "Then the two have no job at all."
+        }
+      ],
+      "answer": "b",
+      "explanation": "One claim, and both historians serve it: Hale gives the direct cause, and Sato the cause behind it.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-objection",
+      "type": "choice",
+      "skills": ["social-studies.history.historical-argument"],
+      "prompt": "You claim that Var lost for lack of money. Which finding by another historian makes the strongest objection?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Var’s king was not liked by his neighbors.",
+          "feedback": "This does not touch the money."
+        },
+        {
+          "id": "b",
+          "text": "The army of the enemy wore better coats, which had been made by hand in the villages of the north.",
+          "feedback": "A small point, and it may even come from having more money."
+        },
+        {
+          "id": "c",
+          "text": "The enemy had not paid its soldiers for a year, either, and yet it won."
+        }
+      ],
+      "answer": "c",
+      "explanation": "If both sides lacked money, money alone can’t explain who won. You have to answer this.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-answer",
+      "type": "choice",
+      "skills": ["social-studies.history.historical-argument"],
+      "prompt": "Which answer to this objection is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Then lack of pay was not enough by itself. But the enemy fought at home and could eat, while Var’s hungry men stood far from their frozen harbor.”"
+        },
+        {
+          "id": "b",
+          "text": "“This finding must be a mistake, since it does not fit my claim, and all the other evidence that I have collected points in the same direction.”",
+          "feedback": "Evidence is not wrong because it does not fit."
+        },
+        {
+          "id": "c",
+          "text": "“In that case, I now claim the opposite: Var lost because it had too much money, and its soldiers had become lazy.”",
+          "feedback": "Nothing speaks for this."
+        }
+      ],
+      "answer": "a",
+      "explanation": "It takes the finding seriously, makes the claim more exact, and joins it with Sato’s harbor.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "t-jobs",
+      "type": "match",
+      "skills": ["social-studies.history.historical-argument"],
+      "prompt": "Match each sentence from an essay with the job that it does.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Hale’s pay lists show this",
+          "right": "support"
+        },
+        {
+          "id": "b",
+          "left": "Sato adds the frozen harbor",
+          "right": "add"
+        },
+        {
+          "id": "c",
+          "left": "Mori would answer: bad plans",
+          "right": "object"
+        },
+        {
+          "id": "d",
+          "left": "This is true of the north only",
+          "right": "limit"
+        }
+      ],
+      "explanation": "Support, add, object, limit: each historian works for the argument.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-join",
+      "type": "choice",
+      "skills": ["social-studies.history.historical-interpretations"],
+      "prompt": "One historian says that the plague of a made-up city ended because of the cold winter. Another one says that it ended because people had fled. Which sentence joins the two in a way that can be tested?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both causes were at work at that time, and each of them surely had some effect on how the plague ended.",
+          "feedback": "True, perhaps, but how would you test it?"
+        },
+        {
+          "id": "b",
+          "text": "The cold ended it only where few people were left close together, so crowded towns with the same cold should have gone on suffering."
+        },
+        {
+          "id": "c",
+          "text": "The first historian looked at weather and the second one at people, so neither can say anything about the other.",
+          "feedback": "They explain the same event."
+        }
+      ],
+      "answer": "b",
+      "explanation": "It says how the two causes work together, and it names what one should find in crowded towns.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-same-evidence",
+      "type": "choice",
+      "skills": ["social-studies.history.historical-interpretations"],
+      "prompt": "Two historians use the same letters of made-up settlers. One writes: “They were brave.” The other one writes: “They took land that was not theirs.” How can you use both in one argument?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You can’t, because one of the two must have read the letters wrongly, and a good argument needs only the one who is right.",
+          "feedback": "They ask different questions of the same letters."
+        },
+        {
+          "id": "b",
+          "text": "You take the older of the two books, since it was written closer to the time.",
+          "feedback": "Closer in time does not mean better."
+        },
+        {
+          "id": "c",
+          "text": "You ask what each one explains: the letters show what the settlers dared, and whom they left out when they wrote."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Different questions, one body of evidence. Your argument can use the first view and limit it with the second one.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-weigh-views",
+      "type": "choice",
+      "skills": ["social-studies.history.historical-interpretations"],
+      "prompt": "You write about why the made-up town of Low Mill closed its factory. View A explains why it closed in 1975. View B explains 1975, and also why two similar towns kept theirs. How do you use them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give both the same space, because a fair writer never prefers one view to another.",
+          "feedback": "Fair means to weigh them, not to give each the same number of lines."
+        },
+        {
+          "id": "b",
+          "text": "Use only view A, because it is simpler, and simple answers are easier for a reader.",
+          "feedback": "It leaves the two other towns unexplained."
+        },
+        {
+          "id": "c",
+          "text": "Build on view B, since it explains more, and say what A saw that B does not."
+        }
+      ],
+      "answer": "c",
+      "explanation": "You weigh interpretations by what they explain, and you still give the weaker one its due.",
+      "difficulty": 2.6
+    }
+  ],
+  "parts": [
+    {
+      "id": "argue",
+      "title": "Your own argument",
+      "domains": ["social-studies.history.historical-argument"],
+      "floor": 0.3
+    },
+    {
+      "id": "views",
+      "title": "Joining views",
+      "domains": ["social-studies.history.historical-interpretations"],
+      "floor": 0.3
+    }
+  ],
+  "place": {
+    "variant": "a-changing-world",
+    "bay": "workroom"
+  }
+}

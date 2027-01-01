@@ -1,7 +1,7 @@
 # Review of Write for a reader, then revise
 
 - Verdict: passed
-- Fingerprint: b8b3591b10d2c507
+- Fingerprint: 40cf554c1ebc7651
 - Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ In the lab, a clock that was changed at the end still passed, and one question w
 
 - 2026-12-30, the corrections of [#1360](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1360). The guide now gives figures for all dates. The changed lesson were played again in 3D and in flat view.
 - 2026-12-31, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. New: lessons and a test on order, links, facts and exact words, and a helper task. The changed lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. The review found that the helper tasks at the end gave far too little time for writing a whole text. They give the real time now. After this change, only the new texts were read. Can wait: in 12 of 24 new questions the right option is the longest one. Every change was read, and every answer and reply to a wrong answer was checked.
+- 2026-12-31, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. New: sound and film on a page, more kinds of phrases, the colon before a quotation, spelling, editing by a style guide, and five test questions. Each spelling and each kind of phrase was checked. The changed lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. Can wait: in the test question `line-guide`, the guide should say that dates keep their figures, because “April 4” has a number below 10. Every change was read, and every answer and reply to a wrong answer was checked.
