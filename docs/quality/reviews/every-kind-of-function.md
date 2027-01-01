@@ -1,7 +1,7 @@
 # Review of Every kind of function
 
 - Verdict: passed
-- Fingerprint: 20c14307c8163e94
+- Fingerprint: a92fab83907e167f
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 - 2027-01-01, [#1769](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1769), rechecked by the Quality team, not the author. After the state evaluation (#1556), the sentence on the cube root is corrected. New are the lessons "Two gaps" and "Let a tool draw", the lab `lines-and-corners` and the test `draw-and-read-check`. Every change was read, every new number, answer and reply to a wrong answer was worked out again, the new pictures were looked at, and every changed lesson, lab and test was played.
+- 2027-01-01, [#1556](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1556), rechecked by the Quality team, not the author. The function of `window-choice` is now x² − 40x + 450, whose graph really does not show between −10 and 10. The answer to `t-tool` has to be rounded right, and two replies no longer say that something has moved when it was never placed. Every change was read, each number was worked out again, and every changed lesson, lab and test was played.

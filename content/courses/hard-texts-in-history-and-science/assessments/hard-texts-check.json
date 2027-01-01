@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "hard-texts-check",
-  "minutes": 45,
+  "minutes": 58,
   "title": "Show what you can do",
-  "summary": "Twenty tasks on exact reading, key words, the plan of a text, explanations of the past, and procedures.",
+  "summary": "Twenty-five tasks on exact reading, key words, the plan of a text, explanations of the past, and procedures.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -312,6 +312,125 @@
       ],
       "explanation": "The change is measured. The share of each cause is open.",
       "difficulty": 2.9
+    },
+    {
+      "id": "t-which-question",
+      "type": "choice",
+      "skills": ["ela.informational.hard-science-texts"],
+      "prompt": "A made-up report: “Two dishes held 200 g of water each. Over one, a fan blew air. Both stood in the same room, at 21 °C. After six hours, 182 g were left in the still air, and 139 g under the fan. We did not change the speed of the fan.” The writers never print their question. Which one do they want to answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How warm does a room have to be before water begins to dry up?",
+          "feedback": "Did they change the temperature?"
+        },
+        {
+          "id": "b",
+          "text": "Does moving air make water dry up faster?"
+        },
+        {
+          "id": "c",
+          "text": "How much water does a dish hold?",
+          "feedback": "They chose this amount themselves."
+        },
+        {
+          "id": "d",
+          "text": "How fast does a fan have to be to dry a dish in six hours?",
+          "feedback": "Read the last sentence again."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Only one thing differs between the dishes: the moving air. So this is what they ask about.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "t-words",
+      "type": "multi",
+      "skills": ["ela.informational.hard-science-texts"],
+      "prompt": "From the booklet of the USGS: “The fact that the tectonic plates have moved in the past and are still moving today is beyond dispute, but the details of why and how they move will continue to challenge scientists far into the future.” Claim: **“Scientists still do not know exactly what moves the plates.”** Which words back up this claim? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "“have moved in the past”",
+          "feedback": "This is the settled part."
+        },
+        {
+          "id": "b",
+          "text": "“the details of why and how they move”"
+        },
+        {
+          "id": "c",
+          "text": "“is beyond dispute”",
+          "feedback": "This says the opposite, and about something else."
+        },
+        {
+          "id": "d",
+          "text": "“will continue to challenge scientists”"
+        }
+      ],
+      "answers": ["b", "d"],
+      "explanation": "Exact evidence is short, and from the right half of the sentence. The first half is about *that* they move.",
+      "difficulty": 2.7,
+      "sources": ["usgs-unanswered"]
+    },
+    {
+      "id": "t-gap",
+      "type": "choice",
+      "skills": ["ela.informational.hard-science-texts"],
+      "prompt": "“A new paint keeps roofs up to 9 degrees cooler. It was tested on twelve roofs in June.” (Made up.) You want to know whether it is worth the money in winter. What does the text do for you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It says that the paint is useless in winter.",
+          "feedback": "Does it speak of winter at all?"
+        },
+        {
+          "id": "b",
+          "text": "It clashes with itself, since June is not winter.",
+          "feedback": "Do two places say different things?"
+        },
+        {
+          "id": "c",
+          "text": "It leaves a gap: it tells only of June, and names no price."
+        },
+        {
+          "id": "d",
+          "text": "It proves that the paint saves money all year.",
+          "feedback": "What was measured, and when?"
+        }
+      ],
+      "answer": "c",
+      "explanation": "A gap is not a mistake. But you have to name it, and look for another source.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-central",
+      "type": "multi",
+      "skills": ["ela.informational.hard-science-texts"],
+      "prompt": "A made-up page: “Streetlights draw insects from up to 100 meters away. There, they circle until they are tired, and bats and spiders have an easy meal. In the dark fields around, flowers get fewer visits. In one valley, 37 species were counted under the lamps. Where towns put shields on the lamps, so that they light only the street, the fields got their visitors back.” You sum it up in two sentences. Which two facts have to be in?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Streetlights pull insects away from the flowers that need them."
+        },
+        {
+          "id": "b",
+          "text": "In one valley, 37 species were counted.",
+          "feedback": "An example. Does the page fall apart without it?"
+        },
+        {
+          "id": "c",
+          "text": "Lamps that shine only on the street mend much of the harm."
+        },
+        {
+          "id": "d",
+          "text": "Spiders eat insects.",
+          "feedback": "True, but is the page about spiders?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "explanation": "The harm and the cure carry the page. Numbers and eaters are details.",
+      "difficulty": 2.8
     },
     {
       "id": "t-signs",
@@ -976,7 +1095,7 @@
       "id": "t-share",
       "type": "numeric",
       "skills": ["ela.informational.best-explanation"],
-      "prompt": "Made up: A flood killed 30 of the 600 people of a village in 1850. Another one killed 30 of 12,000 people in 1950. What percent of the people died in **1850**?",
+      "prompt": "Made up: A flood killed 30 of the 600 people of a town in 1850. In 1950, the town had 12,000 people, and another flood killed 30 of them. What percent of the people died in **1850**?",
       "answer": 5,
       "mistakes": [
         {
@@ -1091,7 +1210,7 @@
       ],
       "hints": [
         {
-          "text": "The average of 8 and 4, out of 50",
+          "text": "How many sets were counted? The rule says what to do with both, and of how many seeds the percentage is.",
           "cost": 0.25
         }
       ],
@@ -1133,6 +1252,162 @@
       ],
       "explanation": "The text speaks of salt only. That water boils at a lower temperature high up is something you have to look for in another text.",
       "difficulty": 3.0
+    },
+    {
+      "id": "t-procedure",
+      "type": "task",
+      "skills": ["ela.informational.hard-procedures"],
+      "prompt": "Carry out a procedure with a condition.",
+      "explanation": "The third count, 60, is more than twice 18. So (18 + 24) ÷ 2 = 21 takes its place. Then come the means of three: 17, 21 and 25. Whoever skips the condition gets a mountain in the middle that was never there.",
+      "difficulty": 2.9,
+      "points": 2,
+      "goal": "A counter at a bridge wrote down the bikes of each hour, for five days: **12, 18, 60, 24, 30**. (Made up.) Read the whole method before you begin.\n\n> **Method 9: smoothing a row of counts.** **1** Compare each count with the one before. *If it is more than twice as large, the counter was most likely stuck. Put the mean of the two neighbors in its place, before you go on.* **2** The first and the last day stay as they are. **3** For each day in between, take the mean of three numbers: the day before, the day itself, the day after. *Use the numbers of step 1, and not those that you have already smoothed.* **4** Draw the five results.\n\nSet the five bars. Look closely at the graph when all of them are right.",
+      "materials": [
+        {
+          "id": "t-bars",
+          "name": "Bar graph “Smoothed counts”",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 5,
+            "most": 60,
+            "step": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-run",
+          "title": "Method 9",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-bar-1",
+              "instruction": "Set bar 1.",
+              "action": "set",
+              "target": "t-bars",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 12
+              },
+              "feedback": "The first day stays as it is."
+            },
+            {
+              "id": "t-bar-2",
+              "instruction": "Set bar 2.",
+              "action": "set",
+              "target": "t-bars",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 17
+              },
+              "feedback": "(12 + 18 + 21) ÷ 3. The third day counts with its new number."
+            },
+            {
+              "id": "t-bar-3",
+              "instruction": "Set bar 3.",
+              "action": "set",
+              "target": "t-bars",
+              "check": {
+                "type": "equals",
+                "property": "bar-3",
+                "value": 21
+              },
+              "feedback": "(18 + 21 + 24) ÷ 3, with the new number of the third day."
+            },
+            {
+              "id": "t-bar-4",
+              "instruction": "Set bar 4.",
+              "action": "set",
+              "target": "t-bars",
+              "check": {
+                "type": "equals",
+                "property": "bar-4",
+                "value": 25
+              },
+              "feedback": "(21 + 24 + 30) ÷ 3, with the new number of the third day."
+            },
+            {
+              "id": "t-bar-5",
+              "instruction": "Set bar 5.",
+              "action": "set",
+              "target": "t-bars",
+              "check": {
+                "type": "equals",
+                "property": "bar-5",
+                "value": 30
+              },
+              "feedback": "The last day stays as it is."
+            },
+            {
+              "id": "t-look",
+              "instruction": "Look closely at the graph.",
+              "action": "inspect",
+              "target": "t-bars",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Look when all five bars are right.",
+              "given": [
+                {
+                  "target": "t-bars",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-1",
+                    "min": 12,
+                    "max": 12
+                  },
+                  "feedback": "The first day stays as it is."
+                },
+                {
+                  "target": "t-bars",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-2",
+                    "min": 17,
+                    "max": 17
+                  },
+                  "feedback": "(12 + 18 + 21) ÷ 3. The third day counts with its new number."
+                },
+                {
+                  "target": "t-bars",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-3",
+                    "min": 21,
+                    "max": 21
+                  },
+                  "feedback": "(18 + 21 + 24) ÷ 3, with the new number of the third day."
+                },
+                {
+                  "target": "t-bars",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-4",
+                    "min": 25,
+                    "max": 25
+                  },
+                  "feedback": "(21 + 24 + 30) ÷ 3, with the new number of the third day."
+                },
+                {
+                  "target": "t-bars",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-5",
+                    "min": 30,
+                    "max": 30
+                  },
+                  "feedback": "The last day stays as it is."
+                }
+              ],
+              "until": ["t-bars"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

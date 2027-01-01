@@ -1,0 +1,274 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "long-long-short",
+  "title": "Long, long, short",
+  "summary": "Shape the length and the build of your sentences for an effect, and read others with an eye for it.",
+  "skills": ["ela.language.look-up-and-decide"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-hyphen",
+        "type": "choice",
+        "skills": ["ela.language.look-up-and-decide"],
+        "prompt": "Which one is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a freshly-painted wall",
+            "feedback": "Look at *-ly*."
+          },
+          {
+            "id": "b",
+            "text": "a well-known song"
+          },
+          {
+            "id": "c",
+            "text": "a song that is a well known-one",
+            "feedback": "Which two words belong together?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Two words work together before the noun. But not after *-ly*.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*Well* and *known* together describe the song.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Listen",
+      "body": "“The rain had begun before dawn and it ran down the road and filled the yard. We carried the chairs up the stairs, and then the books, and then the dog. By noon the kitchen was a lake with a table in it. We left.” Which sentence do you hear?"
+    },
+    {
+      "id": "lengths",
+      "type": "image",
+      "title": "Length is a tool",
+      "image": {
+        "src": "media/lengths.svg",
+        "alt": "Four bars for four sentences. Three are long, 16, 15 and 12 words. The last one is very short: 2 words."
+      },
+      "body": "After three long sentences, a short one hits hard. **Long** sentences can carry a reader along, pile things up, or show how things hang together. **Short** ones stop, hit and make sure. If all are of the same length, no one stands out: the text sounds like a list."
+    },
+    {
+      "id": "more-tools",
+      "type": "text",
+      "title": "Three more tools",
+      "body": "**Put the weight at the end.** “In the box lay, under old newspapers, a violin.” The reader waits for it. **Say it again, on purpose.** “No letter, no call, no sign.” **Break a rule, on purpose.** “We waited. And waited.” The second is no full sentence, and a reader of a story enjoys it. In a report for a court, it would look like a mistake."
+    },
+    {
+      "id": "place",
+      "type": "text",
+      "title": "It depends on the place",
+      "body": "Language does a different job in each place. A **manual** wants short sentences, one step in each. A **law** wants long ones, as no case may slip through. A **speech** wants things said three times, for ears can’t turn back a page. So ask what the text is *for*, and use this when you read, too: a sudden short sentence tells you where the writer wants you to stop."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Make it count",
+      "problem": "“The team had lost nine games. The team had a new coach. The team had no money. The team won the cup.” Each sentence is right. Make the last one count.",
+      "work": [
+        "Four sentences of the same build: nothing stands out.",
+        "Put the three reasons against it into one long sentence.",
+        "Leave the surprise alone, short, and at the end."
+      ],
+      "answer": "“After nine lost games, with a new coach who had never led a team, and with no money even for shirts, nobody gave them a chance. They won the cup.”"
+    },
+    {
+      "id": "try-effect",
+      "type": "check",
+      "title": "What is it for?",
+      "item": {
+        "id": "length-effect",
+        "type": "choice",
+        "skills": ["ela.language.look-up-and-decide"],
+        "prompt": "“She checked the gas, the oil, the lights, the brakes and the tires, filled in the form, signed it, and gave him the keys. He crashed.” What does the last sentence do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It shows that the writer had no more time.",
+            "feedback": "Two words can take long to find."
+          },
+          {
+            "id": "b",
+            "text": "It shows by its length how fast all the care came to nothing."
+          },
+          {
+            "id": "c",
+            "text": "It sums up what was checked.",
+            "feedback": "Is the crash on the list?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare its length with the one before.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "So much care, and then two words. The form of the sentence tells the same story as its meaning.",
+        "difficulty": 2.5
+      },
+      "others": [
+        {
+          "id": "length-easy",
+          "type": "choice",
+          "skills": ["ela.language.look-up-and-decide"],
+          "prompt": "Which version fits a **manual** best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Turn off the power. Open the lid. Take out the filter."
+            },
+            {
+              "id": "b",
+              "text": "When the power, which you should of course have turned off, is off, the lid may be opened, and then the filter.",
+              "feedback": "Try to follow this with wet hands."
+            },
+            {
+              "id": "c",
+              "text": "Power. Lid. Filter. And then?",
+              "feedback": "What should the reader do with them?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "One step, one sentence.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Somebody has a tool in one hand. Short sentences that give one step each help them.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "length-hard",
+          "type": "choice",
+          "skills": ["ela.language.look-up-and-decide"],
+          "prompt": "“Nobody came. Nobody called. Nobody wrote.” A friend wants to join them: “Nobody came, called or wrote.” What gets lost?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a fact",
+              "feedback": "Count the facts in both."
+            },
+            {
+              "id": "b",
+              "text": "nothing at all",
+              "feedback": "Read both aloud."
+            },
+            {
+              "id": "c",
+              "text": "the three stops, in which we feel how she waits"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens at each period?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The facts are the same. But each full stop is a moment of silence, and the word *nobody* falls three times.",
+          "difficulty": 3.0
+        }
+      ]
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Put it together",
+      "item": {
+        "id": "build-end",
+        "type": "order",
+        "skills": ["ela.language.look-up-and-decide"],
+        "prompt": "Build one sentence that keeps its surprise for the **end**. Put the parts in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "At the back of the drawer,"
+          },
+          {
+            "id": "b",
+            "text": "under three old maps"
+          },
+          {
+            "id": "c",
+            "text": "and a broken watch,"
+          },
+          {
+            "id": "d",
+            "text": "lay the ring."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The reader should wait for it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Place first, then what covers it, and last the thing itself. The verb comes before *the ring*, so that the ring stands in the last place.",
+        "difficulty": 2.7
+      }
+    },
+    {
+      "id": "try-rewrite",
+      "type": "check",
+      "title": "Which version?",
+      "item": {
+        "id": "rewrite-alarm",
+        "type": "choice",
+        "skills": ["ela.language.look-up-and-decide"],
+        "prompt": "You write a story. The moment when the alarm goes off should **startle** the reader. What comes after “The guard yawned, stretched his legs, poured the last of the cold coffee into his cup and leaned back in the old chair”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "At that moment, it was the case that the alarm, which was new, began to make a noise.",
+            "feedback": "Are you startled?"
+          },
+          {
+            "id": "b",
+            "text": "Then, after a while, he heard something that could have been the alarm.",
+            "feedback": "Slow again."
+          },
+          {
+            "id": "c",
+            "text": "The alarm."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "The long sentence has rocked us to sleep.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two words, and not even a full sentence. In a story, that is allowed, and here it works.",
+        "difficulty": 2.7
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Write four sentences about the last minute before something happened: a goal, a fall, a knock at the door. Three long ones, and one with at most three words. Read them aloud. Then move the short one to the front. What changes?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Where do you want the reader to stop?"],
+      "answer": "One example: “The ball rolled along the line and nobody, not even the keeper, seemed to want it. My cousin came from the left with one sock down and his eyes on the ground. He swung his leg as if he were kicking a door. Goal.” With *Goal* in front, we know it all, and the rest is only a report."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now show what you can do. Some tasks have a press again, and you build the words yourself."
+    }
+  ]
+}

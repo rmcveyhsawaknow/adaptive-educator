@@ -7,7 +7,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["ela.informational.hard-procedures"],
   "difficulty": 2.6,
-  "goal": "**Method 7: Sand loss on a slope.** (Made up, and true for this stream table.) Read all of it before you begin.\n\n**1** Slope: 6 degrees, for all runs. **2** *Control run:* bare sand, flow Q = 2 L a minute, time t = 5 minutes. Read m, the sand at the low end, in grams. **3** *Before each new run, set the time back to 0.* **4** *Cover run:* plants, the same Q and t. *If m is less than 50 g, do the run again with t doubled, and halve your reading.* **5** *Storm run:* bare sand again, Q = 5 L a minute, and a time at which the volume V = Q · t is the same as in the control run. **6** Draw the results.\n\n*Why it works:* On this table, m grows in step with V, the water that runs over the sand, and with the slope. Roots and leaves hold the sand. In a real river, a fast flow carries *more* than its share. The table can’t show this.\n\nPart 1: do the runs in order. Part 2: set bar 1 to the control run, bar 2 to the cover run (the halved reading), and bar 3 to the storm run. Part 3: bring one card each to the charts “The text explains it” and “The table can’t show it”. One card stays on the table.",
+  "goal": "**Method 7: Sand loss on a slope.** (Made up, and true for this stream table.) Read all of it before you begin.\n\n**1** Slope: 6 degrees, for all runs. **2** *Control run:* bare sand, flow Q = 2 L a minute, time t = 5 minutes. Read m, the sand at the low end, in grams. **3** *Before each new run, set the time back to 0, and look closely at the table: the sand has to be smooth again.* **4** *Cover run:* plants, the same Q and t. *If this first reading is less than 50 g, do the run once more with t doubled, and halve the new reading.* **5** *Storm run:* bare sand again, Q = 5 L a minute, and a time at which the volume V = Q · t is the same as in the control run. **6** Draw the results.\n\n*Why it works:* On this table, m grows in step with V, the water that runs over the sand, and with the slope. Roots and leaves hold the sand. In a real river, a fast flow carries *more* than its share. The table can’t show this.\n\nPart 1: do the runs in order. Part 2: set bar 1 to the control run, bar 2 to the cover run (the halved reading), and bar 3 to the storm run. Part 3: bring one card each to the charts “The text explains it” and “The table can’t show it”. One card stays on the table.",
   "materials": [
     {
       "id": "tray",
@@ -129,6 +129,20 @@
           "feedback": "Set the time back to 0. The sand is smooth again."
         },
         {
+          "id": "smooth-1",
+          "instruction": "Step 3: look closely at the table. Is the sand smooth again?",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 0,
+            "max": 0
+          },
+          "hint": "With the time at 0, no sand lies at the low end.",
+          "feedback": "Set the time back to 0 first, and then look."
+        },
+        {
           "id": "plants",
           "instruction": "Step 4: put on the cover.",
           "action": "set",
@@ -182,6 +196,20 @@
           "feedback": "Back to 0 first."
         },
         {
+          "id": "smooth-2",
+          "instruction": "Step 3: look closely at the table. Is the sand smooth again?",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 0,
+            "max": 0
+          },
+          "hint": "With the time at 0, no sand lies at the low end.",
+          "feedback": "Set the time back to 0 first, and then look."
+        },
+        {
           "id": "time-3",
           "instruction": "Now run it with the time that the condition asks for.",
           "action": "set",
@@ -220,6 +248,20 @@
           },
           "hint": "A new run is coming.",
           "feedback": "Back to 0."
+        },
+        {
+          "id": "smooth-3",
+          "instruction": "Step 3: look closely at the table. Is the sand smooth again?",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 0,
+            "max": 0
+          },
+          "hint": "With the time at 0, no sand lies at the low end.",
+          "feedback": "Set the time back to 0 first, and then look."
         },
         {
           "id": "bare",

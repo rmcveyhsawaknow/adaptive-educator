@@ -5,7 +5,7 @@
   "summary": "Use links, clauses and sentences of different build to hold a long case together.",
   "skills": ["ela.writing.links-tone-ending"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -153,37 +153,73 @@
           "difficulty": 1.8
         },
         {
-          "id": "link-hard",
+          "id": "link-look-back",
           "type": "choice",
           "skills": ["ela.writing.links-tone-ending"],
-          "prompt": "Which sentence links two **sections** of a long case best?",
+          "prompt": "“The storks left the valley. ___ also changed the work of the farmers.” Which words link best, and look back at the whole first sentence?",
           "options": [
             {
               "id": "a",
-              "text": "“Also, there is more to say about this, and I will say it in the next part of my text.”",
-              "feedback": "What does the reader learn about the next part?"
+              "text": "They",
+              "feedback": "Who changed the work: the birds?"
             },
             {
               "id": "b",
-              "text": "“If the river gained so much, why did it take almost 20 years to begin?”"
+              "text": "Therefore",
+              "feedback": "Does a result begin here?"
             },
             {
               "id": "c",
-              "text": "“This is the end of this part.”",
-              "feedback": "Where does it lead?"
+              "text": "This loss"
             }
           ],
-          "answer": "b",
+          "answer": "c",
           "hints": [
             {
-              "text": "It should look back and forward at the same time.",
+              "text": "Which words sum up what has just been said?",
               "cost": 0.25
             }
           ],
-          "explanation": "The first half sums up what you have shown. The question opens the next part.",
+          "explanation": "“This loss” takes up the whole sentence in two words, and carries it on.",
           "difficulty": 2.9
         }
       ]
+    },
+    {
+      "id": "try-section",
+      "type": "check",
+      "title": "From one part to the next",
+      "item": {
+        "id": "link-hard",
+        "type": "choice",
+        "skills": ["ela.writing.links-tone-ending"],
+        "prompt": "Which sentence links two **sections** of a long case best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Also, there is more to say about this, and I will say it in the next part of my text.”",
+            "feedback": "What does the reader learn about the next part?"
+          },
+          {
+            "id": "b",
+            "text": "“If the river gained so much, why did it take almost 20 years to begin?”"
+          },
+          {
+            "id": "c",
+            "text": "“This is the end of this part.”",
+            "feedback": "Where does it lead?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "It should look back and forward at the same time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first half sums up what you have shown. The question opens the next part.",
+        "difficulty": 2.9
+      }
     },
     {
       "id": "try-match",
@@ -262,6 +298,42 @@
         "explanation": "Each link points to the sentence before it. Take one out, and the chain breaks.",
         "difficulty": 2.6,
         "sources": ["nps-site"]
+      }
+    },
+    {
+      "id": "try-syntax",
+      "type": "check",
+      "title": "Five short ones",
+      "item": {
+        "id": "syntax-best",
+        "type": "choice",
+        "skills": ["ela.writing.links-tone-ending"],
+        "prompt": "“The dam was old. It leaked. The town was afraid. It met in May. It voted to close it.” Which version has the best mix?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The dam was old, and it leaked, and the town was afraid, and it met in May, and it voted to close it.",
+            "feedback": "One long chain of “and”. What is the main point?"
+          },
+          {
+            "id": "b",
+            "text": "The dam was old, and it leaked. When fear grew in the town, people met in May. They voted to close it."
+          },
+          {
+            "id": "c",
+            "text": "The dam was old. And it leaked. And the town was afraid. And it met. And it voted.",
+            "feedback": "Did the build change?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for three sentences of different build. Where does the short one stand?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First two equal thoughts, then a clause with *when*, and then a short sentence for the result.",
+        "difficulty": 2.6
       }
     },
     {

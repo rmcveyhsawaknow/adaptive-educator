@@ -5,7 +5,7 @@
   "summary": "Turn a wide topic into a question, and know when to make it wider again.",
   "skills": ["ela.writing.research-in-a-subject"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -113,34 +113,34 @@
           "sources": ["nps-site"]
         },
         {
-          "id": "question-widen",
+          "id": "question-hard",
           "type": "choice",
           "skills": ["ela.writing.research-in-a-subject"],
-          "prompt": "You ask, “What did the school newspaper of Port Angeles write about the dams in May 1992?” You find one short article. What do you do?",
+          "prompt": "Your question: “Why did the Elwha dams come down in 2011?” You learn that the law for it is from 1992. Which new question does this fact open?",
           "options": [
             {
               "id": "a",
-              "text": "Write the paper about this one article, and describe the page on which it was printed.",
-              "feedback": "What could you weigh?"
+              "text": "How tall were the two dams, and how much concrete went into each?",
+              "feedback": "Does the year 1992 lead there?"
             },
             {
               "id": "b",
-              "text": "Give up the topic.",
-              "feedback": "The river has many sources."
+              "text": "What happened in the 19 years between the law and the first blow?"
             },
             {
               "id": "c",
-              "text": "Widen the question: How did people in the town speak about the dams around 1992?"
+              "text": "Was there really a law?",
+              "feedback": "You have just read that there was."
             }
           ],
-          "answer": "c",
+          "answer": "b",
           "hints": [
             {
-              "text": "The question is too small for what you can find. Which way do you have to go?",
+              "text": "Put the two years side by side.",
               "cost": 0.25
             }
           ],
-          "explanation": "Good researchers go both ways. They narrow a question that drowns them, and widen one that starves them.",
+          "explanation": "A fact that does not fit your picture is the best source of new questions.",
           "difficulty": 3.0
         }
       ]
@@ -149,8 +149,44 @@
       "id": "on-the-way",
       "type": "text",
       "title": "The question may change",
-      "body": "Research does not run straight. You read, and a better question comes up: you wanted to know if the salmon are back, and you learn that some kinds are, and others are not. So you sharpen the question: *Which salmon have come back, and why not all?* Write down new questions while you read. They show that you are learning.",
+      "body": "Research does not run straight. You read, and a better question comes up.\n\n**Make it narrower** when you drown in sources: you wanted to know if the salmon are back, and you learn that some kinds are, and others are not. So you ask: *Which salmon have come back, and why not all?*\n\n**Make it wider** when you find next to nothing: take a longer time, a larger place, or more people. “What did the school paper write in May 1992?” becomes “How did people in the town speak about the dams around 1992?”\n\nWrite down new questions while you read. They show that you are learning.",
       "sources": ["nps-restoration"]
+    },
+    {
+      "id": "try-widen",
+      "type": "check",
+      "title": "Almost nothing found",
+      "item": {
+        "id": "question-widen",
+        "type": "choice",
+        "skills": ["ela.writing.research-in-a-subject"],
+        "prompt": "You ask, “What did the school newspaper of Port Angeles write about the dams in May 1992?” You find one short article. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Write the paper about this one article, and describe the page on which it was printed.",
+            "feedback": "What could you weigh?"
+          },
+          {
+            "id": "b",
+            "text": "Give up the topic.",
+            "feedback": "The river has many sources."
+          },
+          {
+            "id": "c",
+            "text": "Widen the question: How did people in the town speak about the dams around 1992?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "The question is too small for what you can find. Which way do you have to go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Good researchers go both ways. They narrow a question that drowns them, and widen one that starves them.",
+        "difficulty": 3.0
+      }
     },
     {
       "id": "try-sharpen",

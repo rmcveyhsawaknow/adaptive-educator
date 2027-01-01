@@ -5,7 +5,7 @@
   "summary": "Search with a plan, and judge the strong and the weak side of each source.",
   "skills": ["ela.writing.research-in-a-subject"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -228,6 +228,47 @@
           "sources": ["nps-site"]
         }
       ]
+    },
+    {
+      "id": "try-fit",
+      "type": "check",
+      "title": "Fit for this reader?",
+      "item": {
+        "id": "fit-match",
+        "type": "match",
+        "skills": ["ela.writing.research-in-a-subject"],
+        "prompt": "You have four sources on the salt in a river. Which reader does each one fit best?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a report of 80 pages with methods",
+            "right": "engineers"
+          },
+          {
+            "id": "b",
+            "left": "a drawing with three sentences",
+            "right": "a first grade class"
+          },
+          {
+            "id": "c",
+            "left": "a page of the town on its tap water",
+            "right": "families in town"
+          },
+          {
+            "id": "d",
+            "left": "the salt law of the state, with its dates",
+            "right": "the town lawyer"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each reader have to decide or understand?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A source can be right, and still wrong for your reader. Engineers need the method, and families need to know about their tap.",
+        "difficulty": 2.7
+      }
     },
     {
       "id": "try-bias",
