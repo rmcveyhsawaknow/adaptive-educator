@@ -1,30 +1,30 @@
 # Nebraska
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Nebraska. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Nebraska. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Nebraska Department of Education](https://www.education.ne.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 221 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                | With all courses                     |
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2    | 62 + 40 of 118, and 9 with a helper  | 62 + 40 of 118, and 9 with a helper  |
-| Math           | 3-5    | 82 + 29 of 115                       | 82 + 29 of 115                       |
-| Math           | 6-8    | 96 + 26 of 126                       | 96 + 26 of 126                       |
+| Math           | K-2    | 64 + 38 of 118, and 9 with a helper  | 64 + 38 of 118, and 9 with a helper  |
+| Math           | 3-5    | 89 + 22 of 115                       | 89 + 22 of 115                       |
+| Math           | 6-8    | 91 + 31 of 126                       | 91 + 31 of 126                       |
 | Math           | 9-12   | 48 + 67 of 141                       | 48 + 67 of 141                       |
-| English        | K-2    | 58 + 64 of 264, and 48 with a helper | 58 + 64 of 264, and 48 with a helper |
-| English        | 3-5    | 69 + 59 of 233, and 70 with a helper | 69 + 59 of 233, and 70 with a helper |
-| English        | 6-8    | 70 + 47 of 215, and 35 with a helper | 70 + 47 of 215, and 35 with a helper |
+| English        | K-2    | 58 + 62 of 264, and 50 with a helper | 58 + 62 of 264, and 50 with a helper |
+| English        | 3-5    | 71 + 55 of 233, and 72 with a helper | 71 + 55 of 233, and 72 with a helper |
+| English        | 6-8    | 71 + 46 of 215, and 35 with a helper | 71 + 46 of 215, and 35 with a helper |
 | English        | 9-12   | 28 + 54 of 139, and 26 with a helper | 28 + 54 of 139, and 26 with a helper |
-| Science        | K-2    | 23 + 10 of 42, and 8 with a helper   | 23 + 10 of 42, and 8 with a helper   |
+| Science        | K-2    | 26 + 5 of 42, and 10 with a helper   | 26 + 5 of 42, and 10 with a helper   |
 | Science        | 3-5    | 49 + 7 of 58, and 2 with a helper    | 49 + 7 of 58, and 2 with a helper    |
-| Science        | 6-8    | 64 + 13 of 77                        | 64 + 13 of 77                        |
+| Science        | 6-8    | 69 + 8 of 77                         | 69 + 8 of 77                         |
 | Science        | 9-12   | 50 + 118 of 225                      | 50 + 118 of 225                      |
 | Social studies | K-2    | 23 + 69 of 142, and 1 with a helper  | 23 + 69 of 142, and 1 with a helper  |
 | Social studies | 3-5    | 14 + 98 of 164                       | 14 + 98 of 164                       |
-| Social studies | 6-8    | 19 + 84 of 145                       | 19 + 84 of 145                       |
+| Social studies | 6-8    | 22 + 80 of 145, and 1 with a helper  | 22 + 80 of 145, and 1 with a helper  |
 | Social studies | 9-12   | 5 + 59 of 91                         | 5 + 59 of 91                         |
 | Computing      | 9-12   | 2 + 18 of 31, and 2 with a helper    | 2 + 18 of 31, and 2 with a helper    |
 

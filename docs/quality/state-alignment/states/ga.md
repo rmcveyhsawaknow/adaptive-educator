@@ -1,27 +1,27 @@
 # Georgia
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Georgia. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Georgia. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Georgia Department of Education](https://gadoe.org/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 221 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
 | Math           | K-2    | 38 + 32 of 114, and 9 with a helper    | 38 + 32 of 114, and 9 with a helper    |
 | Math           | 3-5    | 82 + 33 of 135                         | 82 + 33 of 135                         |
-| Math           | 6-8    | 116 + 18 of 164                        | 116 + 18 of 164                        |
-| Math           | 9-12   | 158 + 148 of 954, and 1 with a helper  | 158 + 148 of 954, and 1 with a helper  |
-| English        | K-2    | 76 + 144 of 584, and 39 with a helper  | 76 + 144 of 584, and 39 with a helper  |
-| English        | 3-5    | 89 + 198 of 501, and 45 with a helper  | 89 + 198 of 501, and 45 with a helper  |
-| English        | 6-8    | 35 + 186 of 431, and 47 with a helper  | 35 + 186 of 431, and 47 with a helper  |
+| Math           | 6-8    | 111 + 23 of 164                        | 111 + 23 of 164                        |
+| Math           | 9-12   | 157 + 149 of 954, and 1 with a helper  | 157 + 149 of 954, and 1 with a helper  |
+| English        | K-2    | 78 + 140 of 584, and 41 with a helper  | 78 + 140 of 584, and 41 with a helper  |
+| English        | 3-5    | 95 + 192 of 501, and 45 with a helper  | 95 + 192 of 501, and 45 with a helper  |
+| English        | 6-8    | 36 + 185 of 431, and 47 with a helper  | 36 + 185 of 431, and 47 with a helper  |
 | English        | 9-12   | 55 + 303 of 604, and 102 with a helper | 55 + 303 of 604, and 102 with a helper |
-| Science        | K-2    | 8 + 25 of 47, and 1 with a helper      | 8 + 25 of 47, and 1 with a helper      |
+| Science        | K-2    | 10 + 22 of 47, and 2 with a helper     | 10 + 22 of 47, and 2 with a helper     |
 | Science        | 3-5    | 8 + 25 of 58                           | 8 + 25 of 58                           |
-| Science        | 6-8    | 23 + 29 of 66                          | 23 + 29 of 66                          |
-| Science        | 9-12   | 22 + 207 of 427                        | 22 + 207 of 427                        |
+| Science        | 6-8    | 24 + 28 of 66                          | 24 + 28 of 66                          |
+| Science        | 9-12   | 23 + 206 of 427                        | 23 + 206 of 427                        |
 | Social studies | K-2    | 5 + 15 of 80                           | 5 + 15 of 80                           |
 | Social studies | 3-5    | 8 + 45 of 113                          | 8 + 45 of 113                          |
 | Social studies | 6-8    | 18 + 70 of 299                         | 18 + 70 of 299                         |

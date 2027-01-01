@@ -1,32 +1,32 @@
 # Pennsylvania
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Pennsylvania. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Pennsylvania. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Pennsylvania Department of Education](https://www.pa.gov/agencies/education), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 221 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                | With all courses                     |
 | ---------------- | ------ | ------------------------------------ | ------------------------------------ |
-| Math             | K-2    | 19 + 7 of 32, and 6 with a helper    | 19 + 7 of 32, and 6 with a helper    |
-| Math             | 3-5    | 33 + 7 of 41                         | 33 + 7 of 41                         |
-| Math             | 6-8    | 31 + 0 of 31                         | 31 + 0 of 31                         |
+| Math             | K-2    | 18 + 8 of 32, and 6 with a helper    | 18 + 8 of 32, and 6 with a helper    |
+| Math             | 3-5    | 36 + 4 of 41                         | 36 + 4 of 41                         |
+| Math             | 6-8    | 28 + 3 of 31                         | 28 + 3 of 31                         |
 | Math             | 9-12   | 32 + 11 of 47, and 2 with a helper   | 32 + 11 of 47, and 2 with a helper   |
-| English          | K-2    | 35 + 16 of 164, and 46 with a helper | 35 + 16 of 164, and 46 with a helper |
+| English          | K-2    | 36 + 14 of 164, and 47 with a helper | 36 + 14 of 164, and 47 with a helper |
 | English          | 3-5    | 60 + 19 of 168, and 55 with a helper | 60 + 19 of 168, and 55 with a helper |
 | English          | 6-8    | 58 + 24 of 162, and 29 with a helper | 58 + 24 of 162, and 29 with a helper |
 | English          | 9-12   | 22 + 34 of 108, and 24 with a helper | 22 + 34 of 108, and 24 with a helper |
-| Science          | K-2    | 22 + 9 of 65, and 5 with a helper    | 22 + 9 of 65, and 5 with a helper    |
+| Science          | K-2    | 24 + 6 of 65, and 6 with a helper    | 24 + 6 of 65, and 6 with a helper    |
 | Science          | 3-5    | 42 + 13 of 84, and 1 with a helper   | 42 + 13 of 84, and 1 with a helper   |
-| Science          | 6-8    | 64 + 12 of 121                       | 64 + 12 of 121                       |
+| Science          | 6-8    | 67 + 9 of 121                        | 67 + 9 of 121                        |
 | Science          | 9-12   | 43 + 47 of 157                       | 43 + 47 of 157                       |
 | Social studies   | K-2    | 22 + 38 of 222, and 1 with a helper  | 22 + 38 of 222, and 1 with a helper  |
 | Social studies   | 3-5    | 23 + 63 of 222, and 1 with a helper  | 23 + 63 of 222, and 1 with a helper  |
-| Social studies   | 6-8    | 27 + 88 of 252                       | 27 + 88 of 252                       |
+| Social studies   | 6-8    | 29 + 86 of 252                       | 29 + 86 of 252                       |
 | Social studies   | 9-12   | 20 + 155 of 429                      | 20 + 155 of 429                      |
-| Computing        | K-2    | 4 + 6 of 18                          | 10 + 5 of 18, and 3 with a helper    |
+| Computing        | K-2    | 4 + 6 of 18                          | 13 + 0 of 18, and 5 with a helper    |
 | Computing        | 3-5    | 9 + 12 of 21                         | 10 + 11 of 21                        |
 | Computing        | 6-8    | 10 + 9 of 23                         | 10 + 9 of 23                         |
 | Computing        | 9-12   | 9 + 33 of 58                         | 9 + 33 of 58                         |
