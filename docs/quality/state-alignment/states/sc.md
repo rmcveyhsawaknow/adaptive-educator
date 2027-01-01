@@ -6,19 +6,19 @@ Department of education: [South Carolina Department of Education](https://ed.sc.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 220 published courses. "With all courses" counts the 230 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
 | Math             | K-2                | 31 + 31 of 90, and 6 with a helper     | 31 + 31 of 90, and 6 with a helper     |
 | Math             | 3-5                | 56 + 30 of 104, and 4 with a helper    | 56 + 30 of 104, and 4 with a helper    |
 | Math             | 6-8                | 84 + 26 of 131                         | 84 + 26 of 131                         |
-| Math             | 9-12               | 65 + 73 of 279                         | 65 + 73 of 279                         |
-| Math             | More than one band | 16 + 16 of 41                          | 16 + 16 of 41                          |
+| Math             | 9-12               | 82 + 66 of 279                         | 82 + 66 of 279                         |
+| Math             | More than one band | 19 + 17 of 41                          | 19 + 17 of 41                          |
 | English          | K-2                | 59 + 81 of 358, and 58 with a helper   | 59 + 81 of 358, and 58 with a helper   |
 | English          | 3-5                | 85 + 101 of 366, and 93 with a helper  | 85 + 101 of 366, and 93 with a helper  |
-| English          | 6-8                | 88 + 106 of 287, and 85 with a helper  | 88 + 106 of 287, and 85 with a helper  |
-| English          | 9-12               | 40 + 109 of 371, and 77 with a helper  | 40 + 109 of 371, and 77 with a helper  |
+| English          | 6-8                | 88 + 106 of 287, and 86 with a helper  | 88 + 106 of 287, and 86 with a helper  |
+| English          | 9-12               | 78 + 131 of 371, and 154 with a helper | 78 + 131 of 371, and 154 with a helper |
 | Science          | K-2                | 48 + 23 of 115, and 21 with a helper   | 48 + 23 of 115, and 21 with a helper   |
 | Science          | 3-5                | 84 + 34 of 157, and 1 with a helper    | 84 + 34 of 157, and 1 with a helper    |
 | Science          | 6-8                | 114 + 66 of 201                        | 114 + 66 of 201                        |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2                | 2 + 25 of 44, and 1 with a helper      | 2 + 25 of 44, and 1 with a helper      |
 | Social studies   | 3-5                | 0 + 30 of 76                           | 0 + 30 of 76                           |
 | Social studies   | 6-8                | 0 + 59 of 96                           | 0 + 59 of 96                           |
-| Social studies   | 9-12               | 2 + 66 of 151                          | 2 + 66 of 151                          |
+| Social studies   | 9-12               | 5 + 72 of 151                          | 5 + 72 of 151                          |
 | Computing        | K-2                | 4 + 29 of 75                           | 28 + 19 of 75, and 15 with a helper    |
 | Computing        | 3-5                | 15 + 45 of 108, and 2 with a helper    | 45 + 38 of 108, and 8 with a helper    |
 | Computing        | 6-8                | 22 + 49 of 119                         | 31 + 51 of 119                         |

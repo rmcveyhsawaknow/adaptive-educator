@@ -6,18 +6,18 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 220 published courses. "With all courses" counts the 230 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
 | Math           | K-2                | 66 + 12 of 87, and 9 with a helper     | 66 + 12 of 87, and 9 with a helper     |
 | Math           | 3-5                | 126 + 3 of 129                         | 126 + 3 of 129                         |
 | Math           | 6-8                | 125 + 1 of 126                         | 125 + 1 of 126                         |
-| Math           | 9-12               | 139 + 10 of 159, and 3 with a helper   | 139 + 10 of 159, and 3 with a helper   |
+| Math           | 9-12               | 152 + 4 of 159, and 3 with a helper    | 152 + 4 of 159, and 3 with a helper    |
 | English        | K-2                | 101 + 8 of 225, and 38 with a helper   | 101 + 8 of 225, and 38 with a helper   |
 | English        | 3-5                | 158 + 0 of 262, and 104 with a helper  | 158 + 0 of 262, and 104 with a helper  |
 | English        | 6-8                | 160 + 11 of 272, and 101 with a helper | 160 + 11 of 272, and 101 with a helper |
-| English        | 9-12               | 56 + 9 of 228, and 42 with a helper    | 56 + 9 of 228, and 42 with a helper    |
+| English        | 9-12               | 110 + 7 of 228, and 108 with a helper  | 110 + 7 of 228, and 108 with a helper  |
 | English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science        | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
 | Science        | 3-5                | 43 + 1 of 44                           | 43 + 1 of 44                           |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 15 + 50 of 85                          | 15 + 50 of 85                          |
 | Social studies | 3-5                | 4 + 28 of 64                           | 4 + 28 of 64                           |
 | Social studies | 6-8                | 3 + 32 of 46                           | 3 + 32 of 46                           |
-| Social studies | 9-12               | 6 + 51 of 73, and 2 with a helper      | 6 + 51 of 73, and 2 with a helper      |
+| Social studies | 9-12               | 9 + 49 of 73, and 4 with a helper      | 9 + 49 of 73, and 4 with a helper      |
 | Computing      | 6-8                | 6 + 23 of 37                           | 8 + 23 of 37                           |
 | Computing      | 9-12               | 3 + 35 of 49                           | 3 + 36 of 49, and 2 with a helper      |
 | Computing      | More than one band | 4 + 17 of 34                           | 7 + 18 of 34, and 1 with a helper      |

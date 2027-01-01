@@ -6,18 +6,18 @@ Department of education: [Georgia Department of Education](https://gadoe.org/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 220 published courses. "With all courses" counts the 230 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
 | Math           | K-2    | 40 + 30 of 114, and 9 with a helper    | 40 + 30 of 114, and 9 with a helper    |
 | Math           | 3-5    | 82 + 33 of 135                         | 82 + 33 of 135                         |
 | Math           | 6-8    | 120 + 16 of 164                        | 120 + 16 of 164                        |
-| Math           | 9-12   | 177 + 144 of 954, and 1 with a helper  | 177 + 144 of 954, and 1 with a helper  |
+| Math           | 9-12   | 200 + 137 of 954, and 1 with a helper  | 200 + 137 of 954, and 1 with a helper  |
 | English        | K-2    | 78 + 143 of 584, and 43 with a helper  | 78 + 143 of 584, and 43 with a helper  |
 | English        | 3-5    | 104 + 201 of 501, and 74 with a helper | 104 + 201 of 501, and 74 with a helper |
-| English        | 6-8    | 62 + 205 of 431, and 72 with a helper  | 62 + 205 of 431, and 72 with a helper  |
-| English        | 9-12   | 43 + 215 of 604, and 66 with a helper  | 43 + 215 of 604, and 66 with a helper  |
+| English        | 6-8    | 62 + 204 of 431, and 75 with a helper  | 62 + 204 of 431, and 75 with a helper  |
+| English        | 9-12   | 95 + 243 of 604, and 158 with a helper | 95 + 243 of 604, and 158 with a helper |
 | Science        | K-2    | 10 + 22 of 47, and 2 with a helper     | 10 + 22 of 47, and 2 with a helper     |
 | Science        | 3-5    | 8 + 25 of 58                           | 8 + 25 of 58                           |
 | Science        | 6-8    | 25 + 27 of 66                          | 25 + 27 of 66                          |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 6 + 14 of 80                           | 6 + 14 of 80                           |
 | Social studies | 3-5    | 8 + 45 of 113                          | 8 + 45 of 113                          |
 | Social studies | 6-8    | 19 + 83 of 299, and 7 with a helper    | 19 + 83 of 299, and 7 with a helper    |
-| Social studies | 9-12   | 20 + 144 of 719, and 4 with a helper   | 20 + 144 of 719, and 4 with a helper   |
+| Social studies | 9-12   | 28 + 159 of 719, and 12 with a helper  | 28 + 159 of 719, and 12 with a helper  |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 7 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
 
