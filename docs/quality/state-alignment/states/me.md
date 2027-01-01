@@ -6,7 +6,7 @@ Department of education: [Maine Department of Education](https://www.maine.gov/d
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -16,8 +16,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 9-12   | 157 + 11 of 197, and 3 with a helper  | 157 + 11 of 197, and 3 with a helper  |
 | English        | K-2    | 93 + 7 of 186, and 24 with a helper   | 93 + 7 of 186, and 24 with a helper   |
 | English        | 3-5    | 124 + 15 of 191, and 44 with a helper | 124 + 15 of 191, and 44 with a helper |
-| English        | 6-8    | 39 + 13 of 68, and 4 with a helper    | 39 + 13 of 68, and 4 with a helper    |
-| English        | 9-12   | 19 + 9 of 55, and 14 with a helper    | 19 + 9 of 55, and 14 with a helper    |
+| English        | 6-8    | 40 + 16 of 68, and 11 with a helper   | 40 + 16 of 68, and 11 with a helper   |
+| English        | 9-12   | 19 + 10 of 55, and 14 with a helper   | 19 + 10 of 55, and 14 with a helper   |
 | Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science        | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
 | Science        | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |

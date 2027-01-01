@@ -6,7 +6,7 @@ Department of education: [Mississippi Department of Education](https://mdek12.or
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -16,14 +16,14 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 9-12   | 135 + 63 of 290, and 4 with a helper   | 135 + 63 of 290, and 4 with a helper   |
 | English        | K-2    | 99 + 4 of 237, and 38 with a helper    | 99 + 4 of 237, and 38 with a helper    |
 | English        | 3-5    | 146 + 2 of 272, and 79 with a helper   | 146 + 2 of 272, and 79 with a helper   |
-| English        | 6-8    | 152 + 12 of 276, and 36 with a helper  | 152 + 12 of 276, and 36 with a helper  |
+| English        | 6-8    | 155 + 18 of 276, and 81 with a helper  | 155 + 18 of 276, and 81 with a helper  |
 | English        | 9-12   | 144 + 51 of 548, and 144 with a helper | 144 + 51 of 548, and 144 with a helper |
 | Science        | K-2    | 9 + 45 of 81, and 3 with a helper      | 9 + 45 of 81, and 3 with a helper      |
 | Science        | 3-5    | 25 + 52 of 98                          | 25 + 52 of 98                          |
 | Science        | 6-8    | 25 + 62 of 109, and 1 with a helper    | 25 + 62 of 109, and 1 with a helper    |
 | Science        | 9-12   | 35 + 203 of 608, and 5 with a helper   | 35 + 203 of 608, and 5 with a helper   |
 | Social studies | K-2    | 13 + 39 of 133, and 1 with a helper    | 13 + 39 of 133, and 1 with a helper    |
-| Social studies | 3-5    | 7 + 39 of 122                          | 7 + 39 of 122                          |
+| Social studies | 3-5    | 7 + 38 of 122                          | 7 + 38 of 122                          |
 | Social studies | 6-8    | 10 + 75 of 245                         | 10 + 75 of 245                         |
 | Social studies | 9-12   | 11 + 159 of 669                        | 11 + 159 of 669                        |
 

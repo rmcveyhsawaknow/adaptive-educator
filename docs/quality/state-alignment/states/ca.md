@@ -6,7 +6,7 @@ Department of education: [California Department of Education](https://www.cde.ca
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -16,7 +16,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 9-12               | 152 + 26 of 239, and 3 with a helper  | 152 + 26 of 239, and 3 with a helper  |
 | English        | K-2                | 99 + 5 of 241, and 39 with a helper   | 99 + 5 of 241, and 39 with a helper   |
 | English        | 3-5                | 143 + 8 of 269, and 79 with a helper  | 143 + 8 of 269, and 79 with a helper  |
-| English        | 6-8                | 148 + 21 of 279, and 34 with a helper | 148 + 21 of 279, and 34 with a helper |
+| English        | 6-8                | 151 + 26 of 279, and 82 with a helper | 151 + 26 of 279, and 82 with a helper |
 | English        | 9-12               | 69 + 25 of 235, and 47 with a helper  | 69 + 25 of 235, and 47 with a helper  |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
