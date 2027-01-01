@@ -6,7 +6,7 @@ Department of education: [Ohio Department of Education and Workforce](https://ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 212 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 197 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -16,13 +16,13 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | 9-12               | 198 + 32 of 234, and 3 with a helper | 198 + 32 of 234, and 3 with a helper |
 | English          | K-2                | 100 + 3 of 232, and 36 with a helper | 100 + 3 of 232, and 36 with a helper |
 | English          | 3-5                | 73 + 11 of 272, and 28 with a helper | 73 + 11 of 272, and 28 with a helper |
-| English          | 6-8                | 25 + 35 of 299, and 23 with a helper | 25 + 35 of 299, and 23 with a helper |
-| English          | 9-12               | 37 + 16 of 126, and 24 with a helper | 37 + 16 of 126, and 24 with a helper |
+| English          | 6-8                | 25 + 33 of 299, and 23 with a helper | 25 + 33 of 299, and 23 with a helper |
+| English          | 9-12               | 37 + 12 of 126, and 20 with a helper | 37 + 12 of 126, and 20 with a helper |
 | English          | More than one band | 0 + 0 of 1                           | 0 + 0 of 1                           |
 | Science          | K-2                | 5 + 7 of 18, and 1 with a helper     | 5 + 7 of 18, and 1 with a helper     |
 | Science          | 3-5                | 11 + 7 of 23                         | 11 + 7 of 23                         |
-| Science          | 6-8                | 18 + 7 of 33                         | 18 + 7 of 33                         |
-| Science          | 9-12               | 16 + 45 of 115, and 1 with a helper  | 16 + 45 of 115, and 1 with a helper  |
+| Science          | 6-8                | 18 + 6 of 33                         | 18 + 6 of 33                         |
+| Science          | 9-12               | 4 + 38 of 115                        | 4 + 38 of 115                        |
 | Social studies   | K-2                | 9 + 18 of 43, and 1 with a helper    | 9 + 18 of 43, and 1 with a helper    |
 | Social studies   | 3-5                | 7 + 30 of 58                         | 7 + 30 of 58                         |
 | Social studies   | 6-8                | 8 + 34 of 63                         | 8 + 34 of 63                         |

@@ -6,7 +6,7 @@ Department of education: [Delaware Department of Education](https://education.de
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 212 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 197 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -17,15 +17,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | K-2                | 94 + 1 of 224, and 36 with a helper  | 94 + 1 of 224, and 36 with a helper  |
 | English          | 3-5                | 63 + 8 of 262, and 28 with a helper  | 63 + 8 of 262, and 28 with a helper  |
 | English          | 6-8                | 25 + 12 of 273, and 20 with a helper | 25 + 12 of 273, and 20 with a helper |
-| English          | 9-12               | 70 + 16 of 228, and 48 with a helper | 70 + 16 of 228, and 48 with a helper |
+| English          | 9-12               | 70 + 15 of 228, and 36 with a helper | 70 + 15 of 228, and 36 with a helper |
 | English          | More than one band | 0 + 0 of 1                           | 0 + 0 of 1                           |
 | Science          | K-2                | 23 + 2 of 33, and 7 with a helper    | 23 + 2 of 33, and 7 with a helper    |
 | Science          | 3-5                | 40 + 3 of 45, and 1 with a helper    | 40 + 3 of 45, and 1 with a helper    |
-| Science          | 6-8                | 59 + 0 of 59                         | 59 + 0 of 59                         |
-| Science          | 9-12               | 46 + 14 of 71, and 8 with a helper   | 46 + 14 of 71, and 8 with a helper   |
+| Science          | 6-8                | 58 + 1 of 59                         | 58 + 1 of 59                         |
+| Science          | 9-12               | 12 + 26 of 71, and 1 with a helper   | 12 + 26 of 71, and 1 with a helper   |
 | Social studies   | 3-5                | 4 + 13 of 22, and 1 with a helper    | 4 + 13 of 22, and 1 with a helper    |
 | Social studies   | 6-8                | 4 + 11 of 23, and 1 with a helper    | 4 + 11 of 23, and 1 with a helper    |
-| Social studies   | 9-12               | 2 + 11 of 21                         | 2 + 11 of 21                         |
+| Social studies   | 9-12               | 0 + 12 of 21                         | 0 + 12 of 21                         |
 | Social studies   | More than one band | 5 + 12 of 19, and 1 with a helper    | 5 + 12 of 19, and 1 with a helper    |
 | Personal finance | 3-5                | 0 + 3 of 4                           | 0 + 3 of 4                           |
 | Personal finance | 6-8                | 0 + 3 of 4                           | 0 + 3 of 4                           |

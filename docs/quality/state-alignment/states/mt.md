@@ -6,7 +6,7 @@ Department of education: [Montana Office of Public Instruction](https://opi.mt.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 212 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 197 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -17,16 +17,16 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2                | 85 + 11 of 224, and 35 with a helper | 85 + 11 of 224, and 35 with a helper |
 | English        | 3-5                | 50 + 23 of 262, and 26 with a helper | 50 + 23 of 262, and 26 with a helper |
 | English        | 6-8                | 21 + 20 of 274, and 16 with a helper | 21 + 20 of 274, and 16 with a helper |
-| English        | 9-12               | 49 + 39 of 228, and 46 with a helper | 49 + 39 of 228, and 46 with a helper |
+| English        | 9-12               | 49 + 38 of 228, and 34 with a helper | 49 + 38 of 228, and 34 with a helper |
 | English        | More than one band | 0 + 0 of 1                           | 0 + 0 of 1                           |
 | Science        | K-2                | 20 + 3 of 30, and 6 with a helper    | 20 + 3 of 30, and 6 with a helper    |
 | Science        | 3-5                | 33 + 7 of 42, and 1 with a helper    | 33 + 7 of 42, and 1 with a helper    |
 | Science        | 6-8                | 47 + 5 of 52                         | 47 + 5 of 52                         |
-| Science        | 9-12               | 37 + 15 of 61, and 6 with a helper   | 37 + 15 of 61, and 6 with a helper   |
+| Science        | 9-12               | 9 + 22 of 61, and 1 with a helper    | 9 + 22 of 61, and 1 with a helper    |
 | Social studies | K-2                | 13 + 7 of 35, and 1 with a helper    | 13 + 7 of 35, and 1 with a helper    |
 | Social studies | 3-5                | 12 + 20 of 59, and 2 with a helper   | 12 + 20 of 59, and 2 with a helper   |
 | Social studies | 6-8                | 8 + 14 of 33                         | 8 + 14 of 33                         |
-| Social studies | 9-12               | 18 + 19 of 47, and 1 with a helper   | 18 + 19 of 47, and 1 with a helper   |
+| Social studies | 9-12               | 15 + 18 of 47, and 1 with a helper   | 15 + 18 of 47, and 1 with a helper   |
 | Computing      | K-2                | 4 + 19 of 35                         | 24 + 3 of 35, and 8 with a helper    |
 | Computing      | 3-5                | 14 + 24 of 41                        | 18 + 19 of 41, and 1 with a helper   |
 | Computing      | 6-8                | 10 + 9 of 23                         | 13 + 10 of 23                        |
