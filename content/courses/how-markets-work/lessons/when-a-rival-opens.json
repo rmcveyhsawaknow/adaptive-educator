@@ -1,0 +1,256 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-a-rival-opens",
+  "title": "When a rival opens",
+  "summary": "Follow what more or fewer rivals do to price, quality, choice, jobs and profit.",
+  "skills": ["social-studies.economics.costs-and-competition"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-missing",
+        "type": "numeric",
+        "skills": ["social-studies.economics.market-failure"],
+        "prompt": "At a top price, sellers offer 30 thousand tickets. Buyers want 75 thousand. How many thousand are missing?",
+        "answer": 45,
+        "hints": [
+          {
+            "text": "75 − 30",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "75 − 30 = 45. So 45 thousand people stand in line for nothing.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The only bakery in town",
+      "body": "For twenty years, a town has had one bakery. Bread costs \\$5. It is good on Mondays, and there are three kinds. On Saturday, a second bakery opens across the street. Who will notice, and how?"
+    },
+    {
+      "id": "two-bakeries",
+      "type": "image",
+      "title": "Before and after",
+      "image": {
+        "src": "media/two-bakeries.svg",
+        "alt": "A table. One bakery: 5 dollars, 200 loaves, 3 kinds, 4 bakers, profit 400. Two: 4 dollars, 260 loaves, 8 kinds, 7 bakers, and the first earns 130."
+      },
+      "body": "Read it line by line. Buyers pay less, have more choice, and can come after work. More bakers have a job, and a baker who is treated badly can walk across the street. Only the first owner earns less. (The numbers are made up.)"
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "It works because you can leave",
+      "body": "Why does the first bakery change at all? Not because its owner has become nicer. Now **buyers can go elsewhere**. So each seller has to ask every morning: why should they come to me? There are several answers: a lower **price**, better **quality**, another **choice**, a new **idea**, a friendlier word. This is what *competition* does, and it goes on only as long as others can enter and buyers can leave."
+    },
+    {
+      "id": "other-side",
+      "type": "text",
+      "title": "What it costs",
+      "body": "Competition has consequences that are not so nice, too.\n\n- **Profit** shrinks. Some sellers have to close, and their people look for other work.\n- Where buyers **can’t see** the quality, a seller may save in secret, such as on hygiene.\n- Sellers may **agree** on a price in secret, to end the contest. This is against the law in many countries.\n\nAnd when rivals *merge* or give up, all the lines of the table run backward: higher prices, less choice, and more profit for whoever is left."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "How much does the contest move?",
+      "problem": "One bakery sells 200 loaves at \\$5. A loaf costs it \\$3. After the rival has opened, each of the two sells 130 loaves at \\$4. What changes for the first owner, and what for the buyers?",
+      "work": [
+        "Profit before: 200 × (5 − 3) = 400 dollars a day.",
+        "Profit after: 130 × (4 − 3) = 130 dollars. That is 270 less.",
+        "Buyers of the first 200 loaves each save a dollar: 200 dollars a day.",
+        "And 60 more loaves are bought, by people for whom \\$5 was too much."
+      ],
+      "answer": "The owner loses \\$270 a day, and still earns something. Buyers save \\$200, and 60 more people a day have bread. No law has done this. The other bakery did."
+    },
+    {
+      "id": "try-profit",
+      "type": "check",
+      "title": "What does a rival do to profit?",
+      "item": {
+        "id": "rival-profit",
+        "type": "numeric",
+        "skills": ["social-studies.economics.costs-and-competition"],
+        "prompt": "The only barber in a valley cuts the hair of 30 people a day at \\$24. Each cut costs \\$10. A rival opens. Now the first barber has 20 customers at \\$18. By how many dollars does the daily profit fall?",
+        "answer": 260,
+        "mistakes": [
+          {
+            "answer": 120,
+            "feedback": "Each customer pays \\$6 less, but ten have also gone. Work out both profits."
+          },
+          {
+            "answer": 160,
+            "feedback": "This is the new profit. How much was it before?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Work out the profit before and after: customers × (price − cost).",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before: 30 × 14 = 420. After: 20 × 8 = 160. So it falls by \\$260.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-effects",
+      "type": "check",
+      "title": "Which consequences?",
+      "item": {
+        "id": "rival-effects",
+        "type": "multi",
+        "skills": ["social-studies.economics.costs-and-competition"],
+        "prompt": "In a city, one company ran all buses between two towns. Now three more may do so. Which consequences do you expect? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tickets get cheaper."
+          },
+          {
+            "id": "b",
+            "text": "All four companies earn more than the first one did before.",
+            "feedback": "They share the riders, and fares fall."
+          },
+          {
+            "id": "c",
+            "text": "Buses leave at more hours of the day."
+          },
+          {
+            "id": "d",
+            "text": "Drivers can choose among more employers."
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "Think of price, choice, workers and profit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Riders and drivers can now go elsewhere. So companies have to offer them something. Profit for each gets smaller.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-merge",
+      "type": "check",
+      "title": "And the other way around?",
+      "item": {
+        "id": "merge-chain",
+        "type": "order",
+        "skills": ["social-studies.economics.costs-and-competition"],
+        "prompt": "Two large sellers of eyeglasses buy up all the small ones, and then merge. Put the explanation in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Only one large seller is left."
+          },
+          {
+            "id": "b",
+            "text": "Buyers who do not like the price can’t go elsewhere."
+          },
+          {
+            "id": "c",
+            "text": "So the seller can raise the price without losing many of them."
+          },
+          {
+            "id": "d",
+            "text": "Profit rises, and there is less reason to improve the glasses."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What can buyers no longer do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It begins with the exit that is closed. Price, profit and quality follow.",
+        "difficulty": 2.7
+      },
+      "others": [
+        {
+          "id": "merge-easy",
+          "type": "choice",
+          "skills": ["social-studies.economics.costs-and-competition"],
+          "prompt": "Which change gives buyers more power?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two of three phone companies merge.",
+              "feedback": "Then there are only two."
+            },
+            {
+              "id": "b",
+              "text": "You may keep your phone number when you change the company."
+            },
+            {
+              "id": "c",
+              "text": "A license for a taxi costs ten times as much from today.",
+              "feedback": "Then fewer can enter."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When is it easy to leave?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Whoever can leave easily has to be treated well. The rule makes leaving cheaper.",
+          "difficulty": 2.0
+        },
+        {
+          "id": "merge-hard",
+          "type": "choice",
+          "skills": ["social-studies.economics.costs-and-competition"],
+          "prompt": "Ten small laundries compete. The cleanest-looking one is the cheapest. Later, people find out that it lets dirty water run into the river. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Competition never lowers prices honestly, so each cheap seller must be hiding something.",
+              "feedback": "Do the other nine?"
+            },
+            {
+              "id": "b",
+              "text": "Competition rewards what buyers can see. For the rest, one needs rules and checks."
+            },
+            {
+              "id": "c",
+              "text": "Ten sellers are too few for a contest.",
+              "feedback": "Would an eleventh see the river?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What could the customers not see?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Price and clean shirts are visible in the shop, and the river is not. So rivals may save just there.",
+          "difficulty": 3.1
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Think of something that only one seller near you offers: the cafeteria, a bus line, the only gym. Say in four sentences what would happen if a second one opened. Name price, quality or choice, workers and profit, and one thing that could get worse.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Who can leave, once there are two?"],
+      "answer": "One example: “Our pool is the only one. With a second one, the ticket would hardly stay at \\$9, and one of them would open on Sundays. Lifeguards could choose where to work. Each pool would earn less, and perhaps one would have to close in the end. I would watch whether they save on cleaning the water, since I can’t see that.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Add up a rule.” When a state steps in, how do you find out whether it was worth it?"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Review of Research and present
 
 - Verdict: passed
-- Fingerprint: d5079a877db3be5a
+- Fingerprint: 3ce995552b37ebf7
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,3 +39,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-31, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. Corrected: the honest sentence in the check on copying, and the numbers on the sample card. New: the other side in a talk, sound and film, the larger question, and five test questions. The talk and the discussion are two helper lessons now. Everything the helper ticks is asked of the learner. The changed lessons, the lab and the test were played with the keyboard, in 3D and in flat view on a desktop. Can wait: no person has tried the research, the talk or the discussion yet. Every change was read, and every answer and reply to a wrong answer was checked.
 - 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. Corrected after the evaluation: in the example of a discussion, Leo now says the point that Mei refers to, and the explanation counts four sentences. New is an example that leads from the notes to an answer, to two sources side by side and to a list of sources, and three ticks of the helper lead back to it. The talk asks where each number comes from. The changed lessons were played with the keyboard in flat view on a desktop. The lab was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every changed answer and reply to a wrong answer was checked. No person has tried the helper tasks yet.
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. In the lab, the two places now ask what people in Lindale did and what they say. The time of the research task says which steps it counts. Every change was read. The changed lessons, labs and tests play to the end, in flat view and in 3D.
+- 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. The lesson "Say it so that they follow" has three new steps on when formal speech fits, with a picture, and the test has two tasks on it. The review found faults, which the author corrected. Every change was read, each new number, answer and reply was worked out again, and the changed lessons, labs and tests were played.
