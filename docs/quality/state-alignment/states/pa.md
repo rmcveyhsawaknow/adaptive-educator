@@ -6,7 +6,7 @@ Department of education: [Pennsylvania Department of Education](https://www.pa.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 225 published courses. "With all courses" counts the 233 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 231 published courses. "With all courses" counts the 239 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                | With all courses                     |
 | ---------------- | ------ | ------------------------------------ | ------------------------------------ |
@@ -17,23 +17,23 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | K-2    | 36 + 17 of 164, and 49 with a helper | 36 + 17 of 164, and 49 with a helper |
 | English          | 3-5    | 75 + 16 of 168, and 77 with a helper | 75 + 16 of 168, and 77 with a helper |
 | English          | 6-8    | 77 + 25 of 162, and 60 with a helper | 77 + 25 of 162, and 60 with a helper |
-| English          | 9-12   | 23 + 21 of 108, and 36 with a helper | 23 + 21 of 108, and 36 with a helper |
+| English          | 9-12   | 23 + 21 of 108, and 38 with a helper | 23 + 21 of 108, and 38 with a helper |
 | Science          | K-2    | 24 + 6 of 65, and 6 with a helper    | 24 + 6 of 65, and 6 with a helper    |
 | Science          | 3-5    | 44 + 11 of 84, and 1 with a helper   | 44 + 11 of 84, and 1 with a helper   |
 | Science          | 6-8    | 69 + 9 of 121, and 8 with a helper   | 69 + 9 of 121, and 8 with a helper   |
-| Science          | 9-12   | 70 + 13 of 157, and 10 with a helper | 70 + 13 of 157, and 10 with a helper |
+| Science          | 9-12   | 75 + 25 of 157, and 10 with a helper | 75 + 25 of 157, and 10 with a helper |
 | Social studies   | K-2    | 23 + 37 of 222, and 1 with a helper  | 23 + 37 of 222, and 1 with a helper  |
 | Social studies   | 3-5    | 25 + 61 of 222, and 1 with a helper  | 25 + 61 of 222, and 1 with a helper  |
 | Social studies   | 6-8    | 32 + 90 of 252, and 9 with a helper  | 32 + 90 of 252, and 9 with a helper  |
-| Social studies   | 9-12   | 24 + 152 of 429, and 2 with a helper | 24 + 152 of 429, and 2 with a helper |
+| Social studies   | 9-12   | 31 + 160 of 429, and 2 with a helper | 31 + 160 of 429, and 2 with a helper |
 | Computing        | K-2    | 4 + 6 of 18                          | 13 + 0 of 18, and 5 with a helper    |
 | Computing        | 3-5    | 9 + 12 of 21                         | 11 + 10 of 21                        |
 | Computing        | 6-8    | 10 + 9 of 23                         | 13 + 10 of 23                        |
 | Computing        | 9-12   | 9 + 33 of 58                         | 9 + 33 of 58                         |
 | Personal finance | K-2    | 9 + 6 of 19, and 1 with a helper     | 9 + 6 of 19, and 1 with a helper     |
 | Personal finance | 3-5    | 15 + 3 of 26, and 2 with a helper    | 15 + 3 of 26, and 2 with a helper    |
-| Personal finance | 6-8    | 18 + 16 of 41, and 2 with a helper   | 18 + 16 of 41, and 2 with a helper   |
-| Personal finance | 9-12   | 12 + 25 of 61                        | 12 + 25 of 61                        |
+| Personal finance | 6-8    | 25 + 12 of 41, and 3 with a helper   | 25 + 12 of 41, and 3 with a helper   |
+| Personal finance | 9-12   | 35 + 18 of 61                        | 35 + 18 of 61                        |
 
 Not compared: Arts and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of Pennsylvania. What they found stands in the result of each course.
 

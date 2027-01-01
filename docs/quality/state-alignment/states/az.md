@@ -6,7 +6,7 @@ Department of education: [Arizona Department of Education](https://www.azed.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 225 published courses. "With all courses" counts the 233 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 231 published courses. "With all courses" counts the 239 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 123 + 39 of 292, and 43 with a helper | 123 + 39 of 292, and 43 with a helper |
 | English        | 3-5    | 163 + 9 of 286, and 104 with a helper | 163 + 9 of 286, and 104 with a helper |
 | English        | 6-8    | 140 + 8 of 232, and 84 with a helper  | 140 + 8 of 232, and 84 with a helper  |
-| English        | 9-12   | 42 + 15 of 149, and 47 with a helper  | 42 + 15 of 149, and 47 with a helper  |
+| English        | 9-12   | 42 + 16 of 149, and 52 with a helper  | 42 + 16 of 149, and 52 with a helper  |
 | Social studies | K-2    | 35 + 29 of 87, and 3 with a helper    | 35 + 29 of 87, and 3 with a helper    |
 | Social studies | 3-5    | 39 + 29 of 87, and 7 with a helper    | 39 + 29 of 87, and 7 with a helper    |
 | Social studies | 6-8    | 81 + 39 of 159, and 3 with a helper   | 81 + 39 of 159, and 3 with a helper   |

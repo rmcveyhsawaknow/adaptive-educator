@@ -6,7 +6,7 @@ Department of education: [Virginia Department of Education](https://www.doe.virg
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 225 published courses. "With all courses" counts the 233 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 231 published courses. "With all courses" counts the 239 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 69 + 57 of 234, and 31 with a helper  | 69 + 57 of 234, and 31 with a helper  |
 | English        | 3-5    | 66 + 97 of 257, and 63 with a helper  | 66 + 97 of 257, and 63 with a helper  |
 | English        | 6-8    | 55 + 122 of 244, and 52 with a helper | 55 + 122 of 244, and 52 with a helper |
-| English        | 9-12   | 50 + 140 of 347, and 79 with a helper | 50 + 140 of 347, and 79 with a helper |
+| English        | 9-12   | 50 + 140 of 347, and 83 with a helper | 50 + 140 of 347, and 83 with a helper |
 | Science        | K-2    | 35 + 31 of 130, and 17 with a helper  | 35 + 31 of 130, and 17 with a helper  |
 | Science        | 3-5    | 24 + 54 of 150, and 1 with a helper   | 24 + 54 of 150, and 1 with a helper   |
 | Science        | 6-8    | 25 + 58 of 175, and 3 with a helper   | 25 + 58 of 175, and 3 with a helper   |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 9 + 41 of 154                         | 9 + 41 of 154                         |
 | Social studies | 3-5    | 12 + 54 of 167, and 3 with a helper   | 12 + 54 of 167, and 3 with a helper   |
 | Social studies | 6-8    | 14 + 91 of 210, and 3 with a helper   | 14 + 91 of 210, and 3 with a helper   |
-| Social studies | 9-12   | 4 + 111 of 336, and 7 with a helper   | 4 + 111 of 336, and 7 with a helper   |
+| Social studies | 9-12   | 4 + 115 of 336, and 7 with a helper   | 4 + 115 of 336, and 7 with a helper   |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 1 of our courses with tests or program standards of Virginia. What they found stands in the result of each course.
 

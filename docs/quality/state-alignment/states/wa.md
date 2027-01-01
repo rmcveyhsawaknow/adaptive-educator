@@ -6,7 +6,7 @@ Department of education: [Office of Superintendent of Public Instruction](https:
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 225 published courses. "With all courses" counts the 233 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 231 published courses. "With all courses" counts the 239 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | K-2                | 100 + 5 of 224, and 39 with a helper   | 100 + 5 of 224, and 39 with a helper   |
 | English          | 3-5                | 155 + 4 of 262, and 103 with a helper  | 155 + 4 of 262, and 103 with a helper  |
 | English          | 6-8                | 160 + 11 of 273, and 102 with a helper | 160 + 11 of 273, and 102 with a helper |
-| English          | 9-12               | 70 + 16 of 228, and 48 with a helper   | 70 + 16 of 228, and 48 with a helper   |
+| English          | 9-12               | 80 + 32 of 228, and 59 with a helper   | 80 + 32 of 228, and 59 with a helper   |
 | English          | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science          | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
 | Science          | 3-5                | 44 + 0 of 45, and 1 with a helper      | 44 + 0 of 45, and 1 with a helper      |
@@ -26,15 +26,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2                | 47 + 52 of 141, and 1 with a helper    | 47 + 52 of 141, and 1 with a helper    |
 | Social studies   | 3-5                | 76 + 61 of 194, and 12 with a helper   | 76 + 61 of 194, and 12 with a helper   |
 | Social studies   | 6-8                | 9 + 37 of 72, and 3 with a helper      | 9 + 37 of 72, and 3 with a helper      |
-| Social studies   | 9-12               | 49 + 50 of 132, and 6 with a helper    | 49 + 50 of 132, and 6 with a helper    |
+| Social studies   | 9-12               | 49 + 51 of 132, and 6 with a helper    | 49 + 51 of 132, and 6 with a helper    |
 | Computing        | K-2                | 4 + 6 of 18                            | 13 + 0 of 18, and 5 with a helper      |
 | Computing        | 3-5                | 9 + 12 of 21                           | 11 + 10 of 21                          |
 | Computing        | 6-8                | 10 + 9 of 23                           | 13 + 10 of 23                          |
 | Computing        | 9-12               | 9 + 33 of 58                           | 9 + 33 of 58                           |
 | Personal finance | K-2                | 31 + 16 of 68, and 3 with a helper     | 31 + 16 of 68, and 3 with a helper     |
 | Personal finance | 3-5                | 46 + 39 of 115, and 13 with a helper   | 46 + 39 of 115, and 13 with a helper   |
-| Personal finance | 6-8                | 81 + 59 of 219, and 16 with a helper   | 81 + 59 of 219, and 16 with a helper   |
-| Personal finance | 9-12               | 40 + 70 of 253                         | 40 + 70 of 253                         |
+| Personal finance | 6-8                | 103 + 58 of 219, and 16 with a helper  | 103 + 58 of 219, and 16 with a helper  |
+| Personal finance | 9-12               | 138 + 52 of 253, and 7 with a helper   | 138 + 52 of 253, and 7 with a helper   |
 
 Not compared: Arts and Career and technical education. The reviewers compared 27 of our courses with tests or program standards of Washington. What they found stands in the result of each course.
 
