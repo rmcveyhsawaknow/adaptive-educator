@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "choices-check",
-  "minutes": 22,
+  "minutes": 23,
   "title": "Show what you know: risks and prices",
-  "summary": "Twelve questions about risks, premiums, deductibles and warranties.",
+  "summary": "Thirteen questions about risks, premiums, deductibles and warranties.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -380,6 +380,38 @@
       "explanation": "Both share a risk for a price. The difference is the size of the loss: insurance is worth it for large ones.",
       "difficulty": 2.0,
       "sources": ["service"]
+    },
+    {
+      "id": "t-copay",
+      "type": "choice",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "Two health plans pay for the same things. Plan A: \\$15 for each visit to the doctor. Plan B: \\$50 for each visit. Which plan has the lower premium, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A, because each visit costs less there",
+          "feedback": "The company pays more of each visit, so it asks for more."
+        },
+        {
+          "id": "b",
+          "text": "B, because you pay more of each visit"
+        },
+        {
+          "id": "c",
+          "text": "both the same, because the doctor is the same",
+          "feedback": "What differs is who pays the doctor."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who carries more of the cost in plan B?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The copayment is your part. If it is larger, the company pays less, and can ask for a lower premium. B fits people who seldom see a doctor.",
+      "difficulty": 2.0,
+      "sources": ["health-words"]
     }
   ]
 }
