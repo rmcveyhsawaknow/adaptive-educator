@@ -6,7 +6,7 @@ Department of education: [Nevada Department of Education](https://doe.nv.gov/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 200 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -17,16 +17,16 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2                | 100 + 4 of 224, and 38 with a helper  | 100 + 4 of 224, and 38 with a helper  |
 | English        | 3-5                | 146 + 2 of 262, and 79 with a helper  | 146 + 2 of 262, and 79 with a helper  |
 | English        | 6-8                | 153 + 11 of 273, and 35 with a helper | 153 + 11 of 273, and 35 with a helper |
-| English        | 9-12               | 44 + 15 of 228, and 27 with a helper  | 44 + 15 of 228, and 27 with a helper  |
+| English        | 9-12               | 70 + 16 of 228, and 48 with a helper  | 70 + 16 of 228, and 48 with a helper  |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science        | 3-5                | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
-| Science        | 6-8                | 58 + 1 of 59                          | 58 + 1 of 59                          |
-| Science        | 9-12               | 2 + 24 of 71                          | 2 + 24 of 71                          |
+| Science        | 6-8                | 59 + 0 of 59                          | 59 + 0 of 59                          |
+| Science        | 9-12               | 46 + 14 of 71, and 8 with a helper    | 46 + 14 of 71, and 8 with a helper    |
 | Social studies | K-2                | 15 + 33 of 66                         | 15 + 33 of 66                         |
 | Social studies | 3-5                | 16 + 34 of 100, and 10 with a helper  | 16 + 34 of 100, and 10 with a helper  |
 | Social studies | 6-8                | 22 + 42 of 121, and 3 with a helper   | 22 + 42 of 121, and 3 with a helper   |
-| Social studies | 9-12               | 8 + 52 of 138                         | 8 + 52 of 138                         |
+| Social studies | 9-12               | 30 + 67 of 138, and 3 with a helper   | 30 + 67 of 138, and 3 with a helper   |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Nevada itself.
 
