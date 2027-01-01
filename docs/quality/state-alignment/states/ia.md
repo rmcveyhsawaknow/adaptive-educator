@@ -6,7 +6,7 @@ Department of education: [Iowa Department of Education](https://educate.iowa.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -25,8 +25,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 13 + 31 of 64, and 4 with a helper     | 13 + 31 of 64, and 4 with a helper     |
 | Social studies | 3-5    | 7 + 39 of 71, and 3 with a helper      | 7 + 39 of 71, and 3 with a helper      |
 | Social studies | 6-8    | 19 + 56 of 142                         | 19 + 56 of 142                         |
-| Social studies | 9-12   | 13 + 95 of 212, and 4 with a helper    | 13 + 95 of 212, and 4 with a helper    |
-| Computing      | K-2    | 4 + 6 of 18                            | 7 + 3 of 18, and 3 with a helper       |
+| Social studies | 9-12   | 13 + 87 of 212, and 2 with a helper    | 13 + 87 of 212, and 2 with a helper    |
+| Computing      | K-2    | 4 + 6 of 18                            | 13 + 0 of 18, and 5 with a helper      |
 | Computing      | 3-5    | 9 + 12 of 21                           | 11 + 9 of 21, and 1 with a helper      |
 | Computing      | 6-8    | 10 + 9 of 23                           | 13 + 9 of 23, and 1 with a helper      |
 | Computing      | 9-12   | 9 + 33 of 58                           | 15 + 32 of 58, and 7 with a helper     |

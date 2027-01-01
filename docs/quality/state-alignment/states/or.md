@@ -6,7 +6,7 @@ Department of education: [Oregon Department of Education](https://www.oregon.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2                | 10 + 33 of 70, and 1 with a helper    | 10 + 33 of 70, and 1 with a helper    |
 | Social studies   | 3-5                | 7 + 34 of 94, and 2 with a helper     | 7 + 34 of 94, and 2 with a helper     |
 | Social studies   | 6-8                | 5 + 34 of 84                          | 5 + 34 of 84                          |
-| Social studies   | 9-12               | 5 + 54 of 83                          | 5 + 54 of 83                          |
+| Social studies   | 9-12               | 5 + 51 of 83                          | 5 + 51 of 83                          |
 | Personal finance | 9-12               | 8 + 2 of 16, and 1 with a helper      | 8 + 2 of 16, and 1 with a helper      |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Oregon. What they found stands in the result of each course.

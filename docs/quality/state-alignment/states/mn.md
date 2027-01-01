@@ -6,7 +6,7 @@ Department of education: [Minnesota Department of Education](https://education.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 6 + 33 of 59                          | 6 + 33 of 59                          |
 | Social studies | 3-5    | 3 + 42 of 68                          | 3 + 42 of 68                          |
 | Social studies | 6-8    | 4 + 55 of 104                         | 4 + 55 of 104                         |
-| Social studies | 9-12   | 0 + 61 of 167, and 1 with a helper    | 0 + 61 of 167, and 1 with a helper    |
+| Social studies | 9-12   | 0 + 56 of 167, and 1 with a helper    | 0 + 56 of 167, and 1 with a helper    |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Minnesota itself.
 

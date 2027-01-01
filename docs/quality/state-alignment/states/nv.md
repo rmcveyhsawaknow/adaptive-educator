@@ -6,7 +6,7 @@ Department of education: [Nevada Department of Education](https://doe.nv.gov/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 15 + 33 of 66                          | 15 + 33 of 66                          |
 | Social studies | 3-5                | 16 + 34 of 100, and 10 with a helper   | 16 + 34 of 100, and 10 with a helper   |
 | Social studies | 6-8                | 22 + 42 of 121, and 3 with a helper    | 22 + 42 of 121, and 3 with a helper    |
-| Social studies | 9-12               | 39 + 62 of 138, and 9 with a helper    | 39 + 62 of 138, and 9 with a helper    |
+| Social studies | 9-12               | 35 + 58 of 138, and 3 with a helper    | 35 + 58 of 138, and 3 with a helper    |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Nevada itself.
 

@@ -6,7 +6,7 @@ Department of education: [South Carolina Department of Education](https://ed.sc.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -26,9 +26,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2                | 2 + 25 of 44, and 1 with a helper      | 2 + 25 of 44, and 1 with a helper      |
 | Social studies   | 3-5                | 0 + 30 of 76                           | 0 + 30 of 76                           |
 | Social studies   | 6-8                | 0 + 59 of 96                           | 0 + 59 of 96                           |
-| Social studies   | 9-12               | 5 + 72 of 151                          | 5 + 72 of 151                          |
-| Computing        | K-2                | 4 + 29 of 75                           | 15 + 23 of 75, and 15 with a helper    |
-| Computing        | 3-5                | 15 + 45 of 108, and 2 with a helper    | 42 + 39 of 108, and 9 with a helper    |
+| Social studies   | 9-12               | 4 + 72 of 151                          | 4 + 72 of 151                          |
+| Computing        | K-2                | 4 + 29 of 75                           | 28 + 19 of 75, and 15 with a helper    |
+| Computing        | 3-5                | 15 + 45 of 108, and 2 with a helper    | 50 + 32 of 108, and 9 with a helper    |
 | Computing        | 6-8                | 22 + 49 of 119                         | 34 + 46 of 119, and 2 with a helper    |
 | Computing        | 9-12               | 6 + 73 of 121                          | 10 + 78 of 121, and 4 with a helper    |
 | Personal finance | 9-12               | 27 + 9 of 50                           | 27 + 9 of 50                           |

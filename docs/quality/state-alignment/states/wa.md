@@ -6,7 +6,7 @@ Department of education: [Office of Superintendent of Public Instruction](https:
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -26,8 +26,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2                | 47 + 52 of 141, and 1 with a helper    | 47 + 52 of 141, and 1 with a helper    |
 | Social studies   | 3-5                | 76 + 61 of 194, and 12 with a helper   | 76 + 61 of 194, and 12 with a helper   |
 | Social studies   | 6-8                | 9 + 37 of 72, and 3 with a helper      | 9 + 37 of 72, and 3 with a helper      |
-| Social studies   | 9-12               | 53 + 47 of 132, and 7 with a helper    | 53 + 47 of 132, and 7 with a helper    |
-| Computing        | K-2                | 4 + 6 of 18                            | 7 + 3 of 18, and 3 with a helper       |
+| Social studies   | 9-12               | 41 + 50 of 132, and 1 with a helper    | 41 + 50 of 132, and 1 with a helper    |
+| Computing        | K-2                | 4 + 6 of 18                            | 13 + 0 of 18, and 5 with a helper      |
 | Computing        | 3-5                | 9 + 12 of 21                           | 11 + 9 of 21, and 1 with a helper      |
 | Computing        | 6-8                | 10 + 9 of 23                           | 13 + 9 of 23, and 1 with a helper      |
 | Computing        | 9-12               | 9 + 33 of 58                           | 15 + 32 of 58, and 7 with a helper     |

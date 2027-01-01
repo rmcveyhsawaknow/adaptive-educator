@@ -6,7 +6,7 @@ Department of education: [Texas Education Agency](https://tea.texas.gov/), check
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                   | With all courses                        |
 | -------------- | ------ | --------------------------------------- | --------------------------------------- |
@@ -25,9 +25,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 21 + 44 of 133, and 6 with a helper     | 21 + 44 of 133, and 6 with a helper     |
 | Social studies | 3-5    | 19 + 72 of 198, and 10 with a helper    | 19 + 72 of 198, and 10 with a helper    |
 | Social studies | 6-8    | 18 + 113 of 240, and 6 with a helper    | 18 + 113 of 240, and 6 with a helper    |
-| Social studies | 9-12   | 10 + 219 of 957, and 19 with a helper   | 10 + 219 of 957, and 19 with a helper   |
-| Computing      | K-2    | 4 + 26 of 61                            | 11 + 27 of 61, and 7 with a helper      |
-| Computing      | 3-5    | 3 + 48 of 88                            | 33 + 33 of 88, and 8 with a helper      |
+| Social studies | 9-12   | 10 + 208 of 957, and 12 with a helper   | 10 + 208 of 957, and 12 with a helper   |
+| Computing      | K-2    | 4 + 26 of 61                            | 28 + 21 of 61, and 7 with a helper      |
+| Computing      | 3-5    | 3 + 48 of 88                            | 34 + 33 of 88, and 8 with a helper      |
 | Computing      | 6-8    | 9 + 51 of 110                           | 27 + 50 of 110, and 6 with a helper     |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 137 of our courses with tests or program standards of Texas. What they found stands in the result of each course.

@@ -6,7 +6,7 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -25,8 +25,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2                | 11 + 24 of 55                         | 11 + 24 of 55                         |
 | Social studies   | 3-5                | 2 + 29 of 69                          | 2 + 29 of 69                          |
 | Social studies   | 6-8                | 1 + 52 of 127                         | 1 + 52 of 127                         |
-| Social studies   | 9-12               | 3 + 119 of 265                        | 3 + 119 of 265                        |
-| Computing        | K-2                | 13 + 22 of 57                         | 19 + 19 of 57, and 5 with a helper    |
+| Social studies   | 9-12               | 1 + 108 of 265                        | 1 + 108 of 265                        |
+| Computing        | K-2                | 13 + 22 of 57                         | 36 + 10 of 57, and 11 with a helper   |
 | Computing        | 3-5                | 13 + 41 of 66                         | 21 + 36 of 66, and 8 with a helper    |
 | Computing        | 6-8                | 16 + 36 of 66                         | 29 + 34 of 66                         |
 | Computing        | 9-12               | 6 + 37 of 54                          | 12 + 36 of 54, and 3 with a helper    |

@@ -6,7 +6,7 @@ Department of education: [California Department of Education](https://www.cde.ca
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -26,9 +26,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 5 + 13 of 44, and 1 with a helper      | 5 + 13 of 44, and 1 with a helper      |
 | Social studies | 3-5                | 6 + 23 of 95                           | 6 + 23 of 95                           |
 | Social studies | 6-8                | 0 + 40 of 179                          | 0 + 40 of 179                          |
-| Social studies | 9-12               | 0 + 92 of 178                          | 0 + 92 of 178                          |
+| Social studies | 9-12               | 0 + 78 of 178                          | 0 + 78 of 178                          |
 | Social studies | More than one band | 0 + 5 of 5                             | 0 + 5 of 5                             |
-| Computing      | K-2                | 3 + 8 of 20                            | 7 + 5 of 20, and 2 with a helper       |
+| Computing      | K-2                | 3 + 8 of 20                            | 13 + 2 of 20, and 4 with a helper      |
 | Computing      | 3-5                | 9 + 13 of 23                           | 12 + 10 of 23, and 1 with a helper     |
 | Computing      | 6-8                | 9 + 11 of 24                           | 12 + 11 of 24, and 1 with a helper     |
 | Computing      | 9-12               | 6 + 37 of 60                           | 12 + 36 of 60, and 7 with a helper     |
