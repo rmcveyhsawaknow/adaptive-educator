@@ -6,8 +6,8 @@ The 31 trades and workshop courses that had passed the content review, evaluated
 
 - The courses explain well. In 28 of 31 the subject expert found no gap in how they explain why something works.
 - **No course has a mistake that stops a release.** In the four electrical courses, "Wire a light", "Plan and wire a room", "Electrical work after the first circuit" and "Conduit and the code", a dead test now counts only while the lock stays on. Whoever takes the lock off has to test again.
-- In four courses something smaller is wrong ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)). The lab of "Cut and choose metals" stops a learner who forgot to look at the loose screws, which is right, but the heading says that a screw is tight, which is not true. In "Motors and controls", "Maintenance step by step" and "Sinks, toilets and water heaters", a review in the final check gives an untrue reason in a rare case, such as when only a last look was left out.
-- In the other 27 courses no statement, answer or lab is known to be wrong. In the first round something was wrong in all of the first 16. The final check of "Measure, mark and build" now stops a hammer that nobody checked. The safety gaps of the earlier rounds, such as changing wires without a new test or switching a line on before the crew is clear, are closed.
+- In three courses something smaller is wrong ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)). In "Motors and controls", "Maintenance step by step" and "Sinks, toilets and water heaters", a review in the final check gives an untrue reason in a rare case, such as when only a last look was left out.
+- In the other 28 courses no statement, answer or lab is known to be wrong. In the first round something was wrong in all of the first 16. The final check of "Measure, mark and build" now stops a hammer that nobody checked. The safety gaps of the earlier rounds, such as changing wires without a new test or switching a line on before the crew is clear, are closed.
 - **The key safety steps count in the final checks.** Without the helmet or the glasses nobody passes any more, and nobody connects a wire without the lock. In the three electrical courses where a wire or an outlet could still come off without the lock, this is stopped now, too.
 - In a few of the older courses, such as "Cut, drill and join" and "Gears and machines", a learner can still pass the final check with every question on one skill wrong, because a practical task counts for that skill, too. In the newer ones this is closed.
 - The courses name few coded standards, 10 of 43 lines of coverage are full. They teach more than they name: the reviewers found 145 further links to shared standards.
@@ -17,7 +17,7 @@ What is left to fix is in [#1465](https://github.com/rmcveyhsawaknow/adaptive-ed
 
 ## Ratings
 
-3 strong, 2 sound, 1 weak, 0 fails, – cannot be judged. [The questions](../state-alignment.md#questions) explain S, T, C and X. "Fully covered" counts the named standards and their coded parts. Never add the ratings up. A star marks a course that was corrected after this result.
+3 strong, 2 sound, 1 weak, 0 fails, – cannot be judged. [The questions](../state-alignment.md#questions) explain S, T, C and X. "Fully covered" counts the named standards and their coded parts. Never add the ratings up.
 
 | Course                                                                                          | S1  | S2  | S3  | S4  | T1  | T2  | T3  | T4  | T5  | C1  | C2  | X1  | X2  | X3  | Fully covered |
 | ----------------------------------------------------------------------------------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ------------- |
@@ -49,7 +49,7 @@ What is left to fix is in [#1465](https://github.com/rmcveyhsawaknow/adaptive-ed
 | [shape-metal](courses/shape-metal.json)                                                         | 2   | 3   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 3   | 3   | 1   | 2   | 0 of 1        |
 | [under-the-car](courses/under-the-car.json)                                                     | 3   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 2        |
 | [conduit-and-the-code](courses/conduit-and-the-code.json)                                       | 2   | 3   | 2   | 3   | 3   | 2   | 2   | 2   | 3   | 1   | 3   | 2   | 1   | 2   | 0 of 1        |
-| [cut-and-choose-metals](courses/cut-and-choose-metals.json) \*                                  | 1   | 3   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
+| [cut-and-choose-metals](courses/cut-and-choose-metals.json)                                     | 2   | 3   | 2   | 2   | 2   | 2   | 2   | 2   | 2   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
 | [heat-the-house](courses/heat-the-house.json)                                                   | 2   | 3   | 2   | 2   | 3   | 2   | 3   | 2   | 3   | 1   | 1   | 2   | 1   | 2   | 0 of 1        |
 | [sinks-toilets-water-heaters](courses/sinks-toilets-water-heaters.json)                         | 1   | 3   | 2   | 2   | 3   | 2   | 2   | 2   | 3   | 1   | 2   | 2   | 1   | 2   | 0 of 1        |
 
