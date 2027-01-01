@@ -1,37 +1,37 @@
 # Massachusetts
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Massachusetts. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Massachusetts. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Massachusetts Department of Elementary and Secondary Education](https://www.doe.mass.edu/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 58 + 11 of 79, and 9 with a helper    | 58 + 11 of 79, and 9 with a helper    |
-| Math           | 3-5    | 92 + 9 of 115                         | 92 + 9 of 115                         |
-| Math           | 6-8    | 23 + 29 of 135                        | 23 + 29 of 135                        |
-| Math           | 9-12   | 456 + 102 of 672, and 9 with a helper | 456 + 102 of 672, and 9 with a helper |
-| English        | K-2    | 88 + 15 of 235, and 34 with a helper  | 88 + 15 of 235, and 34 with a helper  |
-| English        | 3-5    | 123 + 26 of 275, and 74 with a helper | 123 + 26 of 275, and 74 with a helper |
-| English        | 6-8    | 10 + 34 of 282, and 9 with a helper   | 10 + 34 of 282, and 9 with a helper   |
-| English        | 9-12   | 52 + 79 of 252                        | 52 + 79 of 252                        |
-| Science        | K-2    | 16 + 12 of 32, and 2 with a helper    | 16 + 12 of 32, and 2 with a helper    |
-| Science        | 3-5    | 30 + 16 of 49, and 1 with a helper    | 30 + 16 of 49, and 1 with a helper    |
-| Science        | 6-8    | 31 + 27 of 73                         | 31 + 27 of 73                         |
+| Math           | 3-5    | 113 + 2 of 115                        | 113 + 2 of 115                        |
+| Math           | 6-8    | 129 + 4 of 135                        | 129 + 4 of 135                        |
+| Math           | 9-12   | 501 + 57 of 672, and 9 with a helper  | 501 + 57 of 672, and 9 with a helper  |
+| English        | K-2    | 92 + 10 of 235, and 36 with a helper  | 92 + 10 of 235, and 36 with a helper  |
+| English        | 3-5    | 132 + 17 of 275, and 75 with a helper | 132 + 17 of 275, and 75 with a helper |
+| English        | 6-8    | 105 + 38 of 282, and 37 with a helper | 105 + 38 of 282, and 37 with a helper |
+| English        | 9-12   | 61 + 55 of 252, and 38 with a helper  | 61 + 55 of 252, and 38 with a helper  |
+| Science        | K-2    | 16 + 11 of 32, and 3 with a helper    | 16 + 11 of 32, and 3 with a helper    |
+| Science        | 3-5    | 31 + 15 of 49, and 1 with a helper    | 31 + 15 of 49, and 1 with a helper    |
+| Science        | 6-8    | 43 + 18 of 73                         | 43 + 18 of 73                         |
 | Science        | 9-12   | 14 + 47 of 84                         | 14 + 47 of 84                         |
-| Social studies | K-2    | 28 + 41 of 154, and 14 with a helper  | 28 + 41 of 154, and 14 with a helper  |
-| Social studies | 3-5    | 27 + 74 of 234, and 56 with a helper  | 27 + 74 of 234, and 56 with a helper  |
-| Social studies | 6-8    | 9 + 50 of 176                         | 9 + 50 of 176                         |
-| Social studies | 9-12   | 12 + 179 of 398                       | 12 + 179 of 398                       |
-| Computing      | K-2    | 1 + 14 of 45                          | 6 + 19 of 45, and 2 with a helper     |
-| Computing      | 3-5    | 10 + 25 of 66, and 1 with a helper    | 12 + 26 of 66, and 1 with a helper    |
+| Social studies | K-2    | 29 + 34 of 154, and 20 with a helper  | 29 + 34 of 154, and 20 with a helper  |
+| Social studies | 3-5    | 28 + 79 of 234, and 56 with a helper  | 28 + 79 of 234, and 56 with a helper  |
+| Social studies | 6-8    | 15 + 51 of 176                        | 15 + 51 of 176                        |
+| Social studies | 9-12   | 15 + 179 of 398, and 2 with a helper  | 15 + 179 of 398, and 2 with a helper  |
+| Computing      | K-2    | 1 + 14 of 45                          | 12 + 11 of 45, and 4 with a helper    |
+| Computing      | 3-5    | 10 + 25 of 66, and 1 with a helper    | 16 + 29 of 66, and 2 with a helper    |
 | Computing      | 6-8    | 4 + 32 of 71                          | 4 + 32 of 71                          |
-| Computing      | 9-12   | 3 + 33 of 65                          | 3 + 33 of 65                          |
+| Computing      | 9-12   | 3 + 32 of 65, and 1 with a helper     | 3 + 32 of 65, and 1 with a helper     |
 
-Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 116 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 118 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
 
 ## Standards
 

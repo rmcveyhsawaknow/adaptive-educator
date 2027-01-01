@@ -46,10 +46,12 @@ test('no count is larger than the number of codes, and publishing can only add',
   for (const state of Object.keys(STATES) as StateCode[]) {
     const { today, all } = report.states[state]
     for (const [subject, bands] of Object.entries(all))
-      for (const [band, [covered, part, total]] of Object.entries(bands)) {
-        expect(covered + part, `${state} ${subject} ${band}`).toBeLessThanOrEqual(total)
+      for (const [band, [covered, part, total, helped = 0]] of Object.entries(bands)) {
+        // What a helper checks is counted apart, and publishing can move a standard there.
+        const reached = covered + part + helped
+        expect(reached, `${state} ${subject} ${band}`).toBeLessThanOrEqual(total)
         const now = today[subject as 'math']?.[band as 'K-2'] ?? [0, 0, 0]
-        expect(now[0] + now[1], `${state} ${subject} ${band}`).toBeLessThanOrEqual(covered + part)
+        expect(now[0] + now[1] + (now[3] ?? 0), `${state} ${subject} ${band}`).toBeLessThanOrEqual(reached)
       }
   }
 })

@@ -1,38 +1,38 @@
 # North Dakota
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of North Dakota. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of North Dakota. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [North Dakota Department of Public Instruction](https://www.nd.gov/dpi/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
-| Math             | K-2                | 34 + 27 of 80, and 8 with a helper   | 34 + 27 of 80, and 8 with a helper   |
-| Math             | 3-5                | 48 + 27 of 91, and 2 with a helper   | 48 + 27 of 91, and 2 with a helper   |
-| Math             | 6-8                | 15 + 25 of 79                        | 15 + 25 of 79                        |
-| Math             | 9-12               | 115 + 44 of 197, and 3 with a helper | 115 + 44 of 197, and 3 with a helper |
-| English          | K-2                | 48 + 66 of 202, and 31 with a helper | 48 + 66 of 202, and 31 with a helper |
-| English          | 3-5                | 56 + 90 of 211, and 36 with a helper | 56 + 90 of 211, and 36 with a helper |
-| English          | 6-8                | 3 + 27 of 123, and 11 with a helper  | 3 + 27 of 123, and 11 with a helper  |
-| English          | 9-12               | 11 + 66 of 101                       | 11 + 66 of 101                       |
-| Science          | K-2                | 22 + 6 of 33, and 4 with a helper    | 22 + 6 of 33, and 4 with a helper    |
-| Science          | 3-5                | 38 + 4 of 42                         | 38 + 4 of 42                         |
-| Science          | 6-8                | 40 + 15 of 58                        | 40 + 15 of 58                        |
+| Math             | K-2                | 33 + 28 of 80, and 8 with a helper   | 33 + 28 of 80, and 8 with a helper   |
+| Math             | 3-5                | 67 + 22 of 91                        | 67 + 22 of 91                        |
+| Math             | 6-8                | 65 + 10 of 79                        | 65 + 10 of 79                        |
+| Math             | 9-12               | 129 + 30 of 197, and 3 with a helper | 129 + 30 of 197, and 3 with a helper |
+| English          | K-2                | 51 + 61 of 202, and 33 with a helper | 51 + 61 of 202, and 33 with a helper |
+| English          | 3-5                | 67 + 85 of 211, and 36 with a helper | 67 + 85 of 211, and 36 with a helper |
+| English          | 6-8                | 42 + 20 of 123, and 27 with a helper | 42 + 20 of 123, and 27 with a helper |
+| English          | 9-12               | 14 + 48 of 101, and 26 with a helper | 14 + 48 of 101, and 26 with a helper |
+| Science          | K-2                | 23 + 3 of 33, and 6 with a helper    | 23 + 3 of 33, and 6 with a helper    |
+| Science          | 3-5                | 39 + 3 of 42                         | 39 + 3 of 42                         |
+| Science          | 6-8                | 56 + 2 of 58                         | 56 + 2 of 58                         |
 | Science          | 9-12               | 31 + 35 of 69                        | 31 + 35 of 69                        |
 | Social studies   | K-2                | 2 + 2 of 19                          | 2 + 2 of 19                          |
-| Social studies   | 3-5                | 3 + 10 of 33                         | 3 + 10 of 33                         |
-| Social studies   | More than one band | 5 + 44 of 147                        | 5 + 44 of 147                        |
-| Computing        | K-2                | 9 + 25 of 79                         | 18 + 33 of 79, and 4 with a helper   |
-| Computing        | 3-5                | 14 + 37 of 79                        | 14 + 40 of 79                        |
+| Social studies   | 3-5                | 3 + 13 of 33, and 1 with a helper    | 3 + 13 of 33, and 1 with a helper    |
+| Social studies   | More than one band | 6 + 44 of 147, and 1 with a helper   | 6 + 44 of 147, and 1 with a helper   |
+| Computing        | K-2                | 9 + 25 of 79                         | 37 + 14 of 79, and 4 with a helper   |
+| Computing        | 3-5                | 14 + 37 of 79                        | 16 + 42 of 79, and 2 with a helper   |
 | Computing        | 6-8                | 9 + 45 of 82                         | 9 + 45 of 82                         |
 | Computing        | 9-12               | 2 + 21 of 50                         | 2 + 21 of 50                         |
-| Personal finance | K-2                | 6 + 23 of 48                         | 6 + 23 of 48                         |
-| Personal finance | 3-5                | 1 + 30 of 57                         | 1 + 30 of 57                         |
-| Personal finance | 6-8                | 3 + 48 of 69                         | 3 + 54 of 69                         |
-| Personal finance | 9-12               | 0 + 17 of 44                         | 2 + 21 of 44                         |
+| Personal finance | K-2                | 6 + 23 of 48                         | 10 + 27 of 48                        |
+| Personal finance | 3-5                | 1 + 30 of 57                         | 1 + 42 of 57                         |
+| Personal finance | 6-8                | 4 + 47 of 69                         | 5 + 60 of 69                         |
+| Personal finance | 9-12               | 0 + 17 of 44                         | 4 + 22 of 44                         |
 
 Not compared: Arts and Career and technical education. No course was compared with a test of North Dakota itself.
 

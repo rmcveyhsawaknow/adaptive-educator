@@ -1,33 +1,33 @@
 # Virginia
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Virginia. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Virginia. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Virginia Department of Education](https://www.doe.virginia.gov/), checked 2026-12-27.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 46 + 113 of 211, and 6 with a helper  | 46 + 113 of 211, and 6 with a helper  |
-| Math           | 3-5    | 78 + 125 of 310, and 5 with a helper  | 78 + 125 of 310, and 5 with a helper  |
-| Math           | 6-8    | 40 + 92 of 265                        | 40 + 92 of 265                        |
-| Math           | 9-12   | 165 + 275 of 868                      | 165 + 275 of 868                      |
-| English        | K-2    | 66 + 56 of 234, and 30 with a helper  | 66 + 56 of 234, and 30 with a helper  |
-| English        | 3-5    | 51 + 115 of 257, and 44 with a helper | 51 + 115 of 257, and 44 with a helper |
-| English        | 6-8    | 4 + 50 of 244, and 9 with a helper    | 4 + 50 of 244, and 9 with a helper    |
-| English        | 9-12   | 41 + 191 of 347                       | 41 + 191 of 347                       |
-| Science        | K-2    | 36 + 35 of 130, and 8 with a helper   | 36 + 35 of 130, and 8 with a helper   |
-| Science        | 3-5    | 22 + 54 of 150                        | 22 + 54 of 150                        |
-| Science        | 6-8    | 16 + 56 of 175                        | 16 + 56 of 175                        |
-| Science        | 9-12   | 18 + 80 of 261                        | 18 + 80 of 261                        |
-| Social studies | K-2    | 6 + 43 of 154                         | 6 + 43 of 154                         |
-| Social studies | 3-5    | 10 + 51 of 167, and 3 with a helper   | 10 + 51 of 167, and 3 with a helper   |
-| Social studies | 6-8    | 13 + 91 of 210                        | 13 + 91 of 210                        |
-| Social studies | 9-12   | 4 + 113 of 336                        | 4 + 113 of 336                        |
+| Math           | K-2    | 47 + 112 of 211, and 6 with a helper  | 47 + 112 of 211, and 6 with a helper  |
+| Math           | 3-5    | 103 + 145 of 310                      | 103 + 145 of 310                      |
+| Math           | 6-8    | 120 + 107 of 265                      | 120 + 107 of 265                      |
+| Math           | 9-12   | 185 + 258 of 868                      | 185 + 258 of 868                      |
+| English        | K-2    | 69 + 52 of 234, and 31 with a helper  | 69 + 52 of 234, and 31 with a helper  |
+| English        | 3-5    | 61 + 103 of 257, and 50 with a helper | 61 + 103 of 257, and 50 with a helper |
+| English        | 6-8    | 37 + 95 of 244, and 26 with a helper  | 37 + 95 of 244, and 26 with a helper  |
+| English        | 9-12   | 43 + 169 of 347, and 55 with a helper | 43 + 169 of 347, and 55 with a helper |
+| Science        | K-2    | 35 + 31 of 130, and 17 with a helper  | 35 + 31 of 130, and 17 with a helper  |
+| Science        | 3-5    | 24 + 51 of 150, and 1 with a helper   | 24 + 51 of 150, and 1 with a helper   |
+| Science        | 6-8    | 24 + 58 of 175                        | 24 + 58 of 175                        |
+| Science        | 9-12   | 19 + 80 of 261                        | 19 + 80 of 261                        |
+| Social studies | K-2    | 8 + 42 of 154                         | 8 + 42 of 154                         |
+| Social studies | 3-5    | 11 + 55 of 167, and 3 with a helper   | 11 + 55 of 167, and 3 with a helper   |
+| Social studies | 6-8    | 14 + 90 of 210, and 1 with a helper   | 14 + 90 of 210, and 1 with a helper   |
+| Social studies | 9-12   | 4 + 115 of 336                        | 4 + 115 of 336                        |
 
-Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Virginia itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 1 of our courses with tests or program standards of Virginia. What they found stands in the result of each course.
 
 ## Standards
 

@@ -2676,18 +2676,64 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
   })
 
   it('knows a frame with other sides from the right one', async () => {
-    const { session, world, upTo } = await startLab('move-turn-measure', 'survey-the-lake')
-    upTo('frame-draw')
+    const { session, world, upTo, attempt } = await startLab('move-turn-measure', 'survey-the-lake')
+    upTo('frame-across')
     drawCorners(world, 'frame', [
       [0, 0],
       [6, 0],
-      [2, 4],
+      [2, 3],
     ])
     session.check()
-    expect(session.isDone('frame-draw')).toBe(false)
-    drawCorners(world, 'frame', CORNERS['frame-draw']!)
+    expect(session.isDone('frame-across')).toBe(false)
+    // Each right setting counts when it is checked alone.
+    drawCorners(world, 'frame', [
+      [0, 0],
+      [6, 0],
+      [3, 3],
+    ])
     session.check()
-    expect(session.isDone('frame-draw')).toBe(true)
+    expect(session.isDone('frame-across')).toBe(true)
+    expect(session.isDone('frame-up')).toBe(false)
+    // The height is right, but the side AB is longer now.
+    drawCorners(world, 'frame', [
+      [0, 0],
+      [7, 0],
+      [3, 4],
+    ])
+    session.check()
+    expect(session.isDone('frame-up')).toBe(true)
+    attempt('frame-check')
+    expect(session.isDone('frame-check')).toBe(false)
+    drawCorners(world, 'frame', [
+      [0, 0],
+      [6, 0],
+      [3, 4],
+    ])
+    attempt('frame-check')
+    expect(session.isDone('frame-check')).toBe(true)
+  })
+
+  it('wants all other animals in the meadow at the end', async () => {
+    const { session, world, upTo, attempt } = await startLab(
+      'food-webs-and-healthy-places',
+      'model-a-meadow',
+    )
+    const mice = (value: string) =>
+      world.perform(
+        world
+          .actionsFor('web')
+          .find(({ deed }) => deed.action === 'set' && deed.property === 'mice' && deed.value === value)!
+          .id,
+      )
+    upTo('see-web')
+    world.pointAt('web')
+    mice('gone')
+    attempt('see-web')
+    expect(session.isDone('see-web')).toBe(false)
+    expect(session.feedback?.text).toMatch(/The mice should still be there/)
+    mice('there')
+    attempt('see-web')
+    expect(session.isDone('see-web')).toBe(true)
   })
 
   it('sends a message only over the right cables and to the right server', async () => {
@@ -2766,12 +2812,123 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
   it('refuses 48 inches for the headphone hole and says why', async () => {
     const { session, world, upTo } = await startLab('design-for-people', 'a-ticket-machine-for-everyone')
     upTo('plug-height')
+    // Leaving it where it is costs nothing. Coming back to it is an answer.
+    session.check()
+    expect(session.feedback?.kind).toBe('order')
+    world.set('high', 'at', 47)
+    world.set('high', 'at', 48)
     session.check()
     expect(session.isDone('plug-height')).toBe(false)
     expect(session.feedback?.text).toMatch(/42 inches or lower/)
     world.set('high', 'at', 18)
     session.check()
     expect(session.isDone('plug-height')).toBe(true)
+  })
+
+  it('counts no miss for a Check right after a look that was right', async () => {
+    const { session, upTo } = await startLab('sun-water-and-earth', 'over-the-mountain')
+    upTo('go-up')
+    session.check()
+    expect(session.feedback).toMatchObject({
+      kind: 'order',
+      text: expect.stringMatching(/^There is nothing new to check yet\. Next: /) as string,
+    })
+    upTo('lost-rain')
+    session.check()
+    expect(session.feedback?.kind).toBe('order')
+  })
+
+  it.each([
+    // The house on the map gives a column and a row, and nobody has set them yet.
+    ['maps-that-show-why', 'a-town-and-the-world', 'home-across'],
+    ['maps-that-show-why', 'a-town-and-the-world', 'home-down'],
+    // The misses follow from the slope.
+    ['data-and-chance', 'the-fish-count', 'trend-start'],
+    ['lift-load-and-store', 'two-crates-and-a-forklift', 'strap'],
+    ['microbes-and-the-clean-lab', 'trace-the-yellow-germ', 'set-warm'],
+  ])('counts no miss in %s, %s for %s, which only moved along', async (course, lab, step) => {
+    const { session, upTo } = await startLab(course, lab)
+    upTo(step)
+    expect(session.isDone(step)).toBe(false)
+    session.check()
+    expect(session.feedback?.kind).toBe('order')
+  })
+
+  it('says so when another animal was taken out of the meadow', async () => {
+    const { session, world } = await startLab('food-webs-and-healthy-places', 'model-a-meadow')
+    world.pointAt('web')
+    const takeOut = (animal: string) =>
+      world.perform(world.actionsFor('web').find(({ deed }) => deed.property === animal)!.id)
+    takeOut('mice')
+    session.check()
+    expect(session.feedback).toMatchObject({
+      kind: 'order',
+      text: expect.stringMatching(
+        /^What you changed is not what is asked for yet\. Next: Take out/,
+      ) as string,
+    })
+    takeOut('grasshoppers')
+    session.check()
+    expect(session.isDone('no-hoppers')).toBe(true)
+  })
+
+  it('takes an empty press for work that goes on, and a letter too few for a wrong spelling', async () => {
+    const { session, world, upTo } = await startLab('find-out-and-write', 'set-the-type')
+    upTo('spell-stopping')
+    world.pointAt('word')
+    const lay = (letters: string[]) => {
+      for (const id of letters) {
+        world.perform(`pick-up:letter-${id}`)
+        world.perform('receive:word')
+      }
+    }
+    lay(['s'])
+    world.perform('pick-up:letter-s')
+    world.perform('put-back:letter-s')
+    session.check()
+    expect(session.feedback?.text).toMatch(/^Not finished yet/)
+    lay(['s', 't', 'o', 'p', 'i', 'n', 'g'])
+    session.check()
+    expect(session.feedback?.kind).toBe('miss')
+  })
+
+  it('says nothing about a finished setting that was moved and put back', async () => {
+    const { session, world, upTo } = await startLab('a-home-a-car-a-school', 'a-home-and-its-loan')
+    upTo('set-short')
+    const { target, check } = session.step!
+    if (check.type !== 'equals') throw new Error('The lab has changed')
+    const value = Number(check.value)
+    world.set(target, check.property, value)
+    session.check()
+    expect(session.isDone('set-short')).toBe(true)
+    world.set(target, check.property, value - 1)
+    world.set(target, check.property, value)
+    session.check()
+    expect(session.feedback?.text).toMatch(/^There is nothing new to check yet/)
+  })
+
+  it('counts a wrong thing on a train for letters', async () => {
+    const { session, world, upTo } = await startLab('sounds-and-letters', 'sort-and-build')
+    upTo('build-cat')
+    const { target } = session.step!
+    const sock = world.things.find(({ id, name }) => /sock/i.test(name) && id !== target)!
+    world.pointAt(sock.id)
+    world.perform(`pick-up:${sock.id}`)
+    world.pointAt(target)
+    world.perform(`receive:${target}`)
+    session.check()
+    expect(session.feedback?.kind).toBe('miss')
+  })
+
+  it('counts every card in a row, also one with a hyphen in its id', async () => {
+    const { session, world, upTo } = await startLab('read-short-words', 'build-words')
+    upTo('build-rainbow')
+    const { target } = session.step!
+    world.pointAt(target)
+    world.perform('pick-up:letter-p')
+    world.perform(`receive:${target}`)
+    session.check()
+    expect(session.feedback?.text).toMatch(/^Not finished yet/)
   })
 
   it('tells a learner who skipped a Check on the globe to show the climates again', async () => {

@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "make-and-explain",
-  "minutes": 30,
+  "minutes": 36,
   "title": "Make it and explain it",
-  "summary": "Fifteen tasks: make a dot plot, a box plot, a table and a line, and explain what data and chances say.",
+  "summary": "Nineteen tasks: make a dot plot, a box plot, a table and a line, and explain what data and chances say.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "fit-lines",
+      "title": "Lines",
+      "domains": ["math.data.fit-lines"],
+      "floor": 0.3
+    },
+    {
+      "id": "bell-curve",
+      "title": "Shapes and the bell curve",
+      "domains": ["math.data.bell-curve"],
+      "floor": 0.3
+    },
+    {
+      "id": "two-way-tables",
+      "title": "Tables",
+      "domains": ["math.data.two-way-tables"],
+      "floor": 0.3
+    },
+    {
+      "id": "events",
+      "title": "Events",
+      "domains": ["math.data.events"],
+      "floor": 0.3
+    }
+  ],
   "items": [
     {
       "id": "t-situation",
@@ -245,18 +271,125 @@
       "difficulty": 1.8
     },
     {
+      "id": "t-residual-plot",
+      "type": "choice",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "The line $y = 2x + 1$ predicts the values for x = 1, 2, 3, 4 and 5. The real values are 4, 4, 8, 8 and 12. Which graph shows the residuals, and what does it say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "P, and the line is the wrong kind of model",
+          "feedback": "P is right. But is there a bend?"
+        },
+        {
+          "id": "b",
+          "text": "P, and a line fits, because there is no bend"
+        },
+        {
+          "id": "c",
+          "text": "Q, and a line fits, because there is no bend",
+          "feedback": "The residual is the real value minus the predicted one."
+        },
+        {
+          "id": "d",
+          "text": "R, and the line gets worse to the right",
+          "feedback": "Work out the last residual: 12 − 11."
+        }
+      ],
+      "answer": "b",
+      "explanation": "The line predicts 3, 5, 7, 9 and 11. The residuals are +1, −1, +1, −1 and +1. They lie above and below 0 without a bend.",
+      "difficulty": 2.7,
+      "image": {
+        "src": "media/t-residual-plots.svg",
+        "alt": "Three graphs with five dots each around a level line. P: up, down, up, down, up. Q: down, up, down, up, down. R: falling from above to below."
+      }
+    },
+    {
+      "id": "t-start",
+      "type": "choice",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "For a water tank, y = 60 − 4x fits the data. x is the time in hours, and y the water in liters. What do the numbers mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It held 60 liters at the start and loses 4 liters each hour."
+        },
+        {
+          "id": "b",
+          "text": "It holds 60 liters after 4 hours, and then it is full.",
+          "feedback": "Put in x = 4."
+        },
+        {
+          "id": "c",
+          "text": "It loses 60 liters each hour and is empty after 4 hours.",
+          "feedback": "Which number belongs to x?"
+        }
+      ],
+      "answer": "a",
+      "explanation": "For x = 0, y is 60: this is the start. The slope −4 is the change in each hour.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-orders",
+      "type": "numeric",
+      "skills": ["math.data.events"],
+      "prompt": "A club has 9 members. How many ways are there to choose a head and a treasurer?",
+      "answer": 72,
+      "mistakes": [
+        {
+          "answer": 36,
+          "feedback": "This counts pairs. Here it matters who does what."
+        },
+        {
+          "answer": 81,
+          "feedback": "One person can’t do both."
+        },
+        {
+          "answer": 17,
+          "feedback": "Multiply for the two places."
+        }
+      ],
+      "explanation": "9 × 8 = 72. The order counts, because the two places differ.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-chance-orders",
+      "type": "choice",
+      "skills": ["math.data.events"],
+      "prompt": "Five numbered cards, 1 to 5, are mixed. You turn over three of them, one after the other. What is the chance that you see 1, 2, 3 in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{1}{10}$",
+          "feedback": "This counts groups. Here the order matters."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{1}{60}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{1}{125}$",
+          "feedback": "A card can’t come twice."
+        }
+      ],
+      "answer": "b",
+      "explanation": "There are 5 × 4 × 3 = 60 orders of three cards, and all are equally likely. One of them is 1, 2, 3.",
+      "difficulty": 2.6
+    },
+    {
       "id": "t-line",
       "type": "task",
       "skills": ["math.data.fit-lines"],
       "prompt": "Fit a line.",
-      "explanation": "About 2 more for each week, starting near 3: $y = 2x + 3$ fits well.",
+      "explanation": "About 2 more for each day, starting near 3: $y = 2x + 3$ fits well.",
       "difficulty": 1.8,
       "points": 1,
-      "goal": "The dots show how much six kittens weigh, in 100 grams, after 1 to 6 weeks. The weeks go across, and the weight goes up. Set the slope and the start of a line that runs through the middle of the dots. On average, the dots should be at most 1 away from your line. Look closely at the graph when it fits.",
+      "goal": "The dots show how tall six (made-up) bean plants are, in centimeters, after 1 to 6 days in the sun. The days go across, and the height goes up. Set the slope and the start of a line that runs through the middle of the dots. On average, the dots should be at most 1 away from your line. Look closely at the graph when it fits.",
       "materials": [
         {
           "id": "scatter",
-          "name": "Graph “Kittens”",
+          "name": "Graph “Bean plants”",
           "equipment": "graph-board",
           "values": {
             "x-from": 0,
@@ -299,7 +432,7 @@
                 "min": 1.5,
                 "max": 2.5
               },
-              "feedback": "How much heavier do the kittens get each week, about?"
+              "feedback": "How much taller are the plants for each day, about?"
             },
             {
               "id": "t-start",

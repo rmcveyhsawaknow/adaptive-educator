@@ -5,7 +5,7 @@
   "summary": "Learn what colors, shapes, and lights from above tell about a place.",
   "skills": ["geography.maps.read-from-above"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "steps": [
     {
       "id": "recall",
@@ -74,13 +74,15 @@
     {
       "id": "dry",
       "type": "image",
-      "title": "From where to why",
+      "title": "A real photo: from where to why",
       "image": {
-        "src": "media/dry-land.svg",
-        "alt": "Seen from above: tan desert with a green strip and a blue river in it."
+        "src": "media/nile-from-space.webp",
+        "alt": "A satellite photo of Egypt by day. Tan desert. A thin green strip runs up from the bottom and opens into a wide green fan at a dark blue sea.",
+        "caption": "Photo from a satellite: NASA, 2003",
+        "source": "nasa-nile-day"
       },
-      "body": "Now put it together. The land is dry. Along the river, it is green. People can grow food there. So the lights follow the river. The picture shows *where*. You find out *why*.",
-      "sources": ["nasa-nile", "c3"]
+      "body": "This is no drawing. A satellite took this photo of the same place by day. The tan land is desert. The Nile runs through the thin green strip. At the top, the strip opens into a green fan, and then comes the sea.\n\nNow put it together. The land is dry, but along the river it is green. People can grow food there. So the lights at night follow the river. The photo shows *where*. You find out *why*.",
+      "sources": ["nasa-nile", "nasa-nile-day"]
     },
     {
       "id": "worked",
@@ -209,6 +211,48 @@
           "difficulty": -0.1
         }
       ]
+    },
+    {
+      "id": "try-real-photo",
+      "type": "check",
+      "title": "Read a real photo",
+      "item": {
+        "id": "nile-most-towns",
+        "type": "choice",
+        "skills": ["geography.maps.read-from-above"],
+        "prompt": "Look at the satellite photo of Egypt. Where do you expect the **most towns**, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "At A, because there is a lot of free space for houses.",
+            "feedback": "What color is the land? What would people drink there?"
+          },
+          {
+            "id": "b",
+            "text": "At B, because green land has water and food."
+          },
+          {
+            "id": "c",
+            "text": "At C, because towns lie in the dark blue part.",
+            "feedback": "What is dark blue in this photo?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do the colors tan, green and dark blue stand for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "B is in the green fan of the Nile. Fields grow there, and there is water. A is desert, and C is the sea. The photo shows where it is green. Water is the reason why so many people live there.",
+        "difficulty": -0.1,
+        "image": {
+          "src": "media/nile-three-places.webp",
+          "alt": "The satellite photo of Egypt with three letters. A is on the tan land in the west, B is in the green fan, and C is in the dark blue sea.",
+          "caption": "Photo from a satellite: NASA, 2003",
+          "source": "nasa-nile-day"
+        }
+      }
     },
     {
       "id": "why",

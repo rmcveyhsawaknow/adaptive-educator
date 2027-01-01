@@ -1,14 +1,178 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "arrows-and-numbers",
-  "minutes": 34,
+  "minutes": 40,
   "title": "Arrows, matrices and complex numbers",
-  "summary": "Twenty tasks: draw three arrows, work with matrices, and see complex numbers as points.",
+  "summary": "Twenty-four tasks: draw three arrows, place a number, work with matrices, and see complex numbers as points.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "complex-numbers",
+      "title": "Complex numbers",
+      "domains": ["math.numbers.complex-numbers"],
+      "floor": 0.3
+    },
+    {
+      "id": "vectors",
+      "title": "Vectors",
+      "domains": ["math.numbers.vectors"],
+      "floor": 0.3
+    },
+    {
+      "id": "matrices",
+      "title": "Matrices",
+      "domains": ["math.numbers.matrices"],
+      "floor": 0.3
+    }
+  ],
   "items": [
+    {
+      "id": "t-place-polar",
+      "type": "task",
+      "skills": ["math.numbers.complex-numbers"],
+      "prompt": "Place a number that is given by its length and its angle.",
+      "explanation": "Across: 5 × 0.6 = 3. Up: 5 × (−0.8) = −4. So the number is 3 − 4i.",
+      "difficulty": 2.6,
+      "points": 1,
+      "goal": "On the graph “Plane”, move point A to the number with the length 5 and the angle 306.87°. The cosine of this angle is 0.6, and its sine is −0.8.",
+      "materials": [
+        {
+          "id": "t-plane",
+          "name": "Graph “Plane”",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -6,
+            "x-to": 6,
+            "y-from": -6,
+            "y-to": 6,
+            "points": 1,
+            "start-x1": 0,
+            "start-y1": 0
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-plane-stage",
+          "title": "Place the number",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-plane-x",
+              "instruction": "Set the real part: go across.",
+              "action": "set",
+              "target": "t-plane",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 3
+              },
+              "feedback": "The real part is 5 times the cosine."
+            },
+            {
+              "id": "t-plane-y",
+              "instruction": "Set the imaginary part: go up or down.",
+              "action": "set",
+              "target": "t-plane",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": -4
+              },
+              "feedback": "The imaginary part is 5 times the sine. Down is negative."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-moves",
+      "type": "match",
+      "skills": ["math.numbers.complex-numbers"],
+      "prompt": "Match each calculation with its move on the complex plane.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "z + (2 − 5i)",
+          "right": "2 right, 5 down"
+        },
+        {
+          "id": "b",
+          "left": "z − (2 − 5i)",
+          "right": "2 left, 5 up"
+        },
+        {
+          "id": "c",
+          "left": "The conjugate of z",
+          "right": "a flip"
+        },
+        {
+          "id": "d",
+          "left": "z times i",
+          "right": "a quarter turn"
+        }
+      ],
+      "explanation": "Adding and subtracting slide. The conjugate flips over the real axis, and i turns by 90°.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-any-degree",
+      "type": "choice",
+      "skills": ["math.numbers.complex-numbers"],
+      "prompt": "What does the fundamental theorem of algebra say about $x^6 + 3x^2 + 8$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has six real zeros, since a zero belongs to each power of x.",
+          "feedback": "This sum is never 0 for a real x."
+        },
+        {
+          "id": "b",
+          "text": "It has no zeros at all, since its graph never touches the x-axis.",
+          "feedback": "It has no *real* zeros. And among the complex numbers?"
+        },
+        {
+          "id": "c",
+          "text": "It has six complex zeros, if each one is counted as often as its factor appears."
+        }
+      ],
+      "answer": "c",
+      "explanation": "A polynomial of degree n has n zeros among the complex numbers, counted in this way. Here, n is 6.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-zero-matrix",
+      "type": "multi",
+      "skills": ["math.numbers.matrices"],
+      "prompt": "A is a 2 × 2 matrix, O is the zero matrix, and I is the identity matrix. What always holds? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A + O = A"
+        },
+        {
+          "id": "b",
+          "text": "A × O = O"
+        },
+        {
+          "id": "c",
+          "text": "A × O = A",
+          "feedback": "For numbers, 5 × 0 is 0."
+        },
+        {
+          "id": "d",
+          "text": "A + I = A",
+          "feedback": "I is like 1, and 5 + 1 is not 5."
+        }
+      ],
+      "answers": ["a", "b"],
+      "explanation": "O acts like 0, and I acts like 1: A × I = A.",
+      "difficulty": 2.4
+    },
     {
       "id": "t-draw-sum",
       "type": "task",

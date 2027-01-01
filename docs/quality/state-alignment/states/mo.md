@@ -1,34 +1,34 @@
 # Missouri
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Missouri. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Missouri. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Missouri Department of Elementary and Secondary Education](https://dese.mo.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                  | With all courses                       |
 | ---------------- | ------ | -------------------------------------- | -------------------------------------- |
 | Math             | K-2    | 53 + 27 of 96, and 10 with a helper    | 53 + 27 of 96, and 10 with a helper    |
-| Math             | 3-5    | 82 + 31 of 136                         | 82 + 31 of 136                         |
-| Math             | 6-8    | 31 + 54 of 193                         | 31 + 54 of 193                         |
-| Math             | 9-12   | 103 + 31 of 142, and 2 with a helper   | 103 + 31 of 142, and 2 with a helper   |
-| English          | K-2    | 101 + 94 of 404, and 69 with a helper  | 101 + 94 of 404, and 69 with a helper  |
-| English          | 3-5    | 105 + 161 of 430, and 63 with a helper | 105 + 161 of 430, and 63 with a helper |
-| English          | 6-8    | 6 + 23 of 123, and 3 with a helper     | 6 + 23 of 123, and 3 with a helper     |
-| English          | 9-12   | 17 + 34 of 76                          | 17 + 34 of 76                          |
-| Science          | K-2    | 19 + 10 of 38, and 7 with a helper     | 19 + 10 of 38, and 7 with a helper     |
+| Math             | 3-5    | 109 + 25 of 136                        | 109 + 25 of 136                        |
+| Math             | 6-8    | 174 + 15 of 193                        | 174 + 15 of 193                        |
+| Math             | 9-12   | 115 + 19 of 142, and 2 with a helper   | 115 + 19 of 142, and 2 with a helper   |
+| English          | K-2    | 104 + 90 of 404, and 70 with a helper  | 104 + 90 of 404, and 70 with a helper  |
+| English          | 3-5    | 119 + 155 of 430, and 66 with a helper | 119 + 155 of 430, and 66 with a helper |
+| English          | 6-8    | 51 + 21 of 123, and 16 with a helper   | 51 + 21 of 123, and 16 with a helper   |
+| English          | 9-12   | 19 + 32 of 76, and 4 with a helper     | 19 + 32 of 76, and 4 with a helper     |
+| Science          | K-2    | 20 + 7 of 38, and 9 with a helper      | 20 + 7 of 38, and 9 with a helper      |
 | Science          | 3-5    | 39 + 10 of 51                          | 39 + 10 of 51                          |
-| Science          | 6-8    | 34 + 17 of 54                          | 34 + 17 of 54                          |
-| Science          | 9-12   | 32 + 37 of 71                          | 32 + 37 of 71                          |
-| Social studies   | K-2    | 16 + 41 of 98                          | 16 + 41 of 98                          |
-| Social studies   | 3-5    | 13 + 55 of 158, and 7 with a helper    | 13 + 55 of 158, and 7 with a helper    |
-| Social studies   | 6-8    | 10 + 67 of 176                         | 10 + 67 of 176                         |
+| Science          | 6-8    | 49 + 5 of 54                           | 49 + 5 of 54                           |
+| Science          | 9-12   | 33 + 36 of 71                          | 33 + 36 of 71                          |
+| Social studies   | K-2    | 16 + 39 of 98, and 2 with a helper     | 16 + 39 of 98, and 2 with a helper     |
+| Social studies   | 3-5    | 15 + 61 of 158, and 9 with a helper    | 15 + 61 of 158, and 9 with a helper    |
+| Social studies   | 6-8    | 11 + 66 of 176                         | 11 + 66 of 176                         |
 | Social studies   | 9-12   | 5 + 61 of 213                          | 5 + 61 of 213                          |
-| Personal finance | 9-12   | 0 + 32 of 73                           | 1 + 52 of 73                           |
+| Personal finance | 9-12   | 0 + 32 of 73                           | 3 + 56 of 73                           |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 12 of our courses with tests or program standards of Missouri. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 13 of our courses with tests or program standards of Missouri. What they found stands in the result of each course.
 
 ## Standards
 

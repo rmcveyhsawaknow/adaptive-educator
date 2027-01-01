@@ -219,7 +219,7 @@
       "explanation": "Each part is 3 squares wide: 9 ÷ 3 = 3. So the cuts are after 3 and after 6 squares.",
       "difficulty": -0.9,
       "points": 1,
-      "goal": "The rectangle is **9 squares** wide. Cut it into **3 equal parts** with two straight cuts from top to bottom. The first cut goes from A to B, and the second one from C to D. Points A and C stay on the bottom edge, and B and D stay on the top edge.",
+      "goal": "The rectangle is **9 squares** wide. Cut it into **3 equal parts** with two straight cuts from top to bottom. The **left** cut goes from A to B, and the **right** cut goes from C to D. Points A and C stay on the bottom edge, and B and D stay on the top edge. Look closely at the rectangle when it is right.",
       "materials": [
         {
           "id": "t-sheet",
@@ -252,7 +252,7 @@
           "steps": [
             {
               "id": "t-a",
-              "instruction": "Set point A for the first cut.",
+              "instruction": "Set point A for the left cut.",
               "action": "set",
               "target": "t-sheet",
               "check": {
@@ -261,11 +261,11 @@
                 "min": 3,
                 "max": 3
               },
-              "feedback": "9 ÷ 3 = 3. The first cut is after 3 squares."
+              "feedback": "9 ÷ 3 = 3. The left cut is after 3 squares."
             },
             {
               "id": "t-b",
-              "instruction": "Set point B for the first cut.",
+              "instruction": "Set point B for the left cut.",
               "action": "set",
               "target": "t-sheet",
               "check": {
@@ -274,11 +274,11 @@
                 "min": 3,
                 "max": 3
               },
-              "feedback": "The first cut is straight, so B is right above A."
+              "feedback": "The left cut is straight, so B is right above A."
             },
             {
               "id": "t-c",
-              "instruction": "Set point C for the second cut.",
+              "instruction": "Set point C for the right cut.",
               "action": "set",
               "target": "t-sheet",
               "check": {
@@ -291,7 +291,7 @@
             },
             {
               "id": "t-d",
-              "instruction": "Set point D for the second cut.",
+              "instruction": "Set point D for the right cut.",
               "action": "set",
               "target": "t-sheet",
               "check": {
@@ -300,7 +300,101 @@
                 "min": 6,
                 "max": 6
               },
-              "feedback": "The second cut is straight, so D is right above C."
+              "feedback": "The right cut is straight, so D is right above C."
+            },
+            {
+              "id": "t-look-cuts",
+              "instruction": "Look closely at the rectangle when it is right.",
+              "action": "inspect",
+              "target": "t-sheet",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The rectangle must have three equal parts when you look, with every point on its edge.",
+              "given": [
+                {
+                  "target": "t-sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 3,
+                    "max": 3
+                  },
+                  "feedback": "The rectangle must have three equal parts when you look, with every point on its edge."
+                },
+                {
+                  "target": "t-sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 3,
+                    "max": 3
+                  },
+                  "feedback": "The rectangle must have three equal parts when you look, with every point on its edge."
+                },
+                {
+                  "target": "t-sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "The rectangle must have three equal parts when you look, with every point on its edge."
+                },
+                {
+                  "target": "t-sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "x4",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "The rectangle must have three equal parts when you look, with every point on its edge."
+                },
+                {
+                  "target": "t-sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "The rectangle must have three equal parts when you look, with every point on its edge."
+                },
+                {
+                  "target": "t-sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 5,
+                    "max": 5
+                  },
+                  "feedback": "The rectangle must have three equal parts when you look, with every point on its edge."
+                },
+                {
+                  "target": "t-sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "The rectangle must have three equal parts when you look, with every point on its edge."
+                },
+                {
+                  "target": "t-sheet",
+                  "check": {
+                    "type": "range",
+                    "property": "y4",
+                    "min": 5,
+                    "max": 5
+                  },
+                  "feedback": "The rectangle must have three equal parts when you look, with every point on its edge."
+                }
+              ],
+              "until": ["t-sheet"],
+              "stays": true
             }
           ]
         }
@@ -414,7 +508,7 @@
       "explanation": "8 squares in 4 equal parts are 2 squares each, so the marks are at 2, 4 and 6. One sixth is one step after 0.",
       "difficulty": -0.9,
       "points": 1,
-      "goal": "On the sheet, the space from 0 to 1 is **8 squares** long. So square 8 is the number 1. Divide it into **fourths**: put point A on the mark for 1/4, B on the mark for 2/4, and C on the mark for 3/4. The points stay on the line at the bottom. Then set the number line “Sixths” to 1/6.",
+      "goal": "On the sheet, the space from 0 to 1 is **8 squares** long. So square 8 is the number 1. Divide it into **fourths**: put point A on the mark for 1/4, B on the mark for 2/4, and C on the mark for 3/4. The points stay on the line at the bottom. Look closely at the sheet when it is right. Then set the number line “Sixths” to 1/6.",
       "materials": [
         {
           "id": "t-line",
@@ -490,6 +584,80 @@
                 "max": 6
               },
               "feedback": "Three fourths are 6 squares."
+            },
+            {
+              "id": "t-look-line",
+              "instruction": "Look closely at the sheet when the three marks are right.",
+              "action": "inspect",
+              "target": "t-line",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The marks must be right when you look, with every point on the line at the bottom.",
+              "given": [
+                {
+                  "target": "t-line",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "The marks must be right when you look, with every point on the line at the bottom."
+                },
+                {
+                  "target": "t-line",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 4,
+                    "max": 4
+                  },
+                  "feedback": "The marks must be right when you look, with every point on the line at the bottom."
+                },
+                {
+                  "target": "t-line",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "The marks must be right when you look, with every point on the line at the bottom."
+                },
+                {
+                  "target": "t-line",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "The marks must be right when you look, with every point on the line at the bottom."
+                },
+                {
+                  "target": "t-line",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "The marks must be right when you look, with every point on the line at the bottom."
+                },
+                {
+                  "target": "t-line",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "The marks must be right when you look, with every point on the line at the bottom."
+                }
+              ],
+              "until": ["t-line"],
+              "stays": true
             },
             {
               "id": "t-p4",

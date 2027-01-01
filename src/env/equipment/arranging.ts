@@ -92,9 +92,13 @@ export const isArranged = (equipment = ''): boolean => Object.hasOwn(ARRANGING, 
 export const numberOn = ({ number: value = 1 }: Record<string, number> = {}) =>
   Math.min(20, Math.max(0, Math.round(value)))
 
-/** Words as they stand in a text, with no space before an end mark or a comma. */
+/** Words as they stand in a text, with no space before an end mark or a comma, and "cat’s" and "cats’" in one piece. */
 export const joinWords = (words: readonly string[]): string =>
-  words.join(' ').replace(/ (?=[,.!?]( |$))/g, '')
+  words
+    .join(' ')
+    .replace(/ (?=[,.!?]( |$))/g, '')
+    .replace(/ (?=(s )?[’']( |$))/g, '')
+    .replace(/(\S[’']) (?=(s|t|d|m|re|ve|ll)(\W|$))/g, '$1')
 
 /** What letters and words say together: "cat", or "the-dog-runs" for word cards. */
 export function spells(world: World, order: readonly string[]): string {

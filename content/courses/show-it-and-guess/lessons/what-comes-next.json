@@ -71,6 +71,46 @@
       "body": "A pattern can go down, too. The snow melts. 8 cups, 6 cups, 4 cups. Two cups less each hour. What is your guess? 2 cups."
     },
     {
+      "id": "say-pattern",
+      "type": "check",
+      "title": "Say the pattern",
+      "item": {
+        "id": "what-pattern",
+        "type": "choice",
+        "skills": ["computing.data.guess-from-graph"],
+        "prompt": "Look at the graph. What is the pattern?",
+        "image": {
+          "src": "media/feeder.svg",
+          "alt": "Cups of seeds left. Monday 9, Tuesday 6, Wednesday 3, Thursday a question mark."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "One cup more each day.",
+            "feedback": "Do the bars go up or down?"
+          },
+          {
+            "id": "b",
+            "text": "Three cups less each day."
+          },
+          {
+            "id": "c",
+            "text": "It is the same each day.",
+            "feedback": "The bars are not the same."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Read the first bar. Then read the next one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9, 6, 3: each day there are 3 cups less.",
+        "difficulty": -2.1
+      }
+    },
+    {
       "id": "check",
       "type": "text",
       "title": "Check your guess",

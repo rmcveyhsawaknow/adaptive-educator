@@ -1,40 +1,40 @@
 # Wisconsin
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Wisconsin. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Wisconsin. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Wisconsin Department of Public Instruction](https://dpi.wi.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2                | 52 + 10 of 72, and 9 with a helper   | 52 + 10 of 72, and 9 with a helper   |
-| Math             | 3-5                | 57 + 10 of 79                        | 57 + 10 of 79                        |
-| Math             | 6-8                | 15 + 21 of 81                        | 15 + 21 of 81                        |
-| Math             | 9-12               | 112 + 19 of 152, and 3 with a helper | 112 + 19 of 152, and 3 with a helper |
-| English          | K-2                | 69 + 32 of 208, and 38 with a helper | 69 + 32 of 208, and 38 with a helper |
-| English          | 3-5                | 84 + 34 of 196, and 44 with a helper | 84 + 34 of 196, and 44 with a helper |
-| English          | 6-8                | 6 + 26 of 154, and 3 with a helper   | 6 + 26 of 154, and 3 with a helper   |
-| English          | 9-12               | 16 + 56 of 110                       | 16 + 56 of 110                       |
-| Science          | K-2                | 19 + 45 of 104, and 5 with a helper  | 19 + 45 of 104, and 5 with a helper  |
-| Science          | 3-5                | 21 + 47 of 110                       | 21 + 47 of 110                       |
-| Science          | 6-8                | 15 + 27 of 61                        | 15 + 27 of 61                        |
+| Math             | 3-5                | 75 + 4 of 79                         | 75 + 4 of 79                         |
+| Math             | 6-8                | 78 + 3 of 81                         | 78 + 3 of 81                         |
+| Math             | 9-12               | 122 + 9 of 152, and 3 with a helper  | 122 + 9 of 152, and 3 with a helper  |
+| English          | K-2                | 72 + 27 of 208, and 40 with a helper | 72 + 27 of 208, and 40 with a helper |
+| English          | 3-5                | 93 + 25 of 196, and 44 with a helper | 93 + 25 of 196, and 44 with a helper |
+| English          | 6-8                | 49 + 30 of 154, and 21 with a helper | 49 + 30 of 154, and 21 with a helper |
+| English          | 9-12               | 16 + 48 of 110, and 17 with a helper | 16 + 48 of 110, and 17 with a helper |
+| Science          | K-2                | 19 + 46 of 104, and 7 with a helper  | 19 + 46 of 104, and 7 with a helper  |
+| Science          | 3-5                | 22 + 49 of 110                       | 22 + 49 of 110                       |
+| Science          | 6-8                | 22 + 24 of 61                        | 22 + 24 of 61                        |
 | Science          | 9-12               | 6 + 35 of 62                         | 6 + 35 of 62                         |
-| Social studies   | K-2                | 8 + 33 of 63                         | 8 + 33 of 63                         |
-| Social studies   | 3-5                | 13 + 26 of 63, and 1 with a helper   | 13 + 26 of 63, and 1 with a helper   |
-| Social studies   | 6-8                | 6 + 45 of 64                         | 6 + 45 of 64                         |
+| Social studies   | K-2                | 10 + 32 of 63, and 1 with a helper   | 10 + 32 of 63, and 1 with a helper   |
+| Social studies   | 3-5                | 14 + 31 of 63, and 1 with a helper   | 14 + 31 of 63, and 1 with a helper   |
+| Social studies   | 6-8                | 14 + 38 of 64                        | 14 + 38 of 64                        |
 | Social studies   | 9-12               | 11 + 38 of 64                        | 11 + 38 of 64                        |
 | Computing        | 6-8                | 12 + 46 of 80                        | 12 + 46 of 80                        |
 | Computing        | 9-12               | 3 + 54 of 84                         | 3 + 54 of 84                         |
-| Computing        | More than one band | 4 + 33 of 80                         | 7 + 39 of 80                         |
-| Personal finance | K-2                | 1 + 20 of 41                         | 1 + 20 of 41                         |
-| Personal finance | 3-5                | 0 + 27 of 44                         | 0 + 27 of 44                         |
-| Personal finance | 6-8                | 0 + 28 of 43                         | 1 + 35 of 43                         |
-| Personal finance | 9-12               | 0 + 16 of 43                         | 1 + 27 of 43                         |
+| Computing        | More than one band | 4 + 33 of 80                         | 9 + 36 of 80, and 1 with a helper    |
+| Personal finance | K-2                | 1 + 20 of 41                         | 3 + 22 of 41                         |
+| Personal finance | 3-5                | 0 + 27 of 44                         | 0 + 36 of 44                         |
+| Personal finance | 6-8                | 0 + 28 of 43                         | 1 + 40 of 43                         |
+| Personal finance | 9-12               | 0 + 16 of 43                         | 1 + 31 of 43                         |
 
-Not compared: Arts and Career and technical education. The reviewers compared 26 of our courses with tests or program standards of Wisconsin. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 27 of our courses with tests or program standards of Wisconsin. What they found stands in the result of each course.
 
 ## Standards
 

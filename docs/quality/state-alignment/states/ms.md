@@ -1,31 +1,31 @@
 # Mississippi
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Mississippi. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Mississippi. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Mississippi Department of Education](https://mdek12.org/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                                 | With all courses                      |
-| -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 58 + 16 of 86, and 9 with a helper    | 58 + 16 of 86, and 9 with a helper    |
-| Math           | 3-5    | 90 + 9 of 113                         | 90 + 9 of 113                         |
-| Math           | 6-8    | 74 + 28 of 193                        | 74 + 28 of 193                        |
-| Math           | 9-12   | 114 + 78 of 290, and 4 with a helper  | 114 + 78 of 290, and 4 with a helper  |
-| English        | K-2    | 95 + 9 of 237, and 36 with a helper   | 95 + 9 of 237, and 36 with a helper   |
-| English        | 3-5    | 135 + 15 of 272, and 76 with a helper | 135 + 15 of 272, and 76 with a helper |
-| English        | 6-8    | 15 + 23 of 276, and 10 with a helper  | 15 + 23 of 276, and 10 with a helper  |
-| English        | 9-12   | 111 + 180 of 548                      | 111 + 180 of 548                      |
-| Science        | K-2    | 10 + 45 of 81, and 2 with a helper    | 10 + 45 of 81, and 2 with a helper    |
-| Science        | 3-5    | 22 + 54 of 98                         | 22 + 54 of 98                         |
-| Science        | 6-8    | 18 + 68 of 109                        | 18 + 68 of 109                        |
-| Science        | 9-12   | 32 + 209 of 608                       | 32 + 209 of 608                       |
-| Social studies | K-2    | 11 + 41 of 133                        | 11 + 41 of 133                        |
-| Social studies | 3-5    | 5 + 37 of 122                         | 5 + 37 of 122                         |
-| Social studies | 6-8    | 10 + 75 of 245                        | 10 + 75 of 245                        |
-| Social studies | 9-12   | 8 + 162 of 669                        | 8 + 162 of 669                        |
+| Subject        | Grades | Today                                  | With all courses                       |
+| -------------- | ------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2    | 58 + 16 of 86, and 9 with a helper     | 58 + 16 of 86, and 9 with a helper     |
+| Math           | 3-5    | 111 + 2 of 113                         | 111 + 2 of 113                         |
+| Math           | 6-8    | 181 + 6 of 193                         | 181 + 6 of 193                         |
+| Math           | 9-12   | 132 + 64 of 290, and 4 with a helper   | 132 + 64 of 290, and 4 with a helper   |
+| English        | K-2    | 99 + 4 of 237, and 38 with a helper    | 99 + 4 of 237, and 38 with a helper    |
+| English        | 3-5    | 145 + 3 of 272, and 79 with a helper   | 145 + 3 of 272, and 79 with a helper   |
+| English        | 6-8    | 126 + 15 of 276, and 39 with a helper  | 126 + 15 of 276, and 39 with a helper  |
+| English        | 9-12   | 134 + 99 of 548, and 105 with a helper | 134 + 99 of 548, and 105 with a helper |
+| Science        | K-2    | 9 + 45 of 81, and 3 with a helper      | 9 + 45 of 81, and 3 with a helper      |
+| Science        | 3-5    | 25 + 52 of 98                          | 25 + 52 of 98                          |
+| Science        | 6-8    | 25 + 63 of 109                         | 25 + 63 of 109                         |
+| Science        | 9-12   | 32 + 211 of 608                        | 32 + 211 of 608                        |
+| Social studies | K-2    | 11 + 41 of 133, and 1 with a helper    | 11 + 41 of 133, and 1 with a helper    |
+| Social studies | 3-5    | 7 + 39 of 122                          | 7 + 39 of 122                          |
+| Social studies | 6-8    | 10 + 75 of 245                         | 10 + 75 of 245                         |
+| Social studies | 9-12   | 10 + 160 of 669                        | 10 + 160 of 669                        |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Mississippi itself.
 

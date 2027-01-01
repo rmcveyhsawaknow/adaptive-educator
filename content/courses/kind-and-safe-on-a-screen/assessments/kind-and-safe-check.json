@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "kind-and-safe-check",
-  "minutes": 17,
+  "minutes": 20,
   "title": "Show what you know",
-  "summary": "Seventeen questions and tasks about passwords, private things, kind words and new ways.",
+  "summary": "Twenty-two questions about passwords, private things, kind words and new ways.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -42,34 +42,34 @@
   ],
   "items": [
     {
-      "id": "t-what-pass",
+      "id": "t-why-pass",
       "type": "choice",
       "skills": ["computing.systems.first-passwords"],
-      "prompt": "What is a password?",
+      "prompt": "You left your tablet on the bus. It has no password. What can go wrong?",
       "options": [
         {
           "id": "a",
-          "text": "a secret word to log in"
+          "text": "Anyone can see my photos."
         },
         {
           "id": "b",
-          "text": "a word that all the kids know",
-          "feedback": "Then it does not keep others out."
+          "text": "It will rain in the bus.",
+          "feedback": "A password does not stop the rain."
         },
         {
           "id": "c",
-          "text": "the name of the computer",
-          "feedback": "That does not keep others out."
+          "text": "The bus will be late.",
+          "feedback": "That has nothing to do with the tablet."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "Is it for all, or just for you?",
+          "text": "Who can open it now?",
           "cost": 0.25
         }
       ],
-      "explanation": "Only you can open your files with it.",
+      "explanation": "A password keeps others out. With none, all can get in.",
       "difficulty": -3.6
     },
     {
@@ -109,110 +109,70 @@
     },
     {
       "id": "t-log",
-      "type": "task",
+      "type": "order",
       "skills": ["computing.systems.first-passwords"],
-      "prompt": "Use the library computer in a safe way.",
-      "goal": "First bring the card “Password” to the library computer. Next bring your story to it. Then log off: bring the sign “Logged off” to it. At the end, put the card “Password” in your bag.",
-      "difficulty": -2.6,
-      "explanation": "You log in, do your work and log off. You take your password with you, so that no one finds it.",
-      "points": 2,
-      "materials": [
+      "prompt": "You use the library computer. What do you do first, next and last?",
+      "entries": [
         {
-          "id": "lib-computer",
-          "name": "Library computer",
-          "equipment": "place-login"
+          "id": "a",
+          "text": "Log in with my password."
         },
         {
-          "id": "t-pass",
-          "name": "Card “Password”",
-          "equipment": "word-card"
+          "id": "b",
+          "text": "Write my story."
         },
         {
-          "id": "story",
-          "name": "Story",
-          "equipment": "thing-sheet"
+          "id": "c",
+          "text": "Save my story."
         },
         {
-          "id": "t-off",
-          "name": "Sign “Logged off”",
-          "equipment": "word-card"
+          "id": "d",
+          "text": "Log off."
         },
         {
-          "id": "bag",
-          "name": "Bag",
-          "equipment": "place-basket"
+          "id": "e",
+          "text": "Walk away."
         }
       ],
-      "stages": [
+      "hints": [
         {
-          "id": "do",
-          "title": "Use the library computer in a safe way",
-          "ordered": true,
-          "steps": [
-            {
-              "stays": false,
-              "id": "put-t-pass",
-              "instruction": "Log in: bring the card “Password” to the library computer.",
-              "action": "place",
-              "target": "t-pass",
-              "to": "lib-computer",
-              "check": {
-                "type": "equals",
-                "property": "placed",
-                "value": 1
-              },
-              "hint": "How do you get in?",
-              "feedback": "You need the password to get in."
-            },
-            {
-              "id": "put-story",
-              "instruction": "Bring your story to the library computer.",
-              "action": "place",
-              "target": "story",
-              "to": "lib-computer",
-              "check": {
-                "type": "equals",
-                "property": "placed",
-                "value": 1
-              },
-              "hint": "What do you want to save?",
-              "feedback": "Your story goes in the computer.",
-              "stays": true
-            },
-            {
-              "id": "put-t-off",
-              "instruction": "Log off: bring the sign “Logged off” to the library computer.",
-              "action": "place",
-              "target": "t-off",
-              "to": "lib-computer",
-              "check": {
-                "type": "equals",
-                "property": "placed",
-                "value": 1
-              },
-              "hint": "What do you do before you go?",
-              "feedback": "Log off before you go.",
-              "stays": true
-            },
-            {
-              "id": "put-away-t",
-              "instruction": "Put the card “Password” in your bag.",
-              "action": "place",
-              "target": "t-pass",
-              "to": "bag",
-              "check": {
-                "type": "equals",
-                "property": "placed",
-                "value": 1
-              },
-              "hint": "Who may see it?",
-              "feedback": "If it stays there, the next person can use it.",
-              "stays": true
-            }
-          ]
+          "text": "What must you do before you walk away?",
+          "cost": 0.25
         }
       ],
-      "hazards": []
+      "explanation": "You log in to get to your files. You save before you log off. You log off before you go.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "t-why-secret",
+      "type": "choice",
+      "skills": ["computing.systems.first-passwords"],
+      "prompt": "Ada tells no friend her password. She logs off each time. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She wants the computer to be fast.",
+          "feedback": "That does not make it fast."
+        },
+        {
+          "id": "b",
+          "text": "She wants to win a game.",
+          "feedback": "A password is not a game."
+        },
+        {
+          "id": "c",
+          "text": "No one else should get into her files."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What could others do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With her password, or if she stays logged in, others can open and change her files.",
+      "difficulty": -3.1
     },
     {
       "id": "t-find-private",
@@ -266,6 +226,99 @@
       ],
       "explanation": "Your birthday tells who you are. So you keep it.",
       "difficulty": -3.6
+    },
+    {
+      "id": "t-with-whom",
+      "type": "choice",
+      "skills": ["computing.data.first-private"],
+      "prompt": "Who may need to know where you live?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a web page with a prize",
+          "feedback": "You do not know who is behind it."
+        },
+        {
+          "id": "b",
+          "text": "your doctor"
+        },
+        {
+          "id": "c",
+          "text": "people who watch your film",
+          "feedback": "You do not know who they are."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who helps you when you are sick?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Your doctor helps you, and may need it. People you only know from a screen do not.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-is-bully",
+      "type": "choice",
+      "skills": ["computing.data.first-private"],
+      "prompt": "Each night, a kid posts a mean joke about Lia. What do we call that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "cyberbullying"
+        },
+        {
+          "id": "b",
+          "text": "a password",
+          "feedback": "That is a secret word to log in."
+        },
+        {
+          "id": "c",
+          "text": "a network",
+          "feedback": "That is what joined devices are."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "It hurts Lia again and again.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is mean, it is on a screen, and it comes again and again.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "t-why-tell",
+      "type": "choice",
+      "skills": ["computing.data.first-private"],
+      "prompt": "You got mean notes. You turned the tablet off. Why is it still good to tell a grown-up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Then I can be mean back.",
+          "feedback": "That makes it worse."
+        },
+        {
+          "id": "b",
+          "text": "Then the tablet gets new power.",
+          "feedback": "That has nothing to do with it."
+        },
+        {
+          "id": "c",
+          "text": "They can help to make it stop."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Will the notes stop if the tablet is off?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The notes may come again. A grown-up can help you and others.",
+      "difficulty": -2.6
     },
     {
       "id": "t-not-right",
@@ -333,7 +386,7 @@
       "id": "t-picture-you",
       "type": "choice",
       "skills": ["computing.data.first-private"],
-      "prompt": "You do not know Ida. Online, you see that she writes kind notes and draws birds. What do you think of her?",
+      "prompt": "You do not know Ida. Online, you see that she writes kind notes and draws birds. What does her digital identity tell you?",
       "options": [
         {
           "id": "a",
@@ -643,6 +696,37 @@
         }
       ],
       "explanation": "The show waits for you.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "t-work",
+      "type": "choice",
+      "skills": ["computing.design.before-after"],
+      "prompt": "Before, a nurse wrote on paper how a sick person was. Now she types it on a tablet. What changed in her work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Now she does not have to look at the sick person.",
+          "feedback": "She still has to look, or she has nothing to write."
+        },
+        {
+          "id": "b",
+          "text": "Now all people are well.",
+          "feedback": "A tablet cannot do that."
+        },
+        {
+          "id": "c",
+          "text": "Now a doctor in the next room can read it at once."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who can read it now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Paper is in one place. What is in the network can be read in the next room, too.",
       "difficulty": -2.1
     },
     {

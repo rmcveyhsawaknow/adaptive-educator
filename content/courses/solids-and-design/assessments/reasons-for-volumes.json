@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "reasons-for-volumes",
-  "minutes": 13,
+  "minutes": 15,
   "title": "Say why it is so",
-  "summary": "Eight questions about the reasons behind the formulas for circles and solids.",
+  "summary": "Nine questions about the reasons behind the formulas for circles and solids.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -38,7 +38,7 @@
       "id": "t-third",
       "type": "order",
       "skills": ["math.geometry.why-volumes"],
-      "prompt": "Put the steps in order. They show that a pyramid with a **round** base, a cone, has one third of base times height.",
+      "prompt": "Put the steps in order. They show that a cone, too, has one third of base times height.",
       "entries": [
         {
           "id": "a",
@@ -192,6 +192,31 @@
       "answer": "c",
       "explanation": "One half of the way around lies along the bottom: πr. The height is r. With more and more slices, the row becomes a rectangle.",
       "difficulty": 2.0
+    },
+    {
+      "id": "t-why-cylinder",
+      "type": "choice",
+      "skills": ["math.geometry.why-volumes"],
+      "prompt": "Why does a cylinder with the radius r and the height h have the volume $\\pi r^2 \\cdot h$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can be compared with a box of the height h and the base area $\\pi r^2$. At each height, both cuts have this area."
+        },
+        {
+          "id": "b",
+          "text": "It can be cut into three equal parts, and each one of them is a cone with the volume $\\pi r^2 \\cdot h$.",
+          "feedback": "A cone holds one third of it."
+        },
+        {
+          "id": "c",
+          "text": "It can be rolled out into a flat rectangle, and the area of this rectangle is $\\pi r^2 \\cdot h$.",
+          "feedback": "That would be the area of the side, and it is $2\\pi r h$."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Equal height and equal cuts at each level: so equal volumes. For the box, base times height is clear.",
+      "difficulty": 2.4
     }
   ]
 }

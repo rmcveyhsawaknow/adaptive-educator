@@ -5,7 +5,7 @@
   "summary": "Write a claim, treat the other side fairly, and answer it.",
   "skills": ["ela.writing.counterclaims"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 16,
+  "minutes": 19,
   "steps": [
     {
       "id": "recall",
@@ -82,6 +82,12 @@
       "type": "text",
       "title": "Limits on both sides",
       "body": "Your own claim has limits, too. Say what it can do and what it cannot do: “A market will not save every shop. But it can bring people to the center on five evenings a year.” A claim with a limit is harder to knock down.\n\nAnd think of your readers. What do they know already? What do they care about? The shop owners think of sales, and the neighbors think of sleep."
+    },
+    {
+      "id": "their-evidence",
+      "type": "text",
+      "title": "Give the other side its evidence",
+      "body": "A fair counterclaim is more than a worry. It has *evidence*, too. Look for it, and name it:\n\n- Only a worry: “Some neighbors fear noise.”\n- With evidence: “In Dale, the night market led to 14 complaints in one summer.”\n\nThen think of what your readers **already know**. A council knows the budget, so do not explain it. It may not know that Dale moved its music indoors, and then had two complaints. *That* is what your answer needs. (The town is made up.)"
     },
     {
       "id": "try-fair",
@@ -182,6 +188,78 @@
           "difficulty": 2.15
         }
       ]
+    },
+    {
+      "id": "try-their-evidence",
+      "type": "check",
+      "title": "Evidence for both",
+      "item": {
+        "id": "evidence-other-side",
+        "type": "choice",
+        "skills": ["ela.writing.counterclaims"],
+        "prompt": "Your claim: “Our town should close Main Street to cars on Saturdays.” (All towns and numbers are made up.) Which sentence gives the *other side* its best evidence?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Some shop owners are afraid of change, as shop owners have always been.”",
+            "feedback": "Is this evidence, or a remark about people?"
+          },
+          {
+            "id": "b",
+            "text": "“In Orton, three of ten shops sold less in the first month after the street was closed.”"
+          },
+          {
+            "id": "c",
+            "text": "“Of course, closing a street has good sides and bad sides, like everything else.”",
+            "feedback": "What is the bad side, and how do we know?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one could the other side use in its own letter?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A place, a number and a time. Now your answer has something real to deal with, such as what happened after the first month.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-knows",
+      "type": "check",
+      "title": "What do they know already?",
+      "item": {
+        "id": "audience-knows",
+        "type": "choice",
+        "skills": ["ela.writing.counterclaims"],
+        "prompt": "You write to the *owners of the shops* on Main Street about the same plan. What do they already know, and what do you have to tell them?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They know nothing about the street, so begin with its history.",
+            "feedback": "They stand in it every day."
+          },
+          {
+            "id": "b",
+            "text": "They know everything, so a claim is enough.",
+            "feedback": "Do they know the numbers from Orton?"
+          },
+          {
+            "id": "c",
+            "text": "They know what they sell on Saturdays. Tell them what happened in Orton after the first month."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does an owner see each day? What can they not see from their own shop?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You save their time where they are the experts, and give them what they lack.",
+        "difficulty": 2.2
+      }
     },
     {
       "id": "links",

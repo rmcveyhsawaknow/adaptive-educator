@@ -2109,7 +2109,104 @@ describe('a later part of an ordered lab', () => {
     const { world, session } = open('independent')
     world.perform('inspect:wave')
     session.check()
-    expect(session.feedback).toEqual({ kind: 'miss', text: 'Look at power, start.' })
+    expect(session.feedback).toEqual({
+      kind: 'order',
+      text: 'There is nothing new to check yet. Work on the power graph next.',
+    })
+    finish(world, session)
+    expect(session.result!.accuracy).toBe(1)
+  })
+
+  it.each(['guided', 'hinted', 'independent'] as const)(
+    'costs nothing to press Check while nobody has worked on what is open, at the level %s',
+    (guidance) => {
+      const { world, session } = open(guidance)
+      const isNothing = (next: string, name: string) =>
+        expect(session.feedback).toEqual({
+          kind: 'order',
+          text: `There is nothing new to check yet. ${guidance === 'independent' ? `Work on the ${name} graph next.` : `Next: Set the ${next}.`}`,
+        })
+      session.check()
+      isNothing('start of power', 'power')
+      world.set('power', 'start', 4)
+      session.check()
+      expect(session.feedback!.kind).toBe('good')
+      // A second press
+      session.check()
+      isNothing('start of wave', 'wave')
+      // A wrong answer is a miss.
+      world.set('wave', 'start', 5)
+      session.check()
+      expect(session.feedback!.kind).toBe('miss')
+      finish(world, session)
+      expect(session.result!.missed.map(({ step }) => step.id)).toEqual(['wave-start'])
+    },
+  )
+
+  it.each([true, false])('names the part that a right card has to wait for (ordered: %s)', (ordered) => {
+    const card = (id: string) => ({ id, name: id, equipment: 'card' })
+    const materials = [...lab.materials, card('boat'), { id: 'lake', name: 'Lake', equipment: 'chart' }]
+    const put: Step = {
+      id: 'put-boat',
+      instruction: 'Put the boat on the lake.',
+      action: 'place',
+      target: 'boat',
+      to: 'lake',
+      check: { type: 'equals', property: 'placed', value: 1 },
+    }
+    const steps = [ask('power', 'start', 4), put]
+    const procedure = { ...lab, materials, stages: [{ id: 'one', title: 'One', ordered, steps }] }
+    const world = nook({ materials })
+    const { session } = start(procedure, world, { guidance: 'independent' })
+    world.perform('pick-up:boat')
+    expect(world.perform('receive:lake').done).toBe(!ordered)
+    if (ordered) expect(session.feedback!.text).toBe('Another part comes first: the power graph.')
+    session.check()
+    expect(session.feedback).toEqual({
+      kind: 'order',
+      text: 'There is nothing new to check yet. Work on the power graph next.',
+    })
+    world.set('power', 'start', 4)
+    session.check()
+    if (ordered) world.perform('receive:lake')
+    expect(session.result!.missed).toEqual([])
+  })
+
+  it('takes a row that is not full for work that goes on, whether its cards are right or wrong', () => {
+    const cards = ['wash', 'cut', 'cook'].map((id) => ({ id, name: `Card ${id}`, equipment: 'word-card' }))
+    const materials = [...cards, { id: 'plan', name: 'Plan', equipment: 'row' }]
+    const lay: Step = {
+      id: 'lay',
+      instruction: 'Lay the steps in order.',
+      action: 'set',
+      target: 'plan',
+      check: { type: 'equals', property: 'order', value: 'wash-cut-cook' },
+      feedback: 'Which one comes first?',
+    }
+    const procedure = {
+      ...lab,
+      materials,
+      stages: [{ id: 'one', title: 'One', ordered: true, steps: [lay] }],
+    }
+    for (const first of ['wash', 'cook']) {
+      const world = nook({ materials })
+      const { session } = start(procedure, world, { guidance: 'independent' })
+      const put = (id: string) => {
+        world.perform(`pick-up:${id}`)
+        expect(world.perform('receive:plan').done).toBe(true)
+        session.check()
+      }
+      put(first)
+      expect(session.feedback).toEqual({
+        kind: 'order',
+        text: 'Not finished yet. More belongs on the plan.',
+      })
+      put('cut')
+      expect(session.feedback!.kind).toBe('order')
+      put(first === 'wash' ? 'cook' : 'wash')
+      if (first === 'wash') expect(session.result!.accuracy).toBe(1)
+      else expect(session.feedback).toEqual({ kind: 'miss', text: 'Which one comes first?' })
+    }
   })
 
   function finish(world: World, session: ProcedureSession) {

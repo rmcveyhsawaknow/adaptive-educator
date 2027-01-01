@@ -1,40 +1,40 @@
 # Connecticut
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Connecticut. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Connecticut. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Connecticut State Department of Education](https://portal.ct.gov/sde), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 180 published courses. "With all courses" counts the 189 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 58 + 10 of 77, and 9 with a helper    | 58 + 10 of 77, and 9 with a helper    |
-| Math             | 3-5                | 92 + 8 of 114                         | 92 + 8 of 114                         |
-| Math             | 6-8                | 22 + 23 of 126                        | 22 + 23 of 126                        |
-| Math             | 9-12               | 137 + 23 of 192, and 3 with a helper  | 137 + 23 of 192, and 3 with a helper  |
+| Math             | 3-5                | 113 + 1 of 114                        | 113 + 1 of 114                        |
+| Math             | 6-8                | 123 + 3 of 126                        | 123 + 3 of 126                        |
+| Math             | 9-12               | 150 + 10 of 192, and 3 with a helper  | 150 + 10 of 192, and 3 with a helper  |
 | Math             | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| English          | K-2                | 96 + 9 of 224, and 36 with a helper   | 96 + 9 of 224, and 36 with a helper   |
-| English          | 3-5                | 135 + 15 of 262, and 76 with a helper | 135 + 15 of 262, and 76 with a helper |
-| English          | 6-8                | 11 + 23 of 273, and 10 with a helper  | 11 + 23 of 273, and 10 with a helper  |
-| English          | 9-12               | 53 + 65 of 228                        | 53 + 65 of 228                        |
+| English          | K-2                | 100 + 4 of 224, and 38 with a helper  | 100 + 4 of 224, and 38 with a helper  |
+| English          | 3-5                | 145 + 3 of 262, and 79 with a helper  | 145 + 3 of 262, and 79 with a helper  |
+| English          | 6-8                | 126 + 15 of 273, and 38 with a helper | 126 + 15 of 273, and 38 with a helper |
+| English          | 9-12               | 65 + 32 of 228, and 36 with a helper  | 65 + 32 of 228, and 36 with a helper  |
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| Science          | K-2                | 22 + 5 of 33, and 5 with a helper     | 22 + 5 of 33, and 5 with a helper     |
-| Science          | 3-5                | 41 + 3 of 45, and 1 with a helper     | 41 + 3 of 45, and 1 with a helper     |
-| Science          | 6-8                | 41 + 14 of 59                         | 41 + 14 of 59                         |
+| Science          | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
+| Science          | 3-5                | 42 + 2 of 45, and 1 with a helper     | 42 + 2 of 45, and 1 with a helper     |
+| Science          | 6-8                | 58 + 1 of 59                          | 58 + 1 of 59                          |
 | Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies   | K-2                | 48 + 27 of 93                         | 48 + 27 of 93                         |
-| Social studies   | 3-5                | 41 + 45 of 123, and 6 with a helper   | 41 + 45 of 123, and 6 with a helper   |
-| Social studies   | 6-8                | 44 + 65 of 126                        | 44 + 65 of 126                        |
+| Social studies   | K-2                | 55 + 19 of 93, and 4 with a helper    | 55 + 19 of 93, and 4 with a helper    |
+| Social studies   | 3-5                | 48 + 53 of 123, and 7 with a helper   | 48 + 53 of 123, and 7 with a helper   |
+| Social studies   | 6-8                | 58 + 51 of 126, and 1 with a helper   | 58 + 51 of 126, and 1 with a helper   |
 | Social studies   | 9-12               | 14 + 103 of 169                       | 14 + 103 of 169                       |
-| Computing        | K-2                | 4 + 6 of 18                           | 9 + 5 of 18, and 4 with a helper      |
-| Computing        | 3-5                | 9 + 12 of 21                          | 9 + 12 of 21                          |
+| Computing        | K-2                | 4 + 6 of 18                           | 13 + 0 of 18, and 5 with a helper     |
+| Computing        | 3-5                | 9 + 12 of 21                          | 10 + 11 of 21                         |
 | Computing        | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |
 | Computing        | 9-12               | 6 + 18 of 30                          | 6 + 18 of 30                          |
-| Personal finance | 9-12               | 0 + 14 of 34                          | 0 + 26 of 34                          |
+| Personal finance | 9-12               | 0 + 14 of 34                          | 0 + 28 of 34                          |
 
-Not compared: Arts and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 3 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
 
 ## Standards
 
