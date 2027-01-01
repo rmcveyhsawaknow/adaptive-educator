@@ -41,7 +41,7 @@
       "id": "rank",
       "type": "text",
       "title": "Important by links",
-      "body": "A search engine must decide which page to show first. One famous method, *PageRank*, says: a page is important if important pages link to it. It works on any **network**, that is, on things joined by links.",
+      "body": "A search engine must decide which page to show first. One famous method, *PageRank*, says: a page is important if important pages link to it. It works on any **network**, that is, on things joined by links. Each of these things is called a *node*.",
       "sources": ["food-webs"]
     },
     {
@@ -52,7 +52,7 @@
         "src": "media/web.svg",
         "alt": "Arrows go from soil to grass and algae, and on to deer and fish. Red lines go from the animals back to the soil."
       },
-      "body": "In a *food web*, the links say who eats whom. Researchers used the method to find the species whose loss would do the most harm. But there was a catch. Links between pages can go round in circles, and food goes one way, from plants to animals. So they added one more knot: dead things feed the soil, and the soil feeds the plants. Now the circle was closed, and it is true to nature.",
+      "body": "In a *food web*, the links say who eats whom. Researchers used the method to find the species whose loss would do the most harm. But there was a catch. Links between pages can go round in circles, and food goes one way, from plants to animals. So they added one more node: dead things feed the soil, and the soil feeds the plants. Now the circle was closed, and it is true to nature.",
       "sources": ["food-webs"]
     },
     {
@@ -108,11 +108,11 @@
         "answer": "b",
         "hints": [
           {
-            "text": "Where are knots, links and lengths?",
+            "text": "Where are nodes, links and lengths?",
             "cost": 0.25
           }
         ],
-        "explanation": "Crossings are the knots, streets are the links, and minutes are the lengths.",
+        "explanation": "Crossings are the nodes, streets are the links, and minutes are the lengths.",
         "difficulty": 2,
         "sources": ["ksu-dijkstra"]
       },
@@ -221,13 +221,86 @@
       }
     },
     {
+      "id": "also-ahead",
+      "type": "check",
+      "title": "A field moves ahead",
+      "item": {
+        "id": "moves-ahead",
+        "type": "choice",
+        "skills": ["computing.design.one-idea-many-fields"],
+        "prompt": "A museum has 40,000 old letters. No one could ever read them all. A program now finds all letters on the same topic. How does computing move the field of history ahead here?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes historians useless, since the program knows what the letters mean.",
+            "feedback": "It finds the letters. A person has to judge what they mean."
+          },
+          {
+            "id": "b",
+            "text": "Historians can ask questions that would have taken a lifetime by hand."
+          },
+          {
+            "id": "c",
+            "text": "It changes nothing, since the letters are as old as before.",
+            "feedback": "The letters are the same, but now all of them can be used."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What can they do now that they could not do before?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A method opens up questions that were out of reach. The judgment stays with people who know the field.",
+        "difficulty": 2
+      }
+    },
+    {
+      "id": "also-work",
+      "type": "check",
+      "title": "New work",
+      "item": {
+        "id": "new-work",
+        "type": "match",
+        "skills": ["computing.design.one-idea-many-fields"],
+        "prompt": "Each of these people knows a field **and** a method. What is new in their work?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "an ecologist who ranks species with a program",
+            "right": "finds out which fish a lake can lose least"
+          },
+          {
+            "id": "p2",
+            "left": "a doctor who compares genes by computer",
+            "right": "finds the closest relative of a new virus"
+          },
+          {
+            "id": "p3",
+            "left": "a trainer with virtual reality",
+            "right": "lets young surgeons practice with no patient on the table"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which method does each one use?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Jobs like these came up only when a method from computing entered the field.",
+        "difficulty": 2,
+        "sources": ["food-webs", "stanford-edit", "vr-surgery"]
+      }
+    },
+    {
       "id": "why",
       "type": "example",
       "title": "A job you know",
       "problem": "Pick a job you know well. Which of the three methods could help there, and what would have to change?\n\nWrite or say your own answer first. Then compare.",
       "work": [
         "Closest match, ranking by links, shortest way.",
-        "What are the signs, the knots or the lengths?"
+        "What are the signs, the nodes or the lengths?"
       ],
       "answer": "“My aunt runs a bakery with deliveries. The shortest way could plan her tour. The lengths must be minutes at five in the morning, not at noon.”"
     },

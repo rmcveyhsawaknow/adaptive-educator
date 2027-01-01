@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "larger-programs-check",
-  "minutes": 50,
+  "minutes": 60,
   "title": "Ready for a larger program",
-  "summary": "Thirty-six questions and tasks on scope, events, recursion, patterns, safe and tidy code, platforms, teamwork and ways of working.",
+  "summary": "Forty-two questions and tasks on scope, events, recursion, patterns, safe and tidy code, platforms, teamwork and ways of working.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -169,10 +169,47 @@
       "sources": ["unbound"]
     },
     {
+      "id": "t-build-total",
+      "type": "order",
+      "skills": ["computing.programming.scope-and-flow"],
+      "prompt": "Put the lines in order. The function gets its data as parameters, and the program prints the bill for 3 tickets at 4 dollars.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "`def total(count, price):`"
+        },
+        {
+          "id": "b",
+          "text": "`cost = count * price`"
+        },
+        {
+          "id": "c",
+          "text": "`return cost`"
+        },
+        {
+          "id": "d",
+          "text": "`bill = total(3, 4)`"
+        },
+        {
+          "id": "e",
+          "text": "`print(bill)`"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What must be there before you can use it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "`cost` is local and is handed out by `return`. Outside, the result is stored in `bill`, and then printed: 12.",
+      "difficulty": 2,
+      "sources": ["python-functions"]
+    },
+    {
       "id": "t-flow",
       "type": "choice",
       "skills": ["computing.programming.scope-and-flow"],
-      "prompt": "A shop: `weigh` gives 2.5 (kg). `price` gets 2.5 and gives 10.00. `label` gets 10.00 and prints “10.00 for 250 g.” Which part is wrong?",
+      "prompt": "A shop: `weigh` gives 2.5 (kg). `price` gets 2.5, at 4.00 a kilogram, and gives 10.00. `label` gets 2.5 and 10.00, and prints “10.00 for 250 g.” Which part is wrong?",
       "options": [
         {
           "id": "a",
@@ -198,6 +235,42 @@
       ],
       "explanation": "All values before `label` are right. 2.5 kg is 2500 g.",
       "difficulty": 2.5
+    },
+    {
+      "id": "t-dataflow",
+      "type": "match",
+      "skills": ["computing.programming.scope-and-flow"],
+      "prompt": "A library program writes to people with late books. What does each part take in and give out?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "`scan`",
+          "right": "picture of the code → number of the book"
+        },
+        {
+          "id": "p2",
+          "left": "`look_up`",
+          "right": "number of the book → date when it is due"
+        },
+        {
+          "id": "p3",
+          "left": "`compare`",
+          "right": "due date and today → days late"
+        },
+        {
+          "id": "p4",
+          "left": "`write_note`",
+          "right": "days late → a message to the reader"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start with what the camera sees, and end with what the reader gets.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each part takes what another one gives. To find a mistake, you look at the value between two parts.",
+      "difficulty": 2
     },
     {
       "id": "t-handlers",
@@ -354,7 +427,7 @@
               },
               "feedback": "Keep the value, ask if it is above 30, then open the window.",
               "stays": true,
-              "until": ["g-rack", "openw", "keep", "above", "below"]
+              "until": ["g-rack", "openw", "keep", "above", "below", "sleep"]
             }
           ]
         }
@@ -447,6 +520,39 @@
       "sources": ["mit-recursion"]
     },
     {
+      "id": "t-build-repeat",
+      "type": "order",
+      "skills": ["computing.programming.recursion"],
+      "prompt": "`repeat(\"ha\", 3)` should give “hahaha.” Put the lines of this recursive function in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "`def repeat(text, n):`"
+        },
+        {
+          "id": "b",
+          "text": "`if n == 0:`"
+        },
+        {
+          "id": "c",
+          "text": "`return \"\"`"
+        },
+        {
+          "id": "d",
+          "text": "`return text + repeat(text, n - 1)`"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is the answer for n = 0? Which line makes n smaller?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The smallest case is zero times: an empty text. Each call adds the text once and asks for one time less.",
+      "difficulty": 2,
+      "sources": ["mit-recursion"]
+    },
+    {
       "id": "t-loop-or",
       "type": "match",
       "skills": ["computing.programming.recursion"],
@@ -503,6 +609,38 @@
       ],
       "explanation": "You can think of one thing at a time. This is what abstraction is for.",
       "difficulty": 2,
+      "sources": ["illinois-abstraction"]
+    },
+    {
+      "id": "t-idea",
+      "type": "choice",
+      "skills": ["computing.programming.patterns-at-scale"],
+      "prompt": "Which team uses **abstraction**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One team sorts its 60 functions by the alphabet.",
+          "feedback": "That is order. No detail is hidden."
+        },
+        {
+          "id": "b",
+          "text": "One team deletes all comments to make the file shorter.",
+          "feedback": "Then it is harder to understand."
+        },
+        {
+          "id": "c",
+          "text": "One team puts nine steps into `send_order()`, and from then on uses only this name."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who no longer has to think of details?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Abstraction hides the details behind a simple name. Everyone knows what it does, and no one has to think of how.",
+      "difficulty": 1.5,
       "sources": ["illinois-abstraction"]
     },
     {
@@ -616,6 +754,43 @@
       "explanation": "The command is fixed first, and the typed text is handed over separately. It can never turn into a command.",
       "difficulty": 2,
       "sources": ["owasp-injection"]
+    },
+    {
+      "id": "t-build-safe",
+      "type": "order",
+      "skills": ["computing.programming.secure-code"],
+      "prompt": "Write a safe search for books by author. First refuse a text that is too long. Then build the command in two pieces, and hand over the text separately. Put the lines in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "`if length(typed) > 60:`"
+        },
+        {
+          "id": "b",
+          "text": "`return \"Please type a shorter name.\"`"
+        },
+        {
+          "id": "c",
+          "text": "`find = \"SELECT title FROM books\"`"
+        },
+        {
+          "id": "d",
+          "text": "`find = find + \" WHERE author = ?\"`"
+        },
+        {
+          "id": "e",
+          "text": "`run(find, typed)`"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which two lines belong to the check? What does `run` need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The input is checked, the command is fixed, and the typed text never becomes a part of it.",
+      "difficulty": 2,
+      "sources": ["owasp-injection", "owasp-input"]
     },
     {
       "id": "t-claim",
@@ -744,6 +919,35 @@
       "explanation": "The same lines in many places are a smell. Now a new price is changed once.",
       "difficulty": 2,
       "sources": ["colorado-refactoring"]
+    },
+    {
+      "id": "t-build-faster",
+      "type": "order",
+      "skills": ["computing.programming.refactor-and-improve"],
+      "prompt": "A shop has three lines: `print(round(a * rate(), 2))`, and the same with `b` and `c`. `rate()` asks the web each time, and the answer is always the same. Put the lines of a version that is shorter and faster in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "`r = rate()`"
+        },
+        {
+          "id": "b",
+          "text": "`for price in [a, b, c]:`"
+        },
+        {
+          "id": "c",
+          "text": "`print(round(price * r, 2))`"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What should happen only once, and so before the loop?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The web is asked once instead of three times, and the rule stands in one place. What is printed is the same.",
+      "difficulty": 2,
+      "sources": ["colorado-refactoring", "cmu-loops"]
     },
     {
       "id": "t-what-is",

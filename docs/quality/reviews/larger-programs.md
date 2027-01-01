@@ -1,7 +1,7 @@
 # Review of Larger programs
 
 - Verdict: passed
-- Fingerprint: ce90b4df650262bb
+- Fingerprint: 03f91bccf9cebf4f
 - Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. Ryan approved the [safety sentences of the course](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1689#issuecomment-8278960542) on 2027-01-01. The review compared them word for word with the course
@@ -41,3 +41,7 @@
 - The read-aloud voice was not listened to.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2027-01-01: changed in [#1847](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1847) after the evaluation. New are the lesson `build-it-together`, tasks in which learners put code in order, and a part of the lab `four-people-one-release` on small commits, in which wrong cards were tried. The review had a question that repeated the test and a helper task that did not ask for a note in the code corrected first. The new lesson repeats the two sentences that Ryan approved for `build-it-for-real`, word for word. The helper task was read on a phone screen. Every change was read, each new source was opened, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.

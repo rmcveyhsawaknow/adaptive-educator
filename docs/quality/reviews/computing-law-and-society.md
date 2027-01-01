@@ -1,7 +1,7 @@
 # Review of Computing, law and society
 
 - Verdict: passed
-- Fingerprint: 938639a6c06bd934
+- Fingerprint: cfad13276b2e22b6
 - Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. Ryan approved the [safety sentences of the course](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1690#issuecomment-8278960748) on 2027-01-01. The review compared them word for word with the course
@@ -40,3 +40,7 @@
 - The read-aloud voice was not listened to.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2027-01-01: changed in [#1847](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1847) after the evaluation. New are the lesson `judge-and-look-ahead`, an argument against a law, and checks and test questions for all learners. The numbers on the GDPR and on the trial with virtual reality were compared with the two papers. The review had six questions that repeated the test, and one number, corrected first. The helper task was read on a phone screen. Every change was read, each new source was opened, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.

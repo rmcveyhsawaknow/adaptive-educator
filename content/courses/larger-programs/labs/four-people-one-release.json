@@ -6,7 +6,7 @@
   "summary": "Search the history, solve a conflict, release what is ready, and plan three projects.",
   "skills": ["computing.programming.team-tools", "computing.programming.choose-a-process"],
   "difficulty": 2,
-  "goal": "The commit that broke the siren lies on the tray “Look here first.” The rack “One line” joins both wishes. The rack “After the conflict” shows the steps in order. What is ready is in the main version, and the rest is on “Back to the branch.” Each project lies with the way of working that fits it.",
+  "goal": "The commit that broke the siren lies on the tray “Look here first.” The rack “One line” joins both wishes. The rack “After the conflict” shows the steps in order, with the review at the end. Each change is in the commit whose message fits it. What is ready is in the main version, and the rest is on “Back to the branch.” Each project lies with the way of working that fits it.",
   "materials": [
     {
       "id": "lookhere",
@@ -77,6 +77,33 @@
     {
       "id": "commit",
       "name": "Step “commit with a message”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "commitlimit",
+      "name": "Commit “Warn from 75 cm”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "commitphoto",
+      "name": "Commit “Show what the bridge looks like”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "newlimit",
+      "name": "Change “limit = 75”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "newtest",
+      "name": "Change “test with 76 cm”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "newphoto",
+      "name": "Change “photo of the bridge”",
       "equipment": "word-card"
     },
     {
@@ -184,7 +211,7 @@
         },
         {
           "id": "lay-solve",
-          "instruction": "What comes now? Lay the four steps on the rack “After the conflict.”",
+          "instruction": "What comes now? In this team, people review what has been committed. Lay the four steps on the rack “After the conflict.”",
           "action": "set",
           "target": "solve",
           "check": {
@@ -194,6 +221,61 @@
           },
           "hint": "With the markers still in the file, no test can run.",
           "feedback": "Clean the file, test it, commit it, and then hand it to someone else."
+        }
+      ]
+    },
+    {
+      "id": "commits",
+      "title": "Small commits",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-newlimit",
+          "instruction": "Noor has changed three things today and makes two commits. The first change: `limit = 75`. Which commit does it go into? Lay it on that tray.",
+          "action": "place",
+          "target": "newlimit",
+          "to": "commitlimit",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which message speaks of this change?",
+          "feedback": "The message says what changes for the people at the creek.",
+          "stays": true
+        },
+        {
+          "id": "put-newtest",
+          "instruction": "Her second change is a new test: “At 76 cm, the program must warn.” Which commit does it go into? Lay it on that tray.",
+          "action": "place",
+          "target": "newtest",
+          "to": "commitlimit",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What does this test check?",
+          "feedback": "The test belongs to the change that it checks. Whoever takes one back takes back both.",
+          "stays": true
+        },
+        {
+          "id": "put-newphoto",
+          "instruction": "Her third change is a photo on the start page. Which commit does it go into? Lay it on that tray.",
+          "action": "place",
+          "target": "newphoto",
+          "to": "commitphoto",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Does it have anything to do with the limit?",
+          "feedback": "It has another purpose, so it gets a commit of its own. If the photo has to go, the limit stays.",
+          "stays": true
         }
       ]
     },

@@ -113,10 +113,10 @@
     {
       "id": "worked",
       "type": "example",
-      "problem": "A function `f2(x, y)` prints the price with tax in three places of a shop program, and once with a mistake. Refactor it.",
+      "problem": "A shop program works out the price with tax in three places. Each place has its own copy of the same lines, and one copy has a mistake. Refactor it.",
       "work": [
         "Tests first: what does each of the places print now? The one with the mistake is a bug. Mend it by itself, not while refactoring.",
-        "Give it a name that says what it does: `price_with_tax(price, rate)`.",
+        "Write one function, with a name that says what it does: `price_with_tax(price, rate)`.",
         "Replace the three copies by calls, one after the other, and test after each."
       ],
       "answer": "One function with a clear name, three calls, and the same prices as before."
@@ -280,6 +280,44 @@
         "explanation": "5,000 loads become one.",
         "difficulty": 2,
         "sources": ["cmu-loops"]
+      }
+    },
+    {
+      "id": "also-tidy",
+      "type": "check",
+      "title": "Tidy it yourself",
+      "item": {
+        "id": "build-show",
+        "type": "order",
+        "skills": ["computing.programming.refactor-and-improve"],
+        "prompt": "Refactor these two lines: `print(\"Ana: \" + str(a * 2))` and `print(\"Ben: \" + str(b * 2))`. Ana still comes first. Put the new lines in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "`def show(name, points):`"
+          },
+          {
+            "id": "b",
+            "text": "`print(name + \": \" + str(points * 2))`"
+          },
+          {
+            "id": "c",
+            "text": "`show(\"Ana\", a)`"
+          },
+          {
+            "id": "d",
+            "text": "`show(\"Ben\", b)`"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is the same in both lines? That goes into the function.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What differs, name and points, has become a parameter. What is printed is the same, and a third player needs one line more.",
+        "difficulty": 2,
+        "sources": ["colorado-refactoring"]
       }
     },
     {
