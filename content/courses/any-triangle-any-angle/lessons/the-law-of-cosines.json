@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-law-of-cosines",
+  "title": "The law of cosines",
+  "summary": "Repair the theorem of Pythagoras, so that it works for every triangle.",
+  "skills": ["math.geometry.any-triangle"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sines",
+        "type": "choice",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "What does the law of sines say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a · sin A = b · sin B",
+            "feedback": "Long sides lie opposite large angles. Then both would grow together."
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{a}{\\sin B} = \\frac{b}{\\sin A}$",
+            "feedback": "Each side belongs to the angle opposite it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Each side with its opposite angle.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each side divided by the sine of its opposite angle gives the same number.",
+        "difficulty": 1.85
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Around the lake",
+      "body": "Two paths start at a camp. One is 8 km long, the other 5 km, and there are 60° between them. How far apart are their ends, straight across the lake? The law of sines does not help: you know an angle, but not the side opposite it. And for Pythagoras, you would need 90°."
+    },
+    {
+      "id": "proof",
+      "type": "image",
+      "title": "Put it on a grid",
+      "image": {
+        "src": "media/cosines-grid.svg",
+        "alt": "A grid with corner C at the center and B on the axis at (a, 0). Corner A is at (b cos C, b sin C). Side c goes from A to B."
+      },
+      "body": "Put corner C at (0, 0) and B at (a, 0). A is b away from C, in the direction of the angle C. So A is at (b cos C, b sin C). Now work out the distance from A to B:\n\n$c^2 = (b\\cos C - a)^2 + (b\\sin C)^2$\n\n$c^2 = b^2\\cos^2 C - 2ab\\cos C + a^2 + b^2\\sin^2 C$\n\nThe first and the last part together are b², because $\\cos^2 C + \\sin^2 C = 1$. So:\n\n$c^2 = a^2 + b^2 - 2ab\\cos C$\n\nThis is the **law of cosines**.",
+      "sources": ["mit-strang-1"]
+    },
+    {
+      "id": "repair",
+      "type": "text",
+      "title": "Pythagoras with a repair",
+      "body": "With C = 90°, the cosine is 0, and c² = a² + b² is left. So Pythagoras is one case of this law. The last part repairs it. When C is below 90°, the cosine is positive, and c gets shorter. When C is above 90°, the cosine is negative. Then −2ab cos C is positive, and c gets longer."
+    },
+    {
+      "id": "lake",
+      "type": "example",
+      "title": "Across the lake",
+      "problem": "a = 8, b = 5, C = 60°. Find c.",
+      "work": [
+        "$c^2 = 64 + 25 - 2 \\cdot 8 \\cdot 5 \\cdot 0.5$",
+        "= 89 − 40 = 49",
+        "Take the root: c = 7."
+      ],
+      "answer": "7 km.",
+      "sources": ["mit-strang-1"]
+    },
+    {
+      "id": "try-side",
+      "type": "check",
+      "title": "Find the third side",
+      "item": {
+        "id": "cosines-side",
+        "type": "numeric",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "Two sides of a triangle are 7 and 8 long. The angle between them is 120°, and cos 120° = −0.5. How long is the third side?",
+        "answer": 13,
+        "mistakes": [
+          {
+            "answer": 7.5,
+            "feedback": "The cosine is negative, so the last part is added: 49 + 64 + 56."
+          },
+          {
+            "answer": 169,
+            "feedback": "That is the square of the side."
+          },
+          {
+            "answer": 10.6,
+            "feedback": "That is Pythagoras. Here the angle is wider."
+          }
+        ],
+        "hints": [
+          {
+            "text": "49 + 64 − 2 × 7 × 8 × (−0.5)",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "49 + 64 + 56 = 169, and the root is 13.",
+        "difficulty": 2.3,
+        "tolerance": 0.01
+      },
+      "others": [
+        {
+          "id": "cosines-easy",
+          "type": "numeric",
+          "skills": ["math.geometry.any-triangle"],
+          "prompt": "Two sides are 3 and 4 long, with 90° between them. The cosine of 90° is 0. How long is the third side?",
+          "answer": 5,
+          "mistakes": [
+            {
+              "answer": 25,
+              "feedback": "That is its square."
+            },
+            {
+              "answer": 7,
+              "feedback": "That would be a straight line."
+            }
+          ],
+          "hints": [
+            {
+              "text": "9 + 16 − 0",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The root of 25 is 5. It is the theorem of Pythagoras.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "cosines-angle-hard",
+          "type": "numeric",
+          "skills": ["math.geometry.any-triangle"],
+          "prompt": "A triangle has the sides 13, 14 and 15. How many degrees does the angle opposite 15 have? Round to one decimal place.",
+          "answer": 67.4,
+          "mistakes": [
+            {
+              "answer": 0.4,
+              "feedback": "That is the cosine. Which angle has it?"
+            },
+            {
+              "answer": 112.6,
+              "feedback": "Mind the sign: 169 + 196 is more than 225."
+            }
+          ],
+          "hints": [
+            {
+              "text": "225 = 169 + 196 − 2 × 13 × 14 × cos C",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "cos C = 140 ÷ 364 ≈ 0.385, so C ≈ 67.4°.",
+          "difficulty": 2.8,
+          "tolerance": 0.06,
+          "unit": "°"
+        }
+      ]
+    },
+    {
+      "id": "angle",
+      "type": "example",
+      "title": "From three sides to an angle",
+      "problem": "A triangle has the sides 5, 7 and 8. Find the angle opposite 8.",
+      "work": [
+        "64 = 25 + 49 − 2 · 5 · 7 · cos C",
+        "64 = 74 − 70 cos C. So 70 cos C = 10, and cos C = $\\frac{1}{7}$ ≈ 0.143.",
+        "Ask the calculator which angle has this cosine: $\\cos^{-1}(0.143)$ ≈ 81.8°."
+      ],
+      "answer": "About 81.8°. For angles in a triangle, the cosine gives only one answer. So there is no second triangle here."
+    },
+    {
+      "id": "try-angle",
+      "type": "check",
+      "title": "Find the angle",
+      "item": {
+        "id": "cosines-angle",
+        "type": "numeric",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "A triangle has the sides 6, 10 and 14. What is the cosine of the angle opposite 14? Type a decimal.",
+        "answer": -0.5,
+        "mistakes": [
+          {
+            "answer": 0.5,
+            "feedback": "Mind the sign: 196 is more than 36 + 100."
+          },
+          {
+            "answer": 120,
+            "feedback": "That is the angle. The question is about its cosine."
+          }
+        ],
+        "hints": [
+          {
+            "text": "196 = 36 + 100 − 2 × 6 × 10 × cos C",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60 = −120 cos C, so cos C = −0.5, and the angle is 120°.",
+        "difficulty": 2.35,
+        "tolerance": 0.001
+      }
+    },
+    {
+      "id": "try-proof",
+      "type": "check",
+      "title": "Find the reason",
+      "item": {
+        "id": "cosines-reason",
+        "type": "choice",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "In the proof, $b^2\\cos^2 C + b^2\\sin^2 C$ becomes $b^2$. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\cos^2 C + \\sin^2 C$ is 1 for every angle C."
+          },
+          {
+            "id": "b",
+            "text": "cos C + sin C is 1 for every angle C of a triangle.",
+            "feedback": "Test it with 45°: 0.707 + 0.707 is more than 1. The squares add up to 1."
+          },
+          {
+            "id": "c",
+            "text": "C is 90° there, so the cosine is 0.",
+            "feedback": "The law holds for every angle C."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Take out b². What is left in the parentheses?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$b^2(\\cos^2 C + \\sin^2 C) = b^2 \\cdot 1$.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-sign",
+      "type": "check",
+      "title": "Short or long?",
+      "item": {
+        "id": "cosines-sign",
+        "type": "choice",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "Two sides are 9 and 12 long. With 90° between them, the third side is 15. Somebody opens the angle to 100°. What happens to the third side?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It gets shorter than 15, as the cosine of 100° is negative.",
+            "feedback": "Minus a negative number is plus."
+          },
+          {
+            "id": "b",
+            "text": "It stays 15, as both sides stay the same.",
+            "feedback": "Open your arms wider: your hands move apart."
+          },
+          {
+            "id": "c",
+            "text": "It gets longer than 15, as −2ab cos C is now positive."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the sign of cos 100°?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "cos 100° is below 0, so −2ab cos C adds something.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Somebody gives you the sides 3, 4 and 9, and you look for an angle. The law of cosines gives a cosine of −2.33.\n\nWhat does this tell you?",
+      "work": ["Can a cosine be −2.33? Can you build this triangle?"],
+      "answer": "No angle has this cosine. And no such triangle exists, because 3 + 4 is less than 9: the two short sides do not reach each other. The formula tells you, if you listen."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Which law fits?”. You meet land, ships and ropes, and choose your tool."
+    }
+  ]
+}

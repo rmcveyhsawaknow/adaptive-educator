@@ -1,0 +1,259 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "chances-from-counting",
+  "title": "Chances from counting",
+  "summary": "Build a distribution from data, and use its expected value for a larger group.",
+  "skills": ["math.data.random-variables", "math.data.expected-value"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-dice",
+        "type": "numeric",
+        "skills": ["math.data.random-variables"],
+        "prompt": "You throw two coins. X is the number of tails. What is the chance of X = 1? Type a decimal.",
+        "answer": 0.5,
+        "mistakes": [
+          {
+            "answer": 0.33,
+            "feedback": "0, 1 and 2 are not equally likely. List the outcomes: HH, HT, TH, TT."
+          },
+          {
+            "answer": 0.25,
+            "feedback": "HT and TH both give one tail."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many of HH, HT, TH and TT have exactly one tail?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "HT and TH: 2 of 4.",
+        "difficulty": 1.85
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No die tells you this",
+      "body": "A town wants to build bike racks at a block of 300 homes. How many bikes will there be? No thought about equal chances helps here, because homes are no dice. But somebody has asked 50 homes like these."
+    },
+    {
+      "id": "bikes",
+      "type": "example",
+      "title": "From counts to chances",
+      "problem": "Of 50 homes, 15 have no bike, 20 have one, 10 have two, and 5 have three. X is the number of bikes in a home. Find the distribution and E(X).",
+      "work": [
+        "Divide each count by 50: 0.3, 0.4, 0.2 and 0.1. They add up to 1.",
+        "Draw them as bars over 0, 1, 2 and 3, as before.",
+        "E(X) = 0 × 0.3 + 1 × 0.4 + 2 × 0.2 + 3 × 0.1 = 1.1.",
+        "For 300 homes: 300 × 1.1 = 330."
+      ],
+      "answer": "Count on about 330 bikes. (The numbers are made up.)"
+    },
+    {
+      "id": "empirical",
+      "type": "text",
+      "title": "Chances from data",
+      "body": "Chances that come from counting are called **empirical**. They are estimates. Ask another 50 homes, and you get slightly different ones. So ask enough homes, and ask homes that are like the ones you plan for. Numbers from a village with no bus say little about the middle of a city."
+    },
+    {
+      "id": "try-chance",
+      "type": "check",
+      "title": "A chance from a count",
+      "item": {
+        "id": "from-count",
+        "type": "numeric",
+        "skills": ["math.data.random-variables"],
+        "prompt": "200 (made-up) homes say how many phones they have. None: 10. One: 50. Two: 80. Three: 40. Four: 20. What is the chance that such a home has three phones? Type a decimal.",
+        "answer": 0.2,
+        "mistakes": [
+          {
+            "answer": 0.15,
+            "feedback": "Divide by all 200 homes."
+          },
+          {
+            "answer": 5,
+            "feedback": "Turn it around: 40 of 200."
+          },
+          {
+            "answer": 0.3,
+            "feedback": "You added the homes with four phones."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Divide the count by all homes.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "40 ÷ 200 = 0.2.",
+        "difficulty": 2.3,
+        "tolerance": 0.001
+      }
+    },
+    {
+      "id": "try-expected-count",
+      "type": "check",
+      "title": "Its expected value",
+      "item": {
+        "id": "phones-expected",
+        "type": "numeric",
+        "skills": ["math.data.expected-value"],
+        "prompt": "The chances of 0, 1, 2, 3 and 4 phones are 0.05, 0.25, 0.4, 0.2 and 0.1. What is the expected number of phones in a home?",
+        "answer": 2.05,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "That is the most likely number, and also the middle one. Multiply and add."
+          },
+          {
+            "answer": 10,
+            "feedback": "You added the values. Each one needs its chance."
+          }
+        ],
+        "hints": [
+          {
+            "text": "1 × 0.25 + 2 × 0.4 + 3 × 0.2 + 4 × 0.1",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.25 + 0.8 + 0.6 + 0.4 = 2.05.",
+        "difficulty": 2.35,
+        "tolerance": 0.001
+      },
+      "others": [
+        {
+          "id": "scale-up-easy",
+          "type": "numeric",
+          "skills": ["math.data.expected-value"],
+          "prompt": "In homes like these, the expected number of children is 0.8. How many children do you expect in 50 homes?",
+          "answer": 40,
+          "mistakes": [
+            {
+              "answer": 50.8,
+              "feedback": "Multiply the homes by the mean."
+            },
+            {
+              "answer": 62.5,
+              "feedback": "You divided. There is less than one child in a home."
+            }
+          ],
+          "hints": [
+            {
+              "text": "50 × 0.8",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 × 0.8 = 40.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "scale-up-hard",
+          "type": "numeric",
+          "skills": ["math.data.expected-value"],
+          "prompt": "Of 40 buses, 24 came on time, 12 came 5 minutes late, and 4 came 20 minutes late. How many minutes of waiting do you expect for 300 buses together?",
+          "answer": 1050,
+          "mistakes": [
+            {
+              "answer": 3.5,
+              "feedback": "That is for one bus. Now take 300."
+            },
+            {
+              "answer": 2500,
+              "feedback": "You took the plain mean of 0, 5 and 20."
+            }
+          ],
+          "hints": [
+            {
+              "text": "First the expected value for one bus.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0 × 0.6 + 5 × 0.3 + 20 × 0.1 = 3.5 minutes. 300 × 3.5 = 1,050.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-use",
+      "type": "check",
+      "title": "Use it for a larger group",
+      "item": {
+        "id": "phones-group",
+        "type": "numeric",
+        "skills": ["math.data.expected-value"],
+        "prompt": "The expected number of phones in a home is 2.05. A company plans a network for 4,000 such homes. How many phones should it count on?",
+        "answer": 8200,
+        "mistakes": [
+          {
+            "answer": 8000,
+            "feedback": "You rounded 2.05 to 2. With 4,000 homes, 0.05 makes 200 phones."
+          },
+          {
+            "answer": 1951,
+            "feedback": "You divided. Each home has about 2 phones."
+          }
+        ],
+        "hints": [
+          {
+            "text": "4,000 × 2.05",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4,000 × 2.05 = 8,200.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Thinking or counting?",
+      "item": {
+        "id": "theory-or-data",
+        "type": "match",
+        "skills": ["math.data.random-variables"],
+        "prompt": "Where do the chances come from? Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "the sum of two fair dice",
+            "right": "thinking: all outcomes are equally likely"
+          },
+          {
+            "id": "b",
+            "left": "how many goals a team scores",
+            "right": "counting: many games were watched"
+          }
+        ],
+        "hints": [
+          {
+            "text": "For which one can you list outcomes that are equally likely?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Dice have sides of the same size, so you can think. Nothing says that 0 goals and 5 goals are equally likely, so you have to count.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A shop counts its customers in the week before a holiday, and plans the whole year with the expected value.\n\nWhat goes wrong?",
+      "work": ["Are these days like the other days of the year?"],
+      "answer": "The data come from days that are not like the rest. The calculation is right, but the chances do not fit the other weeks. An expected value is only as good as its chances."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab that comes next, you build two distributions and find where they balance."
+    }
+  ]
+}

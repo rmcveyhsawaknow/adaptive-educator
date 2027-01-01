@@ -1,0 +1,896 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "powers-matrices-and-orbits-check",
+  "minutes": 45,
+  "title": "Show what you can do",
+  "summary": "Twenty-three tasks about identities, powers, matrices and curves with two centers.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "identities",
+      "title": "Identities",
+      "domains": ["math.algebra.identities"],
+      "floor": 0.25
+    },
+    {
+      "id": "binomials",
+      "title": "Powers of a sum",
+      "domains": ["math.algebra.binomials"],
+      "floor": 0.25
+    },
+    {
+      "id": "inverse-matrices",
+      "title": "Matrices",
+      "domains": ["math.numbers.inverse-matrices"],
+      "floor": 0.25
+    },
+    {
+      "id": "ellipses-hyperbolas",
+      "title": "Two centers",
+      "domains": ["math.geometry.ellipses-hyperbolas"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-identity",
+      "type": "choice",
+      "skills": ["math.algebra.identities"],
+      "prompt": "Which one is an identity?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(x − 2)² + 8x = (x + 4)² − 4",
+          "feedback": "Test x = 0: 4 is not 12."
+        },
+        {
+          "id": "b",
+          "text": "x² = 5x",
+          "feedback": "True only for 0 and 5."
+        },
+        {
+          "id": "c",
+          "text": "(x − 2)² + 4x = x² + 4"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Multiply out. What is left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "x² − 4x + 4 + 4x = x² + 4, for every x.",
+      "difficulty": 2.1
+    },
+    {
+      "id": "t-prove",
+      "type": "order",
+      "skills": ["math.algebra.identities"],
+      "prompt": "Prove that (a + b)² − (a − b)² = 4ab. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Multiply out both squares on the left side."
+        },
+        {
+          "id": "b",
+          "text": "Take away the second result, so that all its signs change."
+        },
+        {
+          "id": "c",
+          "text": "Put like parts together: a² and b² cancel, and 2ab + 2ab stays."
+        },
+        {
+          "id": "d",
+          "text": "Write this as 4ab, which is the right side."
+        }
+      ],
+      "explanation": "a² + 2ab + b² − a² + 2ab − b² = 4ab.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "t-proof-kind",
+      "type": "choice",
+      "skills": ["math.algebra.identities"],
+      "prompt": "What proves that n² − (n − 1)² = 2n − 1 for every n?",
+      "options": [
+        {
+          "id": "a",
+          "text": "n² − (n² − 2n + 1) = 2n − 1"
+        },
+        {
+          "id": "b",
+          "text": "It is right for n = 1, n = 10 and n = 1,000.",
+          "feedback": "Three numbers do not speak for all."
+        },
+        {
+          "id": "c",
+          "text": "No number has been found for which it fails.",
+          "feedback": "Perhaps nobody has looked at the right one."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one speaks about all numbers at once?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The algebra holds whatever n is.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-triple",
+      "type": "numeric",
+      "skills": ["math.algebra.identities"],
+      "prompt": "(x² − y²)² + (2xy)² = (x² + y²)². Put in x = 7 and y = 2. What is the longest side of the right triangle?",
+      "answer": 53,
+      "mistakes": [
+        {
+          "answer": 45,
+          "feedback": "That is x² − y²."
+        },
+        {
+          "answer": 28,
+          "feedback": "That is 2xy."
+        }
+      ],
+      "hints": [
+        {
+          "text": "x² + y²",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "49 + 4 = 53. The sides are 28, 45 and 53.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-quick",
+      "type": "numeric",
+      "skills": ["math.algebra.identities"],
+      "prompt": "Work out 103 · 97 in your head.",
+      "answer": 9991,
+      "mistakes": [
+        {
+          "answer": 10009,
+          "feedback": "b² is taken away."
+        },
+        {
+          "answer": 10000,
+          "feedback": "Take b² = 9 away."
+        }
+      ],
+      "hints": [
+        {
+          "text": "(100 + 3)(100 − 3)",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10,000 − 9 = 9,991.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-pascal",
+      "type": "numeric",
+      "skills": ["math.algebra.binomials"],
+      "prompt": "Row 6 of the triangle is 1, 6, 15, 20, 15, 6, 1. What is the third number in row 7?",
+      "answer": 21,
+      "mistakes": [
+        {
+          "answer": 35,
+          "feedback": "That is the fourth one."
+        },
+        {
+          "answer": 15,
+          "feedback": "That is in row 6."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Add the two above it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 + 15 = 21.",
+      "difficulty": 1.9
+    },
+    {
+      "id": "t-expand",
+      "type": "choice",
+      "skills": ["math.algebra.binomials"],
+      "prompt": "What is (x − 2)³?",
+      "options": [
+        {
+          "id": "a",
+          "text": "x³ − 8",
+          "feedback": "The mixed parts are missing."
+        },
+        {
+          "id": "b",
+          "text": "x³ − 6x² + 12x − 8"
+        },
+        {
+          "id": "c",
+          "text": "x³ − 6x² − 12x − 8",
+          "feedback": "(−2)² is positive."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "1, 3, 3, 1, with the powers of −2",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 · (−2) = −6, 3 · 4 = 12, and (−2)³ = −8.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-term",
+      "type": "numeric",
+      "skills": ["math.algebra.binomials"],
+      "prompt": "What is the number before x³ in (2x + 1)⁵?",
+      "answer": 80,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "(2x)³ is 8x³."
+        },
+        {
+          "answer": 20,
+          "feedback": "The 2 gets the power 3 as well."
+        }
+      ],
+      "hints": [
+        {
+          "text": "10 · (2x)³ · 1²",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 · 8 = 80.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "t-choose",
+      "type": "numeric",
+      "skills": ["math.algebra.binomials"],
+      "prompt": "What is the number before x⁸y² in (x + y)¹⁰?",
+      "answer": 45,
+      "mistakes": [
+        {
+          "answer": 90,
+          "feedback": "Each choice was counted twice."
+        },
+        {
+          "answer": 20,
+          "feedback": "Take 10 · 9 ÷ 2."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Choose 2 of 10 brackets.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 · 9 ÷ 2 = 45.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-why-number",
+      "type": "choice",
+      "skills": ["math.algebra.binomials"],
+      "prompt": "Why does x²y² have the number 6 in (x + y)⁴?",
+      "options": [
+        {
+          "id": "a",
+          "text": "because 2 · 2 = 4, and two more are added for the two letters x and y",
+          "feedback": "Test this with x³y: it would not give 4."
+        },
+        {
+          "id": "b",
+          "text": "because 6 is the largest number in row 4",
+          "feedback": "That is true. But why is it 6?"
+        },
+        {
+          "id": "c",
+          "text": "because there are 6 ways to take y from two of the four brackets"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you take from each bracket?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Four brackets, and two of them give the y: 4 · 3 ÷ 2 = 6.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-write",
+      "type": "choice",
+      "skills": ["math.numbers.inverse-matrices"],
+      "prompt": "Which matrix equation is 3x − y = 4 and 2y + x = 9?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\begin{bmatrix} 3 & -1 \\\\ 1 & 2 \\end{bmatrix} \\times \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 4 \\\\ 9 \\end{bmatrix}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\begin{bmatrix} 3 & -1 \\\\ 2 & 1 \\end{bmatrix} \\times \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 4 \\\\ 9 \\end{bmatrix}$",
+          "feedback": "In the second line, x has the number 1, and y the number 2."
+        },
+        {
+          "id": "c",
+          "text": "$\\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix} \\times \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 4 \\\\ 9 \\end{bmatrix}$",
+          "feedback": "Each equation is a row, and not a column."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Write x first in both lines.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 and −1, then 1 and 2.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-det",
+      "type": "numeric",
+      "skills": ["math.numbers.inverse-matrices"],
+      "prompt": "What is the determinant of $\\begin{bmatrix} 6 & 5 \\\\ 3 & 4 \\end{bmatrix}$?",
+      "answer": 9,
+      "mistakes": [
+        {
+          "answer": 39,
+          "feedback": "The second product is taken away."
+        }
+      ],
+      "hints": [
+        {
+          "text": "6 · 4 − 5 · 3",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "24 − 15 = 9.",
+      "difficulty": 1.9
+    },
+    {
+      "id": "t-inverse",
+      "type": "choice",
+      "skills": ["math.numbers.inverse-matrices"],
+      "prompt": "What is the inverse of $\\begin{bmatrix} 7 & 4 \\\\ 5 & 3 \\end{bmatrix}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\begin{bmatrix} -7 & 4 \\\\ 5 & -3 \\end{bmatrix}$",
+          "feedback": "7 and 3 change places, and 4 and 5 get the minus."
+        },
+        {
+          "id": "b",
+          "text": "$\\begin{bmatrix} 3 & -4 \\\\ -5 & 7 \\end{bmatrix}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\begin{bmatrix} 3 & 4 \\\\ 5 & 7 \\end{bmatrix}$",
+          "feedback": "4 and 5 need the other sign."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "D = 1",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Change places, change signs, divide by 1. Test: 3 · 7 − 4 · 5 = 1.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-solve",
+      "type": "numeric",
+      "skills": ["math.numbers.inverse-matrices"],
+      "prompt": "The inverse of $\\begin{bmatrix} 3 & 2 \\\\ 4 & 3 \\end{bmatrix}$ is $\\begin{bmatrix} 3 & -2 \\\\ -4 & 3 \\end{bmatrix}$. Solve 3x + 2y = 19 and 4x + 3y = 27. What is y?",
+      "answer": 5,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "That is x."
+        }
+      ],
+      "hints": [
+        {
+          "text": "−4 · 19 + 3 · 27",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "−76 + 81 = 5. And x = 57 − 54 = 3.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-none",
+      "type": "choice",
+      "skills": ["math.numbers.inverse-matrices"],
+      "prompt": "A has the determinant 0. What do the two equations of Ax = b look like as lines?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They cross in exactly one point, and this point is (0, 0).",
+          "feedback": "Then the determinant would not be 0."
+        },
+        {
+          "id": "b",
+          "text": "They stand at a right angle to each other.",
+          "feedback": "Such lines cross in one point."
+        },
+        {
+          "id": "c",
+          "text": "They have the same direction, or they are the same line."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Can there be just one solution?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One row is a multiple of the other. So the lines never cross in a single point.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-three",
+      "type": "numeric",
+      "skills": ["math.numbers.inverse-matrices"],
+      "prompt": "A computer gives $A^{-1} = \\begin{bmatrix} 1 & -1 & 0 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 1 \\end{bmatrix}$ for a system with the results 12, 9 and 2. What is the **second** unknown?",
+      "answer": 5,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "That is the first one."
+        },
+        {
+          "answer": 2,
+          "feedback": "That is the third one."
+        },
+        {
+          "answer": 7,
+          "feedback": "−2 · 2 is −4."
+        }
+      ],
+      "hints": [
+        {
+          "text": "0 · 12 + 1 · 9 − 2 · 2",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 − 4 = 5.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "t-ellipse",
+      "type": "choice",
+      "skills": ["math.geometry.ellipses-hyperbolas"],
+      "prompt": "Which equation belongs to the ellipse in the picture?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{x^2}{25} + \\frac{y^2}{16} = 1$",
+          "feedback": "16 is c². Take b² = 25 − 16."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{x^2}{5} + \\frac{y^2}{3} = 1$",
+          "feedback": "The squares of a and b stand below."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{x^2}{25} + \\frac{y^2}{9} = 1$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "a = 5 and c = 4",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "b² = 25 − 16 = 9.",
+      "difficulty": 2.5,
+      "image": {
+        "src": "media/t-curve.svg",
+        "alt": "An ellipse around (0, 0) with its foci at −4 and 4 on the x-axis. It crosses the x-axis at 5."
+      }
+    },
+    {
+      "id": "t-ellipse-derive",
+      "type": "choice",
+      "skills": ["math.geometry.ellipses-hyperbolas"],
+      "prompt": "Foci (−6, 0) and (6, 0), sum 20. r is the distance to the right focus. Which two lines start the derivation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$(x + 6)^2 + y^2 = 20 - r^2$ and $(x - 6)^2 + y^2 = r^2$",
+          "feedback": "The whole left distance, 20 − r, has to be squared."
+        },
+        {
+          "id": "b",
+          "text": "$(x + 6)^2 + y^2 = (20 - r)^2$ and $(x - 6)^2 + y^2 = r^2$"
+        },
+        {
+          "id": "c",
+          "text": "$(x + 6)^2 + y^2 = (r + 20)^2$ and $(x - 6)^2 + y^2 = r^2$",
+          "feedback": "That would be a difference of 20, and not a sum."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "The two distances are r and 20 − r.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each distance is squared with Pythagoras.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-orbit",
+      "type": "numeric",
+      "skills": ["math.geometry.ellipses-hyperbolas"],
+      "prompt": "A comet is 1 unit from the Sun at its nearest, and 49 at its farthest (made up). What is b, half of the short axis?",
+      "answer": 7,
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "That is a."
+        },
+        {
+          "answer": 24,
+          "feedback": "That is c."
+        },
+        {
+          "answer": 49,
+          "feedback": "That is b²."
+        }
+      ],
+      "hints": [
+        {
+          "text": "a = 25 and c = 24",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "625 − 576 = 49, so b = 7.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-hyperbola",
+      "type": "choice",
+      "skills": ["math.geometry.ellipses-hyperbolas"],
+      "prompt": "Two stations stand at (−5, 0) and (5, 0), in km. A ship is 8 km closer to one of them than to the other. On which curve is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{x^2}{16} + \\frac{y^2}{9} = 1$",
+          "feedback": "That is an ellipse. Here the difference is known, and not the sum."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{x^2}{64} - \\frac{y^2}{36} = 1$",
+          "feedback": "The difference is 2a, so a = 4."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{x^2}{16} - \\frac{y^2}{9} = 1$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "2a = 8 and c = 5",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "a² = 16, and b² = 25 − 16 = 9.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-hyp-foci",
+      "type": "numeric",
+      "skills": ["math.geometry.ellipses-hyperbolas"],
+      "prompt": "$\\frac{y^2}{144} - \\frac{x^2}{25} = 1$. The foci lie on the y-axis. At which positive y?",
+      "answer": 13,
+      "mistakes": [
+        {
+          "answer": 10.9,
+          "feedback": "For a hyperbola, c² = a² + b²."
+        },
+        {
+          "answer": 169,
+          "feedback": "Take the root."
+        }
+      ],
+      "hints": [
+        {
+          "text": "c² = a² + b²",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "144 + 25 = 169, so 13.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "t-facts",
+      "type": "match",
+      "skills": ["math.geometry.ellipses-hyperbolas"],
+      "prompt": "Match each curve with what stays the same for all its points.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "circle",
+          "right": "distance to one point"
+        },
+        {
+          "id": "b",
+          "left": "ellipse",
+          "right": "sum of two distances"
+        },
+        {
+          "id": "c",
+          "left": "hyperbola",
+          "right": "difference of two distances"
+        }
+      ],
+      "hints": [
+        {
+          "text": "How many centers does it have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One center gives a circle. Two centers give an ellipse or a hyperbola.",
+      "difficulty": 1.9
+    },
+    {
+      "id": "t-draw",
+      "type": "task",
+      "skills": ["math.geometry.ellipses-hyperbolas"],
+      "prompt": "Draw an ellipse from its foci.",
+      "explanation": "a = 5 and c = 4, so b = 3. The ellipse ends at ±3 on the x-axis and at ±5 on the y-axis.",
+      "difficulty": 2.7,
+      "points": 2,
+      "goal": "The dots are the foci of an ellipse: (0, −4) and (0, 4). The distances from each of its points to the foci add up to 10. Put A at its right end, B at its left end, C at its top and D at its lowest point. Look closely at the graph when all four are right.",
+      "materials": [
+        {
+          "id": "t-board",
+          "name": "Graph of the ellipse",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -6,
+            "x-to": 6,
+            "y-from": -6,
+            "y-to": 6,
+            "points": 4,
+            "dot-1-x": 0,
+            "dot-1-y": -4,
+            "dot-2-x": 0,
+            "dot-2-y": 4,
+            "start-x1": -4,
+            "start-y1": 5,
+            "start-x2": -3,
+            "start-y2": 5,
+            "start-x3": 3,
+            "start-y3": 4,
+            "start-x4": 4,
+            "start-y4": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-stage",
+          "title": "Draw it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-x1",
+              "instruction": "Set point A across.",
+              "action": "set",
+              "target": "t-board",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 3
+              },
+              "feedback": "At the right end, both ways are 5 long, and the center is 4 from a focus."
+            },
+            {
+              "id": "t-y1",
+              "instruction": "Set point A up.",
+              "action": "set",
+              "target": "t-board",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 0
+              },
+              "feedback": "At the right end, both ways are 5 long, and the center is 4 from a focus."
+            },
+            {
+              "id": "t-x2",
+              "instruction": "Set point B across.",
+              "action": "set",
+              "target": "t-board",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": -3
+              },
+              "feedback": "It lies as far to the left as the right end lies to the right."
+            },
+            {
+              "id": "t-y2",
+              "instruction": "Set point B up.",
+              "action": "set",
+              "target": "t-board",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 0
+              },
+              "feedback": "It lies as far to the left as the right end lies to the right."
+            },
+            {
+              "id": "t-x3",
+              "instruction": "Set point C across.",
+              "action": "set",
+              "target": "t-board",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 0
+              },
+              "feedback": "The foci lie above each other, so the long axis goes up. Its half is 5."
+            },
+            {
+              "id": "t-y3",
+              "instruction": "Set point C up.",
+              "action": "set",
+              "target": "t-board",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 5
+              },
+              "feedback": "The foci lie above each other, so the long axis goes up. Its half is 5."
+            },
+            {
+              "id": "t-x4",
+              "instruction": "Set point D across.",
+              "action": "set",
+              "target": "t-board",
+              "check": {
+                "type": "equals",
+                "property": "x4",
+                "value": 0
+              },
+              "feedback": "It lies as far below the center as the top lies above it."
+            },
+            {
+              "id": "t-y4",
+              "instruction": "Set point D up.",
+              "action": "set",
+              "target": "t-board",
+              "check": {
+                "type": "equals",
+                "property": "y4",
+                "value": -5
+              },
+              "feedback": "It lies as far below the center as the top lies above it."
+            },
+            {
+              "id": "t-look",
+              "instruction": "Look closely at the graph. All four points belong to the ellipse.",
+              "action": "inspect",
+              "target": "t-board",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Look when all four points are at their places.",
+              "given": [
+                {
+                  "target": "t-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 3,
+                    "max": 3
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "t-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "t-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": -3,
+                    "max": -3
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "t-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "t-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "t-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 5,
+                    "max": 5
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "t-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x4",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                },
+                {
+                  "target": "t-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y4",
+                    "min": -5,
+                    "max": -5
+                  },
+                  "feedback": "A point has moved away. Put it back at its place, and look again."
+                }
+              ],
+              "until": ["t-board"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
