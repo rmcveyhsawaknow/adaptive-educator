@@ -1,7 +1,7 @@
 # Review of Write for real readers
 
 - Verdict: passed
-- Fingerprint: 4efd056b0c53fbcb
+- Fingerprint: 50b428589d86c26d
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@
 - No helper has tried the three helper lessons with a child yet.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+- 2027-01-01, [#1553](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1553), rechecked by the Quality team, not the author. The model answer no longer calls it brave to go to the water alone in a storm at night, and the story says that Juno should have woken her aunt. New: a helper lesson on typing, looking up, writing together and publishing, which keeps every text off the open internet, a question on proof for a report in a lesson and in the test, and a question on writing for another school subject. The helper lists ask only for what the tasks ask. Can wait: two typed pages and a text for two take more than the 25 minutes of the task, so one sentence should say that it may be spread over some days. Every change was read. The changed lessons and tests play to the end, in flat view and in 3D.
