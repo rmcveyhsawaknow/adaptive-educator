@@ -288,7 +288,7 @@ describe('gas and an arc', () => {
     const { attempt, to, alarm } = await start('cut-and-choose-metals', id)
     to(`${p}oxygen-loose`)
     attempt(`${p}oxygen`)
-    expect(alarm()).toBe('A bottle opened with a tight regulator')
+    expect(alarm()).toBe('A bottle opened without making sure that both screws are loose')
   })
   it.each(PLACES)('ask for the test before the repair, and let the work go on, in %s', async (id, p) => {
     const { world, attempt, to, act, alarm, task, session, finish, steps } = await start(
@@ -325,13 +325,19 @@ describe('gas and an arc', () => {
     expect(session.result?.missed).toEqual([])
     expect(session.result?.passed).toBe(true)
   })
+  it('give a reason that is true when the screws are loose and only the look is missing', async () => {
+    const { attempt, alarm, world } = await start('cut-and-choose-metals', 'one-cut-with-gas-one-with-air')
+    for (const id of ['chain', 'oxygen-loose', 'fuel-loose', 'oxygen']) attempt(id)
+    expect(world.value('torch', 'oxygen-pressure')).toBe(0)
+    expect(alarm()).toBe('A bottle opened without making sure that both screws are loose')
+  })
   it.each(PLACES)('start with loose regulators after a repair, too, in %s', async (id, p) => {
     for (const gas of ['oxygen', 'fuel']) {
       const { world, attempt, to, act, alarm } = await start('cut-and-choose-metals', id)
       to(`${p}oxygen-loose-again`)
       if (world.value('torch', 'joints') !== 'tightened') attempt(`${p}tighten`)
       act('torch', 'set', `${gas}-valve`, 'open')
-      expect(alarm(), gas).toBe('A bottle opened with a tight regulator')
+      expect(alarm(), gas).toBe('A bottle opened without making sure that both screws are loose')
       expect(world.value('torch', `${gas}-valve`), gas).toBe('closed')
     }
   })
