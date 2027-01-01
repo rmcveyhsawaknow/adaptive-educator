@@ -94,17 +94,20 @@ describe('a task for a helper', () => {
     expect(after((lesson) => delete lesson.steps.at(-1).enough)).toEqual([])
   })
 
-  it('counts as a test of its skills', () => {
-    const uncovered = (withHelper: boolean) =>
+  it('counts as a test of its skills, unless a family may leave it out', () => {
+    const uncovered = (withHelper: boolean, optional?: true) =>
       problemsAfter({
         [courseFile]: (course: Course) => course.skills.push('math.fractions.equal-shares'),
         [lessonFile]: (lesson: Lesson) => lesson.skills.push('math.fractions.equal-shares'),
-        [file]: (lesson) => withHelper && (lesson.steps.at(-1).skills = ['math.fractions.equal-shares']),
+        [file]: (lesson) =>
+          withHelper &&
+          Object.assign(lesson.steps.at(-1), { skills: ['math.fractions.equal-shares'], optional }),
       })
     expect(uncovered(false)).toEqual([
       expect.stringContaining('No assessment item or task for a helper covers'),
     ])
     expect(uncovered(true)).toEqual([])
+    expect(uncovered(true, true)).toEqual(uncovered(false))
   })
 })
 

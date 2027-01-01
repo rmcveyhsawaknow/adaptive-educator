@@ -29,6 +29,18 @@ it('gives each activity its title, length and skills, in order', () => {
   }
 })
 
+it('says which task for a helper a family may leave out', () => {
+  const course = library.courses.get('sample-fractions')!
+  const lesson = course.lessons.get('tell-a-helper')!
+  const steps = lesson.steps.map((step) =>
+    step.type === 'helper' ? { ...step, optional: true as const } : step,
+  )
+  const lessons = new Map(course.lessons).set('tell-a-helper', { ...lesson, steps })
+  const courses = new Map([['sample-fractions', { ...course, lessons }]])
+  const { activities } = buildIndex({ ...library, courses }, true).courses[0]
+  expect(activities.map(({ optional }) => optional)).toEqual([undefined, undefined, undefined, true])
+})
+
 it('puts the skill that most questions are about first', () => {
   const course = library.courses.get('sample-fractions')!
   const [[id, assessment]] = course.assessments

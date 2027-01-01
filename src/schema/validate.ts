@@ -681,7 +681,8 @@ function checkCourse(
     lesson.steps.forEach((step, s) => {
       if (step.type === 'helper') {
         checkSkills(file, ['steps', s], step.skills, known)
-        step.skills.forEach((skill) => assessed.add(skill))
+        // What a family may leave out tests nothing for some learners.
+        if (!step.optional) step.skills.forEach((skill) => assessed.add(skill))
         if (s < lesson.steps.length - 1)
           report(file, ['steps', s], 'A task for a helper is the last step of its lesson')
         step.lookFor.forEach(({ back }, i) => {

@@ -7,8 +7,13 @@ import type { HelperStep, LessonSession, LookFor } from './session.ts'
 
 /** Who may help, in words for the age. Children never ask a stranger. */
 export function whoHelps({ grownUp }: Pick<HelperStep, 'grownUp'>, band?: string): string {
+  const adult = band === 'adult' || band === 'college-career'
+  if (grownUp === 'home')
+    return adult
+      ? 'Ask an adult at home. This task is for nobody else.'
+      : 'Ask a grown-up who takes care of you at home. This task is for nobody else.'
   if (band === 'k-2') return 'Ask a grown-up you know well, like someone at home or your teacher.'
-  if (band === 'adult' || band === 'college-career')
+  if (adult)
     return grownUp
       ? 'Ask an adult you know, such as a friend, a teacher or someone at work.'
       : 'Ask someone you know, such as a friend, a teacher or someone at work.'
@@ -20,11 +25,14 @@ export function whoHelps({ grownUp }: Pick<HelperStep, 'grownUp'>, band?: string
 const timeFor = ({ minutes }: HelperStep) =>
   `This takes about ${minutes} minute${minutes === 1 ? '' : 's'}.`
 const thingsFor = ({ things }: HelperStep) => things && `You need: ${things.join(', ')}.`
-const LATER = 'No helper now? Keep it for later. This lesson is finished when a helper has checked it.'
+const laterFor = ({ optional }: HelperStep) =>
+  optional
+    ? 'No helper now? Keep it for later. Your family may say no to this task. Then leave it out, and the lesson is finished without it.'
+    : 'No helper now? Keep it for later. This lesson is finished when a helper has checked it.'
 
 /** The learner's part, to be read aloud. */
 export const helperWords = (step: HelperStep, band?: string): string =>
-  [speakable(step.body), timeFor(step), thingsFor(step), whoHelps(step, band), LATER]
+  [speakable(step.body), timeFor(step), thingsFor(step), whoHelps(step, band), laterFor(step)]
     .filter((line) => line !== undefined)
     .map((line, i) => (i ? speakableLine(line) : line))
     .join(' ')
@@ -37,7 +45,7 @@ export interface HelperViewOptions {
   /** Opens an earlier step of the lesson. */
   goTo: (step: string) => void
   onChange: () => void
-  /** The helper has seen enough, so the lesson is done. */
+  /** The helper has seen enough, or the family says no, so the lesson is done. */
   onDone: (line: string) => void
   /** Says what is new on the page, when the learner has things read aloud. */
   say: (line: string) => void
@@ -50,7 +58,19 @@ export function helperView(options: HelperViewOptions): { element: HTMLElement; 
   const element = el('div', { class: 'lesson-helper' })
   let words = ''
   const actions = (...buttons: Child[]) => el('div', { class: 'lesson-actions' }, ...buttons)
-  const later = () => button('Keep it for later', { onPress: onExit })
+  const later = () => [
+    button('Keep it for later', { onPress: onExit }),
+    step.optional &&
+      button('Leave it out', {
+        onPress() {
+          session.leaveOut()
+          onChange()
+          onDone(
+            'You left this task out, and that is fine. Open the lesson again if you want to do it later.',
+          )
+        },
+      }),
+  ]
 
   const show = (said: string, focus: HTMLElement | undefined, ...children: Child[]) => {
     words = said
@@ -71,8 +91,8 @@ export function helperView(options: HelperViewOptions): { element: HTMLElement; 
       ...markdown(step.body),
       el('p', {}, timeFor(step), things && ` ${things}`),
       el('p', {}, el('b', {}, whoHelps(step, band))),
-      actions(button('My helper is here', { kind: 'main', onPress: list }), later()),
-      el('small', {}, LATER),
+      actions(button('My helper is here', { kind: 'main', onPress: list }), ...later()),
+      el('small', {}, laterFor(step)),
     )
   }
 
@@ -149,7 +169,7 @@ export function helperView(options: HelperViewOptions): { element: HTMLElement; 
             task(true)
           },
         }),
-        later(),
+        ...later(),
       ),
     )
   }

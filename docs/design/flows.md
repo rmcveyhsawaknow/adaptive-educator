@@ -182,7 +182,7 @@ Route: `lesson`. The scene is on top and the reading panel below it on a phone, 
 
 - The panel works before the scene has loaded, and after it has failed.
 - Two misses bring a different way in: build it, hear it, or see a worked example. More misses bring an easier question with a hint, then a worked example, then a lesson to go back to ([rules](../adaptive/lessons.md)).
-- A lesson can end with a task that a helper checks, such as giving a talk ([decision 25](#25-where-a-helper-checks-a-task)). First the learner reads what to do and who may help. "My helper is here" opens a list for the helper to tick. When something is missing, the learner sees what, with a way back to the step that teaches it. "Keep it for later" leaves the lesson open. The page of the course says that it is not finished yet.
+- A lesson can end with a task that a helper checks, such as giving a talk ([decision 25](#25-where-a-helper-checks-a-task)). First the learner reads what to do and who may help. "My helper is here" opens a list for the helper to tick. When something is missing, the learner sees what, with a way back to the step that teaches it. "Keep it for later" leaves the lesson open. The page of the course says that it is not finished yet. When the family may say no, "Leave it out" finishes the lesson without a result, and the page of the course says that it can be finished without the task.
 - Pause, Space and Flat view are always in the same place. K-2 shows only Pause, and the other two are inside it.
 
 ![Lesson wireframes by age band](wireframes/08-lesson.png)
@@ -577,6 +577,8 @@ The owner asked that each choice says in plain words what it means later (#1515)
 1. **Chosen: the last step of a lesson.** It keeps its place when the learner leaves, and the lesson stays open until the helper is there.
 2. A question in an assessment. The result would wait for another person, or have a gap, and a kind tick could decide about passing.
 3. A screen of its own beside lesson, lab and assessment. Clear, but one more kind of thing to learn for the same use.
+
+A task that a family may say no to has a button "Leave it out", not only words that say so. Otherwise it would stay open and come back in the plan ([#1836](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1836)).
 
 ([#1558](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1558))
 

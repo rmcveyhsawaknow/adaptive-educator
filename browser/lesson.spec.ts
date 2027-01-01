@@ -606,6 +606,44 @@ test('an assessment opens while the engine is still loading', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
 })
 
+test('a family can say no to a task for a helper, and the lesson is finished without it', async ({
+  page,
+}) => {
+  await disableWebGL(page)
+  await withLearner(page)
+  await page.route('**/lessons/tell-a-helper.json', async (route) => {
+    const response = await route.fetch()
+    const lesson = await response.json()
+    Object.assign(lesson.steps.at(-1), { grownUp: 'home', optional: true })
+    await route.fulfill({ response, json: lesson })
+  })
+  await page.route('**/content/index.json', async (route) => {
+    const response = await route.fetch()
+    const index = await response.json()
+    for (const { activities } of index.courses)
+      for (const activity of activities) if (activity.id === 'tell-a-helper') activity.optional = true
+    await route.fulfill({ response, json: index })
+  })
+  const course = `${DEV_URL}/#course=sample-fractions`
+  await page.goto(course)
+  await expect(page.getByText('The course can be finished without it.')).toBeVisible()
+  await expect(page.getByText('The course is not finished before that.')).toHaveCount(0)
+  await page.getByRole('link', { name: /Tell someone about fourths.*leave it out/ }).click()
+  const press = (name: string) => page.getByRole('button', { name, exact: true }).press('Enter')
+  await press('Next')
+  await press('Next')
+  await expect(page.getByText('a grown-up who takes care of you at home')).toBeVisible()
+  await press('Leave it out')
+  await expect(title(page)).toHaveText('Lesson done')
+  await expect(page.getByText('You left this task out, and that is fine.')).toBeVisible()
+  await expect
+    .poll(async () => (await recorded(page)).map(({ verb }) => verb), ON_A_BUSY_MACHINE)
+    .toEqual(['started', 'completed'])
+  await page.goto(course)
+  await expect(page.getByRole('link', { name: /Tell someone about fourths/ })).toBeVisible()
+  await expect(page.getByText('The course can be finished without it.')).toHaveCount(0)
+})
+
 test('a helper checks a task from a list, and the lesson stays open until then', async ({ page }) => {
   await disableWebGL(page)
   await withLearner(page)

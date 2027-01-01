@@ -222,6 +222,13 @@ export class LessonSession {
     return { done, missing }
   }
 
+  /** The family says no to the task. The lesson is done without it, and nothing counts for or against the learner. */
+  leaveOut(): void {
+    if (this.step.type !== 'helper' || !this.step.optional || !this.waiting) return
+    this.#tick()
+    this.#finish()
+  }
+
   /** Starts, or carries on. The clock runs from here. */
   begin(): void {
     if (this.#begun) return
