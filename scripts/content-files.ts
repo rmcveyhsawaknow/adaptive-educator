@@ -148,6 +148,7 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
           const skills = 'items' in part ? skillsOf(part.items) : part.skills
           const passScore =
             'rubric' in part ? part.rubric.passScore : 'passScore' in part ? part.passScore : undefined
+          const last = 'steps' in part ? part.steps.at(-1) : undefined
           return {
             type: activity.type,
             id: activity.id,
@@ -155,7 +156,10 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
             minutes,
             skills,
             ...(passScore !== undefined && { passScore }),
-            ...('steps' in part && part.steps.at(-1)?.type === 'helper' && { helper: true as const }),
+            ...(last?.type === 'helper' && {
+              helper: true as const,
+              ...(last.optional && { optional: true as const }),
+            }),
           }
         }),
       )

@@ -99,6 +99,7 @@ Some things need a person to judge: giving a talk, taking part in a discussion, 
 - Lead each point back to the step that teaches it.
 - Never ask for a stranger, a recording, a message or a name.
 - The course is not finished before the helper has checked it, so give it a lesson of its own. The plan of the day prefers other lessons on the same skill. A learner without a helper can do everything else first.
+- When a family may well say no, set `"optional": true`. The app then says that the task may be left out, and the course can be finished without it. Every skill of the course still needs a question or a task that is not optional.
 
 ## Labs
 

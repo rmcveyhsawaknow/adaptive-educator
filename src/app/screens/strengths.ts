@@ -18,7 +18,15 @@ import {
   trendOf,
   type Ranking,
 } from './dashboard/facts.ts'
-import { bandOf, greeting, ICONS, loadDashboard, withoutLearner, type Dashboard } from './dashboard/load.ts'
+import {
+  bandOf,
+  greeting,
+  ICONS,
+  loadDashboard,
+  thingsDoneIn,
+  withoutLearner,
+  type Dashboard,
+} from './dashboard/load.ts'
 
 const PICTURES: Record<Dimension, IconName> = {
   verbal: 'book',
@@ -87,7 +95,7 @@ const forGrownUps = () =>
 
 /** Kindergarten to grade 2: things they have done, without ranks or bars. */
 async function thingsDone(learner: Learner, { state, activities }: Dashboard): Promise<Screen> {
-  const done = Object.entries(state.records.finished ?? {})
+  const done = thingsDoneIn(state.records)
     .sort(([, a], [, b]) => b - a)
     .flatMap(([key]) => activities.get(key) ?? [])
     .slice(0, THINGS)

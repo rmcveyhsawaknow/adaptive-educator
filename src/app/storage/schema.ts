@@ -249,6 +249,7 @@ export const engineRecordsSchema = z.strictObject({
   routes: z.optional(z.record(id, z.strictObject({ answer: z.enum(ROUTE_ANSWERS), time }))),
   plan: z.optional(planSchema),
   finished: z.optional(z.record(finishedKey, time)),
+  leftOut: z.optional(z.array(finishedKey)),
 }) satisfies z.ZodMiniType<Partial<EngineRecords>>
 
 const share = z.number().check(z.minimum(0), z.maximum(1))
@@ -284,6 +285,7 @@ export const eventSchema = z.discriminatedUnion('verb', [
     seconds,
     score: z.optional(share),
     floorMissed: z.optional(z.literal(true)),
+    leftOut: z.optional(z.literal(true)),
     modality: z.optional(modality),
   }),
   z.strictObject({
