@@ -6,7 +6,7 @@ Department of education: [New Jersey Department of Education](https://www.nj.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 212 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                | With all courses                     |
 | ---------------- | ------ | ------------------------------------ | ------------------------------------ |
@@ -23,17 +23,17 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science          | 6-8    | 59 + 0 of 59                         | 59 + 0 of 59                         |
 | Science          | 9-12   | 46 + 14 of 71, and 8 with a helper   | 46 + 14 of 71, and 8 with a helper   |
 | Social studies   | K-2    | 18 + 22 of 54, and 1 with a helper   | 18 + 22 of 54, and 1 with a helper   |
-| Social studies   | 3-5    | 13 + 49 of 100                       | 13 + 49 of 100                       |
+| Social studies   | 3-5    | 13 + 48 of 100                       | 13 + 48 of 100                       |
 | Social studies   | 6-8    | 1 + 59 of 109                        | 1 + 59 of 109                        |
 | Social studies   | 9-12   | 3 + 194 of 266                       | 3 + 194 of 266                       |
 | Computing        | K-2    | 3 + 15 of 34                         | 13 + 9 of 34, and 2 with a helper    |
 | Computing        | 3-5    | 8 + 17 of 38                         | 9 + 17 of 38                         |
 | Computing        | 6-8    | 8 + 23 of 47                         | 10 + 26 of 47                        |
 | Computing        | 9-12   | 4 + 26 of 44                         | 4 + 26 of 44                         |
-| Personal finance | K-2    | 5 + 3 of 9                           | 5 + 3 of 9                           |
-| Personal finance | 3-5    | 5 + 6 of 17                          | 5 + 6 of 17                          |
-| Personal finance | 6-8    | 6 + 31 of 44                         | 6 + 31 of 44                         |
-| Personal finance | 9-12   | 19 + 21 of 55                        | 19 + 21 of 55                        |
+| Personal finance | K-2    | 3 + 4 of 9                           | 3 + 4 of 9                           |
+| Personal finance | 3-5    | 0 + 7 of 17                          | 0 + 7 of 17                          |
+| Personal finance | 6-8    | 1 + 28 of 44                         | 1 + 28 of 44                         |
+| Personal finance | 9-12   | 22 + 16 of 55                        | 22 + 16 of 55                        |
 
 Not compared: Arts and Career and technical education. The reviewers compared 28 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
 

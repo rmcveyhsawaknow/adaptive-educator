@@ -6,7 +6,7 @@ Department of education: [Indiana Department of Education](https://www.in.gov/do
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 212 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                | With all courses                     |
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
@@ -23,7 +23,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 6-8    | 59 + 0 of 59                         | 59 + 0 of 59                         |
 | Science        | 9-12   | 57 + 48 of 200, and 9 with a helper  | 57 + 48 of 200, and 9 with a helper  |
 | Social studies | K-2    | 12 + 27 of 73, and 1 with a helper   | 12 + 27 of 73, and 1 with a helper   |
-| Social studies | 3-5    | 13 + 51 of 141                       | 13 + 51 of 141                       |
+| Social studies | 3-5    | 12 + 51 of 141                       | 12 + 51 of 141                       |
 | Social studies | 6-8    | 8 + 58 of 175, and 1 with a helper   | 8 + 58 of 175, and 1 with a helper   |
 | Social studies | 9-12   | 28 + 138 of 676, and 1 with a helper | 28 + 138 of 676, and 1 with a helper |
 | Computing      | K-2    | 4 + 6 of 17                          | 11 + 1 of 17, and 5 with a helper    |

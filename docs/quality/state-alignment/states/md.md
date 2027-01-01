@@ -6,7 +6,7 @@ Department of education: [Maryland State Department of Education](https://msde.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 212 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                    | With all courses                         |
 | ---------------- | ------ | ---------------------------------------- | ---------------------------------------- |
@@ -22,7 +22,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science          | 3-5    | 78 + 46 of 162, and 1 with a helper      | 78 + 46 of 162, and 1 with a helper      |
 | Science          | 6-8    | 139 + 33 of 225                          | 139 + 33 of 225                          |
 | Science          | 9-12   | 94 + 87 of 250, and 11 with a helper     | 94 + 87 of 250, and 11 with a helper     |
-| Social studies   | K-2    | 25 + 77 of 161, and 2 with a helper      | 25 + 77 of 161, and 2 with a helper      |
+| Social studies   | K-2    | 25 + 76 of 161, and 2 with a helper      | 25 + 76 of 161, and 2 with a helper      |
 | Social studies   | 3-5    | 8 + 54 of 114                            | 8 + 54 of 114                            |
 | Social studies   | 6-8    | 2 + 75 of 183                            | 2 + 75 of 183                            |
 | Social studies   | 9-12   | 2 + 139 of 279                           | 2 + 139 of 279                           |
@@ -30,9 +30,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 3-5    | 16 + 42 of 65                            | 19 + 40 of 65, and 4 with a helper       |
 | Computing        | 6-8    | 11 + 41 of 66                            | 18 + 44 of 66                            |
 | Computing        | 9-12   | 6 + 41 of 64                             | 6 + 41 of 64                             |
-| Personal finance | 3-5    | 3 + 10 of 14                             | 3 + 10 of 14                             |
-| Personal finance | 6-8    | 1 + 16 of 18                             | 1 + 16 of 18                             |
-| Personal finance | 9-12   | 3 + 14 of 19                             | 3 + 14 of 19                             |
+| Personal finance | 3-5    | 0 + 12 of 14                             | 0 + 12 of 14                             |
+| Personal finance | 6-8    | 0 + 17 of 18                             | 0 + 17 of 18                             |
+| Personal finance | 9-12   | 2 + 15 of 19                             | 2 + 15 of 19                             |
 
 Not compared: Arts and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of Maryland. What they found stands in the result of each course.
 

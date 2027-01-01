@@ -6,7 +6,7 @@ Department of education: [South Carolina Department of Education](https://ed.sc.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 212 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -31,7 +31,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 3-5                | 15 + 43 of 108                         | 45 + 39 of 108, and 5 with a helper    |
 | Computing        | 6-8                | 22 + 47 of 119                         | 31 + 50 of 119                         |
 | Computing        | 9-12               | 6 + 73 of 121                          | 6 + 75 of 121                          |
-| Personal finance | 9-12               | 15 + 21 of 50                          | 15 + 21 of 50                          |
+| Personal finance | 9-12               | 21 + 15 of 50                          | 21 + 15 of 50                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 32 of our courses with tests or program standards of South Carolina. What they found stands in the result of each course.
 

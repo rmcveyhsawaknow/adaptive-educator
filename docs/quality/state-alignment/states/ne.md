@@ -6,7 +6,7 @@ Department of education: [Nebraska Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 212 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                | With all courses                     |
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
@@ -22,8 +22,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 3-5    | 48 + 7 of 58, and 2 with a helper    | 48 + 7 of 58, and 2 with a helper    |
 | Science        | 6-8    | 71 + 6 of 77                         | 71 + 6 of 77                         |
 | Science        | 9-12   | 68 + 83 of 225, and 17 with a helper | 68 + 83 of 225, and 17 with a helper |
-| Social studies | K-2    | 27 + 65 of 142, and 1 with a helper  | 27 + 65 of 142, and 1 with a helper  |
-| Social studies | 3-5    | 12 + 94 of 164                       | 12 + 94 of 164                       |
+| Social studies | K-2    | 27 + 64 of 142, and 1 with a helper  | 27 + 64 of 142, and 1 with a helper  |
+| Social studies | 3-5    | 12 + 91 of 164                       | 12 + 91 of 164                       |
 | Social studies | 6-8    | 22 + 77 of 145, and 5 with a helper  | 22 + 77 of 145, and 5 with a helper  |
 | Social studies | 9-12   | 4 + 58 of 91, and 2 with a helper    | 4 + 58 of 91, and 2 with a helper    |
 | Computing      | 9-12   | 2 + 18 of 31, and 2 with a helper    | 4 + 18 of 31, and 2 with a helper    |
