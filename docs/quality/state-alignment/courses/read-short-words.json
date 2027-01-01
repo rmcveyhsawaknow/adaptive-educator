@@ -1,6 +1,6 @@
 {
   "course": "read-short-words",
-  "fingerprint": "03ef1be23cf4c346",
+  "fingerprint": "7c25b7970d53eae0",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -35,7 +35,7 @@
         },
         {
           "place": "labs/spell-on-the-train#s-that",
-          "note": "Played: the clues for chat, that, boat, coat and brush each fit one word from the tiles, and right words are taken. A press on a word that is not done yet counts as a miss with a true reply (#1742), which can wait."
+          "note": "Played again: the clues for chat, that, boat, coat and brush each fit one word from the tiles, and right words are taken. A press on Check with nothing new costs no try now. A half laid word still counts as a miss, with a true reply (#1742), which can wait."
         },
         {
           "place": "lessons/write-what-you-hear#spell-flag",
@@ -47,7 +47,7 @@
         },
         {
           "place": "assessments/read-and-spell-check#b-spell-train",
-          "note": "Played: shelf and then come earns both steps, letters that are corrected count, and an empty train at the end loses only the last step. The clues fit one word each and are now read out with the prompt."
+          "note": "Mended: the prompt, which is all that is read aloud here, now asks for a close look after each word. Played: shelf and then come earns both steps, letters that are corrected count, and an empty train at the end loses only the last step."
         },
         {
           "place": "lessons/try-the-other-sound",
@@ -103,7 +103,7 @@
         },
         {
           "place": "assessments/read-and-spell-check#b-spell-pattern",
-          "note": "New, played: point and then page earns both steps, also after a wrong try. “Poynt”, “joint”, “padge” and “paje” can be laid and do not count. The clues fit one word each, and the reasons given for oi and ge are right."
+          "note": "Mended in the same way: the prompt now asks for the look. Played: point and then page earns both steps, also after a wrong try. The clues fit one word each, and the reasons given for oi and ge are right."
         }
       ],
       "improve": "In spell-flag, describe a flag and do not print the word. In the lab, answer the first miss with the hint and not with the word."
@@ -239,7 +239,7 @@
         },
         {
           "place": "assessments/read-and-spell-check#b-spell-train",
-          "note": "The voice now reads both riddles, so a child can find the words by ear. That it has to look closely at the train after each word stands only in the text below, which stays silent. The second task on the train is made the same way."
+          "note": "The voice now reads both riddles and says to look closely at the train after each word. So a child who cannot read the text below knows how to hand a word in. Played both tasks: spelling and looking twice earns everything, and an early look at a half word costs nothing."
         }
       ],
       "improve": "Split the course into one for grade 1 and one for grade 2."
@@ -553,7 +553,7 @@
         },
         {
           "place": "assessments/read-and-spell-check#b-spell-train",
-          "note": "The clues are now in the prompt, which the app reads aloud, so a slow reader knows which words to spell. Played in code: both words right gives the full point, also after a wrong try, and one word gives half."
+          "note": "The prompt, which the app reads aloud, now holds the clues and also says to look closely at the train after each word. So a slow reader knows all that earns the points. Played in code: both words right with a look after each give the full point, also after a wrong try, and one word gives half."
         },
         {
           "place": "assessments/short-words-check#a-spell-point",
@@ -569,10 +569,10 @@
         },
         {
           "place": "assessments/read-and-spell-check#b-spell-pattern",
-          "note": "Played in code: right work earns both steps, a wrong try can be put right, and a word spoiled and looked at again at the end is noticed. Two words spelled right without a look at the train earn nothing. The goal asks for the look, but only in print."
+          "note": "Played in code: right work earns both steps, a wrong try can be put right, and a word spoiled at the end is noticed. Two words without a look earn nothing, and a look at the end only earns the second one. The spoken prompt now asks for the look after each word."
         }
       ],
-      "improve": "Read aloud that the child has to look at the train after each word. Let the floor for spelling in the second check ask for one word that the child spelled with tiles."
+      "improve": "Let the floor for spelling in the second check ask for one word that the child spelled with tiles. In b-inside, ask what the long word means."
     }
   ],
   "coverage": [
@@ -1203,13 +1203,6 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "assessments/read-and-spell-check#b-spell-pattern",
-      "what": "A child who only listens is not told to look closely at the train after each word, and without that look right words earn nothing.",
-      "evidence": "Both steps are looks at the train, and only the goal says so. For the skill spelling, src/app/text/item-words.ts reads out just the prompt, which now has the clues but not the look. Played: point and then page without a look earns neither step. The same holds for b-spell-train. The key is right and the goal on the page is complete, so this does not lower S1.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
       "place": "lessons/write-what-you-hear#spell-flag",
       "what": "The word to spell stands printed in the question.",
       "evidence": "The question says “flag” and then asks which of three spellings is right, so a child can compare letters. The other two spelling items beside it give a clue instead. It is an extra item.",
@@ -1231,13 +1224,6 @@
     },
     {
       "role": "teacher",
-      "place": "assessments/read-and-spell-check#b-spell-pattern",
-      "what": "What hands in the word is never said aloud, so right spelling can earn nothing.",
-      "evidence": "aloudOf gives “prompt” for spelling, so the voice reads the riddles and not the goal. “Look closely at the train” after each word stands only in the silent goal, and in the labs before the child pressed Check instead. Played: “point” and then “page” spelled right without the look earn nothing, and with one look at the end only “page” counts. The same holds for “shelf” and “come” in b-spell-train. Saying it in the prompt would mend both.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
       "place": "labs/spell-on-the-train#s-boy",
       "what": "The hint speaks of a choice that the tray does not offer.",
       "evidence": "“At the end of a word, this sound has a y” helps to decide between oi and oy, but no tile has the letter i. With b, o and y the child cannot make the mistake that the step is about.",
@@ -1246,8 +1232,8 @@
     {
       "role": "teacher",
       "place": "labs/spell-on-the-train#s-chat",
-      "what": "Check on a half word counts as a wrong try.",
-      "evidence": "Played: Check after each letter ends at 0.4 and not passed, although every word is right in the end. A second Check after a finished word counts a miss for the next one and spells it out. The replies are true, and no text asks for these presses. The cause is in the app (#1742).",
+      "what": "Check on a half word counts as a wrong try and spells the word out.",
+      "evidence": "Played: Check after each letter ends at 0.4 and not passed, although every word is right in the end, and the first press already gives all letters of “chat”. For a short row of cards the app now says “Not finished yet”, but not for a short word of letters. A second Check after a finished word costs nothing any more. No text asks for these presses.",
       "serious": "can wait"
     },
     {
@@ -1255,13 +1241,6 @@
       "place": "assessments/read-and-spell-check#b-spell-said",
       "what": "This question prints a word that the next one asks the child to spell.",
       "evidence": "It starts with \"Come in!\", and the task right after it asks for \"come\". The Back button leads to it, so the odd word can be copied. Another call, such as \"Sit down!\", would mend it.",
-      "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/read-and-spell-check#b-spell-train",
-      "what": "The app never reads aloud that the child has to look closely at the train after each word.",
-      "evidence": "For spelling the app speaks only the prompt (itemWords in src/app/text/item-words.ts). It now holds the clues, but not the look, clearing the train or the number of letters. These stand in the printed goal. Played in code: both words right without a look earn nothing, and with a look at the end only, half. The new b-spell-pattern has the same gap.",
       "serious": "can wait"
     },
     {

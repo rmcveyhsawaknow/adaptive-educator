@@ -1,30 +1,30 @@
 # Maine
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Maine. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Maine. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Maine Department of Education](https://www.maine.gov/doe/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 221 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 57 + 12 of 78, and 9 with a helper    | 57 + 12 of 78, and 9 with a helper    |
-| Math           | 3-5    | 107 + 7 of 114                        | 107 + 7 of 114                        |
-| Math           | 6-8    | 125 + 1 of 126                        | 125 + 1 of 126                        |
+| Math           | K-2    | 58 + 11 of 78, and 9 with a helper    | 58 + 11 of 78, and 9 with a helper    |
+| Math           | 3-5    | 113 + 1 of 114                        | 113 + 1 of 114                        |
+| Math           | 6-8    | 122 + 4 of 126                        | 122 + 4 of 126                        |
 | Math           | 9-12   | 154 + 11 of 197, and 3 with a helper  | 154 + 11 of 197, and 3 with a helper  |
-| English        | K-2    | 92 + 8 of 186, and 23 with a helper   | 92 + 8 of 186, and 23 with a helper   |
-| English        | 3-5    | 117 + 23 of 191, and 43 with a helper | 117 + 23 of 191, and 43 with a helper |
-| English        | 6-8    | 32 + 15 of 68, and 7 with a helper    | 32 + 15 of 68, and 7 with a helper    |
+| English        | K-2    | 93 + 7 of 186, and 24 with a helper   | 93 + 7 of 186, and 24 with a helper   |
+| English        | 3-5    | 123 + 16 of 191, and 44 with a helper | 123 + 16 of 191, and 44 with a helper |
+| English        | 6-8    | 33 + 14 of 68, and 7 with a helper    | 33 + 14 of 68, and 7 with a helper    |
 | English        | 9-12   | 17 + 17 of 55, and 8 with a helper    | 17 + 17 of 55, and 8 with a helper    |
-| Science        | K-2    | 21 + 5 of 33, and 6 with a helper     | 21 + 5 of 33, and 6 with a helper     |
+| Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science        | 3-5    | 42 + 2 of 45, and 1 with a helper     | 42 + 2 of 45, and 1 with a helper     |
-| Science        | 6-8    | 54 + 5 of 59                          | 54 + 5 of 59                          |
+| Science        | 6-8    | 58 + 1 of 59                          | 58 + 1 of 59                          |
 | Science        | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
 | Social studies | K-2    | 3 + 12 of 36, and 1 with a helper     | 3 + 12 of 36, and 1 with a helper     |
 | Social studies | 3-5    | 1 + 13 of 39                          | 1 + 13 of 39                          |
-| Social studies | 6-8    | 0 + 15 of 43                          | 0 + 15 of 43                          |
+| Social studies | 6-8    | 0 + 16 of 43                          | 0 + 16 of 43                          |
 | Social studies | 9-12   | 1 + 5 of 46                           | 1 + 5 of 46                           |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Maine itself.

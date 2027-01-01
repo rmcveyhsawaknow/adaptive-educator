@@ -1,31 +1,31 @@
 # Kentucky
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Kentucky. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Kentucky. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Kentucky Department of Education](https://www.education.ky.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 221 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 74 + 18 of 109, and 14 with a helper  | 74 + 18 of 109, and 14 with a helper  |
-| Math           | 3-5    | 137 + 17 of 160, and 1 with a helper  | 137 + 17 of 160, and 1 with a helper  |
-| Math           | 6-8    | 137 + 7 of 147                        | 137 + 7 of 147                        |
+| Math           | K-2    | 75 + 17 of 109, and 14 with a helper  | 75 + 17 of 109, and 14 with a helper  |
+| Math           | 3-5    | 145 + 9 of 160, and 1 with a helper   | 145 + 9 of 160, and 1 with a helper   |
+| Math           | 6-8    | 134 + 10 of 147                       | 134 + 10 of 147                       |
 | Math           | 9-12   | 196 + 24 of 306, and 5 with a helper  | 196 + 24 of 306, and 5 with a helper  |
-| English        | K-2    | 70 + 53 of 262, and 60 with a helper  | 70 + 53 of 262, and 60 with a helper  |
-| English        | 3-5    | 113 + 40 of 247, and 50 with a helper | 113 + 40 of 247, and 50 with a helper |
-| English        | 6-8    | 103 + 15 of 205, and 38 with a helper | 103 + 15 of 205, and 38 with a helper |
+| English        | K-2    | 72 + 50 of 262, and 62 with a helper  | 72 + 50 of 262, and 62 with a helper  |
+| English        | 3-5    | 123 + 28 of 247, and 52 with a helper | 123 + 28 of 247, and 52 with a helper |
+| English        | 6-8    | 104 + 14 of 205, and 38 with a helper | 104 + 14 of 205, and 38 with a helper |
 | English        | 9-12   | 40 + 28 of 133, and 39 with a helper  | 40 + 28 of 133, and 39 with a helper  |
-| Science        | K-2    | 21 + 5 of 33, and 6 with a helper     | 21 + 5 of 33, and 6 with a helper     |
+| Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science        | 3-5    | 42 + 2 of 45, and 1 with a helper     | 42 + 2 of 45, and 1 with a helper     |
-| Science        | 6-8    | 54 + 5 of 59                          | 54 + 5 of 59                          |
+| Science        | 6-8    | 58 + 1 of 59                          | 58 + 1 of 59                          |
 | Science        | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies | K-2    | 26 + 48 of 98, and 2 with a helper    | 26 + 48 of 98, and 2 with a helper    |
+| Social studies | K-2    | 28 + 46 of 98, and 2 with a helper    | 28 + 46 of 98, and 2 with a helper    |
 | Social studies | 3-5    | 17 + 54 of 99, and 3 with a helper    | 17 + 54 of 99, and 3 with a helper    |
-| Social studies | 6-8    | 10 + 69 of 127                        | 10 + 69 of 127                        |
-| Social studies | 9-12   | 7 + 98 of 130                         | 7 + 98 of 130                         |
+| Social studies | 6-8    | 8 + 68 of 127, and 3 with a helper    | 8 + 68 of 127, and 3 with a helper    |
+| Social studies | 9-12   | 9 + 96 of 130                         | 9 + 96 of 130                         |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Kentucky itself.
 

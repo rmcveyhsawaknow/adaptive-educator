@@ -1,39 +1,39 @@
 # New Jersey
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Jersey. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Jersey. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [New Jersey Department of Education](https://www.nj.gov/education/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 221 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
-| Subject          | Grades | Today                                | With all courses                     |
-| ---------------- | ------ | ------------------------------------ | ------------------------------------ |
-| Math             | K-2    | 57 + 13 of 82, and 9 with a helper   | 57 + 13 of 82, and 9 with a helper   |
-| Math             | 3-5    | 107 + 8 of 124                       | 107 + 8 of 124                       |
-| Math             | 6-8    | 129 + 0 of 129                       | 129 + 0 of 129                       |
-| Math             | 9-12   | 151 + 10 of 193, and 3 with a helper | 151 + 10 of 193, and 3 with a helper |
-| English          | K-2    | 88 + 74 of 287, and 55 with a helper | 88 + 74 of 287, and 55 with a helper |
-| English          | 3-5    | 99 + 67 of 253, and 71 with a helper | 99 + 67 of 253, and 71 with a helper |
-| English          | 6-8    | 85 + 52 of 211, and 25 with a helper | 85 + 52 of 211, and 25 with a helper |
-| English          | 9-12   | 40 + 45 of 135, and 28 with a helper | 40 + 45 of 135, and 28 with a helper |
-| Science          | K-2    | 21 + 5 of 33, and 6 with a helper    | 21 + 5 of 33, and 6 with a helper    |
-| Science          | 3-5    | 42 + 2 of 45, and 1 with a helper    | 42 + 2 of 45, and 1 with a helper    |
-| Science          | 6-8    | 54 + 5 of 59                         | 54 + 5 of 59                         |
-| Science          | 9-12   | 33 + 35 of 71                        | 33 + 35 of 71                        |
-| Social studies   | K-2    | 15 + 25 of 54, and 1 with a helper   | 15 + 25 of 54, and 1 with a helper   |
-| Social studies   | 3-5    | 13 + 50 of 100                       | 13 + 50 of 100                       |
-| Social studies   | 6-8    | 1 + 59 of 109                        | 1 + 59 of 109                        |
-| Social studies   | 9-12   | 2 + 195 of 266                       | 2 + 195 of 266                       |
-| Computing        | K-2    | 3 + 15 of 34                         | 7 + 16 of 34, and 1 with a helper    |
-| Computing        | 3-5    | 8 + 17 of 38                         | 8 + 18 of 38                         |
-| Computing        | 6-8    | 8 + 23 of 47                         | 8 + 23 of 47                         |
-| Computing        | 9-12   | 3 + 27 of 44                         | 3 + 27 of 44                         |
-| Personal finance | K-2    | 0 + 7 of 9                           | 1 + 7 of 9                           |
-| Personal finance | 3-5    | 0 + 9 of 17                          | 1 + 11 of 17                         |
-| Personal finance | 6-8    | 0 + 23 of 44                         | 1 + 35 of 44                         |
-| Personal finance | 9-12   | 0 + 19 of 55                         | 4 + 36 of 55                         |
+| Subject          | Grades | Today                                 | With all courses                      |
+| ---------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math             | K-2    | 58 + 12 of 82, and 9 with a helper    | 58 + 12 of 82, and 9 with a helper    |
+| Math             | 3-5    | 113 + 2 of 124                        | 113 + 2 of 124                        |
+| Math             | 6-8    | 126 + 3 of 129                        | 126 + 3 of 129                        |
+| Math             | 9-12   | 151 + 10 of 193, and 3 with a helper  | 151 + 10 of 193, and 3 with a helper  |
+| English          | K-2    | 95 + 64 of 287, and 58 with a helper  | 95 + 64 of 287, and 58 with a helper  |
+| English          | 3-5    | 111 + 55 of 253, and 71 with a helper | 111 + 55 of 253, and 71 with a helper |
+| English          | 6-8    | 86 + 51 of 211, and 25 with a helper  | 86 + 51 of 211, and 25 with a helper  |
+| English          | 9-12   | 40 + 45 of 135, and 28 with a helper  | 40 + 45 of 135, and 28 with a helper  |
+| Science          | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
+| Science          | 3-5    | 42 + 2 of 45, and 1 with a helper     | 42 + 2 of 45, and 1 with a helper     |
+| Science          | 6-8    | 58 + 1 of 59                          | 58 + 1 of 59                          |
+| Science          | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
+| Social studies   | K-2    | 17 + 23 of 54, and 1 with a helper    | 17 + 23 of 54, and 1 with a helper    |
+| Social studies   | 3-5    | 13 + 50 of 100                        | 13 + 50 of 100                        |
+| Social studies   | 6-8    | 1 + 59 of 109                         | 1 + 59 of 109                         |
+| Social studies   | 9-12   | 2 + 195 of 266                        | 2 + 195 of 266                        |
+| Computing        | K-2    | 3 + 15 of 34                          | 13 + 9 of 34, and 2 with a helper     |
+| Computing        | 3-5    | 8 + 17 of 38                          | 8 + 18 of 38                          |
+| Computing        | 6-8    | 8 + 23 of 47                          | 8 + 23 of 47                          |
+| Computing        | 9-12   | 3 + 27 of 44                          | 3 + 27 of 44                          |
+| Personal finance | K-2    | 0 + 7 of 9                            | 1 + 7 of 9                            |
+| Personal finance | 3-5    | 0 + 9 of 17                           | 1 + 11 of 17                          |
+| Personal finance | 6-8    | 0 + 23 of 44                          | 1 + 35 of 44                          |
+| Personal finance | 9-12   | 0 + 19 of 55                          | 4 + 36 of 55                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 26 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
 
