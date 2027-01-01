@@ -6,32 +6,32 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 40 + 18 of 87, and 9 with a helper    | 40 + 18 of 87, and 9 with a helper    |
-| Math           | 3-5                | 102 + 11 of 129                       | 102 + 11 of 129                       |
+| Math           | K-2                | 65 + 13 of 87, and 9 with a helper    | 65 + 13 of 87, and 9 with a helper    |
+| Math           | 3-5                | 123 + 6 of 129                        | 123 + 6 of 129                        |
 | Math           | 6-8                | 122 + 4 of 126                        | 122 + 4 of 126                        |
 | Math           | 9-12               | 138 + 9 of 159, and 3 with a helper   | 138 + 9 of 159, and 3 with a helper   |
-| English        | K-2                | 48 + 12 of 225, and 29 with a helper  | 48 + 12 of 225, and 29 with a helper  |
-| English        | 3-5                | 123 + 6 of 262, and 55 with a helper  | 123 + 6 of 262, and 55 with a helper  |
+| English        | K-2                | 101 + 6 of 225, and 37 with a helper  | 101 + 6 of 225, and 37 with a helper  |
+| English        | 3-5                | 146 + 2 of 262, and 79 with a helper  | 146 + 2 of 262, and 79 with a helper  |
 | English        | 6-8                | 126 + 15 of 272, and 37 with a helper | 126 + 15 of 272, and 37 with a helper |
 | English        | 9-12               | 67 + 20 of 228, and 48 with a helper  | 67 + 20 of 228, and 48 with a helper  |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| Science        | K-2                | 15 + 3 of 33, and 6 with a helper     | 15 + 3 of 33, and 6 with a helper     |
+| Science        | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science        | 3-5                | 43 + 1 of 44                          | 43 + 1 of 44                          |
 | Science        | 6-8                | 53 + 5 of 58                          | 53 + 5 of 58                          |
 | Science        | 9-12               | 29 + 37 of 73                         | 29 + 37 of 73                         |
-| Social studies | K-2                | 12 + 42 of 85                         | 12 + 42 of 85                         |
+| Social studies | K-2                | 15 + 50 of 85                         | 15 + 50 of 85                         |
 | Social studies | 3-5                | 4 + 28 of 64                          | 4 + 28 of 64                          |
 | Social studies | 6-8                | 3 + 32 of 46                          | 3 + 32 of 46                          |
 | Social studies | 9-12               | 9 + 51 of 73, and 2 with a helper     | 9 + 51 of 73, and 2 with a helper     |
-| Computing      | 6-8                | 6 + 23 of 37                          | 6 + 23 of 37                          |
+| Computing      | 6-8                | 6 + 23 of 37                          | 8 + 22 of 37                          |
 | Computing      | 9-12               | 3 + 35 of 49                          | 3 + 35 of 49                          |
-| Computing      | More than one band | 4 + 17 of 34                          | 5 + 19 of 34, and 2 with a helper     |
+| Computing      | More than one band | 4 + 17 of 34                          | 7 + 18 of 34, and 1 with a helper     |
 
-Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 93 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 94 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
 
 ## Standards
 

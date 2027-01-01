@@ -6,23 +6,23 @@ Department of education: [Rhode Island Department of Elementary and Secondary Ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math             | K-2                | 34 + 15 of 79, and 9 with a helper    | 34 + 15 of 79, and 9 with a helper    |
-| Math             | 3-5                | 90 + 8 of 115                         | 90 + 8 of 115                         |
+| Math             | K-2                | 58 + 11 of 79, and 9 with a helper    | 58 + 11 of 79, and 9 with a helper    |
+| Math             | 3-5                | 111 + 4 of 115                        | 111 + 4 of 115                        |
 | Math             | 6-8                | 129 + 4 of 135                        | 129 + 4 of 135                        |
 | Math             | 9-12               | 154 + 15 of 200, and 3 with a helper  | 154 + 15 of 200, and 3 with a helper  |
-| English          | K-2                | 43 + 14 of 241, and 27 with a helper  | 43 + 14 of 241, and 27 with a helper  |
-| English          | 3-5                | 110 + 16 of 279, and 55 with a helper | 110 + 16 of 279, and 55 with a helper |
+| English          | K-2                | 91 + 9 of 241, and 36 with a helper   | 91 + 9 of 241, and 36 with a helper   |
+| English          | 3-5                | 132 + 15 of 279, and 77 with a helper | 132 + 15 of 279, and 77 with a helper |
 | English          | 6-8                | 104 + 35 of 285, and 39 with a helper | 104 + 35 of 285, and 39 with a helper |
 | English          | 9-12               | 66 + 23 of 254, and 67 with a helper  | 66 + 23 of 254, and 67 with a helper  |
-| Science          | K-2                | 15 + 3 of 33, and 6 with a helper     | 15 + 3 of 33, and 6 with a helper     |
+| Science          | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science          | 3-5                | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
 | Science          | 6-8                | 58 + 1 of 59                          | 58 + 1 of 59                          |
 | Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies   | K-2                | 2 + 19 of 46                          | 2 + 19 of 46                          |
+| Social studies   | K-2                | 2 + 28 of 46                          | 2 + 28 of 46                          |
 | Social studies   | 3-5                | 0 + 28 of 62                          | 0 + 28 of 62                          |
 | Social studies   | 6-8                | 0 + 38 of 52                          | 0 + 38 of 52                          |
 | Social studies   | 9-12               | 1 + 82 of 167                         | 1 + 82 of 167                         |

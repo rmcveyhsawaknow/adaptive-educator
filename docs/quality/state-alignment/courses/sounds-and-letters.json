@@ -1,33 +1,33 @@
 {
   "course": "sounds-and-letters",
-  "fingerprint": "153e0c027946e9c6",
+  "fingerprint": "437898b4c30506c3",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     }
   ],
   "ratings": [
     {
       "question": "S1",
-      "rating": 2,
+      "rating": 1,
       "evidence": [
         {
           "place": "lessons/turn-the-page#count-words-five",
@@ -39,11 +39,11 @@
         },
         {
           "place": "assessments/hear-and-find-check#b-build-words",
-          "note": "Played: hug and then mug earns both steps, letters that are corrected count, and a train cleared at the end loses only mug. The six tiles spell no other word that fits a clue, and the goal prints neither word."
+          "note": "The task is wrong in one case. Played: hug and mug in either order, hug corrected last, and a train cleared at the end earn both steps. But looking at “hug” once more at the end, or at the empty train, takes the point for “mug”. The six tiles spell no other word that fits a clue."
         },
         {
           "place": "labs/change-a-letter",
-          "note": "Played again with wrong words, later words first and a press after each letter. Each clue fits one word from the tiles, and replies are true. A press on Check with nothing new costs no try now. A half laid word still counts as a miss (#1742), which can wait."
+          "note": "Played again with wrong words, later words first and a right word at each step. Each clue fits one word from the tiles, and replies are true. A press on Check with nothing new costs no try."
         },
         {
           "place": "labs/sort-and-build",
@@ -94,7 +94,7 @@
           "note": "New and right: “wax” ends with k and s, “bus” only with s and “book” only with k, as the replies say."
         }
       ],
-      "improve": "In ready-rhyme-fill, say “the middle and the end” instead of “the end”. Move the corner in the open book off the page number."
+      "improve": "Let a right answer count once it was looked at, also when the train is looked at again. In ready-rhyme-fill, say “the middle and the end” instead of “the end”. Move the corner in the open book off the page number."
     },
     {
       "question": "S2",
@@ -271,6 +271,10 @@
         {
           "place": "lessons/a-sound-for-each-letter#try-x",
           "note": "Every child now finds the word that ends with x before the check asks for the letter at the end of “ox”."
+        },
+        {
+          "place": "assessments/hear-and-find-check#b-build-words",
+          "note": "Hug and mug ask for what the second lab has practiced: find a word from a clue, then change one letter. Played: a child who corrects the first word last, or clears the train at the end, now keeps both points."
         }
       ],
       "improve": "Let every child choose a name for a group before the first check."
@@ -545,7 +549,7 @@
         },
         {
           "place": "assessments/hear-and-find-check#b-build-words",
-          "note": "Played in code: right work gets the full point, also after a wrong try. Spelling the second word without a look at the first gives half, and the goal says to look. The goal is read aloud, so a child who can not read yet can do it."
+          "note": "Played in code again: right work gets the full point, also after a wrong try, with the first word put right last, or with the train cleared at the end. Spelling the second word without a look at the first gives half, and the goal says to look. But one more look at the emptied train, or at “hug” laid again, takes half the point away. The goal is read aloud, so a child who can not read yet can do it."
         },
         {
           "place": "assessments/hear-and-find-check#b-letter-says",
@@ -1251,6 +1255,13 @@
   "mistakes": [
     {
       "role": "subject",
+      "place": "assessments/hear-and-find-check#b-build-words",
+      "what": "A right answer loses its point when the learner looks at the first right word once more at the end, or looks at the train after clearing it.",
+      "evidence": "Played: hug and mug, each with a look, earn both steps. Then hug again with a look, or a look at the empty train, leaves only the step for hug. The goal never says that the last word has to stay. This comes from the app (src/env/procedure/task.ts) and not from the text of the task.",
+      "serious": "stops release"
+    },
+    {
+      "role": "subject",
       "place": "media/open-book.svg",
       "what": "The page number 2 cannot be read, although the picture is there to show page 1 and page 2.",
       "evidence": "The curled corner is drawn over the number, so only the top of the 2 is left. The alt text says that page 2 is on the right.",
@@ -1269,6 +1280,13 @@
       "what": "The letter that the learner should hear stands printed in the question.",
       "evidence": "The question shows “ox” and offers x, s and k, so a child can find the last letter by its shape and never listen. The practice in the lesson has the same weakness: of bus, wax and book, only “wax” holds an x. A picture of a fox or a box would ask for the sound.",
       "serious": "can wait"
+    },
+    {
+      "role": "teacher",
+      "place": "assessments/hear-and-find-check#b-build-words",
+      "what": "A child who finished both answers can lose the last one by looking again.",
+      "evidence": "Known in the app (src/env/procedure/task.ts). Played: both answers right, then the first one built and looked at once more, or the emptied row looked at: only the first step still counts. The first answer corrected last, the second word first, looking twice, and clearing the row at the end all keep both points now.",
+      "serious": "stops release"
     },
     {
       "role": "teacher",
@@ -1332,6 +1350,13 @@
       "what": "The point about opposites leads back to the wrong step.",
       "evidence": "When an opposite is missing, the app sends the child to \"Ways to look\", which is about peek and stare. No step of this lesson is about opposites.",
       "serious": "can wait"
+    },
+    {
+      "role": "tests",
+      "place": "assessments/hear-and-find-check#b-build-words",
+      "what": "The task takes away the point for the second answer when the child looks at an emptied row, or builds and looks at the first right answer once more.",
+      "evidence": "Played in code: “hug” with a look, “mug” with a look, then the row cleared and one more look: only the first step is left. The same happens when the first answer is laid again and looked at, until the second is laid and looked at once more. The page never says so, so half the point goes for right work. The cause is in src/env/procedure/task.ts, known to the team of the app.",
+      "serious": "stops release"
     },
     {
       "role": "tests",

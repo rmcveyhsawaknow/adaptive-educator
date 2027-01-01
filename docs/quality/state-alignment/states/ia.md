@@ -6,29 +6,29 @@ Department of education: [Iowa Department of Education](https://educate.iowa.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 36 + 17 of 91, and 9 with a helper    | 36 + 17 of 91, and 9 with a helper    |
-| Math           | 3-5    | 89 + 9 of 114                         | 89 + 9 of 114                         |
+| Math           | K-2    | 62 + 15 of 91, and 9 with a helper    | 62 + 15 of 91, and 9 with a helper    |
+| Math           | 3-5    | 110 + 4 of 114                        | 110 + 4 of 114                        |
 | Math           | 6-8    | 119 + 4 of 123                        | 119 + 4 of 123                        |
 | Math           | 9-12   | 180 + 37 of 284, and 3 with a helper  | 180 + 37 of 284, and 3 with a helper  |
-| English        | K-2    | 43 + 18 of 242, and 27 with a helper  | 43 + 18 of 242, and 27 with a helper  |
-| English        | 3-5    | 115 + 14 of 267, and 49 with a helper | 115 + 14 of 267, and 49 with a helper |
+| English        | K-2    | 84 + 21 of 242, and 36 with a helper  | 84 + 21 of 242, and 36 with a helper  |
+| English        | 3-5    | 141 + 6 of 267, and 74 with a helper  | 141 + 6 of 267, and 74 with a helper  |
 | English        | 6-8    | 132 + 19 of 289, and 40 with a helper | 132 + 19 of 289, and 40 with a helper |
 | English        | 9-12   | 68 + 22 of 232, and 46 with a helper  | 68 + 22 of 232, and 46 with a helper  |
-| Science        | K-2    | 15 + 3 of 39, and 8 with a helper     | 15 + 3 of 39, and 8 with a helper     |
+| Science        | K-2    | 25 + 4 of 39, and 9 with a helper     | 25 + 4 of 39, and 9 with a helper     |
 | Science        | 3-5    | 50 + 0 of 51, and 1 with a helper     | 50 + 0 of 51, and 1 with a helper     |
 | Science        | 6-8    | 66 + 1 of 67                          | 66 + 1 of 67                          |
 | Science        | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies | K-2    | 12 + 24 of 64, and 3 with a helper    | 12 + 24 of 64, and 3 with a helper    |
+| Social studies | K-2    | 13 + 31 of 64, and 4 with a helper    | 13 + 31 of 64, and 4 with a helper    |
 | Social studies | 3-5    | 7 + 39 of 71, and 3 with a helper     | 7 + 39 of 71, and 3 with a helper     |
 | Social studies | 6-8    | 17 + 58 of 142                        | 17 + 58 of 142                        |
 | Social studies | 9-12   | 10 + 97 of 212, and 2 with a helper   | 10 + 97 of 212, and 2 with a helper   |
-| Computing      | K-2    | 4 + 6 of 18                           | 12 + 0 of 18, and 6 with a helper     |
-| Computing      | 3-5    | 9 + 12 of 21                          | 9 + 12 of 21                          |
-| Computing      | 6-8    | 10 + 9 of 23                          | 10 + 9 of 23                          |
+| Computing      | K-2    | 4 + 6 of 18                           | 13 + 0 of 18, and 5 with a helper     |
+| Computing      | 3-5    | 9 + 12 of 21                          | 11 + 10 of 21                         |
+| Computing      | 6-8    | 10 + 9 of 23                          | 13 + 10 of 23                         |
 | Computing      | 9-12   | 9 + 33 of 58                          | 9 + 33 of 58                          |
 
 Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Iowa itself.

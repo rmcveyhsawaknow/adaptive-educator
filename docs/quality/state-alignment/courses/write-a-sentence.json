@@ -1,33 +1,33 @@
 {
   "course": "write-a-sentence",
-  "fingerprint": "76431bb85b6b8781",
+  "fingerprint": "4821ff47d53535ec",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     }
   ],
   "ratings": [
     {
       "question": "S1",
-      "rating": 2,
+      "rating": 1,
       "evidence": [
         {
           "place": "assessments/sentence-check",
@@ -35,7 +35,7 @@
         },
         {
           "place": "labs/build-a-sentence",
-          "note": "Played again, with wrong blocks, one block too many and later sentences first: each instruction has one sentence that fits, and right ones are taken. Replies are true. A press on a sentence that is not done yet counts as a miss (#1742), which can wait."
+          "note": "Played again, with wrong blocks, one block too many and later sentences first: each instruction has one sentence that fits, and right ones are taken. Replies are true. A press with too few blocks now gets “Not finished yet” and costs no try."
         },
         {
           "place": "lessons/front-and-back#back",
@@ -67,7 +67,7 @@
         },
         {
           "place": "assessments/words-and-marks-check",
-          "note": "All nineteen questions were worked out. One answer fits each time, and no two parts of an order or a match can change places. Both tasks were played: right work in the order of the goal earns all, and a wrong word, a wrong mark or a spoiled press does not."
+          "note": "All nineteen questions were worked out. One answer fits each time, and no two parts of an order or a match can change places."
         },
         {
           "place": "labs/move-and-mark",
@@ -96,9 +96,17 @@
         {
           "place": "lessons/names-with-big-letters#try-person",
           "note": "New: I worked out the three questions on names of people. Nora Hill, Leo, and Ravi and Emma are the only right answers, and each reply fits its option."
+        },
+        {
+          "place": "assessments/words-and-marks-check#b-turn-question",
+          "note": "The task is wrong in one case. Played: both sentences in either order, the first one corrected last, and a press cleared at the end earn both steps. But looking at the first right sentence once more at the end, or at the empty press, takes the point for the question."
+        },
+        {
+          "place": "assessments/words-and-marks-check#b-join-and-tell",
+          "note": "The same as in b-turn-question: a second look at “It rains, but the birds sing.” at the end, or a look at the empty press, takes the point for “Close the window.” Wrong words and marks earn nothing."
         }
       ],
-      "improve": "Say that an adjective is often in front of the noun, and can also come after “is”."
+      "improve": "Let a right answer count once it was looked at, also when the press is looked at again. Say that an adjective is often in front of the noun, and can also come after “is”."
     },
     {
       "question": "S2",
@@ -266,7 +274,7 @@
         },
         {
           "place": "assessments/words-and-marks-check#b-join-and-tell",
-          "note": "Joining with “but” and a sentence that says what to do are built in the lab first, and then here with new words. The goal tells the meaning and not the sentence, so the child has to make it."
+          "note": "Joining with “but” and a sentence that says what to do are built in the lab first, and then here with new words. The goal tells the meaning and not the sentence, so the child has to make it. Played: the first sentence corrected last now keeps both points."
         },
         {
           "place": "lessons/names-with-big-letters#try-person",
@@ -349,6 +357,10 @@
         {
           "place": "labs/move-and-mark#m-turn",
           "note": "Played again in all orders: the goal lists the six kinds in order, a later sentence first is not taken, and right work in order passes with 1. A block taken off the last sentence keeps the lab open."
+        },
+        {
+          "place": "labs/build-a-sentence#build-dog",
+          "note": "Played with a real Check after each single block, here and in “Move and mark”: a short row gets “Not finished yet” and no wrong try, and both labs end with 1. A second Check after a right sentence costs nothing either."
         }
       ],
       "improve": "In the first lab, add blocks with small letters such as “the” and “my”, and do not name the first word. In the second, say in the answer which block is wrong."
@@ -545,7 +557,7 @@
         },
         {
           "place": "assessments/words-and-marks-check#b-join-and-tell",
-          "note": "I played this task in code. Right work earns both steps, a wrong joining word or end mark loses its step, a mistake can be put right, and a sentence spoiled at the end is noticed. The goal names each look at the press."
+          "note": "I played this task in code again. Right work earns both steps, a wrong joining word or end mark loses its step, and a mistake can be put right, also in the first sentence at the very end. The press may be cleared at the end. But one more look at the empty press, or at the first sentence built again, takes the second step away. The goal names each look."
         },
         {
           "place": "lessons/names-with-big-letters#name-of-person",
@@ -1234,10 +1246,24 @@
   "mistakes": [
     {
       "role": "subject",
+      "place": "assessments/words-and-marks-check#b-turn-question",
+      "what": "A right answer loses its point when the learner looks at the first right sentence once more at the end, or looks at the press after clearing it. The task b-join-and-tell does the same.",
+      "evidence": "Played: “The key is here.” and “Is the key here?”, each with a look, earn both steps. Then the first one again with a look, or a look at the empty press, leaves only the first step. The goal never says that the last sentence has to stay. This comes from the app (src/env/procedure/task.ts) and not from the text of the task.",
+      "serious": "stops release"
+    },
+    {
+      "role": "subject",
       "place": "lessons/before-now-later#adj",
       "what": "The rule on where an adjective stands is too strong.",
       "evidence": "“They go in front of the noun” leaves out “The soup is hot” and “it is red”, which are sentences of lessons/move-the-parts.",
       "serious": "can wait"
+    },
+    {
+      "role": "teacher",
+      "place": "assessments/words-and-marks-check#b-turn-question",
+      "what": "A child who finished both answers can lose the last one by looking again.",
+      "evidence": "Known in the app (src/env/procedure/task.ts). Played: both answers right, then the first one built and looked at once more, or the emptied row looked at: only the first step still counts. The first answer corrected last, the second word first, looking twice, and clearing the row at the end all keep both points now. The same in b-join-and-tell.",
+      "serious": "stops release"
     },
     {
       "role": "teacher",
@@ -1265,7 +1291,7 @@
       "place": "assessments/words-and-marks-check#b-turn-question",
       "what": "The task gives away the sentence that the child should make.",
       "evidence": "The goal says “The key is here.” and “Is the key here?” in full. Played: copying the blocks earns the point, so the task does not show whether the child can turn a sentence into a question.",
-      "serious": "can wait"
+      "serious": "stops release"
     },
     {
       "role": "teacher",
@@ -1278,14 +1304,7 @@
       "role": "teacher",
       "place": "labs/move-and-mark#m-tell",
       "what": "A right sentence for a later part is counted as wrong, with words about swimming at noon.",
-      "evidence": "Played in code: “Shut the door.” or “I am wet, but I am happy.” first and Check gives “We swim at noon.” First who … and a miss of m-tell. The turned sentence first gives “That comes later. First: …” without a miss. The goal lists the six in order, so this is not the work it asks for.",
-      "serious": "can wait"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/build-a-sentence#build-dog",
-      "what": "Check on a half sentence counts as a wrong try.",
-      "evidence": "Played: Check after each block ends at 0.4 here and at 0.43 in “Move and mark”, both not passed, although every sentence is right in the end. A second Check after a finished sentence counts a miss for the next one. The replies are true, and no text asks for these presses. The cause is in the app (#1742).",
+      "evidence": "Played again: “I am wet, but I am happy.” first and Check gives “We swim at noon.” First who … and a miss of m-tell. “Shut the door.” first gets “Not finished yet”, and the turned sentence first gets “That comes later. First: …”, both without a miss. The goal lists the six in order, so this is not the work it asks for.",
       "serious": "can wait"
     },
     {
@@ -1297,10 +1316,17 @@
     },
     {
       "role": "tests",
+      "place": "assessments/words-and-marks-check#b-join-and-tell",
+      "what": "The task takes away the point for the second answer when the child looks at an emptied row, or builds and looks at the first right answer once more.",
+      "evidence": "Played in code: “It rains, but the birds sing.” with a look, “Close the window.” with a look, then the row cleared and one more look: only the first step is left. The same happens when the first answer is laid again and looked at, until the second is laid and looked at once more. The page never says so, so half the point goes for right work. b-turn-question does the same. The cause is in src/env/procedure/task.ts, known to the team of the app.",
+      "serious": "stops release"
+    },
+    {
+      "role": "tests",
       "place": "assessments/words-and-marks-check#b-turn-question",
       "what": "The goal of the task gives away the answer. It prints both sentences word for word, with the capital and the end mark, although the item is there to show that the child can turn a statement into a question.",
       "evidence": "The goal says to build “The key is here.” and then “Is the key here?”. The only work left is to find the same blocks. The lab move-and-mark asks for the same skill without printing the sentences.",
-      "serious": "can wait"
+      "serious": "stops release"
     },
     {
       "role": "tests",

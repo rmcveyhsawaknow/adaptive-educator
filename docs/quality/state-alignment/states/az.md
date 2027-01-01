@@ -6,19 +6,19 @@ Department of education: [Arizona Department of Education](https://www.azed.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 205 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 34 + 16 of 79, and 8 with a helper    | 34 + 16 of 79, and 8 with a helper    |
-| Math           | 3-5    | 94 + 11 of 122                        | 94 + 11 of 122                        |
+| Math           | K-2    | 57 + 14 of 79, and 8 with a helper    | 57 + 14 of 79, and 8 with a helper    |
+| Math           | 3-5    | 116 + 6 of 122                        | 116 + 6 of 122                        |
 | Math           | 6-8    | 124 + 4 of 129                        | 124 + 4 of 129                        |
 | Math           | 9-12   | 172 + 43 of 282, and 3 with a helper  | 172 + 43 of 282, and 3 with a helper  |
-| English        | K-2    | 48 + 26 of 292, and 30 with a helper  | 48 + 26 of 292, and 30 with a helper  |
-| English        | 3-5    | 126 + 12 of 286, and 57 with a helper | 126 + 12 of 286, and 57 with a helper |
+| English        | K-2    | 123 + 38 of 292, and 40 with a helper | 123 + 38 of 292, and 40 with a helper |
+| English        | 3-5    | 153 + 8 of 286, and 80 with a helper  | 153 + 8 of 286, and 80 with a helper  |
 | English        | 6-8    | 109 + 16 of 232, and 38 with a helper | 109 + 16 of 232, and 38 with a helper |
 | English        | 9-12   | 42 + 15 of 149, and 47 with a helper  | 42 + 15 of 149, and 47 with a helper  |
-| Social studies | K-2    | 33 + 27 of 87, and 1 with a helper    | 33 + 27 of 87, and 1 with a helper    |
+| Social studies | K-2    | 35 + 29 of 87, and 3 with a helper    | 35 + 29 of 87, and 3 with a helper    |
 | Social studies | 3-5    | 39 + 29 of 87, and 7 with a helper    | 39 + 29 of 87, and 7 with a helper    |
 | Social studies | 6-8    | 76 + 45 of 159, and 2 with a helper   | 76 + 45 of 159, and 2 with a helper   |
 | Social studies | 9-12   | 24 + 38 of 94, and 2 with a helper    | 24 + 38 of 94, and 2 with a helper    |
