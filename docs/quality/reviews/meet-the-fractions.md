@@ -1,8 +1,8 @@
 # Review of Meet the fractions
 
 - Verdict: passed
-- Fingerprint: fb0866d40e1f3456
-- Reviewed: 2026-12-31
+- Fingerprint: 2a667c1910e971ff
+- Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -41,3 +41,5 @@
 - 2026-12-29: Rechecked after the fixes for [#1148](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: only the lab “Build fractions” changed: its three cover steps are looked at again at the end. The lab was finished in 3D and in the flat view with the keyboard. In the flat view, a one-sixth strip was put in place of a one-fourth strip after its step. The lab then said that something on the three-fourths strip is gone, and it did not end until the right strip was back. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/213#issuecomment-8185824756).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The lesson says how long the plot on paper takes. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
 - 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: the lab “Divide it yourself”, shapes and lines that the learner divides, why two fractions are the same amount, and two tasks and five questions in the tests. Every number was worked out again. The review asked for options of similar length in one question. It is done. The lessons, the lab and the tests were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. Corrected: in the lab and in two test tasks on cutting into equal parts, the text says which cut or mark each point belongs to. New: names for whole numbers as fractions (3.NF.A.3.c). The lesson, the lab and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2027-01-01, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. Corrected: a reply in the lab “Divide it yourself” is true now when the two cuts have changed places. The lab was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.

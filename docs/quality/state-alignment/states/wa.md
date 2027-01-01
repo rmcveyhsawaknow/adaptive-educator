@@ -1,40 +1,40 @@
 # Washington
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Washington. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Washington. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Office of Superintendent of Public Instruction](https://ospi.k12.wa.us/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math             | K-2                | 10 + 19 of 77                         | 10 + 19 of 77                         |
-| Math             | 3-5                | 107 + 7 of 114                        | 107 + 7 of 114                        |
-| Math             | 6-8                | 126 + 0 of 126                        | 126 + 0 of 126                        |
-| Math             | 9-12               | 138 + 22 of 192, and 3 with a helper  | 138 + 22 of 192, and 3 with a helper  |
-| English          | K-2                | 30 + 8 of 224, and 6 with a helper    | 30 + 8 of 224, and 6 with a helper    |
-| English          | 3-5                | 139 + 10 of 262, and 78 with a helper | 139 + 10 of 262, and 78 with a helper |
-| English          | 6-8                | 125 + 16 of 273, and 38 with a helper | 125 + 16 of 273, and 38 with a helper |
+| Math             | K-2                | 58 + 10 of 77, and 9 with a helper    | 58 + 10 of 77, and 9 with a helper    |
+| Math             | 3-5                | 114 + 0 of 114                        | 114 + 0 of 114                        |
+| Math             | 6-8                | 123 + 3 of 126                        | 123 + 3 of 126                        |
+| Math             | 9-12               | 150 + 10 of 192, and 3 with a helper  | 150 + 10 of 192, and 3 with a helper  |
+| English          | K-2                | 100 + 4 of 224, and 38 with a helper  | 100 + 4 of 224, and 38 with a helper  |
+| English          | 3-5                | 146 + 2 of 262, and 79 with a helper  | 146 + 2 of 262, and 79 with a helper  |
+| English          | 6-8                | 126 + 15 of 273, and 38 with a helper | 126 + 15 of 273, and 38 with a helper |
 | English          | 9-12               | 65 + 32 of 228, and 36 with a helper  | 65 + 32 of 228, and 36 with a helper  |
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| Science          | K-2                | 2 + 4 of 33                           | 2 + 4 of 33                           |
-| Science          | 3-5                | 26 + 9 of 45, and 2 with a helper     | 26 + 9 of 45, and 2 with a helper     |
-| Science          | 6-8                | 54 + 5 of 59                          | 54 + 5 of 59                          |
+| Science          | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
+| Science          | 3-5                | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
+| Science          | 6-8                | 58 + 1 of 59                          | 58 + 1 of 59                          |
 | Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies   | K-2                | 19 + 41 of 141                        | 19 + 41 of 141                        |
-| Social studies   | 3-5                | 68 + 70 of 194, and 11 with a helper  | 68 + 70 of 194, and 11 with a helper  |
+| Social studies   | K-2                | 46 + 53 of 141, and 1 with a helper   | 46 + 53 of 141, and 1 with a helper   |
+| Social studies   | 3-5                | 76 + 61 of 194, and 12 with a helper  | 76 + 61 of 194, and 12 with a helper  |
 | Social studies   | 6-8                | 8 + 39 of 72                          | 8 + 39 of 72                          |
 | Social studies   | 9-12               | 29 + 71 of 132                        | 29 + 71 of 132                        |
-| Computing        | K-2                | 4 + 6 of 18                           | 9 + 5 of 18, and 4 with a helper      |
-| Computing        | 3-5                | 9 + 12 of 21                          | 9 + 12 of 21                          |
+| Computing        | K-2                | 4 + 6 of 18                           | 13 + 0 of 18, and 5 with a helper     |
+| Computing        | 3-5                | 9 + 12 of 21                          | 10 + 11 of 21                         |
 | Computing        | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |
 | Computing        | 9-12               | 9 + 33 of 58                          | 9 + 33 of 58                          |
-| Personal finance | K-2                | 4 + 36 of 68                          | 4 + 36 of 68                          |
-| Personal finance | 3-5                | 4 + 82 of 115                         | 4 + 82 of 115                         |
-| Personal finance | 6-8                | 3 + 111 of 219                        | 7 + 138 of 219                        |
-| Personal finance | 9-12               | 0 + 73 of 253                         | 10 + 183 of 253                       |
+| Personal finance | K-2                | 4 + 37 of 68                          | 11 + 39 of 68                         |
+| Personal finance | 3-5                | 4 + 82 of 115                         | 7 + 91 of 115                         |
+| Personal finance | 6-8                | 3 + 111 of 219                        | 16 + 161 of 219                       |
+| Personal finance | 9-12               | 0 + 73 of 253                         | 12 + 185 of 253                       |
 
 Not compared: Arts and Career and technical education. The reviewers compared 25 of our courses with tests or program standards of Washington. What they found stands in the result of each course.
 

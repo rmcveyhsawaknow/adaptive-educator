@@ -1,7 +1,7 @@
 # Review of Time, mass and units
 
 - Verdict: passed
-- Fingerprint: 764fa95bddbbe167
+- Fingerprint: 9ae6ff04a67430c3
 - Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -49,3 +49,4 @@
 - 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), second round, rechecked by the Quality team, not the author. New: the lesson “Smaller or larger?” and eight questions in the test. The changed lessons and the test were played in flat view with the keyboard on a desktop, the new lesson in 3D, too. Can wait: the new lesson takes 15 minutes and could be split. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: three pictures of clocks, questions on a good guess for weight and liquid, and on changing smaller units into larger ones, in the lessons and the test. The test is split in two. The review corrected the weight of a small apple. The new and changed lessons and the tests were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: writing a time to the minute, two stories with equal groups of kilograms and liters, and two questions in the tests. The hands of the three clocks were compared with the times. A time is typed without the two dots, and the lesson and each question say so. The lessons and the tests were played with the keyboard, in 3D and in flat view on a desktop. Can wait: no person has tried to type a time without the dots. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: adding amounts of liquid in the lesson, and a question in the test with a picture of a jug. The marks in the picture were counted. The lesson and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.

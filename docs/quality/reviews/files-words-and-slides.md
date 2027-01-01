@@ -1,8 +1,8 @@
 # Review of Files, words and slides
 
 - Verdict: passed
-- Fingerprint: 990149600f95233c
-- Reviewed: 2026-12-31
+- Fingerprint: 7a14ca0976cec3e4
+- Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. Ryan approved the [safety sentences of the two courses](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1686#issuecomment-8267120015). The review compared them word for word with the course
 
@@ -11,7 +11,7 @@
 - [x] Every fact was found in its cited source, and every link opens. Most sources were read through a tool that sums up pages
 - [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. 1B-CS-02 of the CSTA standards, and 16 targets on hardware and software, bits, files, storage, documents and typing. The targets were read in the list in this repository
-- [x] Reading level, text length and new words fit the age band. Grade 1.3 by Flesch-Kincaid
+- [x] Reading level, text length and new words fit the age band. Grade 1.4 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. How to sit at a keyboard is the only one. It was compared word for word with the list
 - [x] Assessment items cover every skill at three difficulties, and none gives away another. The check has a floor for each skill
@@ -37,3 +37,7 @@
 - The read-aloud voice was not listened to.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2027-01-01: changed in [#1756](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1756) after the evaluation of the two courses. A step said that a word processor cannot sort a table, which stopped a release. Now it says when a spreadsheet is quicker. New are how to make a folder, save, copy and move, the page layout, three kinds of storage and the keys of each finger, with checks for all learners, and eight test questions. `fix-the-page` has a fourth part, and says when to press Check. Every change was read, every answer was worked out again, and the new picture was looked at. The changed lessons, labs and tests, apart from the lessons for a helper, were played in 3D and in flat view with the keyboard on a desktop. The helper tasks were read on a phone screen. Three new test questions repeated new checks of the lessons, and were mended first. No safety sentence is new or changed.

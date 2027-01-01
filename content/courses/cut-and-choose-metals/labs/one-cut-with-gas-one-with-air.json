@@ -65,9 +65,9 @@
   ],
   "stages": [
     {
-      "id": "bottles",
-      "title": "Bottles and joints",
-      "ordered": true,
+      "id": "ready",
+      "title": "Get the bottles ready",
+      "ordered": false,
       "steps": [
         {
           "id": "chain",
@@ -132,7 +132,14 @@
           ],
           "feedback": "Nobody looked, or the screw of the oxygen regulator is not loose.",
           "hint": "Both pressures have to show 0."
-        },
+        }
+      ]
+    },
+    {
+      "id": "bottles",
+      "title": "Bottles and joints",
+      "ordered": true,
+      "steps": [
         {
           "id": "oxygen",
           "instruction": "Open the oxygen bottle.",
@@ -230,20 +237,6 @@
           "feedback": "The oxygen was still open."
         },
         {
-          "id": "tighten",
-          "instruction": "Now repair the joint.",
-          "action": "set",
-          "target": "torch",
-          "check": {
-            "type": "equals",
-            "property": "joints",
-            "value": "tightened"
-          },
-          "hint": "The joints are one of the settings.",
-          "feedback": "The joint is still loose.",
-          "stays": true
-        },
-        {
           "id": "oxygen-loose-again",
           "instruction": "Loosen the screw of the oxygen regulator again: set its pressure to 0.",
           "action": "set",
@@ -292,6 +285,20 @@
           ],
           "feedback": "Nobody looked, or the screw of the oxygen regulator is not loose.",
           "hint": "Both pressures have to show 0."
+        },
+        {
+          "id": "tighten",
+          "instruction": "Now repair the joint.",
+          "action": "set",
+          "target": "torch",
+          "check": {
+            "type": "equals",
+            "property": "joints",
+            "value": "tightened"
+          },
+          "hint": "The joints are one of the settings.",
+          "feedback": "The joint is still loose.",
+          "stays": true
         },
         {
           "id": "oxygen-again",

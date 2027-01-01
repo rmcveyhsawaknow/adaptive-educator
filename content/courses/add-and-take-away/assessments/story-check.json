@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "story-check",
-  "minutes": 18,
+  "minutes": 20,
   "title": "Show stories and quick facts",
-  "summary": "Twenty-four questions. In three of them, you use counters or cards. You can draw to help you.",
+  "summary": "Twenty-six questions. In three of them, you use counters or cards. You can draw to help you.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -661,26 +661,94 @@
       "id": "b-went-swans",
       "type": "choice",
       "skills": ["math.operations.add-sub-stories"],
-      "prompt": "16 swans swim on a lake. Some fly off. Now there are 7. How many flew off?",
+      "prompt": "64 swans swim on a big lake. Some fly off. Now there are 27. How many flew off?",
       "options": [
         {
           "id": "a",
-          "text": "23",
-          "feedback": "You added. Some went away."
+          "text": "91",
+          "feedback": "You added. Did more swans come?"
         },
         {
           "id": "b",
-          "text": "7",
-          "feedback": "7 are still there."
+          "text": "43",
+          "feedback": "Look at the ones. You need to go past a ten."
         },
         {
           "id": "c",
-          "text": "9"
+          "text": "37"
         }
       ],
       "answer": "c",
-      "explanation": "7 and 9 make 16. So 9 flew off.",
-      "difficulty": -2.6
+      "hints": [
+        {
+          "text": "How do you get from 64 to 27?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$64 - 27 = 37$. Or count up from 27 to 64.",
+      "difficulty": -1.2
+    },
+    {
+      "id": "b-part-dance",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "81 kids are in a show. 46 of them sing. All the others dance. How many dance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "127",
+          "feedback": "There are just 81 kids in all."
+        },
+        {
+          "id": "b",
+          "text": "35"
+        },
+        {
+          "id": "c",
+          "text": "45",
+          "feedback": "Look at the ones. You need to go past a ten."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is 81 a part or the whole?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All the kids are 81. Take the part that sings away: $81 - 46 = 35$.",
+      "difficulty": -1.2
+    },
+    {
+      "id": "b-whole-tiles",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "A floor has 38 white tiles and 45 gray tiles. How many tiles are there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "83"
+        },
+        {
+          "id": "b",
+          "text": "73",
+          "feedback": "8 and 5 is more than ten. Where did the new ten go?"
+        },
+        {
+          "id": "c",
+          "text": "7",
+          "feedback": "You took away. Do you look for the whole or for a part?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Do you look for the whole or for a part?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Put the two parts together: $38 + 45 = 83$.",
+      "difficulty": -1.3
     },
     {
       "id": "b-fewer-kites",

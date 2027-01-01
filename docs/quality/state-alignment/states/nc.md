@@ -1,30 +1,30 @@
 # North Carolina
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of North Carolina. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of North Carolina. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [North Carolina Department of Public Instruction](https://www.dpi.nc.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 11 + 38 of 169                        | 11 + 38 of 169                        |
-| Math           | 3-5    | 121 + 31 of 174                       | 121 + 31 of 174                       |
-| Math           | 6-8    | 191 + 17 of 234                       | 191 + 17 of 234                       |
-| Math           | 9-12   | 177 + 81 of 379                       | 177 + 81 of 379                       |
-| English        | K-2    | 21 + 6 of 186, and 8 with a helper    | 21 + 6 of 186, and 8 with a helper    |
-| English        | 3-5    | 92 + 16 of 215, and 81 with a helper  | 92 + 16 of 215, and 81 with a helper  |
+| Math           | K-2    | 95 + 33 of 169, and 18 with a helper  | 95 + 33 of 169, and 18 with a helper  |
+| Math           | 3-5    | 131 + 21 of 174                       | 131 + 21 of 174                       |
+| Math           | 6-8    | 186 + 22 of 234                       | 186 + 22 of 234                       |
+| Math           | 9-12   | 188 + 70 of 379                       | 188 + 70 of 379                       |
+| English        | K-2    | 66 + 8 of 186, and 46 with a helper   | 66 + 8 of 186, and 46 with a helper   |
+| English        | 3-5    | 93 + 15 of 215, and 81 with a helper  | 93 + 15 of 215, and 81 with a helper  |
 | English        | 6-8    | 104 + 11 of 196, and 35 with a helper | 104 + 11 of 196, and 35 with a helper |
 | English        | 9-12   | 33 + 21 of 131, and 45 with a helper  | 33 + 21 of 131, and 45 with a helper  |
-| Science        | K-2    | 6 + 11 of 49                          | 6 + 11 of 49                          |
-| Science        | 3-5    | 18 + 39 of 77                         | 18 + 39 of 77                         |
-| Science        | 6-8    | 27 + 48 of 94                         | 27 + 48 of 94                         |
+| Science        | K-2    | 14 + 21 of 49, and 4 with a helper    | 14 + 21 of 49, and 4 with a helper    |
+| Science        | 3-5    | 22 + 43 of 77, and 1 with a helper    | 22 + 43 of 77, and 1 with a helper    |
+| Science        | 6-8    | 28 + 47 of 94                         | 28 + 47 of 94                         |
 | Science        | 9-12   | 23 + 109 of 166                       | 23 + 109 of 166                       |
-| Social studies | K-2    | 15 + 21 of 75                         | 15 + 21 of 75                         |
-| Social studies | 3-5    | 6 + 34 of 76                          | 6 + 34 of 76                          |
-| Social studies | 6-8    | 0 + 34 of 80                          | 0 + 34 of 80                          |
+| Social studies | K-2    | 23 + 31 of 75                         | 23 + 31 of 75                         |
+| Social studies | 3-5    | 6 + 33 of 76, and 1 with a helper     | 6 + 33 of 76, and 1 with a helper     |
+| Social studies | 6-8    | 1 + 33 of 80                          | 1 + 33 of 80                          |
 | Social studies | 9-12   | 3 + 67 of 170                         | 3 + 67 of 170                         |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 48 of our courses with tests or program standards of North Carolina. What they found stands in the result of each course.

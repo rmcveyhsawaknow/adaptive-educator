@@ -1,0 +1,592 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "maps-gains-and-scales",
+  "minutes": 30,
+  "title": "Maps, gains and scales",
+  "summary": "Eleven questions and one task: a map of your own, traces of culture and money, who gains and who pays, and causes at every scale.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-make-map",
+      "type": "task",
+      "skills": ["geography.maps.explain-region"],
+      "prompt": "Make a map from a list, with no hints.",
+      "explanation": "Village 3 has 5 blocks to go: 4 columns and 1 row. The clinic stands where the company wanted it, beside its mine. That is a link between location and money.",
+      "difficulty": 2.7,
+      "points": 2,
+      "goal": "Question: **which village has the longest way to a clinic?** The river fills column C. In any order, put village 1 at A2, village 2 at B4, village 3 at F1 and the clinic at B2, and look closely at the map. Set the line “My answer” to the number of blocks from the farthest village to the clinic. Put the right title on the chart “Title”, and the card with a link that explains the pattern on the chart “Why”. You know: 40 years ago, a company paid for the clinic, close to its own gold mine at B1.",
+      "materials": [
+        {
+          "id": "t-town",
+          "name": "town map",
+          "equipment": "town-map",
+          "values": {
+            "river": 3
+          }
+        },
+        {
+          "id": "t-home-1",
+          "name": "Village 1",
+          "equipment": "town-house"
+        },
+        {
+          "id": "t-home-2",
+          "name": "Village 2",
+          "equipment": "town-house"
+        },
+        {
+          "id": "t-home-3",
+          "name": "Village 3",
+          "equipment": "town-house"
+        },
+        {
+          "id": "t-clinic",
+          "name": "clinic",
+          "equipment": "town-hospital"
+        },
+        {
+          "id": "t-line",
+          "name": "My answer",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 12,
+            "step": 1,
+            "start": 0,
+            "label-every": 1
+          }
+        },
+        {
+          "id": "t-title",
+          "name": "chart “Title”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-why",
+          "name": "chart “Why”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-way",
+          "name": "card “Blocks from each village to the clinic”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-gold",
+          "name": "card “Where gold was found”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-money",
+          "name": "card “Money: the company built it for its miners”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-climate",
+          "name": "card “Climate: it is colder in the east”",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-stage",
+          "title": "A map of your own",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "put-t-home-1",
+              "instruction": "Put village 1 on the map, and move it to A2.",
+              "action": "place",
+              "target": "t-home-1",
+              "to": "t-town",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Pick it up, and put it on the map. Set its column first, and then its row.",
+              "feedback": "Village 1 belongs on the map."
+            },
+            {
+              "id": "put-t-home-2",
+              "instruction": "Put village 2 on the map, and move it to B4.",
+              "action": "place",
+              "target": "t-home-2",
+              "to": "t-town",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Pick it up, and put it on the map. Set its column first, and then its row.",
+              "feedback": "Village 2 belongs on the map."
+            },
+            {
+              "id": "put-t-home-3",
+              "instruction": "Put village 3 on the map, and move it to F1.",
+              "action": "place",
+              "target": "t-home-3",
+              "to": "t-town",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Pick it up, and put it on the map. Set its column first, and then its row.",
+              "feedback": "Village 3 belongs on the map."
+            },
+            {
+              "id": "put-t-clinic",
+              "instruction": "Put the clinic on the map, and move it to B2.",
+              "action": "place",
+              "target": "t-clinic",
+              "to": "t-town",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Pick it up, and put it on the map. Set its column first, and then its row.",
+              "feedback": "The clinic belongs on the map."
+            },
+            {
+              "id": "t-see",
+              "instruction": "Look closely at the map when each piece is at its place.",
+              "action": "inspect",
+              "target": "t-town",
+              "check": {
+                "type": "range",
+                "property": "farthest-hospital",
+                "min": 5,
+                "max": 5
+              },
+              "given": [
+                {
+                  "target": "t-home-1",
+                  "check": {
+                    "type": "equals",
+                    "property": "across",
+                    "value": 1
+                  },
+                  "feedback": "Village 1 is not at A2. Set its column and its row, and look again."
+                },
+                {
+                  "target": "t-home-1",
+                  "check": {
+                    "type": "equals",
+                    "property": "down",
+                    "value": 2
+                  },
+                  "feedback": "Village 1 is not at A2. Set its column and its row, and look again."
+                },
+                {
+                  "target": "t-home-2",
+                  "check": {
+                    "type": "equals",
+                    "property": "across",
+                    "value": 2
+                  },
+                  "feedback": "Village 2 is not at B4. Set its column and its row, and look again."
+                },
+                {
+                  "target": "t-home-2",
+                  "check": {
+                    "type": "equals",
+                    "property": "down",
+                    "value": 4
+                  },
+                  "feedback": "Village 2 is not at B4. Set its column and its row, and look again."
+                },
+                {
+                  "target": "t-home-3",
+                  "check": {
+                    "type": "equals",
+                    "property": "across",
+                    "value": 6
+                  },
+                  "feedback": "Village 3 is not at F1. Set its column and its row, and look again."
+                },
+                {
+                  "target": "t-home-3",
+                  "check": {
+                    "type": "equals",
+                    "property": "down",
+                    "value": 1
+                  },
+                  "feedback": "Village 3 is not at F1. Set its column and its row, and look again."
+                },
+                {
+                  "target": "t-clinic",
+                  "check": {
+                    "type": "equals",
+                    "property": "across",
+                    "value": 2
+                  },
+                  "feedback": "The clinic is not at B2. Set its column and its row, and look again."
+                },
+                {
+                  "target": "t-clinic",
+                  "check": {
+                    "type": "equals",
+                    "property": "down",
+                    "value": 2
+                  },
+                  "feedback": "The clinic is not at B2. Set its column and its row, and look again."
+                }
+              ],
+              "until": ["t-town"],
+              "stays": true,
+              "feedback": "Not every piece is at its place on the list."
+            },
+            {
+              "id": "t-far",
+              "instruction": "Set the line “My answer” to the blocks from the farthest village to the clinic.",
+              "action": "set",
+              "target": "t-line",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 5
+              },
+              "feedback": "From F1 to B2 are 4 columns and 1 row."
+            },
+            {
+              "id": "t-put-title",
+              "instruction": "Put the right title on the chart “Title”.",
+              "action": "place",
+              "target": "t-way",
+              "to": "t-title",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The title should say what your map answers.",
+              "find": true
+            },
+            {
+              "id": "t-put-why",
+              "instruction": "Put the link that explains the pattern on the chart “Why”.",
+              "action": "place",
+              "target": "t-money",
+              "to": "t-why",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The clinic stands by the mine, because the company paid for it.",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-strips",
+      "type": "choice",
+      "skills": ["geography.maps.explain-region"],
+      "prompt": "A region has thin strips of farmland along the rivers, and churches in the style of another country. A hundred kilometers on, there are squares. The soil is the same. What do you conclude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rivers have cut the land into strips over thousands of years, and people built their churches where the ground was firm.",
+          "feedback": "The strips are fields. People drew them."
+        },
+        {
+          "id": "b",
+          "text": "A group with its own custom of sharing land settled along the rivers. The churches point to it, too."
+        },
+        {
+          "id": "c",
+          "text": "The people by the rivers grow other plants, which need thin fields.",
+          "feedback": "Nothing tells you about the plants."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Two traces of culture point the same way: the shape of the fields and the churches.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-money-map",
+      "type": "choice",
+      "skills": ["geography.maps.explain-region"],
+      "prompt": "Photos and a night picture show: fish halls and ice factories stand not at the best fishing ground, but 200 kilometers away, beside the only airport. Which link explains it best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "culture, since fishers have always worked there and have passed on the craft of building halls from parents to children",
+          "feedback": "Then why at the airport?"
+        },
+        {
+          "id": "b",
+          "text": "politics, since a border runs through the sea",
+          "feedback": "No border is named."
+        },
+        {
+          "id": "c",
+          "text": "money: fresh fish loses its value by the hour, so the way to the buyers counts more than the way to the fish"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Location and money are linked: the halls stand where the fish can leave fast.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-explain-both",
+      "type": "choice",
+      "skills": ["geography.maps.explain-region"],
+      "prompt": "On one side of a border, pictures show large fields without trees, and on the other side small fields with trees. What do you need to *explain* the difference, and not only to describe it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the laws on owning land, the prices of crops, and how families farm on each side"
+        },
+        {
+          "id": "b",
+          "text": "a picture with a higher resolution, so that single trees can be counted and each field can be measured",
+          "feedback": "That describes it even better, but does not explain it."
+        },
+        {
+          "id": "c",
+          "text": "the same picture from ten years ago, and nothing else",
+          "feedback": "It shows since when, but not why."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Politics, money and culture on both sides: only what *differs* can explain a difference.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "t-effects",
+      "type": "match",
+      "skills": ["geography.movement.decisions-shape-land"],
+      "prompt": "A company opens a large hotel in a fishing village. Match each effect with its kind.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Rents in the village double",
+          "right": "economic"
+        },
+        {
+          "id": "b",
+          "left": "Few children learn to mend nets",
+          "right": "cultural"
+        },
+        {
+          "id": "c",
+          "left": "The beach needs less seaweed",
+          "right": "land"
+        },
+        {
+          "id": "d",
+          "left": "The council limits new hotels",
+          "right": "political"
+        }
+      ],
+      "explanation": "One economic decision changes prices, ways of life, the land and politics.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-weigh",
+      "type": "choice",
+      "skills": ["geography.movement.decisions-shape-land"],
+      "prompt": "A new train line cuts through a rural valley. The city gets 40 minutes closer to the airport. In the valley there is no station, two farms are divided, and the feast on the old field ends. Which judgment is the fairest one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is good, because 40 minutes for thousands of people count more than any feast, and a farm that is cut in two can still be plowed on both of its sides.",
+          "feedback": "It leaves out who pays."
+        },
+        {
+          "id": "b",
+          "text": "It is bad, because a valley should never be changed.",
+          "feedback": "It leaves out who gains."
+        },
+        {
+          "id": "c",
+          "text": "The city gains time, while the valley pays with land and with a place to meet. It should get something in return, such as a station or a new field."
+        }
+      ],
+      "answer": "c",
+      "explanation": "It names a gain, two costs, one of them cultural, who bears them, and what would make it fairer.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "t-zones",
+      "type": "choice",
+      "skills": ["geography.movement.decisions-shape-land"],
+      "prompt": "Gas becomes very expensive for ten years. Which change across the three zones is most likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Homes near trains and in the city gain value, and those at the far edge of the suburbs lose it."
+        },
+        {
+          "id": "b",
+          "text": "Suburbs grow faster than before at their outer edge.",
+          "feedback": "The daily way would cost much more there."
+        },
+        {
+          "id": "c",
+          "text": "Nothing changes, because gas is not a decision of a government.",
+          "feedback": "Prices change what people choose."
+        }
+      ],
+      "answer": "a",
+      "explanation": "An economic change can move the edge of a city, too. People decide by the cost of the daily way.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-scale-water",
+      "type": "choice",
+      "skills": ["geography.environment.two-way-change"],
+      "prompt": "A forest village loses its spring. Upstream, a sugar company has planted cane for buyers all over the world, on land that the state sold it cheaply. Which list puts the causes from the largest scale to the smallest one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the state sells land, the world buys sugar, the company pumps",
+          "feedback": "Which of them is the largest?"
+        },
+        {
+          "id": "b",
+          "text": "the world buys sugar, the state sells land, the company pumps beside the spring"
+        },
+        {
+          "id": "c",
+          "text": "the company pumps, the state sells land, the world buys sugar",
+          "feedback": "This is from the smallest to the largest one."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Global, national, local. To save the spring, one can act at each of the three scales.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-settle",
+      "type": "choice",
+      "skills": ["geography.environment.two-way-change"],
+      "prompt": "Two hundred families move from dry fields to the edge of a city every week. The city clears a hill for them, and the next rain washes the hill away. Which sentence joins resources, land and settlement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rain alone is to blame, since it falls on every hill in the region, and nothing that people do can change how hard it falls.",
+          "feedback": "With its trees, the hill had held before."
+        },
+        {
+          "id": "b",
+          "text": "People should not move, since cities are always worse for them.",
+          "feedback": "This is an opinion, and it explains nothing."
+        },
+        {
+          "id": "c",
+          "text": "Lack of water moved people, people changed the use of the hill, and the bare hill could no longer hold the soil."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Scarce water in one region changes land and homes in another one. The chain runs over two places.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-inside",
+      "type": "choice",
+      "skills": ["geography.regions.links-and-shocks"],
+      "prompt": "In one country, oil is found in the north. The money goes to the south, where most voters live. Which development fits what you know about conflict *within* a country?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The north and the south must become enemies, because oil always leads to war.",
+          "feedback": "Some countries share it well."
+        },
+        {
+          "id": "b",
+          "text": "The north may ask for a larger share or for its own government. A law that shares the money can prevent violence."
+        },
+        {
+          "id": "c",
+          "text": "Nothing will happen, because the conflict is not between two countries.",
+          "feedback": "Conflicts inside countries are common."
+        }
+      ],
+      "answer": "b",
+      "explanation": "It is a conflict over a resource inside one country. Rules for sharing decide whether it turns violent.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-manmade",
+      "type": "choice",
+      "skills": ["geography.regions.links-and-shocks"],
+      "prompt": "A war closes the grain ports of a country. Which chain follows the three threads?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Less rain falls abroad, so fields dry out, and people buy less bread.",
+          "feedback": "A war does not change the rain."
+        },
+        {
+          "id": "b",
+          "text": "The ports are repaired at once, so nobody abroad notices it, and after a week the ships carry as much grain as they did before the war.",
+          "feedback": "The war goes on."
+        },
+        {
+          "id": "c",
+          "text": "Bread gets more expensive in lands that bought there, people protest against their governments, and families flee."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Trade, politics, migration: a catastrophe made by people travels along the same links as a natural one.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-answer-for",
+      "type": "choice",
+      "skills": ["geography.regions.links-and-shocks"],
+      "prompt": "After an explosion in a port with badly stored chemicals, half a city is damaged. What sets this apart from an earthquake of the same force?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The number of people who have to look for a new home",
+          "feedback": "This can be the same."
+        },
+        {
+          "id": "b",
+          "text": "People knew of the danger and could have moved the chemicals. So anger turns against those in power."
+        },
+        {
+          "id": "c",
+          "text": "The effect on trade, since only an explosion can stop a port",
+          "feedback": "An earthquake can, too."
+        }
+      ],
+      "answer": "b",
+      "explanation": "It could have been prevented. That is why such catastrophes often change governments and laws.",
+      "difficulty": 2.6
+    }
+  ],
+  "parts": [
+    {
+      "id": "maps",
+      "title": "Your own map and its links",
+      "domains": ["geography.maps.explain-region"],
+      "floor": 0.3
+    },
+    {
+      "id": "decisions",
+      "title": "Gains and costs",
+      "domains": ["geography.movement.decisions-shape-land"],
+      "floor": 0.3
+    },
+    {
+      "id": "scales",
+      "title": "Scales and shocks",
+      "domains": ["geography.environment.two-way-change", "geography.regions.links-and-shocks"],
+      "floor": 0.3
+    }
+  ]
+}

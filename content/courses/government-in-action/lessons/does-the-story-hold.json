@@ -1,0 +1,226 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "does-the-story-hold",
+  "title": "Does the story hold?",
+  "summary": "You check the order, the details and the links of an explanation for why something changed.",
+  "skills": ["social-studies.civics.work-for-change"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-campaigns",
+        "type": "choice",
+        "skills": ["social-studies.civics.work-for-change"],
+        "prompt": "What did strong campaigns in the study of 323 cases have in common?",
+        "options": [
+          {
+            "id": "a",
+            "text": "many and different people took part"
+          },
+          {
+            "id": "b",
+            "text": "a famous leader stood at the top",
+            "feedback": "The study did not find that this decides it."
+          },
+          {
+            "id": "c",
+            "text": "they were over within a month",
+            "feedback": "Many took years."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who has to join, so that a government can’t ignore it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Many different people have links to police, companies and offices.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“That is how we won”",
+      "body": "After a success, everybody tells a story about it. The one who talks best often gets it wrong. So check it, as a judge would check a witness."
+    },
+    {
+      "id": "three-tests",
+      "type": "text",
+      "title": "Three tests",
+      "body": "1. **Order.** Did the cause come *before* the effect? Put a date beside each step.\n2. **Fit.** Does each detail explain *this* step? “The mayor likes dogs” may be true and still explain nothing.\n3. **Links.** For each “so”, ask: *how do we know?* If nothing shows the link, there is a hole."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Test a story",
+      "problem": "“The students marched on May 10. The council voted for the bus on May 3. So the march won the bus. The bus is blue.” Use the three tests.",
+      "work": [
+        "Order: the vote was a week *before* the march. So the march can’t have caused the vote.",
+        "Fit: the color of the bus explains nothing. Leave it out.",
+        "Links: what else happened before May 3? The records say that 400 letters came in April, and three council members quoted them."
+      ],
+      "answer": "Better: “In April, 400 letters came in. Three members quoted them on May 3, and the council voted yes. The march came later. It may have helped to keep the bus.”"
+    },
+    {
+      "id": "try-order-test",
+      "type": "check",
+      "title": "Check the order",
+      "item": {
+        "id": "order-wrong",
+        "type": "choice",
+        "skills": ["social-studies.civics.work-for-change"],
+        "prompt": "“A film about the river came out in June and made people angry. So the city fined the factory in March of the same year.” (Made up.) What is wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A film can never change what people think.",
+            "feedback": "It can. But look at the months."
+          },
+          {
+            "id": "b",
+            "text": "The fine came three months before the film, so the film can’t be its cause."
+          },
+          {
+            "id": "c",
+            "text": "The city should have fined the film makers, too, because their film made so many people angry.",
+            "feedback": "That has nothing to do with the explanation."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which came first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An effect can’t come before its cause. Something earlier than March must have led to the fine.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "order-dates",
+          "type": "order",
+          "skills": ["social-studies.civics.work-for-change"],
+          "prompt": "Put the steps in the order that makes sense.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "Neighbors get ill."
+            },
+            {
+              "id": "b",
+              "text": "A doctor finds the same metal in all of them."
+            },
+            {
+              "id": "c",
+              "text": "A newspaper prints her report."
+            },
+            {
+              "id": "d",
+              "text": "Readers ask for a test, and the city tests the well."
+            },
+            {
+              "id": "e",
+              "text": "The well is closed."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What must be known before someone can act?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each step needs the one before it.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "order-not-enough",
+          "type": "choice",
+          "skills": ["social-studies.civics.work-for-change"],
+          "prompt": "“The boycott began in 2015, and the store changed its rule in 2016. So the boycott changed the rule.” (Made up.) The order is right. What is still missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a longer time between the two steps",
+              "feedback": "The time does not show a link."
+            },
+            {
+              "id": "b",
+              "text": "something that shows the link, such as the store’s letters or its sales"
+            },
+            {
+              "id": "c",
+              "text": "the names of all the people who took part in the boycott, and how long each one did",
+              "feedback": "They do not show why the store acted."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does “after” mean “because of”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A new law of 2016 could have forced all stores to change. So look for evidence of the link, and check other causes.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-detail",
+      "type": "check",
+      "title": "Which detail fits?",
+      "item": {
+        "id": "detail-fits",
+        "type": "choice",
+        "skills": ["social-studies.civics.work-for-change"],
+        "prompt": "You explain why a made-up strike of nurses was successful. Step: “Patients took the side of the nurses.” Which detail supports this step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“The strike began on a Monday in the rain.”",
+            "feedback": "True or not, it says nothing about patients."
+          },
+          {
+            "id": "b",
+            "text": "“The hospital has 600 beds, was built in 1970, and lies beside a large park with a lake.”",
+            "feedback": "This describes the hospital."
+          },
+          {
+            "id": "c",
+            "text": "“Over 2,000 patients signed a letter that asked the hospital for more nurses.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What would show what the patients thought?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A detail that fits makes the step stronger. The others only make the text longer.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Take a change at your school or in your town: a new rule, a new path, a store that closed. Write an explanation in four steps, with a time for each. Then use the three tests.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which link is the weakest?", "Who could know more?"],
+      "answer": "One answer: “In September, two bikes were stolen. In October, 60 students signed a request for a camera. In November, the school asked the police for advice. In January, it built a locked shed instead. Order: fine. Fit: the 60 names explain why the school acted at all. Links: why a shed and not a camera? I only guess that the police advised it. I would ask the head of the school.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: one door, one river, one planet. Who has to act?"
+    }
+  ]
+}

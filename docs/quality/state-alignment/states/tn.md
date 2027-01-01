@@ -1,33 +1,33 @@
 # Tennessee
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Tennessee. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Tennessee. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Tennessee Department of Education](https://www.tn.gov/education.html), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 6 + 22 of 76                          | 6 + 22 of 76                          |
-| Math           | 3-5    | 104 + 12 of 117                       | 104 + 12 of 117                       |
-| Math           | 6-8    | 127 + 2 of 129                        | 127 + 2 of 129                        |
-| Math           | 9-12   | 210 + 92 of 344, and 2 with a helper  | 210 + 92 of 344, and 2 with a helper  |
-| English        | K-2    | 25 + 12 of 286, and 3 with a helper   | 25 + 12 of 286, and 3 with a helper   |
-| English        | 3-5    | 129 + 18 of 260, and 75 with a helper | 129 + 18 of 260, and 75 with a helper |
-| English        | 6-8    | 112 + 27 of 233, and 37 with a helper | 112 + 27 of 233, and 37 with a helper |
+| Math           | K-2    | 52 + 15 of 76, and 8 with a helper    | 52 + 15 of 76, and 8 with a helper    |
+| Math           | 3-5    | 111 + 5 of 117                        | 111 + 5 of 117                        |
+| Math           | 6-8    | 124 + 5 of 129                        | 124 + 5 of 129                        |
+| Math           | 9-12   | 218 + 84 of 344, and 2 with a helper  | 218 + 84 of 344, and 2 with a helper  |
+| English        | K-2    | 100 + 19 of 286, and 51 with a helper | 100 + 19 of 286, and 51 with a helper |
+| English        | 3-5    | 136 + 9 of 260, and 77 with a helper  | 136 + 9 of 260, and 77 with a helper  |
+| English        | 6-8    | 113 + 26 of 233, and 37 with a helper | 113 + 26 of 233, and 37 with a helper |
 | English        | 9-12   | 27 + 30 of 135, and 40 with a helper  | 27 + 30 of 135, and 40 with a helper  |
-| Science        | K-2    | 1 + 7 of 55                           | 1 + 7 of 55                           |
-| Science        | 3-5    | 12 + 29 of 59, and 2 with a helper    | 12 + 29 of 59, and 2 with a helper    |
-| Science        | 6-8    | 27 + 31 of 62                         | 27 + 31 of 62                         |
+| Science        | K-2    | 14 + 24 of 55, and 3 with a helper    | 14 + 24 of 55, and 3 with a helper    |
+| Science        | 3-5    | 22 + 30 of 59                         | 22 + 30 of 59                         |
+| Science        | 6-8    | 28 + 30 of 62                         | 28 + 30 of 62                         |
 | Science        | 9-12   | 35 + 176 of 437                       | 35 + 176 of 437                       |
-| Social studies | K-2    | 5 + 21 of 84                          | 5 + 21 of 84                          |
-| Social studies | 3-5    | 0 + 20 of 126                         | 0 + 20 of 126                         |
+| Social studies | K-2    | 10 + 26 of 84                         | 10 + 26 of 84                         |
+| Social studies | 3-5    | 0 + 21 of 126                         | 0 + 21 of 126                         |
 | Social studies | 6-8    | 2 + 46 of 202                         | 2 + 46 of 202                         |
 | Social studies | 9-12   | 4 + 80 of 618                         | 4 + 80 of 618                         |
 
-Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 43 of our courses with tests or program standards of Tennessee. What they found stands in the result of each course.
+Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 44 of our courses with tests or program standards of Tennessee. What they found stands in the result of each course.
 
 ## Standards
 

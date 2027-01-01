@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "make-your-case",
-  "minutes": 24,
+  "minutes": 29,
   "title": "Make your case",
-  "summary": "Fourteen questions about problems, plans, explanations and arguments.",
+  "summary": "Nineteen questions about problems, plans, explanations and arguments.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -53,6 +53,65 @@
       ],
       "explanation": "It is larger than one place, but it does not touch the whole world.",
       "difficulty": 0.45
+    },
+    {
+      "id": "check-food-sizes",
+      "type": "order",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The places are made up.) Food goes to waste. Put what people notice in order, from *local* to *global*.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "One lunch room throws out 30 kg a day."
+        },
+        {
+          "id": "b",
+          "text": "In three counties, stores throw out bread each night."
+        },
+        {
+          "id": "c",
+          "text": "In rich and poor countries on all continents, food rots before anyone eats it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one is one room? Which one is an area? Which one is the world?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One lunch room is local, three counties are regional, and all continents are global.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-why-hard",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The case is made up.) Four towns take water from one lake, and the lake gets smaller. Each town says: “We will save water when the others do.” What makes this problem hard, and what could help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nobody knows why the lake gets smaller. A new map would solve it.",
+          "feedback": "They do know. What does each town wait for?"
+        },
+        {
+          "id": "b",
+          "text": "Each town waits for the others. A rule that all four agree on could help."
+        },
+        {
+          "id": "c",
+          "text": "The lake belongs to the whole world. Only a treaty of all countries can help.",
+          "feedback": "How many towns use this lake?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each town say? What would they need to begin together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "No town wants to be the only one that saves. If all four promise it to each other, each one can begin.",
+      "difficulty": 1.1
     },
     {
       "id": "check-cause-choice",
@@ -191,6 +250,68 @@
       ],
       "explanation": "Both are safe and allowed, and they reach the people who decide.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-who-can",
+      "type": "match",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The case is made up.) A class wants less noise in its lunch room. Match each step with who is able to do it.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Write down how loud it is on five days.",
+          "right": "one student"
+        },
+        {
+          "id": "p2",
+          "left": "Ask all 300 students what bothers them the most.",
+          "right": "a team of twelve students"
+        },
+        {
+          "id": "p3",
+          "left": "Pay for a ceiling that swallows sound.",
+          "right": "the school district"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which step needs only time? Which one needs many people? Which one needs a lot of money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One student can take notes. To ask 300 students, a team can share the work. A new ceiling needs money that only the district has.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-far-action",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The case is made up.) A class is worried because the smoke of old ships harms the air on all oceans. Which step fits what students can do **and** reaches people who act on a *global* problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ask the senators of their state to support a treaty on ships"
+        },
+        {
+          "id": "b",
+          "text": "stop using the small boats on the lake in the city park for one summer",
+          "feedback": "Do these boats make the smoke? Who hears about it?"
+        },
+        {
+          "id": "c",
+          "text": "stop the ships in the next harbor, and check their engines themselves",
+          "feedback": "Is this allowed and safe for students?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who can help to agree on something with other countries?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A letter is safe and free. The Senate has to agree to a treaty, and a treaty can reach ships on all oceans.",
+      "difficulty": 1.1
     },
     {
       "id": "check-plan-goal",
@@ -691,6 +812,37 @@
       ],
       "explanation": "A director has to think about money and work. This sentence answers both at once.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-digital",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "You have a chart and a two-minute explanation of a new bus plan. You want to reach 400 families who live far apart and are at home at different hours. Which form fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a talk in the gym on Tuesday at 3 p.m.",
+          "feedback": "Who can come at this hour? Who lives too far away?"
+        },
+        {
+          "id": "b",
+          "text": "one large printed poster with the chart, on the door of the school office",
+          "feedback": "How many of the 400 families pass this door?"
+        },
+        {
+          "id": "c",
+          "text": "a short video with the chart, on the website of the school"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which form can people see at any hour, wherever they are?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A digital form reaches people far apart, at any hour. And the video can show the chart and explain it.",
+      "difficulty": 1
     },
     {
       "id": "check-two-ways",

@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "both-sides-on-the-scales",
+  "title": "Both sides on the scales",
+  "summary": "You find what is strong and what is weak in the other side, and in your own.",
+  "skills": ["social-studies.history.claims-that-hold"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-counterclaim",
+        "type": "choice",
+        "skills": ["social-studies.history.claims-that-hold"],
+        "prompt": "Why does a claim get stronger when you name the best case against it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "because a longer text always looks more serious to a reader",
+            "feedback": "Length proves nothing."
+          },
+          {
+            "id": "b",
+            "text": "because you show that it still holds after a real test"
+          },
+          {
+            "id": "c",
+            "text": "because the other side then has nothing left to say",
+            "feedback": "They may. But you have met their best point."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would a reader think if you had left it out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A claim that has met its strongest rival, and stands, is worth more.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Not all of it is wrong",
+      "body": "“They’re wrong.” This is the weakest sentence in any argument. The other side usually has *something*: a fact, a good question, a case that you have missed. And your own side has a hole somewhere. The strongest writers know both."
+    },
+    {
+      "id": "four-fields",
+      "type": "text",
+      "title": "Four fields",
+      "body": "Draw a cross. Fill in four fields:\n\n- **Strong in my claim**: which evidence carries it?\n- **Weak in my claim**: what doesn’t fit, or what can’t I show?\n- **Strong in the counterclaim**: what does it explain better than mine?\n- **Weak in the counterclaim**: what can it *not* explain?\n\nThen write: “It is true that … But this does not explain … So …”"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The pull and the push",
+      "problem": "My claim: “Violence and bad schools pushed Black people out of the South.” Counterclaim: “Good jobs in the North pulled them.” Fill in the four fields with the letters from this course.",
+      "work": [
+        "Strong in mine: letters name a lynching and schooling for three girls.",
+        "Weak in mine: violence was there long before 1916. So why did the move begin just then?",
+        "Strong in the counterclaim: it explains the *date*, because factories needed workers in the war. And “I make \\$75 per month” shows real pay.",
+        "Weak in the counterclaim: it can’t explain letters that ask for schools and safety, and not for pay."
+      ],
+      "answer": "“It is true that jobs explain *when* the move began. But they do not explain why so many letters name fear and schools. So the North opened the door, and the South gave people reasons to walk through it.”",
+      "sources": ["letters", "more-letters"]
+    },
+    {
+      "id": "try-strength",
+      "type": "check",
+      "title": "Find its strength",
+      "item": {
+        "id": "counter-strength",
+        "type": "choice",
+        "skills": ["social-studies.history.claims-that-hold"],
+        "prompt": "Your claim: “The made-up town of Ash Hill died because its mine closed in 1960.” Counterclaim: “It died because of the new highway, which passed it by.” The town began to shrink in 1956, the year of the highway. What is the *strength* of the counterclaim?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It explains why people left four years before the mine closed."
+          },
+          {
+            "id": "b",
+            "text": "It is shorter, and it names only one cause instead of many.",
+            "feedback": "Your claim names one cause, too."
+          },
+          {
+            "id": "c",
+            "text": "It was written by someone who still lives near Ash Hill.",
+            "feedback": "This says who wrote it, not how well it explains."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can your claim not explain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The date is a real point for the other side. If you pass over it, a careful reader will notice.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-limit",
+      "type": "check",
+      "title": "Find its limit",
+      "item": {
+        "id": "counter-limit",
+        "type": "choice",
+        "skills": ["social-studies.history.claims-that-hold"],
+        "prompt": "Four other towns were passed by the same highway. None of them had a mine, and none of them died. What does this show about the counterclaim?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is wrong from beginning to end, and it can be left out, since a road can never do any harm to a town.",
+            "feedback": "It still explains the years 1956 to 1960."
+          },
+          {
+            "id": "b",
+            "text": "Its limit: the highway alone did not kill a town, so something else must have been added in Ash Hill."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, since four other towns have nothing to do with Ash Hill.",
+            "feedback": "Comparing is just what shows the limit."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "The same highway, and another end. What was different?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Now you know both: the highway started the trouble, and it was not enough by itself.",
+        "difficulty": 2.4
+      },
+      "others": [
+        {
+          "id": "four-field-match",
+          "type": "match",
+          "skills": ["social-studies.history.claims-that-hold"],
+          "prompt": "Claim: “The strike failed for lack of money.” Counterclaim: “It failed because the leaders were jailed.” Match each fact with its field.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "The strike fund was empty in May",
+              "right": "strong in the claim"
+            },
+            {
+              "id": "b",
+              "left": "Work went on in June all the same",
+              "right": "weak in the claim"
+            },
+            {
+              "id": "c",
+              "left": "It broke up two days after the arrests",
+              "right": "strong in the counterclaim"
+            },
+            {
+              "id": "d",
+              "left": "New leaders were chosen at once",
+              "right": "weak in the counterclaim"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Whom does the fact help? Whom does it trouble?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each side has a strong point and a hole. A fair text shows all four.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "limit-own",
+          "type": "choice",
+          "skills": ["social-studies.history.claims-that-hold"],
+          "prompt": "You write about Ash Hill. Which sentence shows the limit of your *own* claim honestly, without giving it up?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“I may be wrong about all of this, and the reader should not believe me.”",
+              "feedback": "Then why read on?"
+            },
+            {
+              "id": "b",
+              "text": "“No other explanation is possible, since the mine was by far the largest employer in all of those years.”",
+              "feedback": "And the years before 1960?"
+            },
+            {
+              "id": "c",
+              "text": "“The mine does not explain why people left before 1960, but it does explain why nobody came back.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does it explain, and what not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It names the hole and says what still stands.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "try-write",
+      "type": "check",
+      "title": "Put it together",
+      "item": {
+        "id": "both-together",
+        "type": "choice",
+        "skills": ["social-studies.history.claims-that-hold"],
+        "prompt": "Which sentence treats claim and counterclaim best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Some say that it was the highway, but this is only an opinion, and mine is based on facts.”",
+            "feedback": "The other side has a fact, too: the year 1956."
+          },
+          {
+            "id": "b",
+            "text": "“It was the mine, and it was the highway, and both of them were equally important in the end, as is so often the case when a town has more than one kind of trouble in the same few years.”",
+            "feedback": "Four towns without a mine did not die. So were they equal?"
+          },
+          {
+            "id": "c",
+            "text": "“The highway explains why Ash Hill began to shrink in 1956. But towns without a mine survived the same highway, so the closing of the mine decided its end.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one names a strength *and* a limit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is true that … But … So …: a strength, a limit, and a claim that is more exact than before.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Claim: “The Triangle fire led to new laws in New York.” Counterclaim: “The laws would have come anyway, since people had fought for them for years.” Fill in the four fields, and write one sentence for both sides.\n\nThink first. Then open the answer and compare.",
+      "work": ["What does the counterclaim explain better?", "What can it not explain?"],
+      "answer": "One answer: “It is true that workers had already gone on strike for safer shops in 1909, so the wish was there before. But for two years, little changed, and in June 1911, three months after the fire, New York set up its commission. So the long fight explains what was asked for, and the fire explains why it was heard *then*.” Its weak spot: we can’t know what would have happened without the fire.",
+      "sources": ["strikes", "reform"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: a law of 1935 that helped millions, and left millions out. Experts do not agree on why."
+    }
+  ],
+  "place": {
+    "variant": "how-we-got-here",
+    "bay": "arrivals"
+  }
+}

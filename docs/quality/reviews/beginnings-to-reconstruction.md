@@ -1,8 +1,8 @@
 # Review of United States history: beginnings to Reconstruction
 
 - Verdict: passed
-- Fingerprint: ab73e20be61c70d8
-- Reviewed: 2026-12-30
+- Fingerprint: 16441563cabc50da
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -22,11 +22,11 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
-| Lesson `what-land-is-worth` | A sentence of 1744 was given to Canasatego. The cited treaty gives it to Gachradodow | Fix first | [#1342](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1342) |
-| `see-gin` and `see-ribs` | The cited article does not describe the crank, the ribs and the brush. Whitney’s own description does | Can wait | [#1342](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1342) |
-| Two quotes | One ended too early, and one word was spelled with a hyphen that is not on the page | Can wait | [#1342](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1342) |
+| Place                       | What was wrong                                                                                        | Level     | Fixed in                                                                |
+| --------------------------- | ----------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------- |
+| Lesson `what-land-is-worth` | A sentence of 1744 was given to Canasatego. The cited treaty gives it to Gachradodow                  | Fix first | [#1342](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1342) |
+| `see-gin` and `see-ribs`    | The cited article does not describe the crank, the ribs and the brush. Whitney’s own description does | Can wait  | [#1342](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1342) |
+| Two quotes                  | One ended too early, and one word was spelled with a hyphen that is not on the page                   | Can wait  | [#1342](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1342) |
 
 The first verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1099#issuecomment-8200237614), the last one [here](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1099#issuecomment-8201346996).
 
@@ -40,3 +40,4 @@ The first verdict is in this [comment](https://github.com/rmcveyhsawaknow/adapti
 
 - 2026-12-30, the corrections of [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). A worked example went further than its find, and the law of 1830 is now quoted from its own title. The new source was opened. The changed lessons and the test were played again in 3D and in flat view.
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the lesson `what-land-is-worth`, the sample answer no longer says that the Six Nations asked for a better price and knew that something was lost for good. It says that the price was too low for them, and that no price lasts as long as land. That agrees with the speech of 1742 in the lesson. The goal of the task no longer says “press Check”, because a task has no such button. The lesson was played again in 3D and in flat view.
+- 2026-12-31, [#1551](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1551), rechecked by the Quality team, not the author. New: lessons on building a lasting question, on changing importance, on causes that push each other and on a table of voices, the lab “A question and its voices”, and a test. The facts agree with what the reviewed lessons already teach from their sources. The lessons, the lab and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.

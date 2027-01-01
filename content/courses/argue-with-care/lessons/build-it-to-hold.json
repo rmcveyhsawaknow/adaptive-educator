@@ -5,7 +5,7 @@
   "summary": "Shape a claim, link it to reasons and evidence, and end it well.",
   "skills": ["ela.writing.counterclaims", "ela.informational.delineate-argument"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -65,13 +65,13 @@
       "id": "worked",
       "type": "example",
       "title": "From notes to a paragraph",
-      "problem": "Make a paragraph of these notes: “Library open longer. Many people work until six. Count in May: 48 people came to a locked door after six in one week. It costs money.” (The town and its numbers are made up.)",
+      "problem": "Make a paragraph of these notes: “Library open longer. Many people work until six. Count in May: 48 people came to a locked door after six in one week. It costs money, but less than a tenth of what the building costs.” (The town and its numbers are made up.)",
       "work": [
         "Claim, exact: “The library should stay open until 8 p.m. on two weekdays.”",
         "Link to the reason: “The main reason is that many people work until six.”",
         "Link to the evidence: “A count in May shows this: in one week, 48 people came to a locked door.”",
         "Back to the claim: “This means that later hours would reach people who now get nothing.”",
-        "The reader’s worry: “It is true that longer hours cost money. However, two evenings cost far less than a new branch.”",
+        "The reader’s worry: “It is true that longer hours cost money. However, two evenings a week cost less than a tenth of what the library spends on its building.”",
         "Ending: “The council votes in June. Two evenings would open the door to those who now find it locked.”"
       ],
       "answer": "Each sentence has a job, and a link shows which. The ending adds no new reason. It says what follows, and who can act."
@@ -151,7 +151,7 @@
           "options": [
             {
               "id": "a",
-              "text": "All students of our school want bike racks.",
+              "text": "All students of our school want bike racks, and they would use them on every single day.",
               "feedback": "Only one grade was asked."
             },
             {
@@ -188,7 +188,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Trees are good for everyone, and only a fool would say no.",
+            "text": "Trees are good for everyone, and only a fool would say no to 40 of them in a hot town like ours.",
             "feedback": "Where is the limit? And will this win the council over?"
           },
           {
@@ -287,7 +287,7 @@
           "options": [
             {
               "id": "a",
-              "text": "a second number",
+              "text": "a second number, such as the average of the last ten years",
               "feedback": "Would one more number say why heat matters?"
             },
             {
@@ -354,6 +354,48 @@
       }
     },
     {
+      "id": "norms",
+      "type": "text",
+      "title": "Each subject has its own manners",
+      "body": "A formal tone is the same everywhere. But each subject names its evidence in its own way:\n\n- *History*: who said it, when, and what for. “In a letter of 1864, a nurse writes …”\n- *Science*: how it was measured, how often, and how sure it is. “In three tests, the plants grew 4 to 6 centimeters.”\n- *About literature*: the words of the text, and in the *present* tense. “Macbeth calls life a ‘walking shadow’.”\n\nWrite so that a reader from this subject can check you."
+    },
+    {
+      "id": "try-norms",
+      "type": "check",
+      "title": "Which subject?",
+      "item": {
+        "id": "norms-of-subjects",
+        "type": "match",
+        "skills": ["ela.writing.counterclaims"],
+        "prompt": "Each sentence names its evidence. Match it with the subject whose manners it follows.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "In four tests, it fell by 8 to 11%",
+            "right": "science"
+          },
+          {
+            "id": "b",
+            "left": "In her diary of 1912, a maid notes",
+            "right": "history"
+          },
+          {
+            "id": "c",
+            "left": "In line 3, the speaker calls it “home”",
+            "right": "literature"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Repeated tests, a dated voice, or the words of a poem?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tests and a range, a voice with a year and a role, a line with its exact words: each lets the reader check.",
+        "difficulty": 2.2
+      }
+    },
+    {
       "id": "try-end",
       "type": "check",
       "title": "End it well",
@@ -365,7 +407,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Also, the bus seats are ugly and should be green.",
+            "text": "Also, the seats on the buses are ugly and hard. The city should buy green ones, and clean them more often.",
             "feedback": "This is a new subject."
           },
           {

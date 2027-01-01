@@ -1,6 +1,6 @@
 import { Mesh, Object3D, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
-import { ARRANGING, letterOf, numberOn, wordOf } from '../../src/env/equipment/arranging'
+import { ARRANGING, joinWords, letterOf, numberOn, wordOf } from '../../src/env/equipment/arranging'
 import { buildBoard, isBoard, loadBoards } from '../../src/env/equipment/board-models'
 import { CARD_SCALE, layCards, ON_CHART } from '../../src/env/equipment/paper-models'
 import { CASE_SCENES, MAP_SCENES, MORE_SCENES, SCENES, STORY_SCENES } from '../../src/env/equipment/scenes'
@@ -415,3 +415,11 @@ describe('a piece that is dragged', () => {
     expect([world.value('town-house', 'across'), world.value('town-house', 'down')]).toEqual([4, 1])
   })
 })
+
+it.each([
+  [['cat', '’', 's', 'bowl'], 'cat’s bowl'],
+  [['cat', 's', '’', 'bowl'], 'cats’ bowl'],
+  [['children', '’', 's', 'room', '.'], 'children’s room.'],
+  [['cats', "'", 'bowl'], "cats' bowl"],
+  [['It', 'took', '5', 's', ',', 'not', '6'], 'It took 5 s, not 6'],
+])('joins %s', (words, text) => expect(joinWords(words)).toBe(text))

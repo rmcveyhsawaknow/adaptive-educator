@@ -1,33 +1,33 @@
 # Utah
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Utah. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Utah. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Utah State Board of Education](https://schools.utah.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
-| Math             | K-2                | 10 + 23 of 108                       | 10 + 23 of 108                       |
-| Math             | 3-5                | 126 + 14 of 155                      | 126 + 14 of 155                      |
-| Math             | 6-8                | 129 + 3 of 157                       | 129 + 3 of 157                       |
-| Math             | 9-12               | 136 + 54 of 259, and 3 with a helper | 136 + 54 of 259, and 3 with a helper |
-| English          | K-2                | 10 + 18 of 139, and 2 with a helper  | 10 + 18 of 139, and 2 with a helper  |
-| English          | 3-5                | 40 + 35 of 137, and 37 with a helper | 40 + 35 of 137, and 37 with a helper |
-| English          | 6-8                | 28 + 26 of 88, and 17 with a helper  | 28 + 26 of 88, and 17 with a helper  |
+| Math             | K-2                | 62 + 14 of 108, and 11 with a helper | 62 + 14 of 108, and 11 with a helper |
+| Math             | 3-5                | 135 + 5 of 155                       | 135 + 5 of 155                       |
+| Math             | 6-8                | 126 + 6 of 157                       | 126 + 6 of 157                       |
+| Math             | 9-12               | 151 + 39 of 259, and 3 with a helper | 151 + 39 of 259, and 3 with a helper |
+| English          | K-2                | 41 + 32 of 139, and 27 with a helper | 41 + 32 of 139, and 27 with a helper |
+| English          | 3-5                | 43 + 32 of 137, and 37 with a helper | 43 + 32 of 137, and 37 with a helper |
+| English          | 6-8                | 27 + 27 of 88, and 17 with a helper  | 27 + 27 of 88, and 17 with a helper  |
 | English          | 9-12               | 9 + 38 of 92, and 23 with a helper   | 9 + 38 of 92, and 23 with a helper   |
-| Science          | K-2                | 2 + 4 of 32                          | 2 + 4 of 32                          |
-| Science          | 3-5                | 16 + 18 of 40, and 1 with a helper   | 16 + 18 of 40, and 1 with a helper   |
-| Science          | 6-8                | 48 + 19 of 89                        | 48 + 19 of 89                        |
+| Science          | K-2                | 18 + 9 of 32, and 5 with a helper    | 18 + 9 of 32, and 5 with a helper    |
+| Science          | 3-5                | 27 + 12 of 40, and 1 with a helper   | 27 + 12 of 40, and 1 with a helper   |
+| Science          | 6-8                | 52 + 15 of 89                        | 52 + 15 of 89                        |
 | Science          | 9-12               | 33 + 116 of 217                      | 33 + 116 of 217                      |
-| Social studies   | K-2                | 6 + 15 of 53                         | 6 + 15 of 53                         |
-| Social studies   | 3-5                | 3 + 51 of 77                         | 3 + 51 of 77                         |
+| Social studies   | K-2                | 10 + 19 of 53, and 2 with a helper   | 10 + 19 of 53, and 2 with a helper   |
+| Social studies   | 3-5                | 3 + 54 of 77                         | 3 + 54 of 77                         |
 | Social studies   | 6-8                | 0 + 8 of 21                          | 0 + 8 of 21                          |
 | Social studies   | More than one band | 3 + 118 of 165                       | 3 + 118 of 165                       |
-| Computing        | K-2                | 6 + 10 of 28                         | 9 + 14 of 28, and 3 with a helper    |
-| Computing        | 3-5                | 13 + 24 of 40                        | 13 + 24 of 40                        |
+| Computing        | K-2                | 6 + 10 of 28                         | 15 + 6 of 28, and 5 with a helper    |
+| Computing        | 3-5                | 13 + 24 of 40                        | 14 + 24 of 40                        |
 | Computing        | 6-8                | 6 + 12 of 21                         | 6 + 12 of 21                         |
 | Computing        | 9-12               | 2 + 23 of 30                         | 2 + 23 of 30                         |
 | Personal finance | 9-12               | 0 + 8 of 15                          | 0 + 13 of 15                         |

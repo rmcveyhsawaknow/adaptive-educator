@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-whole-argument",
+  "title": "The whole argument",
+  "summary": "You build a complete argument and a complete explanation, piece by piece.",
+  "skills": ["social-studies.inquiry.argue-in-public"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-name-weak",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.argue-in-public"],
+        "prompt": "Why should you name a weak spot of your own argument?",
+        "options": [
+          {
+            "id": "a",
+            "text": "because the rules of every council ask for it",
+            "feedback": "They do not."
+          },
+          {
+            "id": "b",
+            "text": "because then the others have nothing left to say",
+            "feedback": "They can still say a lot."
+          },
+          {
+            "id": "c",
+            "text": "because people trust you more, and can’t use it against you later"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What happens if *they* find it first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Who names it shows that they have looked, and can say what they will do about it.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "All parts at once",
+      "body": "You know the parts: claim, evidence, counterclaim, weak spot. A house also has parts: doors, walls, a roof. But a pile of them keeps out no rain. Now you put them together."
+    },
+    {
+      "id": "plan-argument",
+      "type": "text",
+      "title": "The plan",
+      "body": "An **argument** in five moves:\n\n1. *Claim*: exact, with what, where and by when.\n2. *Evidence*: at least two sources that do not depend on each other.\n3. *Because*: say how the evidence leads to the claim.\n4. *Counterclaim*: the strongest one, told fairly. Then your answer to it.\n5. *Weak spot*: and what you would do about it.\n\nAn **explanation** has three: the steps in order, only the details that matter, and what is not known yet."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Put it together",
+      "problem": "(Made-up) You want a crossing with a light at Oak Street. You have: a count of 340 students a day, police records of 4 accidents in a year, a cost of \\$30,000, and a neighbor who says that a stop sign would do. Build the argument.",
+      "work": [
+        "Claim: “Build a crossing with a light at Oak Street before school starts in fall.”",
+        "Evidence: 340 students a day (our count), 4 accidents in a year (the police).",
+        "Because: many people cross at a place where people have already been hurt.",
+        "Counterclaim: “A stop sign costs far less. That is true. But two of the four drivers had missed a sign.”",
+        "Weak spot: “We counted for only one week in May.”"
+      ],
+      "answer": "Two sources, one link, one honest answer, one open point. That fits into a minute and a half."
+    },
+    {
+      "id": "try-sources",
+      "type": "check",
+      "title": "Choose the evidence",
+      "item": {
+        "id": "two-sources",
+        "type": "multi",
+        "skills": ["social-studies.inquiry.argue-in-public"],
+        "prompt": "(Made-up) Claim: “The library should stay open until 8 p.m. on weekdays, starting in March.” Which pieces of evidence belong in the argument? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The library’s own numbers: on test evenings, 90 people came after 6."
+          },
+          {
+            "id": "b",
+            "text": "A survey by the school: 120 of 200 students can’t come before 6."
+          },
+          {
+            "id": "c",
+            "text": "A post by a friend: “Everybody wants this!”",
+            "feedback": "Who is everybody?"
+          },
+          {
+            "id": "d",
+            "text": "The library was built in 1968.",
+            "feedback": "This is true, and it does not support the claim."
+          }
+        ],
+        "answers": ["a", "b"],
+        "hints": [
+          {
+            "text": "Which ones support this claim, and come from different sources?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two sources that do not depend on each other. If one has a mistake, the other one still holds.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-counter",
+      "type": "check",
+      "title": "The strongest counterclaim",
+      "item": {
+        "id": "strongest-counter",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.argue-in-public"],
+        "prompt": "Which counterclaim to the longer library hours should you face, and how?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Some people do not like books.” Answer: “They do not have to come.”",
+            "feedback": "This is weak, so nobody is helped by beating it."
+          },
+          {
+            "id": "b",
+            "text": "“It costs two more workers each evening.” Answer: “Yes, \\$40,000 a year. Closing on Friday evenings would pay for half.”"
+          },
+          {
+            "id": "c",
+            "text": "“It costs too much.” Answer: “You just do not care about students, and you never have, so nobody here should listen to you.”",
+            "feedback": "This attacks people, and does not answer."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one would a fair critic raise?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It takes the best point of the other side, says what is true in it, and answers with a number.",
+        "difficulty": 2.4
+      },
+      "others": [
+        {
+          "id": "exact-claim-two",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.argue-in-public"],
+          "prompt": "Which claim is exact enough for a council?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Do something about the noise at last!”",
+              "feedback": "What, where, by when?"
+            },
+            {
+              "id": "b",
+              "text": "“The noise is terrible, and everybody in the whole town is worried about it.”",
+              "feedback": "Can you show that?"
+            },
+            {
+              "id": "c",
+              "text": "“Close Mill Street to trucks from 10 p.m. to 6 a.m., starting in June.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What, where, by when?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The council can vote on this sentence as it stands.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "missing-because",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.argue-in-public"],
+          "prompt": "“Close Mill Street to trucks at night. In our count, 60 trucks passed each night. The doctor sees more people who sleep badly.” Which sentence is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“The trucks wake people: the noise at the houses reaches 70 decibels each time one passes.”"
+            },
+            {
+              "id": "b",
+              "text": "“Trucks bring goods that all of us need, and drivers have a hard job.”",
+              "feedback": "A fair thought, but it does not link the two."
+            },
+            {
+              "id": "c",
+              "text": "“We should close other streets to trucks, too, and as soon as we can, since they are just as loud.”",
+              "feedback": "That is another claim."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What links the trucks with the bad sleep?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without the *because*, both facts stand side by side. Perhaps people sleep badly because of the heat.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-order-steps",
+      "type": "check",
+      "title": "Explain it in order",
+      "item": {
+        "id": "explain-bus-late",
+        "type": "order",
+        "skills": ["social-studies.inquiry.argue-in-public"],
+        "prompt": "Put this explanation in order: why do the buses of a (made-up) town come late in winter?",
+        "entries": [
+          {
+            "id": "a",
+            "text": "In winter, the batteries of the buses hold less energy."
+          },
+          {
+            "id": "b",
+            "text": "So a bus has to charge again after only half of its trips."
+          },
+          {
+            "id": "c",
+            "text": "Then ten buses need the only two chargers at the same time."
+          },
+          {
+            "id": "d",
+            "text": "So buses wait in line to charge."
+          },
+          {
+            "id": "e",
+            "text": "That is why they start their next trip late."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Begin with the cause that needs no other one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each step gives the reason for the next. It takes no side, and does not say what should be done.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-details",
+      "type": "check",
+      "title": "Only what matters",
+      "item": {
+        "id": "detail-that-matters",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.argue-in-public"],
+        "prompt": "Which detail would make the explanation about the buses **stronger**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The buses are green, and the driver on line 4 has worked there for 20 years.",
+            "feedback": "It does not explain why they are late."
+          },
+          {
+            "id": "b",
+            "text": "At 20 °F, the batteries last for 70 miles, and at 70 °F, for 140 miles."
+          },
+          {
+            "id": "c",
+            "text": "The town should have bought other buses.",
+            "feedback": "This is an argument, and no explanation."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one supports a step of the chain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It shows how large the effect is. We do not know yet whether older batteries are worse. An honest explanation says so.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "In your own words",
+      "problem": "Write a complete argument for a change that you want, in five moves. Then write an explanation of the problem behind it, in at least four steps that take no side.\n\nThink first. Then open the answer and compare.",
+      "work": ["Do your two sources depend on each other?", "Which detail can you leave out?"],
+      "answer": "One answer: “*Argument:* Put two water fountains in the gym by October. Our count: 85 bottles in the trash each day. The nurse’s list: 6 students felt dizzy in September. With water nearby, people drink more and throw away less. Some say that the pipes are too old. The janitor has found a pipe that is new. We counted for only three days. *Explanation:* The gym has no water. The next fountain is two floors up. Breaks last five minutes. So students bring bottles or drink nothing. We do not know how many drink nothing.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now take your seat in the council of Alder Falls. The room is full."
+    }
+  ]
+}

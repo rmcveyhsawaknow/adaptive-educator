@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "hear-and-find-check",
-  "minutes": 17,
+  "minutes": 18,
   "title": "Hear it and find it",
-  "summary": "Twenty-four questions. In one of them, you spell two words on a train.",
+  "summary": "Twenty-five questions. In one of them, you spell two words on a train.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -640,41 +640,76 @@
       "id": "b-letter-says",
       "type": "match",
       "skills": ["ela.foundations.letter-sounds"],
-      "prompt": "Say the sound of each letter. Then find the thing that starts with this sound.",
+      "prompt": "Say the sound of each letter. Then find the picture of a thing that starts with this sound.",
+      "image": {
+        "src": "media/b-say-five.svg",
+        "alt": "Five pictures with numbers. 1: a ball. 2: a leaf. 3: a jar. 4: a cat. 5: a tree."
+      },
       "pairs": [
         {
           "id": "p1",
           "left": "c",
-          "right": "It says meow."
+          "right": "Picture 4"
         },
         {
           "id": "p2",
           "left": "j",
-          "right": "It is sweet, and you put it on bread."
+          "right": "Picture 3"
         },
         {
           "id": "p3",
           "left": "l",
-          "right": "It is green, and it grows on a tree."
+          "right": "Picture 2"
         },
         {
           "id": "p4",
           "left": "t",
-          "right": "It is the number after nine."
+          "right": "Picture 5"
         },
         {
           "id": "p5",
           "left": "b",
-          "right": "It is round, and you can kick it."
+          "right": "Picture 1"
         }
       ],
       "hints": [
         {
-          "text": "What do you call the thing? Say it slowly. What sound comes first?",
+          "text": "Say what you see in each picture. What sound comes first?",
           "cost": 0.25
         }
       ],
-      "explanation": "Cat, jam, leaf, ten, ball. You see the letter, and you say its sound. Then you think of the word and listen for its first sound.",
+      "explanation": "Cat, jar, leaf, tree, ball. You see the letter, and you say its sound. Then you listen for it at the start of each word.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-letter-x",
+      "type": "choice",
+      "skills": ["ela.foundations.letter-sounds"],
+      "prompt": "Say “ox” slowly. Which letter do you hear at the end?",
+      "options": [
+        {
+          "id": "a",
+          "text": "x"
+        },
+        {
+          "id": "b",
+          "text": "s",
+          "feedback": "You hear a bit of it. But what comes before?"
+        },
+        {
+          "id": "c",
+          "text": "k",
+          "feedback": "You hear a bit of it. But one more sound comes."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "You hear two sounds, said fast.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You hear k and s, very fast. That is the letter x.",
       "difficulty": -3.8
     },
     {
@@ -846,9 +881,7 @@
                 "value": "mug"
               },
               "hint": "It rhymes with the first word.",
-              "feedback": "M, u, g: mug.",
-              "until": ["letter-g", "letter-a", "letter-u", "letter-h", "letter-m", "letter-p"],
-              "stays": true
+              "feedback": "M, u, g: mug."
             }
           ]
         }
