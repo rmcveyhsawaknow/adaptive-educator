@@ -1,0 +1,256 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "start-from-the-reader",
+  "title": "Start from the reader",
+  "summary": "Find out what your reader knows, and choose the facts that take them further.",
+  "skills": ["ela.writing.build-an-explanation"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Tick, tock. Why?",
+      "body": "A wind-up clock has no battery and no plug. Still it goes for days. Ask somebody why, and you may hear: “There is a spring inside.” True, but a spring that is let go snaps open at once. Why does this one take days? Whoever can explain that has understood the clock. And whoever can write it so that a stranger understands it has a skill that is needed everywhere: in science, in a workshop, in history."
+    },
+    {
+      "id": "look",
+      "type": "scene",
+      "title": "Look inside first",
+      "cue": "show",
+      "target": "wind-up-clock",
+      "model": "wind-up-clock",
+      "view": "cutaway",
+      "body": "The spring is rolled up in a box with teeth. It turns the wheels. At the other end, an arm rocks with the pendulum and lets one tooth after the other go by. Look around. Which parts would a stranger have to know, and which could you leave out?",
+      "step": "tick",
+      "sources": ["ahs-basics"]
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Three questions before the first word",
+      "body": "**Who reads it?** What do they know already? They have seen a clock, but never the inside. **What do they want to know?** Why it takes days. **What do they believe that is wrong?** Perhaps that the pendulum drives the clock. It does not: the spring drives it, and the pendulum keeps the beat.\n\nEvery fact has to help with one of these. The others stay out, even when they are interesting.",
+      "sources": ["ahs-basics"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Facts that carry",
+      "body": "To *develop* a topic means to give more than names. You have: **facts and numbers**, **definitions** (an *anchor* is an arm that …), **details that one can see**, **words of somebody who was there**, and **examples**. For each important point, take at least two kinds. “The dam held much water” is thin. “It held 20 million tons of water, 450 feet above the town” carries.",
+      "sources": ["nps-dam"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What stays, what goes",
+      "problem": "For a visitor of a museum, you explain why a clock takes days to run down. You have six facts. Which ones do you take?",
+      "work": [
+        "“The spring turns the wheels.” Yes, it is the beginning of everything.",
+        "“The case is made of oak.” No, this does not help.",
+        "“An arm stops a wheel and lets one tooth go at a time.” Yes, this is the heart of it.",
+        "“The pendulum gives the beat.” Yes. And it clears up what many get wrong.",
+        "“It was bought in 1902.” No. “The first clocks had no minute hand.” Interesting, but not now."
+      ],
+      "answer": "Three of six. The visitor will understand, and has time left for the next clock.",
+      "sources": ["ahs-basics"]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "What helps this reader?",
+      "item": {
+        "id": "choose-facts",
+        "type": "multi",
+        "skills": ["ela.writing.build-an-explanation"],
+        "prompt": "Your reader is new at the school kitchen, and has to know **how the dishwasher cleans**. Which **two** facts do you take?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pumps press hot water through small holes in two turning arms."
+          },
+          {
+            "id": "b",
+            "text": "The machine came in March, in a blue truck.",
+            "feedback": "Does this explain how it cleans?"
+          },
+          {
+            "id": "c",
+            "text": "The powder loosens the fat, and the water carries it away."
+          },
+          {
+            "id": "d",
+            "text": "There are 412 students at the school.",
+            "feedback": "This helps with planning, but not with how it cleans."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Ask of each fact: does it tell **how** the plates get clean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One fact is about the water, and the other about the powder. Together they explain it.",
+        "difficulty": 2.5
+      },
+      "others": [
+        {
+          "id": "choose-easy",
+          "type": "choice",
+          "skills": ["ela.writing.build-an-explanation"],
+          "prompt": "You explain to a six-year-old why it rains. Where do you begin?",
+          "options": [
+            {
+              "id": "a",
+              "text": "with a wet window in the bathroom after a hot shower"
+            },
+            {
+              "id": "b",
+              "text": "with the word *condensation*, and what it means in physics",
+              "feedback": "The child has never heard it."
+            },
+            {
+              "id": "c",
+              "text": "with the rain in Brazil",
+              "feedback": "The child does not know Brazil."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What has the child seen?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Begin with what the reader knows. The word can come later.",
+          "difficulty": 1.7
+        },
+        {
+          "id": "choose-hard",
+          "type": "choice",
+          "skills": ["ela.writing.build-an-explanation"],
+          "prompt": "Most visitors think that the pendulum drives the clock. Where do you put this right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nowhere, so that nobody feels stupid",
+              "feedback": "Then they go home with the mistake."
+            },
+            {
+              "id": "b",
+              "text": "in a note at the very end, so that those who want to know it can find it, and the others are not disturbed",
+              "feedback": "They would read the whole text in the wrong light."
+            },
+            {
+              "id": "c",
+              "text": "early, just after the spring: “It is the spring that drives it. The pendulum only keeps the beat.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "When does the wrong idea get in the way?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A wrong idea bends everything that is read after it. So clear it away early, and kindly.",
+          "difficulty": 3.0,
+          "sources": ["ahs-basics"]
+        }
+      ]
+    },
+    {
+      "id": "try-kinds",
+      "type": "check",
+      "title": "Which kind of fact?",
+      "item": {
+        "id": "kinds-match",
+        "type": "match",
+        "skills": ["ela.writing.build-an-explanation"],
+        "prompt": "Match each sentence with its kind.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "The lake held 20 million tons of water.",
+            "right": "number"
+          },
+          {
+            "id": "b",
+            "left": "A spillway is a gap that lets high water run off.",
+            "right": "definition"
+          },
+          {
+            "id": "c",
+            "left": "“The roar was like a train,” she said.",
+            "right": "words of a witness"
+          },
+          {
+            "id": "d",
+            "left": "In 1862, for instance, it had already broken.",
+            "right": "example"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one explains a word? Which one was said by somebody?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Good explanations mix them. (The words of the witness are made up.)",
+        "difficulty": 2.4,
+        "sources": ["nps-dam"]
+      }
+    },
+    {
+      "id": "try-thin",
+      "type": "check",
+      "title": "Make it carry",
+      "item": {
+        "id": "thin-fact",
+        "type": "choice",
+        "skills": ["ela.writing.build-an-explanation"],
+        "prompt": "“The flood came quickly.” Which version lets the reader **understand** how quickly?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The flood came very, very quickly, much more quickly than anybody in the town would ever have thought.",
+            "feedback": "Many words. But how quickly?"
+          },
+          {
+            "id": "b",
+            "text": "The dam broke at about 3:10, and the water reached Johnstown, 14 miles down the valley, at 4:07."
+          },
+          {
+            "id": "c",
+            "text": "The flood came quickly, as floods do.",
+            "feedback": "Do all floods come in the same way?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one has something that can be checked?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two times and a distance. Now the reader can work out how little time there was.",
+        "difficulty": 2.7,
+        "sources": ["nps-dam"]
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Choose something that you can do and others can’t: a knot, a dish, a play in a sport. Name your reader. Then write down three facts that this reader needs, and one that you like but will leave out.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does your reader know already?", "What do most people get wrong?"],
+      "answer": "One example: “Reader: my grandmother. Topic: how a group chat works. She needs: everyone sees every message; you can turn off the sound; nobody can see what you type until you send it. I leave out how the phone finds the network.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You have your facts. But in which order?"
+    }
+  ]
+}

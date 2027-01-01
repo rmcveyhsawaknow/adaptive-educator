@@ -1,0 +1,397 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "around-the-circle",
+  "title": "Around the circle",
+  "summary": "Use mirrors on the unit circle to find values for other angles, and explain the symmetry.",
+  "skills": ["math.functions.angle-sums"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-exact",
+        "type": "choice",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "What is $\\sin\\frac{\\pi}{6}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{1}{2}$"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{\\sqrt{3}}{2}$",
+            "feedback": "That is its cosine."
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{\\sqrt{2}}{2}$",
+            "feedback": "That belongs to $\\frac{\\pi}{4}$."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "$\\frac{\\pi}{6}$ is 30°.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Opposite 30° lies the side 1, and the longest side is 2.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One point, four places",
+      "body": "You know the sine and cosine of $\\frac{\\pi}{6}$. What about $\\frac{5\\pi}{6}$, $\\frac{7\\pi}{6}$ and $\\frac{11\\pi}{6}$? You don’t have to start again. A mirror is enough."
+    },
+    {
+      "id": "mirrors",
+      "type": "image",
+      "title": "Three mirror points",
+      "image": {
+        "src": "media/four-points.svg",
+        "alt": "A circle with four points: x at the top right, π − x at the top left, π + x at the bottom left, and 2π − x at the bottom right."
+      },
+      "body": "The point of the angle x is at (cos x, sin x).\n\n- **π − x** lies on the left, equally high. So sin(π − x) = sin x, and cos(π − x) = −cos x.\n- **π + x** lies exactly opposite. Both change their sign: sin(π + x) = −sin x, and cos(π + x) = −cos x.\n- **2π − x** lies below x. So cos(2π − x) = cos x, and sin(2π − x) = −sin x.\n\nThe tangent is sine over cosine. So tan(π + x) = tan x: two minus signs cancel. For the other two, the tangent changes its sign.",
+      "sources": ["im-a2-6-3"]
+    },
+    {
+      "id": "five-sixths",
+      "type": "example",
+      "title": "Three values",
+      "problem": "Find $\\sin\\frac{5\\pi}{6}$, $\\cos\\frac{5\\pi}{6}$ and $\\tan\\frac{5\\pi}{6}$.",
+      "work": [
+        "$\\frac{5\\pi}{6} = \\pi - \\frac{\\pi}{6}$. So it is the left mirror point of $\\frac{\\pi}{6}$.",
+        "Equally high: the sine is $\\frac{1}{2}$.",
+        "On the other side: the cosine is $-\\frac{\\sqrt{3}}{2}$.",
+        "The tangent is $\\frac{1}{2} \\div \\left(-\\frac{\\sqrt{3}}{2}\\right) = -\\frac{1}{\\sqrt{3}}$."
+      ],
+      "answer": "$\\frac{1}{2}$, $-\\frac{\\sqrt{3}}{2}$ and $-\\frac{1}{\\sqrt{3}}$.",
+      "sources": ["im-a2-6-3"]
+    },
+    {
+      "id": "even",
+      "type": "text",
+      "title": "Even, odd and around again",
+      "body": "Go **backward** by x: the angle −x has the same point as 2π − x. So for each angle:\n\n- cos(−x) = cos x. The cosine is **even**: x and −x lie equally far to the right.\n- sin(−x) = −sin x. The sine is **odd**: one lies as far above as the other one below. The tangent is odd, too.\n\nAnd 2π more is one full turn, back to the same point. So sin(x + 2π) = sin x and cos(x + 2π) = cos x. They are **periodic** with the period 2π. The tangent repeats already after π."
+    },
+    {
+      "id": "try-quarter",
+      "type": "check",
+      "title": "Find the mirror",
+      "item": {
+        "id": "mirror-value",
+        "type": "choice",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "What is $\\sin\\frac{5\\pi}{4}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{\\sqrt{2}}{2}$",
+            "feedback": "Past π, the point lies below the axis."
+          },
+          {
+            "id": "b",
+            "text": "$-\\frac{1}{2}$",
+            "feedback": "Which special angle is hidden in $\\frac{5\\pi}{4}$? It is $\\pi + \\frac{\\pi}{4}$."
+          },
+          {
+            "id": "c",
+            "text": "$-\\frac{\\sqrt{2}}{2}$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "$\\frac{5\\pi}{4} = \\pi + \\frac{\\pi}{4}$",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Exactly opposite $\\frac{\\pi}{4}$. So the sine changes its sign.",
+        "difficulty": 2.55
+      },
+      "others": [
+        {
+          "id": "mirror-easy",
+          "type": "numeric",
+          "skills": ["math.functions.angle-sums"],
+          "prompt": "What is $\\cos\\left(-\\frac{\\pi}{3}\\right)$? Type a decimal.",
+          "answer": 0.5,
+          "mistakes": [
+            {
+              "answer": -0.5,
+              "feedback": "The cosine is even. Is the point on the right or on the left?"
+            }
+          ],
+          "hints": [
+            {
+              "text": "−x and x lie equally far to the right.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "cos(−x) = cos x, so it is cos 60° = 0.5.",
+          "difficulty": 2.1
+        },
+        {
+          "id": "mirror-hard",
+          "type": "choice",
+          "skills": ["math.functions.angle-sums"],
+          "prompt": "What is $\\tan\\frac{5\\pi}{3}$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$-\\sqrt{3}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sqrt{3}$",
+              "feedback": "The point is on the right, but below the axis. So the tangent is negative."
+            },
+            {
+              "id": "c",
+              "text": "$-\\frac{1}{\\sqrt{3}}$",
+              "feedback": "$\\frac{5\\pi}{3} = 2\\pi - \\frac{\\pi}{3}$, and not $2\\pi - \\frac{\\pi}{6}$."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "$\\frac{5\\pi}{3} = 2\\pi - \\frac{\\pi}{3}$",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The tangent changes its sign: $-\\tan\\frac{\\pi}{3} = -\\sqrt{3}$.",
+          "difficulty": 3.1
+        }
+      ]
+    },
+    {
+      "id": "try-letters",
+      "type": "check",
+      "title": "With any angle",
+      "item": {
+        "id": "mirror-letter",
+        "type": "numeric",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "For some angle x, cos x = 0.3. What is cos(π − x)?",
+        "answer": -0.3,
+        "mistakes": [
+          {
+            "answer": 0.3,
+            "feedback": "π − x lies on the other side of the vertical axis."
+          },
+          {
+            "answer": 0.7,
+            "feedback": "You subtracted from 1. Mirror the point instead."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where does the point go when you mirror it to the left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "cos(π − x) = −cos x = −0.3.",
+        "difficulty": 2.55
+      }
+    },
+    {
+      "id": "try-tangent",
+      "type": "check",
+      "title": "The tangent in the mirror",
+      "item": {
+        "id": "mirror-tan",
+        "type": "numeric",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "For some angle x, tan x = 0.75. What is tan(π − x)?",
+        "answer": -0.75,
+        "mistakes": [
+          {
+            "answer": 0.75,
+            "feedback": "Only one of sine and cosine changes its sign here. What does this do to the fraction?"
+          },
+          {
+            "answer": 0.25,
+            "feedback": "You subtracted from 1. Mirror the point instead."
+          }
+        ],
+        "hints": [
+          {
+            "text": "sin(π − x) = sin x, and cos(π − x) = −cos x. Divide.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "sin x ÷ (−cos x) = −tan x = −0.75.",
+        "difficulty": 2.55
+      }
+    },
+    {
+      "id": "try-opposite",
+      "type": "check",
+      "title": "Half a turn on",
+      "item": {
+        "id": "mirror-tan-opposite",
+        "type": "choice",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "What is $\\tan\\frac{4\\pi}{3}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$-\\sqrt{3}$",
+            "feedback": "Sine and cosine both change their sign here. Divide them."
+          },
+          {
+            "id": "b",
+            "text": "$\\sqrt{3}$"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{\\sqrt{3}}{2}$",
+            "feedback": "That is a sine. The tangent is sine over cosine."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "$\\frac{4\\pi}{3} = \\pi + \\frac{\\pi}{3}$",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both signs change, so the tangent is the same as for π/3: √3.",
+        "difficulty": 2.55
+      }
+    },
+    {
+      "id": "try-mix",
+      "type": "check",
+      "title": "Three in one",
+      "item": {
+        "id": "mirror-match",
+        "type": "match",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "x lies between 0 and $\\frac{\\pi}{2}$, and sin x = 0.6. Then cos x = 0.8. Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "sin(π − x)",
+            "right": "0.6"
+          },
+          {
+            "id": "b",
+            "left": "sin(π + x)",
+            "right": "−0.6"
+          },
+          {
+            "id": "c",
+            "left": "cos(2π − x)",
+            "right": "0.8"
+          },
+          {
+            "id": "d",
+            "left": "cos(π + x)",
+            "right": "−0.8"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Draw the four points, and look at left and right, above and below.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "π − x is equally high. π + x is exactly opposite. 2π − x is equally far to the right.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-odd",
+      "type": "check",
+      "title": "Explain it with the circle",
+      "item": {
+        "id": "why-odd",
+        "type": "choice",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "Why is sin(−x) = −sin x for every angle x?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The points for x and −x are mirror points at the horizontal axis."
+          },
+          {
+            "id": "b",
+            "text": "The sine is a wave, and each wave goes down again after it has gone up.",
+            "feedback": "The cosine is a wave as well, but it is even."
+          },
+          {
+            "id": "c",
+            "text": "A minus can always be taken out of a function.",
+            "feedback": "For the cosine, you can’t: cos(−x) = cos x."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where is the point when you turn the other way?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "x turns up, and −x turns down by the same amount. So one point is as far above the axis as the other one below.",
+        "difficulty": 2.55
+      }
+    },
+    {
+      "id": "try-period",
+      "type": "check",
+      "title": "Around again",
+      "item": {
+        "id": "why-periodic",
+        "type": "choice",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "sin 0.4 ≈ 0.389. Which one has the same value, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "sin(0.4 + π), because π is a half turn of the circle",
+            "feedback": "Half a turn leads to the opposite point, so the sign changes."
+          },
+          {
+            "id": "b",
+            "text": "sin(0.4 + 6π), because 6π are three full turns"
+          },
+          {
+            "id": "c",
+            "text": "sin(0.4 + 3), because the period is 3",
+            "feedback": "The period is 2π, about 6.28."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "When are you back at the same point?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each full turn is 2π. After three of them, you are at the same point.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "The sine and cosine repeat only after 2π. But the tangent repeats already after π.\n\nWhy?",
+      "work": ["What happens to sine and cosine after half a turn?"],
+      "answer": "After half a turn, both change their sign. In sine over cosine, the two minus signs cancel. So the tangent is the same again."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Add two angles”. What is cos 15°? It is no mirror point of anything you know."
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "fraud-check",
-  "minutes": 30,
-  "title": "Show what you know: fraud and rights",
-  "summary": "Thirteen questions and one task about fraud, identity theft and help for consumers.",
+  "minutes": 24,
+  "title": "Show what you know: fraud and stolen names",
+  "summary": "Eleven questions and one task about fraud, false messages and identity theft.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -249,12 +249,12 @@
         },
         {
           "id": "b",
-          "left": "A school club asks for your Social Security number.",
-          "right": "ask why, and offer another ID"
+          "left": "A dentist’s form has a line for your Social Security number.",
+          "right": "ask why, and leave it empty for now"
         },
         {
           "id": "c",
-          "left": "A caller asks for your PIN.",
+          "left": "A “friend” in a game wants your password, to send you coins.",
           "right": "refuse, whoever it is"
         }
       ],
@@ -264,7 +264,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "A lender checks your credit with the number. A club does not need it. A PIN is for you alone.",
+      "explanation": "A lender checks your credit with the number. A dentist can often do without. A password is for you alone.",
       "difficulty": 2.0,
       "sources": ["stolen"]
     },
@@ -334,101 +334,31 @@
       "sources": ["stolen", "scammed"]
     },
     {
-      "id": "u-help",
+      "id": "u-which",
       "type": "match",
       "skills": ["social-studies.economics.fraud-and-rights"],
-      "prompt": "Match each problem with the office.",
+      "prompt": "Consumer fraud or identity theft? Match.",
       "pairs": [
         {
           "id": "a",
-          "left": "a toy that breaks into sharp parts",
-          "right": "Consumer Product Safety Commission"
+          "left": "Al pays for a phone that never comes.",
+          "right": "consumer fraud"
         },
         {
           "id": "b",
-          "left": "a lender that breaks its own contract",
-          "right": "Consumer Financial Protection Bureau"
-        },
-        {
-          "id": "c",
-          "left": "an insurance company that does not pay",
-          "right": "state insurance department"
+          "left": "Someone opens a card in Bea’s name.",
+          "right": "identity theft"
         }
       ],
       "hints": [
         {
-          "text": "What is it about?",
+          "text": "Did the person pay, or was their name used?",
           "cost": 0.25
         }
       ],
-      "explanation": "Goods, loans and insurance each have an office that watches them.",
-      "difficulty": 1.55,
-      "sources": ["recall", "cfpb", "handbook"]
-    },
-    {
-      "id": "u-redlining",
-      "type": "choice",
-      "skills": ["social-studies.economics.fraud-and-rights"],
-      "prompt": "Which is an example of redlining?",
-      "options": [
-        {
-          "id": "a",
-          "text": "A bank refuses a loan because the person has no income.",
-          "feedback": "This is about ability to pay."
-        },
-        {
-          "id": "b",
-          "text": "A bank asks more interest from people with many late payments.",
-          "feedback": "This is about their record."
-        },
-        {
-          "id": "c",
-          "text": "A bank refuses all loans in one Latino neighborhood."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Is it about the person, or about where people of one group live?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The people are judged by their neighborhood, and not by their own record. This is illegal.",
-      "difficulty": 2.45,
-      "sources": ["redlining"]
-    },
-    {
-      "id": "u-ladder",
-      "type": "order",
-      "skills": ["social-studies.economics.fraud-and-rights"],
-      "prompt": "A shop will not repair a new phone. Put the steps in order, from the easiest to the hardest.",
-      "entries": [
-        {
-          "id": "a",
-          "text": "Talk to the shop with your receipt."
-        },
-        {
-          "id": "b",
-          "text": "Write a formal complaint with a date."
-        },
-        {
-          "id": "c",
-          "text": "Ask your state’s consumer office for help."
-        },
-        {
-          "id": "d",
-          "text": "File a case in small claims court."
-        }
-      ],
-      "hints": [
-        {
-          "text": "What costs least time and money?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Most disputes end at the first or second step. The court is the last one.",
+      "explanation": "In the first case, you are tricked into paying. In the second, it happens behind your back, so you have to look for it.",
       "difficulty": 2.0,
-      "sources": ["handbook", "small-claims"]
+      "sources": ["stolen"]
     },
     {
       "id": "u-task",

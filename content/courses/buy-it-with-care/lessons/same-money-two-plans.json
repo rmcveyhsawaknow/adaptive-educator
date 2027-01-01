@@ -5,7 +5,7 @@
   "summary": "Make a budget from your goals, and see why two people with the same money choose in different ways.",
   "skills": ["social-studies.economics.spend-with-care"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -28,6 +28,78 @@
         "alt": "Table of two budgets for 120 dollars. Ada: saving 60, bus 20, snacks 10, fun 20, gifts 10. Ben: saving 15, bus 20, snacks 45, fun 35, gifts 5."
       },
       "body": "Both plans use all \\$120. Ada and Ben want different things. Ben likes to eat out with friends. Is one of them wrong? No. But only Ada will get a laptop in June."
+    },
+    {
+      "id": "try-lines",
+      "type": "check",
+      "title": "Which plan works?",
+      "item": {
+        "id": "plan-lines",
+        "type": "choice",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "Sia gets \\$100 a month. The bus costs \\$25. She wants \\$120 in 4 months for a camera. Which plan adds up and reaches the goal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "saving 20, bus 25, snacks 30, fun 25",
+            "feedback": "It adds up, but 4 × 20 is only 80."
+          },
+          {
+            "id": "b",
+            "text": "saving 30, bus 25, snacks 30, fun 25",
+            "feedback": "This makes \\$110."
+          },
+          {
+            "id": "c",
+            "text": "saving 30, bus 25, snacks 25, fun 20"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Do two checks: the sum of all lines, and 4 times the saving.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 + 25 + 25 + 20 = 100, and 4 × 30 = 120. A plan has to pass both checks.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-goals",
+      "type": "check",
+      "title": "A goal for each",
+      "item": {
+        "id": "two-goals",
+        "type": "match",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "A budget can have goals for saving *and* for spending. Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“\\$15 into savings each week”",
+            "right": "a goal for saving"
+          },
+          {
+            "id": "b",
+            "left": "“at most \\$10 a week for snacks”",
+            "right": "a goal for spending"
+          },
+          {
+            "id": "c",
+            "left": "“I should be better with money”",
+            "right": "no goal: no number"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is there a number? Does it say put away, or spend?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A limit for spending is a goal, too. Both need a number, so that you can check them.",
+        "difficulty": 0.95
+      }
     },
     {
       "id": "worked",

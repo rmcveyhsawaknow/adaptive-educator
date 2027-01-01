@@ -5,7 +5,7 @@
   "summary": "Name the ways into debt, the warning signs, and what too much debt does.",
   "skills": ["social-studies.economics.cost-of-credit"],
   "modalities": ["read", "interact"],
-  "minutes": 12,
+  "minutes": 13,
   "steps": [
     {
       "id": "hook",
@@ -39,6 +39,42 @@
       "sources": ["debt"]
     },
     {
+      "id": "try-family",
+      "type": "check",
+      "title": "What it does to a home",
+      "item": {
+        "id": "debt-family",
+        "type": "choice",
+        "skills": ["social-studies.economics.cost-of-credit"],
+        "prompt": "The Bell family earns \\$3,200 a month, and \\$1,600 goes to loans. What will most likely happen first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The bank gives back a part of the money.",
+            "feedback": "It has no reason to."
+          },
+          {
+            "id": "b",
+            "text": "They cut food, and one surprise makes them late."
+          },
+          {
+            "id": "c",
+            "text": "Their record gets better, since they now have so many loans.",
+            "feedback": "Only payments on time help it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How much is left for rent, food and power?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half of the pay is gone before they buy food. Then come late fees, a worse record, and worry at home.",
+        "difficulty": 1.35
+      }
+    },
+    {
       "id": "worked",
       "type": "example",
       "title": "What could Mrs. Reed do?",
@@ -58,7 +94,7 @@
         "id": "debt-part",
         "type": "numeric",
         "skills": ["social-studies.economics.cost-of-credit"],
-        "prompt": "Take-home pay is \\$2,000 a month. Debt payments are \\$180, \\$90 and \\$50. What part of the pay is this, in percent?",
+        "prompt": "Pay before taxes is \\$2,000 a month. Debt payments are \\$180, \\$90 and \\$50. What part of the pay is this, in percent?",
         "answer": 16,
         "mistakes": [
           {

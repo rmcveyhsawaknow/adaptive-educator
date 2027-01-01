@@ -1,0 +1,268 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "point-and-proof",
+  "title": "Point and proof",
+  "summary": "Say something about a character, and prove it with the story.",
+  "skills": ["ela.writing.prove-it-from-a-text"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-build",
+        "type": "choice",
+        "skills": ["ela.writing.fit-the-reader"],
+        "prompt": "You want to ask for something in a letter. What comes **after** your wish?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the title of a story",
+            "feedback": "Does this help the reader to say yes?"
+          },
+          {
+            "id": "b",
+            "text": "a reason"
+          },
+          {
+            "id": "c",
+            "text": "your shoe size",
+            "feedback": "Does this help the reader to say yes?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of Rosa’s letter.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The reader wants to know why.",
+        "difficulty": -1.0
+      }
+    },
+    {
+      "id": "story",
+      "type": "text",
+      "title": "A story from the boat",
+      "body": "**The knot.** Every morning, Juno tied up the boat. Every morning, Aunt Bea tied it again. “Nobody ties it like I do,” she said. One night, the wind rose. Juno heard the boat knock against the pier. Aunt Bea was asleep, and Juno did not wake her. She ran down in her socks and tied the rope with both hands. In the morning, Aunt Bea looked at the knot for a long time. Then she went in to make tea. She left the knot as it was.\n\nOne thing Juno should have done: wake her aunt. At night, in a storm, nobody goes to the water alone."
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“I just know it”",
+      "body": "“Juno is brave,” writes Kofi. “How do you know?” asks Mei. “I just know it.” That is not enough for a reader. What could Kofi show her?"
+    },
+    {
+      "id": "three-parts",
+      "type": "image",
+      "title": "Point, proof, because",
+      "image": {
+        "src": "media/point-proof.svg",
+        "alt": "Three boxes in a row. Point: what I say. Proof: words of the story. Because: how the proof shows it."
+      },
+      "body": "When you write about a story, you need three parts:\n\n1. **Point:** what you say about the character, the place or what happens\n\n2. **Proof:** words from the story, in quotation marks, or a detail in your own words\n\n3. **Because:** how the proof shows your point. Without it, the reader has to guess.",
+      "sources": ["ccss-w4"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Write about Aunt Bea: how does she change?",
+      "work": [
+        "Point: At first she trusts nobody with the rope. In the end she trusts Juno.",
+        "Proof for the start: “Nobody ties it like I do.”",
+        "Proof for the end: “She left the knot as it was.”",
+        "Because: Before, she tied it again every morning. This time she does not."
+      ],
+      "answer": "“In the end, Aunt Bea trusts Juno. ‘She left the knot as it was,’ the story says. Before, she always tied it again. So this shows that she is happy with Juno’s knot.”"
+    },
+    {
+      "id": "try-proof",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "proof-juno",
+        "type": "choice",
+        "skills": ["ela.writing.prove-it-from-a-text"],
+        "prompt": "Point: “Juno does things by herself.” Which proof fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Every morning, Aunt Bea tied it again.”",
+            "feedback": "This tells about Aunt Bea."
+          },
+          {
+            "id": "b",
+            "text": "“One night, the wind rose.”",
+            "feedback": "This tells about the weather."
+          },
+          {
+            "id": "c",
+            "text": "“Aunt Bea was asleep, and Juno did not wake her.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where does Juno decide something?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She could have asked for help. She went alone.",
+        "difficulty": -0.7
+      },
+      "others": [
+        {
+          "id": "proof-easy",
+          "type": "choice",
+          "skills": ["ela.writing.prove-it-from-a-text"],
+          "prompt": "Point: “Juno is in a hurry.” Which words of the story show this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“with both hands”",
+              "feedback": "This shows that she ties it well. Does it show a hurry?"
+            },
+            {
+              "id": "b",
+              "text": "“Then she went in to make tea”",
+              "feedback": "Who does this?"
+            },
+            {
+              "id": "c",
+              "text": "“She ran down in her socks”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for a word that tells how she moves.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She runs, and she does not even put on shoes.",
+          "difficulty": -1.3
+        },
+        {
+          "id": "proof-hard",
+          "type": "choice",
+          "skills": ["ela.writing.prove-it-from-a-text"],
+          "prompt": "Point: “Aunt Bea says nothing, but she is impressed.” Which proof fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Nobody ties it like I do.”",
+              "feedback": "Here she does say something, and only about herself."
+            },
+            {
+              "id": "b",
+              "text": "“Aunt Bea looked at the knot for a long time.”"
+            },
+            {
+              "id": "c",
+              "text": "“Aunt Bea was asleep.”",
+              "feedback": "Can she be impressed while she sleeps?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at the morning after the wind.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A long look without a word shows that she thinks about it.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "try-because",
+      "type": "check",
+      "title": "The last part",
+      "item": {
+        "id": "because-juno",
+        "type": "choice",
+        "skills": ["ela.writing.prove-it-from-a-text"],
+        "prompt": "Point: “Juno cares about the boat.” Proof: “She ran down in her socks.” Which sentence is a good **because**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She did not even stop to put on shoes, so the boat was more important to her."
+          },
+          {
+            "id": "b",
+            "text": "This shows that she has warm socks, and that it was a cold night.",
+            "feedback": "What have socks to do with the boat?"
+          },
+          {
+            "id": "c",
+            "text": "This shows it, because the writer put it into the story like this.",
+            "feedback": "How do these words show it?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which sentence ties the socks to the boat?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says how the detail leads to the point.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "In order",
+      "item": {
+        "id": "order-proof",
+        "type": "order",
+        "skills": ["ela.writing.prove-it-from-a-text"],
+        "prompt": "Put the parts of this paragraph in the order point, proof, because.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Juno is careful when it matters."
+          },
+          {
+            "id": "b",
+            "text": "She ties the rope “with both hands.”"
+          },
+          {
+            "id": "c",
+            "text": "One hand would be quicker, but she wants the knot to hold."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which sentence has quotation marks? It stands in the middle.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first sentence is the point. Then come words from the story. The last one tells how they show it.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why is “I liked it” not a point that you can prove?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "It tells about you, not about the story.",
+        "A reader can say, “I did not,” and you are both right."
+      ],
+      "answer": "A point says something about the story. Then the story can show if it holds."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "One story is not enough for Mei. Next, you write about two stories at once."
+    }
+  ]
+}

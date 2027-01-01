@@ -5,7 +5,7 @@
   "summary": "Argue for or against a plan with marginal benefits and marginal costs.",
   "skills": ["social-studies.economics.marginal-choices"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 18,
   "steps": [
     {
       "id": "recall",
@@ -271,6 +271,191 @@
           "difficulty": 2.8
         }
       ]
+    },
+    {
+      "id": "try-build-for",
+      "type": "check",
+      "title": "Build an argument for it",
+      "item": {
+        "id": "margin-argument",
+        "type": "order",
+        "skills": ["social-studies.economics.marginal-choices"],
+        "prompt": "A library is open until 6 p.m. Should it stay open until 7? (The numbers are made up.) Build an argument at the margin: first the question, then what the hour brings, then what it costs, and last what follows.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "The question is not “open or closed,” but one more hour."
+          },
+          {
+            "id": "b",
+            "text": "From 6 to 7, about 40 more people would come, most of them after work."
+          },
+          {
+            "id": "c",
+            "text": "If the hour is worth \\$5 to each, this makes \\$200."
+          },
+          {
+            "id": "d",
+            "text": "Against this stand \\$90 for one worker and the light."
+          },
+          {
+            "id": "e",
+            "text": "So the hour brings more than it costs, and the town should add it."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The next step, the benefit, the cost, the conclusion.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It argues about one hour only, and compares what *this* hour brings with what it costs.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-build-next",
+      "type": "check",
+      "title": "And the hour after that?",
+      "item": {
+        "id": "margin-next",
+        "type": "task",
+        "skills": ["social-studies.economics.marginal-choices"],
+        "prompt": "Build the argument about the next step.",
+        "explanation": "The hour from 6 to 7 was worth it, and the next one is not. The total of \\$260 for both hours would hide this.",
+        "difficulty": 2.7,
+        "points": 2,
+        "goal": "The library is now open until 7. Should it stay open until 8? From 7 to 8, about 12 people would come, and the hour is worth \\$5 to each. It costs \\$90 again. (The numbers are made up.) Put one card on each chart. Three cards are left over.",
+        "materials": [
+          {
+            "id": "margin-next-c1",
+            "name": "Chart “The next step”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "margin-next-c2",
+            "name": "Chart “What it brings”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "margin-next-c3",
+            "name": "Chart “What it costs”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "margin-next-c4",
+            "name": "Chart “So”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "margin-next-k2",
+            "name": "Card: \\$60",
+            "equipment": "card"
+          },
+          {
+            "id": "margin-next-k4",
+            "name": "Card: stay with 7, since this hour costs more than it brings",
+            "equipment": "card"
+          },
+          {
+            "id": "margin-next-x2",
+            "name": "Card: all hours of the day",
+            "equipment": "card"
+          },
+          {
+            "id": "margin-next-k1",
+            "name": "Card: one more hour, from 7 to 8",
+            "equipment": "card"
+          },
+          {
+            "id": "margin-next-k3",
+            "name": "Card: \\$90",
+            "equipment": "card"
+          },
+          {
+            "id": "margin-next-x1",
+            "name": "Card: \\$260",
+            "equipment": "card"
+          },
+          {
+            "id": "margin-next-x3",
+            "name": "Card: add the hour, since the library is good for the town",
+            "equipment": "card"
+          }
+        ],
+        "stages": [
+          {
+            "id": "margin-next-stage",
+            "title": "Put it together",
+            "ordered": false,
+            "steps": [
+              {
+                "id": "margin-next-p1",
+                "instruction": "Put the card that fits on the chart “The next step”.",
+                "action": "place",
+                "target": "margin-next-k1",
+                "to": "margin-next-c1",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "Ask only about what comes next."
+              },
+              {
+                "id": "margin-next-p2",
+                "instruction": "Put the card that fits on the chart “What it brings”.",
+                "action": "place",
+                "target": "margin-next-k2",
+                "to": "margin-next-c2",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "12 people × \\$5"
+              },
+              {
+                "id": "margin-next-p3",
+                "instruction": "Put the card that fits on the chart “What it costs”.",
+                "action": "place",
+                "target": "margin-next-k3",
+                "to": "margin-next-c3",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "One worker and the light for an hour."
+              },
+              {
+                "id": "margin-next-p4",
+                "instruction": "Put the card that fits on the chart “So”.",
+                "action": "place",
+                "target": "margin-next-k4",
+                "to": "margin-next-c4",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "Compare the two amounts of this hour."
+              }
+            ]
+          }
+        ],
+        "hazards": [],
+        "hints": [
+          {
+            "text": "Work out 12 × 5 first.",
+            "cost": 0.25
+          }
+        ]
+      }
     },
     {
       "id": "write",

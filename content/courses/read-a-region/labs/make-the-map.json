@@ -7,7 +7,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["geography.maps.explain-region"],
   "difficulty": 2.5,
-  "goal": "Your question: **which homes have a long way to fresh food?** A made-up team has walked through a small town and noted where things are. The river fills column D, and bridges cross it on every street. Do the three parts in order.\n\n1. **The map.** Put the pieces on it, in any order. Home 1: A1. Home 2: B3. Home 3: C3. Home 4: E2. Home 5: F4. The shop: B2. If a piece slides over another one, the two change places. So look closely at the map at the end.\n2. **The groups.** Count the blocks from each home to the shop. Set the bars, in any order: how many homes have 1 to 2 blocks, 3 to 4 blocks, or 5 and more?\n3. **The frame.** Put one card on each chart, in any order. You know one more thing: a rule of the town allows shops only west of the river.",
+  "goal": "Your question: **which homes have a long way to fresh food?** A made-up team has walked through a small town and noted where things are. The river fills column D, and bridges cross it on every street. Do the three parts in order.\n\n1. **The map.** Put the pieces on it, in any order. Home 1: A1. Home 2: B3. Home 3: C3. Home 4: E2. Home 5: F4. The shop: B2. If a piece slides over another one, the two change places. So look closely at the map at the end.\n2. **The groups.** Count the blocks from each home to the shop. Set the bars, in any order: how many homes have 1 to 2 blocks, 3 to 4 blocks, or 5 and more?\n3. **The frame.** Put one card on each chart, in any order. A *layer* is one kind of thing that a map shows, such as roads. One layer is not needed for your question. You know one more thing: a rule of the town allows shops only west of the river.",
   "materials": [
     {
       "id": "town",
@@ -65,13 +65,13 @@
     },
     {
       "id": "out-chart",
-      "name": "chart “Not on this map”",
+      "name": "chart “A layer that is not needed”",
       "equipment": "chart",
       "only": true
     },
     {
       "id": "shows-chart",
-      "name": "chart “What the map shows”",
+      "name": "chart “The answer of the map”",
       "equipment": "chart",
       "only": true
     },
@@ -118,7 +118,7 @@
     },
     {
       "id": "rain-card",
-      "name": "card “It rains more in the east”",
+      "name": "card “The river is very old”",
       "equipment": "card"
     }
   ],
@@ -333,7 +333,7 @@
               "feedback": "The shop is not at B2. Set its column and its row, and look again."
             }
           ],
-          "until": ["town"],
+          "until": ["home-1", "home-2", "home-3", "home-4", "home-5", "shop"],
           "stays": true,
           "hint": "The columns go from A to F, and row 1 is at the top. When a piece slides over another one, they change places.",
           "feedback": "Not every piece is at its place yet. Compare the map with the list."
@@ -408,7 +408,7 @@
         },
         {
           "id": "put-out",
-          "instruction": "Which layer is not needed? Put it on the chart “Not on this map”.",
+          "instruction": "Which layer is not needed? Put it on the chart “A layer that is not needed”.",
           "action": "place",
           "target": "trees-card",
           "to": "out-chart",
@@ -418,12 +418,12 @@
             "value": 1
           },
           "hint": "Does it help to answer the question?",
-          "feedback": "Without the homes, nobody could read the way to the shop.",
+          "feedback": "Which card names a layer that does not help with your question?",
           "find": true
         },
         {
           "id": "put-shows",
-          "instruction": "Put the sentence that fits your map on the chart “What the map shows”.",
+          "instruction": "Which sentence answers your question, by your map? Put it on the chart “The answer of the map”.",
           "action": "place",
           "target": "river-card",
           "to": "shows-chart",
@@ -448,7 +448,7 @@
             "value": 1
           },
           "hint": "Politics, money or culture? Read the task again.",
-          "feedback": "Nothing here tells about rain, and rain does not decide where a shop stands.",
+          "feedback": "Which card tells why no shop stands where the ways are long?",
           "find": true
         }
       ]

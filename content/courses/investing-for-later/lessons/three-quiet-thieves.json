@@ -5,7 +5,7 @@
   "summary": "Work out what inflation, costs and taxes leave of a return.",
   "skills": ["social-studies.economics.investment-return-and-risk"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 19,
   "steps": [
     {
       "id": "hook",
@@ -131,6 +131,84 @@
       "sources": ["smart"]
     },
     {
+      "id": "several",
+      "type": "example",
+      "title": "Five years of rising prices",
+      "problem": "You keep \\$1,000 in a drawer for 5 years. Prices rise by 3% a year. What do you need after 5 years to buy the same?",
+      "work": [
+        "Year 1: 1,000 × 1.03 = \\$1,030.",
+        "Year 2: 1,030 × 1.03 = \\$1,060.90. Prices rise on the new prices.",
+        "After year 5: 1,000 × 1.03 × 1.03 × 1.03 × 1.03 × 1.03 = about \\$1,159."
+      ],
+      "answer": "About \\$1,159. An investment has to grow by 3% a year only to stand still."
+    },
+    {
+      "id": "try-years",
+      "type": "check",
+      "title": "Two years",
+      "item": {
+        "id": "years-real",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investment-return-and-risk"],
+        "prompt": "Prices rise by 5% a year. How many dollars do you need in 2 years to buy what costs \\$2,000 today?",
+        "answer": 2205,
+        "mistakes": [
+          {
+            "answer": 2200,
+            "feedback": "In the second year, prices rise on the *new* price."
+          },
+          {
+            "answer": 2100,
+            "feedback": "This is after one year."
+          }
+        ],
+        "hints": [
+          {
+            "text": "2,000 × 1.05, and then once more × 1.05.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,000 × 1.05 = 2,100, and 2,100 × 1.05 = 2,205. Now look up what a one-year CD pays today, and what prices did last year. Is the real rate above zero?",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-cd-list",
+      "type": "check",
+      "title": "Read the bank’s list",
+      "item": {
+        "id": "cd-list",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investment-return-and-risk"],
+        "prompt": "A bank’s page says today: “Savings 0.4% APY. CD, 6 months: 3.5% APY. CD, 1 year: 3.9% APY. Car loan: 7.2% APR.” Prices rose by 2.7% last year. What is the real rate of the one-year CD, in percent?",
+        "answer": 1.2,
+        "mistakes": [
+          {
+            "answer": 3.9,
+            "feedback": "This is the nominal rate. Take inflation off."
+          },
+          {
+            "answer": 0.8,
+            "feedback": "This is the CD for 6 months."
+          },
+          {
+            "answer": 4.5,
+            "feedback": "This is the loan. You would pay this rate."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Find the right line first. Then take the inflation off.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3.9 − 2.7 = 1.2. You find such a list on the site of each bank, under “CD rates”. Look at one now.",
+        "difficulty": 1.8,
+        "unit": "percent"
+      }
+    },
+    {
       "id": "try-real",
       "type": "check",
       "title": "Real return",
@@ -216,7 +294,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, the lab: “What time and costs do”. You set the growth of three plans."
+      "body": "Next, the lab: “What time and costs do”. You watch money double, and see what costs take."
     }
   ]
 }

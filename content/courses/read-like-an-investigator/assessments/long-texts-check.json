@@ -1,0 +1,600 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "long-texts-check",
+  "minutes": 34,
+  "title": "Four long texts",
+  "summary": "A memory, a report, a page of history and a manual that you have not seen. Eighteen questions, and nobody stops to explain.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "ideas",
+      "title": "Central ideas",
+      "domains": ["ela.informational.central-ideas"],
+      "floor": 0.25
+    },
+    {
+      "id": "links",
+      "title": "Connections",
+      "domains": ["ela.informational.how-ideas-connect"],
+      "floor": 0.25
+    },
+    {
+      "id": "words",
+      "title": "Words",
+      "domains": ["ela.informational.words-in-sources"],
+      "floor": 0.25
+    },
+    {
+      "id": "evidence",
+      "title": "Evidence",
+      "domains": ["ela.informational.several-proofs"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "l-idea",
+      "type": "choice",
+      "skills": ["ela.informational.central-ideas"],
+      "prompt": "*From* What the River Kept *by Ada Marsh. The book and the town are made up.*\n\nI was nine when the ferry stopped, and for a long time I supposed that I had stopped it. That spring my father, who had run it for twenty-two years, had let me steer as far as the second buoy, and in my pride I had told the whole school that a bridge was a thing for people who were afraid of water. In June the bridge opened, with a band and a ribbon, and it charged nothing, whereas my father charged a nickel; and by the end of the summer, the only passengers that he had left were the Widow Crane, who did not trust iron, and her goat.\n\nHe never said a hard word against the bridge. He walked out on it once, on a Sunday, tested the rail with his hand as he would have tested a rope, and said that it was honest work; and then he sold the boat to a man downstream. What I remember is not that he was sad, though I suppose he was; what I remember is that on the last crossing he asked the Widow Crane for her nickel, as he always had, and that when she held out a dollar, he gave her the change to the last cent.\n\nWhat is the central idea of this memory?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bridges are better than ferries, since they cost nothing.",
+          "feedback": "Is the price what she remembers?"
+        },
+        {
+          "id": "b",
+          "text": "Her father lost his work and stayed fair and proud to the last day."
+        },
+        {
+          "id": "c",
+          "text": "A child should never steer a boat, since so much can go wrong on the water.",
+          "feedback": "Did anything go wrong on the way to the buoy?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does she say that she remembers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She leads the whole text to the last crossing: he takes the nickel and gives the right change, as always.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "l-stopped",
+      "type": "choice",
+      "skills": ["ela.informational.how-ideas-connect"],
+      "prompt": "*From* What the River Kept *by Ada Marsh. The book and the town are made up.*\n\nI was nine when the ferry stopped, and for a long time I supposed that I had stopped it. That spring my father, who had run it for twenty-two years, had let me steer as far as the second buoy, and in my pride I had told the whole school that a bridge was a thing for people who were afraid of water. In June the bridge opened, with a band and a ribbon, and it charged nothing, whereas my father charged a nickel; and by the end of the summer, the only passengers that he had left were the Widow Crane, who did not trust iron, and her goat.\n\nHe never said a hard word against the bridge. He walked out on it once, on a Sunday, tested the rail with his hand as he would have tested a rope, and said that it was honest work; and then he sold the boat to a man downstream. What I remember is not that he was sad, though I suppose he was; what I remember is that on the last crossing he asked the Widow Crane for her nickel, as he always had, and that when she held out a dollar, he gave her the change to the last cent.\n\nWhy did the ferry really stop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bridge was free, and the ferry cost a nickel."
+        },
+        {
+          "id": "b",
+          "text": "The girl had boasted about the bridge at her school.",
+          "feedback": "That is what she believed at nine. What does the summer show?"
+        },
+        {
+          "id": "c",
+          "text": "The father had grown too old to steer.",
+          "feedback": "Does he say anything about his age?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Compare what the two charged.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“It charged nothing, whereas my father charged a nickel.” The word *whereas* sets the two side by side.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "l-honest",
+      "type": "choice",
+      "skills": ["ela.informational.words-in-sources"],
+      "prompt": "*From* What the River Kept *by Ada Marsh. The book and the town are made up.*\n\nI was nine when the ferry stopped, and for a long time I supposed that I had stopped it. That spring my father, who had run it for twenty-two years, had let me steer as far as the second buoy, and in my pride I had told the whole school that a bridge was a thing for people who were afraid of water. In June the bridge opened, with a band and a ribbon, and it charged nothing, whereas my father charged a nickel; and by the end of the summer, the only passengers that he had left were the Widow Crane, who did not trust iron, and her goat.\n\nHe never said a hard word against the bridge. He walked out on it once, on a Sunday, tested the rail with his hand as he would have tested a rope, and said that it was honest work; and then he sold the boat to a man downstream. What I remember is not that he was sad, though I suppose he was; what I remember is that on the last crossing he asked the Widow Crane for her nickel, as he always had, and that when she held out a dollar, he gave her the change to the last cent.\n\nThe father calls the bridge “**honest work**.” What does he mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bridge does not cost anything.",
+          "feedback": "Does he speak about the price, or does he test the rail?"
+        },
+        {
+          "id": "b",
+          "text": "The builders have told him the truth about the end of the ferry.",
+          "feedback": "Did he talk with the builders?"
+        },
+        {
+          "id": "c",
+          "text": "It has been built well, by people who did their job properly."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did he do just before he said it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He tested the rail as he tests a rope, and it held. It is praise from one who knows good work.",
+      "difficulty": 1.0
+    },
+    {
+      "id": "l-two",
+      "type": "choice",
+      "skills": ["ela.informational.several-proofs"],
+      "prompt": "*From* What the River Kept *by Ada Marsh. The book and the town are made up.*\n\nI was nine when the ferry stopped, and for a long time I supposed that I had stopped it. That spring my father, who had run it for twenty-two years, had let me steer as far as the second buoy, and in my pride I had told the whole school that a bridge was a thing for people who were afraid of water. In June the bridge opened, with a band and a ribbon, and it charged nothing, whereas my father charged a nickel; and by the end of the summer, the only passengers that he had left were the Widow Crane, who did not trust iron, and her goat.\n\nHe never said a hard word against the bridge. He walked out on it once, on a Sunday, tested the rail with his hand as he would have tested a rope, and said that it was honest work; and then he sold the boat to a man downstream. What I remember is not that he was sad, though I suppose he was; what I remember is that on the last crossing he asked the Widow Crane for her nickel, as he always had, and that when she held out a dollar, he gave her the change to the last cent.\n\nWhich two facts **together** show best that he is fair, also to what ends his work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He charged a nickel, and the bridge opened in June.",
+          "feedback": "Do these say something about how he is?"
+        },
+        {
+          "id": "b",
+          "text": "He praised the bridge, and he gave the right change on the last day."
+        },
+        {
+          "id": "c",
+          "text": "He ran the ferry for twenty-two years, and the widow had a goat with her.",
+          "feedback": "Which of these shows that he is fair?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "One fact should be about the bridge, and one about a passenger.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He finds a good word for the bridge, and he cheats nobody. One fact alone would show less.",
+      "difficulty": 1.0
+    },
+    {
+      "id": "l-blame",
+      "type": "choice",
+      "skills": ["ela.informational.several-proofs"],
+      "prompt": "*From* What the River Kept *by Ada Marsh. The book and the town are made up.*\n\nI was nine when the ferry stopped, and for a long time I supposed that I had stopped it. That spring my father, who had run it for twenty-two years, had let me steer as far as the second buoy, and in my pride I had told the whole school that a bridge was a thing for people who were afraid of water. In June the bridge opened, with a band and a ribbon, and it charged nothing, whereas my father charged a nickel; and by the end of the summer, the only passengers that he had left were the Widow Crane, who did not trust iron, and her goat.\n\nHe never said a hard word against the bridge. He walked out on it once, on a Sunday, tested the rail with his hand as he would have tested a rope, and said that it was honest work; and then he sold the boat to a man downstream. What I remember is not that he was sad, though I suppose he was; what I remember is that on the last crossing he asked the Widow Crane for her nickel, as he always had, and that when she held out a dollar, he gave her the change to the last cent.\n\nWhich words show best that the **grown-up** writer no longer believes that she stopped the ferry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“for a long time I supposed that I had stopped it”"
+        },
+        {
+          "id": "b",
+          "text": "“I was nine when the ferry stopped”",
+          "feedback": "That gives her age. Does it say what she believes now?"
+        },
+        {
+          "id": "c",
+          "text": "“had let me steer as far as the second buoy”",
+          "feedback": "That tells what happened. Where does she speak about what she thought?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which words say that she thought so once?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“For a long time I supposed” means that she does not suppose it any more.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "l-purpose",
+      "type": "choice",
+      "skills": ["ela.informational.central-ideas"],
+      "prompt": "*A report from a school. The test and its numbers are made up.*\n\n**Question.** The school garden stands under water after each rain. Before we paid for drains, we wanted to know which of three soils lets water pass most quickly.\n\n**Procedure.** We set three funnels, each lined with filter paper, into three jars, and filled them with 200 grams of dry sand, garden soil or clay; the soil was not pressed down, since pressed soil would slow the water, and the samples could no longer be compared. We poured 100 milliliters of water on each one and measured after ten minutes what had run into the jar. The whole test was done three times, each time with fresh, dry soil.\n\n**Results.** Mean of three runs: sand 81 milliliters, garden soil 46, clay 9.\n\n**Discussion.** Some water stays in any soil, so that no jar could reach 100 milliliters; in our garden, however, we found a layer of clay at a depth of 30 centimeters. Mixing sand into the soil above it, as was first proposed, would therefore bring the water to the clay more quickly, but not through it.\n\nWhat did the group want to find out with the test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how much rain falls on the school garden in a year",
+          "feedback": "Did they measure rain?"
+        },
+        {
+          "id": "b",
+          "text": "which plants grow best in sand, in garden soil and in clay",
+          "feedback": "Are there plants in the test?"
+        },
+        {
+          "id": "c",
+          "text": "which kind of soil lets water through the fastest"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Read the part “Question” again.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They wanted to know it before they paid for drains.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "l-pressed",
+      "type": "choice",
+      "skills": ["ela.informational.how-ideas-connect"],
+      "prompt": "*A report from a school. The test and its numbers are made up.*\n\n**Question.** The school garden stands under water after each rain. Before we paid for drains, we wanted to know which of three soils lets water pass most quickly.\n\n**Procedure.** We set three funnels, each lined with filter paper, into three jars, and filled them with 200 grams of dry sand, garden soil or clay; the soil was not pressed down, since pressed soil would slow the water, and the samples could no longer be compared. We poured 100 milliliters of water on each one and measured after ten minutes what had run into the jar. The whole test was done three times, each time with fresh, dry soil.\n\n**Results.** Mean of three runs: sand 81 milliliters, garden soil 46, clay 9.\n\n**Discussion.** Some water stays in any soil, so that no jar could reach 100 milliliters; in our garden, however, we found a layer of clay at a depth of 30 centimeters. Mixing sand into the soil above it, as was first proposed, would therefore bring the water to the clay more quickly, but not through it.\n\nWhy did they **not** press the soil down?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pressed soil is heavier, and so one of the funnels would have broken.",
+          "feedback": "What does the word *since* tell you in this sentence?"
+        },
+        {
+          "id": "b",
+          "text": "The soils should differ only in kind, so that the test is fair."
+        },
+        {
+          "id": "c",
+          "text": "There was not enough time in the lesson for that.",
+          "feedback": "Does the report speak of time?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would pressing do to the water? Would it do so in each funnel alike?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If one sample were pressed more than another, you could not tell if the kind of soil or the pressing made the difference.",
+      "difficulty": 1.0
+    },
+    {
+      "id": "l-mean",
+      "type": "choice",
+      "skills": ["ela.informational.words-in-sources"],
+      "prompt": "*A report from a school. The test and its numbers are made up.*\n\n**Question.** The school garden stands under water after each rain. Before we paid for drains, we wanted to know which of three soils lets water pass most quickly.\n\n**Procedure.** We set three funnels, each lined with filter paper, into three jars, and filled them with 200 grams of dry sand, garden soil or clay; the soil was not pressed down, since pressed soil would slow the water, and the samples could no longer be compared. We poured 100 milliliters of water on each one and measured after ten minutes what had run into the jar. The whole test was done three times, each time with fresh, dry soil.\n\n**Results.** Mean of three runs: sand 81 milliliters, garden soil 46, clay 9.\n\n**Discussion.** Some water stays in any soil, so that no jar could reach 100 milliliters; in our garden, however, we found a layer of clay at a depth of 30 centimeters. Mixing sand into the soil above it, as was first proposed, would therefore bring the water to the clay more quickly, but not through it.\n\nWhat is the **mean** of three runs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the three amounts added up and divided by three"
+        },
+        {
+          "id": "b",
+          "text": "the meaning of the three runs, said in one sentence",
+          "feedback": "Does a sentence follow, or a number?"
+        },
+        {
+          "id": "c",
+          "text": "the run with the smallest amount of water",
+          "feedback": "Then you would need only one run."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "In a report with numbers, *mean* is a word of mathematics.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It evens out small differences between the runs.",
+      "difficulty": 0.55
+    },
+    {
+      "id": "l-sand",
+      "type": "choice",
+      "skills": ["ela.informational.how-ideas-connect"],
+      "prompt": "*A report from a school. The test and its numbers are made up.*\n\n**Question.** The school garden stands under water after each rain. Before we paid for drains, we wanted to know which of three soils lets water pass most quickly.\n\n**Procedure.** We set three funnels, each lined with filter paper, into three jars, and filled them with 200 grams of dry sand, garden soil or clay; the soil was not pressed down, since pressed soil would slow the water, and the samples could no longer be compared. We poured 100 milliliters of water on each one and measured after ten minutes what had run into the jar. The whole test was done three times, each time with fresh, dry soil.\n\n**Results.** Mean of three runs: sand 81 milliliters, garden soil 46, clay 9.\n\n**Discussion.** Some water stays in any soil, so that no jar could reach 100 milliliters; in our garden, however, we found a layer of clay at a depth of 30 centimeters. Mixing sand into the soil above it, as was first proposed, would therefore bring the water to the clay more quickly, but not through it.\n\nWhy would sand **not** solve the trouble in the garden?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sand lets less water through than garden soil does.",
+          "feedback": "Compare 81 with 46."
+        },
+        {
+          "id": "b",
+          "text": "Sand costs more than drains, and the school has no money left.",
+          "feedback": "Does the report give prices?"
+        },
+        {
+          "id": "c",
+          "text": "The water would still be stopped by the clay below."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What lies at 30 centimeters? And how much water did clay let through?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sand speeds the water up only as far as the clay. There, hardly any of it gets on.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "l-support",
+      "type": "choice",
+      "skills": ["ela.informational.several-proofs"],
+      "prompt": "*A report from a school. The test and its numbers are made up.*\n\n**Question.** The school garden stands under water after each rain. Before we paid for drains, we wanted to know which of three soils lets water pass most quickly.\n\n**Procedure.** We set three funnels, each lined with filter paper, into three jars, and filled them with 200 grams of dry sand, garden soil or clay; the soil was not pressed down, since pressed soil would slow the water, and the samples could no longer be compared. We poured 100 milliliters of water on each one and measured after ten minutes what had run into the jar. The whole test was done three times, each time with fresh, dry soil.\n\n**Results.** Mean of three runs: sand 81 milliliters, garden soil 46, clay 9.\n\n**Discussion.** Some water stays in any soil, so that no jar could reach 100 milliliters; in our garden, however, we found a layer of clay at a depth of 30 centimeters. Mixing sand into the soil above it, as was first proposed, would therefore bring the water to the clay more quickly, but not through it.\n\nWhich result supports the last sentence of the report best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sand let 81 milliliters through.",
+          "feedback": "That is about the layer above. What about “not through it”?"
+        },
+        {
+          "id": "b",
+          "text": "Clay let only 9 of 100 milliliters through."
+        },
+        {
+          "id": "c",
+          "text": "No jar could reach 100 milliliters.",
+          "feedback": "That is true of each soil."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "The sentence says: “not through it.” What is *it*?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*It* is the clay. Nine of 100 shows that hardly any water gets through.",
+      "difficulty": 0.55
+    },
+    {
+      "id": "l-proposed",
+      "type": "choice",
+      "skills": ["ela.informational.words-in-sources"],
+      "prompt": "*A report from a school. The test and its numbers are made up.*\n\n**Question.** The school garden stands under water after each rain. Before we paid for drains, we wanted to know which of three soils lets water pass most quickly.\n\n**Procedure.** We set three funnels, each lined with filter paper, into three jars, and filled them with 200 grams of dry sand, garden soil or clay; the soil was not pressed down, since pressed soil would slow the water, and the samples could no longer be compared. We poured 100 milliliters of water on each one and measured after ten minutes what had run into the jar. The whole test was done three times, each time with fresh, dry soil.\n\n**Results.** Mean of three runs: sand 81 milliliters, garden soil 46, clay 9.\n\n**Discussion.** Some water stays in any soil, so that no jar could reach 100 milliliters; in our garden, however, we found a layer of clay at a depth of 30 centimeters. Mixing sand into the soil above it, as was first proposed, would therefore bring the water to the clay more quickly, but not through it.\n\n“… as was first **proposed** …” What had happened before the test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone had already paid for the sand.",
+          "feedback": "Is that what *proposed* says?"
+        },
+        {
+          "id": "b",
+          "text": "Someone had measured the clay layer.",
+          "feedback": "That was found later. What can you do with an idea?"
+        },
+        {
+          "id": "c",
+          "text": "Someone had suggested mixing in sand."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Somebody had an idea and told it to the others.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To propose is to put an idea forward. The test shows that this one would not help.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "l-sum",
+      "type": "choice",
+      "skills": ["ela.informational.central-ideas"],
+      "prompt": "*A report from a school. The test and its numbers are made up.*\n\n**Question.** The school garden stands under water after each rain. Before we paid for drains, we wanted to know which of three soils lets water pass most quickly.\n\n**Procedure.** We set three funnels, each lined with filter paper, into three jars, and filled them with 200 grams of dry sand, garden soil or clay; the soil was not pressed down, since pressed soil would slow the water, and the samples could no longer be compared. We poured 100 milliliters of water on each one and measured after ten minutes what had run into the jar. The whole test was done three times, each time with fresh, dry soil.\n\n**Results.** Mean of three runs: sand 81 milliliters, garden soil 46, clay 9.\n\n**Discussion.** Some water stays in any soil, so that no jar could reach 100 milliliters; in our garden, however, we found a layer of clay at a depth of 30 centimeters. Mixing sand into the soil above it, as was first proposed, would therefore bring the water to the clay more quickly, but not through it.\n\nWhich sentence sums up the report best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Three soils were put into funnels with filter paper, and water was poured on them three times.",
+          "feedback": "That is only the procedure."
+        },
+        {
+          "id": "b",
+          "text": "Sand drains best and clay hardly at all, so the clay under the garden is the trouble."
+        },
+        {
+          "id": "c",
+          "text": "Schools should test their soil, since gardens are good for children and for bees.",
+          "feedback": "Is that in the report?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "It should hold the result and what follows from it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has the main result, and what it means for the garden.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "n-danger",
+      "type": "choice",
+      "skills": ["ela.informational.how-ideas-connect"],
+      "prompt": "Until 1883, noon in the United States was a local affair. Each town set its clocks by the sun; and since the sun reaches its highest point earlier in the east than in the west, two towns that lay some distance apart could disagree by several minutes, although neither of them was wrong. The railroads turned this harmless habit into a danger. Every company ran its trains by a clock of its own, and the more routes there were, the greater became the confusion, and with it the risk that two trains would meet where only one was expected.\n\nAs early as 1863, Charles F. Dowd had proposed to divide the country into time zones of one hour each, but his system was never accepted. Twenty years later, the companies adopted a version that had been worked out by William F. Allen, the editor of a railway guide. On November 18, 1883, the clocks of the railroads were reset when the new noon arrived in each zone. Where the old noon had already passed, there was a second one, and for this reason the date is remembered as the Day of Two Noons.\n\nNo law had required any of this. It was not until March 1918 that Congress made standard time a matter of federal law. For more than thirty years, a large nation had arranged its days by an agreement among railroad companies.\n\nWhy did the local clocks become a **danger** only with the railroads?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trains of different companies used different clocks, and could meet by mistake."
+        },
+        {
+          "id": "b",
+          "text": "The trains were so loud that nobody could hear the clocks strike any more.",
+          "feedback": "Does the text speak of noise?"
+        },
+        {
+          "id": "c",
+          "text": "The sun began to rise at another time in the towns along the tracks.",
+          "feedback": "Can a railroad change the sun?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who had a clock of its own, and what could happen on one track?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "As long as towns did not have to agree, the minutes did no harm. Trains on the same routes had to agree.",
+      "difficulty": 0.9,
+      "sources": ["loc-noons"]
+    },
+    {
+      "id": "n-law",
+      "type": "choice",
+      "skills": ["ela.informational.central-ideas"],
+      "prompt": "Until 1883, noon in the United States was a local affair. Each town set its clocks by the sun; and since the sun reaches its highest point earlier in the east than in the west, two towns that lay some distance apart could disagree by several minutes, although neither of them was wrong. The railroads turned this harmless habit into a danger. Every company ran its trains by a clock of its own, and the more routes there were, the greater became the confusion, and with it the risk that two trains would meet where only one was expected.\n\nAs early as 1863, Charles F. Dowd had proposed to divide the country into time zones of one hour each, but his system was never accepted. Twenty years later, the companies adopted a version that had been worked out by William F. Allen, the editor of a railway guide. On November 18, 1883, the clocks of the railroads were reset when the new noon arrived in each zone. Where the old noon had already passed, there was a second one, and for this reason the date is remembered as the Day of Two Noons.\n\nNo law had required any of this. It was not until March 1918 that Congress made standard time a matter of federal law. For more than thirty years, a large nation had arranged its days by an agreement among railroad companies.\n\nWhat does the author want to show with the **last** paragraph?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that the law of 1918 was a mistake, and that it came much too early",
+          "feedback": "When did the law come: early, or late?"
+        },
+        {
+          "id": "b",
+          "text": "that most people did not notice the new time for many years",
+          "feedback": "Does the text say what people noticed?"
+        },
+        {
+          "id": "c",
+          "text": "that a big change came about by agreement, long before there was a law"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who had decided in 1883? And who decided in 1918?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“An agreement among railroad companies” had been enough for more than thirty years. That surprises the author.",
+      "difficulty": 1.25,
+      "sources": ["loc-noons"]
+    },
+    {
+      "id": "n-two",
+      "type": "choice",
+      "skills": ["ela.informational.several-proofs"],
+      "prompt": "Until 1883, noon in the United States was a local affair. Each town set its clocks by the sun; and since the sun reaches its highest point earlier in the east than in the west, two towns that lay some distance apart could disagree by several minutes, although neither of them was wrong. The railroads turned this harmless habit into a danger. Every company ran its trains by a clock of its own, and the more routes there were, the greater became the confusion, and with it the risk that two trains would meet where only one was expected.\n\nAs early as 1863, Charles F. Dowd had proposed to divide the country into time zones of one hour each, but his system was never accepted. Twenty years later, the companies adopted a version that had been worked out by William F. Allen, the editor of a railway guide. On November 18, 1883, the clocks of the railroads were reset when the new noon arrived in each zone. Where the old noon had already passed, there was a second one, and for this reason the date is remembered as the Day of Two Noons.\n\nNo law had required any of this. It was not until March 1918 that Congress made standard time a matter of federal law. For more than thirty years, a large nation had arranged its days by an agreement among railroad companies.\n\nWhich two facts **together** explain the name “Day of Two Noons”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dowd had a plan in 1863, and Allen had one later.",
+          "feedback": "Do two plans make two noons?"
+        },
+        {
+          "id": "b",
+          "text": "In some places, the old noon had passed, and then the clocks were reset to the new one."
+        },
+        {
+          "id": "c",
+          "text": "The sun is higher at noon, and it reaches the east earlier than it reaches the west.",
+          "feedback": "That was so on each day before. What was new on this one?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What had to happen on one and the same day, in one and the same place?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First came noon by the old time, and a little later noon by the new time.",
+      "difficulty": 1.1,
+      "sources": ["loc-noons"]
+    },
+    {
+      "id": "g-overflow",
+      "type": "choice",
+      "skills": ["ela.informational.how-ideas-connect"],
+      "prompt": "*From the manual of a rain gauge. The instrument, the Drip 4, is made up.*\n\n**Principle.** Rain falls through a funnel into a narrow measuring tube. The opening of the funnel has exactly ten times the area of the tube; one millimeter of rain therefore stands ten millimeters high in the tube, so that even a tenth of a millimeter can be read.\n\n**Placement.** Mount the gauge upright on a post, and choose a place whose distance from any wall or tree is at least twice the height of that obstacle, since obstacles may either shield the funnel or drip into it.\n\n**Reading.** Read the gauge at the same hour every day, with your eye at the level of the water. The surface curves upward at the edges; the lowest point of the curve is the one that counts. Record the value, and then empty the tube, even if it contains only a few drops.\n\n**Overflow.** The tube holds 25 millimeters of rain, and anything beyond that runs into the outer cylinder. In this case, record the full tube, empty it, pour the contents of the cylinder into it, and add the second value to the first.\n\n**Frost.** Remove the funnel and the tube before frost is expected, because water expands as it freezes and may crack the tube. Snow that has collected in the cylinder is melted indoors and then measured in the tube.\n\nAfter a storm, the tube is full. The water from the cylinder then stands at **8 millimeters of rain** in the tube. How much rain fell?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 millimeters",
+          "feedback": "What about the first, full tube?"
+        },
+        {
+          "id": "b",
+          "text": "25 millimeters",
+          "feedback": "What about the water in the cylinder?"
+        },
+        {
+          "id": "c",
+          "text": "33 millimeters"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How much does the full tube hold? What do you do with the two values?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "25 + 8 = 33. “Add the second value to the first.”",
+      "difficulty": 1.1
+    },
+    {
+      "id": "g-obstacle",
+      "type": "choice",
+      "skills": ["ela.informational.words-in-sources"],
+      "prompt": "*From the manual of a rain gauge. The instrument, the Drip 4, is made up.*\n\n**Principle.** Rain falls through a funnel into a narrow measuring tube. The opening of the funnel has exactly ten times the area of the tube; one millimeter of rain therefore stands ten millimeters high in the tube, so that even a tenth of a millimeter can be read.\n\n**Placement.** Mount the gauge upright on a post, and choose a place whose distance from any wall or tree is at least twice the height of that obstacle, since obstacles may either shield the funnel or drip into it.\n\n**Reading.** Read the gauge at the same hour every day, with your eye at the level of the water. The surface curves upward at the edges; the lowest point of the curve is the one that counts. Record the value, and then empty the tube, even if it contains only a few drops.\n\n**Overflow.** The tube holds 25 millimeters of rain, and anything beyond that runs into the outer cylinder. In this case, record the full tube, empty it, pour the contents of the cylinder into it, and add the second value to the first.\n\n**Frost.** Remove the funnel and the tube before frost is expected, because water expands as it freezes and may crack the tube. Snow that has collected in the cylinder is melted indoors and then measured in the tube.\n\nWhat does the word **obstacle** mean in this manual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a wall or a tree that stands near the gauge"
+        },
+        {
+          "id": "b",
+          "text": "a mistake that people make when they read the gauge",
+          "feedback": "Look one line up: from what should the distance be?"
+        },
+        {
+          "id": "c",
+          "text": "a post on which the gauge is mounted upright",
+          "feedback": "Does the gauge have to stand away from its own post?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "The sentence says “any wall or tree” and then “that obstacle.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sentence uses it as a second name for a wall or a tree, because these get in the way of the rain.",
+      "difficulty": 0.8
+    },
+    {
+      "id": "g-empty",
+      "type": "choice",
+      "skills": ["ela.informational.central-ideas"],
+      "prompt": "*From the manual of a rain gauge. The instrument, the Drip 4, is made up.*\n\n**Principle.** Rain falls through a funnel into a narrow measuring tube. The opening of the funnel has exactly ten times the area of the tube; one millimeter of rain therefore stands ten millimeters high in the tube, so that even a tenth of a millimeter can be read.\n\n**Placement.** Mount the gauge upright on a post, and choose a place whose distance from any wall or tree is at least twice the height of that obstacle, since obstacles may either shield the funnel or drip into it.\n\n**Reading.** Read the gauge at the same hour every day, with your eye at the level of the water. The surface curves upward at the edges; the lowest point of the curve is the one that counts. Record the value, and then empty the tube, even if it contains only a few drops.\n\n**Overflow.** The tube holds 25 millimeters of rain, and anything beyond that runs into the outer cylinder. In this case, record the full tube, empty it, pour the contents of the cylinder into it, and add the second value to the first.\n\n**Frost.** Remove the funnel and the tube before frost is expected, because water expands as it freezes and may crack the tube. Snow that has collected in the cylinder is melted indoors and then measured in the tube.\n\nA tree is **4 meters** high. Then a new owner mounts the gauge 5 meters away from it. Which rule of the manual has been broken, and why does it matter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the rule on reading: the eye has to be exactly at the level of the water surface",
+          "feedback": "Is it about reading, or about the place?"
+        },
+        {
+          "id": "b",
+          "text": "the rule on placement: the tree could keep rain away, or drip into the funnel"
+        },
+        {
+          "id": "c",
+          "text": "the rule on overflow: with a tree so near, the tube will be full too soon",
+          "feedback": "Does the manual say that?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "At least twice the height: how far away should the gauge stand?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Twice 4 meters is 8 meters, and 5 is too near. The manual also gives the reason.",
+      "difficulty": 1.3
+    }
+  ]
+}

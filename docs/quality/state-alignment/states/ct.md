@@ -6,35 +6,35 @@ Department of education: [Connecticut State Department of Education](https://por
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
-| Subject          | Grades             | Today                                 | With all courses                      |
-| ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math             | K-2                | 58 + 10 of 77, and 9 with a helper    | 58 + 10 of 77, and 9 with a helper    |
-| Math             | 3-5                | 114 + 0 of 114                        | 114 + 0 of 114                        |
-| Math             | 6-8                | 123 + 3 of 126                        | 123 + 3 of 126                        |
-| Math             | 9-12               | 150 + 10 of 192, and 3 with a helper  | 150 + 10 of 192, and 3 with a helper  |
-| Math             | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| English          | K-2                | 100 + 4 of 224, and 38 with a helper  | 100 + 4 of 224, and 38 with a helper  |
-| English          | 3-5                | 146 + 2 of 262, and 79 with a helper  | 146 + 2 of 262, and 79 with a helper  |
-| English          | 6-8                | 126 + 15 of 273, and 38 with a helper | 126 + 15 of 273, and 38 with a helper |
-| English          | 9-12               | 65 + 32 of 228, and 36 with a helper  | 65 + 32 of 228, and 36 with a helper  |
-| English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| Science          | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
-| Science          | 3-5                | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
-| Science          | 6-8                | 58 + 1 of 59                          | 58 + 1 of 59                          |
-| Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies   | K-2                | 55 + 19 of 93, and 4 with a helper    | 55 + 19 of 93, and 4 with a helper    |
-| Social studies   | 3-5                | 57 + 41 of 123, and 10 with a helper  | 57 + 41 of 123, and 10 with a helper  |
-| Social studies   | 6-8                | 58 + 51 of 126, and 1 with a helper   | 58 + 51 of 126, and 1 with a helper   |
-| Social studies   | 9-12               | 14 + 103 of 169                       | 14 + 103 of 169                       |
-| Computing        | K-2                | 4 + 6 of 18                           | 13 + 0 of 18, and 5 with a helper     |
-| Computing        | 3-5                | 9 + 12 of 21                          | 10 + 11 of 21                         |
-| Computing        | 6-8                | 10 + 9 of 23                          | 10 + 9 of 23                          |
-| Computing        | 9-12               | 6 + 18 of 30                          | 6 + 18 of 30                          |
-| Personal finance | 9-12               | 0 + 14 of 34                          | 0 + 28 of 34                          |
+| Subject          | Grades             | Today                                  | With all courses                       |
+| ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
+| Math             | K-2                | 59 + 9 of 77, and 9 with a helper      | 59 + 9 of 77, and 9 with a helper      |
+| Math             | 3-5                | 114 + 0 of 114                         | 114 + 0 of 114                         |
+| Math             | 6-8                | 126 + 0 of 126                         | 126 + 0 of 126                         |
+| Math             | 9-12               | 187 + 2 of 192, and 3 with a helper    | 187 + 2 of 192, and 3 with a helper    |
+| Math             | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
+| English          | K-2                | 100 + 5 of 224, and 39 with a helper   | 100 + 5 of 224, and 39 with a helper   |
+| English          | 3-5                | 155 + 4 of 262, and 103 with a helper  | 155 + 4 of 262, and 103 with a helper  |
+| English          | 6-8                | 160 + 11 of 273, and 102 with a helper | 160 + 11 of 273, and 102 with a helper |
+| English          | 9-12               | 101 + 29 of 228, and 98 with a helper  | 101 + 29 of 228, and 98 with a helper  |
+| English          | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
+| Science          | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
+| Science          | 3-5                | 44 + 0 of 45, and 1 with a helper      | 44 + 0 of 45, and 1 with a helper      |
+| Science          | 6-8                | 59 + 0 of 59                           | 59 + 0 of 59                           |
+| Science          | 9-12               | 61 + 1 of 71, and 9 with a helper      | 61 + 1 of 71, and 9 with a helper      |
+| Social studies   | K-2                | 58 + 16 of 93, and 4 with a helper     | 58 + 16 of 93, and 4 with a helper     |
+| Social studies   | 3-5                | 57 + 41 of 123, and 10 with a helper   | 57 + 41 of 123, and 10 with a helper   |
+| Social studies   | 6-8                | 67 + 39 of 126, and 4 with a helper    | 67 + 39 of 126, and 4 with a helper    |
+| Social studies   | 9-12               | 26 + 87 of 169, and 8 with a helper    | 26 + 87 of 169, and 8 with a helper    |
+| Computing        | K-2                | 4 + 6 of 18                            | 13 + 0 of 18, and 5 with a helper      |
+| Computing        | 3-5                | 9 + 12 of 21                           | 11 + 10 of 21                          |
+| Computing        | 6-8                | 10 + 9 of 23                           | 13 + 10 of 23                          |
+| Computing        | 9-12               | 6 + 18 of 30                           | 6 + 18 of 30                           |
+| Personal finance | 9-12               | 6 + 22 of 34                           | 6 + 22 of 34                           |
 
-Not compared: Arts and Career and technical education. The reviewers compared 3 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
 
 ## Standards
 

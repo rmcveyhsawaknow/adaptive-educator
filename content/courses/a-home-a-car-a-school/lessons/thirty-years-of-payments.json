@@ -5,7 +5,7 @@
   "summary": "Compare mortgages by amount, time and rate, and tell fixed from adjustable rates.",
   "skills": ["social-studies.economics.rent-or-buy-a-home"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 17,
   "steps": [
     {
       "id": "hook",
@@ -21,14 +21,51 @@
       "sources": ["mortgage", "foreclosure", "shop-mortgage"]
     },
     {
+      "id": "try-secure",
+      "type": "check",
+      "title": "What stands behind it?",
+      "item": {
+        "id": "mortgage-secure",
+        "type": "choice",
+        "skills": ["social-studies.economics.rent-or-buy-a-home"],
+        "prompt": "Mr. and Mrs. Cole have a mortgage and stop paying. What secures the loan, and what can the lender do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "their wages: it can take all of them",
+            "feedback": "The loan is secured by a thing."
+          },
+          {
+            "id": "b",
+            "text": "nothing: it can only write letters",
+            "feedback": "Behind this loan stands something large."
+          },
+          {
+            "id": "c",
+            "text": "the home: it can take and sell it"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did the loan pay for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The home is the collateral. This is why a mortgage has a lower rate than a card, and why missing payments is so dangerous.",
+        "difficulty": 2.1,
+        "sources": ["mortgage", "foreclosure"]
+      }
+    },
+    {
       "id": "factors",
       "type": "image",
       "title": "Per \\$1,000 of loan",
       "image": {
         "src": "media/per-thousand.svg",
-        "alt": "Table of the monthly payment for each 1,000 dollars of loan. At 6 percent: 8.44 for 15 years, 6.00 for 30 years. At 8 percent: 9.56 and 7.34."
+        "alt": "Dollars a month for each 1,000 of loan, for 15 and 30 years. 5%: 7.91 and 5.37. 6%: 8.44 and 6.00. 7%: 8.99 and 6.65. 8%: 9.56 and 7.34."
       },
-      "body": "This table gives the monthly payment for each \\$1,000 that you borrow, without tax and insurance. Multiply it by the number of thousands."
+      "body": "This table gives the monthly payment for each \\$1,000 that you borrow, without tax and insurance. Multiply it by the number of thousands. Where do the numbers come from? Each payment covers the interest of the month and a small piece of the loan, so that nothing is left at the end."
     },
     {
       "id": "worked",

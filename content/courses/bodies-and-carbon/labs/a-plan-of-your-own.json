@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-plan-of-your-own",
+  "minutes": 13,
+  "title": "A plan of your own",
+  "summary": "You build a complete plan from cards, set when to measure, and judge what the data show.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.life.homeostasis"],
+  "difficulty": 2.3,
+  "goal": "Your question: *Does a loop bring the pulse back after exercise?* Do parts 1 to 3 in any order, and part 4 last. On the charts of part 1, two cards are left over. All numbers are made up. Nobody has to run.\n\n1. **The plan.** Put the card that fits on each of the four charts.\n2. **When to measure.** After the exercise, the pulse falls for about 4 minutes. On the number line “Stop measuring”, set a time that lets you see it come back **and** stay there for at least 2 minutes more. No more than 10 minutes, please.\n3. **Work out the data.** Three tries gave these pulses. At rest: 70, 74 and 72. Right after exercise: 138, 150 and 144. After 5 minutes: 73, 77 and 75. On the bar chart, set the mean for each: bar 1 at rest, bar 2 right after, bar 3 after 5 minutes.\n4. **What does it show?** Put the card that fits the data on the chart “My conclusion”.",
+  "materials": [
+    {
+      "id": "change-chart",
+      "name": "Chart “I change”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "same-chart",
+      "name": "Chart “I keep the same”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "measure-chart",
+      "name": "Chart “I measure”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "control-chart",
+      "name": "Chart “My control”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "end-chart",
+      "name": "Chart “My conclusion”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "exercise-card",
+      "name": "Card: Two minutes of steps",
+      "equipment": "card"
+    },
+    {
+      "id": "person-card",
+      "name": "Card: The person, the room and the speed of the steps",
+      "equipment": "card"
+    },
+    {
+      "id": "pulse-card",
+      "name": "Card: The pulse, before and then every minute",
+      "equipment": "card"
+    },
+    {
+      "id": "sit-card",
+      "name": "Card: The same person sits for two minutes",
+      "equipment": "card"
+    },
+    {
+      "id": "feel-card",
+      "name": "Card: How tired the person says they are",
+      "equipment": "card"
+    },
+    {
+      "id": "other-card",
+      "name": "Card: Another person takes the steps",
+      "equipment": "card"
+    },
+    {
+      "id": "back-card",
+      "name": "Card: The pulse went up and came back near its value at rest, so a loop may control it",
+      "equipment": "card"
+    },
+    {
+      "id": "proof-card",
+      "name": "Card: This proves that all people have the same loop",
+      "equipment": "card"
+    },
+    {
+      "id": "no-card",
+      "name": "Card: Exercise does not change the pulse",
+      "equipment": "card"
+    },
+    {
+      "id": "stop-line",
+      "name": "Line “Stop measuring” (minutes)",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 20,
+        "step": 1,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "means",
+      "name": "Mean pulse",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 160,
+        "step": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "make-plan",
+      "title": "The plan",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-change",
+          "instruction": "What do you change? Put a card on the chart “I change”.",
+          "action": "place",
+          "target": "exercise-card",
+          "to": "change-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does the question ask about?",
+          "feedback": "The question asks what exercise does.",
+          "find": true
+        },
+        {
+          "id": "put-same",
+          "instruction": "What do you keep the same? Put a card on the chart “I keep the same”.",
+          "action": "place",
+          "target": "person-card",
+          "to": "same-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What else could change the pulse?",
+          "feedback": "People, heat and speed change the pulse, too.",
+          "find": true
+        },
+        {
+          "id": "put-measure",
+          "instruction": "What do you measure? Put a card on the chart “I measure”.",
+          "action": "place",
+          "target": "pulse-card",
+          "to": "measure-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "You need a number, and you need it before, too.",
+          "feedback": "A feeling is no number. And without the value before, you can’t see whether it comes back.",
+          "find": true
+        },
+        {
+          "id": "put-control",
+          "instruction": "What is your control? Put a card on the chart “My control”.",
+          "action": "place",
+          "target": "sit-card",
+          "to": "control-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The same, but without the exercise.",
+          "feedback": "A control is the same test with the same person, but without the thing that you test.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "when-stop",
+      "title": "When to measure",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "set-stop",
+          "instruction": "Set the time at which you stop measuring.",
+          "action": "set",
+          "target": "stop-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 6,
+            "max": 10
+          },
+          "hint": "The pulse is back after about 4 minutes. Add at least 2.",
+          "feedback": "4 minutes to come back, and at least 2 more to see it stay. But not more than 10.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "work-out",
+      "title": "Work out the data",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "mean-rest",
+          "instruction": "Set bar 1 to the mean pulse at rest.",
+          "action": "set",
+          "target": "means",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 72
+          },
+          "hint": "Add the three numbers, and divide by 3.",
+          "feedback": "70 + 74 + 72 = 216. Divide by 3."
+        },
+        {
+          "id": "mean-after",
+          "instruction": "Set bar 2 to the mean pulse right after the exercise.",
+          "action": "set",
+          "target": "means",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 144
+          },
+          "hint": "138 + 150 + 144.",
+          "feedback": "138 + 150 + 144 = 432. Divide by 3."
+        },
+        {
+          "id": "mean-five",
+          "instruction": "Set bar 3 to the mean pulse after 5 minutes.",
+          "action": "set",
+          "target": "means",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 75
+          },
+          "hint": "73 + 77 + 75.",
+          "feedback": "73 + 77 + 75 = 225. Divide by 3."
+        }
+      ]
+    },
+    {
+      "id": "conclude",
+      "title": "What does it show?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-end",
+          "instruction": "Which conclusion fits the data? Put its card on the chart “My conclusion”.",
+          "action": "place",
+          "target": "back-card",
+          "to": "end-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare bars 1, 2 and 3. How many people were tested?",
+          "feedback": "It doubled, and then came back near 72. But three tries of one person can’t speak for everyone.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 13,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  }
+}

@@ -5,7 +5,7 @@
   "summary": "List what a person owns and owes, work out net worth, and find ways to raise it.",
   "skills": ["social-studies.economics.worth-and-values"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -31,10 +31,87 @@
       "body": "Dario’s net worth is 9,700 − 5,500 = \\$4,200. Use what a thing would bring *today*, and not what it cost. (The numbers are made up.)"
     },
     {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Own or owe?",
+      "item": {
+        "id": "sort-list",
+        "type": "match",
+        "skills": ["social-studies.economics.worth-and-values"],
+        "prompt": "Pia writes down everything, but in no order. Sort her list.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "\\$800 in savings",
+            "right": "owns: savings"
+          },
+          {
+            "id": "b",
+            "left": "\\$350 to pay on a phone",
+            "right": "owes: phone"
+          },
+          {
+            "id": "c",
+            "left": "a guitar that she could sell for \\$200",
+            "right": "owns: guitar"
+          },
+          {
+            "id": "d",
+            "left": "\\$50 from a friend, due in May",
+            "right": "owes: friend"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Could she sell it or spend it? Or must she pay it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Own: 1,000. Owe: 400. So her net worth is \\$600.",
+        "difficulty": 0.95
+      }
+    },
+    {
       "id": "income",
       "type": "text",
       "title": "Not the same as income",
       "body": "*Income* is what flows in each month. *Net worth* is what has stayed. It is like water: income is the tap, and net worth is the water in the tub. With a hole in the tub, a large tap does not help.\n\nA net worth below zero is common for young people with school loans. It tells nothing about who they are."
+    },
+    {
+      "id": "try-flow",
+      "type": "check",
+      "title": "Tap or tub?",
+      "item": {
+        "id": "flow-all",
+        "type": "match",
+        "skills": ["social-studies.economics.worth-and-values"],
+        "prompt": "Match each fact with what it tells.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Rae gets \\$4,800 a month.",
+            "right": "income"
+          },
+          {
+            "id": "b",
+            "left": "Sol owns \\$70,000 and owes \\$20,000.",
+            "right": "net worth: \\$50,000"
+          },
+          {
+            "id": "c",
+            "left": "Tom owns \\$9,000 and owes \\$12,000.",
+            "right": "net worth: below zero"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does it flow in each month, or is it what has stayed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rae’s net worth is not known. She may have saved a lot, or nothing.",
+        "difficulty": 0.95
+      }
     },
     {
       "id": "worked",
@@ -145,11 +222,11 @@
         "options": [
           {
             "id": "a",
-            "text": "paying off a loan"
+            "text": "paying \\$100 of this month’s pay on a loan"
           },
           {
             "id": "b",
-            "text": "saving a part of a gift"
+            "text": "saving \\$50 of this month’s pay"
           },
           {
             "id": "c",

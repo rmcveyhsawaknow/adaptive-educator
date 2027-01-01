@@ -1,0 +1,476 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "rules-and-rewards-check",
+  "minutes": 32,
+  "title": "Rules and rewards",
+  "summary": "Sixteen tasks about incentives, rivals, the benefits and costs of a policy, and why a government may step in.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "market-failure",
+      "title": "What a policy does",
+      "domains": ["social-studies.economics.market-failure"],
+      "floor": 0.25
+    },
+    {
+      "id": "costs-and-competition",
+      "title": "What rivals do",
+      "domains": ["social-studies.economics.costs-and-competition"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "rr-switch",
+      "type": "numeric",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "A bakery earns \\$0.40 with each white loaf and \\$0.55 with each rye loaf. A payment from the state for white bread makes both equally good. How many *cents* is it for each loaf?",
+      "answer": 15,
+      "mistakes": [
+        {
+          "answer": 95,
+          "feedback": "Take the difference."
+        }
+      ],
+      "hints": [
+        {
+          "text": "55 − 40",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "15 cents. Above this, the bakery makes more white bread.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "rr-what",
+      "type": "choice",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "Solar panels get a large payment from the state. Which chain is most likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fewer panels are made, as factories that get money from the state have no reason to work.",
+          "feedback": "Each panel now brings more."
+        },
+        {
+          "id": "b",
+          "text": "Only the sun decides how many are made.",
+          "feedback": "People decide, and they look at what it brings."
+        },
+        {
+          "id": "c",
+          "text": "More people buy panels, more factories open, and fewer workers are left for other jobs."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the payment reward? Who is drawn away from something else?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A reward changes what is made, and it takes workers and glass from other uses.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "rr-who",
+      "type": "choice",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "A city gives out free garden plots to whoever stands first in line on Monday at 9 a.m. Who gets them less often?",
+      "options": [
+        {
+          "id": "a",
+          "text": "people who live near the office",
+          "feedback": "They are there early."
+        },
+        {
+          "id": "b",
+          "text": "people who work on Monday morning"
+        },
+        {
+          "id": "c",
+          "text": "people with little money",
+          "feedback": "The plots are free."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does this rule ask of people?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Waiting costs time. So it shuts out those who have none at that hour.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "rr-short",
+      "type": "numeric",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "At a top price, 120 thousand sacks of rice are offered, and 200 thousand are wanted. How many thousand are missing?",
+      "answer": 80,
+      "mistakes": [
+        {
+          "answer": 320,
+          "feedback": "Take the difference."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How many are wanted, and how many are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "80 thousand sacks.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "rr-effects",
+      "type": "multi",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "To help farmers, a state buys all milk at a high, fixed price. Which effects are *not* meant? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Farmers earn more.",
+          "feedback": "This is the goal."
+        },
+        {
+          "id": "b",
+          "text": "Farmers keep more cows than are needed."
+        },
+        {
+          "id": "c",
+          "text": "The state has to store milk powder that nobody buys."
+        },
+        {
+          "id": "d",
+          "text": "The cows make more manure, which gets into streams."
+        }
+      ],
+      "answers": ["b", "c", "d"],
+      "hints": [
+        {
+          "text": "What does the price give farmers a reason to do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The high price rewards milk, whether anyone wants it or not.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "rr-better",
+      "type": "choice",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "A rule makes each factory put in the same filter for \\$1 million. Small factories close, and the air gets a little cleaner. Which change keeps the goal and lowers the harm?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a charge for each ton of soot, so that each factory finds its cheapest way"
+        },
+        {
+          "id": "b",
+          "text": "no rule at all, so that no factory has to close",
+          "feedback": "Then the goal is given up."
+        },
+        {
+          "id": "c",
+          "text": "two filters for each factory, so that the air gets cleaner still",
+          "feedback": "Then more factories close."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is the goal? What did the harm come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A charge rewards clean air, and not one certain filter.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "rr-role",
+      "type": "choice",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "Which is the best explanation for a state that pays for shots against a disease that spreads?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shots are expensive, and a state always has more money than the people who live in it have.",
+          "feedback": "Many expensive things are not paid by the state."
+        },
+        {
+          "id": "b",
+          "text": "People do not know what is good for them.",
+          "feedback": "This may be so for some. But who else gains?"
+        },
+        {
+          "id": "c",
+          "text": "Each shot also protects others. People do not count this, so too few would pay for one."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who gains, besides the one who gets the shot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Neighbors gain, and the market price does not show it. So the market alone makes too few.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "rr-match",
+      "type": "match",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "Match each failure with a tool that fits.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a river gets dirty",
+          "right": "a tax on each ton of waste"
+        },
+        {
+          "id": "b",
+          "left": "nobody pays for a lighthouse",
+          "right": "taxes that pay for it together"
+        },
+        {
+          "id": "c",
+          "left": "two giants want to merge",
+          "right": "an office that can forbid it"
+        },
+        {
+          "id": "d",
+          "left": "buyers can’t see what is in the food",
+          "right": "a label with all that is in it"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Name the failure first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The tool has to work on the cause.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "rr-rights",
+      "type": "choice",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "A country gives its farmers papers that prove what land is theirs. What is the most likely effect over ten years?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They work less, as nobody can take the land.",
+          "feedback": "Their work now pays for them, and not for somebody else."
+        },
+        {
+          "id": "b",
+          "text": "They dig wells and plant trees, as they will have the harvest themselves."
+        },
+        {
+          "id": "c",
+          "text": "All of them sell their land at once, as paper is worth more to them than fields.",
+          "feedback": "They can sell, but why should all do so?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is now worth doing that was risky before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Clear rights make it worth it to think in years.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "rr-law",
+      "type": "choice",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "A firm wants to build in one of two countries. In A, taxes are higher, but courts are fair. In B, taxes are low, but officials take over firms that do well. Why might it choose A?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In A, it can expect to keep what it builds up."
+        },
+        {
+          "id": "b",
+          "text": "In A, it pays more, and firms like to pay.",
+          "feedback": "Firms do not like to pay more."
+        },
+        {
+          "id": "c",
+          "text": "In B, nobody would buy its goods, as people there are poor.",
+          "feedback": "Nothing says so."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could the firm lose in B?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rule of law is worth more than a low tax when the whole firm is at stake.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "rr-build",
+      "type": "order",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "Why might a state limit how many fish each boat may catch? Put the explanation in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Nobody owns the fish in the sea."
+        },
+        {
+          "id": "b",
+          "text": "So each boat catches as many as it can, before others do."
+        },
+        {
+          "id": "c",
+          "text": "Soon too few fish are left to have young."
+        },
+        {
+          "id": "d",
+          "text": "A limit for each boat gives all of them a reason to leave some."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Begin with what is missing. End with the new incentive.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What is missing here is a clear right. The limit works like one.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "rr-rivals",
+      "type": "multi",
+      "skills": ["social-studies.economics.costs-and-competition"],
+      "prompt": "A town has had one internet company. Now two more may lay cables. Which consequences are likely? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first company lowers its price or offers a faster line."
+        },
+        {
+          "id": "b",
+          "text": "People who are badly treated can change to another one."
+        },
+        {
+          "id": "c",
+          "text": "The first company earns more than before.",
+          "feedback": "It has to share its customers."
+        },
+        {
+          "id": "d",
+          "text": "All three ask the same high price as before, since cables are costly.",
+          "feedback": "Each of them wants the customers of the others."
+        }
+      ],
+      "answers": ["a", "b"],
+      "explanation": "With rivals, customers can leave. So price and service get better for them, and the profit of the first falls.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "rr-merger",
+      "type": "order",
+      "skills": ["social-studies.economics.costs-and-competition"],
+      "prompt": "The only two hospitals of a region merge. What may follow for nurses and patients? Put the explanation in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Only one hospital is left, and for nurses only one employer."
+        },
+        {
+          "id": "b",
+          "text": "A nurse or a patient who is not content has nowhere else to go."
+        },
+        {
+          "id": "c",
+          "text": "So the hospital can pay less and ask for more."
+        },
+        {
+          "id": "d",
+          "text": "An office should check prices and wages, or forbid the merger."
+        }
+      ],
+      "explanation": "The exit is closed, for workers as well as for buyers. This gives power to the one who is left.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "rr-profit",
+      "type": "numeric",
+      "skills": ["social-studies.economics.costs-and-competition"],
+      "prompt": "The only boat to an island carries 50 people a day at \\$12. Each rider costs it \\$4. A rival comes. Now the first boat has 30 riders at \\$9. How many dollars of profit are left to it each day?",
+      "answer": 150,
+      "mistakes": [
+        {
+          "answer": 400,
+          "feedback": "This was its profit before."
+        },
+        {
+          "answer": 270,
+          "feedback": "This is its income. What do the riders cost?"
+        }
+      ],
+      "explanation": "30 × (9 − 4) = 150. Before, it was 50 × 8 = 400.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "rr-net",
+      "type": "numeric",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "A state pays families to insulate their roofs. It costs the state \\$50 million, and the families another \\$10 million. They save \\$48 million of heating, and cleaner air is worth \\$25 million. How many million dollars are left over?",
+      "answer": 13,
+      "mistakes": [
+        {
+          "answer": 23,
+          "feedback": "The families pay something, too."
+        },
+        {
+          "answer": -12,
+          "feedback": "You have left out the cleaner air."
+        }
+      ],
+      "explanation": "48 + 25 = 73, and 50 + 10 = 60. So 13 million are left over.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "rr-judgment",
+      "type": "order",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "A tax on plastic bags should halve their number. Before, a city used 80 million bags a year, and now it uses 20 million. Benefits are \\$7 million, and costs \\$4 million. Put the judgment together.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The goal was to halve the number, and 75% are gone."
+        },
+        {
+          "id": "b",
+          "text": "Besides, the benefits are \\$3 million larger than the costs."
+        },
+        {
+          "id": "c",
+          "text": "But poor families feel the price of a bag the most."
+        },
+        {
+          "id": "d",
+          "text": "So I would keep the tax, and give out free cloth bags."
+        }
+      ],
+      "explanation": "Goal, sum, who pays, and a proposal that answers the last point.",
+      "difficulty": 2.9
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   "summary": "See what a credit report holds, how a first record grows, and which debt can be worth it.",
   "skills": ["social-studies.economics.cost-of-credit"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -21,11 +21,88 @@
       "sources": ["credit-guide"]
     },
     {
+      "id": "try-record",
+      "type": "check",
+      "title": "What does a record do?",
+      "item": {
+        "id": "record-rate",
+        "type": "match",
+        "skills": ["social-studies.economics.cost-of-credit"],
+        "prompt": "Three people want the same loan. Match each record with what the bank will most likely do.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "paid on time for six years",
+            "right": "a low rate: the bank feels safe"
+          },
+          {
+            "id": "b",
+            "left": "paid late five times last year",
+            "right": "a high rate: it may happen again"
+          },
+          {
+            "id": "c",
+            "left": "has never borrowed",
+            "right": "a high rate: the bank knows nothing yet"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How sure can the bank be?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The record can’t tell the future. But it is what the bank has. Without a record, an adult who signs, too, can lower the rate.",
+        "difficulty": 1.35,
+        "sources": ["credit-guide"]
+      }
+    },
+    {
       "id": "start",
       "type": "text",
       "title": "How does a record start?",
       "body": "Without any loan, you have no record. Nobody can tell if you pay. How do people start?\n\n- A parent adds them to a card.\n- They get a *secured card*: they first pay in, say, \\$200, and then may borrow that much.\n- They take a small loan and pay it back on time.\n\nUnder 21, you need your own income or an adult who signs with you. Then: pay on time, each time.",
       "sources": ["credit-guide", "young"]
+    },
+    {
+      "id": "try-start",
+      "type": "check",
+      "title": "How do you start?",
+      "item": {
+        "id": "start-record",
+        "type": "multi",
+        "skills": ["social-studies.economics.cost-of-credit"],
+        "prompt": "Remy is 19 and has a small income. How can he start a good record? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "get a secured card, and pay all of it each month"
+          },
+          {
+            "id": "b",
+            "text": "take a small loan, and pay it back on time"
+          },
+          {
+            "id": "c",
+            "text": "open five store cards in one week",
+            "feedback": "Many new cards at once look risky."
+          },
+          {
+            "id": "d",
+            "text": "let a parent add him to a card that is always paid on time"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What shows a lender that he pays?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A record starts small. Each payment on time adds one good line.",
+        "difficulty": 1.35,
+        "sources": ["credit-guide", "young"]
+      }
     },
     {
       "id": "worked",
@@ -149,6 +226,45 @@
       "type": "text",
       "title": "Good debt, bad debt",
       "body": "Some debt helps you to earn or own more later. Training can lead to better pay. A home can last for 50 years. People call this *good debt*, if the payment fits their income.\n\nDebt for pizza, clothes or a trip is mostly *bad debt*. The thing is gone, and the payments stay.\n\nBut nothing is sure. A school that you don’t finish still has to be paid."
+    },
+    {
+      "id": "try-school-loan",
+      "type": "check",
+      "title": "A loan for school",
+      "item": {
+        "id": "school-loan",
+        "type": "multi",
+        "skills": ["social-studies.economics.cost-of-credit"],
+        "prompt": "Ali wants to borrow \\$12,000 for a two-year program. What speaks *for* it, or makes it safer? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nurses with this program earn \\$900 more a month."
+          },
+          {
+            "id": "b",
+            "text": "He does not know yet if he will finish.",
+            "feedback": "The loan has to be paid back anyway."
+          },
+          {
+            "id": "c",
+            "text": "The payment will be 5% of the pay that he can expect."
+          },
+          {
+            "id": "d",
+            "text": "A grant pays the first \\$4,000, so that he needs less."
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "Does it raise his pay? Can he carry the payment?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A loan can be worth it if it brings more than it costs. The risks: not to finish, or to find no such job.",
+        "difficulty": 1.85
+      }
     },
     {
       "id": "try-debt",

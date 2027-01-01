@@ -1,0 +1,596 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "write-it-check",
+  "title": "Write it: test",
+  "summary": "Eighteen questions on arguments, on explanations, and on writing about texts. Each example is new.",
+  "minutes": 26,
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "argue",
+      "title": "Argue",
+      "domains": ["ela.writing.argue-in-a-subject"],
+      "floor": 0.25
+    },
+    {
+      "id": "explain",
+      "title": "Explain",
+      "domains": ["ela.writing.explain-in-a-subject"],
+      "floor": 0.25
+    },
+    {
+      "id": "read",
+      "title": "Write about texts",
+      "domains": ["ela.writing.write-from-reading"],
+      "floor": 0.2
+    }
+  ],
+  "items": [
+    {
+      "id": "t-opening",
+      "type": "choice",
+      "skills": ["ela.writing.argue-in-a-subject"],
+      "prompt": "The claim: “The town should keep its old lighthouse.” Which beginning has an opening, the claim **and** the other side?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“For 130 years, its light has shown ships the way. The lighthouse should stay, even if some say that it costs too much.”"
+        },
+        {
+          "id": "b",
+          "text": "“The lighthouse should stay. It should really stay. It is very, very important to all of us that it stays where it is.”",
+          "feedback": "Who sees it in another way?"
+        },
+        {
+          "id": "c",
+          "text": "“Some say that it costs too much. They have counted the money, and the sum is high.”",
+          "feedback": "What does the writer want?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look for a picture, a demand and another view.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The 130 years open the matter, then comes the claim, and then the view of the others.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "t-data",
+      "type": "choice",
+      "skills": ["ela.writing.argue-in-a-subject"],
+      "prompt": "The table shows the harvest of one made-up farm. The claim is: “1816 was a hard year for this farm.” Which sentence uses the data **correctly**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“In 1816, the farm harvested 140 bushels, less than a quarter of the year before.”"
+        },
+        {
+          "id": "b",
+          "text": "“In 1816, all farms in the country together harvested only 140 bushels of grain.”",
+          "feedback": "Whose harvest does the table show?"
+        },
+        {
+          "id": "c",
+          "text": "“The harvest got smaller each year, from 1814 to 1817.”",
+          "feedback": "Look at the last row."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "590 : 4 is about 148. Is 140 less than that?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "140 is less than a quarter of 590, and the sentence speaks only about this farm.",
+      "difficulty": 1.1,
+      "image": {
+        "src": "media/t-harvest.svg",
+        "alt": "A table of one farm, in bushels. 1814: 620. 1815: 590. 1816: 140. 1817: 480."
+      }
+    },
+    {
+      "id": "t-evidence",
+      "type": "match",
+      "skills": ["ela.writing.argue-in-a-subject"],
+      "prompt": "The claim: “The new bridge helped the town.” Which evidence belongs under each reason? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“People get to work faster.”",
+          "right": "travel times before and after"
+        },
+        {
+          "id": "p2",
+          "left": "“Shops sell more.”",
+          "right": "lists of sales from eleven shops"
+        },
+        {
+          "id": "p3",
+          "left": "“People like it.”",
+          "right": "a survey of 200 people"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each reason speak about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each piece of evidence measures just what its reason says.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "t-therefore",
+      "type": "choice",
+      "skills": ["ela.writing.argue-in-a-subject"],
+      "prompt": "Which sentence **keeps the promise** of its linking word?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The road was closed for the whole week. For example, the sun was shining each day.”",
+          "feedback": "Is the sun a case of a closed road?"
+        },
+        {
+          "id": "b",
+          "text": "“The bridge was closed for repairs. Therefore the bus had to take the long way.”"
+        },
+        {
+          "id": "c",
+          "text": "“Although it rained, the street got wet.”",
+          "feedback": "Would you expect a dry street in the rain?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Does one really follow from the other?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A closed bridge makes the bus take another way. So *therefore* is right.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-argue-style",
+      "type": "choice",
+      "skills": ["ela.writing.argue-in-a-subject"],
+      "prompt": "Which sentence has the **formal style** of an argument for a journal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The dam was a total disaster, and whoever built it was nuts!”",
+          "feedback": "Look for slang and for anger."
+        },
+        {
+          "id": "b",
+          "text": "“I feel like the dam was maybe sort of not that great, you know, if you think about it?”",
+          "feedback": "Exact? Sure of itself?"
+        },
+        {
+          "id": "c",
+          "text": "“The dam held back the water, but it also kept fish from their spawning grounds.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Whole sentence, exact words, calm?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names an advantage and a harm in exact words, and leaves the judgment to the evidence.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "t-conclusion",
+      "type": "choice",
+      "skills": ["ela.writing.argue-in-a-subject"],
+      "prompt": "An argument shows: the night bus is full, it costs little, and two more towns want it. Which **conclusion** follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The night bus is worth keeping, and a second one should be tested.”"
+        },
+        {
+          "id": "b",
+          "text": "“The bus driver has a very nice hat, and he is always friendly to us.”",
+          "feedback": "Was that shown?"
+        },
+        {
+          "id": "c",
+          "text": "“So every town in the whole country needs ten night buses.”",
+          "feedback": "Do three facts about one bus carry that?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can you say from these three facts, and no more?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It rests on the three reasons and goes only one small step further.",
+      "difficulty": 1.0
+    },
+    {
+      "id": "t-preview",
+      "type": "choice",
+      "skills": ["ela.writing.explain-in-a-subject"],
+      "prompt": "You explain how paper is made from trees. Which first paragraph shows the **way**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Paper is white, we use it each day, and there are many things that you can do with it at home.”",
+          "feedback": "Which parts will the text have?"
+        },
+        {
+          "id": "b",
+          "text": "“I like paper, and I will tell you why everyone should.”",
+          "feedback": "That wants to convince."
+        },
+        {
+          "id": "c",
+          "text": "“This page follows a tree from the forest to the mill, and from the mill to your notebook.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one names the parts and their order?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Forest, mill, notebook: readers know what will come.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "t-process",
+      "type": "order",
+      "skills": ["ela.writing.explain-in-a-subject"],
+      "prompt": "Put the steps in the order in which you would explain them, from the **first** to the last.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Wood is cut into small chips."
+        },
+        {
+          "id": "b",
+          "text": "The chips are cooked until they fall apart into fibers."
+        },
+        {
+          "id": "c",
+          "text": "The wet fibers are spread out flat."
+        },
+        {
+          "id": "d",
+          "text": "The sheet is pressed and dried."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you need to have before you can do the next step?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a process, so the order is time: chips, fibers, a wet sheet, dry paper.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "t-groups",
+      "type": "match",
+      "skills": ["ela.writing.explain-in-a-subject"],
+      "prompt": "You explain the life of a lighthouse keeper. Under which **heading** does each fact belong? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "He lit the lamp at sunset and cleaned the glass at dawn.",
+          "right": "The work of a day"
+        },
+        {
+          "id": "p2",
+          "left": "In 1910, a motor took over the turning of the lamp.",
+          "right": "What changed"
+        },
+        {
+          "id": "p3",
+          "left": "The family lived in four rooms at the foot of the tower.",
+          "right": "The home"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is each fact about: what he did, how he lived, or what became different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Facts on the same thing go into one group, and the heading says what the group is about.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-help",
+      "type": "match",
+      "skills": ["ela.writing.explain-in-a-subject"],
+      "prompt": "What helps the reader in each place? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“What are fibers?”",
+          "right": "a definition"
+        },
+        {
+          "id": "p2",
+          "left": "“How does the press work?”",
+          "right": "a drawing with arrows"
+        },
+        {
+          "id": "p3",
+          "left": "“How much paper was made each year?”",
+          "right": "a chart with one bar for each year"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it a meaning, a movement or numbers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Choose the help that fits the question.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "t-term",
+      "type": "choice",
+      "skills": ["ela.writing.explain-in-a-subject"],
+      "prompt": "A text on history says: “The **ten-year thing** from 1920 to 1929 was good for the town.” Which word is exact?",
+      "options": [
+        {
+          "id": "a",
+          "text": "century",
+          "feedback": "That is a hundred years."
+        },
+        {
+          "id": "b",
+          "text": "time",
+          "feedback": "Which time?"
+        },
+        {
+          "id": "c",
+          "text": "decade"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you call ten years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Decade* is the exact word for ten years.",
+      "difficulty": 0.8
+    },
+    {
+      "id": "t-bridge",
+      "type": "choice",
+      "skills": ["ela.writing.explain-in-a-subject"],
+      "prompt": "Part 1 ends: “By 1900, the mill made 40 tons of paper a day.” Part 2 is about the dirty river. Which **bridge** is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“But what was good for the mill was bad for the river.”"
+        },
+        {
+          "id": "b",
+          "text": "“Rivers are long, and they have water in them.”",
+          "feedback": "What links it with the mill?"
+        },
+        {
+          "id": "c",
+          "text": "“This is the end of part 1, and now here comes part 2.”",
+          "feedback": "Does it say how the two belong together?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one looks back at the mill and forward to the river?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It looks back (*good for the mill*), forward (*bad for the river*) and says how the two differ.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "t-explain-end",
+      "type": "choice",
+      "skills": ["ela.writing.explain-in-a-subject"],
+      "prompt": "Your page explains how a seed becomes a tree: it takes in water, sends down a root, and then grows toward the light. Which **ending** fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“By the way, some people are allergic to trees.”",
+          "feedback": "Is that a new fact, or an end?"
+        },
+        {
+          "id": "b",
+          "text": "“So each large tree began with water, a root and a way to the light.”"
+        },
+        {
+          "id": "c",
+          "text": "“This is why you should all give some money for our new school garden.”",
+          "feedback": "Did the page explain, or did it want to convince?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "It should close the circle, and bring nothing new.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It sums up the three steps in one sentence and leads back to the topic.",
+      "difficulty": 1.0
+    },
+    {
+      "id": "t-objective",
+      "type": "choice",
+      "skills": ["ela.writing.explain-in-a-subject"],
+      "prompt": "Which sentence is **objective**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Sadly, the ugly mill was still there in 1950.”",
+          "feedback": "Which words judge?"
+        },
+        {
+          "id": "b",
+          "text": "“In 1950, the mill employed 320 people.”"
+        },
+        {
+          "id": "c",
+          "text": "“Everyone must admire what the mill did.”",
+          "feedback": "Who says that everyone must?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one only tells what was?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A year, a place and a number, with no judgment of the writer.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "t-story-quote",
+      "type": "choice",
+      "skills": ["ela.writing.write-from-reading"],
+      "prompt": "Story (made up): “Grandpa said that he was not tired. Then he sat down on the third stair and looked at the door as if it stood on a mountain.” You write: “He is more tired than he admits.” Which quote is the best **evidence**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Grandpa said that he was not tired.”",
+          "feedback": "That is what he says. What shows that it is not true?"
+        },
+        {
+          "id": "b",
+          "text": "“Then he sat down”",
+          "feedback": "That is a start. Which words show how far the door is for him?"
+        },
+        {
+          "id": "c",
+          "text": "“looked at the door as if it stood on a mountain”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where do you see what he does not say?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For him, the door is as far away as the top of a mountain. That shows how tired he is.",
+      "difficulty": 1.0
+    },
+    {
+      "id": "t-compare",
+      "type": "choice",
+      "skills": ["ela.writing.write-from-reading"],
+      "prompt": "Poem: “O harbor, hold me, hold me fast.” Story: “She counted the days until the ship would leave again.” (Both are made up.) Which sentence **compares** how they treat the sea?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The poem has a harbor in it, and the story has a ship in it.”",
+          "feedback": "True. What do they feel about it?"
+        },
+        {
+          "id": "b",
+          "text": "“Both are about a life with the sea: one voice wants to stay, the other one wants to go.”"
+        },
+        {
+          "id": "c",
+          "text": "“The poem is older than the story, and that is why its words are harder to read for most of us.”",
+          "feedback": "Do you know that? And what about the sea?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the same, and what differs?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The theme is the same. The wish goes in two directions, and the words *hold me* and *counted the days* show it.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "t-fiction-fact",
+      "type": "choice",
+      "skills": ["ela.writing.write-from-reading"],
+      "prompt": "A novel (made up) plays in the real flood of 1927. The author invents a boy who saves a piano. Why might a writer **change** history like this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "because nobody knows if there was a flood in 1927",
+          "feedback": "The flood is the part that is real."
+        },
+        {
+          "id": "b",
+          "text": "so that readers feel what people lost and tried to save"
+        },
+        {
+          "id": "c",
+          "text": "because history books are not allowed to talk of pianos",
+          "feedback": "Who would forbid it?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can one boy show that a number can’t?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The flood stays true. The boy makes the loss visible in one picture.",
+      "difficulty": 1.0
+    },
+    {
+      "id": "t-judge",
+      "type": "match",
+      "skills": ["ela.writing.write-from-reading"],
+      "prompt": "Article (made up): “Our town needs a zoo. 3,000 people signed for it. A zoo also makes the sky bluer.” Which part of a **judgment** is each sentence? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“The writer asks for a zoo in the town.”",
+          "right": "what the text claims"
+        },
+        {
+          "id": "p2",
+          "left": "“3,000 names show that many people want it.”",
+          "right": "what holds"
+        },
+        {
+          "id": "p3",
+          "left": "“The color of the sky does not belong here.”",
+          "right": "what does not hold"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it what the writer says, praise, or a doubt?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First you say fairly what the text claims. Then you test each reason.",
+      "difficulty": 0.9
+    }
+  ]
+}

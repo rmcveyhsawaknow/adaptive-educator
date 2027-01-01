@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "from-first-line-to-last",
-  "minutes": 26,
+  "minutes": 29,
   "title": "From the first line to the last",
-  "summary": "Nineteen questions on opening, filling, linking and closing a text, on the shape of its sentences, and on spelling and style.",
+  "summary": "Twenty questions on opening, filling, linking and closing a text, on the shape of its sentences, and on spelling and style.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -372,7 +372,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "“Its banks washed out” has its own noun. “Running past the mill” has none: it needs a noun from the sentence that it belongs to.",
+      "explanation": "“Its banks washed out” has its own noun. “Running past the mill” does not say *who* is running. This noun stands in the sentence that it belongs to.",
       "difficulty": 2.45
     },
     {
@@ -549,39 +549,206 @@
       "difficulty": 2.4
     },
     {
-      "id": "line-spelling",
-      "type": "multi",
+      "id": "line-its",
+      "type": "match",
       "skills": ["ela.language.rules-and-choices"],
-      "prompt": "Which lines have a spelling mistake? Pick every right answer.",
-      "options": [
+      "prompt": "Which word fits into each gap?",
+      "pairs": [
         {
           "id": "a",
-          "text": "The bridge was definately closed."
+          "left": "The ship lost ___ mast.",
+          "right": "its"
         },
         {
           "id": "b",
-          "text": "It is necessary to wait.",
-          "feedback": "One c and two times s: this one is right."
+          "left": "___ been a long winter.",
+          "right": "It’s"
         },
         {
           "id": "c",
-          "text": "We received a letter.",
-          "feedback": "After c, it is ei: right."
+          "left": "It cost ___ of money.",
+          "right": "a lot"
         },
         {
           "id": "d",
-          "text": "There was alot of snow."
+          "left": "She is ___ right.",
+          "right": "definitely"
         }
       ],
-      "answers": ["a", "d"],
-      "explanation": "It is *definitely*, and *a lot* is two words.",
+      "explanation": "*Its* belongs to the ship. *It’s* is short for *it has* here. *A lot* is two words. In *definitely*, there is *finite*.",
       "difficulty": 2.2
+    },
+    {
+      "id": "line-spelling",
+      "type": "task",
+      "skills": ["ela.language.rules-and-choices"],
+      "prompt": "Spell two words with the letters.",
+      "explanation": "*Necessary* has one c and two s. In *ceiling*, the two vowels stand after a c, so it is *ei*, as in *receive*.",
+      "difficulty": 2.3,
+      "points": 2,
+      "goal": "Spell two words in the press “Letters,” one after the other. Look closely at the press each time a word is done, and clear it before the next one.\n\n1. “You can’t do without it. It is ___.” Nine letters, and the first is *n*.\n2. “The lamp hangs from the ___.” It is the top side of a room. Seven letters, and the first is *c*.",
+      "materials": [
+        {
+          "id": "line-press",
+          "name": "Press “Letters”",
+          "equipment": "row",
+          "values": {
+            "press": 1
+          }
+        },
+        {
+          "id": "letter-s",
+          "name": "Letter s",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 19
+          }
+        },
+        {
+          "id": "letter-g",
+          "name": "Letter g",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 7
+          }
+        },
+        {
+          "id": "letter-c",
+          "name": "Letter c",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 3
+          }
+        },
+        {
+          "id": "letter-i",
+          "name": "Letter i",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 9
+          }
+        },
+        {
+          "id": "letter-e",
+          "name": "Letter e",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 5
+          }
+        },
+        {
+          "id": "letter-y",
+          "name": "Letter y",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 25
+          }
+        },
+        {
+          "id": "letter-n",
+          "name": "Letter n",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 14
+          }
+        },
+        {
+          "id": "letter-c-2",
+          "name": "One more letter c",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 3
+          }
+        },
+        {
+          "id": "letter-l",
+          "name": "Letter l",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 12
+          }
+        },
+        {
+          "id": "letter-a",
+          "name": "Letter a",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 1
+          }
+        },
+        {
+          "id": "letter-s-2",
+          "name": "One more letter s",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 19
+          }
+        },
+        {
+          "id": "letter-i-2",
+          "name": "One more letter i",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 9
+          }
+        },
+        {
+          "id": "letter-r",
+          "name": "Letter r",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 18
+          }
+        },
+        {
+          "id": "letter-e-2",
+          "name": "One more letter e",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "line-spelling-stage",
+          "title": "Spell it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "lsp-one",
+              "instruction": "“You can’t do without it. It is ___.” Spell the word with nine letters. Then look closely at the press.",
+              "action": "inspect",
+              "target": "line-press",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "necessary"
+              },
+              "feedback": "How often does it have a c, and how often an s?"
+            },
+            {
+              "id": "lsp-two",
+              "instruction": "Clear the press. “The lamp hangs from the ___.” Spell the word with seven letters. Then look closely at the press.",
+              "action": "inspect",
+              "target": "line-press",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "ceiling"
+              },
+              "feedback": "Two vowels stand side by side, just behind a c. Which one comes first then?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "line-guide",
       "type": "multi",
       "skills": ["ela.language.rules-and-choices"],
-      "prompt": "A guide says: “Write months in full. Use figures from 10 on, and words below 10. No capitals for seasons.” Which changes does this line need? “In Spring, on Apr. 4, 9 boats came.” Pick every right answer.",
+      "prompt": "A guide says: “Write months in full. Use figures from 10 on, and words below 10, but always figures in dates. No capitals for seasons.” Which changes does this line need? “In Spring, on Apr. 4, 9 boats came.” Pick every right answer.",
       "options": [
         {
           "id": "a",
@@ -602,7 +769,7 @@
         }
       ],
       "answers": ["a", "b", "c"],
-      "explanation": "“In spring, on April 4, nine boats came.” Only what the guide rules is changed.",
+      "explanation": "“In spring, on April 4, nine boats came.” The 4 stays, as it belongs to a date. Only what the guide rules is changed.",
       "difficulty": 2.4
     }
   ]

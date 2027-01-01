@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-what-matters",
-  "minutes": 33,
+  "minutes": 35,
   "title": "Show what you can do",
-  "summary": "Fourteen questions and five tasks on particles, weight and finding out what something is.",
+  "summary": "Sixteen questions and five tasks on particles, weight and finding out what something is.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -234,7 +234,7 @@
       "id": "two-lumps",
       "type": "choice",
       "skills": ["science.matter.identify-materials"],
-      "prompt": "Two gray lumps look alike. Lump 1 weighs 90 g and lump 2 weighs 20 g. A magnet pulls lump 1, and it does not pull lump 2. How do you know that they are different materials?",
+      "prompt": "Two lumps have the same gray color. Lump 1 is large and weighs 90 g. Lump 2 is small and weighs 20 g. A magnet pulls lump 1, and it does not pull lump 2. How do you know that they are different materials?",
       "options": [
         {
           "id": "a",
@@ -248,7 +248,7 @@
         {
           "id": "c",
           "text": "From their color",
-          "feedback": "They look alike. That does not show a difference."
+          "feedback": "Both are gray. That does not show a difference."
         }
       ],
       "answer": "b",
@@ -300,7 +300,7 @@
       "explanation": "Before, the bowl holds 3 of salt and 4 of water. After, the 3 salt particles are left in the bowl, and the 4 water particles are in the air. None are lost.",
       "difficulty": 0.2,
       "points": 1,
-      "goal": "Salt water stands in a bowl in the sun. Two days later, the bowl is dry. The water is in the air now. Build a model with 3 salt particles and 4 water particles. A **bead** stands for salt, and a **round counter** stands for water. Fill all three trays: “Bowl before,” “Bowl after” and “Air after.” Some beads and counters are left over.",
+      "goal": "Salt water stands in a bowl in the sun. Two days later, the bowl is dry. Build a model with 3 salt particles and 4 water particles. A **bead** stands for salt, and a **round counter** stands for water. There are three trays: “Bowl before,” “Bowl after” and “Air after.” What belongs on each one? Take new beads and counters for each tray, and do not move them on from one tray to another. Some beads and counters are left over.",
       "materials": [
         {
           "id": "t-before",
@@ -350,7 +350,8 @@
                 "property": "placed",
                 "value": 3
               },
-              "feedback": "The bowl holds 3 salt particles before."
+              "feedback": "The bowl holds 3 salt particles before.",
+              "stays": true
             },
             {
               "id": "t-water-before",
@@ -363,7 +364,8 @@
                 "property": "placed",
                 "value": 4
               },
-              "feedback": "The bowl holds 4 water particles before."
+              "feedback": "The bowl holds 4 water particles before.",
+              "stays": true
             },
             {
               "id": "t-salt-after",
@@ -376,7 +378,8 @@
                 "property": "placed",
                 "value": 3
               },
-              "feedback": "The salt does not go into the air. All of it stays in the bowl."
+              "feedback": "The salt does not go into the air. All of it stays in the bowl.",
+              "stays": true
             },
             {
               "id": "t-water-after",
@@ -389,7 +392,8 @@
                 "property": "placed",
                 "value": 4
               },
-              "feedback": "The water has not vanished. All of it is in the air."
+              "feedback": "The water has not vanished. All of it is in the air.",
+              "stays": true
             }
           ]
         }
@@ -487,6 +491,46 @@
       ],
       "explanation": "Nothing got out in either test. 80 grams of ice make 80 grams of water, and 100 + 5 = 105.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-scales-two",
+      "type": "choice",
+      "skills": ["science.matter.conserve-weight"],
+      "prompt": "The picture shows two tests. In test A, ice melts in a **closed** jar. In test B, three tablets fizz in an **open** cup until they are gone. What do the scales tell?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In both tests, some matter vanished.",
+          "feedback": "Matter does not vanish. And look at test A: did its number change?"
+        },
+        {
+          "id": "b",
+          "text": "In A, the ice got lighter as it melted.",
+          "feedback": "Read the two numbers of test A. Are they different?"
+        },
+        {
+          "id": "c",
+          "text": "In A, nothing got out. In B, 3 g of gas got out."
+        },
+        {
+          "id": "d",
+          "text": "In B, the cup lost 261 g.",
+          "feedback": "261 g is what the scale shows after. How much less is that than before?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare the numbers before and after, one test at a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In A, the scale shows 260 g before and after. In B it shows 264 g and then 261 g. 264 − 261 = 3, so 3 g of gas went into the air.",
+      "difficulty": 0.2,
+      "image": {
+        "src": "media/two-scales.svg",
+        "alt": "Four scales. Test A, a closed jar: 260 g before with ice, 260 g after with water. Test B, an open cup: 264 g before with three tablets, 261 g after."
+      }
     },
     {
       "id": "check-soup-cools",
@@ -957,6 +1001,46 @@
       "answer": "a",
       "explanation": "100 − 64 = 36. So 36 g dissolved, and this fits salt. All the grains would have dissolved if they were sugar.",
       "difficulty": 0.1
+    },
+    {
+      "id": "check-weigh-block",
+      "type": "choice",
+      "skills": ["science.matter.identify-materials"],
+      "prompt": "This gray block weighs as much as the scale shows. In the same size, a block of aluminum weighs 27 g, a block of steel 79 g and a block of copper 89 g. What is the block made of?",
+      "options": [
+        {
+          "id": "a",
+          "text": "aluminum, because it is gray",
+          "feedback": "Steel is gray, too. What does the scale show?"
+        },
+        {
+          "id": "b",
+          "text": "steel"
+        },
+        {
+          "id": "c",
+          "text": "copper, because 79 is less than 89",
+          "feedback": "The block must fit the number, and copper weighs 10 g more. Copper is also orange brown."
+        },
+        {
+          "id": "d",
+          "text": "Nobody can tell from a weight.",
+          "feedback": "That is so when the sizes differ. But these blocks all have the same size."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the number of the scale in the list.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The scale shows 79 g. In this size, only steel weighs 79 g. Gray alone would not help, because aluminum is gray, too.",
+      "difficulty": 0.2,
+      "image": {
+        "src": "media/block-on-scale.svg",
+        "alt": "A gray block lies on a scale. The scale shows 79 g."
+      }
     },
     {
       "id": "check-mix-judge",

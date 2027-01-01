@@ -5,7 +5,7 @@
   "summary": "See what time and rate do to the cost of a loan, and how to use a credit card with little or no interest.",
   "skills": ["social-studies.economics.cost-of-credit"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 14,
   "steps": [
     {
       "id": "hook",
@@ -22,6 +22,37 @@
         "alt": "Table for 6,000 dollars at 8 percent. 2 years: 271 a month, 513 interest in all. 4 years: 146 and 1,031. 6 years: 105 and 1,574."
       },
       "body": "With more time, each payment is smaller. But you pay interest for more years. The six-year loan costs three times as much interest as the two-year loan."
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Twice the rate",
+      "item": {
+        "id": "rate-effect",
+        "type": "numeric",
+        "skills": ["social-studies.economics.cost-of-credit"],
+        "prompt": "You borrow \\$2,000 for one year with simple interest. Bank A asks 6%, and card B asks 21%. How many dollars more does B cost?",
+        "answer": 300,
+        "mistakes": [
+          {
+            "answer": 420,
+            "feedback": "This is the cost of B."
+          },
+          {
+            "answer": 120,
+            "feedback": "This is the cost of A."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is the difference in percent?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "21% − 6% = 15%, and 15% of 2,000 = 300. A higher rate costs more in each year, and a longer term adds more years.",
+        "difficulty": 1.35,
+        "unit": "dollars"
+      }
     },
     {
       "id": "worked",

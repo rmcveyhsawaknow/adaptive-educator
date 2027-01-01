@@ -6,26 +6,26 @@ Department of education: [Georgia Department of Education](https://gadoe.org/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
-| Math           | K-2    | 38 + 32 of 114, and 9 with a helper    | 38 + 32 of 114, and 9 with a helper    |
+| Math           | K-2    | 40 + 30 of 114, and 9 with a helper    | 40 + 30 of 114, and 9 with a helper    |
 | Math           | 3-5    | 82 + 33 of 135                         | 82 + 33 of 135                         |
-| Math           | 6-8    | 111 + 23 of 164                        | 111 + 23 of 164                        |
-| Math           | 9-12   | 157 + 149 of 954, and 1 with a helper  | 157 + 149 of 954, and 1 with a helper  |
-| English        | K-2    | 78 + 140 of 584, and 41 with a helper  | 78 + 140 of 584, and 41 with a helper  |
-| English        | 3-5    | 95 + 192 of 501, and 45 with a helper  | 95 + 192 of 501, and 45 with a helper  |
-| English        | 6-8    | 36 + 185 of 431, and 47 with a helper  | 36 + 185 of 431, and 47 with a helper  |
-| English        | 9-12   | 55 + 303 of 604, and 102 with a helper | 55 + 303 of 604, and 102 with a helper |
+| Math           | 6-8    | 120 + 16 of 164                        | 120 + 16 of 164                        |
+| Math           | 9-12   | 196 + 141 of 954, and 1 with a helper  | 196 + 141 of 954, and 1 with a helper  |
+| English        | K-2    | 78 + 143 of 584, and 43 with a helper  | 78 + 143 of 584, and 43 with a helper  |
+| English        | 3-5    | 104 + 202 of 501, and 73 with a helper | 104 + 202 of 501, and 73 with a helper |
+| English        | 6-8    | 62 + 204 of 431, and 75 with a helper  | 62 + 204 of 431, and 75 with a helper  |
+| English        | 9-12   | 78 + 264 of 604, and 155 with a helper | 78 + 264 of 604, and 155 with a helper |
 | Science        | K-2    | 10 + 22 of 47, and 2 with a helper     | 10 + 22 of 47, and 2 with a helper     |
 | Science        | 3-5    | 8 + 25 of 58                           | 8 + 25 of 58                           |
-| Science        | 6-8    | 24 + 28 of 66                          | 24 + 28 of 66                          |
-| Science        | 9-12   | 23 + 206 of 427                        | 23 + 206 of 427                        |
-| Social studies | K-2    | 5 + 15 of 80                           | 5 + 15 of 80                           |
+| Science        | 6-8    | 25 + 27 of 66                          | 25 + 27 of 66                          |
+| Science        | 9-12   | 38 + 194 of 427, and 5 with a helper   | 38 + 194 of 427, and 5 with a helper   |
+| Social studies | K-2    | 6 + 14 of 80                           | 6 + 14 of 80                           |
 | Social studies | 3-5    | 8 + 45 of 113                          | 8 + 45 of 113                          |
-| Social studies | 6-8    | 18 + 70 of 299                         | 18 + 70 of 299                         |
-| Social studies | 9-12   | 16 + 150 of 719                        | 16 + 150 of 719                        |
+| Social studies | 6-8    | 19 + 83 of 299, and 7 with a helper    | 19 + 83 of 299, and 7 with a helper    |
+| Social studies | 9-12   | 28 + 161 of 719, and 10 with a helper  | 28 + 161 of 719, and 10 with a helper  |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 7 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
 

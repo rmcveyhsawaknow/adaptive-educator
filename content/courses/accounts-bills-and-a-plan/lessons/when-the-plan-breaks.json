@@ -5,7 +5,7 @@
   "summary": "Adjust a budget when income falls, prices rise or life changes.",
   "skills": ["social-studies.economics.savings-plan"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -134,7 +134,7 @@
       "id": "life",
       "type": "text",
       "title": "Three things that change every plan",
-      "body": "- *Prices*: with inflation of 5%, food for \\$360 costs \\$378 a year later. A plan from last year is too small.\n- *Taxes*: a new job, a raise or a move to another state changes your take-home pay.\n- *Life*: a baby, a wedding, an illness, a move. Each one brings new costs and drops old ones.\n\nSo look at the plan when something changes, and at least once a year."
+      "body": "- *Prices*: with inflation of 5%, food for \\$360 costs \\$378 a year later. A plan from last year is too small.\n- *Taxes*: a new job, a raise or a move to another state changes your take-home pay. With a raise of \\$200 a month, perhaps \\$150 arrive. Plan with what arrives.\n- *Life*: a baby, a wedding, an illness, a move. Each one brings new costs and drops old ones.\n\nSo look at the plan when something changes, and at least once a year."
     },
     {
       "id": "try-inflate",
@@ -168,6 +168,72 @@
         ],
         "explanation": "16 + 15 = 31.",
         "difficulty": 2.0,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-tax",
+      "type": "check",
+      "title": "A move to another state",
+      "item": {
+        "id": "tax-budget",
+        "type": "numeric",
+        "skills": ["social-studies.economics.savings-plan"],
+        "prompt": "Zoe earns \\$3,000 a month before taxes. Now \\$520 of tax come off. In her new state, it will be \\$610. Her new rent is \\$60 lower. How many dollars less can she plan each month? (The numbers are made up.)",
+        "answer": 30,
+        "mistakes": [
+          {
+            "answer": 90,
+            "feedback": "The rent changes, too."
+          },
+          {
+            "answer": 150,
+            "feedback": "The lower rent helps her. Take it off."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How much more tax, and how much less rent?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "610 − 520 = 90 more tax, and 90 − 60 = 30. A lower rent alone does not show if a move pays.",
+        "difficulty": 2.0,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-baby",
+      "type": "check",
+      "title": "Three become a family",
+      "item": {
+        "id": "baby-budget",
+        "type": "numeric",
+        "skills": ["social-studies.economics.savings-plan"],
+        "prompt": "Ivo and Lea expect a baby. New each month: \\$90 for diapers, \\$240 for child care, \\$70 for the health plan. They go out less, which saves \\$130, and a credit lowers their tax by \\$180 a month. How many dollars a month does the plan still lack? (The numbers are made up.)",
+        "answer": 90,
+        "mistakes": [
+          {
+            "answer": 400,
+            "feedback": "This is all that is new. What falls away?"
+          },
+          {
+            "answer": 270,
+            "feedback": "The tax changes as well."
+          },
+          {
+            "answer": 220,
+            "feedback": "They also go out less."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Add what is new. Then take away the two things that help.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "90 + 240 + 70 = 400, and 400 − 130 − 180 = 90. This sum has to come from wants, cheaper needs or the monthly saving.",
+        "difficulty": 2.45,
         "unit": "dollars"
       }
     },

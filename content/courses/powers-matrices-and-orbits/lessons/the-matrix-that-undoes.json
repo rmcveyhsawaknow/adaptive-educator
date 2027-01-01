@@ -1,0 +1,328 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-matrix-that-undoes",
+  "title": "The matrix that undoes",
+  "summary": "Find the inverse of a 2 × 2 matrix, test it, and see when there is none.",
+  "skills": ["math.numbers.inverse-matrices"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-write",
+        "type": "choice",
+        "skills": ["math.numbers.inverse-matrices"],
+        "prompt": "Which is the second row of the matrix for 8x + y = 3 and x = 6 + 2y?",
+        "options": [
+          {
+            "id": "a",
+            "text": "(1, 2)",
+            "feedback": "Bring 2y to the left: it gets a minus."
+          },
+          {
+            "id": "b",
+            "text": "(1, −2)"
+          },
+          {
+            "id": "c",
+            "text": "(6, 2)",
+            "feedback": "6 is the result."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "x − 2y = 6",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before x stands 1, and before y −2.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One fifth of a matrix",
+      "body": "5x = 40. You multiply by ⅕, because ⅕ · 5 = 1, and 1 · x is x. For a matrix A, look for a matrix that gives “1” as well. What is the 1 among the matrices?"
+    },
+    {
+      "id": "identity",
+      "type": "text",
+      "title": "The 1 among the matrices",
+      "body": "$I = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$ is the **identity matrix**. It changes nothing: I × x = x. The **inverse** $A^{-1}$ is the matrix for which $A^{-1} \\times A = I$.",
+      "sources": ["mit-inverse"]
+    },
+    {
+      "id": "formula",
+      "type": "text",
+      "title": "The recipe for 2 × 2",
+      "body": "For $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$:\n\n1. Work out the **determinant** D = ad − bc.\n2. Let a and d change places. Give b and c the other sign.\n3. Divide each entry by D.\n\n$A^{-1} = \\frac{1}{ad - bc} \\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$",
+      "sources": ["mit-inverse"]
+    },
+    {
+      "id": "find",
+      "type": "example",
+      "title": "Find one, and test it",
+      "problem": "Find the inverse of $\\begin{bmatrix} 5 & 2 \\\\ 7 & 3 \\end{bmatrix}$.",
+      "work": [
+        "D = 5 · 3 − 2 · 7 = 1.",
+        "5 and 3 change places, and 2 and 7 get a minus: $\\begin{bmatrix} 3 & -2 \\\\ -7 & 5 \\end{bmatrix}$. Dividing by 1 changes nothing.",
+        "Test, row by column: 3 · 5 − 2 · 7 = 1, and 3 · 2 − 2 · 3 = 0. Then −7 · 5 + 5 · 7 = 0, and −7 · 2 + 5 · 3 = 1."
+      ],
+      "answer": "$A^{-1} = \\begin{bmatrix} 3 & -2 \\\\ -7 & 5 \\end{bmatrix}$. The test gives I. Always do it: one wrong sign, and nothing fits. Here D was 1. When it is another number, divide all four entries by it at the end.",
+      "sources": ["mit-inverse"]
+    },
+    {
+      "id": "none",
+      "type": "text",
+      "title": "When there is none",
+      "body": "For $\\begin{bmatrix} 2 & 4 \\\\ 1 & 2 \\end{bmatrix}$, D = 2 · 2 − 4 · 1 = 0. You can’t divide by 0. So this matrix has **no inverse**.\n\nLook at its rows: the first is twice the second. The system 2x + 4y = … and x + 2y = … has two lines with the same direction. They never cross, or they are the same line. So there is no single solution, and no matrix can give one.",
+      "sources": ["mit-inverse"]
+    },
+    {
+      "id": "try-det",
+      "type": "check",
+      "title": "The determinant",
+      "item": {
+        "id": "determinant",
+        "type": "numeric",
+        "skills": ["math.numbers.inverse-matrices"],
+        "prompt": "What is the determinant of $\\begin{bmatrix} 6 & -1 \\\\ 4 & 2 \\end{bmatrix}$?",
+        "answer": 16,
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "−(−1) · 4 is +4."
+          },
+          {
+            "answer": 12,
+            "feedback": "Take away the other product: (−1) · 4."
+          }
+        ],
+        "hints": [
+          {
+            "text": "6 · 2 − (−1) · 4",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 + 4 = 16.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "try-inverse",
+      "type": "check",
+      "title": "Find the inverse",
+      "item": {
+        "id": "find-inverse",
+        "type": "choice",
+        "skills": ["math.numbers.inverse-matrices"],
+        "prompt": "What is the inverse of $\\begin{bmatrix} 4 & 3 \\\\ 5 & 4 \\end{bmatrix}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\begin{bmatrix} -4 & 3 \\\\ 5 & -4 \\end{bmatrix}$",
+            "feedback": "The other two get the minus: 3 and 5."
+          },
+          {
+            "id": "b",
+            "text": "$\\begin{bmatrix} 4 & 5 \\\\ 3 & 4 \\end{bmatrix}$",
+            "feedback": "Nothing has been undone. The signs are missing."
+          },
+          {
+            "id": "c",
+            "text": "$\\begin{bmatrix} 4 & -3 \\\\ -5 & 4 \\end{bmatrix}$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "D = 16 − 15",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "D = 1. 4 and 4 change places, and 3 and 5 get a minus.",
+        "difficulty": 2.4
+      },
+      "others": [
+        {
+          "id": "inverse-entry",
+          "type": "numeric",
+          "skills": ["math.numbers.inverse-matrices"],
+          "prompt": "The inverse of $\\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}$ is $\\begin{bmatrix} 1 & -1 \\\\ -1 & k \\end{bmatrix}$. What is k?",
+          "answer": 2,
+          "mistakes": [
+            {
+              "answer": 1,
+              "feedback": "a and d change places."
+            }
+          ],
+          "hints": [
+            {
+              "text": "D = 1, and the 2 goes to the other corner.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "k = 2. Test: −1 · 1 + 2 · 1 = 1.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "inverse-fraction",
+          "type": "numeric",
+          "skills": ["math.numbers.inverse-matrices"],
+          "prompt": "$A = \\begin{bmatrix} 3 & 1 \\\\ 4 & 2 \\end{bmatrix}$. Which number stands in the **first row, second column** of $A^{-1}$? Type a decimal.",
+          "answer": -0.5,
+          "mistakes": [
+            {
+              "answer": -1,
+              "feedback": "Divide by the determinant."
+            },
+            {
+              "answer": 0.5,
+              "feedback": "This entry gets a minus."
+            }
+          ],
+          "hints": [
+            {
+              "text": "D = 6 − 4 = 2",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "−1 ÷ 2 = −0.5.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "try-divide",
+      "type": "check",
+      "title": "When D is not 1",
+      "item": {
+        "id": "inverse-divide",
+        "type": "match",
+        "skills": ["math.numbers.inverse-matrices"],
+        "prompt": "Build the inverse of $\\begin{bmatrix} 4 & 3 \\\\ 2 & 2 \\end{bmatrix}$. Work out D first, and do not forget to divide. Match each place with its number.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "top left",
+            "right": "1"
+          },
+          {
+            "id": "b",
+            "left": "top right",
+            "right": "−1.5"
+          },
+          {
+            "id": "c",
+            "left": "bottom left",
+            "right": "−1"
+          },
+          {
+            "id": "d",
+            "left": "bottom right",
+            "right": "2"
+          }
+        ],
+        "hints": [
+          {
+            "text": "D = 4 · 2 − 3 · 2. Change places, change signs, and then divide all four by D.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "D = 2. From 2, −3, −2 and 4 you get 1, −1.5, −1 and 2. Test: 1 · 4 − 1.5 · 2 = 1.",
+        "difficulty": 2.45
+      }
+    },
+    {
+      "id": "try-none",
+      "type": "check",
+      "title": "Which one has none?",
+      "item": {
+        "id": "no-inverse",
+        "type": "choice",
+        "skills": ["math.numbers.inverse-matrices"],
+        "prompt": "Which matrix has no inverse?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\begin{bmatrix} 6 & 9 \\\\ 4 & 6 \\end{bmatrix}$"
+          },
+          {
+            "id": "b",
+            "text": "$\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$",
+            "feedback": "Its determinant is 0 − 1 = −1."
+          },
+          {
+            "id": "c",
+            "text": "$\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$",
+            "feedback": "Its determinant is 4 − 6 = −2."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "For which one is ad − bc = 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "36 − 36 = 0. The first row is 1.5 times the second.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-meaning",
+      "type": "check",
+      "title": "What does D = 0 mean?",
+      "item": {
+        "id": "det-zero",
+        "type": "choice",
+        "skills": ["math.numbers.inverse-matrices"],
+        "prompt": "The determinant of A is 0. What does this say about the system Ax = b?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Its solution is x = 0 and y = 0.",
+            "feedback": "Only if b is 0 is this a solution at all."
+          },
+          {
+            "id": "b",
+            "text": "It has no solution, or endlessly many, but never just one."
+          },
+          {
+            "id": "c",
+            "text": "It can never be solved, whatever two numbers stand in b.",
+            "feedback": "If both lines are the same, each point on them is a solution."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do the two lines look like?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lines have the same direction. So they never meet, or they are one line.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "The recipe says: change places, change signs, divide by D. Why does that work?\n\nMultiply A by the matrix with changed places and signs.",
+      "work": ["a · d + b · (−c) is the first entry."],
+      "answer": "The result has ad − bc in two corners and 0 in the others: ad − bc, then −ab + ba = 0, then cd − dc = 0, and again ad − bc. Divide by ad − bc, and I is left."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Solve it once and for all”. Now the theater gets its answer."
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   "summary": "Get your credit report for free, read each part, and dispute what is wrong.",
   "skills": ["social-studies.economics.credit-record"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 17,
   "steps": [
     {
       "id": "hook",
@@ -142,8 +142,136 @@
       "id": "free",
       "type": "text",
       "title": "Free, once a year at least",
-      "body": "By US law, each of the three has to give you your report for free once every 12 months, if you ask. The official way is one shared website, AnnualCreditReport.com, or its phone line or letter. You also get a free one after someone turns you down because of a report. Offers with a similar name may cost money.\n\nLook once a year, and before a large loan. You may find mistakes, or accounts that a thief opened.",
-      "sources": ["free-report", "ct-report"]
+      "body": "By US law, each of the three has to give you your report for free once every 12 months, if you ask in the official way: on one shared website, AnnualCreditReport.com, or by its phone line or its letter. You also get a free one after someone turns you down because of a report. Offers with a similar name may cost money.\n\nLook at least once a year, and before a large loan. You may find mistakes, or accounts that a thief opened. The law promises one free report a year. The site may let you look more often.\n\nIf you fear a thief, ask each bureau for a **credit freeze**. Then no new lender can see your report, so nobody can open an account in your name. It is free, and you can lift it when you need a loan.",
+      "sources": ["free-report", "ct-report", "freeze"]
+    },
+    {
+      "id": "try-bureaus",
+      "type": "check",
+      "title": "Who has your file?",
+      "item": {
+        "id": "three-names",
+        "type": "multi",
+        "skills": ["social-studies.economics.credit-record"],
+        "prompt": "From which companies do you get your free credit reports? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Equifax"
+          },
+          {
+            "id": "b",
+            "text": "the Federal Reserve",
+            "feedback": "This is the central bank. It keeps no reports about people."
+          },
+          {
+            "id": "c",
+            "text": "Experian"
+          },
+          {
+            "id": "d",
+            "text": "TransUnion"
+          },
+          {
+            "id": "e",
+            "text": "your state’s motor vehicle office",
+            "feedback": "It knows your license, but not your debts."
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "There are three of them.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Equifax, Experian and TransUnion are the three large bureaus. You can ask all three through AnnualCreditReport.com.",
+        "difficulty": 1.55,
+        "sources": ["ct-report"]
+      }
+    },
+    {
+      "id": "try-free-way",
+      "type": "check",
+      "title": "How do you get it?",
+      "item": {
+        "id": "free-way",
+        "type": "multi",
+        "skills": ["social-studies.economics.credit-record"],
+        "prompt": "Ana wants the free reports that the law promises her. What works? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "She asks on AnnualCreditReport.com."
+          },
+          {
+            "id": "b",
+            "text": "She calls the phone line of that site, or sends its letter."
+          },
+          {
+            "id": "c",
+            "text": "She pays \\$20 to a site with a similar name.",
+            "feedback": "The official way costs nothing."
+          },
+          {
+            "id": "d",
+            "text": "She sends a letter of her own to each bureau, and never uses the shared way.",
+            "feedback": "The free yearly report comes only through the shared site, its phone line or its letter."
+          },
+          {
+            "id": "e",
+            "text": "She waits until they come by mail each January.",
+            "feedback": "They come only if you ask."
+          }
+        ],
+        "answers": ["a", "b"],
+        "hints": [
+          {
+            "text": "What is free, and who has to ask?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There is one shared, official way: the website, its phone line or its letter. Through it, she gets a free report from each of the three bureaus once every 12 months.",
+        "difficulty": 2.0,
+        "sources": ["free-report", "ct-report"]
+      }
+    },
+    {
+      "id": "try-look",
+      "type": "check",
+      "title": "Why look?",
+      "item": {
+        "id": "look-why",
+        "type": "choice",
+        "skills": ["social-studies.economics.credit-record"],
+        "prompt": "Ada has no loan and wants none this year. Why should she still ask for her report?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because each look raises her score a little.",
+            "feedback": "Looking at your own report changes nothing."
+          },
+          {
+            "id": "b",
+            "text": "Because a thief may have opened an account in her name."
+          },
+          {
+            "id": "c",
+            "text": "Because the bureaus delete all reports that nobody asks for.",
+            "feedback": "They keep them, asked or not."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What could be in the report that she knows nothing about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A mistake or a theft is easier to stop when you find it early. She would not hear of it in any other way.",
+        "difficulty": 2.0,
+        "sources": ["free-report", "freeze"]
+      }
     },
     {
       "id": "worked",

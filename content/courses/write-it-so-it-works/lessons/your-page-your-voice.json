@@ -1,0 +1,188 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "your-page-your-voice",
+  "title": "Your page, your voice",
+  "summary": "You wrote a page in standard English, checked it three times, and told it to a helper.",
+  "skills": [
+    "ela.language.build-sentences",
+    "ela.language.verbs-at-work",
+    "ela.language.marks-that-matter",
+    "ela.language.one-voice"
+  ],
+  "modalities": ["read", "hands-on"],
+  "minutes": 44,
+  "steps": [
+    {
+      "id": "plan-first",
+      "type": "text",
+      "title": "One page, twice",
+      "body": "You will tell the same thing in two ways: first on paper, and then aloud. Choose something that you know well: how to do something, or a day that you remember. Your reader does not know you, so write in standard English, in your own words."
+    },
+    {
+      "id": "sample",
+      "type": "example",
+      "title": "From draft to page",
+      "problem": "How does a good beginning look?",
+      "work": [
+        "Draft: “So me and my grandpa we fix bikes and its fun.”",
+        "Tools: *my grandpa and I*. One sentence has to end. *It’s*.",
+        "Mix the lengths, and choose an exact word in place of *fun*."
+      ],
+      "answer": "“My grandpa and I fix bicycles. Every Saturday, people bring us the ones that nobody else wants, and by evening most of them roll again. It’s the best job in town.”"
+    },
+    {
+      "id": "check-page",
+      "type": "check",
+      "title": "Check a page first",
+      "item": {
+        "id": "page-ready",
+        "type": "choice",
+        "skills": ["ela.language.one-voice"],
+        "prompt": "Which sentence is ready for the page?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“First you take off the wheel, then you looks for the hole.”",
+            "feedback": "Listen to the second verb."
+          },
+          {
+            "id": "b",
+            "text": "“First, take off the wheel. Then look for the hole.”"
+          },
+          {
+            "id": "c",
+            "text": "“First you gotta get the wheel off, like, and find the hole.”",
+            "feedback": "Would that stand in a manual?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Use the tools: the verb, the talk words, the end of each sentence.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both sentences are whole, the verbs fit, and there are no talk words.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "page-easy",
+          "type": "choice",
+          "skills": ["ela.language.one-voice"],
+          "prompt": "Why do you read your page aloud before you show it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "so that it gets longer",
+              "feedback": "Does reading add words?"
+            },
+            {
+              "id": "b",
+              "text": "so that others in the house can hear how loud you are",
+              "feedback": "Is the page about that?"
+            },
+            {
+              "id": "c",
+              "text": "so that you notice missing words and broken sentences"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does your eye do with a text that it knows already?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Your eye sees what you meant. Your ear hears what is there.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "page-hard",
+          "type": "choice",
+          "skills": ["ela.language.one-voice"],
+          "prompt": "Four sentences in a row: “I take the wheel. I clean it. I check it. I put it back.” What makes them better?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Join some of them, and keep one short: “I take the wheel, clean it and check it. Then back it goes.”"
+            },
+            {
+              "id": "b",
+              "text": "Put an exclamation mark after each one, so that they sound more lively.",
+              "feedback": "Would they still all be alike?"
+            },
+            {
+              "id": "c",
+              "text": "Write *I* in capitals, and leave them as they are.",
+              "feedback": "What is the same in all four?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Listen to the beat. What is the same each time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They all begin with *I* and are about equally long. One joined sentence and one short one give a better beat.",
+          "difficulty": 1.6
+        }
+      ]
+    },
+    {
+      "id": "page-and-voice",
+      "type": "helper",
+      "title": "Show it and tell it",
+      "skills": [
+        "ela.language.build-sentences",
+        "ela.language.verbs-at-work",
+        "ela.language.marks-that-matter",
+        "ela.language.one-voice"
+      ],
+      "difficulty": 1.1,
+      "minutes": 40,
+      "body": "1. Write a page of about 15 sentences in standard English.\n2. Look for your own two spots. Then take the three last looks: capitals, marks, spelling.\n3. Read the page aloud to yourself, slowly. Put in the words that are missing, and end each sentence.\n4. Give the page to your helper.\n5. Put the page away. Tell your helper the same thing in one or two minutes, as if you spoke to a full room, in whole sentences.",
+      "things": ["paper and a pencil, or a screen to write on", "a dictionary, if you have one"],
+      "lookFor": [
+        {
+          "id": "whole",
+          "text": "Each sentence on the page is whole, and each verb fits its person",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "who",
+          "text": "It is always clear who “he,” “she,” “it” or “they” is",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "marks",
+          "text": "Each sentence has a capital and an end mark, and names have capitals",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "spelled",
+          "text": "No more than three words on the page are spelled wrong",
+          "must": true,
+          "back": "plan-first"
+        },
+        {
+          "id": "chosen",
+          "text": "Long and short sentences take turns, and at least two words are very exact",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "told",
+          "text": "Told it aloud in whole sentences and in standard English",
+          "must": true,
+          "back": "plan-first"
+        }
+      ],
+      "enough": 6
+    }
+  ]
+}

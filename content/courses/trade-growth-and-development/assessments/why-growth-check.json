@@ -1,0 +1,360 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "why-growth-check",
+  "minutes": 25,
+  "title": "Tools, skills, ideas and trade",
+  "summary": "Twelve tasks: tell what raises productivity, explain how it reaches people, and say why countries trade goods and services.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "growth-causes",
+      "title": "Tools, skills and ideas",
+      "domains": ["social-studies.economics.growth-causes"],
+      "floor": 0.25
+    },
+    {
+      "id": "trade-gains",
+      "title": "Why countries trade",
+      "domains": ["social-studies.economics.trade-gains"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "wg-kinds",
+      "type": "match",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "Match each example with its kind.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a railroad to the mine",
+          "right": "capital good"
+        },
+        {
+          "id": "b",
+          "left": "night school for nurses",
+          "right": "human capital"
+        },
+        {
+          "id": "c",
+          "left": "a seed that needs less water",
+          "right": "technology"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it a thing, a skill, or a better way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A railroad carries goods, a school adds skill, and the seed is a new idea that many can use.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "wg-times",
+      "type": "numeric",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "A team lays 40 meters of cable in a day by hand. With a digger, it lays 300. How many times as much is this?",
+      "answer": 7.5,
+      "mistakes": [
+        {
+          "answer": 260,
+          "feedback": "That is how much more. Divide."
+        }
+      ],
+      "hints": [
+        {
+          "text": "300 ÷ 40",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7.5 times as much.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "wg-cost",
+      "type": "numeric",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "A tailor earns \\$18 an hour and sews 2 shirts. After a course, it is 3 an hour, and the wage goes up to \\$21. What is the wage cost of a shirt now, in dollars?",
+      "answer": 7,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "That was the cost before."
+        },
+        {
+          "answer": 6,
+          "feedback": "The wage has gone up, too."
+        }
+      ],
+      "hints": [
+        {
+          "text": "21 ÷ 3",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "\\$7, down from \\$9. Pay is up, and the shirt still costs less.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "wg-chain",
+      "type": "order",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "How can a new road raise the standard of living in a valley? Put the explanation in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Trucks reach the market in one hour, and no longer in six."
+        },
+        {
+          "id": "b",
+          "text": "A farmer sells more, and less fruit rots on the way."
+        },
+        {
+          "id": "c",
+          "text": "Each hour of the farmer’s work brings more money."
+        },
+        {
+          "id": "d",
+          "text": "The family can pay for school and a doctor."
+        }
+      ],
+      "explanation": "From the road to the work, to the income, to the life of the family.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "wg-tech",
+      "type": "choice",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "Why does technology matter most in the long run?",
+      "options": [
+        {
+          "id": "a",
+          "text": "New machines are always cheaper than old ones, so every firm can buy them.",
+          "feedback": "Many cost more."
+        },
+        {
+          "id": "b",
+          "text": "A better idea can be used by everyone at once, and it does not wear out."
+        },
+        {
+          "id": "c",
+          "text": "It makes schools and tools unnecessary.",
+          "feedback": "Skilled people find ideas, and tools put them to use."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens when you add a tenth machine for the same worker?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More of the same tools helps less and less. Ideas keep the gain going.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "wg-hole",
+      "type": "choice",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "A country doubles its money for schools. Ten years later, output for each worker has hardly risen. Which fact explains this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Schools never raise output, as people learn their work only on the job itself.",
+          "feedback": "Elsewhere they did."
+        },
+        {
+          "id": "b",
+          "text": "Ten years is enough for everyone to finish school.",
+          "feedback": "Then it should have risen."
+        },
+        {
+          "id": "c",
+          "text": "There are no machines or firms in which graduates could use what they learned."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do skills need in order to bring more?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Skills, tools and ideas help each other. One alone often does little.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "wg-average",
+      "type": "choice",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "Income per person rises by 30%. What can you say for sure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each family earns 30% more, and can now pay for more than ten years ago.",
+          "feedback": "It is an average."
+        },
+        {
+          "id": "b",
+          "text": "The country can pay for more, but you do not yet know who got the gain."
+        },
+        {
+          "id": "c",
+          "text": "Nobody is poor any more.",
+          "feedback": "An average does not show this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does an average hide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Growth makes a better life possible. Then look at who gets it.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "wg-invest",
+      "type": "choice",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "Which of these is an *investment*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A family buys ice cream for a party.",
+          "feedback": "It is gone in the evening."
+        },
+        {
+          "id": "b",
+          "text": "A town burns fuel to light its streets and squares tonight.",
+          "feedback": "It brings nothing later."
+        },
+        {
+          "id": "c",
+          "text": "A village spends its savings on a pump for its fields."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one gives something up today for more later?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pump brings a larger harvest year after year.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "wg-explain",
+      "type": "choice",
+      "skills": ["social-studies.economics.growth-causes"],
+      "prompt": "Which explanation has no hole?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The dairy bought a cooling tank, and its workers learned to run it. Less milk spoils, so each hour brings more milk to sell. So it raised wages by 10%.”"
+        },
+        {
+          "id": "b",
+          "text": "“The dairy bought a cooling tank, so the workers are richer.”",
+          "feedback": "What happens between the tank and the wages?"
+        },
+        {
+          "id": "c",
+          "text": "“The workers are richer, so the dairy must have got better at its work.”",
+          "feedback": "They could be richer for another reason."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Go along: tool, skill, hour, pay. Which one names all of them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It goes step by step from the tool to the pay, and it names the skill that the tool needs.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "wg-give-up",
+      "type": "numeric",
+      "skills": ["social-studies.economics.trade-gains"],
+      "prompt": "In a week, a worker in Gale can make 12 coats or plan 3 houses. How many coats does one plan cost?",
+      "answer": 4,
+      "mistakes": [
+        {
+          "answer": 0.25,
+          "feedback": "This is what a coat costs in plans."
+        }
+      ],
+      "explanation": "12 ÷ 3 = 4 coats.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "wg-service",
+      "type": "choice",
+      "skills": ["social-studies.economics.trade-gains"],
+      "prompt": "In Gale, a plan for a house costs 4 coats, and in Hale 6. Hale is a poor country, and its workers make fewer of both. What will the two trade?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, as Gale is better at both",
+          "feedback": "Being better at both does not decide it."
+        },
+        {
+          "id": "b",
+          "text": "Gale sells plans, and Hale sells coats."
+        },
+        {
+          "id": "c",
+          "text": "Gale sells coats, and Hale sells plans.",
+          "feedback": "Who gives up less for a plan?"
+        },
+        {
+          "id": "d",
+          "text": "Hale sells both, since its wages are low",
+          "feedback": "It can’t give up less for both."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Gale gives up fewer coats for a plan. So it has the comparative advantage in this service, and Hale has it in coats.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "wg-why-both",
+      "type": "order",
+      "skills": ["social-studies.economics.trade-gains"],
+      "prompt": "Why do **both** gain when Gale gives 1 plan for 5 coats of Hale? A plan costs Gale 4 coats, and Hale 6. Begin with Gale, and put the explanation in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "For a plan, Gale has to give up 4 coats of its own."
+        },
+        {
+          "id": "b",
+          "text": "By trade, it gets 5 coats for it: one more."
+        },
+        {
+          "id": "c",
+          "text": "Hale, for its part, would have to give up 6 coats to make the plan itself."
+        },
+        {
+          "id": "d",
+          "text": "By trade, it gives only 5: one fewer."
+        },
+        {
+          "id": "e",
+          "text": "So the price lies between the two costs, and each side is better off by a coat."
+        }
+      ],
+      "explanation": "Each country is compared with what it could do alone, and not with the other.",
+      "difficulty": 2.9
+    }
+  ]
+}

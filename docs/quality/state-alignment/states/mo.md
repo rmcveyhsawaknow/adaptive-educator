@@ -6,27 +6,27 @@ Department of education: [Missouri Department of Elementary and Secondary Educat
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                  | With all courses                       |
 | ---------------- | ------ | -------------------------------------- | -------------------------------------- |
-| Math             | K-2    | 53 + 27 of 96, and 10 with a helper    | 53 + 27 of 96, and 10 with a helper    |
+| Math             | K-2    | 54 + 26 of 96, and 10 with a helper    | 54 + 26 of 96, and 10 with a helper    |
 | Math             | 3-5    | 111 + 23 of 136                        | 111 + 23 of 136                        |
-| Math             | 6-8    | 174 + 15 of 193                        | 174 + 15 of 193                        |
-| Math             | 9-12   | 115 + 19 of 142, and 2 with a helper   | 115 + 19 of 142, and 2 with a helper   |
-| English          | K-2    | 104 + 90 of 404, and 70 with a helper  | 104 + 90 of 404, and 70 with a helper  |
-| English          | 3-5    | 121 + 153 of 430, and 66 with a helper | 121 + 153 of 430, and 66 with a helper |
-| English          | 6-8    | 51 + 21 of 123, and 16 with a helper   | 51 + 21 of 123, and 16 with a helper   |
-| English          | 9-12   | 19 + 32 of 76, and 4 with a helper     | 19 + 32 of 76, and 4 with a helper     |
+| Math             | 6-8    | 179 + 11 of 193                        | 179 + 11 of 193                        |
+| Math             | 9-12   | 127 + 11 of 142, and 2 with a helper   | 127 + 11 of 142, and 2 with a helper   |
+| English          | K-2    | 104 + 92 of 404, and 75 with a helper  | 104 + 92 of 404, and 75 with a helper  |
+| English          | 3-5    | 124 + 150 of 430, and 98 with a helper | 124 + 150 of 430, and 98 with a helper |
+| English          | 6-8    | 56 + 23 of 123, and 36 with a helper   | 56 + 23 of 123, and 36 with a helper   |
+| English          | 9-12   | 24 + 35 of 76, and 14 with a helper    | 24 + 35 of 76, and 14 with a helper    |
 | Science          | K-2    | 20 + 7 of 38, and 9 with a helper      | 20 + 7 of 38, and 9 with a helper      |
 | Science          | 3-5    | 41 + 8 of 51                           | 41 + 8 of 51                           |
-| Science          | 6-8    | 49 + 5 of 54                           | 49 + 5 of 54                           |
-| Science          | 9-12   | 33 + 36 of 71                          | 33 + 36 of 71                          |
-| Social studies   | K-2    | 16 + 39 of 98, and 2 with a helper     | 16 + 39 of 98, and 2 with a helper     |
+| Science          | 6-8    | 50 + 3 of 54, and 1 with a helper      | 50 + 3 of 54, and 1 with a helper      |
+| Science          | 9-12   | 60 + 3 of 71, and 8 with a helper      | 60 + 3 of 71, and 8 with a helper      |
+| Social studies   | K-2    | 17 + 38 of 98, and 2 with a helper     | 17 + 38 of 98, and 2 with a helper     |
 | Social studies   | 3-5    | 16 + 60 of 158, and 9 with a helper    | 16 + 60 of 158, and 9 with a helper    |
-| Social studies   | 6-8    | 11 + 66 of 176                         | 11 + 66 of 176                         |
-| Social studies   | 9-12   | 5 + 61 of 213                          | 5 + 61 of 213                          |
-| Personal finance | 9-12   | 0 + 32 of 73                           | 3 + 56 of 73                           |
+| Social studies   | 6-8    | 12 + 68 of 176                         | 12 + 68 of 176                         |
+| Social studies   | 9-12   | 10 + 60 of 213                         | 10 + 60 of 213                         |
+| Personal finance | 9-12   | 45 + 13 of 73, and 1 with a helper     | 45 + 13 of 73, and 1 with a helper     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 13 of our courses with tests or program standards of Missouri. What they found stands in the result of each course.
 

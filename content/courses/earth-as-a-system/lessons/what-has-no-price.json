@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-has-no-price",
+  "title": "What has no price",
+  "summary": "You put looks and culture into a comparison of plans, and rank criteria so that others can follow.",
+  "skills": ["science.practices.evaluate-solutions"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-weights",
+        "type": "choice",
+        "skills": ["science.practices.evaluate-solutions"],
+        "prompt": "Three plans get points for four criteria. Why does each criterion get a weight?",
+        "options": [
+          {
+            "id": "a",
+            "text": "so that the sum of the points gets larger",
+            "feedback": "A larger sum helps nobody."
+          },
+          {
+            "id": "b",
+            "text": "so that every criterion counts the same as all the others",
+            "feedback": "Without weights, they would."
+          },
+          {
+            "id": "c",
+            "text": "so that what matters more counts more"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Do cost and color matter equally?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The weight says how much a criterion matters compared with the others.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The bridge that nobody wanted",
+      "body": "A valley needs a bridge. The engineers choose the cheapest safe one. At the meeting, half of the valley is against it. It would stand right in front of the old mill, where people have held their fair for 200 years. The plan had a good score. But two things had never been on the list: how it looks, and what the place means to people."
+    },
+    {
+      "id": "two",
+      "type": "text",
+      "title": "Two criteria that are easy to forget",
+      "body": "- **Looks**: does it fit the place? Who sees it every day? What does it hide?\n- **Culture**: what do people do at this place? Is it sacred, or full of memories? Will they still be able to do it: fish, herd animals, hold a fair, visit graves?\n\nBoth can be put on the list. You can’t measure them with a ruler, but you can **ask**: let 100 people who live there look at drawings and give points. Ask the group whose place it is first, and not last."
+    },
+    {
+      "id": "rank",
+      "type": "text",
+      "title": "Rank before you score",
+      "body": "Write down the order of the criteria *before* you know the points. Otherwise people choose the weights that let their favorite win.\n\n1. **Must-haves** come first: safety, law, rights that people have to a place. A plan that breaks one is out.\n2. **Compare in pairs**: is cost more important than looks *here*? Is culture more important than cost?\n3. **Count the wins**: the criterion that wins most pairs gets the highest weight.\n4. **Say why** in one sentence for each."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Rank by pairs",
+      "problem": "The valley compares four criteria in pairs. Culture beats cost, looks and time. Cost beats looks and time. Looks beat time. Which weights follow? Bridge 1 gets culture 1, cost 5, looks 2, time 5. Bridge 2, a little upstream, gets culture 5, cost 3, looks 4, time 2. Which one wins?",
+      "work": [
+        "Wins: culture 3, cost 2, looks 1, time 0. Give each one more, so that nothing has weight 0: 4, 3, 2 and 1.",
+        "Bridge 1: 4 × 1 + 3 × 5 + 2 × 2 + 1 × 5 = 28.",
+        "Bridge 2: 4 × 5 + 3 × 3 + 2 × 4 + 1 × 2 = 39."
+      ],
+      "answer": "Bridge 2 wins, although it costs more and takes longer. The valley can explain why: the fair at the mill matters most to them, and they said so before they saw the points."
+    },
+    {
+      "id": "try-score",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "score-bridge",
+        "type": "numeric",
+        "skills": ["science.practices.evaluate-solutions"],
+        "prompt": "Use the weights culture 4, cost 3, looks 2 and time 1. Bridge 3 gets culture 4, cost 4, looks 3 and time 2. How many weighted points does it get?",
+        "answer": 36,
+        "mistakes": [
+          {
+            "answer": 13,
+            "feedback": "Use the weights."
+          },
+          {
+            "answer": 39,
+            "feedback": "That is bridge 2."
+          }
+        ],
+        "hints": [
+          {
+            "text": "4 × 4 + 3 × 4 + 2 × 3 + 1 × 2.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "16 + 12 + 6 + 2 = 36. It comes close to bridge 2.",
+        "difficulty": 2.4
+      },
+      "others": [
+        {
+          "id": "which-is-culture",
+          "type": "choice",
+          "skills": ["science.practices.evaluate-solutions"],
+          "prompt": "A dam is planned. Which sentence is about *culture*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The lake would cover the place where a people has held its salmon feast for a thousand years."
+            },
+            {
+              "id": "b",
+              "text": "The dam costs 90 million dollars.",
+              "feedback": "That is cost."
+            },
+            {
+              "id": "c",
+              "text": "The wall is gray and 200 feet high, and you can see it from every window in the valley.",
+              "feedback": "That is about looks."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one is about what people do and what a place means?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The feast belongs to the way of life of this people. No payment can move it to another place.",
+          "difficulty": 1.7
+        },
+        {
+          "id": "rank-changed",
+          "type": "choice",
+          "skills": ["science.practices.evaluate-solutions"],
+          "prompt": "After the points are known, the mayor changes the weight of cost from 3 to 10. Now the mayor’s favorite wins. What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That is fine, because weights are a matter of taste.",
+              "feedback": "They are a choice. But when was it made, and by whom?"
+            },
+            {
+              "id": "b",
+              "text": "The weights were set before the points. A new weight needs a reason that holds for all plans, and the valley has to agree."
+            },
+            {
+              "id": "c",
+              "text": "The first result was wrong, because cost always matters most in any plan.",
+              "feedback": "This valley ranked it second, and gave a reason."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What did the valley decide first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Weights that change after the points are known can prove anything. A test with other weights is useful, but then you show all results.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-looks",
+      "type": "check",
+      "title": "Make looks count",
+      "item": {
+        "id": "measure-looks",
+        "type": "choice",
+        "skills": ["science.practices.evaluate-solutions"],
+        "prompt": "How can looks be judged so that others can check it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The engineer decides, because engineers have seen many bridges.",
+            "feedback": "The engineer will not look at it every day."
+          },
+          {
+            "id": "b",
+            "text": "Not at all, since looks are a matter of taste, and taste has no place in a plan.",
+            "feedback": "Then a plan can fail because of something that nobody has asked about."
+          },
+          {
+            "id": "c",
+            "text": "100 people from the valley give points to the same drawings."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who sees it every day? And how can anybody check the number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mean of many answers to the same drawings is a number that others can check, and can ask for again.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-refine",
+      "type": "check",
+      "title": "Improve the winner",
+      "item": {
+        "id": "refine-bridge",
+        "type": "multi",
+        "skills": ["science.practices.evaluate-solutions"],
+        "prompt": "Bridge 2 won. Its weakest points are cost (3) and time (2). Which changes improve it **without** losing what made it win? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Build the two halves in a hall at the same time, so that it is finished sooner."
+          },
+          {
+            "id": "b",
+            "text": "Move it back in front of the mill, where the ground is firm and the road is short.",
+            "feedback": "Then it loses the points for culture, which made it win."
+          },
+          {
+            "id": "c",
+            "text": "Use the same steel beams as the bridge in the next valley, which makes them cheaper."
+          },
+          {
+            "id": "d",
+            "text": "Leave out the railing to save money.",
+            "feedback": "Safety is a must-have."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Which weakness does each change work on? And what does it harm?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first helps time, and the second helps cost. Neither touches the mill or the safety.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A town wants wind turbines on a ridge. Sheep farmers graze there, a trail with a famous view crosses it, and it is the windiest place for 50 miles. Name one must-have and four criteria. Rank them, and give a reason for the first.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which rights do the farmers have?", "Who would you ask about the view?"],
+      "answer": "One answer: “Must-have: 1,500 feet between a turbine and a house. Rank: 1. grazing can go on, because five families live from it; 2. energy a year; 3. the view from the trail, judged by hikers from drawings; 4. cost.” Another order can be just as good, if you give reasons and set it before you see the points."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Inside the Sun”. Wind, rain and sunlight all run on one power plant, 150 million kilometers (93 million miles) away.",
+      "sources": ["nasa-sun"]
+    }
+  ]
+}

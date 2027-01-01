@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-whole-text",
+  "title": "Read the whole text",
+  "summary": "You read two texts about the same test, and judge the source, the data and what the claim leaves out.",
+  "skills": ["science.waves.radiation-claims"],
+  "modalities": ["read", "interact"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-hidden-word",
+        "type": "choice",
+        "skills": ["science.waves.radiation-claims"],
+        "prompt": "An article says: “X is **linked to** illness Y.” What do you know then?",
+        "options": [
+          {
+            "id": "a",
+            "text": "that X causes Y in many people",
+            "feedback": "“Linked to” does not say what causes what."
+          },
+          {
+            "id": "b",
+            "text": "that X and Y were found together, and no more"
+          },
+          {
+            "id": "c",
+            "text": "that Y causes X, and that it is not the other way around",
+            "feedback": "This is open, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does “linked” leave open?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They may go together by chance, or because of a third thing.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One sentence is easy",
+      "body": "You can already test a claim of one line. But claims come in whole texts, with numbers, pictures and names of scientists. The trick is often not a lie. It is something that is *left out*. Here are two texts about the same test. (Both are made up for this lesson.)"
+    },
+    {
+      "id": "text-one",
+      "type": "text",
+      "title": "Text 1: from a shop",
+      "body": "**“Night light ruins your skin” (from the website of a shop for skin cream)**\n\n*“Scientists agree: the blue light of your phone ages your skin twice as fast! In a study, skin cells under blue light showed clear damage after only 24 hours. Blue light goes deeper into the skin than ultraviolet light. Our Night Shield cream blocks 90 percent of it. Order today!”*"
+    },
+    {
+      "id": "text-two",
+      "type": "text",
+      "title": "Text 2: from the people who did the test",
+      "body": "**“Blue light and skin cells: a first test” (from a journal, shortened)**\n\n*“We put 6 dishes of skin cells under blue light of 450 nm for 24 hours, at 100 times the strength of a phone screen at 30 cm. 6 other dishes stayed in the dark at the same temperature. In the lit dishes, 18% of the cells showed changes, and in the dark ones 9%. We did not test people, and we did not test the light of screens. No company paid for this work.”*"
+    },
+    {
+      "id": "compare",
+      "type": "text",
+      "title": "Lay them side by side",
+      "body": "Go through text 1, sentence by sentence, and look for each point in text 2:\n\n- *“Skin cells under blue light showed clear damage”*: 18% against 9%. So half of it was there **without** the light.\n- *“Your phone”*: the light in the test was **100 times** as strong.\n- *“Your skin”*: it was cells in dishes, and not people.\n- *“Twice as fast”*: 18 is twice 9, but nobody measured how fast skin gets old.\n- *“Scientists agree”*: text 2 calls itself a **first** test.\n\nThen ask who gains from it. The shop sells a cream. The authors say who paid."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Now add the physics",
+      "problem": "Do the photons fit the claim? Blue light has 450 nm. Use 1,240 ÷ wavelength for the energy of a photon in eV. To damage the DNA in skin directly takes about 4 eV.",
+      "work": [
+        "1,240 ÷ 450 = 2.8 eV.",
+        "2.8 is less than 4. So one blue photon can’t damage DNA in this direct way.",
+        "Many weak photons do not add up to a strong one.",
+        "But 2.8 eV can lift electrons in some molecules, and these may do harm later. So the physics makes the claim *less likely*, and not impossible."
+      ],
+      "answer": "So direct damage as from ultraviolet light is ruled out. For another way, better tests are needed: with the strength of a real phone, on people, by other teams."
+    },
+    {
+      "id": "try-left-out",
+      "type": "check",
+      "title": "What was left out?",
+      "item": {
+        "id": "left-out-parts",
+        "type": "multi",
+        "skills": ["science.waves.radiation-claims"],
+        "prompt": "Which facts did text 1 leave out that weaken its claim? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The light in the test was 100 times as strong as that of a phone."
+          },
+          {
+            "id": "b",
+            "text": "The cream can be ordered today.",
+            "feedback": "That is in the text, and it is no fact about light."
+          },
+          {
+            "id": "c",
+            "text": "Cells in the dark showed changes, too."
+          },
+          {
+            "id": "d",
+            "text": "No people were tested."
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "Look for each fact in both texts.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each of the three is in text 2, and a reader of text 1 will never hear about them.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "who-gains",
+          "type": "choice",
+          "skills": ["science.waves.radiation-claims"],
+          "prompt": "Who gains if you believe text 1?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the shop that sells the cream"
+            },
+            {
+              "id": "b",
+              "text": "the scientists who did the test",
+              "feedback": "They warn that it was a first test."
+            },
+            {
+              "id": "c",
+              "text": "the makers of phones",
+              "feedback": "The text speaks against phones."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does its last sentence want from you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "That does not prove that the text is wrong. It tells you to look at the data yourself.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "screen-hours",
+          "type": "numeric",
+          "skills": ["science.waves.radiation-claims"],
+          "prompt": "The cells got 24 hours of light at 100 times the strength of a phone. How many **hours** in front of a phone would bring the same amount of light?",
+          "answer": 2400,
+          "mistakes": [
+            {
+              "answer": 24,
+              "feedback": "The light of the phone is 100 times weaker."
+            },
+            {
+              "answer": 0.24,
+              "feedback": "Weaker light needs more time, and not less."
+            }
+          ],
+          "hints": [
+            {
+              "text": "100 times weaker, so 100 times as long.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "24 × 100 = 2,400 hours. That is 100 days and nights without a break. And skin repairs itself in the meantime.",
+          "difficulty": 2.8,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "id": "try-same-data",
+      "type": "check",
+      "title": "Does the claim match the data?",
+      "item": {
+        "id": "match-data",
+        "type": "choice",
+        "skills": ["science.waves.radiation-claims"],
+        "prompt": "Which sentence do the data in text 2 support?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Phones damage the skin of people who use them at night for a few hours.”",
+            "feedback": "Neither phones nor people were tested."
+          },
+          {
+            "id": "b",
+            "text": "“Blue light is harmless for skin cells, no matter how strong it is or how long it shines on them.”",
+            "feedback": "18% against 9% speaks against this."
+          },
+          {
+            "id": "c",
+            "text": "“Strong blue light for 24 hours changed more skin cells in dishes than darkness did.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Keep to the light, the time and the cells of the test.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A fair sentence says no more than what was done: strong light, 24 hours, cells in dishes.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-depth",
+      "type": "check",
+      "title": "Check it with another source",
+      "item": {
+        "id": "depth-claim",
+        "type": "choice",
+        "skills": ["science.waves.radiation-claims"],
+        "prompt": "Text 1 says that blue light goes **deeper** into skin than ultraviolet light. A friend concludes: “So it does more harm.” A textbook says: “Longer waves go deeper into skin. Ultraviolet light is mostly taken in near the surface, where it can damage DNA.” What do you conclude?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Text 1 is right about the depth, but “deeper” does not mean “more harm”. That depends on what a photon can do there."
+          },
+          {
+            "id": "b",
+            "text": "Text 1 and the friend are both right, since the textbook says the same thing about the depth.",
+            "feedback": "The textbook adds where the harm is done."
+          },
+          {
+            "id": "c",
+            "text": "Text 1 is wrong about the depth, because it comes from a shop that wants to sell a cream and not to inform its customers.",
+            "feedback": "A shop can be right about one thing. What does the textbook say about the depth?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Check the sentence on depth first, and then what the friend makes of it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Red light goes deeper still, and hardly harms at all. Many false claims begin with something true.",
+        "difficulty": 2.4,
+        "sources": ["sun"]
+      }
+    },
+    {
+      "id": "try-source",
+      "type": "check",
+      "title": "Which source would you trust more?",
+      "item": {
+        "id": "better-source",
+        "type": "choice",
+        "skills": ["science.waves.radiation-claims"],
+        "prompt": "You want to know more. Which source helps most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a video by a person with two million followers who has bought the cream",
+            "feedback": "Many followers are no data."
+          },
+          {
+            "id": "b",
+            "text": "a review that compares 40 tests by different teams, and says how each was done"
+          },
+          {
+            "id": "c",
+            "text": "the first test again, since it was well done and the authors say who paid for it",
+            "feedback": "You know it already. What do the others say?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is stronger than one test?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One test can be off by chance. Many tests by different people show whether the effect holds.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Write a short answer to a friend who has sent you text 1 and wants to buy the cream. Use one fact about the photons, one about the data, and one about the source.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What would change your mind?", "How do you say it kindly?"],
+      "answer": "One answer: “I looked up the test behind it. They used light 100 times as strong as a phone, for 24 hours, on cells in a dish, and half of the changes were there in the dark, too. A blue photon has 2.8 eV, which is too little to break DNA directly. And the text comes from the shop that sells the cream. If tests on people with real phones show harm, I will think again. Sunscreen is worth the money, though: there, the harm is well shown.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you test light and claims yourself."
+    }
+  ]
+}

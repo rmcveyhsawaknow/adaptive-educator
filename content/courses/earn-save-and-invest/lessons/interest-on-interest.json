@@ -5,7 +5,7 @@
   "summary": "Tell simple from compound interest, and use the Rule of 72.",
   "skills": ["social-studies.economics.save-and-grow"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -18,6 +18,42 @@
       "type": "text",
       "title": "Two parts",
       "body": "The sum that you put in is the **principal**. What the bank adds is *interest*.\n\n- **Simple interest** comes only on the principal.\n- **Compound interest** comes on the principal *and* on the interest from before."
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Name the parts",
+      "item": {
+        "id": "parts-all",
+        "type": "match",
+        "skills": ["social-studies.economics.save-and-grow"],
+        "prompt": "You put in \\$800. After a year, the account shows \\$824. Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "\\$800",
+            "right": "principal"
+          },
+          {
+            "id": "b",
+            "left": "\\$24",
+            "right": "interest"
+          },
+          {
+            "id": "c",
+            "left": "3%",
+            "right": "the rate for a year"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What did you put in? What came on top?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "24 ÷ 800 = 0.03 = 3%. If you leave the \\$24 in, next year’s interest is counted on \\$824.",
+        "difficulty": 0.95
+      }
     },
     {
       "id": "three-years",
@@ -41,6 +77,37 @@
         "Simple interest would make \\$440."
       ],
       "answer": "\\$441. One dollar more looks like nothing. Wait 30 years."
+    },
+    {
+      "id": "try-simple",
+      "type": "check",
+      "title": "Simple or compound?",
+      "item": {
+        "id": "simple-all",
+        "type": "numeric",
+        "skills": ["social-studies.economics.save-and-grow"],
+        "prompt": "You save \\$1,000 at 10% for two years. How many dollars more does compound interest bring than simple interest?",
+        "answer": 10,
+        "mistakes": [
+          {
+            "answer": 210,
+            "feedback": "This is all of the compound interest."
+          },
+          {
+            "answer": 200,
+            "feedback": "This is all of the simple interest."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Work out both. Where does the second year differ?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Simple: 100 + 100 = 200. Compound: 100 + 110 = 210. The \\$10 are interest on interest.",
+        "difficulty": 1.45,
+        "unit": "dollars"
+      }
     },
     {
       "id": "try-two",
@@ -147,7 +214,7 @@
         "id": "rule-72",
         "type": "numeric",
         "skills": ["social-studies.economics.save-and-grow"],
-        "prompt": "A fund grows by 8% a year. In about how many years does the money double?",
+        "prompt": "A sum grows by 8% a year. Use the Rule of 72. In about how many years does the money double?",
         "answer": 9,
         "mistakes": [
           {

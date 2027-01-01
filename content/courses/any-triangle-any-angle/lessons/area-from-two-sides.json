@@ -1,0 +1,245 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "area-from-two-sides",
+  "title": "Area from two sides",
+  "summary": "Find the area of a triangle when nobody has measured a height.",
+  "skills": ["math.geometry.any-triangle"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No height in sight",
+      "body": "A community garden gets a piece of land with three corners. Somebody walked along two sides with a tape, 8 meters and 5 meters, and measured the angle between them: 30°. The area is half of base times height. But nobody can measure a height across thick bushes. Is a new walk needed? No."
+    },
+    {
+      "id": "height",
+      "type": "image",
+      "title": "Draw what is missing",
+      "image": {
+        "src": "media/area-height.svg",
+        "alt": "A triangle with the corners A, B and C. The side a lies at the bottom, from C to B. A dashed line h goes from A straight down to it."
+      },
+      "body": "Draw a line from corner A straight down to side a. This is the height h. Now there is a right triangle on the left. Its longest side is b, and h lies opposite the angle C.\n\nSo $\\sin C = \\frac{h}{b}$, and $h = b \\cdot \\sin C$. Put this into the old formula:\n\narea $= \\frac{1}{2} \\cdot a \\cdot h = \\frac{1}{2} \\cdot a \\cdot b \\cdot \\sin C$.\n\nIn words: half of two sides, times the sine of the angle **between** them."
+    },
+    {
+      "id": "garden",
+      "type": "example",
+      "title": "The garden",
+      "problem": "Two sides are 8 m and 5 m, and the angle between them is 30°. Find the area.",
+      "work": [
+        "The sine of 30° is 0.5.",
+        "$\\frac{1}{2} \\cdot 8 \\cdot 5 \\cdot 0.5 = 10$",
+        "Does it make sense? With an angle of 90°, the area would be 20, and that is the most these two sides can give. So 10 is possible."
+      ],
+      "answer": "10 square meters."
+    },
+    {
+      "id": "outside",
+      "type": "image",
+      "title": "When the angle is wide",
+      "image": {
+        "src": "media/area-outside.svg",
+        "alt": "A triangle with a wide angle at C. The height from A meets the line of side a outside the triangle, on the left of C."
+      },
+      "body": "When C is larger than 90°, the height falls **outside** the triangle. The right triangle on the left has the angle 180° − C. Then $h = b \\cdot \\sin(180° - C)$.\n\nOn the unit circle, 180° − C and C lie equally high. So their sines are equal, and the formula stays the same."
+    },
+    {
+      "id": "try-area",
+      "type": "check",
+      "title": "Use it",
+      "item": {
+        "id": "area-plain",
+        "type": "numeric",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "Two sides of a sail are 12 m and 7 m long, and the angle between them is 30°. How many square meters is its area?",
+        "answer": 21,
+        "mistakes": [
+          {
+            "answer": 42,
+            "feedback": "That is without the half."
+          },
+          {
+            "answer": 84,
+            "feedback": "That is only 12 × 7."
+          }
+        ],
+        "hints": [
+          {
+            "text": "½ × 12 × 7 × sin 30°",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "½ × 12 × 7 × 0.5 = 21.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "area-easy",
+          "type": "numeric",
+          "skills": ["math.geometry.any-triangle"],
+          "prompt": "Two sides are 4 and 9 long, and the angle between them is 90°. The sine of 90° is 1. What is the area?",
+          "answer": 18,
+          "mistakes": [
+            {
+              "answer": 36,
+              "feedback": "That is the area of the whole rectangle."
+            }
+          ],
+          "hints": [
+            {
+              "text": "½ × 4 × 9 × 1",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "18. With a right angle, one side is the height.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "area-hard",
+          "type": "numeric",
+          "skills": ["math.geometry.any-triangle"],
+          "prompt": "A triangle has an area of 24. Two sides are 8 and 12 long, and the angle between them is **less** than 90°. How many degrees does it have?",
+          "answer": 30,
+          "mistakes": [
+            {
+              "answer": 0.5,
+              "feedback": "That is the sine of the angle. Which angle has it?"
+            },
+            {
+              "answer": 150,
+              "feedback": "This angle has the same sine, but it is wider than 90°."
+            }
+          ],
+          "hints": [
+            {
+              "text": "½ × 8 × 12 × sin C = 24",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "48 × sin C = 24, so sin C = 0.5, and C = 30°.",
+          "difficulty": 2.8,
+          "unit": "°"
+        }
+      ]
+    },
+    {
+      "id": "try-wide",
+      "type": "check",
+      "title": "A wide angle",
+      "item": {
+        "id": "area-wide",
+        "type": "numeric",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "Two sides of a field are 100 m and 60 m, and the angle between them is 150°. How many square meters is its area?",
+        "answer": 1500,
+        "mistakes": [
+          {
+            "answer": 3000,
+            "feedback": "The sine of 150° is 0.5, and not 1."
+          },
+          {
+            "answer": -2598,
+            "feedback": "You used the cosine."
+          }
+        ],
+        "hints": [
+          {
+            "text": "150° and 30° have the same sine.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "sin 150° = sin 30° = 0.5. ½ × 100 × 60 × 0.5 = 1,500.",
+        "difficulty": 2.35
+      }
+    },
+    {
+      "id": "try-proof",
+      "type": "check",
+      "title": "Put the reasons in order",
+      "item": {
+        "id": "area-steps",
+        "type": "order",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "Why is the area $\\frac{1}{2} a b \\sin C$? Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Draw the height h from corner A to the line of side a."
+          },
+          {
+            "id": "b",
+            "text": "It makes a right triangle with the longest side b. In it, $\\sin C = \\frac{h}{b}$."
+          },
+          {
+            "id": "c",
+            "text": "Solve this for the height: $h = b \\cdot \\sin C$."
+          },
+          {
+            "id": "d",
+            "text": "Put this height into $\\frac{1}{2} \\cdot a \\cdot h$."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Nothing can be said about h before it is there.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The height makes a right triangle, the sine gives the height, and the old formula gives the area.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-pick",
+      "type": "check",
+      "title": "Which angle?",
+      "item": {
+        "id": "which-angle",
+        "type": "choice",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "You know the sides a and b, and all three angles A, B and C. Side a lies opposite A, and side b opposite B. Which sine do you need for the area?",
+        "options": [
+          {
+            "id": "a",
+            "text": "sin A, as a is the first side",
+            "feedback": "A lies opposite a, and not between the two sides."
+          },
+          {
+            "id": "b",
+            "text": "any of the three, as they belong to one triangle",
+            "feedback": "Only the angle between the two sides gives the height."
+          },
+          {
+            "id": "c",
+            "text": "sin C, as C lies between a and b"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where do the sides a and b meet?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "a and b meet at corner C.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Two boards, 2 m and 3 m long, are joined at one end like a pair of scissors. You want them to frame a triangle as large as possible.\n\nHow far do you open them?",
+      "work": ["Which angle has the largest sine?"],
+      "answer": "90°. The area is 3 × sin C, and the sine is never more than 1. It is 1 only at 90°. If you open them further, the area gets smaller again."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The law of sines”. The same height gives you more than the area."
+    }
+  ]
+}

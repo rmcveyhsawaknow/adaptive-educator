@@ -1,0 +1,356 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "work-check",
+  "minutes": 18,
+  "title": "Show what you know: work and training",
+  "summary": "Eleven questions about careers, training and pay.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-career",
+      "type": "choice",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "What is one good side of many years in one career?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You never have to learn again.",
+          "feedback": "Every field changes."
+        },
+        {
+          "id": "b",
+          "text": "You get better at it."
+        },
+        {
+          "id": "c",
+          "text": "Your pay can never fall.",
+          "feedback": "It can, if the field shrinks."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens when you do a thing for years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Skill and good contacts grow with time.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "t-train",
+      "type": "match",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Match each job with the training that comes first in the US.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "nursing assistant",
+          "right": "some weeks"
+        },
+        {
+          "id": "b",
+          "left": "practical nurse",
+          "right": "about one year"
+        },
+        {
+          "id": "c",
+          "left": "electrician",
+          "right": "four or five paid years"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one is an apprenticeship?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More training often means more pay, but also more time.",
+      "difficulty": 0.95,
+      "sources": ["ooh-assistants", "ooh-lpn", "ooh-electricians"]
+    },
+    {
+      "id": "t-decide",
+      "type": "multi",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Which decisions can change what you earn later in life? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "which classes you take"
+        },
+        {
+          "id": "b",
+          "text": "to learn a new skill at 40"
+        },
+        {
+          "id": "c",
+          "text": "whether you get paid on Monday or Friday",
+          "feedback": "The sum stays the same."
+        },
+        {
+          "id": "d",
+          "text": "to move to a town with more jobs"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What opens or shuts a door?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are many such choices, at every age.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-capital",
+      "type": "choice",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Ina learns to weld. Why can she earn more now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She paid a lot of money for the course.",
+          "feedback": "A boss does not pay for that."
+        },
+        {
+          "id": "b",
+          "text": "She is one whole year older now.",
+          "feedback": "Age alone does not do it."
+        },
+        {
+          "id": "c",
+          "text": "She can do what few others can."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What has the boss to gain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Her human capital has grown.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-training-cost",
+      "type": "numeric",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "A course costs \\$350 and takes 30 hours. Ben would earn \\$11 an hour in that time. After it, he earns \\$4 more an hour. After how many hours of work is the cost back?",
+      "answer": 170,
+      "mistakes": [
+        {
+          "answer": 680,
+          "feedback": "This is the full cost. Divide it by the gain."
+        },
+        {
+          "answer": 87.5,
+          "feedback": "Count the lost pay, too."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Fee plus lost pay, divided by 4.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "350 + 330 = 680, and 680 ÷ 4 = 170.",
+      "difficulty": 1.45,
+      "unit": "hours"
+    },
+    {
+      "id": "t-one-field",
+      "type": "multi",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Dee has baked for 30 years. Now most people buy bread at large stores. Which are *costs* of having stayed in one field? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Her skill is worth less if few people need it."
+        },
+        {
+          "id": "b",
+          "text": "She may be tired of the same work."
+        },
+        {
+          "id": "c",
+          "text": "She has got better at it each year.",
+          "feedback": "This is a benefit."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What is lost, and what is gained?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She has gained skill and customers. But a change is harder now than at 25.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-strength",
+      "type": "match",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Match each person with a career that uses the strength.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "explains well, and has patience",
+          "right": "teacher"
+        },
+        {
+          "id": "b",
+          "left": "likes plants, and work outdoors",
+          "right": "gardener"
+        },
+        {
+          "id": "c",
+          "left": "finds the one wrong number in a long list",
+          "right": "bookkeeper"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each career ask for all day?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Interest and strength together are the best clue.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-pay-data",
+      "type": "choice",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Middle pay a week in the US, 2025: high school \\$966, two-year degree \\$1,135, four-year degree \\$1,578. What do these numbers show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each person with a degree earns more than each person without.",
+          "feedback": "These are middle values."
+        },
+        {
+          "id": "b",
+          "text": "People with more schooling earn more, in the middle."
+        },
+        {
+          "id": "c",
+          "text": "A two-year degree doubles the pay.",
+          "feedback": "1,135 is about 17% more than 966."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is true for the middle, and what for each person?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Many electricians earn more than some people with a degree. Data on groups say what is likely, and not what is sure.",
+      "difficulty": 1.45,
+      "sources": ["bls-pays"]
+    },
+    {
+      "id": "t-hs-training",
+      "type": "choice",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Which training can a teen get *before* the end of high school?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a license as a doctor",
+          "feedback": "This takes many more years."
+        },
+        {
+          "id": "b",
+          "text": "a welding class at school, or a lifeguard course"
+        },
+        {
+          "id": "c",
+          "text": "a four-year degree from a college in another state",
+          "feedback": "This comes after high school."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do schools and towns offer at your age?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Such training is often cheap or free, and can raise your pay in the next summer.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-family-pay",
+      "type": "multi",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Why might grandparents help to pay for a nursing program? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their grandchild will need a smaller loan."
+        },
+        {
+          "id": "b",
+          "text": "They never had the chance themselves."
+        },
+        {
+          "id": "c",
+          "text": "They get a part of each pay later, by law.",
+          "feedback": "There is no such law."
+        },
+        {
+          "id": "d",
+          "text": "It gives the grandchild more choices."
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What do they hope for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Some can’t pay, and help in other ways: a room, meals, or care for a baby.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-student-jobs",
+      "type": "choice",
+      "skills": ["social-studies.economics.work-and-take-home"],
+      "prompt": "Two jobs for students. Library: no training, you sort books, \\$11 an hour. Pool: a 25-hour course, you watch swimmers, \\$15 an hour. Zed has no time for a course this month, likes quiet, and needs money now. What fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the pool, because it pays \\$4 more each hour",
+          "feedback": "The course comes first, and a pool is loud."
+        },
+        {
+          "id": "b",
+          "text": "the library: no course, and quiet tasks"
+        },
+        {
+          "id": "c",
+          "text": "none, because both need a course",
+          "feedback": "The library needs none."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare training, tasks and pay with what Zed needs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Next summer, the course may be worth it: after the first weeks, the pool pays more.",
+      "difficulty": 1.45
+    }
+  ]
+}

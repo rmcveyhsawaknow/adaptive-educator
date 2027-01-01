@@ -16,8 +16,8 @@
     {
       "id": "words",
       "type": "text",
-      "title": "Five words on every plan",
-      "body": "- *Premium*: what you pay each month, ill or not\n- *Deductible*: what you pay yourself first in a year\n- **Copayment**: a fixed sum for a visit, such as \\$30\n- **Coinsurance**: your *percent* of the bill after the deductible\n- **Out-of-pocket maximum**: the most that you pay for covered care in a year. After that, the plan pays all of it.\n\nMost plans have to pay for certain checkups and vaccines without a copayment or deductible.",
+      "title": "Six words on every plan",
+      "body": "- *Premium*: what you pay each month, ill or not\n- *Deductible*: what you pay yourself first in a year\n- **Copayment**: a fixed sum for a visit, such as \\$30\n- **Coinsurance**: your *percent* of the bill after the deductible\n- **Out-of-pocket maximum**: the most that you pay for covered care in a year. After that, the plan pays all of it.\n- **Network**: the doctors and hospitals that have a contract with the plan. Outside of it, you often pay more. Such a bill may not count toward the maximum, and the doctor can bill you for the difference on top. So ask first: “Are you in my network?”\n\nMost plans have to pay for certain checkups and vaccines without a copayment or deductible.",
       "sources": ["health-words", "prevent"]
     },
     {
@@ -30,6 +30,80 @@
       },
       "body": "The letter was right. Jonas pays the deductible, and then 20% of the rest.",
       "sources": ["health-words"]
+    },
+    {
+      "id": "try-plans",
+      "type": "check",
+      "title": "Same care, two plans",
+      "item": {
+        "id": "same-care",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Mo needs care for \\$6,000 this year. Plan A: \\$300 a month, deductible \\$1,000, then 20%. Plan B: \\$180 a month, deductible \\$3,000, then 20%. Which plan costs him less in all?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A, by \\$1,600, because of its low deductible",
+            "feedback": "Count the premiums of the year, too."
+          },
+          {
+            "id": "b",
+            "text": "A, by \\$160"
+          },
+          {
+            "id": "c",
+            "text": "B, by \\$1,440, because of its low premium",
+            "feedback": "Count what he pays of the \\$6,000, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Add for each plan: twelve premiums, the deductible, and 20% of the rest.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A: 3,600 + 1,000 + 1,000 = 5,600. B: 2,160 + 3,000 + 600 = 5,760. With little care, B would win.",
+        "difficulty": 2.3,
+        "sources": ["health-words"]
+      }
+    },
+    {
+      "id": "try-check",
+      "type": "check",
+      "title": "Free of charge",
+      "item": {
+        "id": "checkup",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Mia’s plan has a deductible of \\$2,000. She gets a flu shot from a doctor in her plan’s network. What does she pay in most plans?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the full price, until she has paid \\$2,000 this year",
+            "feedback": "For vaccines on the list, the deductible does not count."
+          },
+          {
+            "id": "b",
+            "text": "nothing"
+          },
+          {
+            "id": "c",
+            "text": "20% of the price of the shot",
+            "feedback": "No coinsurance is asked for care on this list."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which care do most plans have to pay in full?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Plans pay for certain checkups and vaccines in full, because it is cheaper to prevent an illness than to treat it. So use them.",
+        "difficulty": 1.8,
+        "sources": ["prevent"]
+      }
     },
     {
       "id": "worked",
@@ -141,8 +215,8 @@
       "id": "where",
       "type": "text",
       "title": "Where to get a plan",
-      "body": "- *From an employer*: it often pays a large part of the premium, and the group gets a better price.\n- *From a parent’s plan*: in the US, a plan that covers children must let them stay until they turn 26.\n- *Your own plan*: you pay all of it, but people with lower incomes can get help. You choose it on the marketplace of your state.\n- *After a job*: you can often keep the plan for a time, but you pay the full price.\n- *None*: you save the premium, and carry the whole risk. A few states also charge a penalty.",
-      "sources": ["until-26", "cobra", "handbook"]
+      "body": "- *From an employer*: it often pays a large part of the premium, and the group gets a better price.\n- *From a parent’s plan*: in the US, a plan that covers children must let them stay until they turn 26.\n- *Your own plan*: you pay all of it, but people with lower incomes can get help. You choose it on the marketplace of your state.\n- *After a job*: you can often keep the plan for a time, but you pay the full price.\n- *None*: you save the premium, and carry the whole risk. A few states, such as New Jersey, also charge a penalty.",
+      "sources": ["until-26", "cobra", "handbook", "exchange", "plan-credit", "nj-penalty"]
     },
     {
       "id": "try-job",
@@ -211,7 +285,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "Ten years of premiums are \\$22,800. One serious accident can cost several times as much. He could ask for a cheap plan with a high deductible, or stay on a parent’s plan until 26.",
+        "explanation": "Ten years of premiums are \\$22,800. One serious accident can cost several times as much. He could stay on a parent’s plan until 26. A plan with a high deductible is cheaper, but it fits only if he has the deductible in savings.",
         "difficulty": 2.75
       }
     },

@@ -6,30 +6,30 @@ Department of education: [Iowa Department of Education](https://educate.iowa.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                                 | With all courses                      |
-| -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 62 + 15 of 91, and 9 with a helper    | 62 + 15 of 91, and 9 with a helper    |
-| Math           | 3-5    | 113 + 1 of 114                        | 113 + 1 of 114                        |
-| Math           | 6-8    | 119 + 4 of 123                        | 119 + 4 of 123                        |
-| Math           | 9-12   | 177 + 36 of 284, and 3 with a helper  | 177 + 36 of 284, and 3 with a helper  |
-| English        | K-2    | 84 + 21 of 242, and 36 with a helper  | 84 + 21 of 242, and 36 with a helper  |
-| English        | 3-5    | 141 + 6 of 267, and 74 with a helper  | 141 + 6 of 267, and 74 with a helper  |
-| English        | 6-8    | 132 + 19 of 289, and 40 with a helper | 132 + 19 of 289, and 40 with a helper |
-| English        | 9-12   | 64 + 41 of 232, and 30 with a helper  | 64 + 41 of 232, and 30 with a helper  |
-| Science        | K-2    | 25 + 4 of 39, and 9 with a helper     | 25 + 4 of 39, and 9 with a helper     |
-| Science        | 3-5    | 50 + 0 of 51, and 1 with a helper     | 50 + 0 of 51, and 1 with a helper     |
-| Science        | 6-8    | 66 + 1 of 67                          | 66 + 1 of 67                          |
-| Science        | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies | K-2    | 13 + 31 of 64, and 4 with a helper    | 13 + 31 of 64, and 4 with a helper    |
-| Social studies | 3-5    | 7 + 39 of 71, and 3 with a helper     | 7 + 39 of 71, and 3 with a helper     |
-| Social studies | 6-8    | 17 + 58 of 142                        | 17 + 58 of 142                        |
-| Social studies | 9-12   | 6 + 103 of 212                        | 6 + 103 of 212                        |
-| Computing      | K-2    | 4 + 6 of 18                           | 13 + 0 of 18, and 5 with a helper     |
-| Computing      | 3-5    | 9 + 12 of 21                          | 10 + 11 of 21                         |
-| Computing      | 6-8    | 10 + 9 of 23                          | 10 + 9 of 23                          |
-| Computing      | 9-12   | 9 + 33 of 58                          | 9 + 33 of 58                          |
+| Subject        | Grades | Today                                  | With all courses                       |
+| -------------- | ------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2    | 63 + 14 of 91, and 9 with a helper     | 63 + 14 of 91, and 9 with a helper     |
+| Math           | 3-5    | 113 + 1 of 114                         | 113 + 1 of 114                         |
+| Math           | 6-8    | 122 + 1 of 123                         | 122 + 1 of 123                         |
+| Math           | 9-12   | 207 + 31 of 284, and 3 with a helper   | 207 + 31 of 284, and 3 with a helper   |
+| English        | K-2    | 84 + 22 of 242, and 37 with a helper   | 84 + 22 of 242, and 37 with a helper   |
+| English        | 3-5    | 150 + 7 of 267, and 99 with a helper   | 150 + 7 of 267, and 99 with a helper   |
+| English        | 6-8    | 166 + 15 of 289, and 104 with a helper | 166 + 15 of 289, and 104 with a helper |
+| English        | 9-12   | 96 + 42 of 232, and 90 with a helper   | 96 + 42 of 232, and 90 with a helper   |
+| Science        | K-2    | 25 + 4 of 39, and 9 with a helper      | 25 + 4 of 39, and 9 with a helper      |
+| Science        | 3-5    | 50 + 0 of 51, and 1 with a helper      | 50 + 0 of 51, and 1 with a helper      |
+| Science        | 6-8    | 67 + 0 of 67                           | 67 + 0 of 67                           |
+| Science        | 9-12   | 61 + 2 of 71, and 8 with a helper      | 61 + 2 of 71, and 8 with a helper      |
+| Social studies | K-2    | 13 + 31 of 64, and 4 with a helper     | 13 + 31 of 64, and 4 with a helper     |
+| Social studies | 3-5    | 7 + 39 of 71, and 3 with a helper      | 7 + 39 of 71, and 3 with a helper      |
+| Social studies | 6-8    | 19 + 56 of 142                         | 19 + 56 of 142                         |
+| Social studies | 9-12   | 13 + 95 of 212, and 4 with a helper    | 13 + 95 of 212, and 4 with a helper    |
+| Computing      | K-2    | 4 + 6 of 18                            | 13 + 0 of 18, and 5 with a helper      |
+| Computing      | 3-5    | 9 + 12 of 21                           | 11 + 10 of 21                          |
+| Computing      | 6-8    | 10 + 9 of 23                           | 13 + 10 of 23                          |
+| Computing      | 9-12   | 9 + 33 of 58                           | 9 + 33 of 58                           |
 
 Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Iowa itself.
 

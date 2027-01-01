@@ -5,7 +5,7 @@
   "summary": "Read a rental contract, and know the words for time, money and the end of it.",
   "skills": ["social-studies.economics.rent-or-buy-a-home"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -19,6 +19,46 @@
       "title": "Words in a lease",
       "body": "A **lease** is a contract: you may use the home for a set time, and you pay rent.\n\n- **Lease term**: how long it runs, often 12 months\n- *Security deposit*: money that the landlord keeps in case of damage or unpaid rent. You get it back if all is fine. Most states limit it, and set a time for its return.\n- *Grace period*: some days after the due date in which you pay no late fee\n- **Eviction**: the way by law to make a renter leave. It goes through a court. It is hard and costly for both sides.\n- **Sublet**: you rent the home on to somebody else, if the lease allows it",
       "sources": ["lease", "deposit", "grace", "eviction"]
+    },
+    {
+      "id": "try-evict",
+      "type": "check",
+      "title": "What an eviction does",
+      "item": {
+        "id": "eviction-costs",
+        "type": "multi",
+        "skills": ["social-studies.economics.rent-or-buy-a-home"],
+        "prompt": "A landlord wants a renter to leave, because the rent was not paid. What is true in the US? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The landlord has to go to court."
+          },
+          {
+            "id": "b",
+            "text": "The landlord may change the lock at night.",
+            "feedback": "It has to go through a court."
+          },
+          {
+            "id": "c",
+            "text": "The renter may find it harder to rent the next home."
+          },
+          {
+            "id": "d",
+            "text": "Both sides lose time and money."
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "Who decides, and who pays?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An eviction is slow and costly for both. So talk early, and ask for a plan. A letter from the court needs an answer.",
+        "difficulty": 2.1,
+        "sources": ["eviction"]
+      }
     },
     {
       "id": "start",

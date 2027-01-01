@@ -5,7 +5,7 @@
   "summary": "Compare ways to buy investments, and work out your own net worth.",
   "skills": ["social-studies.economics.investment-choices"],
   "modalities": ["read", "interact"],
-  "minutes": 12,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -21,8 +21,86 @@
         "src": "media/doors.svg",
         "alt": "Table. Broker: wide choice, alone. Plan at work: match, few choices. Firm’s stock: cheaper, one basket. Fund company: simple. Adviser: knows you, costs most."
       },
-      "body": "An **employer plan** often adds money of its own. A **stock option** is the right to buy the firm’s stock later at a price fixed today. If the price rises, you gain. If it falls, the option is worth nothing. The man in the bank is a salesperson, and what he sells is not insured like a deposit.",
-      "sources": ["smart", "k401"]
+      "body": "An **employer plan** often adds money of its own. A **stock option** is the right to buy the firm’s stock later at a price fixed today. If the price rises, you gain. If it falls, the option is worth nothing. The man in the bank is a salesperson, and what he sells is not insured like a deposit.\n\n*Are you under 18?* Then you mostly can’t open an account alone. An adult can open one for you and look after it until you are grown. Ask the broker for a **custodial account**.",
+      "sources": ["smart", "k401", "custodian"]
+    },
+    {
+      "id": "try-option",
+      "type": "check",
+      "title": "A right, not a duty",
+      "item": {
+        "id": "option-gain",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Ada’s firm gives her an option: she may buy 50 shares for \\$20 each. Two years later, the price is \\$32. She uses the option and sells at once. How many dollars does she gain before taxes?",
+        "answer": 600,
+        "mistakes": [
+          {
+            "answer": 1600,
+            "feedback": "She has to pay for the shares first."
+          },
+          {
+            "answer": 1000,
+            "feedback": "This is what she pays for the shares."
+          },
+          {
+            "answer": 12,
+            "feedback": "This is the gain for one share."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does she gain with each share?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "32 − 20 = 12, and 50 × 12 = 600. If the price were \\$15, she would simply not use the option.",
+        "difficulty": 2.3,
+        "unit": "dollars",
+        "sources": ["smart"]
+      }
+    },
+    {
+      "id": "try-who",
+      "type": "check",
+      "title": "Alone, or with help?",
+      "item": {
+        "id": "door-pros",
+        "type": "match",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Each way to buy has two sides. Match each one with its strong and its weak point.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "an online broker",
+            "right": "cheap and quick, but you decide alone"
+          },
+          {
+            "id": "b",
+            "left": "an adviser",
+            "right": "knows your life, but costs the most"
+          },
+          {
+            "id": "c",
+            "left": "the plan at work",
+            "right": "extra money, but only a few funds"
+          },
+          {
+            "id": "d",
+            "left": "stock of your own firm",
+            "right": "cheaper for you, but pay and savings hang on one firm"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you gain, and what do you pay for it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Many people use more than one way: first the plan with the match, and then a broker for the rest.",
+        "difficulty": 2.3,
+        "sources": ["smart", "k401"]
+      }
     },
     {
       "id": "try-door",
@@ -142,6 +220,42 @@
       "answer": "Below zero, but last year it was −\\$8,000. He is on a good way."
     },
     {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Own or owe?",
+      "item": {
+        "id": "own-owe",
+        "type": "match",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Bea writes her net worth statement. Where does each line go?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "\\$3,100 in a savings account",
+            "right": "assets"
+          },
+          {
+            "id": "b",
+            "left": "\\$5,400 left on a student loan",
+            "right": "liabilities"
+          },
+          {
+            "id": "c",
+            "left": "\\$2,600 pay each month",
+            "right": "neither: it is income"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does she own it, does she owe it, or does it flow in each month?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A statement has two lists, what you own and what you owe. Now write your own two lists, for yourself only.",
+        "difficulty": 1.8
+      }
+    },
+    {
       "id": "try-net",
       "type": "check",
       "title": "Your turn",
@@ -188,7 +302,7 @@
         "options": [
           {
             "id": "a",
-            "text": "paying 7% less for the same car"
+            "text": "buying a car for \\$5,000 that is worth \\$5,400"
           },
           {
             "id": "b",
@@ -211,7 +325,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "If you pay a debt from savings, both fall together. It still helps, because the interest stops.",
+        "explanation": "With the car, cash of \\$5,000 turns into a thing worth \\$5,400. At a price equal to its value, nothing would change. If you pay a debt from savings, both fall together. It still helps, because the interest stops.",
         "difficulty": 2.3
       }
     },
@@ -219,7 +333,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, the lab: “A mix for each goal”. Then a first check."
+      "body": "Next, the lab: “A mix for each goal”. Then two checks."
     }
   ]
 }

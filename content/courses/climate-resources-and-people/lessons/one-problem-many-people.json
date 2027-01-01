@@ -1,0 +1,316 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-problem-many-people",
+  "title": "One problem, many people",
+  "summary": "You take a large problem apart, ask who needs what, and write criteria and constraints.",
+  "skills": ["science.earth.model-plans"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-constraint-limit",
+        "type": "choice",
+        "skills": ["science.earth.model-plans"],
+        "prompt": "“The pipe has to be finished before the summer of 2030, or we do not build it.” What is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a criterion, because it has a number in it",
+            "feedback": "Constraints can have numbers, too. What happens to a plan that misses it?"
+          },
+          {
+            "id": "b",
+            "text": "a constraint"
+          },
+          {
+            "id": "c",
+            "text": "a solution to the problem",
+            "feedback": "It does not say how."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens to a plan that is late?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A plan that breaks it is out. That is a constraint.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“The world runs out of water”",
+      "body": "That is a problem for billions of people, and nobody can solve it in one piece. Engineers do two things first. They cut it into parts that someone can work on. And they ask everybody who is touched by it what they need."
+    },
+    {
+      "id": "cut",
+      "type": "text",
+      "title": "Cut it into parts",
+      "body": "Ask three times: **what exactly, where, and for whom?**\n\n- The world is short of water.\n- *Our town* is short of water *in August*.\n- A third of the water leaks out of old pipes. Fields use a half. And the river must not run dry.\n\nNow there are three smaller problems: the leaks, the fields, and the river. Each one can be measured, and each one has other people who can work on it."
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Who needs what?",
+      "body": "List all groups that the problem or a solution touches. Families want water every day at a price that they can pay. Farmers want it in July. The town wants a safe and simple system. Fish and birds want a river, but they can’t speak at a meeting. So somebody has to speak for them.\n\nThen turn each wish into a criterion, with a **number and a time**."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "From wishes to numbers",
+      "problem": "A farmer says: “I need enough water for my corn.” A mother says: “I do not want to boil water again.” Turn both into criteria.",
+      "work": [
+        "Ask back: how much is enough, and when? The farmer: 2 million gallons in July.",
+        "Ask back: why did you boil it? There were germs in it, four times last year.",
+        "Criterion 1: at least 2 million gallons for the fields in July. Criterion 2: no day in a year with germs above the legal limit."
+      ],
+      "answer": "A wish becomes a criterion when anyone can check later whether it was met."
+    },
+    {
+      "id": "try-who",
+      "type": "check",
+      "title": "Whose need is it?",
+      "item": {
+        "id": "needs-to-criteria",
+        "type": "match",
+        "skills": ["science.earth.model-plans"],
+        "prompt": "A town plans a new water system. Match each group with the criterion that comes from its need.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "families with little money",
+            "right": "The bill rises by at most \\$5 a month."
+          },
+          {
+            "id": "b",
+            "left": "farmers",
+            "right": "At least 2 million gallons reach the fields in July."
+          },
+          {
+            "id": "c",
+            "left": "fish in the river",
+            "right": "The river never falls below 3 feet."
+          },
+          {
+            "id": "d",
+            "left": "the crew that repairs it",
+            "right": "Each valve can be reached without digging."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What would each group worry about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each criterion can be checked with a number or a look. Without the last two, a plan might win that nobody can repair, or that kills the river.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "try-write",
+      "type": "check",
+      "title": "Make it a good criterion",
+      "item": {
+        "id": "good-criterion",
+        "type": "choice",
+        "skills": ["science.earth.model-plans"],
+        "prompt": "“The new system should waste less water.” Which sentence makes this a criterion that can be checked?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The new system should waste much less water than the old one, and as soon as possible.",
+            "feedback": "How much is much? By when?"
+          },
+          {
+            "id": "b",
+            "text": "In 2030, less than 10 of each 100 gallons are lost between the plant and the houses."
+          },
+          {
+            "id": "c",
+            "text": "The new system uses plastic pipes.",
+            "feedback": "That is a solution, and not a goal."
+          },
+          {
+            "id": "d",
+            "text": "Nobody should waste water any more.",
+            "feedback": "How would you check this?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "A number, a time, and a way to measure.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can measure what leaves the plant and what arrives. The sentence does not say how to reach it, so many solutions are still open.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "part-of-problem",
+          "type": "choice",
+          "skills": ["science.earth.model-plans"],
+          "prompt": "“Our city is too hot in summer.” Which of these is a smaller part that someone can work on?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In three streets, there is no shade at the bus stops."
+            },
+            {
+              "id": "b",
+              "text": "The Sun is very hot.",
+              "feedback": "Nobody can work on that."
+            },
+            {
+              "id": "c",
+              "text": "Summers are bad.",
+              "feedback": "What exactly, where, for whom?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What exactly, where, and for whom?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Bus stops in three streets can be counted, measured and changed.",
+          "difficulty": 1.7
+        },
+        {
+          "id": "conflict-criteria",
+          "type": "multi",
+          "skills": ["science.earth.model-plans"],
+          "prompt": "A dam would give a valley water and power. Which pairs of criteria pull **against** each other? Pick every right answer.",
+          "options": [
+            {
+              "id": "a",
+              "text": "“As much water as possible is stored in spring” and “the river below never falls below 3 feet”"
+            },
+            {
+              "id": "b",
+              "text": "“The power is cheap” and “the power is clean”, because clean power always costs more",
+              "feedback": "Not always. Water power can be both."
+            },
+            {
+              "id": "c",
+              "text": "“No village has to move” and “the lake holds at least 10 billion gallons”"
+            }
+          ],
+          "answers": ["a", "c"],
+          "hints": [
+            {
+              "text": "Can both be reached fully at the same time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What is stored does not flow down, and a larger lake floods more land. Such pairs have to be weighed: how much of one for how much of the other?",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-cut",
+      "type": "check",
+      "title": "Cut it into parts",
+      "item": {
+        "id": "cut-heat",
+        "type": "match",
+        "skills": ["science.earth.model-plans"],
+        "prompt": "“Our city is too hot in summer.” Cut this large problem into parts. Which smaller problem belongs to which group?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "people who wait for a bus",
+            "right": "Three stops on Main Street have no shade."
+          },
+          {
+            "id": "b",
+            "left": "old people at home",
+            "right": "In 200 apartments, it stays above 85 °F at night."
+          },
+          {
+            "id": "c",
+            "left": "workers on roofs",
+            "right": "From noon to 4 p.m., there is no cool place to rest."
+          },
+          {
+            "id": "d",
+            "left": "trees in the park",
+            "right": "The ground gets no water for weeks."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who feels each of these problems most?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each part is small enough to measure, and each one has a group that needs something else. So each part gets its own criteria.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-missing",
+      "type": "check",
+      "title": "What was forgotten?",
+      "item": {
+        "id": "forgotten-group",
+        "type": "choice",
+        "skills": ["science.earth.model-plans"],
+        "prompt": "A plan for a sea wall has these criteria: no water in the streets, a cost of at most 50 million dollars, finished by 2035. Fishermen say that their boats can’t get out any more. What went wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The wall is too expensive.",
+            "feedback": "The plan keeps to its cost."
+          },
+          {
+            "id": "b",
+            "text": "The fishermen should have found another job by now.",
+            "feedback": "A plan has to ask those whom it touches."
+          },
+          {
+            "id": "c",
+            "text": "Nobody asked who uses the shore, so a criterion is missing."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who was not at the table?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A plan can meet all of its criteria and still be bad, if the list was made without those whom it touches. A new criterion could be: boats can leave the harbor on 350 days a year.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Take one apart yourself",
+      "problem": "“People throw away too much food.” Cut this large problem into parts, choose one, name three groups, and write two criteria and one constraint. Think first. Then open the answer and compare.",
+      "work": [
+        "Where does food get lost: on the field, in the shop, at home?",
+        "Who gains and who loses by a change?"
+      ],
+      "answer": "One answer: “Part: our school throws away half of the vegetables at lunch. Groups: students, the kitchen, and the farmer who buys the scraps. Criteria: in June, fewer than 15 of each 100 pounds are thrown away, and at least 8 of 10 students say that they had enough. Constraint: lunch may not cost more than \\$3.” Your list is good if someone else could check each line."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You have a clear task. In the last lesson, you let a computer try the plans before anyone builds."
+    }
+  ]
+}

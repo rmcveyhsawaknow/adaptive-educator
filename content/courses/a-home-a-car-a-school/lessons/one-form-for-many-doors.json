@@ -5,7 +5,7 @@
   "summary": "Follow the steps of the FAFSA, collect what you need, and read the answer.",
   "skills": ["social-studies.economics.pay-for-training"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 16,
   "steps": [
     {
       "id": "hook",
@@ -17,14 +17,58 @@
       "id": "what",
       "type": "text",
       "title": "What the FAFSA does",
-      "body": "The **FAFSA** is the *Free Application for Federal Student Aid*. It costs nothing. If a site asks for money, you are on the wrong one: the real one is studentaid.gov.\n\nFrom your answers comes the **Student Aid Index**, a number that shows how much help you may need. The lower it is, the more help. Schools use it to make you an offer.\n\nYou need a new FAFSA for *each* school year. States and schools have their own last days, and some gifts go to those who come first.",
+      "body": "The **FAFSA** is the *Free Application for Federal Student Aid*. It costs nothing. If a site asks for money, you are on the wrong one: the real one is studentaid.gov.\n\nFrom your answers comes the **Student Aid Index**, a number that shows how much help you may need. The lower it is, the more help. Schools use it to make you an offer. The one form opens several doors: federal grants, federal loans, work-study, and often the aid of your state and your school.\n\nYou need a new FAFSA for *each* school year. States and schools have their own last days, and some gifts go to those who come first.",
       "sources": ["fafsa-law", "fafsa-help", "aid"]
+    },
+    {
+      "id": "try-doors",
+      "type": "check",
+      "title": "Which doors does it open?",
+      "item": {
+        "id": "fafsa-doors",
+        "type": "multi",
+        "skills": ["social-studies.economics.pay-for-training"],
+        "prompt": "What can you get *through the FAFSA*? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a Pell Grant"
+          },
+          {
+            "id": "b",
+            "text": "a federal loan"
+          },
+          {
+            "id": "c",
+            "text": "a loan from a bank for any purpose",
+            "feedback": "You go to the bank for this."
+          },
+          {
+            "id": "d",
+            "text": "a work-study job"
+          },
+          {
+            "id": "e",
+            "text": "aid from many states and schools"
+          }
+        ],
+        "answers": ["a", "b", "d", "e"],
+        "hints": [
+          {
+            "text": "Which money comes from the government or the school?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One free form opens all of these doors. So fill it in, even if you think that you earn too much.",
+        "difficulty": 2.1,
+        "sources": ["aid", "fafsa-help"]
+      }
     },
     {
       "id": "need",
       "type": "text",
       "title": "What to have ready",
-      "body": "- your *Social Security number*, if you have one\n- your tax return, and that of your parents if you depend on them\n- what is in bank accounts, and what investments are worth\n- the names of the schools, as many as you think about\n- an email address that you will still have after school\n\nFor most students under 24, the parents count, too. Each person whose numbers are needed is a **contributor**. Each makes an own account and must give *consent*, so that the tax office can send the numbers. If one says no, there is no federal aid.\n\nFederal aid is for US citizens, permanent residents and some others. Some states and schools help other students with a form of their own. Ask a counselor whom you trust.",
+      "body": "- your *Social Security number*, if you have one\n- your tax return, and that of your parents if you depend on them\n- what is in bank accounts, and what investments are worth\n- the names of the schools, as many as you think about\n- an email address that you will still have after school\n\nFor most students under 24, the parents count, too. Each person whose numbers are needed is a **contributor**. All of them make their own accounts and must give *consent*, so that the tax office can send the numbers. If one says no, there is no federal aid. A parent without a Social Security number is no reason to give up: ask the aid office of the school how this parent takes part. If you have no contact with your parents, or it is not safe, tell the aid office. It can count you alone.\n\nFederal aid is for US citizens, permanent residents and some others. Some states and schools help other students with a form of their own. Ask a counselor whom you trust.",
       "sources": ["fafsa-law", "fafsa-help", "who-can", "under-24"]
     },
     {
@@ -59,22 +103,18 @@
           },
           {
             "id": "b",
-            "text": "fill in your part and name the schools"
+            "text": "you and your contributors give consent and fill in your parts"
           },
           {
             "id": "c",
-            "text": "contributors give consent and fill in their part"
+            "text": "sign and send the form"
           },
           {
             "id": "d",
-            "text": "sign and send it"
+            "text": "check the summary that comes back for mistakes"
           },
           {
             "id": "e",
-            "text": "check the summary for mistakes"
-          },
-          {
-            "id": "f",
             "text": "compare the offers of the schools"
           }
         ],

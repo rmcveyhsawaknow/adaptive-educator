@@ -5,7 +5,7 @@
   "summary": "See what goes into a credit score, what it costs you when it is low, and how to raise it.",
   "skills": ["social-studies.economics.credit-record"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 17,
   "steps": [
     {
       "id": "hook",
@@ -28,7 +28,7 @@
       "id": "owed",
       "type": "text",
       "title": "How full is the card?",
-      "body": "“Amounts owed” is not only a sum. It also asks how much of your limit you use. A person who owes \\$450 of a \\$500 limit looks more stretched than one who owes \\$450 of \\$3,000."
+      "body": "“Amounts owed” is not only a sum. It also asks how much of your limit you use. A person who owes \\$450 of a \\$500 limit looks more stretched than one who owes \\$450 of \\$3,000. This share is called **credit utilization**. People who use nearly all of their limit miss payments more often, so lenders read a high share as a warning."
     },
     {
       "id": "try-factor",
@@ -140,6 +140,42 @@
       "answer": "Her lower score costs her \\$2,832 for the same car. With a very low score, she might get no loan at all."
     },
     {
+      "id": "try-door",
+      "type": "check",
+      "title": "Yes, no or costlier?",
+      "item": {
+        "id": "score-door",
+        "type": "match",
+        "skills": ["social-studies.economics.credit-record"],
+        "prompt": "Three people ask for the same car loan. Match each score with the most likely answer. (The cases are made up.)",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "790, all paid on time",
+            "right": "a yes, at a low rate"
+          },
+          {
+            "id": "b",
+            "left": "640, two late payments",
+            "right": "a yes, at a high rate"
+          },
+          {
+            "id": "c",
+            "left": "480, a debt with a collector",
+            "right": "a no"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the lender fear, and what can it do about it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A score does two things. It opens or closes the door, and it sets the price behind the door.",
+        "difficulty": 2.0
+      }
+    },
+    {
       "id": "try-price",
       "type": "check",
       "title": "Your turn",
@@ -180,6 +216,43 @@
       "title": "Who else looks",
       "body": "Not only lenders ask.\n\n- A **landlord** looks for signs that the rent will come on time.\n- An **insurance company** may use it when it sets a price, where the state allows it.\n- An **employer** may look at a report, but only if you agree in writing first.\n\nSo a good record can mean a lower rate, a better chance at an apartment, a cheaper policy, and sometimes a smaller deposit. Anyone who turns you down because of a report has to tell you, and name the bureau.",
       "sources": ["ct-report", "who-may"]
+    },
+    {
+      "id": "try-users",
+      "type": "check",
+      "title": "Beyond loans",
+      "item": {
+        "id": "users-why",
+        "type": "match",
+        "skills": ["social-studies.economics.credit-record"],
+        "prompt": "Who looks, and what for? Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a landlord",
+            "right": "to see if the rent will come on time"
+          },
+          {
+            "id": "b",
+            "left": "an insurance company",
+            "right": "to set a price, where the state allows it"
+          },
+          {
+            "id": "c",
+            "left": "a phone company",
+            "right": "to decide if you pay a deposit first"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each one risk?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A good record helps in places where you borrow nothing: an apartment, a policy, a phone.",
+        "difficulty": 2.0,
+        "sources": ["ct-report", "who-may"]
+      }
     },
     {
       "id": "soft",
@@ -266,7 +339,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, two short labs: “A loan and a form” and “Mend the report”. Then a first check."
+      "body": "Next, two short labs: “A loan and a form” and “Mend the report”. Then a check of this unit."
     }
   ]
 }

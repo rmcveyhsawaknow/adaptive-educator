@@ -1,0 +1,413 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-new-evidence-comes",
+  "title": "When new evidence comes",
+  "summary": "You change an explanation about sugar, large molecules and oxygen when a new finding does not fit.",
+  "skills": ["science.life.sugar-to-parts", "science.life.energy-and-oxygen"],
+  "modalities": ["read", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-parts-from",
+        "type": "choice",
+        "skills": ["science.life.sugar-to-parts"],
+        "prompt": "A plant builds a protein. Where do the **carbon** atoms in it come from, and where does the **nitrogen** come from?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both come from the soil, through the roots, together with the water that the plant takes up.",
+            "feedback": "Marked carbon dioxide shows another way for carbon."
+          },
+          {
+            "id": "b",
+            "text": "Both come from the air, through the leaves.",
+            "feedback": "Nitrogen gas can’t be used by most plants."
+          },
+          {
+            "id": "c",
+            "text": "The carbon comes from sugar, and so from the air. The nitrogen comes from the soil."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is sugar made of?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sugar has carbon, hydrogen and oxygen, and no nitrogen. This has to come in through the roots.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Good explanations change",
+      "body": "“Do not change your mind” sounds strong. In science, it is weak. An explanation has to fit *all* the evidence, also the finding that comes in tomorrow. What counts is *how* you change it: not all of it, and not just a little so that it sounds right."
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Four steps to a better version",
+      "body": "1. *Say it.* Write the explanation in one sentence with “because”.\n2. *Predict.* What should the new test show, if the sentence is right?\n3. *Compare.* Does it? If not, which part of the sentence is hit? Which parts still stand?\n4. *Rewrite, and check again.* The new sentence must explain the old findings, too."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A fat pig on corn",
+      "problem": "Mira explains: “Animals get their fat only from the fat in their food, because a body can only store what it eats.” New finding: a made-up pig ate corn with 5 kg of fat in all. In this time, it gained 20 kg of fat. Help Mira.",
+      "work": [
+        "Predict: with Mira’s sentence, the pig could gain at most 5 kg.",
+        "Compare: it gained 20. At least 15 kg came from something else.",
+        "What still stands: the matter comes from the food. What is hit: *only from fat*.",
+        "Corn is full of starch, a chain of sugar. Fat and sugar are both made of carbon, hydrogen and oxygen."
+      ],
+      "answer": "“Animals build fat from the fat *and from the sugar* in their food, because the atoms of sugar can be put together in a new way.” This explains the 5 kg and the other 15.",
+      "sources": ["mbc-energy"]
+    },
+    {
+      "id": "try-revise-soil",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "revise-bean",
+        "type": "choice",
+        "skills": ["science.life.sugar-to-parts"],
+        "prompt": "Tom explains: “A plant makes all its large molecules from air and water alone.” Old finding: marked carbon from the air shows up in starch, fat and protein. New finding: beans in pure water make starch but almost no new protein. With a bit of nitrate, they do. Which version fits **both** findings?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“A plant makes its large molecules from the soil, and the air is not needed for them.”",
+            "feedback": "Then the marked carbon could not be there."
+          },
+          {
+            "id": "b",
+            "text": "“A plant takes its carbon from the air for all of them, but for protein it also needs nitrogen from water or soil.”"
+          },
+          {
+            "id": "c",
+            "text": "“A plant can’t make any protein by itself, so it takes up finished protein through its roots, from water or soil.”",
+            "feedback": "Nitrate is no protein."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which word in Tom’s sentence is hit: “air”, “water”, or “alone”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The carbon part stands. Only “alone” is wrong: amino acids need nitrogen, too.",
+        "difficulty": 2.4
+      },
+      "others": [
+        {
+          "id": "what-stands",
+          "type": "choice",
+          "skills": ["science.life.sugar-to-parts"],
+          "prompt": "“Wood is made of water, because a tree dies without water.” Marked **carbon dioxide** later shows up in the wood. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Carbon in the wood came from the air. Water can’t be all of it."
+            },
+            {
+              "id": "b",
+              "text": "The tree does not need water for its wood, but only for its leaves.",
+              "feedback": "It does. What else does it need?"
+            },
+            {
+              "id": "c",
+              "text": "Wood holds no water.",
+              "feedback": "The finding says nothing about this."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which atoms does water not have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Water has no carbon, but wood is full of it.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "mark-share",
+          "type": "numeric",
+          "skills": ["science.life.sugar-to-parts"],
+          "prompt": "Yeast gets sugar with marked carbon and an amino acid without a mark. Later, 60% of the carbon in its protein has the mark. The protein has 500 mg of carbon. How many milligrams came from the amino acid that was given?",
+          "answer": 200,
+          "mistakes": [
+            {
+              "answer": 300,
+              "feedback": "That is the part with the mark, from the sugar."
+            }
+          ],
+          "hints": [
+            {
+              "text": "100% − 60% had no mark.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40% of 500 mg is 200 mg. So the yeast used the given amino acid *and* built others from sugar.",
+          "difficulty": 2.8,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "id": "try-build-bean",
+      "type": "check",
+      "title": "Build it from its parts",
+      "item": {
+        "id": "build-bean",
+        "type": "match",
+        "skills": ["science.life.sugar-to-parts"],
+        "prompt": "Now build a whole explanation: how does a bean make its protein? Match each part with the sentence that does this job.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Claim",
+            "right": "The bean builds protein from sugar and from nitrogen in the soil."
+          },
+          {
+            "id": "b",
+            "left": "Evidence on carbon",
+            "right": "Marked carbon from the air shows up in the protein."
+          },
+          {
+            "id": "c",
+            "left": "Evidence on nitrogen",
+            "right": "In water without nitrate, hardly any new protein forms."
+          },
+          {
+            "id": "d",
+            "left": "Reason",
+            "right": "Sugar holds carbon, hydrogen and oxygen. Amino acids need nitrogen, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The claim answers the question. Evidence is what somebody saw. The reason says why it has to be so.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Read the four sentences one after the other, with “because” before the last one. That is a whole explanation.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-hit-part",
+      "type": "check",
+      "title": "Change the part that is hit",
+      "item": {
+        "id": "hit-bean",
+        "type": "choice",
+        "skills": ["science.life.sugar-to-parts"],
+        "prompt": "New finding: on the roots of some beans live bacteria that turn nitrogen from the **air** into a form that the plant can use. In a made-up test, such beans make protein in sand without any nitrate. Which change does your explanation need?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All four sentences have to go, since the bean does not need the soil.",
+            "feedback": "Does the finding say anything about carbon, or about amino acids?"
+          },
+          {
+            "id": "b",
+            "text": "Only the reason changes: amino acids need no nitrogen.",
+            "feedback": "The bacteria bring just this nitrogen."
+          },
+          {
+            "id": "c",
+            "text": "The claim changes: “… from nitrogen in the soil or, with the help of bacteria, from the air.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go through the four sentences. Which one is no longer true for all beans?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The reason stands, and so does the evidence on carbon. Only the place where the nitrogen comes from was too narrow.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "worked-mud",
+      "type": "example",
+      "title": "Life without air",
+      "problem": "Ben explains: “Things rot because living things use oxygen to break them down. So without oxygen, nothing rots.” New finding: a sealed jar with grass and pond mud has no oxygen after two days. For weeks, it still gives off carbon dioxide and methane, slowly. What must change?",
+      "work": [
+        "Predict: after two days, no more gas should come.",
+        "Compare: gas goes on for weeks. So something is still being broken down.",
+        "What still stands: living things do it, and with oxygen it is fast.",
+        "What is hit: *without oxygen, nothing rots*."
+      ],
+      "answer": "“Living things break down dead matter to get energy. With oxygen they get a lot, so they grow fast. Without it, some still live on the little that they get, and matter still goes around, only more slowly.”",
+      "sources": ["conrad-mud", "epa-compost"]
+    },
+    {
+      "id": "try-revise-lake",
+      "type": "check",
+      "title": "Matter in the mud",
+      "item": {
+        "id": "revise-lake",
+        "type": "choice",
+        "skills": ["science.life.energy-and-oxygen"],
+        "prompt": "Ella explains: “In the mud of a lake, carbon is stuck forever, since there is no oxygen.” New findings: bubbles of methane rise from the mud, and in the water above, tiny living things use up methane **and** oxygen and give off carbon dioxide. Which version fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Mud has oxygen after all, since something lives there.”",
+            "feedback": "Living things can do without it. Why would methane form?"
+          },
+          {
+            "id": "b",
+            "text": "“Carbon leaves the mud only when someone digs it up and brings it into the air. Until then, not one atom of it can move, whatever lives above it.”",
+            "feedback": "Look at the bubbles."
+          },
+          {
+            "id": "c",
+            "text": "“Without oxygen, carbon leaves the mud slowly as methane. With oxygen, it then becomes carbon dioxide. So the cycle goes on, both without oxygen and with it.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Follow one carbon atom out of the mud.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Dead leaf → methane, without oxygen → carbon dioxide, with oxygen → a water plant. Some of it does stay buried for a very long time.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-build-mud",
+      "type": "check",
+      "title": "With and without oxygen",
+      "item": {
+        "id": "build-mud",
+        "type": "match",
+        "skills": ["science.life.energy-and-oxygen"],
+        "prompt": "Build an explanation for both places: how does the carbon of dead leaves get back into the air, on a forest floor and in the mud of a pond?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Claim",
+            "right": "Carbon goes around in both places, but more slowly without oxygen."
+          },
+          {
+            "id": "b",
+            "left": "Evidence with oxygen",
+            "right": "The heap that was turned got much hotter than the other one."
+          },
+          {
+            "id": "c",
+            "left": "Evidence without oxygen",
+            "right": "From grass in a sealed jar, methane and carbon dioxide rise for weeks."
+          },
+          {
+            "id": "d",
+            "left": "Reason",
+            "right": "With oxygen, living things get far more energy from the same food, so they grow faster."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which sentence says “because”? Which two tell what somebody saw?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The claim covers both places. Each place has its own evidence, and one reason explains the difference.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-numbers",
+      "type": "check",
+      "title": "Does the number fit?",
+      "item": {
+        "id": "jar-energy",
+        "type": "numeric",
+        "skills": ["science.life.energy-and-oxygen"],
+        "prompt": "Yeast with air gets about 30 ATP from one glucose, and without air 2. A made-up test: in a closed bottle, yeast used 10 glucose molecules for each cell part it built, **with** air. Your explanation says that a cell part always costs the same ATP. How many glucose molecules should it use **without** air?",
+        "answer": 150,
+        "mistakes": [
+          {
+            "answer": 10,
+            "feedback": "It gets far less ATP out of each one."
+          },
+          {
+            "answer": 300,
+            "feedback": "That is the ATP. Now divide by 2."
+          }
+        ],
+        "hints": [
+          {
+            "text": "10 × 30 ATP are needed. Each glucose gives 2.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "300 ATP ÷ 2 = 150. If the test shows about 150, the explanation has passed. If it shows 40, something is missing.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-too-much",
+      "type": "check",
+      "title": "How much do you change?",
+      "item": {
+        "id": "change-how-much",
+        "type": "choice",
+        "skills": ["science.life.energy-and-oxygen"],
+        "prompt": "Explanation: “With oxygen, a cell gets about 15 times as much ATP from sugar.” In one single test of many, the number was 9 times. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Repeat this test first. One result that differs may be a mistake, or show something new."
+          },
+          {
+            "id": "b",
+            "text": "Change the explanation to “9 times”, because the newest number is always the best one.",
+            "feedback": "One test against many?"
+          },
+          {
+            "id": "c",
+            "text": "Leave out the test, and tell nobody about it, since a single odd number only confuses people.",
+            "feedback": "Always say what you found."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How strong is one test against many?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "New evidence counts, but so does the old. If others find 9, too, look for what is special in this case.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Write your own explanation of how a cow turns grass into milk, muscle and fat. Then this finding comes: tiny living things in the first stomach of the cow, where there is no oxygen, break the grass down. They build protein from nitrogen in the feed, and the cow later digests *them*. Rewrite your explanation.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which sentence still stands?", "Where do the amino acids come from now?"],
+      "answer": "One answer. First: “The cow breaks grass into sugar and amino acids and builds its own large molecules from them.” Then: “Tiny living things break down the grass without oxygen. They get a little energy, and build protein. The cow digests what they leave and the living things themselves. From these parts, it builds milk, muscle and fat, and gets its ATP with oxygen.” The atoms still come from the grass. The way is new.",
+      "sources": ["conrad-mud"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now put it all into one model."
+    }
+  ]
+}

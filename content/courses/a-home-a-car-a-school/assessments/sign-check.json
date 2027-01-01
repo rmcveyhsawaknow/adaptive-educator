@@ -1,0 +1,560 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "sign-check",
+  "minutes": 31,
+  "title": "Show what you know: check, sign and give",
+  "summary": "Seventeen questions about sources, buying online, contracts and gifts.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-source",
+      "type": "choice",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "Which source is the most objective about a phone’s battery?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the maker’s own launch video",
+          "feedback": "It wants to sell."
+        },
+        {
+          "id": "b",
+          "text": "a friend who just bought it",
+          "feedback": "They know one phone for one day."
+        },
+        {
+          "id": "c",
+          "text": "a test lab that takes no ads"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who gains nothing from your choice?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It tests all phones in the same way, and does not live from the sale.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-review",
+      "type": "choice",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "Forty reviews with five stars, all from Tuesday, all with the same three words. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "buy it before the price goes up",
+          "feedback": "This is what the false reviews are for."
+        },
+        {
+          "id": "b",
+          "text": "trust them, because forty people can’t be wrong",
+          "feedback": "Are these forty people?"
+        },
+        {
+          "id": "c",
+          "text": "look for tests elsewhere"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How likely is this by chance?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Shops may not buy false reviews, but some do. Look for other sources.",
+      "difficulty": 2.3,
+      "sources": ["fake-reviews"]
+    },
+    {
+      "id": "t-online",
+      "type": "multi",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "Which are real risks of an online auction? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "You pay more than it is worth, to win."
+        },
+        {
+          "id": "b",
+          "text": "You can compare prices with a shop.",
+          "feedback": "This is an advantage."
+        },
+        {
+          "id": "c",
+          "text": "The thing is not what the picture shows."
+        },
+        {
+          "id": "d",
+          "text": "It is open at night.",
+          "feedback": "This is an advantage."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What can go wrong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Set a top price before you bid, and check how to return it.",
+      "difficulty": 2.3,
+      "sources": ["auctions"]
+    },
+    {
+      "id": "t-contract",
+      "type": "match",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "Match each part of a contract with an example.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "offer",
+          "right": "“I sell you this guitar for \\$150.”"
+        },
+        {
+          "id": "b",
+          "left": "acceptance",
+          "right": "“Deal!”"
+        },
+        {
+          "id": "c",
+          "left": "consideration",
+          "right": "the guitar for you, and \\$150 for me"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who speaks first? What does each side give?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With these three, two adults and a legal purpose, it is binding.",
+      "difficulty": 2.3,
+      "sources": ["contract"]
+    },
+    {
+      "id": "t-exit",
+      "type": "numeric",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "A \\$960 phone is paid off with \\$40 a month over 24 months. If you leave early, the rest is due, plus a \\$35 fee. You leave after 15 months. How many dollars are due?",
+      "answer": 395,
+      "mistakes": [
+        {
+          "answer": 360,
+          "feedback": "Add the fee."
+        },
+        {
+          "answer": 600,
+          "feedback": "This is what is paid already."
+        },
+        {
+          "answer": 635,
+          "feedback": "You have paid for 15 months already."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is left after 15 months?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "960 − 600 = 360, and 360 + 35 = 395.",
+      "difficulty": 2.75,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-breach",
+      "type": "choice",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "You rent out your drum set for \\$60 a month, for a year. After two months, the renter stops paying and brings it back. What must you do before you ask for the other ten months?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nothing, because a contract is a contract",
+          "feedback": "You may not let the loss grow."
+        },
+        {
+          "id": "b",
+          "text": "try to rent it to somebody else"
+        },
+        {
+          "id": "c",
+          "text": "sell the drum set and send the money to the renter",
+          "feedback": "You still own it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which duty does the other side have after a breach?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The harmed side has to keep the loss small. Then it can ask for what is left.",
+      "difficulty": 2.75,
+      "sources": ["breach"]
+    },
+    {
+      "id": "t-charity",
+      "type": "choice",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "A caller for “Firefighters’ Help” wants a gift card today. What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read him the number of a gift card with a small sum.",
+          "feedback": "Even a small sum is lost."
+        },
+        {
+          "id": "b",
+          "text": "Give him your card number.",
+          "feedback": "He could take more than you said."
+        },
+        {
+          "id": "c",
+          "text": "Hang up, and ask the fire station."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How can you find out if it is real?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Look for the number yourself. A real group is still there tomorrow.",
+      "difficulty": 1.8,
+      "sources": ["charity"]
+    },
+    {
+      "id": "t-research-cost",
+      "type": "choice",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "A repair shop asks \\$700. To get another offer costs you \\$40 and an hour. The other offer is lower half of the time, by \\$200 on average. Is it worth it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes: it brings \\$100 on average, for \\$40."
+        },
+        {
+          "id": "b",
+          "text": "No, because it is lower only half of the time.",
+          "feedback": "Half of \\$200 is still more than \\$40."
+        },
+        {
+          "id": "c",
+          "text": "Yes, because the second offer is always better.",
+          "feedback": "It is better only half of the time."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Half of 200, compared with 40.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.5 × 200 = 100, minus 40 leaves 60 for one hour. If your hour is worth less than \\$60, look.",
+      "difficulty": 2.75
+    },
+    {
+      "id": "t-impulse",
+      "type": "choice",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "You see a jacket for \\$140 and want it at once. Which habit protects you best from an impulse buy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "buying it with a card, so that you do not see cash",
+          "feedback": "Then you feel the price even less."
+        },
+        {
+          "id": "b",
+          "text": "looking up three offers, and deciding tomorrow"
+        },
+        {
+          "id": "c",
+          "text": "asking the seller if it suits you",
+          "feedback": "The seller earns when you buy."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What puts time between the wish and the purchase?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A search costs an hour and gives the wish time to fade. If you still want it tomorrow, you know a good price.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-screen",
+      "type": "match",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "Match each thing on a screen with its aim.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a clock that counts down",
+          "right": "hurry"
+        },
+        {
+          "id": "b",
+          "left": "a shoe ad that shows up on five pages",
+          "right": "wear you down"
+        },
+        {
+          "id": "c",
+          "left": "a star who “just loves” a drink, with a code",
+          "right": "trust in a person, used to sell"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What should you feel in each case?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All three try to win before you think. A post that is paid for must say so.",
+      "difficulty": 2.3,
+      "sources": ["paid-posts"]
+    },
+    {
+      "id": "t-date",
+      "type": "choice",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "You want to know what a used electric car costs to charge. Which source do you trust most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a test from 2015, by a famous magazine",
+          "feedback": "Cars and prices of power have changed a lot since then."
+        },
+        {
+          "id": "b",
+          "text": "a government page, updated this spring"
+        },
+        {
+          "id": "c",
+          "text": "a post from yesterday, by a dealer",
+          "feedback": "It is new, but he wants to sell."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who gains nothing? How old is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A good source is both: independent *and* new. An old test may once have been right.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-which-first",
+      "type": "choice",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "Liv can’t decide what to do first: repair the roof, or buy a car. What helps her most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the advice of a car dealer, who has seen many buyers",
+          "feedback": "He earns when she buys a car."
+        },
+        {
+          "id": "b",
+          "text": "one long video about roofs",
+          "feedback": "It does not know her roof or her money."
+        },
+        {
+          "id": "c",
+          "text": "a roofer’s report, her own budget, and the bus timetable"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which sources tell her what happens if she waits?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She needs several sources: how bad is the roof, what can she pay, and can she do without a car for a while? Together, they show what can wait.",
+      "difficulty": 2.75
+    },
+    {
+      "id": "t-need",
+      "type": "match",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "The budget is tight. Match each thing in the cart.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "medicine that the doctor has ordered",
+          "right": "a need: buy it now"
+        },
+        {
+          "id": "b",
+          "left": "a second game controller",
+          "right": "a want: let it wait"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What happens if you go without it for a week?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sort needs from wants before you pay. Online, a want can stay in the cart until the wish fades.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-loan-contract",
+      "type": "multi",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "Nora signs a car loan: \\$310 a month for 60 months. What follows from this contract? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "She has to pay each month, even if the car breaks."
+        },
+        {
+          "id": "b",
+          "text": "The lender may take the car if she stops paying."
+        },
+        {
+          "id": "c",
+          "text": "She can give the car back at any time and owes nothing.",
+          "feedback": "She may still owe a part of the loan."
+        },
+        {
+          "id": "d",
+          "text": "When the last payment is made, the lender has no more claim on the car."
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What did each side promise?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She promised 60 payments. The lender gave the money, holds the car as security, and has to let it go at the end.",
+      "difficulty": 2.3,
+      "sources": ["collateral"]
+    },
+    {
+      "id": "t-why-give",
+      "type": "multi",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "Which are good reasons to give time or money? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "You care about what the group does."
+        },
+        {
+          "id": "b",
+          "text": "A caller makes you feel bad.",
+          "feedback": "Pressure is a warning sign."
+        },
+        {
+          "id": "c",
+          "text": "You meet people and learn something."
+        },
+        {
+          "id": "d",
+          "text": "Someone once helped you."
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Which reasons are your own?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Giving helps others, and often the giver as well. A gift out of pressure helps mostly the caller.",
+      "difficulty": 1.8,
+      "sources": ["wise-giving"]
+    },
+    {
+      "id": "t-look-up",
+      "type": "order",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "A letter asks you to give to “Clean Water Now”. Put your steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Write down the exact name of the group."
+        },
+        {
+          "id": "b",
+          "text": "Look the name up at the state and the tax office, and see how much goes to the work."
+        },
+        {
+          "id": "c",
+          "text": "Pay by check."
+        },
+        {
+          "id": "d",
+          "text": "Put the receipt with your tax papers."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you need before you can look it up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First the name, then the facts about the group, and only then the gift and its receipt. False groups count on people who pay first.",
+      "difficulty": 2.3,
+      "sources": ["charity", "open-books"]
+    },
+    {
+      "id": "t-donors",
+      "type": "match",
+      "skills": ["social-studies.economics.check-before-you-sign"],
+      "prompt": "Each person gives to a different group. Match each group with the most likely reason.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a group that searches for lost hikers",
+          "right": "“They found my brother in the snow.”"
+        },
+        {
+          "id": "b",
+          "left": "the food table of a temple",
+          "right": "“My faith asks me to share.”"
+        },
+        {
+          "id": "c",
+          "left": "a group that cleans the river",
+          "right": "“I swim there, and I want it to stay clean.”"
+        },
+        {
+          "id": "d",
+          "left": "a fund for poor students",
+          "right": "“I could study only because somebody paid for me.”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each group do? Who would care about this?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People give because of thanks, faith, or a thing that they care about. To know your own reason helps you choose.",
+      "difficulty": 1.8,
+      "sources": ["wise-giving"]
+    }
+  ]
+}

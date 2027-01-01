@@ -5,7 +5,7 @@
   "summary": "Know four laws that protect borrowers, and tell a legal call from an illegal or a false one.",
   "skills": ["social-studies.economics.credit-rights"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 18,
   "steps": [
     {
       "id": "hook",
@@ -23,6 +23,85 @@
       },
       "body": "Congress made these laws because one side of a loan knows far more than the other. If you see the full price *before* you sign, you can compare, and honest lenders win customers. That only works if nobody is shut out unfairly, and nobody is frightened into paying.",
       "sources": ["tila", "equal", "why-law"]
+    },
+    {
+      "id": "try-four",
+      "type": "check",
+      "title": "Which law?",
+      "item": {
+        "id": "law-cases",
+        "type": "match",
+        "skills": ["social-studies.economics.credit-rights"],
+        "prompt": "Match each case with the law that helps.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "A loan ad names a payment, but no APR.",
+            "right": "Truth in Lending"
+          },
+          {
+            "id": "b",
+            "left": "A bank turns away a couple because of where they were born.",
+            "right": "Equal Credit Opportunity"
+          },
+          {
+            "id": "c",
+            "left": "A report still shows a debt that was paid.",
+            "right": "Fair Credit Reporting"
+          },
+          {
+            "id": "d",
+            "left": "A collector shouts threats on the phone.",
+            "right": "Fair Debt Collection Practices"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about the price, the decision, the record or the collecting?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each law guards one part of borrowing.",
+        "difficulty": 1.8,
+        "sources": ["tila", "equal", "why-law"]
+      }
+    },
+    {
+      "id": "try-shut-out",
+      "type": "check",
+      "title": "Who is harmed?",
+      "item": {
+        "id": "shut-out",
+        "type": "choice",
+        "skills": ["social-studies.economics.credit-rights"],
+        "prompt": "For years, the banks of a town turned down everybody from one neighborhood, also people with a good income. What did this do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, because they could pay cash for a house.",
+            "feedback": "Hardly anybody can pay for a house in cash."
+          },
+          {
+            "id": "b",
+            "text": "Few could buy homes or open shops, and the whole town grew poorer."
+          },
+          {
+            "id": "c",
+            "text": "It kept the banks safe, because nobody there could pay.",
+            "feedback": "Many had a good income."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do people need a loan for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A loan can open the way to a home, a shop or a school. Who is shut out for an unfair reason falls behind, and so do the children. Jobs and customers are missing, too. So the law looks only at facts that show if a loan can be paid.",
+        "difficulty": 2.0,
+        "sources": ["equal"]
+      }
     },
     {
       "id": "try-why",
@@ -94,7 +173,7 @@
               "cost": 0.25
             }
           ],
-          "explanation": "Each law guards one part of borrowing: the price, the decision, the record and the collecting.",
+          "explanation": "Price, decision, record, collecting: there is one law for each.",
           "difficulty": 1.8
         },
         {
@@ -232,6 +311,43 @@
         "difficulty": 2.3,
         "unit": "dollars",
         "sources": ["wages"]
+      }
+    },
+    {
+      "id": "try-boss",
+      "type": "check",
+      "title": "The letter at work",
+      "item": {
+        "id": "boss-garnish",
+        "type": "choice",
+        "skills": ["social-studies.economics.credit-rights"],
+        "prompt": "Pedro’s boss gets the court order. He says: “This is too much paper for me. You are fired.” It is Pedro’s first garnishment. What does federal law say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The boss may do so, because the debt is Pedro’s own fault.",
+            "feedback": "The law does not ask whose fault it is."
+          },
+          {
+            "id": "b",
+            "text": "He may not fire Pedro for one debt."
+          },
+          {
+            "id": "c",
+            "text": "He has to pay the debt himself.",
+            "feedback": "He only sends on a part of Pedro’s pay."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the text say about the job?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "For garnishment because of *one* debt, nobody may be fired. Pedro can report it to the labor department.",
+        "difficulty": 2.3,
+        "sources": ["fired"]
       }
     },
     {

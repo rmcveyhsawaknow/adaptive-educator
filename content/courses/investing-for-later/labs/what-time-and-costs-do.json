@@ -1,13 +1,13 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "what-time-and-costs-do",
-  "minutes": 20,
+  "minutes": 16,
   "title": "What time and costs do",
   "summary": "Compare returns and costs on a chart, and sort things that people put their money into.",
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["social-studies.economics.investment-return-and-risk"],
   "difficulty": 2.35,
-  "goal": "All numbers are made up. Do the parts 1 and 2 in order.\n\n1. *Return.* A stock was bought for \\$200. After a year it is worth \\$206, and it paid \\$8. Set the line “Return” to the rate of return, in percent.\n2. *Double, and double again.* At about 7%, money doubles every ten years. A person puts in \\$1,000 once. On the chart “Growth”, set bar 1 to what is there after 10 years, bar 2 after 20 years, bar 3 after 30 years, and bar 4 after 40 years, in dollars.\n3. *What do you own?* Bring each thing to “Pays each year” if it can bring interest, dividends or rent, but may also lose value. Bring it to “Price only” if you gain only when someone pays more. Bring it to “Insured” if a federal agency protects it.",
+  "goal": "All numbers are made up. Do the parts in order.\n\n1. *Return.* A stock was bought for \\$200. After a year it is worth \\$206, and it paid \\$8. Set the line “Return” to the rate of return, in percent.\n2. *Double, and double again.* At about 7%, money doubles every ten years. A person puts in \\$1,000 once. On the chart “Growth”, set bar 1 to what is there after 10 years, bar 2 after 20 years, bar 3 after 30 years, and bar 4 after 40 years, in dollars.\n3. *What costs take.* \\$8,000 are in a fund that costs 1.5% a year. Another fund costs 0.1%. On the chart “Costs in a year”, set bar 1 to what the first fund takes this year, and bar 2 to what the second one takes, in dollars.\n4. *What do you own?* Bring each thing to “Pays, but may fall” if it can bring dividends or rent, but may also lose value. Bring it to “Price only” if you gain only when someone pays more. Bring it to “Insured” if a federal agency protects it.",
   "materials": [
     {
       "id": "ret",
@@ -31,8 +31,18 @@
       }
     },
     {
+      "id": "fees",
+      "name": "Chart “Costs in a year”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 200,
+        "step": 4
+      }
+    },
+    {
       "id": "pays",
-      "name": "Belt “Pays each year”",
+      "name": "Belt “Pays, but may fall”",
       "equipment": "place-belt",
       "only": true
     },
@@ -156,7 +166,40 @@
             "value": 16000
           },
           "hint": "It doubles again.",
-          "feedback": "2 × 8,000. The last ten years bring as much as all the years before."
+          "feedback": "2 × 8,000. The last ten years add \\$8,000. This is more than all the years before added together."
+        }
+      ]
+    },
+    {
+      "id": "fee-stage",
+      "title": "What costs take",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-fee1",
+          "instruction": "\\$8,000 are in a fund that costs 1.5% a year. On the chart “Costs in a year”, set bar 1 to what it takes this year.",
+          "action": "set",
+          "target": "fees",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 120
+          },
+          "hint": "What is 1% of 8,000?",
+          "feedback": "80 + 40."
+        },
+        {
+          "id": "set-fee2",
+          "instruction": "Another fund costs 0.1% a year. Set bar 2 to what it would take of the \\$8,000.",
+          "action": "set",
+          "target": "fees",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 8
+          },
+          "hint": "0.1% is one of each thousand.",
+          "feedback": "8,000 ÷ 1,000. The difference is \\$112 a year, and it grows with your money."
         }
       ]
     },
@@ -167,7 +210,7 @@
       "steps": [
         {
           "id": "put-stock",
-          "instruction": "“A part of a company”. Bring it to “Pays each year”, “Price only” or “Insured”.",
+          "instruction": "“A part of a company”. Bring it to “Pays, but may fall”, “Price only” or “Insured”.",
           "action": "place",
           "target": "o-stock",
           "to": "pays",
@@ -181,7 +224,7 @@
         },
         {
           "id": "put-coin",
-          "instruction": "“A rare old coin”. Bring it to “Pays each year”, “Price only” or “Insured”.",
+          "instruction": "“A rare old coin”. Bring it to “Pays, but may fall”, “Price only” or “Insured”.",
           "action": "place",
           "target": "o-coin",
           "to": "price",
@@ -195,7 +238,7 @@
         },
         {
           "id": "put-cd",
-          "instruction": "“A one-year CD”. Bring it to “Pays each year”, “Price only” or “Insured”.",
+          "instruction": "“A one-year CD”. Bring it to “Pays, but may fall”, “Price only” or “Insured”.",
           "action": "place",
           "target": "o-cd",
           "to": "ins",
@@ -204,12 +247,12 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "Who pays you back if the bank fails?",
+          "hint": "Can it lose value, or does a federal agency protect it?",
           "feedback": "A CD at an insured bank is protected."
         },
         {
           "id": "put-rent",
-          "instruction": "“An apartment to rent out”. Bring it to “Pays each year”, “Price only” or “Insured”.",
+          "instruction": "“An apartment to rent out”. Bring it to “Pays, but may fall”, “Price only” or “Insured”.",
           "action": "place",
           "target": "o-rent",
           "to": "pays",
@@ -223,7 +266,7 @@
         },
         {
           "id": "put-token",
-          "instruction": "“A new crypto token”. Bring it to “Pays each year”, “Price only” or “Insured”.",
+          "instruction": "“A new crypto token”. Bring it to “Pays, but may fall”, “Price only” or “Insured”.",
           "action": "place",
           "target": "o-token",
           "to": "price",
@@ -237,7 +280,7 @@
         },
         {
           "id": "put-save",
-          "instruction": "“Savings account”. Bring it to “Pays each year”, “Price only” or “Insured”.",
+          "instruction": "“Savings account”. Bring it to “Pays, but may fall”, “Price only” or “Insured”.",
           "action": "place",
           "target": "o-save",
           "to": "ins",
@@ -246,7 +289,7 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "Who pays you back if the bank fails?",
+          "hint": "Can it lose value, or does a federal agency protect it?",
           "feedback": "Savings at an insured bank are protected."
         }
       ]
@@ -260,7 +303,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 20,
+    "targetMinutes": 16,
     "passScore": 0.7
   },
   "sources": ["smart"]

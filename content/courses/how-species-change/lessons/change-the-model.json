@@ -1,0 +1,328 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "change-the-model",
+  "title": "Change the model and run it again",
+  "summary": "You run a simulation yourself, change its rules, and use it to improve a plan.",
+  "skills": ["science.life.help-a-species"],
+  "modalities": ["read", "interact"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-risk-share",
+        "type": "choice",
+        "skills": ["science.life.help-a-species"],
+        "prompt": "A simulation is run 200 times. The animals die out in 60 runs. What do you say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They will die out.",
+            "feedback": "Not in every run."
+          },
+          {
+            "id": "b",
+            "text": "The risk is about 30 percent, if the model is right."
+          },
+          {
+            "id": "c",
+            "text": "They will die out in 60 years.",
+            "feedback": "60 is a number of runs."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "60 of 200 is a share.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60 ÷ 200 = 30 percent. And the model has to be right.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "40 frogs, three ponds",
+      "body": "A rare frog lives at three shallow ponds, 40 animals in all. In dry years, the ponds fall dry, and the tadpoles die. A town has money for one plan. In this lesson, **you** are the computer. You run the model, you change its rules, and you find out what the plan is worth. (The frogs and all numbers are made up.)"
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "The rules of the model",
+      "body": "Each year, draw one digit from 0 to 9.\n\n- 0, 1 or 2: a dry year. Half of the frogs are left. Multiply by 0.5.\n- 3 to 9: a good year. The group grows by a quarter. Multiply by 1.25.\n\nRound to a whole frog each year, and 0.5 upward. With fewer than 10 frogs, the group is lost.\n\nThe digits bring in chance: 3 of 10 digits stand for a dry year, so about 3 in 10 years are dry."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Three years, twice",
+      "problem": "The digits are 7, 1 and 5. Start with 40 frogs. Then change one rule: someone digs the ponds deeper, so a dry year costs only one fifth of the frogs. Use the **same** digits again.",
+      "work": [
+        "As it is: 7 is good, 40 × 1.25 = 50. 1 is dry, 50 × 0.5 = 25. 5 is good, 25 × 1.25 = 31.",
+        "Deeper ponds: 40 × 1.25 = 50. A dry year now means × 0.8: 50 × 0.8 = 40. Then 40 × 1.25 = 50."
+      ],
+      "answer": "31 frogs without the plan, and 50 with it. With the same digits, both runs have the same weather. So the difference comes from the plan alone."
+    },
+    {
+      "id": "try-run",
+      "type": "check",
+      "title": "Your run",
+      "item": {
+        "id": "run-as-is",
+        "type": "numeric",
+        "skills": ["science.life.help-a-species"],
+        "prompt": "Now you. The digits are **4, 2, 8, 0, 6**. Start with 40 frogs, and use the rules as they are. How many frogs are there after five years?",
+        "answer": 20,
+        "mistakes": [
+          {
+            "answer": 50,
+            "feedback": "Those are the frogs with deeper ponds. Here a dry year halves them."
+          },
+          {
+            "answer": 122,
+            "feedback": "2 and 0 are dry years."
+          },
+          {
+            "answer": 40,
+            "feedback": "Write down each year, and round each time."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Good, dry, good, dry, good. 40 → 50 → 25 → …",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "40 → 50 → 25 → 31 → 16 → 20. Two dry years took all that was gained.",
+        "difficulty": 2.1
+      },
+      "others": [
+        {
+          "id": "which-year",
+          "type": "choice",
+          "skills": ["science.life.help-a-species"],
+          "prompt": "You draw the digit 2. What happens to 60 frogs in the model?",
+          "options": [
+            {
+              "id": "a",
+              "text": "30 are left."
+            },
+            {
+              "id": "b",
+              "text": "They grow to 75.",
+              "feedback": "That is a good year, with 3 to 9."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, 2 is a small number.",
+              "feedback": "0, 1 and 2 stand for a dry year."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "0, 1 or 2: what kind of year is it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 is a dry year, and half of the frogs are left.",
+          "difficulty": 1.6
+        },
+        {
+          "id": "run-road",
+          "type": "numeric",
+          "skills": ["science.life.help-a-species"],
+          "prompt": "Add a rule: at the end of **each** year, cars kill 4 frogs, no matter how many there are. The digits are 4, 2, 8, and you start with 40. How many frogs are there after three years?",
+          "answer": 20,
+          "mistakes": [
+            {
+              "answer": 31,
+              "feedback": "Take away 4 at the end of each year."
+            },
+            {
+              "answer": 27,
+              "feedback": "Take away 4 each year, and not once."
+            },
+            {
+              "answer": 19,
+              "feedback": "Take away 4 at the end of the year, after the growth."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Year 1: 40 × 1.25 − 4 = 46.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40 → 50 − 4 = 46 → 23 − 4 = 19 → 23.75, so 24 − 4 = 20.",
+          "difficulty": 2.6
+        }
+      ]
+    },
+    {
+      "id": "try-change",
+      "type": "check",
+      "title": "Change a rule",
+      "item": {
+        "id": "run-deeper",
+        "type": "numeric",
+        "skills": ["science.life.help-a-species"],
+        "prompt": "Now the ponds are dug deeper: a dry year means × 0.8. Use the same digits, **4, 2, 8, 0, 6**, and start with 40. How many frogs are there after five years?",
+        "answer": 50,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "That is the run without the plan."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Good, dry, good, dry, good. Only the dry years have a new rule.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "40 → 50 → 40 → 50 → 40 → 50. With the same weather, there are 50 frogs and not 20.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-food",
+      "type": "check",
+      "title": "And the other plan?",
+      "item": {
+        "id": "run-food",
+        "type": "numeric",
+        "skills": ["science.life.help-a-species"],
+        "prompt": "The other plan is food. A good year now means × 1.35, but a dry year still halves the group. Use the digits **4, 2, 8, 0, 6** and 40 frogs. How many are there after five years?",
+        "answer": 24,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "That is the run without a plan."
+          },
+          {
+            "answer": 50,
+            "feedback": "That is the run with deeper ponds."
+          },
+          {
+            "answer": 179,
+            "feedback": "2 and 0 are dry years."
+          }
+        ],
+        "hints": [
+          {
+            "text": "40 × 1.35 = 54, then × 0.5, and so on.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "40 → 54 → 27 → 36 → 18 → 24. That is little more than without a plan.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "many",
+      "type": "text",
+      "title": "From one run to a thousand",
+      "body": "One run is one possible story. With other digits, it would go another way. So we let a computer play 1,000 runs of 20 years for each plan, with your rules and with room for at most 200 frogs. The group was lost, with fewer than 10 frogs, in\n\n- **50 of 100 runs** as it is,\n- **37 of 100 runs** with food,\n- **fewer than 1 of 100 runs** with deeper ponds."
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Why does it work?",
+      "item": {
+        "id": "why-deeper",
+        "type": "choice",
+        "skills": ["science.life.help-a-species"],
+        "prompt": "Why does the plan with deeper ponds beat the plan with food so clearly?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes the frogs grow faster in all of the good years.",
+            "feedback": "The rule for good years stays the same."
+          },
+          {
+            "id": "b",
+            "text": "It makes dry years rarer.",
+            "feedback": "The digits stay the same: 3 of 10."
+          },
+          {
+            "id": "c",
+            "text": "It works on what kills them: the loss in a dry year."
+          },
+          {
+            "id": "d",
+            "text": "It was tested with better digits.",
+            "feedback": "All plans had the same rules for the digits."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which rule has been changed? Which rule does the harm?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Dry years take one half each time. Food does not touch this rule. Deeper ponds do.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-revise",
+      "type": "check",
+      "title": "Find the weak spot",
+      "item": {
+        "id": "model-weak",
+        "type": "choice",
+        "skills": ["science.life.help-a-species"],
+        "prompt": "After three years, the town counts the real frogs. With deeper ponds, a dry year took *half* of them again: now fish live in the deeper water, and they eat the tadpoles. What should the team do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trust the model, because 1,000 runs can’t be wrong.",
+            "feedback": "1,000 runs with a wrong rule give a wrong answer 1,000 times."
+          },
+          {
+            "id": "b",
+            "text": "Give up models from now on, because this one turned out to be useless for real frogs.",
+            "feedback": "The model showed where to look. Now you know more."
+          },
+          {
+            "id": "c",
+            "text": "Put the fish into the rules, look for a plan against them, and run it again."
+          },
+          {
+            "id": "d",
+            "text": "Wait 17 more years, because the model runs for 20 years.",
+            "feedback": "By then, the frogs may be gone."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did the rules leave out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The count shows a missing rule. A model gets better when real counts correct it. A new plan could be ponds that dry out for a few weeks in the fall, so that no fish can stay.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Build a rule of your own",
+      "problem": "A fungus reaches the ponds. In about 1 of 10 years, it kills 7 of 10 frogs. Write the rule for the digits. Then run five years with the digits 4, 9, 2, 6, 3 and 40 frogs, with deeper ponds. Think first. Then open the answer and compare.",
+      "work": ["Which digit is still free to stand for the fungus?", "What happens to the other rules?"],
+      "answer": "One way: “9 means fungus: multiply by 0.3. 0, 1 and 2 are dry years: multiply by 0.8. 3 to 8 are good years: multiply by 1.25.” The run: 40 → 50 → 15 → 12 → 15 → 19. One bad year with the fungus costs more than all dry years together. So the next plan should ask how to keep the fungus out."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now a computer plays the dice for you, 100 runs at a time. Find the best plan for the money."
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   "summary": "Spread the risk with funds, and order investments by risk.",
   "skills": ["social-studies.economics.first-investments"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -21,11 +21,78 @@
       "sources": ["smart"]
     },
     {
+      "id": "try-mix",
+      "type": "check",
+      "title": "A bad year",
+      "item": {
+        "id": "mix-year",
+        "type": "numeric",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "Mira has \\$1,000 in stocks, \\$1,000 in bonds and \\$1,000 in savings. In a bad year, stocks fall by 30%, bonds rise by 4% and savings by 1%. How many dollars does she lose in all?",
+        "answer": 250,
+        "mistakes": [
+          {
+            "answer": 300,
+            "feedback": "The other two gained a bit."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Work out each part, and add them up.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−300 + 40 + 10 = −250. That is about 8% of her money. With all of it in stocks, she would have lost \\$900.",
+        "difficulty": 1.35,
+        "unit": "dollars"
+      }
+    },
+    {
       "id": "fund",
       "type": "text",
       "title": "A basket for \\$50",
       "body": "Who can buy 500 stocks? A **mutual fund** can. Many people put money in, and the fund buys many stocks or bonds. You own a small part of all. An *ETF* is much the same, but you buy and sell it like a stock.\n\nGood: you spread your risk with little money. Bad: you pay a yearly cost, you can’t choose the firms, and you will never have only the best one.",
       "sources": ["fund", "smart"]
+    },
+    {
+      "id": "try-bad",
+      "type": "check",
+      "title": "The other side of a fund",
+      "item": {
+        "id": "fund-bad",
+        "type": "multi",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "What are *bad* sides of a fund? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "You pay a cost each year, even in a bad one."
+          },
+          {
+            "id": "b",
+            "text": "You can’t leave out a firm that you do not like."
+          },
+          {
+            "id": "c",
+            "text": "One broke firm takes all your money.",
+            "feedback": "A fund holds many firms."
+          },
+          {
+            "id": "d",
+            "text": "In a bad year for all stocks, it falls, too."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What do you give up for the basket?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A cost of 1% a year sounds small. Over 40 years, it can take a large part of the gain. So compare the cost.",
+        "difficulty": 1.35,
+        "sources": ["fund"]
+      }
     },
     {
       "id": "order",
@@ -36,6 +103,42 @@
         "alt": "Good and bad year in percent. Savings: plus 2, plus 1. Government bonds: plus 6, minus 5. Fund: plus 25, minus 35. One stock: plus 90, minus 100."
       },
       "body": "Look at the gap between a good and a bad year. A person who can’t sleep after a loss should stay near the top of the table. (The numbers are made up.)"
+    },
+    {
+      "id": "try-returns",
+      "type": "check",
+      "title": "Compare four returns",
+      "item": {
+        "id": "returns-all",
+        "type": "choice",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "Use the table. Ada can’t bear to lose more than 5% in a year. She wants the highest gain that is possible within this limit. What does she choose?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the fund: plus 25 in a good year",
+            "feedback": "It can lose 35%."
+          },
+          {
+            "id": "b",
+            "text": "government bonds: plus 6, minus 5"
+          },
+          {
+            "id": "c",
+            "text": "savings: in the table, it can never lose",
+            "feedback": "She can bear a bit more, and gain more."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "First cross out what can lose more than 5%.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Risk first, then gain. A person who picks by gain alone often sells in fear on the worst day.",
+        "difficulty": 1.85
+      }
     },
     {
       "id": "worked",

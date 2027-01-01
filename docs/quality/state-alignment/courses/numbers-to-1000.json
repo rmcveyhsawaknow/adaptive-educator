@@ -1,33 +1,33 @@
 {
   "course": "numbers-to-1000",
-  "fingerprint": "58813dc99fe554ff",
+  "fingerprint": "a037d0cd397e712c",
   "guide": "2026-12-28",
   "reviewers": [
     {
       "role": "subject",
       "by": "ai",
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "role": "teacher",
       "by": "ai",
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "role": "standards",
       "by": "ai",
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "role": "tests",
       "by": "ai",
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     }
   ],
   "ratings": [
     {
       "question": "S1",
-      "rating": 3,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/write-big-numbers#lay-ones",
@@ -47,7 +47,7 @@
         },
         {
           "place": "assessments/know-why-check#b-write-803",
-          "note": "Mended. The goal asks for both looks and for the hundreds first. Played: 830 and then 800 + 30 earn 2 of 2, and a card taken off the sum at the end costs its step."
+          "note": "Mended, and the key is right. Played: 830 and then 800 + 30 earn 2 of 2, in either order, and clearing the row, a look at the emptied row, or 830 built once more cost nothing now. The same for a wrong or half-built 830 that is put right again. A wrong 830 left at the end earns 1 of 2."
         },
         {
           "place": "assessments/know-why-check#b-words-412",
@@ -68,9 +68,17 @@
         {
           "place": "lessons/more-or-less#try-same",
           "note": "The new questions were worked out: 73 = 73, 40 = 40, 65 = 65 and 38 < 83. Each has one right answer, and the replies are true."
+        },
+        {
+          "place": "labs/write-big-numbers#write-108",
+          "note": "Played again with Check after each card: a row that is not full gets “Not finished yet” and no miss. The old point about this is gone."
+        },
+        {
+          "place": "assessments/know-why-check#b-write-803",
+          "note": "Misleading, not wrong: a wrong try of an earlier answer that is left at the end costs one step, which is fair, but the review puts it down to the last answer."
         }
       ],
-      "improve": "Let the blocks of 108 count in any order, as in make-a-trade."
+      "improve": "When a wrong try of an earlier answer is left at the end, let the review not mark the last answer “Not yet” (app, src/env/procedure/task.ts). Let the blocks of 108 count in any order, as in make-a-trade."
     },
     {
       "question": "S2",
@@ -278,6 +286,10 @@
         {
           "place": "assessments/know-why-check#b-fast-5",
           "note": "The hint no longer sends a child to the fingers, but to a fact that the child knows by heart. That fits what the question asks."
+        },
+        {
+          "place": "assessments/know-why-check#b-write-803",
+          "note": "Played: a wrong 830 that is put right at the end, and the sum written before the digits, both count now. The same for a row that is cleared at the end. A second look at the emptied row, or at 830 built once more, costs nothing now. The same for a wrong or half-built 830 that is looked at after both were right, and then put right."
         }
       ],
       "improve": "Where feedback only says “That is one too many”, add what to try. Let the review say so when a row was never looked at."
@@ -316,7 +328,7 @@
         },
         {
           "place": "labs/write-big-numbers#write-108",
-          "note": "Played with a Check after every single card: all cards right end at 0.600, just the passing score. With the small blocks first as well, it is 0.567 and not passed."
+          "note": "Played with a Check after every single card in all four rows: “Not finished yet. More belongs on the row for writing.” No wrong try, full accuracy. With a small block tried before the flat one as well, the lab is passed with 0.97."
         }
       ],
       "improve": "Let the blocks of 108 be laid in any order, as in make-a-trade. Give 362 and 540 blocks as well, and let the child build one number from its words. In make-a-trade, also open a ten into ten ones."
@@ -489,11 +501,11 @@
       "evidence": [
         {
           "place": "assessments/know-why-check#b-write-803",
-          "note": "The goals of the three writing tasks now ask for the look at the row, here after each number. Played in code: right work earns everything in all three, a row that is put right before the last look counts too, and cards that are wrong at the end lose the step."
+          "note": "The goals of the three writing tasks ask for the look at the row, here after each number. Played in code again after the change: right work earns everything, in any order of the two answers, and a wrong first number can now be put right after the sum without losing the sum, also when both were right before."
         },
         {
           "place": "assessments/know-why-check",
-          "note": "Every skill has a floor. I ran both checks through src/app/assessment/session.ts: with every question on one skill wrong the score can still be 0.71 to 0.86, but nobody passes. A child with 8 of 10 right is held back by a floor alone in about 1 of 100 tries."
+          "note": "Every skill has a floor. Worked out again with the floors of src/engine/parts.ts: with every question on one skill wrong the score can still be 0.71 to 0.86, but nobody passes. A child with 8 of 10 right is held back by a floor alone in about 1 of 100 tries."
         },
         {
           "place": "assessments/thousand-check",
@@ -1012,9 +1024,9 @@
     },
     {
       "role": "subject",
-      "place": "labs/write-big-numbers#write-108",
-      "what": "A press on Check after each card counts as a miss.",
-      "evidence": "Played: 1, 0 and 8 laid in the right order with Check after each card give two misses for write-108. The replies are true, and the number is only begun. The cause is in the app (#1742).",
+      "place": "assessments/know-why-check#b-write-803",
+      "what": "A wrong try of an earlier answer that is left at the end is put down to the last answer in the review.",
+      "evidence": "Played in the new app: 830 and the sum right, then a wrong 830 with a look, left there: one of two. The review shows 830 as “Right” and the sum as “Not yet”. The number of points is fair and the words beside it are true, but they stand at the wrong answer. Put right again, the point comes back. It is rare.",
       "serious": "can wait"
     },
     {
@@ -1022,13 +1034,6 @@
       "place": "labs/write-big-numbers#lay-ones",
       "what": "The 8 small blocks may not be laid before the flat block, although 108 is the same in either order.",
       "evidence": "Played in code, guided and hinted: with an empty mat, each small block is refused with “That comes later. First: …” and the step for the flat block. No wrong try, and the lab is passed with 0.97. The goal says “100 beads and 8 more” and names no order. make-a-trade lets any order through.",
-      "serious": "can wait"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/write-big-numbers#write-108",
-      "what": "A child who presses Check after each right card can end just below the passing score.",
-      "evidence": "Played in code (#1742): each Check on a row that is not full is a wrong try, with a true reply. In all four rows, that gives accuracy 0.50 and a score of 0.600, just passed. When the small blocks were also tried before the flat one, it is 0.567 and not passed, although every card and block was right. It takes both together.",
       "serious": "can wait"
     }
   ],

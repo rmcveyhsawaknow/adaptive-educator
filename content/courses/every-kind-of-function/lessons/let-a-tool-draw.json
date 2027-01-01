@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "let-a-tool-draw",
+  "title": "Let a tool draw",
+  "summary": "Type a hard function, choose the window, and read what matters.",
+  "skills": ["math.functions.graph-kinds"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-far",
+        "type": "choice",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "What does $y = \\frac{20x}{x^2 + 4}$ come close to, far out?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0"
+          },
+          {
+            "id": "b",
+            "text": "5",
+            "feedback": "That would need the same powers at the top and at the bottom."
+          },
+          {
+            "id": "c",
+            "text": "20",
+            "feedback": "The power at the bottom is larger."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which power is larger, the one at the top or the one at the bottom?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Far out it is like 20 ÷ x.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Too hard for a pencil",
+      "body": "After a pill, the medicine in the blood first rises and then falls. In a made-up case, it is $y = \\frac{20x}{x^2 + 4}$ milligrams in each liter after x hours. You know both ends: 0 at the start, and close to 0 far out. But when is the top, and how high? You can’t factor this out. So let a tool draw: a graphing calculator, a spreadsheet, or a graphing app."
+    },
+    {
+      "id": "screen",
+      "type": "image",
+      "title": "Read the screen",
+      "image": {
+        "src": "media/medicine.svg",
+        "alt": "A curve that rises quickly from (0, 0) to a marked top at 2 hours and 5 milligrams, and then falls slowly toward 0."
+      },
+      "body": "Type **y = 20x/(x^2+4)**. Mind the parentheses: without them, the tool divides only by x². Then read what matters:\n\n- **Highest point**: (2, 5). After 2 hours, there are 5 milligrams in each liter.\n- **Rises** from 0 to 2 hours, and **falls** after that.\n- **Far out**: comes close to 0.\n\nMost tools show a point when you tap it, or find a top or a zero for you."
+    },
+    {
+      "id": "window",
+      "type": "image",
+      "title": "The window can fool you",
+      "image": {
+        "src": "media/small-window.svg",
+        "alt": "A screen from −2 to 2. The graph looks like a straight line that falls from upper left to lower right."
+      },
+      "body": "This is $y = 0.1x^3 - 3x$ from −2 to 2. It looks like a falling line. But the largest power is odd, and the number before it is positive. So the right end must go **up**. Make the window larger, from −8 to 8, and you see a top, a low point and three zeros.\n\nSo first think about the ends and the zeros. Then choose a window that shows them."
+    },
+    {
+      "id": "steps",
+      "type": "example",
+      "title": "From typing to reading",
+      "problem": "Use a tool for $y = x^3 - 12x + 3$. Where are the top and the low point?",
+      "work": [
+        "Think: odd power, so down on the left and up on the right.",
+        "Type y = x^3-12x+3. A window from −10 to 10 shows no top: it is cut off.",
+        "Make the heights larger, from −20 to 25. Now you see all three zeros, one top and one low point.",
+        "Tap them: (−2, 19) and (2, −13)."
+      ],
+      "answer": "Top (−2, 19), low point (2, −13). Test one in the rule: −8 + 24 + 3 = 19. A screen rounds, so a test is never wrong."
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read the top",
+      "item": {
+        "id": "screen-top",
+        "type": "numeric",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "A tool shows $y = x^3 - 5x + 1$. About how high is its top, the highest point of the hill on the left?",
+        "answer": 5.3,
+        "mistakes": [
+          {
+            "answer": -1.3,
+            "feedback": "That is how far it lies to the left. Read how high it is."
+          },
+          {
+            "answer": -3.3,
+            "feedback": "That is the low point on the right."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Find the hill, and go level across to the numbers on the upright axis.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The top lies near x = −1.3, and is about 5.3 high.",
+        "difficulty": 2.2,
+        "tolerance": 0.5,
+        "image": {
+          "src": "media/screen-cubic.svg",
+          "alt": "A graph that rises from the lower left to a hill between x = −2 and x = −1, falls through (0, 1) to a low point between 1 and 2, and rises again."
+        }
+      },
+      "others": [
+        {
+          "id": "screen-start",
+          "type": "numeric",
+          "skills": ["math.functions.graph-kinds"],
+          "prompt": "Look at the same kind of graph: $y = x^3 - 5x + 1$. How high is it at x = 0?",
+          "answer": 1,
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "Put 0 in. What is left?"
+            }
+          ],
+          "hints": [
+            {
+              "text": "At 0, only the last number is left.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0 − 0 + 1 = 1.",
+          "difficulty": 1.7
+        },
+        {
+          "id": "screen-hard",
+          "type": "numeric",
+          "skills": ["math.functions.graph-kinds"],
+          "prompt": "Type $y = x^4 - 6x^2 + x$ into a graphing tool. How high is its **lowest** point? Round to one decimal place.",
+          "answer": -10.8,
+          "mistakes": [
+            {
+              "answer": -7.3,
+              "feedback": "There is a second valley. It lies further to the left, and is deeper."
+            },
+            {
+              "answer": -1.8,
+              "feedback": "That is how far it lies to the left."
+            }
+          ],
+          "hints": [
+            {
+              "text": "There are two valleys. Compare them.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The left valley is deeper, near (−1.8, −10.8).",
+          "difficulty": 2.8,
+          "tolerance": 0.15
+        }
+      ]
+    },
+    {
+      "id": "try-type",
+      "type": "check",
+      "title": "Type it yourself",
+      "item": {
+        "id": "type-zero",
+        "type": "numeric",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "Type $y = x^3 - 6x - 1$ into a graphing tool. It has three zeros. What is the largest one? Round to one decimal place.",
+        "answer": 2.5,
+        "mistakes": [
+          {
+            "answer": -2.4,
+            "feedback": "That is the smallest one."
+          },
+          {
+            "answer": -0.2,
+            "feedback": "That is the one in the middle."
+          },
+          {
+            "answer": -1,
+            "feedback": "That is the height at x = 0."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look for the place on the right where the graph crosses the x-axis.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The graph crosses at about −2.4, −0.2 and 2.5.",
+        "difficulty": 2.35,
+        "tolerance": 0.06
+      }
+    },
+    {
+      "id": "try-window",
+      "type": "check",
+      "title": "Is this all of it?",
+      "item": {
+        "id": "window-choice",
+        "type": "choice",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "You type $y = x^2 - 40x + 450$. The window goes from −10 to 10 both ways, and the screen is empty. What is best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The function has no graph, so there is nothing to see.",
+            "feedback": "Every x has a height here. At 0 it is 450."
+          },
+          {
+            "id": "b",
+            "text": "At 0 the height is 450, so take a much larger window."
+          },
+          {
+            "id": "c",
+            "text": "The tool is broken, so draw the graph with the zeros −10 and 10.",
+            "feedback": "Put 10 in: 100 − 400 + 450 is not 0."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How high is it at x = 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From −10 to 10, the height is always 150 or more, so nothing shows. The turning point lies at (20, 50). A window from 0 to 40, and from 0 to 500, shows it all.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-parentheses",
+      "type": "check",
+      "title": "What did the tool read?",
+      "item": {
+        "id": "typed-wrong",
+        "type": "choice",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "Somebody wants $y = \\frac{12}{x + 2}$ and types **12/x+2**. Which graph does the tool draw?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$y = \\frac{12}{x} + 2$, with the gap at 0"
+          },
+          {
+            "id": "b",
+            "text": "$y = \\frac{12}{x + 2}$, as the tool knows what is meant",
+            "feedback": "A tool divides before it adds."
+          },
+          {
+            "id": "c",
+            "text": "$y = \\frac{12 + 2}{x}$, with the gap at 0",
+            "feedback": "Nothing says that 2 is to be added to 12."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What comes first: dividing or adding?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A tool divides first. So type 12/(x+2).",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A tool draws every graph in a second.\n\nWhy do you still learn to find zeros, gaps and ends by hand?",
+      "work": ["What did the window from −2 to 2 show?"],
+      "answer": "The tool shows only what is in the window, and it does not know what you look for. When you know the ends and the zeros, you see at once that something is missing. And the form also tells you why the graph looks like this."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the three labs that come next, you draw many graphs yourself."
+    }
+  ]
+}

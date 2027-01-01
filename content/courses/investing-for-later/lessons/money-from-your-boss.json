@@ -5,7 +5,7 @@
   "summary": "Use the employer match, compare pensions with savings plans, and read a vesting schedule.",
   "skills": ["social-studies.economics.retirement-income"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 18,
   "steps": [
     {
       "id": "hook",
@@ -166,8 +166,8 @@
       "id": "types",
       "type": "text",
       "title": "Two promises",
-      "body": "A **defined benefit** plan, or *pension*, promises a monthly sum for life, from pay and years of work. The employer carries the risk. Many teachers and police officers have one. But it needs many years in one job, and few private firms still offer it.\n\nA **defined contribution** plan, such as a 401(k), promises only what goes *in*. You carry the risk, and you can take it with you.\n\nFederal rules protect both: plans must inform you, and act in your interest. A federal agency insures many private pensions up to a limit. It does not insure a 401(k) against falling prices.",
-      "sources": ["pension"]
+      "body": "A **defined benefit** plan, or *pension*, promises a monthly sum for life, from pay and years of work. The employer carries the risk. Many teachers and police officers have one. But it needs many years in one job, and few private firms still offer it.\n\nA **defined contribution** plan, such as a 401(k), promises only what goes *in*. You carry the risk, and you can take it with you.\n\nFederal law protects the plans of *private* firms: they must inform you, and act in your interest. Plans of states and towns, such as those of many teachers, follow rules of their own. A federal agency insures many private pensions up to a limit. It does not insure a 401(k) against falling prices.",
+      "sources": ["pension", "state-plans"]
     },
     {
       "id": "vest",
@@ -175,6 +175,46 @@
       "title": "When is it yours?",
       "body": "What *you* put in is always yours. The employer’s part may become yours step by step. This is **vesting**. In a 401(k), it may take at most three years for all at once, or up to six years in steps.",
       "sources": ["vesting", "pension"]
+    },
+    {
+      "id": "try-rules",
+      "type": "check",
+      "title": "Who protects you?",
+      "item": {
+        "id": "plan-rules",
+        "type": "multi",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Hana works for a private firm with a 401(k). What does federal law give her? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The firm has to tell her about the plan and its costs."
+          },
+          {
+            "id": "b",
+            "text": "The plan can never lose value.",
+            "feedback": "Prices may fall, and nobody insures her against this."
+          },
+          {
+            "id": "c",
+            "text": "Those who run the plan have to act in her interest."
+          },
+          {
+            "id": "d",
+            "text": "What she put in herself is always hers."
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "What do rules protect, and what can they not do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The law protects her from secrets and self-dealing, but not from falling prices.",
+        "difficulty": 2.6,
+        "sources": ["k401", "state-plans", "vesting"]
+      }
     },
     {
       "id": "worked",
@@ -251,6 +291,47 @@
         "explanation": "An **annuity** is bought from an insurance company. It turns a sum into payments, often for life.",
         "difficulty": 2.6,
         "sources": ["pension", "annuity"]
+      }
+    },
+    {
+      "id": "try-pension-sides",
+      "type": "check",
+      "title": "Good and bad of a pension",
+      "item": {
+        "id": "pension-sides",
+        "type": "multi",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Which are *bad* sides of a pension for the worker? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "You often need many years with one employer."
+          },
+          {
+            "id": "b",
+            "text": "It pays for as long as you live.",
+            "feedback": "This is its best side."
+          },
+          {
+            "id": "c",
+            "text": "Few private firms still offer one."
+          },
+          {
+            "id": "d",
+            "text": "The employer carries the risk of falling prices.",
+            "feedback": "This is good for the worker."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "What if you change your job often?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A pension is safe and lasts for life. But it ties you to one employer, and it is rare today.",
+        "difficulty": 2.1,
+        "sources": ["pension"]
       }
     },
     {

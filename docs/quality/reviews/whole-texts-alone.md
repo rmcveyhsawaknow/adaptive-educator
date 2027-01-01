@@ -1,0 +1,38 @@
+# Review of Whole texts, alone
+
+- Verdict: passed
+- Fingerprint: ecc92b226ce5a1e7
+- Reviewed: 2027-01-01
+- Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. The history and science texts were compared with the named pages of the National Park Service, NASA, NOAA and the Geological Survey. Lincoln’s speech was compared word by word by machine. The technical texts are made up, and the course says so
+- [x] Every answer, wrong option, number and lab range was worked out again. The sundial, the map from steps, the sensor and every case of the reservoir were worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. RI, RH and RST, 9-10.10 and 11-12.10. The difficulty of the eighteen texts was measured with the formula in `scripts/reading.ts`
+- [x] Reading level, text length and new words fit the age band. `npm run content:lint` warns that four files read above the aim of grade 8. That is on purpose: the long texts must be as hard as the standards ask for these grades. The questions around them are plain
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Two tests of three whole texts each: history, science and technical
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+| Place                                                                  | What was wrong                                                                                                                                     | Level     | Fixed in                                                                  |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------- |
+| Lesson "A file that exists once"                                       | The plan promised three copies "at any particular moment", but new work has two, both in the office. After a fire, up to a week is lost, not a day | Fix first | [#1822](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1822) |
+| Lab "Save the newspaper"                                               | Two red drives, but three red cards, and nothing explained it                                                                                      | Fix first | [#1822](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1822) |
+| Lesson "Why a geyser waits"                                            | "Almost to the minute" was too strong. The Park Service gives about ten minutes                                                                    | Fix first | [#1822](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1822) |
+| Lesson "The week the hammers stopped"                                  | The cited page says 30% less pay, not a third                                                                                                      | Fix first | [#1822](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1822) |
+| Lessons "Free land", "Measuring almost nothing" and "Rules that clash" | A source was missing, a laboratory was not named exactly, and the dam had no safety rule for summer                                                | Fix first | [#1822](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1822) |
+
+## Not checked
+
+- No learner has read these long texts on a phone yet.
+- No teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+- 2027-01-01, [#1822](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1822), rechecked by the Quality team, not the author. A match question and an order question had a second right answer. The manual on maps named the wrong direction for the correction. The lab now refuses wrong drives on the new computer. A quote and two explanations are exact. The third evaluation found these mistakes. Every change was read and worked out again, and the changed parts were played.

@@ -1,439 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "work-and-save-check",
-  "minutes": 32,
-  "title": "Show what you know: earn and save",
-  "summary": "Twenty-one questions about work, pay, taxes, help and savings.",
+  "minutes": 27,
+  "title": "Show what you know: save",
+  "summary": "Seventeen questions about saving, banks and interest.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "items": [
-    {
-      "id": "t-career",
-      "type": "choice",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "What is one good side of many years in one career?",
-      "options": [
-        {
-          "id": "a",
-          "text": "You never have to learn again.",
-          "feedback": "Every field changes."
-        },
-        {
-          "id": "b",
-          "text": "You get better at it."
-        },
-        {
-          "id": "c",
-          "text": "Your pay can never fall.",
-          "feedback": "It can, if the field shrinks."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "What happens when you do a thing for years?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Skill and good contacts grow with time.",
-      "difficulty": 0.5
-    },
-    {
-      "id": "t-train",
-      "type": "match",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Match each job with the training that comes first in the US.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "nursing assistant",
-          "right": "some weeks"
-        },
-        {
-          "id": "b",
-          "left": "practical nurse",
-          "right": "about one year"
-        },
-        {
-          "id": "c",
-          "left": "electrician",
-          "right": "four or five paid years"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Which one is an apprenticeship?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "More training often means more pay, but also more time.",
-      "difficulty": 0.95,
-      "sources": ["ooh-assistants", "ooh-lpn", "ooh-electricians"]
-    },
-    {
-      "id": "t-decide",
-      "type": "multi",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Which decisions can change what you earn later in life? Choose all that fit.",
-      "options": [
-        {
-          "id": "a",
-          "text": "which classes you take"
-        },
-        {
-          "id": "b",
-          "text": "to learn a new skill at 40"
-        },
-        {
-          "id": "c",
-          "text": "the color of your bag",
-          "feedback": "This does not matter."
-        },
-        {
-          "id": "d",
-          "text": "to move to a town with more jobs"
-        }
-      ],
-      "answers": ["a", "b", "d"],
-      "hints": [
-        {
-          "text": "What opens or shuts a door?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "There are many such choices, at every age.",
-      "difficulty": 0.95
-    },
-    {
-      "id": "t-capital",
-      "type": "choice",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Ina learns to weld. Why can she earn more now?",
-      "options": [
-        {
-          "id": "a",
-          "text": "She paid a lot of money for the course.",
-          "feedback": "A boss does not pay for that."
-        },
-        {
-          "id": "b",
-          "text": "She is one whole year older now.",
-          "feedback": "Age alone does not do it."
-        },
-        {
-          "id": "c",
-          "text": "She can do what few others can."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What has the boss to gain?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Her human capital has grown.",
-      "difficulty": 0.95
-    },
-    {
-      "id": "t-training-cost",
-      "type": "numeric",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "A course costs \\$350 and takes 30 hours. Ben would earn \\$11 an hour in that time. After it, he earns \\$4 more an hour. After how many hours of work is the cost back?",
-      "answer": 170,
-      "mistakes": [
-        {
-          "answer": 680,
-          "feedback": "This is the full cost. Divide it by the gain."
-        },
-        {
-          "answer": 87.5,
-          "feedback": "Count the lost pay, too."
-        }
-      ],
-      "hints": [
-        {
-          "text": "Fee plus lost pay, divided by 4.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "350 + 330 = 680, and 680 ÷ 4 = 170.",
-      "difficulty": 1.45,
-      "unit": "hours"
-    },
-    {
-      "id": "t-net",
-      "type": "numeric",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Gross pay \\$900. Off go: Social Security \\$56, Medicare \\$13, income tax \\$51, retirement \\$30. What is the net pay in dollars?",
-      "answer": 750,
-      "mistakes": [
-        {
-          "answer": 150,
-          "feedback": "This is what goes off."
-        },
-        {
-          "answer": 780,
-          "feedback": "Take off the retirement money, too."
-        }
-      ],
-      "hints": [
-        {
-          "text": "Add the four, and subtract.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "900 − 150 = 750.",
-      "difficulty": 0.95,
-      "unit": "dollars"
-    },
-    {
-      "id": "t-must",
-      "type": "match",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Match each deduction with its kind.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "Medicare",
-          "right": "a tax that you must pay"
-        },
-        {
-          "id": "b",
-          "left": "money for retirement",
-          "right": "a choice of the worker"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Can the worker say no?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Taxes are a must.",
-      "difficulty": 0.95,
-      "sources": ["ss-worker"]
-    },
-    {
-      "id": "t-ss",
-      "type": "numeric",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Li earns \\$800 in a store. How many dollars go to Social Security in all, from Li *and* the boss?",
-      "answer": 99.2,
-      "mistakes": [
-        {
-          "answer": 49.6,
-          "feedback": "This is only Li’s part."
-        }
-      ],
-      "hints": [
-        {
-          "text": "12.4% of 800.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "49.60 + 49.60 = 99.20.",
-      "difficulty": 1.45,
-      "unit": "dollars",
-      "sources": ["ss-worker"]
-    },
-    {
-      "id": "t-survivor",
-      "type": "choice",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "A worker dies. His son is six. From which program can the son get money?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Social Security"
-        },
-        {
-          "id": "b",
-          "text": "SNAP, but only for school books",
-          "feedback": "SNAP is for food."
-        },
-        {
-          "id": "c",
-          "text": "none, because he never worked",
-          "feedback": "His father paid in."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Who are “survivors”?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Children of a worker who died can get monthly money.",
-      "difficulty": 0.5,
-      "sources": ["oasdi"]
-    },
-    {
-      "id": "t-low-high",
-      "type": "choice",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Ed earned little all his life, and Flo earned a lot. What is true of their Social Security at old age?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Both of them get the very same sum.",
-          "feedback": "Flo paid in more, and gets more."
-        },
-        {
-          "id": "b",
-          "text": "It covers more of Ed’s old pay than of Flo’s."
-        },
-        {
-          "id": "c",
-          "text": "Ed gets more dollars each month than Flo.",
-          "feedback": "Flo gets more dollars."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Think of dollars, and then of the part.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "More pay brings more dollars, but not in the same step.",
-      "difficulty": 1.45,
-      "sources": ["ss-share"]
-    },
-    {
-      "id": "t-taxed",
-      "type": "multi",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Which income counts for income tax? Choose all that fit.",
-      "options": [
-        {
-          "id": "a",
-          "text": "wages"
-        },
-        {
-          "id": "b",
-          "text": "interest from a bank"
-        },
-        {
-          "id": "c",
-          "text": "profit of your own shop"
-        },
-        {
-          "id": "d",
-          "text": "a hug from your aunt",
-          "feedback": "This is no income."
-        }
-      ],
-      "answers": ["a", "b", "c"],
-      "hints": [
-        {
-          "text": "Nearly all money that you earn counts.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Work, savings and business: all three count.",
-      "difficulty": 0.95,
-      "sources": ["gross"]
-    },
-    {
-      "id": "t-tips",
-      "type": "choice",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "A waiter gets \\$700 in tips in March. What must happen?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Nothing, because tips are gifts.",
-          "feedback": "The law counts them as income."
-        },
-        {
-          "id": "b",
-          "text": "The guests must pay the tax.",
-          "feedback": "The waiter got the money."
-        },
-        {
-          "id": "c",
-          "text": "The waiter tells the boss."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "How does the tax office learn of it?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The waiter reports the tips, and Social Security is taken from them, too. Anyone who hides them can get a bill with a penalty.",
-      "difficulty": 1.45,
-      "sources": ["tips"]
-    },
-    {
-      "id": "t-help",
-      "type": "match",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Match each case with the help.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "Mom earns little, and the baby needs shots.",
-          "right": "Medicaid"
-        },
-        {
-          "id": "b",
-          "left": "Grandpa’s pay is too low to buy enough food.",
-          "right": "SNAP"
-        },
-        {
-          "id": "c",
-          "left": "Dad’s plant shut down on Friday.",
-          "right": "unemployment insurance"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Doctor, food or lost pay?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Each state has an office that says who can get it.",
-      "difficulty": 0.95,
-      "sources": ["medicaid", "snap"]
-    },
-    {
-      "id": "t-own-boss",
-      "type": "choice",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Why do people start a business, even if it is risky?",
-      "options": [
-        {
-          "id": "a",
-          "text": "They never have to pay taxes.",
-          "feedback": "They pay more of them by themselves."
-        },
-        {
-          "id": "b",
-          "text": "They are sure to earn more.",
-          "feedback": "Many earn less at first."
-        },
-        {
-          "id": "c",
-          "text": "They want to decide for themselves."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What does a boss of your own not give you?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Freedom and pride count. The price is a pay that is not sure.",
-      "difficulty": 0.95,
-      "sources": ["self"]
-    },
     {
       "id": "t-goal-five",
       "type": "numeric",
@@ -498,7 +73,7 @@
       "id": "t-first",
       "type": "choice",
       "skills": ["social-studies.economics.save-and-grow"],
-      "prompt": "Which of these should have \\$600 ready *before* buying a fund?",
+      "prompt": "Which of these should have \\$600 ready *before* buying a fund, a basket of many stocks?",
       "options": [
         {
           "id": "a",
@@ -544,7 +119,7 @@
       ],
       "hints": [
         {
-          "text": "8% of 3,000.",
+          "text": "What comes in from loans? What goes out to savers?",
           "cost": 0.25
         }
       ],
@@ -614,7 +189,7 @@
       "id": "t-72",
       "type": "numeric",
       "skills": ["social-studies.economics.save-and-grow"],
-      "prompt": "At 3% a year, in about how many years does money double?",
+      "prompt": "Use the Rule of 72. At 3% a year, in about how many years does money double?",
       "answer": 24,
       "mistakes": [
         {
@@ -628,7 +203,7 @@
       ],
       "hints": [
         {
-          "text": "72 ÷ 3.",
+          "text": "What do you divide by the rate?",
           "cost": 0.25
         }
       ],
@@ -636,20 +211,327 @@
       "difficulty": 0.95,
       "unit": "years",
       "sources": ["first"]
-    }
-  ],
-  "parts": [
-    {
-      "id": "earn",
-      "title": "Work and pay",
-      "domains": ["social-studies.economics.work-and-take-home"],
-      "floor": 0.5
     },
     {
-      "id": "save",
-      "title": "Savings",
-      "domains": ["social-studies.economics.save-and-grow"],
-      "floor": 0.5
+      "id": "t-reasons",
+      "type": "match",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "Match each saver with the reason to save.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "“If I lose my job, I need three months of rent.”",
+          "right": "bad luck"
+        },
+        {
+          "id": "b",
+          "left": "“In 30 years, I want to stop working.”",
+          "right": "old age"
+        },
+        {
+          "id": "c",
+          "left": "“In May, we go to the sea.”",
+          "right": "joy"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is the money for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each reason has its own time, and so its own place for the money.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "t-places",
+      "type": "match",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "Match each place with what is true of it.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "credit union",
+          "right": "belongs to its members"
+        },
+        {
+          "id": "b",
+          "left": "brokerage firm",
+          "right": "buys and sells stocks for you"
+        },
+        {
+          "id": "c",
+          "left": "check-cashing shop",
+          "right": "takes a fee, and holds no savings"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who owns it, and what does it do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For savings, look for the sign that your money is insured.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-parts",
+      "type": "match",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "An account began with \\$1,200. Now it shows \\$1,260. Match.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "\\$1,200",
+          "right": "principal"
+        },
+        {
+          "id": "b",
+          "left": "\\$60",
+          "right": "interest"
+        },
+        {
+          "id": "c",
+          "left": "5%",
+          "right": "rate"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What was put in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 ÷ 1,200 = 0.05 = 5%.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-sooner",
+      "type": "choice",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "You need \\$2,000. You have \\$1,000 today. Bank A pays 3%, and bank B 6%. When do you reach it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "B in half a year less than A",
+          "feedback": "The gap is much larger."
+        },
+        {
+          "id": "b",
+          "text": "A in about 24 years, B in about 12"
+        },
+        {
+          "id": "c",
+          "text": "A in about 12 years, B in about 24",
+          "feedback": "The higher rate is faster."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "The money has to double. Which rule helps?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "72 ÷ 3 = 24, and 72 ÷ 6 = 12. Twice the rate takes half the time.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-simple",
+      "type": "choice",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "\\$1,000 at 5% for 30 years. With simple interest, it is \\$2,500. With compound interest, it is about \\$4,300. Where do the \\$1,800 come from?",
+      "options": [
+        {
+          "id": "a",
+          "text": "interest on earlier interest"
+        },
+        {
+          "id": "b",
+          "text": "a higher rate in the last years",
+          "feedback": "The rate is always 5%."
+        },
+        {
+          "id": "c",
+          "text": "more money that was put in",
+          "feedback": "Nobody put in more."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is different, if sum, rate and time are the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After 30 years, the interest on interest is larger than the simple interest.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-not-insured",
+      "type": "multi",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "What is *not* insured by the FDIC? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a savings account at an insured bank",
+          "feedback": "This is insured."
+        },
+        {
+          "id": "b",
+          "text": "shares of a car firm"
+        },
+        {
+          "id": "c",
+          "text": "digital coins"
+        },
+        {
+          "id": "d",
+          "text": "a CD at an insured bank",
+          "feedback": "It is a deposit, so it is insured."
+        },
+        {
+          "id": "e",
+          "text": "a stock fund that the bank sold you"
+        }
+      ],
+      "answers": ["b", "c", "e"],
+      "hints": [
+        {
+          "text": "Did you bring money to the bank, or buy something?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It does not matter where you bought it. Only deposits are insured.",
+      "difficulty": 0.95,
+      "sources": ["insured"]
+    },
+    {
+      "id": "t-insurance-good",
+      "type": "choice",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "Why is it good for *all* that accounts are insured?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Banks then pay more interest.",
+          "feedback": "The rate does not follow from it."
+        },
+        {
+          "id": "b",
+          "text": "Nobody can steal a card any more.",
+          "feedback": "This is another thing."
+        },
+        {
+          "id": "c",
+          "text": "Savers do not all run to the bank in fear."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens to a bank if all come on one day?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A bank has lent most of the money. If all want it at once, it breaks, and others may follow.",
+      "difficulty": 0.95,
+      "sources": ["insured"]
+    },
+    {
+      "id": "t-paycheck",
+      "type": "choice",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "Ray has \\$0 left each month, and Sue has \\$1,500 in savings. A \\$500 tooth comes. What does it do to their plans to invest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing: a tooth has no link to investing.",
+          "feedback": "The money must come from somewhere."
+        },
+        {
+          "id": "b",
+          "text": "Ray pays with interest. Sue refills her savings."
+        },
+        {
+          "id": "c",
+          "text": "Sue must now sell all the things that she owns.",
+          "feedback": "She has \\$1,500 ready."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where does each one get the \\$500?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First a small fund, then costly debt, then investing. This order keeps bad luck small.",
+      "difficulty": 1.45,
+      "sources": ["first"]
+    },
+    {
+      "id": "t-well",
+      "type": "choice",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "What do many people say after they have saved for some bad months?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“I worry less.”"
+        },
+        {
+          "id": "b",
+          "text": "“I can never lose my job now.”",
+          "feedback": "Savings do not stop bad luck."
+        },
+        {
+          "id": "c",
+          "text": "“I need no plan any more.”",
+          "feedback": "A plan still helps."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What changes in the head?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bad day may still come. But it does not turn life over.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "t-who-pays-interest",
+      "type": "choice",
+      "skills": ["social-studies.economics.save-and-grow"],
+      "prompt": "Where does a bank get the money for the interest that it pays you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "from new dollar bills that it prints itself",
+          "feedback": "A bank can’t print money."
+        },
+        {
+          "id": "b",
+          "text": "from people who pay interest on loans"
+        },
+        {
+          "id": "c",
+          "text": "from a small tax on all its other savers",
+          "feedback": "Savers get interest, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "To whom does the bank lend your money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Borrowers pay more than savers get. The gap is for the costs and the profit of the bank.",
+      "difficulty": 0.95
     }
   ]
 }

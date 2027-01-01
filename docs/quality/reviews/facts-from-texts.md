@@ -1,8 +1,8 @@
 # Review of Facts from texts
 
 - Verdict: passed
-- Fingerprint: 67721314b6e89627
-- Reviewed: 2026-12-31
+- Fingerprint: bc0961713a6ce714
+- Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -47,3 +47,4 @@
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: three lessons, on diagrams next to a text, telling what happened, and talking to a helper, and two pictures. Taught, practiced by every learner and tested: RI.4.7, RI.5.6, SL.4.4. The review found an untrue sentence on how deep the water of a well can sink. It is mended. The review also asked for wrong options that are as long as the right one. In the lessons with a helper, everything that the helper ticks is asked of the learner. No grown-up has tried them with a child yet. Every new and changed step was read and answered, and new sources and pictures were opened. The changed lessons and the test were played in flat view with the keyboard on a desktop, the new lessons in 3D, too. Can wait: in the test, the right option is still often the longest one.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. Two replies in the lab “One balloon, two reports” name the girl in the field and the newspaper, not “this place”. The lab was played in 3D and in flat view with the keyboard on a desktop. Each changed line was compared with the question, story or text that it belongs to.
 - 2026-12-31, [#1549](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1549), rechecked by the Quality team, not the author. New: a step and a check on what two writers see alike, and a test question that sorts what is alike and what is different. The example of a talk has a better end. The changed lessons, the lab and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.
+- 2027-01-01, [#1549](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1549), rechecked by the Quality team, not the author. Corrected: the three talk cards of the lab “One balloon, two reports” can come in any order, and the goal says so. All six orders were tried in code, with and without guidance, and each one finishes without a miss. The lab was played with the keyboard, in 3D and in flat view on a desktop. Every change was read.

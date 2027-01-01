@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "museum-check",
-  "minutes": 24,
+  "minutes": 28,
   "title": "Museum check",
-  "summary": "Fourteen questions about the evidence, and one hands-on task with the Great Pyramid. You may walk back to any exhibit.",
+  "summary": "Seventeen questions about the evidence, and one hands-on task with the Great Pyramid. You may walk back to any exhibit.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -76,6 +76,71 @@
       "explanation": "Rich soil gives large harvests. Extra food frees some people for other work. Workers of many kinds then live and trade in towns.",
       "difficulty": 0.5,
       "sources": ["ngs-civ"]
+    },
+    {
+      "id": "check-power",
+      "type": "choice",
+      "skills": ["social-studies.history.early-civilizations"],
+      "prompt": "(Made up.) In an early town, the largest house stands beside the grain store, and the seals for its doors lie inside that house. What does this suggest about the **effect** of stored grain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Everyone in the town had the same share of the grain.",
+          "feedback": "Who could open the store?"
+        },
+        {
+          "id": "b",
+          "text": "The people of the town had stopped eating bread.",
+          "feedback": "Why would they have stored grain?"
+        },
+        {
+          "id": "c",
+          "text": "Whoever controlled the grain had power over others."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who could open the doors of the store?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The family in the large house held the seals. Control over food gave them power, and people became less equal.",
+      "difficulty": 1.0
+    },
+    {
+      "id": "check-many-causes",
+      "type": "multi",
+      "skills": ["social-studies.history.early-civilizations"],
+      "prompt": "(Made up.) Long ago, a small place at a river became a large city within 200 years. Which finds show **causes** of this growth? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "deep, dark soil in the old fields"
+        },
+        {
+          "id": "b",
+          "text": "large stores for grain from the first years"
+        },
+        {
+          "id": "c",
+          "text": "a statue of a king from 300 years later",
+          "feedback": "Can something from later be a cause of the growth?"
+        },
+        {
+          "id": "d",
+          "text": "landing places with goods from far away"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What had to be there before or while the city grew?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Good soil, stored food and trade worked together. The statue came after the city had grown.",
+      "difficulty": 1.0
     },
     {
       "id": "check-indus",
@@ -332,6 +397,37 @@
       ],
       "explanation": "What a text asks for, where it stands and how it looks tell you about its maker and its reader.",
       "difficulty": 1.0
+    },
+    {
+      "id": "check-second-source",
+      "type": "choice",
+      "skills": ["social-studies.history.sources-kinds"],
+      "prompt": "(Made up.) A wall text says: “I fed the hungry. Ankhu.” It does not say who Ankhu was. A tax list from the same town says: “Ankhu, mayor: 900 sacks.” What do both together suggest about the wall text?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A rich mayor made it, so that the town would think well of him."
+        },
+        {
+          "id": "b",
+          "text": "A hungry farmer made it, to ask the mayor for some grain.",
+          "feedback": "Which work does the tax list give for Ankhu?"
+        },
+        {
+          "id": "c",
+          "text": "A tax officer made it, as a list for the office.",
+          "feedback": "Is a wall a good place for an office list?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who was Ankhu? Who can read a wall?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The list tells you that Ankhu was the mayor and had much grain. A wall is there for everyone to see. So he praised himself before the whole town.",
+      "difficulty": 1.2
     },
     {
       "id": "check-still",

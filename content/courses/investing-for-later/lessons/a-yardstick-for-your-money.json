@@ -5,7 +5,7 @@
   "summary": "Use an index as a benchmark, and compare index funds with managed funds.",
   "skills": ["social-studies.economics.investment-choices"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -19,6 +19,78 @@
       "title": "What is an index?",
       "body": "An **index** follows the prices of a fixed group of stocks or bonds. The *S&P 500* follows about 500 large US companies from all industries. The *Dow Jones Industrial Average* follows only 30 very large ones. Others follow small firms, bonds, or the firms of one country, such as the *Nikkei 225* in Japan.\n\nInvestors use an index as a **benchmark**, a yardstick. Choose one that is like your own mix. A bond fund should not be measured with the S&P 500.\n\nLook up two of them today: Which firms are in them? How did each do in the last year, and in the last ten?",
       "sources": ["smart"]
+    },
+    {
+      "id": "try-two-indexes",
+      "type": "check",
+      "title": "Two yardsticks, one year",
+      "item": {
+        "id": "two-indexes",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "A page shows two indexes. (The numbers are made up.) In a year, the *S&P 500* went from 5,000 to 5,600. The *Dow Jones* went from 40,000 to 42,000. By how many percent did the one with the better year rise?",
+        "answer": 12,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "This is the Dow. The other one did better."
+          },
+          {
+            "answer": 600,
+            "feedback": "These are points. Compare the gain with the start."
+          },
+          {
+            "answer": 2000,
+            "feedback": "These are points of the Dow. Compare the gain with the start."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Divide each gain by its start.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "600 ÷ 5,000 = 12%, and 2,000 ÷ 40,000 = 5%. More points do not mean a better year. Now look up how both did last year.",
+        "difficulty": 2.3,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "try-index",
+      "type": "check",
+      "title": "Which index is which?",
+      "item": {
+        "id": "index-match",
+        "type": "match",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Match each index with what is in it.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "S&P 500",
+            "right": "about 500 large US firms, from all industries"
+          },
+          {
+            "id": "b",
+            "left": "Dow Jones Industrial Average",
+            "right": "30 very large US firms"
+          },
+          {
+            "id": "c",
+            "left": "Nikkei 225",
+            "right": "large firms in Japan"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look at the numbers and at the country.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With an index, you can say if a good year came from your choices, or if the whole market went up.",
+        "difficulty": 1.8,
+        "sources": ["smart"]
+      }
     },
     {
       "id": "try-bench",

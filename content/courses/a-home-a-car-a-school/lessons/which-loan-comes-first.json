@@ -5,7 +5,7 @@
   "summary": "Compare federal and private student loans, estimate interest, and see what waiting costs.",
   "skills": ["social-studies.economics.pay-for-training"],
   "modalities": ["read", "interact"],
-  "minutes": 17,
+  "minutes": 19,
   "steps": [
     {
       "id": "hook",
@@ -25,11 +25,85 @@
       "sources": ["direct-loans", "student-loans", "private-loans"]
     },
     {
+      "id": "try-federal",
+      "type": "check",
+      "title": "Federal or private?",
+      "item": {
+        "id": "fed-or-private",
+        "type": "match",
+        "skills": ["social-studies.economics.pay-for-training"],
+        "prompt": "Match each sentence with the kind of loan.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“Your rate depends on your credit, and may change.”",
+            "right": "private loan"
+          },
+          {
+            "id": "b",
+            "left": "“All new undergraduates pay the same fixed rate this year.”",
+            "right": "federal loan"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who looks at your credit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Federal loans have the same fixed rate for all, need no cosigner, and offer payments that follow your income. So they come first.",
+        "difficulty": 2.1,
+        "sources": ["direct-loans", "private-loans"]
+      }
+    },
+    {
       "id": "kinds",
       "type": "text",
       "title": "Who pays the interest while you learn?",
-      "body": "- A **subsidized** loan is for students with need. The government pays the interest while you are in school.\n- An **unsubsidized** loan is open to more students. The interest starts on day one.\n\nBoth begin with the FAFSA. Then the school tells you how much you can have. You learn about your duties, sign a promise to pay, and the school gets the money. You can take *less* than they offer. There is a limit for each year, such as \\$5,500 for most first-year students in 2025.\n\nFor a private loan, you go to the lender, show your income and credit, and compare the full cost. By law, the lender must tell you about federal aid.",
-      "sources": ["aid", "student-loans", "private-loans"]
+      "body": "- A **subsidized** loan is for students with need. The government pays the interest while you are in school.\n- An **unsubsidized** loan is open to more students. The interest starts on day one. If you do not pay it while you learn, you still owe it when the payments start. A federal loan adds unpaid interest to the loan only in some cases, such as after a later pause in the payments. Many private loans add it. Then you pay interest on this interest, too.\n\nBoth begin with the FAFSA. Then the school tells you how much you can have. You learn about your duties, sign a promise to pay, and the school gets the money. You can take *less* than they offer. There is a limit for each year, such as \\$5,500 for most first-year students in 2025.\n\nFor a private loan, you go to the lender, show your income and credit, and compare the full cost. By law, the lender must tell you about federal aid.",
+      "sources": ["aid", "student-loans", "private-loans", "capitalize"]
+    },
+    {
+      "id": "try-apply",
+      "type": "check",
+      "title": "How you get a federal loan",
+      "item": {
+        "id": "loan-steps",
+        "type": "order",
+        "skills": ["social-studies.economics.pay-for-training"],
+        "prompt": "Put the steps to a federal student loan in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Fill in the FAFSA."
+          },
+          {
+            "id": "b",
+            "text": "Read what the school offers, and decide how much you need."
+          },
+          {
+            "id": "c",
+            "text": "Learn about your duties, and sign the promise to pay."
+          },
+          {
+            "id": "d",
+            "text": "The school gets the money."
+          },
+          {
+            "id": "e",
+            "text": "Six months after school, the first payment is due."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the school need before it can offer you anything?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You need not take all that is offered. Each dollar that you leave there is a dollar you need not pay back.",
+        "difficulty": 2.6,
+        "sources": ["student-loans"]
+      }
     },
     {
       "id": "worked",
@@ -142,7 +216,7 @@
       "id": "back",
       "type": "text",
       "title": "Paying it back",
-      "body": "After school, most federal loans give you six months before the first payment. New borrowers since July 2026 choose between two plans:\n\n- *Standard*: a fixed payment for 10 to 25 years. Those who owe more get more time.\n- *Repayment Assistance Plan*: the payment follows your income, for up to 30 years. What is left then is forgiven.\n\nA longer plan means lower payments, but more interest. Some jobs, such as teaching in certain schools, can end a part of the debt early. These rules change often, so check studentaid.gov before you sign.",
+      "body": "After school, most federal loans give you six months before the first payment. New borrowers since July 2026 choose between two plans:\n\n- *Standard*: a fixed payment for 10 to 25 years. Those who owe more get more time.\n- *Repayment Assistance Plan*: the payment follows your income, for up to 30 years. What is left then is forgiven.\n\nA longer plan means lower payments, but more interest. Some jobs, such as teaching in certain schools, can end a part of the debt early. After ten years of payments in public service, such as in a town office or a public hospital, the rest can be forgiven. These rules change often, so check studentaid.gov before you sign.",
       "sources": ["direct-loans", "repay", "teachers"]
     },
     {
@@ -153,7 +227,7 @@
         "id": "long-plan",
         "type": "numeric",
         "skills": ["social-studies.economics.pay-for-training"],
-        "prompt": "A \\$10,000 loan at 5% costs \\$106 a month for 10 years, or \\$66 a month for 20 years. How many dollars more does the longer plan cost in all?",
+        "prompt": "A private loan of \\$10,000 at 5% costs \\$106 a month for 10 years, or \\$66 a month for 20 years. How many dollars more does the longer plan cost in all?",
         "answer": 3120,
         "mistakes": [
           {
@@ -208,7 +282,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "A pause (*deferment* or *forbearance*) can help for a time, but the interest mostly goes on, and the debt grows. Not paying at all hurts her credit, and a part of her pay can be taken.",
+        "explanation": "A pause (*deferment* or *forbearance*) can help for a time, but the interest mostly goes on, and the debt grows. For loans made from July 1, 2027 on, a pause is limited to 9 months in any 24, and a lost job no longer counts as a reason for a deferment. So a payment that follows her income is the better way. Not paying at all hurts her credit, and a part of her pay can be taken.",
         "difficulty": 3.1,
         "sources": ["direct-loans", "wage-taken", "repay"]
       }

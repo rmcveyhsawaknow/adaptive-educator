@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-law-of-sines",
+  "title": "The law of sines",
+  "summary": "Prove it with one height, use it, and see when two triangles fit.",
+  "skills": ["math.geometry.any-triangle"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-area",
+        "type": "numeric",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "Two sides are 6 and 10 long, with 30° between them. What is the area?",
+        "answer": 15,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "The sine of 30° is 0.5."
+          }
+        ],
+        "hints": [
+          {
+            "text": "½ × 6 × 10 × 0.5",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "15.",
+        "difficulty": 1.85
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Too far to walk",
+      "body": "You see a tower on an island. You can’t walk there, but you can walk along the beach and look at the tower from two places. Two angles and one distance: is this enough to say how far away the tower is?"
+    },
+    {
+      "id": "proof",
+      "type": "image",
+      "title": "One height, seen twice",
+      "image": {
+        "src": "media/sines-height.svg",
+        "alt": "A triangle ABC. A dashed height h goes from C straight down to side AB. Side b is on the left, and side a on the right."
+      },
+      "body": "Draw the height h from C to the side AB. It belongs to **two** right triangles.\n\n- On the left: $\\sin A = \\frac{h}{b}$, so $h = b \\cdot \\sin A$.\n- On the right: $\\sin B = \\frac{h}{a}$, so $h = a \\cdot \\sin B$.\n\nIt is the same h. So $b \\cdot \\sin A = a \\cdot \\sin B$. Divide by both sines:\n\n$\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$\n\nA height from another corner does the same for c and C. This is the **law of sines**: each side divided by the sine of the angle **opposite** it gives the same number.",
+      "sources": ["mit-trig"]
+    },
+    {
+      "id": "wide",
+      "type": "text",
+      "title": "And with a wide angle?",
+      "body": "When an angle is wider than 90°, the height falls outside. But sin(180° − B) = sin B, so the same line stands there again. The law holds for every triangle."
+    },
+    {
+      "id": "tower",
+      "type": "example",
+      "title": "How far is the tower?",
+      "problem": "From A, the angle between the beach and the tower is 40°. From B, it is 60°. The distance from B to the tower is 10 km. How far is it from A?",
+      "work": [
+        "Name the sides. The side opposite A goes from B to the tower: a = 10. The side opposite B goes from A to the tower: b.",
+        "$\\frac{b}{\\sin 60°} = \\frac{10}{\\sin 40°}$",
+        "$b = \\frac{10 \\cdot 0.866}{0.643} \\approx 13.5$",
+        "Does it make sense? B is larger than A, so b must be longer than a. Yes."
+      ],
+      "answer": "About 13.5 km.",
+      "sources": ["mit-trig"]
+    },
+    {
+      "id": "try-side",
+      "type": "check",
+      "title": "Find a side",
+      "item": {
+        "id": "sines-side",
+        "type": "numeric",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "In a triangle, A = 30°, B = 45° and a = 6. Use sin 30° = 0.5 and sin 45° ≈ 0.707. How long is b? Round to one decimal place.",
+        "answer": 8.5,
+        "mistakes": [
+          {
+            "answer": 4.2,
+            "feedback": "You divided the wrong way around. B is larger than A, so b is longer than a."
+          },
+          {
+            "answer": 9,
+            "feedback": "You compared the angles. Compare their sines."
+          }
+        ],
+        "hints": [
+          {
+            "text": "$\\frac{b}{\\sin B} = \\frac{a}{\\sin A}$",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$b = \\frac{6 \\cdot 0.707}{0.5} \\approx 8.5$.",
+        "difficulty": 2.3,
+        "tolerance": 0.06
+      },
+      "others": [
+        {
+          "id": "sines-easy",
+          "type": "numeric",
+          "skills": ["math.geometry.any-triangle"],
+          "prompt": "In a triangle, A = 30°, B = 90° and a = 5. What is b?",
+          "answer": 10,
+          "mistakes": [
+            {
+              "answer": 2.5,
+              "feedback": "b lies opposite the largest angle, so it is the longest side."
+            },
+            {
+              "answer": 15,
+              "feedback": "You compared the angles. Compare their sines: 0.5 and 1."
+            }
+          ],
+          "hints": [
+            {
+              "text": "$\\frac{b}{1} = \\frac{5}{0.5}$",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "b = 5 ÷ 0.5 = 10.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "sines-third",
+          "type": "numeric",
+          "skills": ["math.geometry.any-triangle"],
+          "prompt": "In a triangle, A = 50°, C = 70° and b = 20. Use sin 50° ≈ 0.766, sin 60° ≈ 0.866 and sin 70° ≈ 0.940. How long is a? Round to one decimal place.",
+          "answer": 17.7,
+          "mistakes": [
+            {
+              "answer": 16.3,
+              "feedback": "You used C. Which angle lies opposite b?"
+            },
+            {
+              "answer": 22.6,
+              "feedback": "You divided the wrong way around."
+            }
+          ],
+          "hints": [
+            {
+              "text": "First find the angle B.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "B = 180° − 50° − 70° = 60°. $a = \\frac{20 \\cdot 0.766}{0.866} \\approx 17.7$.",
+          "difficulty": 2.8,
+          "tolerance": 0.06
+        }
+      ]
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Put the proof together",
+      "item": {
+        "id": "sines-order",
+        "type": "order",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "Why is $\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$? Put the steps of the proof in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Draw the height h from the corner C to the side AB."
+          },
+          {
+            "id": "b",
+            "text": "It cuts the triangle into two right triangles. Read h in both: h = b sin A, and h = a sin B."
+          },
+          {
+            "id": "c",
+            "text": "It is the same height, so b sin A = a sin B."
+          },
+          {
+            "id": "d",
+            "text": "Divide both sides by sin A and by sin B."
+          }
+        ],
+        "hints": [
+          {
+            "text": "You can read a height only when it has been drawn. What can you say when one thing has two names?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One height, read in two right triangles, gives an equation. Dividing by both sines gives the law.",
+        "difficulty": 2.35
+      }
+    },
+    {
+      "id": "swing",
+      "type": "image",
+      "title": "Two triangles fit",
+      "image": {
+        "src": "media/swing.svg",
+        "alt": "From A, a side of 10 goes up to C at 40°. From C, a side of 8 reaches the bottom line at two places, B₁ on the right and B₂ nearer to A."
+      },
+      "body": "Now go the other way: two sides and an angle **opposite** one of them. A = 40°, b = 10, a = 8. Then $\\sin B = \\frac{10 \\cdot 0.643}{8} \\approx 0.804$. Your calculator says B ≈ 53.5°. But 180° − 53.5° = 126.5° has the same sine!\n\nLook at the picture: the side of 8 hangs from C and can swing. It reaches the line at two places. So two different triangles fit, and you need one more fact to choose.\n\nAnd a very short side? The height from C to the line is 10 · sin 40° ≈ 6.4. A side of 5 does not reach the line, so **no** triangle fits. The formula tells you: sin B would be more than 1."
+    },
+    {
+      "id": "try-two",
+      "type": "check",
+      "title": "The other triangle",
+      "item": {
+        "id": "second-angle",
+        "type": "numeric",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "In a triangle, A = 35° and a is shorter than b. The law of sines gives sin B = 0.9, and the calculator says B ≈ 64°. Which other angle B fits as well, in degrees?",
+        "answer": 116,
+        "mistakes": [
+          {
+            "answer": 26,
+            "feedback": "You took 90° − 64°. Equal sines belong to x and 180° − x."
+          },
+          {
+            "answer": 296,
+            "feedback": "An angle in a triangle is below 180°."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which other angle has the same sine?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "180° − 64° = 116°. And 116° + 35° is less than 180°, so there is room for C.",
+        "difficulty": 2.35,
+        "unit": "°"
+      }
+    },
+    {
+      "id": "try-one",
+      "type": "check",
+      "title": "Does the second one fit?",
+      "item": {
+        "id": "only-one",
+        "type": "choice",
+        "skills": ["math.geometry.any-triangle"],
+        "prompt": "A = 70°, and the law of sines gives B ≈ 50°. Why is the second angle, 130°, no answer here?",
+        "options": [
+          {
+            "id": "a",
+            "text": "70° + 130° is more than 180°."
+          },
+          {
+            "id": "b",
+            "text": "130° has another sine than 50°.",
+            "feedback": "sin 130° = sin 50°."
+          },
+          {
+            "id": "c",
+            "text": "No triangle has an angle of 130°.",
+            "feedback": "Some have. But then the other two share only 50°."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How much do the three angles of a triangle add up to?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "70° + 130° = 200°. So only B ≈ 50° fits.",
+        "difficulty": 2.8
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A classmate says: “Angle A is twice as large as B. So side a is twice as long as b.”\n\nFind a triangle that shows that this is wrong.",
+      "work": ["Take 60° and 30°, or 90° and 45°."],
+      "answer": "With A = 90° and B = 45°, a ÷ b = 1 ÷ 0.707 ≈ 1.41. The sides follow the sines of the angles, and not the angles themselves."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The law of cosines”. What if you know no angle and its opposite side?"
+    }
+  ]
+}
