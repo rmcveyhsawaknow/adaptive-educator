@@ -1,7 +1,7 @@
 # Review of Read it on your own
 
 - Verdict: passed
-- Fingerprint: 4ae796512680ab8f
+- Fingerprint: 3aac05f3935cdec8
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+- 2027-01-01, [#1797](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1797), rechecked by the Quality team, not the author. After the evaluation. The girl has asked the troll what is wrong, and "sadly" stands at the right speech. The rescue of the men and the sheep by Ida Lewis has no year now, because the sources differ. Two new questions need several parts of a how-to. Every change was read. The changed lessons and tests play to the end, in flat view and in 3D.
