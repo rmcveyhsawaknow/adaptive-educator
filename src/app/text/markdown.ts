@@ -140,7 +140,7 @@ function inlineNodes(inlines: readonly Inline[]): Node[] {
 }
 
 /** Block elements, for a body of text. Headings start at level 3, below the page and step titles. */
-export function markdown(source: string): Node[] {
+export function markdown(source: string): HTMLElement[] {
   return parseMarkdown(source).map((block) => {
     if (block.type === 'list')
       return el(

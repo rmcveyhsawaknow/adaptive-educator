@@ -185,6 +185,32 @@ test('text that is not a number is kept, and named before handing in', async ({ 
   await expect(page.getByText('Write a number')).toBeVisible()
 })
 
+test('only the question is bold in a prompt that holds a text', async ({ page }) => {
+  const open = async (prompt: string) => {
+    await openFixture(page, `assessment.html?only=numeric&prompt=${encodeURIComponent(prompt)}`)
+    await page.getByRole('button', { name: 'Start' }).click()
+    return page.locator('.item-prompt > *').evaluateAll((blocks) =>
+      blocks.map((block) => {
+        const { fontWeight, marginTop } = getComputedStyle(block)
+        return { bold: fontWeight === '700', space: parseFloat(marginTop) > 0 }
+      }),
+    )
+  }
+  const text = { bold: false, space: true }
+  expect(await open('How many parts are there?')).toEqual([{ bold: true, space: false }])
+  expect(await open('The fog came in.\n\nNobody saw the boat.\n\nHow many people looked?')).toEqual([
+    { bold: false, space: false },
+    text,
+    { bold: true, space: true },
+  ])
+  // A line of worked steps is no question, so the first paragraph is the one.
+  expect(await open('Which line does not follow?\n\nLine 1: $2x = 6$\n\nLine 2: $x = 4$')).toEqual([
+    { bold: true, space: false },
+    text,
+    text,
+  ])
+})
+
 test('a test across disciplines has a result for each', async ({ page }) => {
   await openFixture(page, 'assessment.html?parts')
   await page.getByRole('button', { name: 'Start' }).click()

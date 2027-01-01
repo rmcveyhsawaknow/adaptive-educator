@@ -194,7 +194,7 @@ Learners come from everywhere, and many are children.
 Rules 1 to 7 follow the [review of item-writing guidelines by Haladyna, Downing and Rodriguez (2002)](https://cpl.health.unm.edu/AssetListing/Writing-Questions-for-Learning-and-Assessment-2573/Rules-for-Multiple-Choice-Items-Haladyna-et-al-2002-5943).
 
 1. One item tests one important thing. List one skill unless the item truly needs two.
-2. Put the whole question in the prompt, so that it could be answered without seeing the options.
+2. Put the whole question in the prompt, so that it could be answered without seeing the options. A prompt may hold a text of several paragraphs. End it with the question in a paragraph of its own: the app sets that one in bold.
 3. Three options are usually enough. Add a fourth only if it is a mistake people really make.
 4. Wrong options come from real mistakes, and each has `feedback` that names the mistake. For a typed number, list the usual wrong answers in `mistakes`, each with its feedback.
 5. Keep options alike in length, grammar and detail. Vary which one is right.
