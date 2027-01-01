@@ -362,6 +362,17 @@ describe('a setting that was changed to a wrong one', () => {
     expect(session.result?.passed).toBe(true)
   })
 
+  it('costs the last look at the gears, also after the task was right', async () => {
+    const { world, task, to, attempt, last } = await start('gears-and-machines', 't-gears')
+    to(last)
+    attempt(last)
+    expect(task!.passed).toContain('t-result')
+    world.set('gate-gears', 'driven', 40)
+    world.pointAt('gate-gears')
+    world.perform('inspect:gate-gears')
+    expect(task!.passed).not.toContain('t-result')
+  })
+
   it('is noticed at the end of getting ready to weld', async () => {
     const { session, world, to, attempt, last } = await start('first-weld', 'ready-to-weld')
     to(last)
