@@ -2973,18 +2973,32 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
       look()
       expect(task.passed).toEqual(all)
       // A wrong word is the last answer, until it is put right.
-    const wrong = words[0]!.slice(1)
-    for (const right of [words[0]!, words.at(-1)!]) {
+      const wrong = words[0]!.slice(1)
+      for (const right of [words[0]!, words.at(-1)!]) {
+        build(wrong)
+        expect(task.passed).toEqual(all.slice(0, -1))
+        clear()
+        look()
+        expect(task.passed).toEqual(all.slice(0, -1))
+        build(right)
+        expect(task.passed).toEqual(all)
+      }
       build(wrong)
       expect(task.passed).toEqual(all.slice(0, -1))
-      clear()
-      look()
-      expect(task.passed).toEqual(all.slice(0, -1))
-      build(right)
-      expect(task.passed).toEqual(all)
-    }
-    build(wrong)
-    expect(task.passed).toEqual(all.slice(0, -1))
+    },
+  )
+
+  it('counts a wrong thing on a train for letters', async () => {
+    const { session, world, upTo } = await startLab('sounds-and-letters', 'sort-and-build')
+    upTo('build-cat')
+    const { target } = session.step!
+    const sock = world.things.find(({ id, name }) => /sock/i.test(name) && id !== target)!
+    world.pointAt(sock.id)
+    world.perform(`pick-up:${sock.id}`)
+    world.pointAt(target)
+    world.perform(`receive:${target}`)
+    session.check()
+    expect(session.feedback?.kind).toBe('miss')
   })
 
   it('counts every card in a row, also one with a hyphen in its id', async () => {
