@@ -1,0 +1,270 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "words-and-signs",
+  "title": "Words and signs of science",
+  "summary": "Work out symbols and key terms from the text itself.",
+  "skills": ["ela.informational.key-words-in-a-text"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-open",
+        "type": "choice",
+        "skills": ["ela.informational.hard-science-texts"],
+        "prompt": "“How the birds find their way *remains* unknown.” What does this sentence do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It gives the answer.",
+            "feedback": "Is there an answer in it?"
+          },
+          {
+            "id": "b",
+            "text": "It tells how somebody tested the birds.",
+            "feedback": "No test is named."
+          },
+          {
+            "id": "c",
+            "text": "It names a question that is still open."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look at the word “remains”.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Remains unknown” is a sign of an open question.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A plug without a wire",
+      "body": "A volcano can have a *plug*, a *neck* and a *shield*. None of them is what you think. Science borrows easy words and gives them a narrow job. These are harder than the long words, because you do not notice that you don’t know them.",
+      "sources": ["usgs-types"]
+    },
+    {
+      "id": "inside",
+      "type": "text",
+      "title": "The text often tells you",
+      "body": "Before you look a word up, look around it. Writers explain a word right **behind** it, after a comma, in parentheses or after a dash: “calderas (*large craters formed by the ground collapse* …)”. Or they name a thing after they have described it: “Depressions such as Crater Lake, formed by collapse of volcanoes, *are known as* calderas.” Look for *called, known as, that is, or*.",
+      "sources": ["usgs-hotspots", "usgs-types"]
+    },
+    {
+      "id": "symbols",
+      "type": "image",
+      "title": "Read the signs aloud",
+      "image": {
+        "src": "media/symbols.svg",
+        "alt": "Table of signs: the delta T means a change of temperature, plus or minus gives a range, the wave means about, n is the number of samples."
+      },
+      "body": "Signs are words, too. If you can say them, you can read them. The same letter can have another job in another text, so look for the line that explains it: “V, *the volume in liters*”. Units belong to the sign. 5 g and 5 kg are not the same story."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "One dense sentence",
+      "problem": "Read this in plain words: “Cores (n = 12; d = 5.0 ± 0.1 cm) were heated (ΔT = 40 °C) until their viscosity, or resistance to flow, fell to < 10% of the first value.” (Made up.)",
+      "work": [
+        "Signs: twelve cores. Each was between 4.9 and 5.1 cm wide. They got 40 degrees hotter.",
+        "Key term: *viscosity*. The text explains it itself, after “or”: resistance to flow.",
+        "< 10%: less than a tenth is left."
+      ],
+      "answer": "“They heated twelve pieces, all about 5 cm wide, by 40 degrees. After that, they flowed much more easily. Less than a tenth of their resistance was left.”"
+    },
+    {
+      "id": "try-sign",
+      "type": "check",
+      "title": "Say it in plain words",
+      "item": {
+        "id": "sign-range",
+        "type": "numeric",
+        "skills": ["ela.informational.key-words-in-a-text"],
+        "prompt": "“m = 12.4 ± 0.3 g”. What is the *smallest* mass, in grams, that fits?",
+        "answer": 12.1,
+        "mistakes": [
+          {
+            "answer": 12.7,
+            "feedback": "That is the largest."
+          },
+          {
+            "answer": 12.4,
+            "feedback": "That is the middle. Now use the ± 0.3."
+          }
+        ],
+        "hints": [
+          {
+            "text": "12.4 − 0.3",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mass lies between 12.1 and 12.7 g.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "sign-delta",
+          "type": "choice",
+          "skills": ["ela.informational.key-words-in-a-text"],
+          "prompt": "“ΔT = 15 °C.” What does it tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The temperature is 15 °C at the end of the test.",
+              "feedback": "What does the triangle do?"
+            },
+            {
+              "id": "b",
+              "text": "The temperature has changed by 15 degrees."
+            },
+            {
+              "id": "c",
+              "text": "It was measured 15 times.",
+              "feedback": "That would be n = 15."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at the table of signs.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says by how much, and not how warm it is now.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "sign-compare",
+          "type": "choice",
+          "skills": ["ela.informational.key-words-in-a-text"],
+          "prompt": "Two rods are 8.2 ± 0.3 cm and 8.4 ± 0.3 cm long. A student writes: “The second rod is longer.” Is this right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "We can’t tell: both could be 8.3 cm long."
+            },
+            {
+              "id": "b",
+              "text": "Yes, since 8.4 is more than 8.2.",
+              "feedback": "Use the ± 0.3 as well."
+            },
+            {
+              "id": "c",
+              "text": "No, the first one is longer.",
+              "feedback": "Nothing speaks for this."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "From where to where could each rod go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "7.9 to 8.5, and 8.1 to 8.7. The two ranges overlap, so the difference is not safe.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "try-terms",
+      "type": "check",
+      "title": "Borrowed words",
+      "item": {
+        "id": "terms-volcano",
+        "type": "match",
+        "skills": ["ela.informational.key-words-in-a-text"],
+        "prompt": "The USGS says that “the hardened magma filling the conduit (the volcanic plug)” becomes visible when the cone is stripped away. It calls a resting volcano “dormant”. Match each word with its job **in this text**.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "conduit",
+            "right": "pipe for melted rock"
+          },
+          {
+            "id": "b",
+            "left": "plug",
+            "right": "hard rock in the pipe"
+          },
+          {
+            "id": "c",
+            "left": "dormant",
+            "right": "resting, not dead"
+          },
+          {
+            "id": "d",
+            "left": "shield",
+            "right": "flat, wide shape"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which word is explained in the parentheses? Which one is compared with the arms of a warrior?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each of these words has an easy meaning at home, and a narrow one here.",
+        "difficulty": 2.4,
+        "sources": ["usgs-types"]
+      }
+    },
+    {
+      "id": "try-theory",
+      "type": "check",
+      "title": "Just a theory?",
+      "item": {
+        "id": "theory-word",
+        "type": "choice",
+        "skills": ["ela.informational.key-words-in-a-text"],
+        "prompt": "The page on Hawaii says that Wilson “*hypothesized*” in 1963, and later speaks of his “*theory*”. What does *theory* mean in such a text?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a guess that anybody can have, and that is worth as much as any other",
+            "feedback": "In a talk with friends, yes. In this text?"
+          },
+          {
+            "id": "b",
+            "text": "a law that no one may doubt",
+            "feedback": "The note at the end doubts it."
+          },
+          {
+            "id": "c",
+            "text": "an explanation that ties many facts together and can be tested"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did his idea explain? Could it be checked?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It explains the trail, the ages and the eruptions. And it can be tested: that is how the debate after 1996 began.",
+        "difficulty": 2.5,
+        "sources": ["usgs-hotspots"]
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Look at this sentence: “The slab, or sinking part of the plate, drags the rest along. This *slab pull* (F ~ 10 times ridge push) is the stronger force.” (Made up.) What do *slab*, *slab pull* and the part in parentheses mean?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which word is explained after “or”?", "How do you say the wave?"],
+      "answer": "One answer: “The slab is the part of the plate that sinks. Slab pull is the force with which it drags the rest of the plate. It is about ten times as strong as the force called ridge push.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In science, a term should keep one meaning. What if a politician takes a word, and makes it do more and more on every page?"
+    }
+  ]
+}
