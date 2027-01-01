@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "guess-and-check",
+  "title": "Guess, then check",
+  "summary": "Choose the tool that fits the word, and test what you think it means.",
+  "skills": ["ela.vocabulary.check-the-entry", "ela.vocabulary.words-in-place", "ela.vocabulary.old-roots"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-glossary",
+        "type": "choice",
+        "skills": ["ela.vocabulary.check-the-entry"],
+        "prompt": "A book about ships uses the word *sheet* for a rope. Where do you find this meaning fastest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in a thesaurus",
+            "feedback": "It gives you words that are nearly the same, such as *page*."
+          },
+          {
+            "id": "b",
+            "text": "in the glossary of the book"
+          },
+          {
+            "id": "c",
+            "text": "in the list of chapters in front",
+            "feedback": "It names the chapters, but it explains no words."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which helper explains the words of one book?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The glossary explains words as this book uses them.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A wrong guess",
+      "body": "Nadia reads: “The island was *infamous* for its smugglers.” She sees *in* and *famous*, and she guesses: “Nobody had heard of it.” She writes that on a label. The next day, Mr. Adeyemi, who runs the museum, takes the label down. What had she forgotten?"
+    },
+    {
+      "id": "tools",
+      "type": "image",
+      "title": "Four tools",
+      "image": {
+        "src": "media/tools.svg",
+        "alt": "Four boxes with arrows. Around the word. Inside the word. Look it up. Then a last box: check it in the sentence."
+      },
+      "body": "You have three tools: the words around it, the parts inside it, and a book. None is always the best one. The last step is always the same: **check your guess in the sentence**."
+    },
+    {
+      "id": "which-first",
+      "type": "text",
+      "title": "Which tool first?",
+      "body": "- Is there an explanation, an example or an opposite nearby? Start **around** the word.\n\n- Do you see a part that you know? Look **inside**.\n\n- Is it short, with no parts and no clue? Or does something important depend on it, such as medicine or a danger sign? **Look it up** at once.\n\n- If one tool fails, take the next."
+    },
+    {
+      "id": "check-it",
+      "type": "text",
+      "title": "Two ways to check",
+      "body": "A first guess is only a guess. There are two ways to check it.\n\n1. **In the text:** put your meaning into the sentence. Then read on. Does the next sentence still make sense?\n\n2. **In a dictionary:** compare your guess with the entry. Is it the same meaning, or only close?\n\nIn a dictionary, *infamous* means *known for something bad*. So many people had heard of the island. Nadia’s guess was not right.",
+      "sources": ["mw-infamous"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“The harbor was *teeming* with fish.” Tomas thinks of *team*. He guesses: “The fish swam in teams.” How does he check it?",
+      "work": [
+        "In the sentence: “The harbor was *swimming in teams* with fish.” That sounds odd.",
+        "He reads on: “You could have caught one with your hat.” So there were very many fish.",
+        "In the dictionary: *teem*: be full of. It has another spelling than *team*."
+      ],
+      "answer": "The harbor was full of fish. The first guess came from a word that only sounds alike.",
+      "sources": ["mw-teem"]
+    },
+    {
+      "id": "try-tool",
+      "type": "check",
+      "title": "Which tool?",
+      "item": {
+        "id": "choose-tool",
+        "type": "match",
+        "skills": ["ela.vocabulary.words-in-place"],
+        "prompt": "Which tool helps **first**? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“We ate *hardtack*, a dry biscuit made of flour and water.”",
+            "right": "look around the word"
+          },
+          {
+            "id": "p2",
+            "left": "“The *miscalculation* cost us a day.”",
+            "right": "look inside the word"
+          },
+          {
+            "id": "p3",
+            "left": "“Do not touch. *Caustic*.”",
+            "right": "look it up at once"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one is explained? Which one has parts that you know? Which one has no clue, and could be a danger?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first one is explained in the sentence. The second one has *mis-* and *calculate*. The third one is on a warning, and gives you no clue.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-check",
+      "type": "check",
+      "title": "Check a guess",
+      "item": {
+        "id": "check-inflammable",
+        "type": "choice",
+        "skills": ["ela.vocabulary.check-the-entry"],
+        "prompt": "Lea reads on a can: “*Inflammable*. Keep away from fire.” She knows that *in-* can mean *not*. She guesses: “It cannot burn.” What does a good check show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The guess is right, since *in-* means *not*.",
+            "feedback": "Read the second sentence on the can. Would you need it for something that cannot burn?"
+          },
+          {
+            "id": "b",
+            "text": "The guess cannot be right: why keep it from fire, if it cannot burn?"
+          },
+          {
+            "id": "c",
+            "text": "The guess is right, and the second sentence on the can must be a mistake.",
+            "feedback": "When text and guess do not fit, doubt your guess first."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Put the guess into the text, and read on.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If it could not burn, nobody would keep it away from fire. A dictionary says: *inflammable* means *easy to set on fire*.",
+        "difficulty": 0.95,
+        "sources": ["mw-inflammable"]
+      },
+      "others": [
+        {
+          "id": "check-simple",
+          "type": "choice",
+          "skills": ["ela.vocabulary.check-the-entry"],
+          "prompt": "You guess that *arid* means *dry*. The text goes on: “Nothing grew there, and the wells were empty.” What does this do to your guess?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It supports it."
+            },
+            {
+              "id": "b",
+              "text": "It shows that it is wrong.",
+              "feedback": "What do empty wells tell you about water?"
+            },
+            {
+              "id": "c",
+              "text": "It has nothing to do with it.",
+              "feedback": "What do empty wells tell you about water?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do plants need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "No plants and no water in the wells: that fits a dry place.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "check-close",
+          "type": "choice",
+          "skills": ["ela.vocabulary.check-the-entry"],
+          "prompt": "“The captain gave a *terse* answer: ‘No.’” Ben guesses *angry*. The dictionary says: *terse: short, with no extra words*. What is the best next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Keep *angry*, since the captain may really have been angry.",
+              "feedback": "He may have been. But the word does not say so."
+            },
+            {
+              "id": "b",
+              "text": "Take both, since a guess and an entry are worth the same.",
+              "feedback": "The entry tells you what the word means. The guess was a try."
+            },
+            {
+              "id": "c",
+              "text": "Change the guess to *short*. The answer has only one word."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Does the entry say anything about a feeling?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The entry speaks about length, and the answer in the text is one word long. The guess was close, but not right.",
+          "difficulty": 1.45,
+          "sources": ["mw-terse"]
+        }
+      ]
+    },
+    {
+      "id": "try-two",
+      "type": "check",
+      "title": "One word, two texts",
+      "item": {
+        "id": "drift-two",
+        "type": "choice",
+        "skills": ["ela.vocabulary.check-the-entry"],
+        "prompt": "“**drift** 1. *verb*: be carried along by water or wind 2. *noun*: the main idea of what someone says 3. *noun*: a heap of snow.” Which meaning fits? “The speech was long, but I got the *drift*.”",
+        "options": [
+          {
+            "id": "a",
+            "text": "1, since a speech goes on and on",
+            "feedback": "Here it stands after *the*. It is a noun."
+          },
+          {
+            "id": "b",
+            "text": "3, since a heap is large",
+            "feedback": "Put it in: “I got the heap of snow.”"
+          },
+          {
+            "id": "c",
+            "text": "2, since I got the main idea"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can you get from a long speech?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is a noun, and it is what you understand from a speech: the main idea.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "The whole way",
+      "item": {
+        "id": "whole-way",
+        "type": "order",
+        "skills": ["ela.vocabulary.check-the-entry"],
+        "prompt": "You meet *ominous* in a story: “Ominous clouds rose behind the island.” Put the steps in the order that this lesson taught.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "I see that it stands before *clouds*, so it describes them."
+          },
+          {
+            "id": "b",
+            "text": "I guess: they look as if something bad will happen."
+          },
+          {
+            "id": "c",
+            "text": "I read on: “The keeper called in the boats.” That fits."
+          },
+          {
+            "id": "d",
+            "text": "I look in the dictionary, to be sure."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First you look, and then you guess. Then you check, first in the text and then in the dictionary.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Look, guess, check in the text, check in the dictionary.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "When is it fine to go on reading, though you do not know a word? And when is it not?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A short test shows what you can do with these three tools. After that, you look at words in pairs."
+    }
+  ]
+}

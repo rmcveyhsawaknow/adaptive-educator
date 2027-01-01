@@ -5,7 +5,7 @@
   "summary": "Turn a table into a map that shows a pattern, and explain the pattern.",
   "skills": ["geography.maps.make-maps"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -240,6 +240,46 @@
           "difficulty": 1.4
         }
       ]
+    },
+    {
+      "id": "try-rain",
+      "type": "check",
+      "title": "Shade a map of nature",
+      "item": {
+        "id": "rain-shades",
+        "type": "match",
+        "skills": ["geography.maps.make-maps"],
+        "prompt": "This map of a made-up island waits for its shades. The numbers are millimeters of rain in a year. Light is 0 to 400, medium is 401 to 1,000, and dark is more than 1,000. Which shade goes **where** on the map? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "the two regions on the left",
+            "right": "dark"
+          },
+          {
+            "id": "p2",
+            "left": "the two regions in the middle",
+            "right": "medium"
+          },
+          {
+            "id": "p3",
+            "left": "the two regions on the right",
+            "right": "light"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Read both numbers of each pair of regions. Into which group do they fall?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "On the left are 1,300 and 1,100, in the middle 800 and 600, and on the right 250 and 200. Now one look shows the pattern: the rain gets less from west to east.",
+        "difficulty": 0.9,
+        "image": {
+          "src": "media/rain-blank.svg",
+          "alt": "A map with six white regions and numbers. Left: 1300 above, 1100 below. Middle: 800 above, 600 below. Right: 250 above, 200 below."
+        }
+      }
     },
     {
       "id": "make",

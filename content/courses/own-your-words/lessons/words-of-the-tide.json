@@ -1,0 +1,278 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "words-of-the-tide",
+  "title": "Words of the tide",
+  "summary": "A subject has its own words. Learn them together, and use them exactly.",
+  "skills": ["ela.vocabulary.words-for-school", "ela.vocabulary.linked-words"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-infer",
+        "type": "choice",
+        "skills": ["ela.vocabulary.words-for-school"],
+        "prompt": "“The bread in the kitchen was still warm.” What can you **infer**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bread is made of flour.",
+            "feedback": "That is true, but it does not come from this clue."
+          },
+          {
+            "id": "b",
+            "text": "Someone was there not long ago."
+          },
+          {
+            "id": "c",
+            "text": "The bread was warm.",
+            "feedback": "That is the clue itself. What follows from it?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "To infer is to find something out from a clue.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Warm bread is a clue: someone baked it a short time ago.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A label that nobody understands",
+      "body": "Tomas has written a label: “The water goes out, and then it stops a bit, and then it comes in, and sometimes a lot.” A fisherman reads it and laughs. “We have words for that,” he says."
+    },
+    {
+      "id": "tide",
+      "type": "image",
+      "title": "Words that belong together",
+      "image": {
+        "src": "media/tide-words.svg",
+        "alt": "A post in the sea with two lines: high water above, low water below. An arrow between them is the range. Flood: toward the shore. Ebb: away from it."
+      },
+      "body": "**High water** and **low water** are the highest and the lowest point of a tide. The **range** is the height between them. The **flood** is the current toward the shore. The **ebb** is the current away from it.",
+      "sources": ["noaa-tides"]
+    },
+    {
+      "id": "everyday",
+      "type": "text",
+      "title": "Old friends with a new job",
+      "body": "You know *flood* and *range* from everyday life. On the coast, *flood* is no disaster. It happens each time the tide comes in. And a *range* is not a group of mountains here. In a subject, a common word can have **one exact meaning**. So do not trust it too soon. Check it in the glossary.",
+      "sources": ["noaa-tides"]
+    },
+    {
+      "id": "net",
+      "type": "text",
+      "title": "Learn them as a net",
+      "body": "Words of one subject hold each other. Do not learn them as a list. Learn how they belong together:\n\n- *flood* and *ebb* are opposites\n\n- *high water* and *low water* are the two ends of the *range*\n\n- a full moon or a new moon is one *cause* of a large range. Such a tide is called a **spring tide**. It has nothing to do with the season.",
+      "sources": ["noaa-tides"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Repair the label of Tomas: “The water goes out, and at a full moon it goes out more.”",
+      "work": [
+        "The current away from the shore is the *ebb*.",
+        "At a full moon, the *range* is larger: low water is lower, and high water is higher.",
+        "Such a tide has a name: a *spring tide*."
+      ],
+      "answer": "“At a full moon we have a spring tide: the range is larger, and the ebb takes the water farther down.”",
+      "sources": ["noaa-tides"]
+    },
+    {
+      "id": "try-tide",
+      "type": "check",
+      "title": "Use the exact word",
+      "item": {
+        "id": "range-word",
+        "type": "choice",
+        "skills": ["ela.vocabulary.words-for-school"],
+        "prompt": "“Low water was at 1 meter, and high water at 5 meters. So the ___ was 4 meters.”",
+        "options": [
+          {
+            "id": "a",
+            "text": "ebb",
+            "feedback": "That is the current away from the shore. The gap needs a height."
+          },
+          {
+            "id": "b",
+            "text": "range"
+          },
+          {
+            "id": "c",
+            "text": "flood",
+            "feedback": "That is the current toward the shore. The gap needs a height."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which word names the height between low and high water?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From 1 meter to 5 meters are 4 meters. That height is the range.",
+        "difficulty": 0.95,
+        "sources": ["noaa-tides"]
+      },
+      "others": [
+        {
+          "id": "ebb-easy",
+          "type": "choice",
+          "skills": ["ela.vocabulary.words-for-school"],
+          "prompt": "“At ten o’clock the water began to run back to the open sea.” Which word names this current?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the ebb"
+            },
+            {
+              "id": "b",
+              "text": "the flood",
+              "feedback": "That is the current toward the shore."
+            },
+            {
+              "id": "c",
+              "text": "the range",
+              "feedback": "That is a height, and no current."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does it run toward the shore, or away from it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The current away from the shore is the ebb.",
+          "difficulty": 0.45,
+          "sources": ["noaa-tides"]
+        },
+        {
+          "id": "spring-hard",
+          "type": "choice",
+          "skills": ["ela.vocabulary.words-for-school"],
+          "prompt": "A visitor says: “It is October. So there can be no **spring tide**.” What do you answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Right. We have to wait for March.”",
+              "feedback": "The name has nothing to do with the season."
+            },
+            {
+              "id": "b",
+              "text": "“There can be one. The word does not mean the season here.”"
+            },
+            {
+              "id": "c",
+              "text": "“There can be one in the fall, but only if it rains a lot on that day.”",
+              "feedback": "Rain does not make a tide."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is one cause of a spring tide?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A spring tide comes at a full or a new moon, in every month of the year.",
+          "difficulty": 1.45,
+          "sources": ["noaa-tides"]
+        }
+      ]
+    },
+    {
+      "id": "try-net",
+      "type": "check",
+      "title": "How do they belong together?",
+      "item": {
+        "id": "tide-links",
+        "type": "match",
+        "skills": ["ela.vocabulary.linked-words"],
+        "prompt": "Match each pair with its link.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "flood – ebb",
+            "right": "opposites"
+          },
+          {
+            "id": "p2",
+            "left": "spring tide – tide",
+            "right": "kind and group"
+          },
+          {
+            "id": "p3",
+            "left": "full moon – large range",
+            "right": "cause and effect"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Make a short sentence with both words.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Flood and ebb run in opposite directions. A spring tide is a kind of tide. The full moon is one cause of a large range.",
+        "difficulty": 0.95,
+        "sources": ["noaa-tides"]
+      }
+    },
+    {
+      "id": "try-subject",
+      "type": "check",
+      "title": "Which word belongs on the label?",
+      "item": {
+        "id": "subject-or-every",
+        "type": "choice",
+        "skills": ["ela.vocabulary.words-for-school"],
+        "prompt": "“Each year, the flood carries sand into the bay. The ___ is that the water gets less deep.” Tomas wants to name the result. Which word fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "range",
+            "feedback": "That is the height between low and high water."
+          },
+          {
+            "id": "b",
+            "text": "justify",
+            "feedback": "This is a verb: give reasons. The gap stands after *the*."
+          },
+          {
+            "id": "c",
+            "text": "effect"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the gap need: a thing or something to do? Then look at the meaning.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*Effect* is a noun, and it means *the result of something*. It is a word for every subject.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Choose something that you know well: a sport, a game, cooking, music. Which everyday word has a special meaning there?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you sit at the label desk. The labels have gaps, and you decide which word goes on the wall."
+    }
+  ]
+}
