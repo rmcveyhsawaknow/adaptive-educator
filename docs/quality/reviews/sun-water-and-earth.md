@@ -1,7 +1,7 @@
 # Review of Sun, water and Earth
 
 - Verdict: passed
-- Fingerprint: 9a401a4b8cc71ef2
+- Fingerprint: 749ab6285c9c275f
 - Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ Nothing had to be fixed before release.
 - 2026-12-31, [#1545](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1545), rechecked by the Quality team, not the author. New: the lab “A model of a storm”, arrows between the four parts of the Earth, two sources put together, and a task and a question in the test. In the lab, every wrong card was put on every part. The review found replies about another card than the one in the hand. They fit each card now. The lessons, the lab and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1545](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1545), rechecked by the Quality team, not the author. Corrected: “A model of a storm” refuses arrows that go the wrong way, and its reply fits each part. Every wrong card was put on every part in code. “What builds a bean plant?” names its order. New: four jobs of food energy, two bars for salty and fresh water, and a question and a task in the test. The numbers of the graphs fit each other and the lesson. The lesson, the labs and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1545](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1545), rechecked by the Quality team, not the author. Corrected: the goal of the lab on the model of a storm says that three cards stay on the table. The lab was played with the keyboard, in 3D and in flat view on a desktop. Nothing else changed. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2026-12-31, [#1545](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1545), rechecked by the Quality team, not the author. Corrected: the goal of the lab “What builds a bean plant?” says that each test begins with the settings of the last one. That is true, and the steps fit it. The lab was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.
