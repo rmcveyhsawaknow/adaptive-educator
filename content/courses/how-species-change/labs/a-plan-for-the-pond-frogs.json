@@ -1,0 +1,284 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-plan-for-the-pond-frogs",
+  "minutes": 15,
+  "title": "A plan for the pond frogs",
+  "summary": "You run a simulation of rare frogs, compare two plans for the same money, and make a better one.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.life.help-a-species"],
+  "difficulty": 2.4,
+  "goal": "About 40 rare frogs live at three ponds. In 3 of 10 years, the ponds fall dry, and half of the frogs die. The simulation board plays 20 years, 100 times over. With fewer than 10 frogs, a group is lost. On the board, the frogs also grow in a dry year, and more slowly when the ponds fill up. So its numbers differ a little from those in the lesson. (The frogs and all numbers are made up.) Do the parts in order.\n\n1. **As it is.** Change nothing, and switch the simulation on. Read in how many of 100 runs the frogs are lost.\n2. **Plan A: food.** Raise the growth in each year from 25 to 35 percent. It costs 40 thousand dollars. Run it.\n3. **Plan B: deeper ponds.** Put the growth back to 25. Now lower the loss in a dry year from 50 to 40 percent. It costs 40 thousand dollars, too. Run it.\n4. **Compare.** Put the card that fits your runs on the chart “What the runs show”.\n5. **Your plan.** Now you have twice the money. Make a new plan that costs *more than 40* and at most 80 thousand dollars. Use one or both numbers, and run it. The frogs should be lost in *at most 5 of 100* runs. Try as many plans as you like, and then press Check.\n6. **What is left out?** Put the card that names something real that this model does not have on the chart “Not in the model”.",
+  "materials": [
+    {
+      "id": "ponds",
+      "name": "Pond simulation",
+      "equipment": "simulation-board",
+      "values": {
+        "start": 40,
+        "steps": 20,
+        "grow": 25,
+        "open-grow": 1,
+        "grow-min": 0,
+        "grow-max": 60,
+        "cost-grow": 4,
+        "room": 200,
+        "harm": 50,
+        "open-harm": 1,
+        "harm-min": 0,
+        "harm-max": 60,
+        "cost-harm": 4,
+        "harm-chance": 30,
+        "spread": 1,
+        "runs": 100,
+        "limit": 10
+      },
+      "names": {
+        "amount": "frogs",
+        "step": "year",
+        "grow": "growth in each year",
+        "harm": "loss in a dry year",
+        "harm-chance": "chance of a dry year",
+        "room": "most frogs the ponds have room for",
+        "money": "thousand dollars",
+        "limit": "line for a lost group"
+      }
+    },
+    {
+      "id": "shows",
+      "name": "Chart “What the runs show”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "missing",
+      "name": "Chart “Not in the model”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ponds-card",
+      "name": "Card: For the same money, deeper ponds save more groups than food",
+      "equipment": "card"
+    },
+    {
+      "id": "food-card",
+      "name": "Card: For the same money, food saves more groups than deeper ponds",
+      "equipment": "card"
+    },
+    {
+      "id": "equal-card",
+      "name": "Card: Both plans do nothing, since some groups are still lost",
+      "equipment": "card"
+    },
+    {
+      "id": "fish-card",
+      "name": "Card: Fish that move into deeper water and eat tadpoles",
+      "equipment": "card"
+    },
+    {
+      "id": "dry-card",
+      "name": "Card: Years in which the ponds fall dry",
+      "equipment": "card"
+    },
+    {
+      "id": "space-card",
+      "name": "Card: The room that the ponds have for frogs",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "as-it-is",
+      "title": "As it is",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "run-first",
+          "instruction": "Switch the simulation on, and read in how many of 100 runs the frogs are lost.",
+          "action": "switch-on",
+          "target": "ponds",
+          "check": {
+            "type": "range",
+            "property": "failed",
+            "min": 22,
+            "max": 62
+          },
+          "hint": "Change no number yet. Growth 25, loss in a dry year 50.",
+          "feedback": "For this run, the growth is 25 percent, and the loss in a dry year is 50 percent."
+        }
+      ]
+    },
+    {
+      "id": "plan-food",
+      "title": "Plan A: food",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "more-food",
+          "instruction": "Set the growth in each year to 35 percent.",
+          "action": "set",
+          "target": "ponds",
+          "check": {
+            "type": "equals",
+            "property": "grow",
+            "value": 35
+          },
+          "hint": "It is a setting of the board.",
+          "feedback": "Plan A raises the growth to 35 percent."
+        },
+        {
+          "id": "run-food",
+          "instruction": "Switch the simulation on again.",
+          "action": "switch-on",
+          "target": "ponds",
+          "check": {
+            "type": "range",
+            "property": "failed",
+            "min": 5,
+            "max": 32
+          },
+          "hint": "Growth 35, loss in a dry year 50.",
+          "feedback": "For plan A, the growth is 35 percent, and the loss in a dry year is still 50 percent."
+        }
+      ]
+    },
+    {
+      "id": "plan-ponds",
+      "title": "Plan B: deeper ponds",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "food-back",
+          "instruction": "Put the growth back to 25 percent.",
+          "action": "set",
+          "target": "ponds",
+          "check": {
+            "type": "equals",
+            "property": "grow",
+            "value": 25
+          },
+          "hint": "Only one thing should be different from the first run.",
+          "feedback": "Plan B has no extra food: 25 percent."
+        },
+        {
+          "id": "deeper",
+          "instruction": "Set the loss in a dry year to 40 percent.",
+          "action": "set",
+          "target": "ponds",
+          "check": {
+            "type": "equals",
+            "property": "harm",
+            "value": 40
+          },
+          "hint": "It is a setting of the board.",
+          "feedback": "In deeper ponds, a dry year takes 40 percent."
+        },
+        {
+          "id": "run-ponds",
+          "instruction": "Switch the simulation on again.",
+          "action": "switch-on",
+          "target": "ponds",
+          "check": {
+            "type": "range",
+            "property": "failed",
+            "min": 1,
+            "max": 20
+          },
+          "hint": "Growth 25, loss in a dry year 40.",
+          "feedback": "For plan B, the growth is 25 percent, and the loss in a dry year is 40 percent."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-shows",
+          "instruction": "Which card fits your runs? Put it on the chart “What the runs show”.",
+          "action": "place",
+          "target": "ponds-card",
+          "to": "shows",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the share of lost groups in run 2 and run 3.",
+          "feedback": "Both plans cost 40 thousand dollars. In which run were fewer groups lost?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "own-plan",
+      "title": "Your plan",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "own-numbers",
+          "instruction": "Set a new plan for more than 40 and at most 80 thousand dollars, and run it. At most 5 of 100 groups may be lost.",
+          "action": "set",
+          "target": "ponds",
+          "check": {
+            "type": "range",
+            "property": "failed",
+            "min": 0,
+            "max": 5
+          },
+          "given": [
+            {
+              "target": "ponds",
+              "check": {
+                "type": "range",
+                "property": "cost",
+                "min": 41,
+                "max": 80
+              },
+              "feedback": "A new plan costs more than 40 and at most 80 thousand dollars. Change the numbers, and run it again."
+            }
+          ],
+          "hint": "What kills most frogs? Put most of the money there. After each change, switch the simulation on.",
+          "feedback": "Either this plan has not been run yet, or too many groups are lost. Work on what kills them, and switch the simulation on."
+        }
+      ]
+    },
+    {
+      "id": "left-out",
+      "title": "What is left out?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-missing",
+          "instruction": "What real thing is not in the model? Put its card on the chart “Not in the model”.",
+          "action": "place",
+          "target": "fish-card",
+          "to": "missing",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which of these has no number on the board?",
+          "feedback": "The board has a number for this one. Which card names something without a number?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  }
+}

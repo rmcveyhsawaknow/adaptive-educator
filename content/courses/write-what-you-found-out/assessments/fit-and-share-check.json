@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "fit-and-share-check",
+  "title": "Fit it and share it: test",
+  "summary": "Nine questions on readers, on repairing a text, and on writing together. Each example is new.",
+  "minutes": 12,
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "fit",
+      "title": "Plan and repair",
+      "domains": ["ela.writing.fit-and-revise"],
+      "floor": 0.25
+    },
+    {
+      "id": "share",
+      "title": "Write together",
+      "domains": ["ela.writing.write-together"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-fit",
+      "type": "match",
+      "skills": ["ela.writing.fit-and-revise"],
+      "prompt": "Three texts about a lost museum key. Where does each sentence belong? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“Key lost! Seen it? Ring here.”",
+          "right": "a note on the door"
+        },
+        {
+          "id": "p2",
+          "left": "“On Monday, the key to room 4 was not in its box.”",
+          "right": "a report for the director"
+        },
+        {
+          "id": "p3",
+          "left": "“Could we have a second key made, please?”",
+          "right": "an email with a request"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who reads it, and what should the reader do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Short for people who walk by, exact for the report, and one clear request in the email.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "t-purpose",
+      "type": "choice",
+      "skills": ["ela.writing.fit-and-revise"],
+      "prompt": "You have written an explanation of how the museum clock works. Now children of six will visit. What do you **change**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the way the clock works, so that it is easier",
+          "feedback": "Does the clock change for them?"
+        },
+        {
+          "id": "b",
+          "text": "the words, the length and the pictures"
+        },
+        {
+          "id": "c",
+          "text": "nothing, since the text is right",
+          "feedback": "Right for whom?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What stays true for every reader, and what does not?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The clock works as it works. But children of six need short sentences and a picture.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-revise",
+      "type": "order",
+      "skills": ["ela.writing.fit-and-revise"],
+      "prompt": "You repair your draft. Put the steps in a good order, from the **first** to the last.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Take out what does not answer the question."
+        },
+        {
+          "id": "b",
+          "text": "Put the paragraphs in a better order."
+        },
+        {
+          "id": "c",
+          "text": "Make long sentences clearer."
+        },
+        {
+          "id": "d",
+          "text": "Check spelling and commas."
+        }
+      ],
+      "hints": [
+        {
+          "text": "From large to small.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What you take out does not need commas. So begin with the content and end with the small things.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "t-new-start",
+      "type": "choice",
+      "skills": ["ela.writing.fit-and-revise"],
+      "prompt": "Your reader says: “I understand each sentence, but I don’t know what you want to say.” What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write the main idea in one sentence, and plan the text again around it."
+        },
+        {
+          "id": "b",
+          "text": "Look for spelling mistakes, and print it on better paper in a larger size.",
+          "feedback": "Was the spelling the problem?"
+        },
+        {
+          "id": "c",
+          "text": "Explain it to the reader, and leave the text as it is.",
+          "feedback": "Can you stand beside each reader?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is it a large or a small problem?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the main idea is not clear, small repairs do not help. A new plan does.",
+      "difficulty": 1.3
+    },
+    {
+      "id": "t-tools",
+      "type": "match",
+      "skills": ["ela.writing.write-together"],
+      "prompt": "Which tool do you use? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "You want to ask if a name is spelled right.",
+          "right": "a comment"
+        },
+        {
+          "id": "p2",
+          "left": "You want to get back the text of last Monday.",
+          "right": "the version history"
+        },
+        {
+          "id": "p3",
+          "left": "You want readers to find your source with one click.",
+          "right": "a link"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Ask, go back, or lead somewhere?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each tool does one job in a shared document.",
+      "difficulty": 0.8
+    },
+    {
+      "id": "t-rules",
+      "type": "choice",
+      "skills": ["ela.writing.write-together"],
+      "prompt": "You don’t like a paragraph in the part of your partner. What is the best thing to do in the **shared document**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete it at night, so that there is no quarrel.",
+          "feedback": "What will your partner think in the morning?"
+        },
+        {
+          "id": "b",
+          "text": "Suggest another version, and say why."
+        },
+        {
+          "id": "c",
+          "text": "Write a second text of your own, and share that one.",
+          "feedback": "Then there are two texts."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How can your partner see what you mean, and still decide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A suggestion shows the change and leaves the decision to the one who wrote it.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "t-link-name",
+      "type": "choice",
+      "skills": ["ela.writing.write-together"],
+      "prompt": "Which **link** helps readers most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“click here to see more”",
+          "feedback": "Where would it lead?"
+        },
+        {
+          "id": "b",
+          "text": "“https”",
+          "feedback": "Would you know what is behind it?"
+        },
+        {
+          "id": "c",
+          "text": "“Count of boats, 1845”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one says what is behind it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Readers know before they click what they will find.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "t-publish",
+      "type": "choice",
+      "skills": ["ela.writing.write-together"],
+      "prompt": "The page on the pond is finished. Tonight the school puts it on its website for all to read. What has to happen **before**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the color of each heading, and choose a new font, so that the whole page looks new.",
+          "feedback": "Would a reader be helped, or someone protected?"
+        },
+        {
+          "id": "b",
+          "text": "Send it to nobody, since a page on the web needs no readers.",
+          "feedback": "What is a website for?"
+        },
+        {
+          "id": "c",
+          "text": "Try each link, check the sources, and take out full names and addresses of children."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Think of readers who want to check something, and of things that are nobody’s business.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To publish means that everybody can read it. So the links and sources must work, and private things must not be there.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-relationship",
+      "type": "choice",
+      "skills": ["ela.writing.write-together"],
+      "prompt": "Your page explains which animal in the pond eats which. What shows this **relationship** best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a drawing with arrows from one animal to the next"
+        },
+        {
+          "id": "b",
+          "text": "a list of all the animals in the pond, from A to Z",
+          "feedback": "Does the alphabet say who eats whom?"
+        },
+        {
+          "id": "c",
+          "text": "a photo of the pond at sunset",
+          "feedback": "Can you see who eats whom?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What shows that one thing leads to another?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Arrows show at one look who eats whom. In a text, readers would have to put it together themselves.",
+      "difficulty": 1.1
+    }
+  ]
+}

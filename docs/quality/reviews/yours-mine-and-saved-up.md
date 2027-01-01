@@ -1,10 +1,10 @@
 # Review of Yours, mine and saved up
 
 - Verdict: passed
-- Fingerprint: 8371293d178eea39
+- Fingerprint: c8f8a8d6ffb725a4
 - Reviewed: 2026-12-31
 - Reviewer: [Money skills review](https://claude.ai/code/session_012bX6k6hFErTq93MFn3LmED). Not the author
-- Owner sign-off: not a trades course. Ryan approved the [safety sentences](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1680#issuecomment-8267341168) on 2026-12-31 on a decision card in the project thread
+- Owner sign-off: not a trades course. Ryan approved the [new safety sentences](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1668#issuecomment-8268848181) on 2027-01-01, 00:17 UTC, on a decision card in the project thread. The sentences that he approved before are listed under “Later changes”
 
 ## Points
 
@@ -16,8 +16,8 @@
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The safety sentences are common advice and were approved by the owner. The course has no tools
 - [x] Assessment items cover every skill at three difficulties, and none gives away another
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner. Every lab piece was tried on every wrong place
-- [x] The whole course was finished in 3D. The labs and tests were played again after the corrections
-- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`. All of it was played again after the corrections
+- [x] The whole course was finished in 3D. The whole course was played again on the version of PR 1773
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`. All of it was played again on the version of PR 1773
 - [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
 
 ## Found and fixed
@@ -36,3 +36,7 @@
 - The course has no helper task.
 - No teacher has read the course, and no learner has tried it yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 - The read-aloud voice was not listened to.
+
+## Later changes
+
+- 2027-01-01, [#1773](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1773): corrections and new parts after the state evaluation ([#1559](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1559)). A question with two right answers and the order in two labs were corrected. Practice for the penny, the one-dollar bill and private facts is new. Every change was read, every key and number was worked out again, every new source was opened, and every lab piece was tried on every wrong place. Nothing had to be corrected. The safety sentences of the first version were approved by Ryan on 2026-12-31 ([comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1680#issuecomment-8267341168)) and are unchanged.

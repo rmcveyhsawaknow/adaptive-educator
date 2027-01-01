@@ -1,0 +1,981 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "draw-one-of-each",
+  "minutes": 20,
+  "title": "Draw one of each",
+  "summary": "Draw a step function, a polynomial, a function with a gap, and a logarithm.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.functions.graph-kinds"],
+  "difficulty": 2.3,
+  "goal": "Draw four graphs from the points that matter. Do the parts in order. Inside a part, any order is fine, but look closely at the graph last. Press Check each time you have set something.\n\n1. **A jump.** Parking (made up) costs 2 dollars for up to 2 hours, and 5 dollars for more than 2 and up to 5 hours. On the graph “Parking”, put A and B at the left and right end of the first piece, and C and D at the left and right end of the second one. Then bring the card that is true at exactly 2 hours to the chart “At 2 hours”.\n2. **A roller coaster.** $y = (x + 2)(x - 1)(x - 4)$. On the graph “Coaster”, put A, B and C at its zeros, from left to right, and D where it crosses the y-axis. Bring one card to the chart “Left end” and one to the chart “Right end”.\n3. **A gap.** $y = \\frac{x + 3}{x - 1}$. On the graph “Gap”, put A at the zero, and B where it crosses the y-axis. Set the line to the level asymptote. Show the vertical asymptote on the number line “Gap at x”.\n4. **A logarithm.** $y = \\log_2 x$. On the graph “Logarithm”, put A to D at the heights 0, 1, 2 and 3, in this order.",
+  "materials": [
+    {
+      "id": "park",
+      "name": "Graph “Parking”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 6,
+        "y-from": 0,
+        "y-to": 6,
+        "points": 4,
+        "join": 4,
+        "join-2": 4
+      }
+    },
+    {
+      "id": "at-two",
+      "name": "Chart “At 2 hours”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "two-dollars",
+      "name": "Card: you pay 2 dollars",
+      "equipment": "card"
+    },
+    {
+      "id": "five-dollars",
+      "name": "Card: you pay 5 dollars",
+      "equipment": "card"
+    },
+    {
+      "id": "coaster",
+      "name": "Graph “Coaster”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -5,
+        "x-to": 6,
+        "y-from": -10,
+        "y-to": 10,
+        "points": 4
+      }
+    },
+    {
+      "id": "left",
+      "name": "Chart “Left end”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "right",
+      "name": "Chart “Right end”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "goes-up",
+      "name": "Card: goes up",
+      "equipment": "card"
+    },
+    {
+      "id": "goes-down",
+      "name": "Card: goes down",
+      "equipment": "card"
+    },
+    {
+      "id": "goes-level",
+      "name": "Card: comes close to a level line",
+      "equipment": "card"
+    },
+    {
+      "id": "gap",
+      "name": "Graph “Gap”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -8,
+        "x-to": 8,
+        "y-from": -8,
+        "y-to": 8,
+        "points": 2,
+        "lines": 1,
+        "slope-step": 1,
+        "start-slope": 1,
+        "start-start": -2,
+        "start-x1": 4,
+        "start-y1": 4,
+        "start-x2": 5,
+        "start-y2": 4
+      }
+    },
+    {
+      "id": "gap-x",
+      "name": "Number line “Gap at x”",
+      "equipment": "number-line",
+      "values": {
+        "from": -6,
+        "to": 6,
+        "step": 1,
+        "start": -6,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "log",
+      "name": "Graph “Logarithm”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 9,
+        "y-from": -2,
+        "y-to": 5,
+        "points": 4,
+        "start-x1": 0,
+        "start-y1": -2,
+        "start-x2": 3,
+        "start-y2": -2,
+        "start-x3": 5,
+        "start-y3": -2,
+        "start-x4": 7,
+        "start-y4": -2
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "jump",
+      "title": "A jump",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "park-x1",
+          "instruction": "Set point A across.",
+          "action": "set",
+          "target": "park",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 0
+          },
+          "hint": "The first piece begins at 0 hours, at 2 dollars.",
+          "feedback": "The first piece begins at 0 hours, at 2 dollars."
+        },
+        {
+          "id": "park-y1",
+          "instruction": "Set point A up.",
+          "action": "set",
+          "target": "park",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 2
+          },
+          "hint": "The first piece begins at 0 hours, at 2 dollars.",
+          "feedback": "The first piece begins at 0 hours, at 2 dollars."
+        },
+        {
+          "id": "park-x2",
+          "instruction": "Set point B across.",
+          "action": "set",
+          "target": "park",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 2
+          },
+          "hint": "The first piece ends at 2 hours, still at 2 dollars.",
+          "feedback": "The first piece ends at 2 hours, still at 2 dollars."
+        },
+        {
+          "id": "park-y2",
+          "instruction": "Set point B up.",
+          "action": "set",
+          "target": "park",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 2
+          },
+          "hint": "The first piece ends at 2 hours, still at 2 dollars.",
+          "feedback": "The first piece ends at 2 hours, still at 2 dollars."
+        },
+        {
+          "id": "park-x3",
+          "instruction": "Set point C across.",
+          "action": "set",
+          "target": "park",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 2
+          },
+          "hint": "The second piece begins at 2 hours, at 5 dollars.",
+          "feedback": "The second piece begins at 2 hours, at 5 dollars."
+        },
+        {
+          "id": "park-y3",
+          "instruction": "Set point C up.",
+          "action": "set",
+          "target": "park",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 5
+          },
+          "hint": "The second piece begins at 2 hours, at 5 dollars.",
+          "feedback": "The second piece begins at 2 hours, at 5 dollars."
+        },
+        {
+          "id": "park-x4",
+          "instruction": "Set point D across.",
+          "action": "set",
+          "target": "park",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 5
+          },
+          "hint": "The second piece ends at 5 hours.",
+          "feedback": "The second piece ends at 5 hours."
+        },
+        {
+          "id": "park-y4",
+          "instruction": "Set point D up.",
+          "action": "set",
+          "target": "park",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 5
+          },
+          "hint": "The second piece ends at 5 hours.",
+          "feedback": "The second piece ends at 5 hours."
+        },
+        {
+          "id": "park-card",
+          "instruction": "What do exactly 2 hours cost? Bring the card to the chart “At 2 hours”.",
+          "action": "place",
+          "target": "two-dollars",
+          "to": "at-two",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "“Up to 2 hours” means that 2 is included.",
+          "feedback": "Read it again: up to 2 hours. Does this include 2 hours?"
+        },
+        {
+          "id": "park-look",
+          "instruction": "Look closely at the graph. It jumps at 2 hours.",
+          "action": "inspect",
+          "target": "park",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when all four points are at their places.",
+          "given": [
+            {
+              "target": "park",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "park",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "park",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "park",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "park",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "park",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "park",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "park",
+              "check": {
+                "type": "range",
+                "property": "y4",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            }
+          ],
+          "until": ["park"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "roller",
+      "title": "A roller coaster",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "coast-x1",
+          "instruction": "Set point A across.",
+          "action": "set",
+          "target": "coaster",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": -2
+          },
+          "hint": "The factor x + 2 is 0 at −2.",
+          "feedback": "The factor x + 2 is 0 at −2."
+        },
+        {
+          "id": "coast-y1",
+          "instruction": "Set point A up.",
+          "action": "set",
+          "target": "coaster",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 0
+          },
+          "hint": "The factor x + 2 is 0 at −2.",
+          "feedback": "The factor x + 2 is 0 at −2."
+        },
+        {
+          "id": "coast-x2",
+          "instruction": "Set point B across.",
+          "action": "set",
+          "target": "coaster",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 1
+          },
+          "hint": "The factor x − 1 is 0 at 1.",
+          "feedback": "The factor x − 1 is 0 at 1."
+        },
+        {
+          "id": "coast-y2",
+          "instruction": "Set point B up.",
+          "action": "set",
+          "target": "coaster",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 0
+          },
+          "hint": "The factor x − 1 is 0 at 1.",
+          "feedback": "The factor x − 1 is 0 at 1."
+        },
+        {
+          "id": "coast-x3",
+          "instruction": "Set point C across.",
+          "action": "set",
+          "target": "coaster",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 4
+          },
+          "hint": "The factor x − 4 is 0 at 4.",
+          "feedback": "The factor x − 4 is 0 at 4."
+        },
+        {
+          "id": "coast-y3",
+          "instruction": "Set point C up.",
+          "action": "set",
+          "target": "coaster",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 0
+          },
+          "hint": "The factor x − 4 is 0 at 4.",
+          "feedback": "The factor x − 4 is 0 at 4."
+        },
+        {
+          "id": "coast-x4",
+          "instruction": "Set point D across.",
+          "action": "set",
+          "target": "coaster",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 0
+          },
+          "hint": "For x = 0: 2 · (−1) · (−4).",
+          "feedback": "For x = 0: 2 · (−1) · (−4)."
+        },
+        {
+          "id": "coast-y4",
+          "instruction": "Set point D up.",
+          "action": "set",
+          "target": "coaster",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 8
+          },
+          "hint": "For x = 0: 2 · (−1) · (−4).",
+          "feedback": "For x = 0: 2 · (−1) · (−4)."
+        },
+        {
+          "id": "left-end",
+          "instruction": "Where does the left end go? Bring a card to the chart “Left end”.",
+          "action": "place",
+          "target": "goes-down",
+          "to": "left",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The largest power is x³.",
+          "feedback": "Odd and positive, as x³. Where is (−100)³?"
+        },
+        {
+          "id": "right-end",
+          "instruction": "Where does the right end go? Bring a card to the chart “Right end”.",
+          "action": "place",
+          "target": "goes-up",
+          "to": "right",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The largest power is x³.",
+          "feedback": "Odd and positive, as x³. Where is 100³?"
+        },
+        {
+          "id": "coast-look",
+          "instruction": "Look closely at the graph, with its three zeros and the point on the y-axis.",
+          "action": "inspect",
+          "target": "coaster",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when all four points are at their places.",
+          "given": [
+            {
+              "target": "coaster",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": -2,
+                "max": -2
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "coaster",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "coaster",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "coaster",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "coaster",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "coaster",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "coaster",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "coaster",
+              "check": {
+                "type": "range",
+                "property": "y4",
+                "min": 8,
+                "max": 8
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            }
+          ],
+          "until": ["coaster"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "gap-stage",
+      "title": "A gap",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "gap-x1",
+          "instruction": "Set point A across.",
+          "action": "set",
+          "target": "gap",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": -3
+          },
+          "hint": "The top, x + 3, is 0 there.",
+          "feedback": "The top, x + 3, is 0 there."
+        },
+        {
+          "id": "gap-y1",
+          "instruction": "Set point A up.",
+          "action": "set",
+          "target": "gap",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 0
+          },
+          "hint": "The top, x + 3, is 0 there.",
+          "feedback": "The top, x + 3, is 0 there."
+        },
+        {
+          "id": "gap-x2",
+          "instruction": "Set point B across.",
+          "action": "set",
+          "target": "gap",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 0
+          },
+          "hint": "For x = 0: 3 ÷ (−1).",
+          "feedback": "For x = 0: 3 ÷ (−1)."
+        },
+        {
+          "id": "gap-y2",
+          "instruction": "Set point B up.",
+          "action": "set",
+          "target": "gap",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": -3
+          },
+          "hint": "For x = 0: 3 ÷ (−1).",
+          "feedback": "For x = 0: 3 ÷ (−1)."
+        },
+        {
+          "id": "gap-slope",
+          "instruction": "Set the line level.",
+          "action": "set",
+          "target": "gap",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": 0
+          },
+          "hint": "A level line does not rise.",
+          "feedback": "A level line has the slope 0."
+        },
+        {
+          "id": "gap-height",
+          "instruction": "Set the height of the line, where the function goes far out.",
+          "action": "set",
+          "target": "gap",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 1
+          },
+          "hint": "x + 3 and x − 1 are nearly the same when x is large.",
+          "feedback": "Divide the numbers before x: 1 ÷ 1."
+        },
+        {
+          "id": "gap-where",
+          "instruction": "Show on the number line at which x the gap is.",
+          "action": "set",
+          "target": "gap-x",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 1
+          },
+          "hint": "When is the bottom 0?",
+          "feedback": "x − 1 has to be 0.",
+          "stays": true
+        },
+        {
+          "id": "gap-look",
+          "instruction": "Look closely at the graph, with both points and the level line.",
+          "action": "inspect",
+          "target": "gap",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when both points and the line are at their places.",
+          "given": [
+            {
+              "target": "gap",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": -3,
+                "max": -3
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "gap",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "gap",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "gap",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": -3,
+                "max": -3
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "gap",
+              "check": {
+                "type": "range",
+                "property": "slope",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "The line is not level yet, or it has moved."
+            },
+            {
+              "target": "gap",
+              "check": {
+                "type": "range",
+                "property": "start",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "The line is not at the height where the function goes far out."
+            }
+          ],
+          "until": ["gap"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "log-stage",
+      "title": "A logarithm",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "log-x1",
+          "instruction": "Set point A across.",
+          "action": "set",
+          "target": "log",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 1
+          },
+          "hint": "2 to the power of 0 is 1.",
+          "feedback": "2 to the power of 0 is 1."
+        },
+        {
+          "id": "log-y1",
+          "instruction": "Set point A up.",
+          "action": "set",
+          "target": "log",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 0
+          },
+          "hint": "2 to the power of 0 is 1.",
+          "feedback": "2 to the power of 0 is 1."
+        },
+        {
+          "id": "log-x2",
+          "instruction": "Set point B across.",
+          "action": "set",
+          "target": "log",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 2
+          },
+          "hint": "2 to the power of 1 is 2.",
+          "feedback": "2 to the power of 1 is 2."
+        },
+        {
+          "id": "log-y2",
+          "instruction": "Set point B up.",
+          "action": "set",
+          "target": "log",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 1
+          },
+          "hint": "2 to the power of 1 is 2.",
+          "feedback": "2 to the power of 1 is 2."
+        },
+        {
+          "id": "log-x3",
+          "instruction": "Set point C across.",
+          "action": "set",
+          "target": "log",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 4
+          },
+          "hint": "2 to the power of 2 is 4.",
+          "feedback": "2 to the power of 2 is 4."
+        },
+        {
+          "id": "log-y3",
+          "instruction": "Set point C up.",
+          "action": "set",
+          "target": "log",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 2
+          },
+          "hint": "2 to the power of 2 is 4.",
+          "feedback": "2 to the power of 2 is 4."
+        },
+        {
+          "id": "log-x4",
+          "instruction": "Set point D across.",
+          "action": "set",
+          "target": "log",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 8
+          },
+          "hint": "2 to the power of 3 is 8.",
+          "feedback": "2 to the power of 3 is 8."
+        },
+        {
+          "id": "log-y4",
+          "instruction": "Set point D up.",
+          "action": "set",
+          "target": "log",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 3
+          },
+          "hint": "2 to the power of 3 is 8.",
+          "feedback": "2 to the power of 3 is 8."
+        },
+        {
+          "id": "log-look",
+          "instruction": "Look closely at the graph. To the right, each step up takes twice as long.",
+          "action": "inspect",
+          "target": "log",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when all four points are at their places.",
+          "given": [
+            {
+              "target": "log",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "log",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "log",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "log",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "log",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "log",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "log",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 8,
+                "max": 8
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "log",
+              "check": {
+                "type": "range",
+                "property": "y4",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            }
+          ],
+          "until": ["log"],
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["im-pieces", "im-zeros", "im-level", "im-log"]
+}

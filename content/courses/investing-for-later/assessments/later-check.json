@@ -1,137 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "later-check",
-  "minutes": 40,
+  "minutes": 27,
   "title": "Show what you know: money for later",
-  "summary": "Twenty questions and one task about taxes, plans and old age.",
+  "summary": "Thirteen questions and one task about plans at work, Social Security and old age.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "items": [
-    {
-      "id": "u-accounts",
-      "type": "match",
-      "skills": ["social-studies.economics.retirement-income"],
-      "prompt": "Match each account with its tax rule.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "traditional IRA",
-          "right": "tax when you take it out"
-        },
-        {
-          "id": "b",
-          "left": "Roth IRA",
-          "right": "tax before you put it in"
-        },
-        {
-          "id": "c",
-          "left": "normal account",
-          "right": "tax on interest every year"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Now, later, or each year?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Both IRAs let the money grow without a yearly tax.",
-      "difficulty": 2.1,
-      "sources": ["ira", "roth"]
-    },
-    {
-      "id": "u-roth",
-      "type": "numeric",
-      "skills": ["social-studies.economics.retirement-income"],
-      "prompt": "\\$3,000 of pay grows to five times as much. The tax rate is 10% now and 20% later. How many dollars more does a Roth account leave than a traditional one?",
-      "answer": 1500,
-      "mistakes": [
-        {
-          "answer": 13500,
-          "feedback": "This is the Roth account."
-        },
-        {
-          "answer": 12000,
-          "feedback": "This is the traditional account."
-        }
-      ],
-      "hints": [
-        {
-          "text": "When is the tax taken in each account: before the money grows, or after?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Roth: 2,700 × 5 = 13,500. Traditional: 15,000 − 3,000 = 12,000. The difference is 1,500.",
-      "difficulty": 3.1,
-      "unit": "dollars",
-      "sources": ["roth"]
-    },
-    {
-      "id": "u-hsa",
-      "type": "choice",
-      "skills": ["social-studies.economics.retirement-income"],
-      "prompt": "Who can put money into a health savings account?",
-      "options": [
-        {
-          "id": "a",
-          "text": "everyone who has any health plan",
-          "feedback": "The plan must be of one kind."
-        },
-        {
-          "id": "b",
-          "text": "people with a high deductible"
-        },
-        {
-          "id": "c",
-          "text": "only people over 65",
-          "feedback": "They may use it, but this is not the rule."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "What is the account made for?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "It is a partner of a plan with a high deductible, to pay the first bills.",
-      "difficulty": 2.6,
-      "sources": ["hsa"]
-    },
-    {
-      "id": "u-school",
-      "type": "match",
-      "skills": ["social-studies.economics.retirement-income"],
-      "prompt": "Match each saving goal with the account.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "\\$300 a month for a child’s college",
-          "right": "529 plan"
-        },
-        {
-          "id": "b",
-          "left": "at most \\$2,000 a year for a child’s school",
-          "right": "Coverdell account"
-        },
-        {
-          "id": "c",
-          "left": "a bill from the dentist next month",
-          "right": "health savings account"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Which has a low limit? Which is for health?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A 529 plan takes large sums. A Coverdell account stops at \\$2,000 a year.",
-      "difficulty": 2.1,
-      "sources": ["college", "coverdell", "hsa"]
-    },
     {
       "id": "u-match",
       "type": "numeric",
@@ -217,38 +94,6 @@
       "unit": "dollars"
     },
     {
-      "id": "u-zero",
-      "type": "choice",
-      "skills": ["social-studies.economics.retirement-income"],
-      "prompt": "Lin worked for 28 years. How are the missing 7 years counted for her Social Security?",
-      "options": [
-        {
-          "id": "a",
-          "text": "They are left out, and the average is of 28 years.",
-          "feedback": "The average is still of 35."
-        },
-        {
-          "id": "b",
-          "text": "They are counted with her best pay.",
-          "feedback": "There was no pay."
-        },
-        {
-          "id": "c",
-          "text": "as years with zero pay"
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "How many years go into the average?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The average is made of 35 years. Each zero pulls it down, so a few more years of work help twice.",
-      "difficulty": 2.1,
-      "sources": ["best-years"]
-    },
-    {
       "id": "u-self",
       "type": "choice",
       "skills": ["social-studies.economics.retirement-income"],
@@ -279,129 +124,6 @@
       "explanation": "A SEP IRA is easy to open, and has a higher limit than a normal IRA.",
       "difficulty": 2.6,
       "sources": ["sep"]
-    },
-    {
-      "id": "u-defer",
-      "type": "choice",
-      "skills": ["social-studies.economics.retirement-income"],
-      "prompt": "Ana and Bo both earn 6% a year and pay 22% tax on gains. Ana pays the tax each year. Bo’s account is tax-deferred. Who has more after 30 years, and why?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Ana, because she has paid it all already.",
-          "feedback": "What she paid could not grow any more."
-        },
-        {
-          "id": "b",
-          "text": "Bo, because the unpaid tax kept growing for him."
-        },
-        {
-          "id": "c",
-          "text": "Both have the same, since the rate is the same.",
-          "feedback": "The time of the tax matters, too."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "What happens to the money that is not yet paid as tax?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Bo pays later. Until then, the whole sum earns. The longer the time, the larger the gap.",
-      "difficulty": 2.6,
-      "sources": ["ira"]
-    },
-    {
-      "id": "u-limit",
-      "type": "choice",
-      "skills": ["social-studies.economics.retirement-income"],
-      "prompt": "Which sentence about the yearly limit for IRAs is true?",
-      "options": [
-        {
-          "id": "a",
-          "text": "It counts a Roth and a traditional IRA together."
-        },
-        {
-          "id": "b",
-          "text": "It is the same number for ever.",
-          "feedback": "It rises with prices."
-        },
-        {
-          "id": "c",
-          "text": "It holds only for people over 50.",
-          "feedback": "They may even add more."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "How many limits are there for two kinds?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "One limit covers both kinds. Look up this year’s number on the site of the tax office.",
-      "difficulty": 2.1,
-      "sources": ["ira-limit"]
-    },
-    {
-      "id": "u-hsa-gain",
-      "type": "choice",
-      "skills": ["social-studies.economics.retirement-income"],
-      "prompt": "What makes a health savings account special among all accounts?",
-      "options": [
-        {
-          "id": "a",
-          "text": "The state pays half of each bill.",
-          "feedback": "Nobody pays half."
-        },
-        {
-          "id": "b",
-          "text": "It is open to all people with any health plan.",
-          "feedback": "The plan needs a high deductible."
-        },
-        {
-          "id": "c",
-          "text": "No tax going in, none while it grows, none for medical bills."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "At which three moments could tax be taken?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Three tax advantages at once, and what is not used stays yours.",
-      "difficulty": 2.6,
-      "sources": ["hsa"]
-    },
-    {
-      "id": "u-school-two",
-      "type": "match",
-      "skills": ["social-studies.economics.retirement-income"],
-      "prompt": "Match each fact with the account for education.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "grandparents can put in many thousands",
-          "right": "529 plan"
-        },
-        {
-          "id": "b",
-          "left": "at most \\$2,000 a year for each child",
-          "right": "Coverdell account"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Which one is small?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "In both, the growth is free of tax if it pays for school. Some states add a tax advantage for the 529 plan.",
-      "difficulty": 2.6,
-      "sources": ["college", "coverdell"]
     },
     {
       "id": "u-signup",
@@ -628,6 +350,70 @@
       "explanation": "A worker at a firm may be in a plan from the first day, with a match. He has to start on his own, for example with a SEP IRA.",
       "difficulty": 2.1,
       "sources": ["sep"]
+    },
+    {
+      "id": "u-average",
+      "type": "choice",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "About how much did Social Security pay to a retired worker in 2026, on average?",
+      "options": [
+        {
+          "id": "a",
+          "text": "about \\$700 a month",
+          "feedback": "It is clearly more."
+        },
+        {
+          "id": "b",
+          "text": "about \\$2,000 a month"
+        },
+        {
+          "id": "c",
+          "text": "about \\$5,000 a month",
+          "feedback": "So much is paid to hardly anybody."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Remember Lou’s sum. Was it enough for rent and all the rest?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "About \\$2,000 a month is less than many people need. So other sources matter.",
+      "difficulty": 2.1,
+      "sources": ["average"]
+    },
+    {
+      "id": "u-zero",
+      "type": "choice",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Lin worked for 28 years. How are the missing 7 years counted for her Social Security?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are left out, and the average is of 28 years.",
+          "feedback": "The average is still of 35."
+        },
+        {
+          "id": "b",
+          "text": "They are counted with her best pay.",
+          "feedback": "There was no pay."
+        },
+        {
+          "id": "c",
+          "text": "as years with zero pay"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many years go into the average?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The average is made of 35 years. Each zero pulls it down, so a few more years of work help twice.",
+      "difficulty": 2.1,
+      "sources": ["best-years"]
     },
     {
       "id": "u-task",

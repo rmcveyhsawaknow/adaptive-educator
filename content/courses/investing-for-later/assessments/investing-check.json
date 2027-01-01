@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "investing-check",
-  "minutes": 31,
+  "minutes": 36,
   "title": "Show what you know: your choices",
-  "summary": "Seventeen questions about mixes, yardsticks, habits and ways to buy.",
+  "summary": "Twenty questions about mixes, yardsticks, habits and ways to buy.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -524,6 +524,106 @@
       ],
       "explanation": "6,000 − 1,900 = 4,100 is what the car adds to your net worth. Pay is a flow, and not a thing that you own.",
       "difficulty": 1.8
+    },
+    {
+      "id": "t-broker",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Zoe has \\$100, and can add \\$30 a month. Which broker fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at least \\$1,000 to start, trades free",
+          "feedback": "She can’t start there."
+        },
+        {
+          "id": "b",
+          "text": "no minimum, trades free, parts of shares"
+        },
+        {
+          "id": "c",
+          "text": "no minimum, at least \\$100 each month, trades free",
+          "feedback": "She has only \\$30 a month."
+        },
+        {
+          "id": "d",
+          "text": "no minimum, \\$6 for each trade",
+          "feedback": "A fifth of each \\$30 would be gone."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Check the start, the month and the price of a trade.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All three numbers have to fit: the smallest sum to start, the sum each month, and the price of a trade.",
+      "difficulty": 2.3,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-open-market",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "How did technology open the stock market to people with little money?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Programs can now tell which stock will rise.",
+          "feedback": "No program knows this."
+        },
+        {
+          "id": "b",
+          "text": "It made sure that small investors never lose.",
+          "feedback": "They can lose like everybody."
+        },
+        {
+          "id": "c",
+          "text": "Orders became so cheap that brokers take a few dollars."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did an order cost in the past?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Cheap orders and parts of shares let people start with \\$5 or \\$20.",
+      "difficulty": 1.8,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-two-years",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Last year, index A went from 2,000 to 2,300. Index B went from 20,000 to 21,000. (The numbers are made up.) Which one had the better year?",
+      "options": [
+        {
+          "id": "a",
+          "text": "B, because it rose by 1,000 points",
+          "feedback": "Compare the gain with the start."
+        },
+        {
+          "id": "b",
+          "text": "A, because it rose by 15%"
+        },
+        {
+          "id": "c",
+          "text": "B, because its number is higher",
+          "feedback": "The size of the number says nothing."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How much is each gain as a part of the start?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "300 ÷ 2,000 = 15%, and 1,000 ÷ 20,000 = 5%.",
+      "difficulty": 2.3
     }
   ]
 }

@@ -1,0 +1,408 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "screen-and-plan-check",
+  "title": "Screens and plans: test",
+  "summary": "Twelve questions on writing together on a screen, and on planning short and long texts.",
+  "minutes": 17,
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "screen",
+      "title": "On a screen",
+      "domains": ["ela.writing.share-a-screen"],
+      "floor": 0.25
+    },
+    {
+      "id": "plan",
+      "title": "Short and long",
+      "domains": ["ela.writing.short-and-long"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-screen-comment",
+      "type": "choice",
+      "skills": ["ela.writing.share-a-screen"],
+      "prompt": "Which comment helps the writer most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“I like the dragon. Why is he sad in line six?”"
+        },
+        {
+          "id": "b",
+          "text": "“Hmm, I am not so sure about your story.”",
+          "feedback": "What should the writer do now?"
+        },
+        {
+          "id": "c",
+          "text": "“This is the worst part of the whole story.”",
+          "feedback": "Which part, and why? And is it kind?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one names a place?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says what is good. Then it names a place and asks a question.",
+      "difficulty": -1.0
+    },
+    {
+      "id": "t-screen-tool",
+      "type": "match",
+      "skills": ["ela.writing.share-a-screen"],
+      "prompt": "What helps? Match.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "You typed “teh,” and you see it at once.",
+          "right": "undo or type it again"
+        },
+        {
+          "id": "b",
+          "left": "Last week’s ending was better, but it is gone.",
+          "right": "older versions"
+        },
+        {
+          "id": "c",
+          "left": "You do not understand your partner’s title.",
+          "right": "a comment"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is the quickest way for each one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A small mistake is mended at once. What was there last week is in the older versions. And a comment asks.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "t-screen-part",
+      "type": "choice",
+      "skills": ["ela.writing.share-a-screen"],
+      "prompt": "You and Lea write one page together. Lea is away. Her part is too long. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I cut it, and she will see it later.",
+          "feedback": "How would you feel about this?"
+        },
+        {
+          "id": "b",
+          "text": "I move her part to another file and do not tell her.",
+          "feedback": "How will she find it?"
+        },
+        {
+          "id": "c",
+          "text": "I leave a comment and wait for her answer."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Whose part is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is her part. So she decides, and your comment helps her.",
+      "difficulty": -1.2
+    },
+    {
+      "id": "t-screen-private",
+      "type": "multi",
+      "skills": ["ela.writing.share-a-screen"],
+      "prompt": "Your class puts a story online. What must **not** be on the page? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the address of your school friend"
+        },
+        {
+          "id": "b",
+          "text": "the word “dragon”",
+          "feedback": "Does this tell a stranger about a real child?"
+        },
+        {
+          "id": "c",
+          "text": "your phone number"
+        },
+        {
+          "id": "d",
+          "text": "the grade of your class",
+          "feedback": "“Grade 4” fits many children. Ask your teacher to be sure."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What could a stranger use?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An address and a phone number tell strangers how to find or call a child.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "t-screen-source",
+      "type": "choice",
+      "skills": ["ela.writing.share-a-screen"],
+      "prompt": "You found a fact about owls online, and you use it in your report. What belongs in the report, too?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the color and the size of the web page",
+          "feedback": "Does this help a reader to find it?"
+        },
+        {
+          "id": "b",
+          "text": "nothing, since it is online",
+          "feedback": "How can a reader check it?"
+        },
+        {
+          "id": "c",
+          "text": "the name of the page where you found it"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would a reader need to check the fact?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then the reader can look it up.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "t-screen-publish",
+      "type": "choice",
+      "skills": ["ela.writing.share-a-screen"],
+      "prompt": "The class book is ready to print. Who should see it **first**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nobody, so that it is a surprise",
+          "feedback": "And if there is a mistake on page one?"
+        },
+        {
+          "id": "b",
+          "text": "only the one who wrote it",
+          "feedback": "This person has read it many times already."
+        },
+        {
+          "id": "c",
+          "text": "someone who has not written in it"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who sees the most?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "New eyes see what you no longer see.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-screen-typing",
+      "type": "choice",
+      "skills": ["ela.writing.share-a-screen"],
+      "prompt": "Ali wants to type two pages in one sitting. Now he can type only half a page. What helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He types all night, once.",
+          "feedback": "How will his fingers feel, and what will he still know next week?"
+        },
+        {
+          "id": "b",
+          "text": "He types a few minutes each day, and looks at the screen."
+        },
+        {
+          "id": "c",
+          "text": "He makes the letters bigger, so that the page is full.",
+          "feedback": "Is this more text?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How do you learn to play a song?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Fingers learn by doing it often.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "t-plan-short",
+      "type": "multi",
+      "skills": ["ela.writing.short-and-long"],
+      "prompt": "Which ones can you write in **one short sitting**? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a card for a friend who is sick"
+        },
+        {
+          "id": "b",
+          "text": "a report with facts from four books",
+          "feedback": "How long does it take to read them?"
+        },
+        {
+          "id": "c",
+          "text": "two sentences on what the ice did in the sun"
+        },
+        {
+          "id": "d",
+          "text": "a play in three parts",
+          "feedback": "How many people talk in it?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which ones need only a few sentences?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both are short, and you need no second day.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "t-plan-order",
+      "type": "order",
+      "skills": ["ela.writing.short-and-long"],
+      "prompt": "You write a story for the class book. Put the steps in order, from the first to the last.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Make a plan: who, where, what goes wrong."
+        },
+        {
+          "id": "b",
+          "text": "Write the first draft."
+        },
+        {
+          "id": "c",
+          "text": "Read it again after a night, and change what is not clear."
+        },
+        {
+          "id": "d",
+          "text": "Copy it in your best writing for the book."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you need before you can do the next thing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You plan, then write, then change. The best writing comes last, when nothing changes any more.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "t-plan-back",
+      "type": "choice",
+      "skills": ["ela.writing.short-and-long"],
+      "prompt": "A report is due on Thursday. You need one day to look things up, one to write, and one to change it. You work every day. When do you start, at the latest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "on Wednesday",
+          "feedback": "Then you have only one day."
+        },
+        {
+          "id": "b",
+          "text": "on Monday"
+        },
+        {
+          "id": "c",
+          "text": "on Tuesday",
+          "feedback": "Then you have two days. How many do you need?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Count back from Thursday.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Monday: look things up. Tuesday: write. Wednesday: change it. On Thursday, it is ready.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "t-plan-night",
+      "type": "choice",
+      "skills": ["ela.writing.short-and-long"],
+      "prompt": "Why do you leave a night between the first draft and the second look?",
+      "options": [
+        {
+          "id": "a",
+          "text": "so that the paper and the ink can dry",
+          "feedback": "And if you type it?"
+        },
+        {
+          "id": "b",
+          "text": "so that the text gets longer",
+          "feedback": "Does it grow in the night?"
+        },
+        {
+          "id": "c",
+          "text": "so that you read what really stands there"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is different in the morning?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the evening, you still have in your head what you wanted to say.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "t-plan-many",
+      "type": "choice",
+      "skills": ["ela.writing.short-and-long"],
+      "prompt": "Which week of writing is best for **learning** to write?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nothing from Monday to Saturday, and then four long hours on Sunday",
+          "feedback": "How often did you write?"
+        },
+        {
+          "id": "b",
+          "text": "every day the same sentence, in your best writing, ten times",
+          "feedback": "What do you learn from it on day three?"
+        },
+        {
+          "id": "c",
+          "text": "Monday a note, Tuesday and Wednesday a story, Friday what you saw in science"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for many days and many kinds.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has short and longer texts, other subjects, and many days.",
+      "difficulty": -0.2
+    }
+  ]
+}

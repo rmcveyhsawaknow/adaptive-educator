@@ -1,0 +1,316 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-do-they-do-it",
+  "title": "How do they do it?",
+  "summary": "Judge a speaker: point of view, what they take for granted, links, evidence, words and tone.",
+  "skills": ["ela.speaking.weigh-media-and-speakers"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-media",
+        "type": "choice",
+        "skills": ["ela.speaking.weigh-media-and-speakers"],
+        "prompt": "What can a video show that a list can’t?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the exact number of visits",
+            "feedback": "That is the strength of the list."
+          },
+          {
+            "id": "b",
+            "text": "how it looks and sounds"
+          },
+          {
+            "id": "c",
+            "text": "that it is true",
+            "feedback": "Somebody chose each second."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Each medium has its own strength.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It brings a place close. For the number, take the list.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Everybody claps",
+      "body": "Mr. Grant stands up. He waits. Then he says quietly: “My grandfather built that rink. With these hands.” He holds up his own. “And now they want to sell it. Today the rink. Tomorrow the school. And then? Us.” The hall is on its feet. What has he shown?"
+    },
+    {
+      "id": "speaker-check",
+      "type": "image",
+      "title": "What to listen for",
+      "image": {
+        "src": "media/speaker-check.svg",
+        "alt": "A list. Point of view: who speaks, and what do they want? Basis. Reasons and links. Evidence: can I look it up? Words, weight and tone."
+      },
+      "body": "**Point of view:** he loves the rink, and he has a reason to. **Basis:** he takes for granted that somebody wants to *sell*. The plan says: a park. **Links:** from the rink to the school to “us”. Does one follow from the other? **Evidence:** none that one can look up. **Words and tone:** “they” and “us”, a pause, a quiet voice, and the hands. To find the **basis**, put “That only holds if …” behind the speech, and end the sentence."
+    },
+    {
+      "id": "traps",
+      "type": "text",
+      "title": "Links that do not hold",
+      "body": "You will hear these often:\n\n- **Slide** (*slippery slope*): “If we do this, then soon …, and in the end …” Each step would need its own proof.\n- **Only two ways** (*false dilemma*): “Either the rink, or nothing for the young.” Is there no third?\n- **At the person** (*ad hominem*): “He does not even skate.” Is his number wrong because of it?\n- **After, so because** (*post hoc*): “Since the rink closed on Mondays, more windows are broken.” Perhaps. What else has changed?",
+      "sources": ["unc-fallacies"]
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "Fair to the speaker",
+      "body": "Feelings in a speech are not a trick. The rink *is* a part of his life, and a town may count that. So say both: what was **strong**, and what was **not shown**. “He made us feel what the rink means to people. He did not show that anybody wants to sell the school.” If you find only bad things in a speaker whom you don’t like, listen once more. And do the same with one whom you like."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A speech under the magnifier",
+      "problem": "Ms. Reed says: “Nine thousand visits, and a bill of 1.2 million dollars. I have read both papers. You can, too: they lie at the door. I skate there myself. But I can’t tell you with a straight face that we can pay for it *alone*.” Judge her.",
+      "work": [
+        "Point of view: she skates, and still speaks of the cost. That makes her easy to believe.",
+        "Evidence: two numbers, and where to find them.",
+        "Link: large bill → can’t pay *alone*. She leaves open that others may help.",
+        "Words: “with a straight face” is everyday talk, and sounds honest. The weight is on *alone*."
+      ],
+      "answer": "Strong: her numbers can be checked, and she speaks against her own wish. Not shown: how much the town could pay. This is the next question."
+    },
+    {
+      "id": "try-trap",
+      "type": "check",
+      "title": "Which trap is it?",
+      "item": {
+        "id": "trap-match",
+        "type": "match",
+        "skills": ["ela.speaking.weigh-media-and-speakers"],
+        "prompt": "Match each sentence with the link that does not hold.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Either we build it, or the town dies.",
+            "right": "only two"
+          },
+          {
+            "id": "b",
+            "left": "Today a fee, and tomorrow we pay for air.",
+            "right": "slide"
+          },
+          {
+            "id": "c",
+            "left": "Don’t listen to her, she is new here.",
+            "right": "at a person"
+          },
+          {
+            "id": "d",
+            "left": "A black cat ran by, and then I lost.",
+            "right": "after, so"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is skipped in each?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*After, so* stands for “after, so because.” In each case, a step is missing that would have to be shown.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-basis",
+      "type": "check",
+      "title": "What lies underneath?",
+      "item": {
+        "id": "tld-basis",
+        "type": "choice",
+        "skills": ["ela.speaking.weigh-media-and-speakers"],
+        "prompt": "“All the schools around us have bought tablets for each student. We must not stay behind. So let us order them today!” What does the speaker **take for granted**, without saying it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "that other schools have bought tablets",
+            "feedback": "This is said aloud."
+          },
+          {
+            "id": "b",
+            "text": "that the tablets have to be ordered today, and not next week or next year",
+            "feedback": "This is said aloud, too."
+          },
+          {
+            "id": "c",
+            "text": "that what the others do is good for learning"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which sentence would have to be true, so that *so* holds?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From “the others have it” to “we need it”, a step is missing. Whoever says it aloud can ask: did their students learn more?",
+        "difficulty": 2.8
+      }
+    },
+    {
+      "id": "try-judge",
+      "type": "check",
+      "title": "Judge the speech",
+      "item": {
+        "id": "judge-fair",
+        "type": "choice",
+        "skills": ["ela.speaking.weigh-media-and-speakers"],
+        "prompt": "“I have driven the bus here for 20 years. In the last two winters, I have seen the boys from the rink walk home in the dark along Route 9. Move the last bus to nine o’clock. It costs one driver, one hour.” What is a **fair** judgment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He is only a driver, so he can’t know much about planning.",
+            "feedback": "At the person. What did he see?"
+          },
+          {
+            "id": "b",
+            "text": "Strong in every way, as he spoke with much feeling, knows the boys, and has driven the bus here for so many years.",
+            "feedback": "Is everything shown?"
+          },
+          {
+            "id": "c",
+            "text": "Strong: he saw it himself, and his plan is exact. Open: how many boys there are, and if they would take the bus."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What was shown, and what not?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He speaks of what he knows, and asks for something exact. Two things remain to be counted.",
+        "difficulty": 2.8
+      },
+      "others": [
+        {
+          "id": "judge-easy",
+          "type": "choice",
+          "skills": ["ela.speaking.weigh-media-and-speakers"],
+          "prompt": "A man sells roofs. He says: “Your roof has to be replaced!” What do you look at first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "what he would gain by it, and what he can show us"
+            },
+            {
+              "id": "b",
+              "text": "if he has a nice voice",
+              "feedback": "This has nothing to do with the roof."
+            },
+            {
+              "id": "c",
+              "text": "if his roofs are blue",
+              "feedback": "And the question if you need one?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does he want?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "His view does not make him wrong. But you will want to see the proof, and ask a second person.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "judge-hard",
+          "type": "choice",
+          "skills": ["ela.speaking.weigh-media-and-speakers"],
+          "prompt": "A speaker says softly, in half a sentence: “… and of course the cost is not quite clear yet,” and then loudly: “But look at these happy faces!” What do you notice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "He has nothing against questions on the cost, and he has told us all that he knows about it.",
+              "feedback": "Then why so softly?"
+            },
+            {
+              "id": "b",
+              "text": "He gives little weight to the point that may hurt his case. So I ask about it."
+            },
+            {
+              "id": "c",
+              "text": "He should speak in the same voice all the time.",
+              "feedback": "A change of voice is fine. What does he hide with it?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where is he loud, and where quiet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Weight and tone tell you what a speaker wants you to hear. Ask about the quiet part.",
+          "difficulty": 3.0
+        }
+      ]
+    },
+    {
+      "id": "try-words",
+      "type": "check",
+      "title": "The choice of words",
+      "item": {
+        "id": "words-effect",
+        "type": "choice",
+        "skills": ["ela.speaking.weigh-media-and-speakers"],
+        "prompt": "One speaker says “the town’s *debt*”, and another “an *investment* in our children.” Both mean the same million. What do these words do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. Only the number counts.",
+            "feedback": "Would you vote for both as gladly?"
+          },
+          {
+            "id": "b",
+            "text": "One of them is a lie, since the same million can’t be a debt and an investment at once.",
+            "feedback": "The town would borrow money to build something. Both are true."
+          },
+          {
+            "id": "c",
+            "text": "Each one shows a side: what it costs, or what we get for it. I want to hear both."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who would choose which word?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The fact is the same. The word turns our heads to one side of it, so turn it back.",
+        "difficulty": 2.7
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Listen to two minutes of a speech, an ad or a talk. Note what the speaker wants, one piece of evidence, one link that does not hold or that you would like to test, and one word that turns your head.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What was strong, even if you don’t agree?"],
+      "answer": "One example, an ad for a drink: “They want me to buy it. Evidence: none. Link: young people laugh and drink it, so it makes you happy. Word: *pure*. Strong: I could still sing the song an hour later.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Enough of listening. It is your turn to speak, and you may bring a picture."
+    }
+  ]
+}

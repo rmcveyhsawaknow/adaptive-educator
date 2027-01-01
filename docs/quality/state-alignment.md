@@ -71,6 +71,7 @@ The reviewer of curriculum reads each named standard at its source, splits it in
 - **Practiced**: the learner does it and gets feedback, in a lesson or a lab. An open question without feedback does not count.
 - **Tested**: an assessment item asks for it. Where a standard says "explain" or "justify", an item counts when the learner has to choose or find the reason, not only the result.
 - Parts of a standard with their own code, such as 4.NF.B.3.a to d, get their own line. Examples in a standard ("e.g.") are not required.
+- A heading above such parts, such as `L.4.1` above `L.4.1.a` to `g`, is `full` in a course where every part is `full` and where the learner does what the heading itself adds, such as using the part in sentences of their own. It falls when one part falls. When the parts are spread over several courses, the heading is `part` in each of them.
 
 | Coverage | Rule                                                                                                |
 | -------- | --------------------------------------------------------------------------------------------------- |
@@ -83,6 +84,19 @@ The reviewer of curriculum reads each named standard at its source, splits it in
 A standard is judged for this course alone. Several courses can cover it together, and the report adds that up.
 
 Do not copy the text of a standard into a result. [The standards map](../content/standards.md) says what may be quoted.
+
+### The range of reading
+
+`RL.*.10` and `RI.*.10` ask that a learner reads and understands whole texts of the grade alone. The app can test that, so they use no helper. From grade 3 on, a course covers one in full when all of this is true:
+
+- **Every kind is there.** For `RL` stories, plays and poems. For `RI` texts on history, science and technical matters, such as how to do something.
+- **The texts are whole and hard enough.** Each is complete, or a long one in parts that the learner reads to the end. Most lie in the upper half of the range for the grade: a Flesch-Kincaid grade of 2.0 to 5.3 for grades 2 and 3, 4.5 to 7.7 for grades 4 and 5, 6.5 to 10.3 for grades 6 to 8, 8.3 to 12.1 for grades 9 and 10 and 10.3 to 14.2 for grades 11 and 12 ([the ranges in a guide of Maine](https://www.maine.gov/doe/sites/maine.gov.doe/files/inline-files/rubric-info-text.doc)). The number does not fit poems and plays, so say there what makes the text hard. The author writes the number of each text in the pull request, and the reviewer measures it again.
+- **The learner reads more than once.** At least two texts of each kind before the test.
+- **The learner reads alone.** Hints may be open while learning. In the last practice and in the test nothing explains the text beforehand. A learner who needs the voice may always use it, but the course does not lead to it.
+- **The questions are about the whole text,** such as how a person changed, what holds the parts together or what the writer wants to show. Somebody who read only one paragraph cannot answer them.
+- **The test has new texts,** at least one of each kind.
+
+Each grade is rated by itself, with texts of its own. In grade 4 help along the way is allowed for the hardest texts, because the standard allows it. Reading a whole book with a helper is a good end, but it cannot replace any of this.
 
 ### Standards that need another person
 
@@ -360,7 +374,7 @@ State standards shows a notice for each state with facts older than a year. It g
 | Kindergarten to grade 2 | [What was found](state-alignment/k-2.md)    | 26, December 2026 |
 | Grades 3 to 5           | [What was found](state-alignment/3-5.md)    | 44, December 2026 |
 | Grades 6 to 8           | [What was found](state-alignment/6-8.md)    | 52, December 2026 |
-| Grades 9 to 12          | [What was found](state-alignment/9-12.md)   | 56, January 2027  |
+| Grades 9 to 12          | [What was found](state-alignment/9-12.md)   | 66, January 2027  |
 | Trades                  | [What was found](state-alignment/trades.md) | 31, December 2026 |
 
 ## What the trial changed

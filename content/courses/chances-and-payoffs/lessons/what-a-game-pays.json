@@ -1,0 +1,228 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-a-game-pays",
+  "title": "What a game pays",
+  "summary": "Find the expected payoff of a game of chance, for the player and for the one who runs it.",
+  "skills": ["math.data.expected-value"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-scale",
+        "type": "numeric",
+        "skills": ["math.data.expected-value"],
+        "prompt": "The expected value for one day is 2.4 broken cups. How many broken cups should a café count on for 30 days?",
+        "answer": 72,
+        "mistakes": [
+          {
+            "answer": 12.5,
+            "feedback": "You divided. Each day adds 2.4."
+          }
+        ],
+        "hints": [
+          {
+            "text": "30 × 2.4",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 × 2.4 = 72.",
+        "difficulty": 1.85
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Is it worth the ticket?",
+      "body": "“Every tenth ticket wins!” A ticket of a (made-up) lottery costs 3 dollars. 1 ticket in 100 wins 50 dollars, and 10 in 100 win 5 dollars. People who won tell everybody. Those who lost stay quiet. What does a ticket really bring?"
+    },
+    {
+      "id": "lottery",
+      "type": "example",
+      "title": "Work out a ticket",
+      "problem": "X is what you have **after** the game compared with before. Find E(X).",
+      "work": [
+        "First the prizes alone: 50 × 0.01 + 5 × 0.10 = 0.50 + 0.50 = 1.00 dollar.",
+        "You paid 3 dollars, whatever happens. So take 3 away: 1.00 − 3.00 = −2.00.",
+        "Or put the price into each value: 47 with the chance 0.01, 2 with 0.10, and −3 with 0.89. 0.47 + 0.20 − 2.67 = −2.00. It is the same."
+      ],
+      "answer": "The **expected payoff** is −2 dollars. In the long run, each ticket costs you 2 of your 3 dollars.",
+      "sources": ["mit-ev"]
+    },
+    {
+      "id": "both-sides",
+      "type": "text",
+      "title": "Two sides of one game",
+      "body": "What the players lose, the lottery wins: about 2 dollars for each ticket. With 10,000 tickets, that is about 20,000 dollars, and with so many tickets it is nearly certain. One player can be lucky. The one who runs the game does not need luck.\n\nA game is **fair in money** when the expected payoff is 0. Lotteries and casinos are never fair in this sense, or they could not pay their bills. So a game of chance is a price for some fun, and no way to earn money."
+    },
+    {
+      "id": "try-wheel",
+      "type": "check",
+      "title": "A wheel at a school fair",
+      "item": {
+        "id": "wheel",
+        "type": "numeric",
+        "skills": ["math.data.expected-value"],
+        "prompt": "A wheel has 8 equal parts. One part pays 12 dollars, three parts pay 4 dollars each, and four parts pay nothing. One turn costs 4 dollars. How many dollars is the expected payoff for the player, with the price taken off?",
+        "answer": -1,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "That is the mean prize. Now take off the price."
+          },
+          {
+            "answer": 1,
+            "feedback": "The player pays 4 and gets 3 back on average. Which sign?"
+          },
+          {
+            "answer": 1.33,
+            "feedback": "You took the plain mean of 12, 4 and 0, and took off the price."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The mean prize is (12 + 3 × 4) ÷ 8.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mean prize is 24 ÷ 8 = 3. Less the price of 4, that is −1.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "wheel-easy",
+          "type": "numeric",
+          "skills": ["math.data.expected-value"],
+          "prompt": "You win 10 dollars with the chance 0.2, and otherwise nothing. One game costs 1 dollar. How many dollars is the expected payoff, with the price taken off?",
+          "answer": 1,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "That is the mean prize. Take off the price."
+            },
+            {
+              "answer": 9,
+              "feedback": "That is what you have when you win."
+            }
+          ],
+          "hints": [
+            {
+              "text": "10 × 0.2 − 1",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 − 1 = 1. This game would be a gift, so you will hardly find it.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "wheel-hard",
+          "type": "numeric",
+          "skills": ["math.data.expected-value"],
+          "prompt": "A wheel has 10 equal parts. One pays 15 dollars, two pay 5 dollars, and the others pay nothing. Which price, in dollars, makes the game fair in money?",
+          "answer": 2.5,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "You added the prizes: 15 + 5."
+            },
+            {
+              "answer": 6.67,
+              "feedback": "You took the plain mean of 15, 5 and 0."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Fair means: the price is equal to the mean prize.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "(15 + 2 × 5) ÷ 10 = 2.5.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-owner",
+      "type": "check",
+      "title": "The other side",
+      "item": {
+        "id": "owner",
+        "type": "numeric",
+        "skills": ["math.data.expected-value"],
+        "prompt": "Players of the wheel lose 1 dollar for each turn on average. 250 turns are sold at the fair. How many dollars does the school expect to keep?",
+        "answer": 250,
+        "mistakes": [
+          {
+            "answer": 1000,
+            "feedback": "That is what comes in: 250 × 4. The prizes go out again."
+          },
+          {
+            "answer": 750,
+            "feedback": "That is about what goes out as prizes."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What one side loses, the other one wins.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "250 × 1 = 250. About 1,000 dollars come in, and about 750 go out as prizes.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-believe",
+      "type": "check",
+      "title": "What can you say?",
+      "item": {
+        "id": "lucky-player",
+        "type": "choice",
+        "skills": ["math.data.expected-value"],
+        "prompt": "Lina played the wheel once and won 12 dollars. She says: “So the expected payoff must be wrong.” Which answer is best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She is right, as the expected payoff was −1.",
+            "feedback": "One game can end far from the mean. That does not change the mean."
+          },
+          {
+            "id": "b",
+            "text": "One game can go well. Over many games, she would lose about 1 dollar for each one."
+          },
+          {
+            "id": "c",
+            "text": "She will lose the next 8 games to make up for it.",
+            "feedback": "The wheel has no memory. Each turn has the same chances."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does an expected value speak about one game?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The expected value is about the mean of many games. A single game can end anywhere.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A lottery raises its top prize from 1 million to 2 million, and everything else stays the same.\n\nHow does the expected payoff change? Is it now a good deal?",
+      "work": ["What does the chance of 1 in 10 million do to one million more?"],
+      "answer": "With a chance of 1 in 10 million, one million more adds 10 cents to each ticket. It sounds much better than it is. Work it out before you trust your feeling."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Cover it or risk it?”. Chance also has a price when you don’t play at all."
+    }
+  ]
+}

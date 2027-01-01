@@ -1,8 +1,8 @@
 # Review of United States history: industry to today
 
 - Verdict: passed
-- Fingerprint: 78c78a8fd7fd0ad8
-- Reviewed: 2026-12-31
+- Fingerprint: c5c8df9b647e3d13
+- Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -39,3 +39,4 @@ The first verdict is in this [comment](https://github.com/rmcveyhsawaknow/adapti
 - 2026-12-30, the corrections of [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). The law of 1882 is now described as the National Park Service does it, and the charts of the lab fit all four witnesses. The changed lessons, the lab and the test were played again in 3D and in flat view.
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.
 - 2026-12-31, [#1551](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1551), rechecked by the Quality team, not the author. New: lessons on the strong and weak points of both sides and on what sources can carry, and a test. The facts agree with what the reviewed lessons already teach from their sources. The lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.
+- 2027-01-01, [#1551](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1551), rechecked by the Quality team, not the author. Corrected after the evaluation: the fact that weakens the claim on the strike now does so without doubt. The changed lessons were played with the keyboard in flat view on a desktop. Every change was read, and every changed number, answer and reply to a wrong answer was worked out again.

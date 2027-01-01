@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "safe-check",
-  "minutes": 18,
+  "minutes": 23,
   "title": "Show what you know: safely",
-  "summary": "Ten questions about rules, advisers, fraud and gambling.",
+  "summary": "Thirteen questions about rules, advisers, fraud and gambling.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -285,11 +285,16 @@
           "id": "c",
           "left": "How long, and with whom, have they worked?",
           "right": "your case may need someone who has seen many like it"
+        },
+        {
+          "id": "d",
+          "left": "Did they earn the title by study and an exam?",
+          "right": "some titles can be bought in a weekend"
         }
       ],
       "hints": [
         {
-          "text": "Law, record or experience?",
+          "text": "Is it about the law, the record, practice or knowledge?",
           "cost": 0.25
         }
       ],
@@ -331,6 +336,106 @@
       "explanation": "Quick steps can save a part of the money, and the report protects others. She has no reason to be ashamed.",
       "difficulty": 2.3,
       "sources": ["scams"]
+    },
+    {
+      "id": "u-sec",
+      "type": "multi",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "What does the Securities and Exchange Commission do? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes firms tell the truth about their money and risks."
+        },
+        {
+          "id": "b",
+          "text": "It goes after people who trade on secret news."
+        },
+        {
+          "id": "c",
+          "text": "It pays you back when a stock falls.",
+          "feedback": "Nobody does this."
+        },
+        {
+          "id": "d",
+          "text": "It tells you which fund to buy.",
+          "feedback": "You decide this yourself."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Is it a referee or a player?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It sets and guards the rules. The choice and the risk stay with you.",
+      "difficulty": 1.8,
+      "sources": ["act-1934"]
+    },
+    {
+      "id": "u-harm",
+      "type": "choice",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "Why is insider trading harmful, even if nobody notices it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Somebody on the other side pays a price that the insider knows to be wrong."
+        },
+        {
+          "id": "b",
+          "text": "The firm has to print new shares for each insider.",
+          "feedback": "No new shares are made."
+        },
+        {
+          "id": "c",
+          "text": "It makes prices rise for everybody, so that food costs more.",
+          "feedback": "It is about stocks, not about food."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who buys what the insider sells?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The buyer loses what the insider saves. If this were common, people would stop trusting the market, and firms would find less money.",
+      "difficulty": 2.3,
+      "sources": ["insider"]
+    },
+    {
+      "id": "u-where",
+      "type": "match",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "You want to check an adviser. Match each question with the best place to look.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Is this person registered, and are there complaints?",
+          "right": "BrokerCheck, or your state’s securities office"
+        },
+        {
+          "id": "b",
+          "left": "Did the person learn this work?",
+          "right": "the office that gives the certificate"
+        },
+        {
+          "id": "c",
+          "left": "What will it cost me?",
+          "right": "the adviser, in writing"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who keeps a record of each thing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A certificate such as “certified financial planner” stands for study and an exam. Ask the office behind it if it is still valid.",
+      "difficulty": 2.3,
+      "sources": ["know", "feel-good"]
     }
   ]
 }

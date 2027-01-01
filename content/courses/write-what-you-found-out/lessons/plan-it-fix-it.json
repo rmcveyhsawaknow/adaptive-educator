@@ -1,0 +1,272 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "plan-it-fix-it",
+  "title": "Plan it, fix it",
+  "summary": "Fit your text to its task and its readers, and repair the big things before the small ones.",
+  "skills": ["ela.writing.fit-and-revise"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-follow",
+        "type": "choice",
+        "skills": ["ela.writing.write-from-reading"],
+        "prompt": "“Sales of ice fell after the new mayor came. So the mayor is to blame.” What is the problem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "There is no claim in these two sentences.",
+            "feedback": "What does the second sentence say?"
+          },
+          {
+            "id": "b",
+            "text": "*After* does not mean *because of*."
+          },
+          {
+            "id": "c",
+            "text": "Ice is not important enough.",
+            "feedback": "Is that about the argument?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What else could make people buy less ice?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Perhaps it got colder. That one thing came after the other does not prove a cause.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One page for whom?",
+      "body": "The museum has three places for texts on 1816: a **sign** at the door, a **page** in the booklet, and a **letter** to the town council that asks for money for the exhibit. Marco wants to use the same text three times. “Saves work,” he says."
+    },
+    {
+      "id": "fit",
+      "type": "image",
+      "title": "Task, purpose, readers",
+      "image": {
+        "src": "media/fit-table.svg",
+        "alt": "A table. Sign: walks by, 30 words. Booklet page: wants to know, 300 words. Letter: decides, one clear request."
+      },
+      "body": "Ask before you write:\n\n- **Task:** What kind of text is it, and how long?\n\n- **Purpose:** Should readers understand, believe or do something?\n\n- **Readers:** What do they know already? How much time do they have?\n\nThe facts stay. The length, the order and the words change."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Plan, draft, look again",
+      "body": "1. **Plan:** question, claim or topic, groups, order. Ten minutes that save an hour.\n\n2. **Draft:** Write it down to the end. Leave gaps where you are not sure.\n\n3. **Wait** a night, if you can.\n\n4. **Revise**, from large to small.\n\n5. Sometimes the best thing is to **start again** in another way. That is not a failure. Now you know what you want to say."
+    },
+    {
+      "id": "large-small",
+      "type": "text",
+      "title": "First large, then small",
+      "body": "If you repair the commas first, and then throw the paragraph out, the commas were for nothing. So ask in this order:\n\n1. **Content:** Does it answer the question? What is missing, what is too much?\n\n2. **Order:** Does one thing lead to the next?\n\n3. **Sentences:** Are they clear? Exact words?\n\n4. **Small things:** spelling, commas, the list of sources.\n\nAnd ask someone to read it. Do not ask “Is it good?” Ask: “**Where did you get lost?**”"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Naomi’s friend reads her draft and says: “In the middle I did not know why you write about the Philippines.” What should she do?",
+      "work": [
+        "Is it a large or a small thing? Large: a link between two ideas is missing.",
+        "What does the reader not know? That Pinatubo was measured, and Tambora was not.",
+        "Where does it belong? At the start of the paragraph."
+      ],
+      "answer": "She adds: “In 1815, nobody could measure what Tambora sent up. But in 1991, scientists could do so at another volcano, Pinatubo in the Philippines.” Now the reader knows why.",
+      "sources": ["usgs-gases"]
+    },
+    {
+      "id": "try-fit",
+      "type": "check",
+      "title": "Which text goes where?",
+      "item": {
+        "id": "fit-match",
+        "type": "match",
+        "skills": ["ela.writing.fit-and-revise"],
+        "prompt": "Where does each sentence belong? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“Snow in June? Step inside!”",
+            "right": "the sign at the door"
+          },
+          {
+            "id": "p2",
+            "left": "“In April 1815, the volcano Tambora began to erupt in Indonesia.”",
+            "right": "the page in the booklet"
+          },
+          {
+            "id": "p3",
+            "left": "“We ask for 400 dollars, so that the exhibit can open in May.”",
+            "right": "the letter to the council"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who reads it: someone who walks by, someone who wants to know, or someone who decides?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Short and curious, calm and exact, or one clear request: the purpose decides.",
+        "difficulty": 0.9,
+        "sources": ["ucar-tambora"]
+      }
+    },
+    {
+      "id": "try-first",
+      "type": "check",
+      "title": "What first?",
+      "item": {
+        "id": "fix-first",
+        "type": "choice",
+        "skills": ["ela.writing.fit-and-revise"],
+        "prompt": "Your draft has four problems: two typing mistakes, a paragraph that does not belong to the topic, one long sentence, and a missing comma. What do you do **first**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "correct the typing mistakes and the comma",
+            "feedback": "And if they stand in the paragraph that goes out?"
+          },
+          {
+            "id": "b",
+            "text": "split the long sentence into two shorter ones",
+            "feedback": "That can wait until the paragraphs are right."
+          },
+          {
+            "id": "c",
+            "text": "take out the paragraph that does not belong"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which problem is the largest?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Start with the content. What is gone does not need to be corrected.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "fix-easy",
+          "type": "choice",
+          "skills": ["ela.writing.fit-and-revise"],
+          "prompt": "When do you check the spelling?",
+          "options": [
+            {
+              "id": "a",
+              "text": "before you plan",
+              "feedback": "What would you check?"
+            },
+            {
+              "id": "b",
+              "text": "at the end"
+            },
+            {
+              "id": "c",
+              "text": "never",
+              "feedback": "Readers will stumble over it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What could still change before?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When content, order and sentences are right, the small things come last.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "fix-hard",
+          "type": "choice",
+          "skills": ["ela.writing.fit-and-revise"],
+          "prompt": "You have written two pages. Then you notice that your sources speak **against** your claim. What is the best next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Change the claim, and write a new plan that fits the evidence."
+            },
+            {
+              "id": "b",
+              "text": "Leave out the sources that speak against it, and hand in the two pages.",
+              "feedback": "Would that be honest?"
+            },
+            {
+              "id": "c",
+              "text": "Make the two pages longer, so that it is less easy to see.",
+              "feedback": "Would that make the claim true?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What has to fit what?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The claim follows the evidence, and not the other way around. A new start is now the shortest way.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "Ask the right question",
+      "item": {
+        "id": "ask-reader",
+        "type": "choice",
+        "skills": ["ela.writing.fit-and-revise"],
+        "prompt": "Which question to a reader helps you **most** to make your text better?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Do you like it?”",
+            "feedback": "What can you change if the answer is yes?"
+          },
+          {
+            "id": "b",
+            "text": "“Can you tell me in one sentence what it says, and where you got stuck?”"
+          },
+          {
+            "id": "c",
+            "text": "“Did you see how many pages I have written, and how long it took me to do it?”",
+            "feedback": "What would you learn from the answer?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which answer would show you a place to repair?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the sentence is not what you meant, or the reader got stuck, you know where to work.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "What do you usually repair first in your texts? Try the other order next time."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The four have one text, one evening and four computers. Within ten minutes, Marco has deleted Naomi’s page."
+    }
+  ]
+}

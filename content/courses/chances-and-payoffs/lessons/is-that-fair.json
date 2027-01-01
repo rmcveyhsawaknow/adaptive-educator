@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "is-that-fair",
+  "title": "Is that fair?",
+  "summary": "Use chance for a fair choice, and find out what makes a rule unfair.",
+  "skills": ["math.data.fair-decisions"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cost",
+        "type": "numeric",
+        "skills": ["math.data.expected-value"],
+        "prompt": "A cover costs 50 dollars. Without it, you lose 400 dollars with the chance 0.1. How many dollars does the cover cost **more** than the expected loss?",
+        "answer": 10,
+        "mistakes": [
+          {
+            "answer": 40,
+            "feedback": "That is the expected loss."
+          },
+          {
+            "answer": 350,
+            "feedback": "The loss comes only with the chance 0.1."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The expected loss is 400 × 0.1.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "50 − 40 = 10.",
+        "difficulty": 1.85
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One ticket, five people",
+      "body": "Five friends, one ticket. “I’m thinking of a number from 1 to 10. Who comes closest?” Is this fair? The one who asks has a favorite. The first to answer has free choice, and the last one has to take what is left. It feels like chance, but it is not."
+    },
+    {
+      "id": "equal",
+      "type": "text",
+      "title": "What fair means",
+      "body": "A choice by chance is **fair** when each person has the same chance, and nobody can change it. So check two things:\n\n- Is the chance the same for all? Count outcomes, not rules.\n- Is it really chance? People are bad at “just picking one”. Use dice, coins, well-mixed slips, or random numbers."
+    },
+    {
+      "id": "three-two-coins",
+      "type": "example",
+      "title": "Three people and two coins",
+      "problem": "Ana, Ben and Cem flip two coins. Ana wins with two heads, Ben with two tails, and Cem with one of each. Is it fair? If not, mend it.",
+      "work": [
+        "Outcomes: HH, HT, TH, TT. All have the chance $\\frac{1}{4}$.",
+        "Ana $\\frac{1}{4}$, Ben $\\frac{1}{4}$, Cem $\\frac{1}{2}$. It is not fair.",
+        "Mend it: Ana wins with HH, Ben with TT, Cem with HT. With TH, they flip again.",
+        "Now each has $\\frac{1}{4}$ in each round, and the rounds go on until somebody wins. So each has $\\frac{1}{3}$."
+      ],
+      "answer": "“Flip again” is a good trick: take away outcomes until the rest can be shared equally."
+    },
+    {
+      "id": "numbers",
+      "type": "text",
+      "title": "With random numbers",
+      "body": "For larger groups, give each person a number, and let a computer draw one at random. 28 people get 01 to 28. Use numbers with two digits from 00 to 99, and skip 00 and everything above 28. Do not “wrap around” so that 29 means 1 again: then some people would get more numbers than others."
+    },
+    {
+      "id": "try-die",
+      "type": "check",
+      "title": "One die, four people",
+      "item": {
+        "id": "die-four",
+        "type": "choice",
+        "skills": ["math.data.fair-decisions"],
+        "prompt": "Four people share one die. Which rule is fair?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1, 2, 3 and 4 each have a person. 5 goes to the oldest, and 6 to the youngest.",
+            "feedback": "Then the oldest and the youngest have two numbers."
+          },
+          {
+            "id": "b",
+            "text": "1, 2, 3 and 4 each have a person. With 5 or 6, throw again."
+          },
+          {
+            "id": "c",
+            "text": "Two people share the even numbers, and two share the odd ones.",
+            "feedback": "A throw then leaves two people, and still no winner."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Each of them needs the same number of outcomes.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each person has one number, and 5 and 6 do not count.",
+        "difficulty": 2.5
+      },
+      "others": [
+        {
+          "id": "fair-chance-easy",
+          "type": "numeric",
+          "skills": ["math.data.fair-decisions"],
+          "prompt": "A teacher draws one of 25 well-mixed slips, one for each student. What is the chance for each student? Type a decimal.",
+          "answer": 0.04,
+          "mistakes": [
+            {
+              "answer": 0.25,
+              "feedback": "That would be 1 of 4."
+            },
+            {
+              "answer": 25,
+              "feedback": "Turn it around: 1 of 25."
+            }
+          ],
+          "hints": [
+            {
+              "text": "1 ÷ 25",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 ÷ 25 = 0.04.",
+          "difficulty": 2.1
+        },
+        {
+          "id": "fair-hard",
+          "type": "choice",
+          "skills": ["math.data.fair-decisions"],
+          "prompt": "Two people want to choose fairly, but the coin is bent and shows heads with the chance 0.6. Which rule is fair?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Flip once. Heads wins for the one who needs it more.",
+              "feedback": "Heads still comes with the chance 0.6."
+            },
+            {
+              "id": "b",
+              "text": "Flip twice. HT wins for one, TH for the other. With HH or TT, begin again."
+            },
+            {
+              "id": "c",
+              "text": "Flip twice. Two equal sides win for one, two different ones for the other.",
+              "feedback": "Equal: 0.36 + 0.16 = 0.52. Different: 0.48."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare the chances of HT and TH.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both have the chance 0.6 × 0.4 = 0.24. So neither has more.",
+          "difficulty": 3.1
+        }
+      ]
+    },
+    {
+      "id": "try-sum",
+      "type": "check",
+      "title": "Two dice",
+      "item": {
+        "id": "sum-seven",
+        "type": "choice",
+        "skills": ["math.data.fair-decisions"],
+        "prompt": "Two people throw two dice and add. One wins with 7 or less, the other with 8 or more. Is that fair?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, the numbers go from 2 to 12, and 7 is in the middle.",
+            "feedback": "Who gets the 7 itself? It is the most likely sum."
+          },
+          {
+            "id": "b",
+            "text": "Yes, as nobody can know the sum.",
+            "feedback": "Nobody knows it, but one side still has more outcomes."
+          },
+          {
+            "id": "c",
+            "text": "No, 21 of the 36 outcomes give 7 or less."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Sums below 7 and above 7 are equally likely. Who gets the 7?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "15 outcomes lie below 7, 6 give 7, and 15 lie above it. 21 against 15.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-mend",
+      "type": "check",
+      "title": "Mend it",
+      "item": {
+        "id": "mend-sum",
+        "type": "choice",
+        "skills": ["math.data.fair-decisions"],
+        "prompt": "Two people throw two dice and add. How can they make it fair?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One wins below 7, the other above 7. With 7, they throw again."
+          },
+          {
+            "id": "b",
+            "text": "One wins with 2 to 6, the other with 7 to 12.",
+            "feedback": "Now the other one has the 7, and 21 outcomes."
+          },
+          {
+            "id": "c",
+            "text": "They throw 10 times with the old rule, and count.",
+            "feedback": "The side with 21 outcomes still wins more often."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is equally likely?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "15 outcomes lie below 7 and 15 above it.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-share",
+      "type": "check",
+      "title": "Equal or in proportion?",
+      "item": {
+        "id": "raffle",
+        "type": "numeric",
+        "skills": ["math.data.fair-decisions"],
+        "prompt": "In a raffle, each ticket has the same chance. 120 tickets are sold, and Noor has 6 of them. What is the chance that Noor wins the one prize? Type a decimal.",
+        "answer": 0.05,
+        "mistakes": [
+          {
+            "answer": 0.17,
+            "feedback": "That would be 1 for each of 6 tickets."
+          },
+          {
+            "answer": 20,
+            "feedback": "Turn it around: 6 of 120."
+          }
+        ],
+        "hints": [
+          {
+            "text": "6 of 120",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 ÷ 120 = 0.05. The draw is fair for each **ticket**, but people with more tickets have a better chance.",
+        "difficulty": 2.5,
+        "tolerance": 0.001
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A school has 40 places in a summer course, and 100 want to come. It could draw lots, take the first 40, or take the best grades.\n\nWhich way is fair?",
+      "work": ["Who has a better chance with each way?"],
+      "answer": "Only the lots give all the same chance. “First come” helps those who hear of it early and have time. Grades help those who are already ahead. A school may still choose one of these ways for a good reason, but then it should say that it is not by chance, and why."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When a test is wrong”. What should you do when a machine says “bad”, but it is not always right?"
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "choose-check",
+  "minutes": 19,
+  "title": "Show what you know: choose",
+  "summary": "Sixteen questions about wishes, choices, pushes and ways to pay.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-give-up",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Finn can go to the zoo or to the pool on Sunday. He goes to the zoo. What is the opportunity cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the day at the pool"
+        },
+        {
+          "id": "b",
+          "text": "the bus to the zoo",
+          "feedback": "This is a cost, but not the thing he gave up."
+        },
+        {
+          "id": "c",
+          "text": "the hours at the zoo",
+          "feedback": "He got this."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could he not do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Time can be spent only once, too.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-for-whom",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "A \\$30 swim pass is good for one month. For whom is it the best buy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gil, who will be away for three weeks",
+          "feedback": "He can use it for one week."
+        },
+        {
+          "id": "b",
+          "text": "Hana, who can’t swim in a cold pool",
+          "feedback": "She will not go."
+        },
+        {
+          "id": "c",
+          "text": "Ike, who swims each day"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who gets the most out of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cost is the same. The benefit is not.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "t-push",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "“Everybody in our club has this cap,” says Jay. What pushes you here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the low price",
+          "feedback": "He did not talk about the price."
+        },
+        {
+          "id": "b",
+          "text": "your friends"
+        },
+        {
+          "id": "c",
+          "text": "a good test",
+          "feedback": "He did not test it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who wants you to buy it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Peer pressure is strong. Wait a day.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "t-ways",
+      "type": "match",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Match each way to pay with where the money is from.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "debit card",
+          "right": "your account"
+        },
+        {
+          "id": "b",
+          "left": "credit card",
+          "right": "a loan from the bank"
+        },
+        {
+          "id": "c",
+          "left": "cash",
+          "right": "your pocket"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Whose money is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the credit card is a loan.",
+      "difficulty": -0.6,
+      "sources": ["credit-guide"]
+    },
+    {
+      "id": "t-rank",
+      "type": "numeric",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Ali has \\$25. His list: 1. a book, \\$11. 2. a ball, \\$9. 3. a mug, \\$8. He buys from the top as long as he can. How many dollars are left?",
+      "answer": 5,
+      "mistakes": [
+        {
+          "answer": 14,
+          "feedback": "He can buy the ball, too."
+        },
+        {
+          "answer": 17,
+          "feedback": "Start at the top of the list."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Take off the book. Is there enough for the ball?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "25 − 11 − 9 = 5. The mug must wait.",
+      "difficulty": -0.6,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-differ",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Two sisters get \\$20 each. One gives half away. One buys paint. Who is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the first one, because giving is a rule",
+          "feedback": "It is her choice."
+        },
+        {
+          "id": "b",
+          "text": "the second one, because paint costs money",
+          "feedback": "This is no reason."
+        },
+        {
+          "id": "c",
+          "text": "Both, because different things matter to them."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Do all people care about the same things?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Money shows what you care about. Ask yourself: does this make my life better?",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-money-cost",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Rob has \\$15. He can buy a game *or* two books for \\$15. He takes the game. What is the opportunity cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\$15",
+          "feedback": "This is the price."
+        },
+        {
+          "id": "b",
+          "text": "the game",
+          "feedback": "He has it."
+        },
+        {
+          "id": "c",
+          "text": "the two books"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What could he not buy?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is the best thing that he gave up.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "t-swap",
+      "type": "multi",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Kit and Lea want to swap a kite for a puzzle. What should they think of first? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Are both things worth about the same?"
+        },
+        {
+          "id": "b",
+          "text": "Do our parents say yes?"
+        },
+        {
+          "id": "c",
+          "text": "Which one is red?",
+          "feedback": "The color does not matter."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "When is a swap fair?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A swap costs no cash. But it must be fair for both.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-pushes",
+      "type": "match",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "What pushes each one to buy?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "“Only \\$2! I do not need it, but look!”",
+          "right": "the price"
+        },
+        {
+          "id": "b",
+          "left": "“The man on TV says it is the best.”",
+          "right": "an ad"
+        },
+        {
+          "id": "c",
+          "left": "“I am so mad. I want candy.”",
+          "right": "a feeling"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each one talk about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If you can name the push, you can wait.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-source",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Which one tells you best if a tent keeps out the rain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a family that camped in it for a year"
+        },
+        {
+          "id": "b",
+          "text": "the shop that sells it",
+          "feedback": "It wants to sell it."
+        },
+        {
+          "id": "c",
+          "text": "the picture on the box",
+          "feedback": "The maker chose the picture."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who does not earn from it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Ask people who used it, and who do not sell it.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-alike",
+      "type": "multi",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "What is true for cash, for checks *and* for debit cards? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "You use your own money."
+        },
+        {
+          "id": "b",
+          "text": "A bill comes next month.",
+          "feedback": "This is a credit card."
+        },
+        {
+          "id": "c",
+          "text": "Shops can take them as payment."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Whose money is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A check is a paper that tells your bank to pay. It is your money, too.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "t-steps",
+      "type": "order",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Ned needs a gift for his sister. Put his steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "He says: “A gift for less than 10 dollars, by Sunday.”"
+        },
+        {
+          "id": "b",
+          "text": "He finds three things."
+        },
+        {
+          "id": "c",
+          "text": "He looks at what is good and bad about each."
+        },
+        {
+          "id": "d",
+          "text": "He takes the book."
+        },
+        {
+          "id": "e",
+          "text": "A week later, he asks if she likes it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does he need before he can choose?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The last step helps him next time.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-swap-sides",
+      "type": "match",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Two cousins swap a scooter for a drum. Good side or bad side?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Both use the new thing each day.",
+          "right": "good side"
+        },
+        {
+          "id": "b",
+          "left": "One cousin wants it back, and they fight.",
+          "right": "bad side"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Does it help them or hurt them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With family and friends, a bad swap can cost more than money.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-better",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Which buy made Lin’s life better?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a game that she never opened",
+          "feedback": "She never used it."
+        },
+        {
+          "id": "b",
+          "text": "boots, to walk in the snow"
+        },
+        {
+          "id": "c",
+          "text": "a cap just like the one she has",
+          "feedback": "Nothing changed for her."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can she do now that she could not do before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Spend on what changes *your* days.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-trait",
+      "type": "match",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "How does each person handle money? Match.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Al spends his \\$5 in five minutes.",
+          "right": "buys fast, and does not think"
+        },
+        {
+          "id": "b",
+          "left": "Bo never buys a thing, not even lunch.",
+          "right": "holds on to each cent"
+        },
+        {
+          "id": "c",
+          "left": "Cy is sad, so he buys candy.",
+          "right": "a feeling makes him buy"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it a habit, or a feeling?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Know your own way. Then you can make a rule that helps you.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "t-fits-goal",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Mae has \\$20. Her goal is a \\$45 tent in 5 weeks. She gets \\$5 a week. Which choice fits her goal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a \\$10 toy now, and the tent later",
+          "feedback": "10 + 25 = 35. It is not enough."
+        },
+        {
+          "id": "b",
+          "text": "she lends all of it to a friend for a year",
+          "feedback": "Then it is not there in 5 weeks."
+        },
+        {
+          "id": "c",
+          "text": "She buys nothing for 5 weeks."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How much will she have in 5 weeks?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 + 5 × 5 = 45, just enough. Look back later: was it a good choice?",
+      "difficulty": -0.1
+    }
+  ]
+}

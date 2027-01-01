@@ -6,27 +6,27 @@ Department of education: [Florida Department of Education](https://www.fldoe.org
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today                                | With all courses                     |
-| -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2                | 13 + 35 of 75, and 6 with a helper   | 13 + 35 of 75, and 6 with a helper   |
-| Math           | 3-5                | 43 + 54 of 109                       | 43 + 54 of 109                       |
-| Math           | 6-8                | 79 + 29 of 114                       | 79 + 29 of 114                       |
-| Math           | 9-12               | 103 + 94 of 337, and 4 with a helper | 103 + 94 of 337, and 4 with a helper |
-| English        | K-2                | 10 + 10 of 79, and 16 with a helper  | 10 + 10 of 79, and 16 with a helper  |
-| English        | 3-5                | 25 + 27 of 78, and 11 with a helper  | 25 + 27 of 78, and 11 with a helper  |
-| English        | 6-8                | 13 + 29 of 72, and 9 with a helper   | 13 + 29 of 72, and 9 with a helper   |
-| English        | 9-12               | 13 + 55 of 96, and 13 with a helper  | 13 + 55 of 96, and 13 with a helper  |
-| English        | More than one band | 0 + 1 of 4, and 2 with a helper      | 0 + 1 of 4, and 2 with a helper      |
-| Science        | K-2                | 11 + 19 of 68, and 1 with a helper   | 11 + 19 of 68, and 1 with a helper   |
-| Science        | 3-5                | 11 + 47 of 111                       | 11 + 47 of 111                       |
-| Science        | 6-8                | 14 + 43 of 109                       | 14 + 43 of 109                       |
-| Science        | 9-12               | 16 + 80 of 210                       | 16 + 80 of 210                       |
-| Social studies | K-2                | 18 + 15 of 90                        | 18 + 15 of 90                        |
-| Social studies | 3-5                | 9 + 52 of 175, and 1 with a helper   | 9 + 52 of 175, and 1 with a helper   |
-| Social studies | 6-8                | 7 + 83 of 293                        | 7 + 83 of 293                        |
-| Social studies | 9-12               | 7 + 167 of 874                       | 7 + 167 of 874                       |
+| Subject        | Grades             | Today                                 | With all courses                      |
+| -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2                | 32 + 35 of 75, and 6 with a helper    | 32 + 35 of 75, and 6 with a helper    |
+| Math           | 3-5                | 57 + 48 of 109                        | 57 + 48 of 109                        |
+| Math           | 6-8                | 84 + 24 of 114                        | 84 + 24 of 114                        |
+| Math           | 9-12               | 120 + 100 of 337, and 4 with a helper | 120 + 100 of 337, and 4 with a helper |
+| English        | K-2                | 12 + 19 of 79, and 19 with a helper   | 12 + 19 of 79, and 19 with a helper   |
+| English        | 3-5                | 26 + 22 of 78, and 25 with a helper   | 26 + 22 of 78, and 25 with a helper   |
+| English        | 6-8                | 20 + 31 of 72, and 19 with a helper   | 20 + 31 of 72, and 19 with a helper   |
+| English        | 9-12               | 18 + 61 of 96, and 14 with a helper   | 18 + 61 of 96, and 14 with a helper   |
+| English        | More than one band | 0 + 1 of 4, and 2 with a helper       | 0 + 1 of 4, and 2 with a helper       |
+| Science        | K-2                | 12 + 19 of 68, and 1 with a helper    | 12 + 19 of 68, and 1 with a helper    |
+| Science        | 3-5                | 12 + 47 of 111                        | 12 + 47 of 111                        |
+| Science        | 6-8                | 15 + 42 of 109                        | 15 + 42 of 109                        |
+| Science        | 9-12               | 22 + 76 of 210, and 1 with a helper   | 22 + 76 of 210, and 1 with a helper   |
+| Social studies | K-2                | 21 + 21 of 90, and 1 with a helper    | 21 + 21 of 90, and 1 with a helper    |
+| Social studies | 3-5                | 9 + 52 of 175, and 1 with a helper    | 9 + 52 of 175, and 1 with a helper    |
+| Social studies | 6-8                | 7 + 83 of 293                         | 7 + 83 of 293                         |
+| Social studies | 9-12               | 9 + 173 of 874                        | 9 + 173 of 874                        |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Florida itself.
 

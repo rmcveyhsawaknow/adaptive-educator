@@ -1,0 +1,354 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "sine-and-tangent-of-a-sum",
+  "title": "Sine and tangent of a sum",
+  "summary": "Get two more formulas from the first one, and use all of them.",
+  "skills": ["math.functions.angle-sums"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cos-minus",
+        "type": "choice",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "Which one is cos(s − t)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "cos s cos t − sin s sin t",
+            "feedback": "That is cos(s + t). Test it with s = t: it must give cos 0 = 1."
+          },
+          {
+            "id": "b",
+            "text": "cos s cos t + sin s sin t"
+          },
+          {
+            "id": "c",
+            "text": "cos s − cos t",
+            "feedback": "You can’t take a cosine apart like that."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Test it with s = t. What is cos 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With s = t, it gives cos² + sin² = 1, and cos 0 is 1.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Turn a sine into a cosine",
+      "body": "You have no formula for sin(s + t) yet. But in a right triangle, the sine of one angle is the cosine of the other one: $\\sin x = \\cos\\left(\\frac{\\pi}{2} - x\\right)$. Is this true for **every** angle? Yes: the formula for a difference gives $\\cos\\frac{\\pi}{2}\\cos x + \\sin\\frac{\\pi}{2}\\sin x = 0 \\cdot \\cos x + 1 \\cdot \\sin x$. So write the sine as a cosine, and use what you have."
+    },
+    {
+      "id": "sine-sum",
+      "type": "example",
+      "title": "The proof in three lines",
+      "problem": "Find a formula for sin(s + t).",
+      "work": [
+        "$\\sin(s + t) = \\cos\\left(\\frac{\\pi}{2} - (s + t)\\right) = \\cos\\left(\\left(\\frac{\\pi}{2} - s\\right) - t\\right)$",
+        "Use the formula for a difference: $\\cos\\left(\\frac{\\pi}{2} - s\\right)\\cos t + \\sin\\left(\\frac{\\pi}{2} - s\\right)\\sin t$",
+        "Turn back: $\\cos\\left(\\frac{\\pi}{2} - s\\right) = \\sin s$, and $\\sin\\left(\\frac{\\pi}{2} - s\\right) = \\cos s$."
+      ],
+      "answer": "**sin(s + t) = sin s cos t + cos s sin t**. With −t in place of t: **sin(s − t) = sin s cos t − cos s sin t**.",
+      "sources": ["mit-strang-1"]
+    },
+    {
+      "id": "tangent-sum",
+      "type": "example",
+      "title": "And the tangent",
+      "problem": "Find a formula for tan(s + t).",
+      "work": [
+        "The tangent is sine over cosine: $\\frac{\\sin s\\cos t + \\cos s\\sin t}{\\cos s\\cos t - \\sin s\\sin t}$.",
+        "Divide the top and the bottom by cos s cos t. This does not change the fraction.",
+        "At the top: $\\frac{\\sin s}{\\cos s} + \\frac{\\sin t}{\\cos t} = \\tan s + \\tan t$. At the bottom: 1 − tan s tan t."
+      ],
+      "answer": "**$\\tan(s + t) = \\frac{\\tan s + \\tan t}{1 - \\tan s\\tan t}$**. For a difference, both signs change: $\\tan(s - t) = \\frac{\\tan s - \\tan t}{1 + \\tan s\\tan t}$."
+    },
+    {
+      "id": "try-sine",
+      "type": "check",
+      "title": "Use the sine of a sum",
+      "item": {
+        "id": "sin-sum",
+        "type": "numeric",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "sin s = 0.6, cos s = 0.8, sin t = 0.8 and cos t = 0.6. What is sin(s + t)?",
+        "answer": 1,
+        "mistakes": [
+          {
+            "answer": 1.4,
+            "feedback": "You added the sines."
+          },
+          {
+            "answer": -0.28,
+            "feedback": "You subtracted the products. For a sine of a sum, they are added."
+          },
+          {
+            "answer": 0.96,
+            "feedback": "Multiply each sine by the **other** cosine."
+          }
+        ],
+        "hints": [
+          {
+            "text": "0.6 × 0.6 + 0.8 × 0.8",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.36 + 0.64 = 1. So s + t is 90°.",
+        "difficulty": 2.6
+      },
+      "others": [
+        {
+          "id": "sin-sum-easy",
+          "type": "numeric",
+          "skills": ["math.functions.angle-sums"],
+          "prompt": "sin s = 0.5, cos s ≈ 0.87, sin t = 0, cos t = −1. What is sin(s + t)?",
+          "answer": -0.5,
+          "mistakes": [
+            {
+              "answer": 0.5,
+              "feedback": "cos t is −1."
+            },
+            {
+              "answer": -0.87,
+              "feedback": "Multiply sin s by cos t."
+            }
+          ],
+          "hints": [
+            {
+              "text": "0.5 × (−1) + 0.87 × 0",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "−0.5. Here t is 180°, and the point goes to the opposite side.",
+          "difficulty": 2.1
+        },
+        {
+          "id": "sin-double",
+          "type": "numeric",
+          "skills": ["math.functions.angle-sums"],
+          "prompt": "s lies between 0° and 90°, and sin s = 0.6. What is sin(2s)? Take 2s as s + s.",
+          "answer": 0.96,
+          "mistakes": [
+            {
+              "answer": 1.2,
+              "feedback": "That is 2 sin s. A sine is never more than 1."
+            },
+            {
+              "answer": 0.48,
+              "feedback": "There are two products: sin s cos s + cos s sin s."
+            }
+          ],
+          "hints": [
+            {
+              "text": "cos s = 0.8. Then sin s cos s + cos s sin s.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.48 + 0.48 = 0.96.",
+          "difficulty": 3.1
+        }
+      ]
+    },
+    {
+      "id": "try-minus",
+      "type": "check",
+      "title": "A difference",
+      "item": {
+        "id": "sin-15",
+        "type": "choice",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "Which one is the exact value of sin 15°? Use 45° − 30°.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{\\sqrt{6} - \\sqrt{2}}{4}$"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{\\sqrt{6} + \\sqrt{2}}{4}$",
+            "feedback": "That is sin 75°. For a difference, the second product is subtracted."
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{\\sqrt{2} - 1}{2}$",
+            "feedback": "You subtracted the two sines."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "sin 45° cos 30° − cos 45° sin 30°",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{\\sqrt{2}}{2} \\cdot \\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{2}}{2} \\cdot \\frac{1}{2}$, about 0.259.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-tangent",
+      "type": "check",
+      "title": "Two slopes",
+      "item": {
+        "id": "tan-sum",
+        "type": "numeric",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "tan s = $\\frac{1}{2}$ and tan t = $\\frac{1}{3}$. What is tan(s + t)?",
+        "answer": 1,
+        "mistakes": [
+          {
+            "answer": 0.83,
+            "feedback": "That is the top. Divide by $1 - \\frac{1}{2} \\cdot \\frac{1}{3}$."
+          },
+          {
+            "answer": 0.71,
+            "feedback": "At the bottom, it is minus for a sum."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Top: $\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}$. Bottom: $1 - \\frac{1}{6}$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{5}{6} \\div \\frac{5}{6} = 1$. So s + t is exactly 45°.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-proof",
+      "type": "check",
+      "title": "A step of the proof",
+      "item": {
+        "id": "tan-proof",
+        "type": "choice",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "In the proof for the tangent, why do you divide by cos s cos t?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because cos s cos t is 1",
+            "feedback": "Then dividing would change nothing at all. It is not 1 in general."
+          },
+          {
+            "id": "b",
+            "text": "Because you may always divide the top of a fraction by anything you like",
+            "feedback": "Only when you divide the bottom by the same."
+          },
+          {
+            "id": "c",
+            "text": "Because then only tangents are left at the top and bottom"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is $\\frac{\\sin s\\cos t}{\\cos s\\cos t}$?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "sin s cos t over cos s cos t is tan s, and so on. The fraction keeps its value, as top and bottom are divided by the same.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-tangent-proof",
+      "type": "check",
+      "title": "Put the tangent proof together",
+      "item": {
+        "id": "tangent-order",
+        "type": "order",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "Where does the formula for tan(s + t) come from? Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Write tan(s + t) as sin(s + t) over cos(s + t)."
+          },
+          {
+            "id": "b",
+            "text": "Put in the formulas for both sums."
+          },
+          {
+            "id": "c",
+            "text": "Divide the top and the bottom by cos s cos t."
+          },
+          {
+            "id": "d",
+            "text": "Write each sine over its cosine as a tangent."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Begin with what a tangent is.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sine over cosine, both formulas, one division, and only tangents are left.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-sine-proof",
+      "type": "check",
+      "title": "Put the sine proof together",
+      "item": {
+        "id": "sine-order",
+        "type": "order",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "Where does sin(s + t) = sin s cos t + cos s sin t come from? Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Write sin(s + t) as the cosine of π/2 − (s + t)."
+          },
+          {
+            "id": "b",
+            "text": "Group the angle as (π/2 − s) − t, a difference."
+          },
+          {
+            "id": "c",
+            "text": "Use the formula for the cosine of a difference."
+          },
+          {
+            "id": "d",
+            "text": "Turn the cosine and the sine of π/2 − s back into sin s and cos s."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which formula do you have already? First make the sine fit it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sine becomes a cosine, its angle becomes a difference, the known formula does the work, and at the end you turn back.",
+        "difficulty": 2.55
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "The formula for tan(s + t) has 1 − tan s tan t at the bottom. For s = 30° and t = 60°, this is 0.\n\nIs the formula broken?",
+      "work": ["What is tan 90°?"],
+      "answer": "No. s + t is 90°, and there is no tangent of 90°. The formula gives no value exactly where no value exists."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Undo a sine”. So far you went from the angle to the number. Now you go back."
+    }
+  ]
+}

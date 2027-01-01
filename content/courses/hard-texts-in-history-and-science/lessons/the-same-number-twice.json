@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-same-number-twice",
+  "title": "The same number, twice",
+  "summary": "Bring the numbers and the words of a history text together.",
+  "skills": ["ela.informational.best-explanation"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-best",
+        "type": "choice",
+        "skills": ["ela.informational.best-explanation"],
+        "prompt": "What makes one explanation better than another?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It fits more of the evidence, and clashes with less."
+          },
+          {
+            "id": "b",
+            "text": "It is the newest one, so it knows all the older ones.",
+            "feedback": "Newer is not always better."
+          },
+          {
+            "id": "c",
+            "text": "It has one strong fact on its side.",
+            "feedback": "Almost every idea has one."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of the ideas about Roanoke.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Count what speaks against it, too.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Twice the same number",
+      "body": "Virginia, 1622 and 1644. English settlers keep taking the land of the Powhatan people. Two times, their leader Opechancanough plans an attack on many settlements at once. The National Park Service gives the same number of dead settlers for both: 350 to 400. So were the two attacks the same?",
+      "sources": ["nps-jamestown"]
+    },
+    {
+      "id": "share",
+      "type": "text",
+      "title": "A number needs another number",
+      "body": "The text gives more: 1622, out of **1,200** settlers. 1644, out of **8,000**. Now work out the *share*. 400 of 1,200 is $400 \\div 1200 \\approx 0.33$, one in three. 400 of 8,000 is $400 \\div 8000 = 0.05$, one in twenty. The same number, and a quite different blow. And notice a **gap**: the page counts the dead settlers only. Powhatan people died in this war as well, and it gives no number for them.",
+      "sources": ["nps-jamestown"]
+    },
+    {
+      "id": "chart",
+      "type": "image",
+      "title": "Out of each 100",
+      "image": {
+        "src": "media/same-number.svg",
+        "alt": "Bar chart of settlers killed out of each 100: about 33 in 1622, and 5 in 1644."
+      },
+      "body": "The chart uses the upper number, 400, for both years. It shows at one look what two sentences far apart in the text do not: in 22 years, the colony had grown so much that the same loss could no longer stop it. This is why you turn numbers of a text into a small table or chart.",
+      "sources": ["nps-jamestown"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "What numbers can’t say",
+      "body": "The chart does not tell you **why**. For this, you need the words: Opechancanough “was tired of the English *encroachment* on Powhatan lands”. *Encroachment* means taking more and more of what belongs to somebody else. After the attack of 1622, his people “withdrew, as was their way, and waited for the English to learn their lesson or pack up and leave”. The English did neither. Words give reasons, aims and the view of a side. Numbers give size and change. Put them in one sentence, and each helps the other.",
+      "sources": ["nps-jamestown"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "One sentence with both",
+      "problem": "How did the chances of the Powhatan to stop the settlers change between 1622 and 1644? Use numbers and words.",
+      "work": [
+        "Numbers: from about one in three to one in twenty. From 1,200 settlers to 8,000.",
+        "Words: “more settlers arrived”, and the taking of land “continued undiminished”.",
+        "Join them with a reason."
+      ],
+      "answer": "“In 1622, the attack killed almost a third of the 1,200 settlers, and in 1644 about a twentieth of 8,000. Since ships brought more and more settlers, and the taking of land went on, the same force could no longer drive them out.”",
+      "sources": ["nps-jamestown"]
+    },
+    {
+      "id": "try-share",
+      "type": "check",
+      "title": "Work out the share",
+      "item": {
+        "id": "share-1622",
+        "type": "numeric",
+        "skills": ["ela.informational.best-explanation"],
+        "prompt": "Take the lower number: 350 of 1,200 settlers were killed in 1622. How many percent is this? Round to the nearest whole number.",
+        "answer": 29,
+        "mistakes": [
+          {
+            "answer": 33,
+            "feedback": "This is for 400 settlers."
+          },
+          {
+            "answer": 3.4,
+            "feedback": "You divided 1,200 by 350."
+          }
+        ],
+        "hints": [
+          {
+            "text": "350 ÷ 1200, then times 100",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "350 ÷ 1200 is about 0.29, so 29%. The text gives a range, and so should you: 29 to 33%.",
+        "difficulty": 2.3,
+        "sources": ["nps-jamestown"]
+      },
+      "others": [
+        {
+          "id": "share-easy",
+          "type": "numeric",
+          "skills": ["ela.informational.best-explanation"],
+          "prompt": "A village of 200 people loses 50 in a flood. How many percent is this?",
+          "answer": 25,
+          "mistakes": [
+            {
+              "answer": 50,
+              "feedback": "This is the number of people."
+            },
+            {
+              "answer": 4,
+              "feedback": "You divided 200 by 50."
+            }
+          ],
+          "hints": [
+            {
+              "text": "50 ÷ 200",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 ÷ 200 = 0.25, a quarter.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "share-hard",
+          "type": "numeric",
+          "skills": ["ela.informational.best-explanation"],
+          "prompt": "In the winter of 1609 to 1610, 80 to 90% of the settlers in Jamestown died. Suppose that 300 people lived there before (a made-up round number). At least how many would have been left?",
+          "answer": 30,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "This is the most, with 80% dead."
+            },
+            {
+              "answer": 270,
+              "feedback": "This many would have died."
+            }
+          ],
+          "hints": [
+            {
+              "text": "With 90% dead, 10% are left.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10% of 300 is 30. With 80% dead, it would be 60. So 30 to 60 people.",
+          "difficulty": 2.9,
+          "sources": ["nps-jamestown"]
+        }
+      ]
+    },
+    {
+      "id": "try-which",
+      "type": "check",
+      "title": "Number or words?",
+      "item": {
+        "id": "which-source",
+        "type": "match",
+        "skills": ["ela.informational.best-explanation"],
+        "prompt": "You write about 1622 and 1644. What do you need for each question?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "How large was the loss?",
+            "right": "number of dead, and share"
+          },
+          {
+            "id": "b",
+            "left": "Why did they attack?",
+            "right": "the words on land"
+          },
+          {
+            "id": "c",
+            "left": "How fast did the colony grow?",
+            "right": "settlers in both years"
+          },
+          {
+            "id": "d",
+            "left": "How was it for them?",
+            "right": "a letter or a report"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which question asks for a reason? Which one asks for a person?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two questions need numbers, and two need words. A good answer on history uses both.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-clash",
+      "type": "check",
+      "title": "Do they fit?",
+      "item": {
+        "id": "words-vs-number",
+        "type": "choice",
+        "skills": ["ela.informational.best-explanation"],
+        "prompt": "A made-up town book of 1880 says: “Nearly everyone left after the fire.” A list shows 900 people before the fire, and 760 a year later. What do you write?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nearly everyone left the town after the fire.",
+            "feedback": "What does the list say?"
+          },
+          {
+            "id": "b",
+            "text": "The list has to be wrong, since the writer of the town book was there and saw it.",
+            "feedback": "How would somebody in a shocked town count?"
+          },
+          {
+            "id": "c",
+            "text": "About one in six left. For the writer, it felt like nearly everyone."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many left? 900 − 760",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "140 of 900 are about 16%. The words tell how it felt, and the list how large it was. Together they say more than each alone.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Three sentences from a made-up town: “In 1900, the mill had 40 workers. In 1910, it had 120. ‘There is no air in the hall any more,’ wrote a weaver.” What do the numbers say, what do the words say, and what do they say together?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How many times as many workers?", "What does the weaver add?"],
+      "answer": "One answer: “In ten years, the number of workers tripled. The weaver shows what this meant inside: the hall was too full. The mill grew faster than its building.” The numbers alone would sound like good news."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you take three hard texts apart at one desk."
+    }
+  ]
+}

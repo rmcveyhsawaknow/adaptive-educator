@@ -1,0 +1,327 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "is-it-new-is-it-more",
+  "title": "Is it new? Is it more?",
+  "summary": "You weigh how well evidence supports a claim that a species spreads, or that a new one begins.",
+  "skills": ["science.life.new-place-new-odds"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-two-species",
+        "type": "choice",
+        "skills": ["science.life.new-place-new-odds"],
+        "prompt": "Two groups of birds live on two islands and look different. What would show that they are two species?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Their colors are different.",
+            "feedback": "Animals of one species can differ in color."
+          },
+          {
+            "id": "b",
+            "text": "They live so far from each other that they never meet at all.",
+            "feedback": "They could still have young together if they met."
+          },
+          {
+            "id": "c",
+            "text": "Where they meet in nature, they do not have young together."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of the flies on apples and on hawthorn.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two species are two groups that no longer mix their genes, even where they meet.",
+        "difficulty": 1.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“Because the climate changed!”",
+      "body": "A headline says: “Ticks are spreading because the climate gets warmer.” Another one says: “New species found on city walls.” Both name a change of the place and an effect. Both may be right. But how strong is the evidence? For adapting, you know a ladder. Growing numbers and new species need questions of their own."
+    },
+    {
+      "id": "more",
+      "type": "text",
+      "title": "Claim: “It spreads because …”",
+      "body": "Ask four questions.\n\n1. **Are there really more?** Or do more people look for it now? Compare counts that were made in the same way.\n2. **Did the place change first?** A cause comes before its effect.\n3. **Is it the same elsewhere?** Where the place did *not* change, the numbers should not grow.\n4. **What else changed?** Food, enemies, or people who brought the animal along."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Weigh a claim on numbers",
+      "problem": "Claim: “Raccoons are spreading in our county, *because* the woods were cut into small pieces.” A made-up table shows traps with the same bait, 100 nights each. North, where woods were cut in 2005: 4 raccoons in 2000, 6 in 2005, 19 in 2015. South, where the woods are whole: 5, 5 and 6. Judge it.",
+      "work": [
+        "More? Yes. The traps and the nights were the same.",
+        "First? Yes. The jump comes after 2005.",
+        "Elsewhere? In the south, nothing changed, and the numbers stayed. That is strong support.",
+        "What else? Do people in the north leave more trash outside since 2005? The table does not say."
+      ],
+      "answer": "The evidence supports the claim well, but one other cause is still open. To test it, compare places that were cut and have no trash."
+    },
+    {
+      "id": "try-more",
+      "type": "check",
+      "title": "How strong is it?",
+      "item": {
+        "id": "judge-more",
+        "type": "choice",
+        "skills": ["science.life.new-place-new-odds"],
+        "prompt": "Claim: “A blue butterfly has become more common because winters are milder.” Evidence: in 2010, 12 people reported 30 butterflies. In 2020, 600 people with a new phone app reported 900. What is the best judgment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "strong, because 900 is thirty times as many as 30",
+            "feedback": "Look at how many people were looking."
+          },
+          {
+            "id": "b",
+            "text": "weak, because far more people were looking, and each one saw fewer"
+          },
+          {
+            "id": "c",
+            "text": "strong, because winters really are milder in many places than they were in 2010",
+            "feedback": "That may be so. But does this count show that there are more butterflies?"
+          },
+          {
+            "id": "d",
+            "text": "none, because butterflies can’t be counted",
+            "feedback": "They can, if people look in the same way each year."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many butterflies did one person report, then and now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 ÷ 12 = 2.5 for each person in 2010, and 900 ÷ 600 = 1.5 in 2020. The larger number may only show more people who look.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "which-comparison",
+          "type": "choice",
+          "skills": ["science.life.new-place-new-odds"],
+          "prompt": "Deer grew in number after wolves were gone from a valley. What makes it more likely that the wolves were the reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In the next valley, the wolves stayed, and the number of deer did not grow."
+            },
+            {
+              "id": "b",
+              "text": "Deer are larger than most animals.",
+              "feedback": "This says nothing about the wolves."
+            },
+            {
+              "id": "c",
+              "text": "Many people like deer.",
+              "feedback": "Does this tell you why there are more of them?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What should happen where the wolves are still there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the place without the change shows no growth, other reasons that both valleys share are less likely.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "mussel-doubt",
+          "type": "multi",
+          "skills": ["science.life.new-place-new-odds"],
+          "prompt": "A foreign mussel has spread in a lake since 2010. Someone says: “It spreads because the lake is 1 °C warmer.” Which findings would make you *doubt* this? Pick every right answer.",
+          "options": [
+            {
+              "id": "a",
+              "text": "In a lake that did not get warmer, it has spread just as fast."
+            },
+            {
+              "id": "b",
+              "text": "The lake got warmer only after 2016."
+            },
+            {
+              "id": "c",
+              "text": "In the warm bay it grows faster than in the cold one.",
+              "feedback": "This fits the claim."
+            },
+            {
+              "id": "d",
+              "text": "In 2009, a canal was opened from a river that is full of these mussels."
+            }
+          ],
+          "answers": ["a", "b", "d"],
+          "hints": [
+            {
+              "text": "What fits as well, or even better, without the warmer water?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first shows no link with warmth, the second has the wrong order in time, and the third is another cause.",
+          "difficulty": 2.7
+        }
+      ]
+    },
+    {
+      "id": "new",
+      "type": "text",
+      "title": "Claim: “A new species begins”",
+      "body": "Here, other questions count.\n\n1. **Do they mix?** How often do the two groups have young together in nature?\n2. **Is it in the genes?** Raise young of both groups in the same place. Do they still differ?\n3. **What keeps them apart?** A river, another season, another song, another food?\n4. **Can the young live?** Do young of mixed pairs grow up and have young of their own?\n\nThe less they mix, and the more of these answers point the same way, the stronger the claim.",
+      "sources": ["fruit-flies"]
+    },
+    {
+      "id": "plums-roses",
+      "type": "image",
+      "title": "Look at the weeks",
+      "image": {
+        "src": "media/flies-by-week.svg",
+        "alt": "Bars for five weeks. Flies at plums hatch mostly in weeks 1 to 3, with 88 in week 2. Flies at roses hatch mostly in weeks 3 to 5, with 94 in week 4."
+      },
+      "body": "These numbers are made up, but they are like those of real fruit flies. One kind of fly lives in a garden. Some lay their eggs on plums, and some on the fruit of roses, which were planted 80 years ago. The bars show how many hatch in each week. A fly lives for about a week."
+    },
+    {
+      "id": "try-overlap",
+      "type": "check",
+      "title": "Read the picture",
+      "item": {
+        "id": "read-overlap",
+        "type": "choice",
+        "skills": ["science.life.new-place-new-odds"],
+        "prompt": "What does the picture alone show about the claim that the rose flies are becoming a new species?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It proves the claim, because flies that hatch in different weeks can never have young together.",
+            "feedback": "In week 3, both are there. And do they mix then?"
+          },
+          {
+            "id": "b",
+            "text": "It shows a reason why they may seldom meet, but not whether they have young together."
+          },
+          {
+            "id": "c",
+            "text": "It speaks against it, because both groups hatch in week 3.",
+            "feedback": "They may mix a little, and still drift apart."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What keeps them apart? And what do the bars not count?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Different weeks keep most of them apart. Whether those of week 3 mate with each other, and what becomes of their young, is not in the picture.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "try-new",
+      "type": "check",
+      "title": "Which finding helps most?",
+      "item": {
+        "id": "strongest-new",
+        "type": "choice",
+        "skills": ["science.life.new-place-new-odds"],
+        "prompt": "Which further finding would support the claim “a new species is beginning” *best*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rose flies are a bit darker than plum flies.",
+            "feedback": "Color may come from the food."
+          },
+          {
+            "id": "b",
+            "text": "There are more rose flies each year.",
+            "feedback": "That shows growth, and not a split."
+          },
+          {
+            "id": "c",
+            "text": "Of 500 pairs that were caught in nature, only 9 were mixed."
+          },
+          {
+            "id": "d",
+            "text": "Roses have been growing in the garden for 80 years already.",
+            "feedback": "There was time. But did they split?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the first question about a new species?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If only 9 of 500 pairs are mixed, the two groups hardly share genes any more, although they live in the same garden.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-verdict",
+      "type": "check",
+      "title": "Give a verdict",
+      "item": {
+        "id": "verdicts",
+        "type": "match",
+        "skills": ["science.life.new-place-new-odds"],
+        "prompt": "Match each piece of evidence with the best verdict on its claim. (All cases are made up.)",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“Two species”: the birds sing other songs, never mix, and keep the songs when raised together.",
+            "right": "strong support"
+          },
+          {
+            "id": "b",
+            "left": "“Two species”: one group of fish is larger. It also gets more food.",
+            "right": "weak: food may explain it"
+          },
+          {
+            "id": "c",
+            "left": "“Gulls grew in number because of the new dump”: they grew before the dump was opened.",
+            "right": "the evidence is against it"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which case has another easy reason? In which one does the order in time not fit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Strong evidence answers several of the questions. Weak evidence leaves another reason open. Sometimes the evidence speaks against the claim.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Judge it in your own words",
+      "problem": "Claim: “In our town, a new species of moss has formed on the hot walls, because the city got warmer.” The wall moss is thicker than the moss in the park. Both have the same number of chromosomes. Nobody has tried to grow both in one place. Write your verdict in three sentences. Think first. Then open the answer and compare.",
+      "work": [
+        "Which of the four questions about new species have been answered?",
+        "What would you do next?"
+      ],
+      "answer": "One answer: “The evidence is weak. The wall moss is thicker, but a hot, dry wall may make any moss thicker. I would grow both side by side in the same place, and look at whether they form spores together. Only if they stay different and do not mix would I believe that a new species has begun.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Some animals meet hard times in company. Does a group really help?"
+    }
+  ]
+}

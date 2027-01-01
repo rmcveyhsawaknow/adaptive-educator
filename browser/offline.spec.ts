@@ -103,6 +103,8 @@ async function saveCourse(page: Page) {
 }
 
 test('after one visit the app and a saved course work with the network off', async ({ page }) => {
+  // Draws the 3D room without a graphics chip, which took 21 to 25 seconds of the usual 30 on GitHub.
+  test.slow()
   await page.goto(site)
   await workerReady(page)
   await saveCourse(page)

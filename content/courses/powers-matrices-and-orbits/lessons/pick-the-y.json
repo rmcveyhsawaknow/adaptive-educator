@@ -1,0 +1,278 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "pick-the-y",
+  "title": "Pick the y",
+  "summary": "Count the ways to get one part of a power, and use it.",
+  "skills": ["math.algebra.binomials"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-row",
+        "type": "numeric",
+        "skills": ["math.algebra.binomials"],
+        "prompt": "Row 4 is 1, 4, 6, 4, 1. What is the third number in row 5?",
+        "answer": 10,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "That is in row 4. Add the two above."
+          },
+          {
+            "answer": 5,
+            "feedback": "That is the second number."
+          }
+        ],
+        "hints": [
+          {
+            "text": "4 + 6",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One number out of twenty-one",
+      "body": "You need only the number before x¹⁷y³ in (x + y)²⁰. Write twenty rows? No. Ask what the number **counts**."
+    },
+    {
+      "id": "count",
+      "type": "text",
+      "title": "What the number counts",
+      "body": "(x + y)⁵ is five brackets. From each bracket you take x or y. You get x³y² when you take y from **two** of the five. So how many ways are there to choose 2 of 5 brackets?\n\nFor the first y there are 5, and for the second one 4. This makes 20. But “first 1, then 3” is the same choice as “first 3, then 1”. So divide by 2: 10.\n\nPeople write $\\binom{5}{2} = \\frac{5 \\cdot 4}{2 \\cdot 1} = 10$, and say “5 choose 2”.",
+      "sources": ["mit-binomial"]
+    },
+    {
+      "id": "theorem",
+      "type": "text",
+      "title": "The whole theorem",
+      "body": "For each whole number n from 1 on:\n\n$(x + y)^n = x^n + \\binom{n}{1}x^{n-1}y + \\binom{n}{2}x^{n-2}y^2 + \\ldots + y^n$\n\nThe part with $y^k$ has the number $\\binom{n}{k}$. At the top stand k numbers that go down from n. At the bottom stand the numbers from k down to 1.",
+      "sources": ["mit-binomial"]
+    },
+    {
+      "id": "twenty",
+      "type": "example",
+      "title": "The one you need",
+      "problem": "Find the number before x¹⁷y³ in (x + y)²⁰.",
+      "work": [
+        "Choose 3 of 20 brackets for the y.",
+        "$\\binom{20}{3} = \\frac{20 \\cdot 19 \\cdot 18}{3 \\cdot 2 \\cdot 1} = \\frac{6{,}840}{6}$"
+      ],
+      "answer": "1,140. Three numbers at the top, three at the bottom, and no triangle with twenty rows."
+    },
+    {
+      "id": "constant",
+      "type": "example",
+      "title": "With a number inside",
+      "problem": "Find the part with x⁴ in (x + 3)⁶.",
+      "work": [
+        "x⁴ needs the 3 from **two** of the six brackets: $\\binom{6}{2} = 15$.",
+        "Each time, 3² = 9 comes along.",
+        "15 · 9 = 135"
+      ],
+      "answer": "135x⁴."
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Choose",
+      "item": {
+        "id": "eight-choose-two",
+        "type": "numeric",
+        "skills": ["math.algebra.binomials"],
+        "prompt": "What is the number before x⁶y² in (x + y)⁸?",
+        "answer": 28,
+        "mistakes": [
+          {
+            "answer": 56,
+            "feedback": "Each choice was counted twice. Divide by 2."
+          },
+          {
+            "answer": 16,
+            "feedback": "Take 8 · 7, and not 8 · 2."
+          }
+        ],
+        "hints": [
+          {
+            "text": "8 · 7 ÷ 2",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "28 ways to take the y from two of eight brackets.",
+        "difficulty": 2.1
+      },
+      "others": [
+        {
+          "id": "choose-one",
+          "type": "numeric",
+          "skills": ["math.algebra.binomials"],
+          "prompt": "What is the number before x¹¹y in (x + y)¹²?",
+          "answer": 12,
+          "mistakes": [
+            {
+              "answer": 11,
+              "feedback": "In how many brackets can the y be taken?"
+            }
+          ],
+          "hints": [
+            {
+              "text": "The y comes from one of twelve brackets.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "choose-hard",
+          "type": "numeric",
+          "skills": ["math.algebra.binomials"],
+          "prompt": "What is the number before x³ in (x + 2)⁷?",
+          "answer": 560,
+          "mistakes": [
+            {
+              "answer": 35,
+              "feedback": "The 2 comes along four times."
+            },
+            {
+              "answer": 280,
+              "feedback": "2⁴ is 16, and not 8."
+            }
+          ],
+          "hints": [
+            {
+              "text": "The 2 comes from four of the seven brackets: 35 ways.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "35 · 16 = 560.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "title": "Two that are equal",
+      "item": {
+        "id": "choose-equal",
+        "type": "choice",
+        "skills": ["math.algebra.binomials"],
+        "prompt": "Why is $\\binom{9}{2}$ the same as $\\binom{9}{7}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Who takes y from 2 brackets takes x from the other 7."
+          },
+          {
+            "id": "b",
+            "text": "2 and 7 are both prime numbers, and such numbers give equal results.",
+            "feedback": "This has nothing to do with it. Test 9 choose 4 and 9 choose 5."
+          },
+          {
+            "id": "c",
+            "text": "9 − 2 = 7, and each difference gives the same number.",
+            "feedback": "What does the number count?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens in the brackets that give no y?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each choice of 2 leaves a choice of 7. So there are equally many. That is why each row reads the same from both ends.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "try-coins",
+      "type": "check",
+      "title": "Use it for chances",
+      "item": {
+        "id": "coins-choose",
+        "type": "numeric",
+        "skills": ["math.algebra.binomials"],
+        "prompt": "You flip a coin 6 times. There are 2⁶ = 64 outcomes, all equally likely. How many of them have exactly 2 heads?",
+        "answer": 15,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "Each pair was counted twice."
+          },
+          {
+            "answer": 12,
+            "feedback": "6 · 5 ÷ 2"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Choose 2 of the 6 flips.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 · 5 ÷ 2 = 15. So the chance is 15 out of 64. It is the same counting as with the brackets.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-estimate",
+      "type": "check",
+      "title": "A quick estimate",
+      "item": {
+        "id": "quick-power",
+        "type": "choice",
+        "skills": ["math.algebra.binomials"],
+        "prompt": "Take the first three parts of (1 + 0.01)¹⁰. What do you get?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1.1000",
+            "feedback": "That is only the first two parts. Add 45 · 0.0001."
+          },
+          {
+            "id": "b",
+            "text": "1.1045"
+          },
+          {
+            "id": "c",
+            "text": "1.1450",
+            "feedback": "0.01² is 0.0001, and not 0.001."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "1 + 10 · 0.01 + 45 · 0.0001",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 + 0.1 + 0.0045. The exact value is about 1.1046, so the rest hardly matters.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why do all the numbers in the triangle come out whole, although the formula has a fraction?",
+      "work": ["What does “5 choose 2” count?"],
+      "answer": "They count ways to choose, and there is no half way to choose. They also come from adding whole numbers in the triangle."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A system in one line”. You need the multiplication of matrices again."
+    }
+  ]
+}

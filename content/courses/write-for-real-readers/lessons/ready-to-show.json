@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ready-to-show",
+  "title": "Ready to show",
+  "summary": "Find facts, type without stopping, and check a page before others see it.",
+  "skills": ["ela.writing.share-a-screen"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-others-part",
+        "type": "choice",
+        "skills": ["ela.writing.share-a-screen"],
+        "prompt": "You find a mistake in Mei’s part of the shared page. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "I leave a comment for her."
+          },
+          {
+            "id": "b",
+            "text": "I delete the sentence.",
+            "feedback": "Could it be that she needs it?"
+          },
+          {
+            "id": "c",
+            "text": "I say nothing and hope that she sees it.",
+            "feedback": "How will she find out?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What changes nothing in her text?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She wrote it, so she can mend it best.",
+        "difficulty": -1.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One letter at a time",
+      "body": "Kofi has a great story in his head. But he looks for each key. *W… h… e… r… e is the N?* When he finds it, the next sentence is gone."
+    },
+    {
+      "id": "typing",
+      "type": "text",
+      "title": "Let your fingers learn",
+      "body": "Put your fingers on the middle row. Most keyboards have a small bump on F and on J. They show you where your pointing fingers go. Practice for a few minutes each day, and do not look down.\n\nA good goal is **one page** without a long break in grade 4, and **two pages** in grade 5. And save your text!",
+      "sources": ["ies-writing", "ccss-w4"]
+    },
+    {
+      "id": "online",
+      "type": "text",
+      "title": "Look it up, then say where",
+      "body": "Online, you can look something up for your text. Ask a grown-up which pages are good. Put it in your own words, and write down the name of the page. Pictures have owners, too. Use your own, or ask a grown-up if you may use one."
+    },
+    {
+      "id": "publish",
+      "type": "text",
+      "title": "Before others see it",
+      "body": "To **publish** means to let others read it: on a wall, in a class book, or online. Check first:\n\n- Is each name and number right?\n\n- Did someone else read it?\n\n- Is there anything **private** in it? Your full name, address, phone number and photos of you do not go online. Always ask a grown-up first.",
+      "sources": ["ftc-privacy"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Mei’s page ends: “By Mei Tanaka, 14 Hill Street. Come and see me!” It will go on the school’s website. What should change?",
+      "work": [
+        "Is there something private in it? Yes, her full name and her address.",
+        "Who can read a website? Anyone.",
+        "What can stay? That a child of the school wrote it."
+      ],
+      "answer": "“By Mei, grade 4.” And she asks her teacher if this is all right.",
+      "sources": ["ftc-privacy"]
+    },
+    {
+      "id": "try-private",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "private-things",
+        "type": "multi",
+        "skills": ["ela.writing.share-a-screen"],
+        "prompt": "A page goes on the school’s website. What do you take **out**? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rosa’s phone number"
+          },
+          {
+            "id": "b",
+            "text": "the street and house where Ben lives"
+          },
+          {
+            "id": "c",
+            "text": "the title of the story",
+            "feedback": "Can a title tell a stranger where someone lives?"
+          },
+          {
+            "id": "d",
+            "text": "a photo of Kofi, if nobody has asked his family"
+          },
+          {
+            "id": "e",
+            "text": "the name of the boat in the story",
+            "feedback": "The boat is made up. Is this private?"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What could a stranger use to find one of them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The phone number, the address and the photo tell strangers about real children.",
+        "difficulty": -0.7
+      }
+    },
+    {
+      "id": "try-check",
+      "type": "check",
+      "title": "Before you show it",
+      "item": {
+        "id": "last-check",
+        "type": "choice",
+        "skills": ["ela.writing.share-a-screen"],
+        "prompt": "Kofi’s text is done. What does he do **first**, before he publishes it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "choose a pretty color for the title",
+            "feedback": "This can come last."
+          },
+          {
+            "id": "b",
+            "text": "ask someone to read it"
+          },
+          {
+            "id": "c",
+            "text": "tell everyone that it is online",
+            "feedback": "Is it ready yet?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who sees mistakes that you do not see?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Another reader sees what he no longer sees. The color can wait.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "save-first",
+          "type": "choice",
+          "skills": ["ela.writing.share-a-screen"],
+          "prompt": "You have typed for half an hour. Lunch is ready. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "turn off the computer",
+              "feedback": "What happens to your text then?"
+            },
+            {
+              "id": "b",
+              "text": "delete the last page",
+              "feedback": "You have worked on it!"
+            },
+            {
+              "id": "c",
+              "text": "save the text"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What keeps your text safe?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When it is saved, you can go on later.",
+          "difficulty": -1.3
+        },
+        {
+          "id": "picture-owner",
+          "type": "choice",
+          "skills": ["ela.writing.share-a-screen"],
+          "prompt": "You found a great photo of a boat online. May you put it on your page?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, everything online is free.",
+              "feedback": "People made it. They may say how it can be used."
+            },
+            {
+              "id": "b",
+              "text": "Only if its owner allows it. I ask a grown-up to help me check."
+            },
+            {
+              "id": "c",
+              "text": "Yes, if I make it smaller.",
+              "feedback": "It is still the same photo."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who made the photo?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A picture belongs to someone. Or you draw your own boat.",
+          "difficulty": -0.2
+        }
+      ]
+    },
+    {
+      "id": "try-typing",
+      "type": "check",
+      "title": "Your fingers",
+      "item": {
+        "id": "typing-why",
+        "type": "choice",
+        "skills": ["ela.writing.share-a-screen"],
+        "prompt": "Why does it help to type without looking for each key?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The computer works faster.",
+            "feedback": "The computer waits for you."
+          },
+          {
+            "id": "b",
+            "text": "You no longer have to check your text.",
+            "feedback": "Quick fingers make mistakes, too."
+          },
+          {
+            "id": "c",
+            "text": "You can keep your mind on what you want to say."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of Kofi and his next sentence.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Your fingers find the keys, and your head has time for the story.",
+        "difficulty": -0.8
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "What is better on paper, and what is better on a screen?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "On paper: you can draw at once, and you need no power.",
+        "On a screen: you can move a sentence, and others can write with you."
+      ],
+      "answer": "Choose what fits. Many writers plan on paper and write on a screen."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Some texts need ten minutes. Others need ten days. Next, you find out which is which."
+    }
+  ]
+}

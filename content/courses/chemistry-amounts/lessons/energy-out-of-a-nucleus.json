@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "energy-out-of-a-nucleus",
+  "title": "Energy out of a nucleus",
+  "summary": "You find out where the energy of decay, fission and fusion comes from, and put it into your models.",
+  "skills": ["science.matter.nuclear"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-two-sums",
+        "type": "choice",
+        "skills": ["science.matter.nuclear"],
+        "prompt": "Radon-222 (86 protons) sends out an alpha particle. What is left?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a nucleus with 86 protons and mass number 218",
+            "feedback": "Two protons leave, too."
+          },
+          {
+            "id": "b",
+            "text": "a nucleus with 84 protons and mass number 218"
+          },
+          {
+            "id": "c",
+            "text": "a nucleus with 87 protons and mass number 222",
+            "feedback": "That would be beta decay."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "An alpha particle has 2 protons and 2 neutrons.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "222 − 4 = 218, and 86 − 2 = 84. That is polonium.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Both sums match. Is something missing?",
+      "body": "In a nuclear equation, the mass numbers match, and so does the charge. But put the real masses on a very exact scale: the parts afterwards weigh a tiny bit **less** than the nucleus before. Nobody has lost a proton. So what is gone?"
+    },
+    {
+      "id": "gone",
+      "type": "text",
+      "title": "Less mass, more energy",
+      "body": "The missing mass has left as energy: $E = m \\cdot c^2$. The number c² is so huge that a tiny mass gives a lot of energy.\n\nThis is true for **all three** changes:\n\n- **Decay**: the energy is in the motion of what flies off, and in gamma rays. In beta decay, the electron shares it with a tiny neutral particle that is very hard to detect, an antineutrino.\n- **Fission**: most of it is in the motion of the two large pieces, and some in neutrons and gamma rays.\n- **Fusion**: it is in the motion of the new nucleus and the neutron or other particles.\n\nWhen the fast particles hit others, everything around gets warm.",
+      "sources": ["hp-fission", "hp-fusion"]
+    },
+    {
+      "id": "compare",
+      "type": "text",
+      "title": "How much for one nucleus?",
+      "body": "For such small amounts, there is a small unit: the MeV. These numbers are rounded.\n\n- One atom of carbon burns: 0.000004 MeV.\n- One nucleus of polonium-212 decays: about 9 MeV.\n- Hydrogen-2 and hydrogen-3 fuse to helium-4: about 18 MeV.\n- One nucleus of uranium-235 splits: about 200 MeV.\n\nA single split gives more than a single fusion. But the hydrogen nuclei are far lighter. For each kilogram, fusion gives about four times as much.",
+      "sources": ["hp-alpha", "hp-fusion", "hp-fission"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Draw a decay with its energy",
+      "problem": "Make a complete model of the decay of polonium-212 (84 protons).",
+      "work": [
+        "Before: one nucleus with 84 protons and 212 − 84 = 128 neutrons, at rest.",
+        "After: lead-208 with 82 protons and 126 neutrons, and an alpha particle with 2 and 2.",
+        "Check: 82 + 2 = 84 protons, 126 + 2 = 128 neutrons.",
+        "Energy: 9 MeV. Draw a long arrow at the alpha particle and a short one at the lead: both move away from each other, and the light one is far faster."
+      ],
+      "answer": "The model shows three things: what changes, what stays the same, and where the energy is. It leaves out the electrons around the nucleus.",
+      "sources": ["hp-alpha"]
+    },
+    {
+      "id": "try-where",
+      "type": "check",
+      "title": "Where is the energy?",
+      "item": {
+        "id": "decay-energy",
+        "type": "choice",
+        "skills": ["science.matter.nuclear"],
+        "prompt": "A piece of radium is always a little warmer than the room, for years, without any fuel. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It burns very slowly with the oxygen of the air, so slowly that nobody sees a flame.",
+            "feedback": "It would stay warm in empty space, too."
+          },
+          {
+            "id": "b",
+            "text": "Its nuclei decay. The fast alpha particles hit atoms in the piece and make them move faster."
+          },
+          {
+            "id": "c",
+            "text": "It takes in heat from the room and keeps it, because radium is a metal.",
+            "feedback": "A thing in a room does not get warmer than the room by itself."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What flies out of each nucleus that decays, and what does it hit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each decay turns a little mass into the energy of a fast particle. When this particle is stopped inside the piece, its energy becomes heat.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "mass-missing",
+          "type": "choice",
+          "skills": ["science.matter.nuclear"],
+          "prompt": "After a fission, all pieces together weigh a little less than before. Where has the mass gone?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It has turned into energy."
+            },
+            {
+              "id": "b",
+              "text": "Some protons have disappeared.",
+              "feedback": "The number of protons and neutrons stays the same."
+            },
+            {
+              "id": "c",
+              "text": "The scale was wrong.",
+              "feedback": "This has been measured very often."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of E = m × c².",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A tiny part of the mass leaves as energy of motion and as rays.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "splits-for-decays",
+          "type": "numeric",
+          "skills": ["science.matter.nuclear"],
+          "prompt": "A decay of polonium-212 gives 9 MeV, and a split of uranium-235 gives 200 MeV. A sample has 1,000 decays each second. How many **splits** a second give the same energy? Round to a whole number.",
+          "answer": 45,
+          "mistakes": [
+            {
+              "answer": 22,
+              "feedback": "That is how many decays give as much as one split."
+            },
+            {
+              "answer": 22222,
+              "feedback": "Fewer splits than decays are needed."
+            }
+          ],
+          "hints": [
+            {
+              "text": "1,000 × 9 = 9,000 MeV each second.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9,000 ÷ 200 = 45 splits a second.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Which one is it?",
+      "item": {
+        "id": "which-change",
+        "type": "match",
+        "skills": ["science.matter.nuclear"],
+        "prompt": "Match each model with its name.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "one large nucleus → two middle ones and some neutrons, 200 MeV",
+            "right": "fission"
+          },
+          {
+            "id": "b",
+            "left": "two small nuclei → one larger one and a neutron, 18 MeV",
+            "right": "fusion"
+          },
+          {
+            "id": "c",
+            "left": "one nucleus → one slightly smaller one and a helium nucleus, 9 MeV",
+            "right": "alpha decay"
+          },
+          {
+            "id": "d",
+            "left": "one nucleus → one with the same mass number and an electron",
+            "right": "beta decay"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Count the pieces before and after.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Fission makes two pieces of middle size. In a decay, only something small leaves.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-repair",
+      "type": "check",
+      "title": "Repair a drawing",
+      "item": {
+        "id": "repair-energy",
+        "type": "choice",
+        "skills": ["science.matter.nuclear"],
+        "prompt": "A student draws fission. Before: U-235 and a neutron. After: Ba-141, Kr-92 and 3 neutrons. All five pieces lie still. Both sums match. What is missing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "An electron has to fly off, as it does in every change of a nucleus.",
+            "feedback": "That happens in beta decay."
+          },
+          {
+            "id": "b",
+            "text": "Nothing, because the two sums are all that a model can show.",
+            "feedback": "The sums say nothing about the energy."
+          },
+          {
+            "id": "c",
+            "text": "The pieces have to fly apart, because the energy is mostly in their motion."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where do the 200 MeV go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After a split, the two large pieces push each other apart, since both are positive. Their motion holds most of the energy, and it heats the water of a reactor.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "“Nuclear energy comes from the electrons that fly out, just as in a battery.” What is wrong with this sentence, and what would you draw to show it?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Which part of the atom changes in a battery, and which in a reactor?",
+        "How many times as much energy is it for one atom?"
+      ],
+      "answer": "In a battery and in a fire, only outer electrons move to other places. The nucleus stays as it is. In a reactor, the nucleus itself splits. This gives about 200 MeV for one atom, and burning gives 0.000004 MeV. That is about 50 million times as much. A drawing for the battery shows electrons that move. A drawing for the reactor shows protons and neutrons that end up in other groups."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now build all three models yourself, and check both sums."
+    }
+  ]
+}

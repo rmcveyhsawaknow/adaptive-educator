@@ -1,8 +1,8 @@
 # Review of Read and write at work
 
 - Verdict: passed
-- Fingerprint: d5c53e9b97181bb1
-- Reviewed: 2026-12-31
+- Fingerprint: e65d95449a192ba2
+- Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -37,3 +37,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The goal of the lab says that a report has four parts and that two are filled here. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. New: lessons and a test on a report that someone can use, and a helper task. The changed lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. The review found that the helper tasks at the end gave far too little time for writing a whole text. They give the real time now. After this change, only the new texts were read. Can wait: in 17 of 38 new questions the right option is the longest one. Every change was read, and every answer and reply to a wrong answer was checked.
 - 2026-12-31, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. New: words that are often misspelled, three more kinds of phrases, three test questions, and two points for the helper. Each spelling and each kind of phrase was checked. The changed lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.
+- 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. The lesson "Two strong joints" has a new question on the colon before a quotation. Every change was read, each new number and answer was worked out again, and the changed lessons and tests were played.

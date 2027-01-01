@@ -5,7 +5,7 @@
   "summary": "Work out what a bond pays, look at the year of a stock, and compare their risks.",
   "skills": ["social-studies.economics.first-investments"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -30,6 +30,43 @@
       "title": "Who borrows?",
       "body": "Governments sell bonds to build schools and roads. The US government will hardly go broke, so its bonds pay little. A firm can go broke. So it must offer more interest.\n\nThis is the rule of all investing: more risk must offer more gain.",
       "sources": ["bond"]
+    },
+    {
+      "id": "try-firm",
+      "type": "check",
+      "title": "Who pays more?",
+      "item": {
+        "id": "gov-firm",
+        "type": "match",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "Three bonds run for ten years. Match each borrower with the interest that fits.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "the US government",
+            "right": "4%"
+          },
+          {
+            "id": "b",
+            "left": "a large, old food firm",
+            "right": "5.5%"
+          },
+          {
+            "id": "c",
+            "left": "a new firm that has never made a profit",
+            "right": "11%"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who is most likely not to pay you back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The new firm must pay the most, because you might lose it all. Interest is the price of the risk. (The numbers are made up.)",
+        "difficulty": 1.35,
+        "sources": ["bond"]
+      }
     },
     {
       "id": "worked",
@@ -139,6 +176,42 @@
       "type": "text",
       "title": "A stock in one year",
       "body": "A stock began the year at \\$40 and ended at \\$46. It paid four dividends of 50 cents. So it rose by \\$6 and paid \\$2.\n\nYou can look this up for a real firm: find its price a year ago, its price today, and the dividends of the year. Do it for two firms. One of them may have fallen. (The numbers are made up.)"
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "Read a page about a stock",
+      "item": {
+        "id": "page-all",
+        "type": "numeric",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "A page says: “Price one year ago \\$80. Price today \\$86. Dividends in the past year: 4 × \\$0.75.” You own 10 shares. How many dollars did you gain in the year, all together?",
+        "answer": 90,
+        "mistakes": [
+          {
+            "answer": 60,
+            "feedback": "Add the dividends."
+          },
+          {
+            "answer": 30,
+            "feedback": "These are only the dividends."
+          },
+          {
+            "answer": 9,
+            "feedback": "This is for one share."
+          }
+        ],
+        "hints": [
+          {
+            "text": "One share first: price change plus dividends.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 + 3 = 9 for one share, and 90 for ten. Sixty of them are yours only if you sell at \\$86.",
+        "difficulty": 1.35,
+        "unit": "dollars",
+        "sources": ["dividend"]
+      }
     },
     {
       "id": "try-year",

@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "what-makes-a-place-check",
-  "minutes": 33,
+  "minutes": 35,
   "title": "Show what you can do",
   "summary": "Questions about maps, graphs, places, far-off effects, shared rivers and land. Twice, you work with your hands: on the cut-open house and on a graph.",
   "passScore": 0.7,
@@ -286,6 +286,142 @@
       "hazards": [],
       "explanation": "Six villages lie between 0 and 100 m, two between 101 and 500 m, and one above 500 m. So most of them lie low.",
       "difficulty": 0.9
+    },
+    {
+      "id": "check-finish-map",
+      "type": "task",
+      "skills": ["geography.maps.find-patterns"],
+      "prompt": "Finish a map, and name its pattern.",
+      "goal": "(Made up.) On the graph “Map of the lake land”, one step is 10 kilometers. Across is east, and up is north. Three villages are there already. Put in the last two. Point A is Lom: 70 kilometers east and 80 north. Point B is Pir: 80 east and 70 north. Then lay the card with the pattern of all five villages on “Words about the map”. Two cards stay on the table.",
+      "materials": [
+        {
+          "id": "map",
+          "name": "Map of the lake land",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 10,
+            "y-from": 0,
+            "y-to": 10,
+            "points": 2,
+            "dot-1-x": 7,
+            "dot-1-y": 7,
+            "dot-2-x": 8,
+            "dot-2-y": 8,
+            "dot-3-x": 9,
+            "dot-3-y": 8,
+            "start-x1": 1,
+            "start-y1": 1,
+            "start-x2": 2,
+            "start-y2": 1
+          }
+        },
+        {
+          "id": "mwords",
+          "name": "Words about the map",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "m-line",
+          "name": "The villages stand in a line from west to east.",
+          "equipment": "card"
+        },
+        {
+          "id": "m-group",
+          "name": "The villages are grouped in the northeast.",
+          "equipment": "card"
+        },
+        {
+          "id": "m-spread",
+          "name": "The villages are spread out over the whole land.",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "map-stage",
+          "title": "Finish the map",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "m-ax",
+              "instruction": "Set how far east point A, Lom, is: 70 km.",
+              "action": "set",
+              "target": "map",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 7
+              },
+              "hint": "One step is 10 km.",
+              "feedback": "Lom is 70 km east, and one step is 10 km.",
+              "stays": true
+            },
+            {
+              "id": "m-ay",
+              "instruction": "Set how far north point A, Lom, is: 80 km.",
+              "action": "set",
+              "target": "map",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 8
+              },
+              "hint": "One step is 10 km.",
+              "feedback": "Lom is 80 km north, and one step is 10 km.",
+              "stays": true
+            },
+            {
+              "id": "m-bx",
+              "instruction": "Set how far east point B, Pir, is: 80 km.",
+              "action": "set",
+              "target": "map",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 8
+              },
+              "hint": "One step is 10 km.",
+              "feedback": "Pir is 80 km east, and one step is 10 km.",
+              "stays": true
+            },
+            {
+              "id": "m-by",
+              "instruction": "Set how far north point B, Pir, is: 70 km.",
+              "action": "set",
+              "target": "map",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 7
+              },
+              "hint": "One step is 10 km.",
+              "feedback": "Pir is 70 km north, and one step is 10 km.",
+              "stays": true
+            },
+            {
+              "id": "m-words",
+              "instruction": "Lay the card with the pattern of the five villages.",
+              "action": "place",
+              "target": "m-group",
+              "to": "mwords",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Where on the map are all the dots?",
+              "feedback": "Look at where the dots are, and at the empty part of the map."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "All five villages are close together at the top right of the map. Top is north and right is east, so they are grouped in the northeast.",
+      "difficulty": 1.0
     },
     {
       "id": "check-place-both",

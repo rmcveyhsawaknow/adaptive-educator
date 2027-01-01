@@ -1,0 +1,819 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "every-kind-of-function-check",
+  "minutes": 44,
+  "title": "Show what you can do",
+  "summary": "Twenty-four tasks about graphs, forms, joining and undoing functions.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "graph-kinds",
+      "title": "Graph each kind",
+      "domains": ["math.functions.graph-kinds"],
+      "floor": 0.25
+    },
+    {
+      "id": "form-that-shows",
+      "title": "Choose the form",
+      "domains": ["math.functions.form-that-shows"],
+      "floor": 0.25
+    },
+    {
+      "id": "put-together",
+      "title": "Build a function",
+      "domains": ["math.functions.put-together"],
+      "floor": 0.25
+    },
+    {
+      "id": "undo-functions",
+      "title": "Undo a function",
+      "domains": ["math.functions.undo-functions"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-cubic",
+      "type": "choice",
+      "skills": ["math.functions.graph-kinds"],
+      "prompt": "What does the graph of y = −(x + 1)(x − 2)(x − 6) look like?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It crosses at 1, −2 and −6, with the left end down.",
+          "feedback": "x + 1 is 0 at −1."
+        },
+        {
+          "id": "b",
+          "text": "It crosses at −1, 2 and 6, with the right end up.",
+          "feedback": "The minus in front turns the ends."
+        },
+        {
+          "id": "c",
+          "text": "It crosses at −1, 2 and 6, with the left end up."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Zeros from the factors, ends from −x³",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Odd and negative: left up, right down.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-mystery",
+      "type": "choice",
+      "skills": ["math.functions.graph-kinds"],
+      "prompt": "Which rule belongs to the graph?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$y = \\frac{8}{x + 3} + 2$",
+          "feedback": "Here the gap would be at −3."
+        },
+        {
+          "id": "b",
+          "text": "$y = \\frac{8}{x - 3} + 2$"
+        },
+        {
+          "id": "c",
+          "text": "$y = \\frac{8}{x - 2} + 3$",
+          "feedback": "The two dashed lines have changed places."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where is the gap? Which height far out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Gap at 3, level line at 2. Test: x = −1 gives −2 + 2 = 0.",
+      "difficulty": 2.7,
+      "image": {
+        "src": "media/t-mystery.svg",
+        "alt": "A curve in two parts around dashed lines at x = 3 and y = 2. It crosses the x-axis at −1."
+      }
+    },
+    {
+      "id": "t-log",
+      "type": "choice",
+      "skills": ["math.functions.graph-kinds"],
+      "prompt": "What is true of the graph of $y = \\log_5 x$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It crosses the y-axis at 1.",
+          "feedback": "That is $5^x$. A log has no value at x = 0."
+        },
+        {
+          "id": "b",
+          "text": "It comes close to a level line far to the right.",
+          "feedback": "It gets flatter, but each height comes."
+        },
+        {
+          "id": "c",
+          "text": "It crosses the x-axis at 1."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "5 to the power of 0",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5⁰ = 1, so log₅ 1 = 0.",
+      "difficulty": 2.1
+    },
+    {
+      "id": "t-wave",
+      "type": "choice",
+      "skills": ["math.functions.graph-kinds"],
+      "prompt": "A wave goes from 1 to 7 and repeats after 10. Which rule fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$y = 4 + 3\\sin(10x)$",
+          "feedback": "This one repeats after 2π ÷ 10."
+        },
+        {
+          "id": "b",
+          "text": "$y = 4 + 3\\sin\\left(\\frac{\\pi}{5}x\\right)$"
+        },
+        {
+          "id": "c",
+          "text": "$y = 1 + 7\\sin\\left(\\frac{\\pi}{5}x\\right)$",
+          "feedback": "This one goes from −6 to 8."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Midline 4, amplitude 3, and 2π ÷ 10",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2π ÷ (π/5) = 10.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-form",
+      "type": "match",
+      "skills": ["math.functions.form-that-shows"],
+      "prompt": "You know three forms of the same function. Match each question with the form that answers it at once.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "When is it 0?",
+          "right": "−(x − 2)(x − 8)"
+        },
+        {
+          "id": "b",
+          "left": "What is its largest value?",
+          "right": "−(x − 5)² + 9"
+        },
+        {
+          "id": "c",
+          "left": "What is it at x = 0?",
+          "right": "−x² + 10x − 16"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Factors, square, or the number alone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Zeros 2 and 8, the top 9 at x = 5, and −16 at the start.",
+      "difficulty": 1.9
+    },
+    {
+      "id": "t-square",
+      "type": "numeric",
+      "skills": ["math.functions.form-that-shows"],
+      "prompt": "Complete the square: $x^2 + 14x + 40 = (x + 7)^2 + k$. What is k?",
+      "answer": -9,
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "(x + 7)² already holds 49."
+        },
+        {
+          "answer": 9,
+          "feedback": "40 − 49 is negative."
+        },
+        {
+          "answer": -49,
+          "feedback": "The 40 is still there."
+        }
+      ],
+      "hints": [
+        {
+          "text": "(x + 7)² = x² + 14x + 49",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 − 49 = −9. So its lowest value is −9, at x = −7.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-ball",
+      "type": "choice",
+      "skills": ["math.functions.form-that-shows"],
+      "prompt": "A ball is $h = -5(t - 1)^2 + 20$ meters high after t seconds. What can you read from this form?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It lands after 1 second.",
+          "feedback": "At t = 1 it is highest."
+        },
+        {
+          "id": "b",
+          "text": "It starts at a height of 20 meters.",
+          "feedback": "For t = 0, h = −5 + 20 = 15."
+        },
+        {
+          "id": "c",
+          "text": "At 0.5 and 1.5 seconds it is equally high."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the same for 0.5 and for 1.5?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both are half a second away from the top at t = 1.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-zero",
+      "type": "numeric",
+      "skills": ["math.functions.form-that-shows"],
+      "prompt": "The same ball: $h = -5t^2 + 10t + 15$. Factor it. After how many seconds does it land?",
+      "answer": 3,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "That is when it is highest. And −1 is before the throw."
+        },
+        {
+          "answer": 15,
+          "feedback": "That is the height at the start."
+        }
+      ],
+      "hints": [
+        {
+          "text": "−5(t² − 2t − 3)",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "−5(t − 3)(t + 1). Only 3 comes after the throw.",
+      "difficulty": 2.3,
+      "unit": "s"
+    },
+    {
+      "id": "t-rate",
+      "type": "numeric",
+      "skills": ["math.functions.form-that-shows"],
+      "prompt": "The number of bees is $4{,}000 \\cdot 1.08^t$ after t years. By how many percent does it grow each year?",
+      "answer": 8,
+      "mistakes": [
+        {
+          "answer": 108,
+          "feedback": "This is how much there is afterward."
+        },
+        {
+          "answer": 80,
+          "feedback": "1.08 is 108%, and not 180%."
+        }
+      ],
+      "hints": [
+        {
+          "text": "1.08 = 108%",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "108% − 100% = 8%.",
+      "difficulty": 2.2,
+      "unit": "%"
+    },
+    {
+      "id": "t-month",
+      "type": "choice",
+      "skills": ["math.functions.form-that-shows"],
+      "prompt": "A price rises by 9% a year: $1.09^t$. Which one shows the rate for a month?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$(1.09^{1/12})^{12t}$, so about 0.72% a month"
+        },
+        {
+          "id": "b",
+          "text": "$\\left(1 + \\frac{0.09}{12}\\right)^{t}$, so exactly 0.75% a month",
+          "feedback": "After a year, this would have grown only once by 0.75%."
+        },
+        {
+          "id": "c",
+          "text": "$(1.09^{12})^{t/12}$, so about 9% a month",
+          "feedback": "1.09¹² is the factor for 12 years."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "The exponents have to multiply to t, and the base has to be the factor for one month.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "(1/12) · 12t = t, and 1.09^(1/12) ≈ 1.0072.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "t-explicit",
+      "type": "numeric",
+      "skills": ["math.functions.put-together"],
+      "prompt": "A stack of cups is 14 cm high with one cup, and each more adds 2 cm. How high is a stack of 40 cups, in cm?",
+      "answer": 92,
+      "mistakes": [
+        {
+          "answer": 94,
+          "feedback": "From 1 cup to 40 there are 39 steps."
+        },
+        {
+          "answer": 80,
+          "feedback": "Do not forget the first cup."
+        }
+      ],
+      "hints": [
+        {
+          "text": "14 + 2 · (40 − 1)",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "14 + 78 = 92.",
+      "difficulty": 1.8,
+      "unit": "cm"
+    },
+    {
+      "id": "t-recursive",
+      "type": "choice",
+      "skills": ["math.functions.put-together"],
+      "prompt": "You have 1,000 dollars. Each year 3% is added, and then you put in 200 more. Which rule fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S(0) = 1,000, S(n) = 1.03 · S(n − 1) + 200n",
+          "feedback": "Each year only 200 are added."
+        },
+        {
+          "id": "b",
+          "text": "S(0) = 1,000, S(n) = 1.03 · S(n − 1) + 200"
+        },
+        {
+          "id": "c",
+          "text": "S(0) = 200, S(n) = 1.03 · S(n − 1) + 1,000",
+          "feedback": "Which amount is there at the start?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to the amount of the year before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Times 1.03, then plus 200.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-cool",
+      "type": "numeric",
+      "skills": ["math.functions.put-together"],
+      "prompt": "Bread of 180 °C comes into a kitchen of 20 °C. The difference halves every 15 minutes. How warm is it after 45 minutes, in °C?",
+      "answer": 40,
+      "mistakes": [
+        {
+          "answer": 22.5,
+          "feedback": "You halved the whole temperature. Only the difference to the kitchen halves."
+        },
+        {
+          "answer": 20,
+          "feedback": "That is the difference, or the kitchen. Add both."
+        },
+        {
+          "answer": 60,
+          "feedback": "That is after 30 minutes."
+        }
+      ],
+      "hints": [
+        {
+          "text": "T = 20 + 160 · 0.5^n. How many steps are 45 minutes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "160 ÷ 8 = 20, and 20 + 20 = 40.",
+      "difficulty": 2.8,
+      "unit": "°C"
+    },
+    {
+      "id": "t-profit",
+      "type": "task",
+      "skills": ["math.functions.put-together"],
+      "prompt": "Build a rule for a profit.",
+      "explanation": "The profit is (p − 1.50)(200 − 10p) − 120: what each cup earns, times the number of cups, minus the cost of the stand.",
+      "difficulty": 2.5,
+      "points": 2,
+      "goal": "A stand sells lemonade (made up). At a price of p dollars, it sells 200 − 10p cups. Each cup costs 1.50 dollars to make. The stand itself costs 120 dollars a day. Build the profit of a day: “For each cup” times “Cups” minus “Each day”. Bring one card to each chart. Three cards are left over.",
+      "materials": [
+        {
+          "id": "t-each",
+          "name": "Chart “For each cup”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-cups",
+          "name": "Chart “Cups”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-day",
+          "name": "Chart “Each day”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-c-number",
+          "name": "Card: 200 − 10p",
+          "equipment": "card"
+        },
+        {
+          "id": "t-c-wrong",
+          "name": "Card: 200p − 10",
+          "equipment": "card"
+        },
+        {
+          "id": "t-c-fixed",
+          "name": "Card: 120",
+          "equipment": "card"
+        },
+        {
+          "id": "t-c-minus",
+          "name": "Card: p − 1.50",
+          "equipment": "card"
+        },
+        {
+          "id": "t-c-plus",
+          "name": "Card: p + 1.50",
+          "equipment": "card"
+        },
+        {
+          "id": "t-c-cost",
+          "name": "Card: 1.50",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-profit-stage",
+          "title": "Build the rule",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-p1",
+              "instruction": "Bring a card to the chart “For each cup”.",
+              "action": "place",
+              "target": "t-c-minus",
+              "to": "t-each",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What is left of the price when the cup is paid?"
+            },
+            {
+              "id": "t-p2",
+              "instruction": "Bring a card to the chart “Cups”.",
+              "action": "place",
+              "target": "t-c-number",
+              "to": "t-cups",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "How many cups are sold at a price of p?"
+            },
+            {
+              "id": "t-p3",
+              "instruction": "Bring a card to the chart “Each day”.",
+              "action": "place",
+              "target": "t-c-fixed",
+              "to": "t-day",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What is paid once a day, however many cups are sold?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-parts",
+      "type": "match",
+      "skills": ["math.functions.put-together"],
+      "prompt": "A club sells T-shirts. Its profit is (p − 8)(300 − 12p) − 250 dollars at a price of p dollars. What does each part stand for? Match.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "p − 8",
+          "right": "earned with each shirt"
+        },
+        {
+          "id": "b",
+          "left": "300 − 12p",
+          "right": "number of shirts sold"
+        },
+        {
+          "id": "c",
+          "left": "250",
+          "right": "paid once, in any case"
+        },
+        {
+          "id": "d",
+          "left": "(p − 8)(300 − 12p)",
+          "right": "earned with all shirts"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which part changes with the price, and which one stays the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One factor is money for each shirt, and the other one a number of shirts. Their product is all that they earn, and 250 dollars are taken away once.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-inside",
+      "type": "numeric",
+      "skills": ["math.functions.put-together"],
+      "prompt": "f(x) = x² − 1 and g(x) = 3x. What is f(g(2))?",
+      "answer": 35,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "That is g(f(2)). Begin with the inside, g."
+        },
+        {
+          "answer": 6,
+          "feedback": "That is g(2)."
+        }
+      ],
+      "hints": [
+        {
+          "text": "First g(2).",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "g(2) = 6, and 36 − 1 = 35.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-meaning",
+      "type": "choice",
+      "skills": ["math.functions.put-together"],
+      "prompt": "w(d) is the water in a tank after d days, in liters. p(x) is the number of plants that x liters can water. What is p(w(5))?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the liters that 5 plants need",
+          "feedback": "5 goes into w first, and w wants days."
+        },
+        {
+          "id": "b",
+          "text": "the plants that the water on day 5 can serve"
+        },
+        {
+          "id": "c",
+          "text": "the days until 5 plants are watered",
+          "feedback": "What comes out of p?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Days go in. What comes out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Days, liters, plants.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-inverse",
+      "type": "choice",
+      "skills": ["math.functions.undo-functions"],
+      "prompt": "Which rule is the inverse of $f(x) = x^3 + 8$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\sqrt[3]{x} - 8$",
+          "feedback": "Undo the last step first: take 8 away, and then the root."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{1}{x^3 + 8}$",
+          "feedback": "This is 1 ÷ f."
+        },
+        {
+          "id": "c",
+          "text": "$\\sqrt[3]{x - 8}$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "y − 8 = x³",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Take 8 away, then take the cube root.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-compose",
+      "type": "order",
+      "skills": ["math.functions.undo-functions"],
+      "prompt": "Show that $g(x) = \\frac{x + 2}{5}$ undoes f(x) = 5x − 2. Work out g(f(x)), and put the lines in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "g(f(x)) = g(5x − 2)"
+        },
+        {
+          "id": "b",
+          "text": "$= \\frac{(5x - 2) + 2}{5}$"
+        },
+        {
+          "id": "c",
+          "text": "$= \\frac{5x}{5}$"
+        },
+        {
+          "id": "d",
+          "text": "= x"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which rule goes into which?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Put the whole rule of f into g. Then −2 and +2 cancel, and so do the two fives.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-wrong-pair",
+      "type": "numeric",
+      "skills": ["math.functions.undo-functions"],
+      "prompt": "Does $g(x) = \\frac{x}{3} + 9$ undo f(x) = 3x − 9? Test it: what is g(f(5))?",
+      "answer": 11,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "That would come out if g undid f. Work it out step by step."
+        },
+        {
+          "answer": 6,
+          "feedback": "That is f(5). Now put it into g."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Work out f(5) first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "f(5) = 6, and 6 ÷ 3 + 9 = 11. It is not 5, so g does not undo f.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-read-back",
+      "type": "numeric",
+      "skills": ["math.functions.undo-functions"],
+      "prompt": "The graph shows f. What is $f^{-1}(5)$?",
+      "answer": 4,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "Start at the height 5, and not at x = 5."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which point has the height 5?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "f(4) = 5, so f⁻¹(5) = 4.",
+      "difficulty": 1.9,
+      "image": {
+        "src": "media/t-read-back.svg",
+        "alt": "A rising graph of straight pieces through (0, 1), (2, 2), (4, 5), (6, 7) and (8, 9)."
+      }
+    },
+    {
+      "id": "t-restrict",
+      "type": "choice",
+      "skills": ["math.functions.undo-functions"],
+      "prompt": "f(x) = (x − 4)² + 1. Which piece and inverse belong together?",
+      "options": [
+        {
+          "id": "a",
+          "text": "all x, with $4 \\pm \\sqrt{x - 1}$",
+          "feedback": "Two outputs for one input make no function."
+        },
+        {
+          "id": "b",
+          "text": "x ≥ 4, with $4 + \\sqrt{x - 1}$"
+        },
+        {
+          "id": "c",
+          "text": "x ≥ 1, with $1 + \\sqrt{x - 4}$",
+          "feedback": "The turning point is at x = 4, and its height is 1."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where does f only rise? Then solve for x.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From 4 on, f rises. (x − 4)² = y − 1, so x = 4 + √(y − 1).",
+      "difficulty": 2.9
+    },
+    {
+      "id": "t-time",
+      "type": "numeric",
+      "skills": ["math.functions.undo-functions"],
+      "prompt": "A value falls as $V = 8{,}000 \\cdot 0.5^{t}$, with t in years. After how many years is it 500?",
+      "answer": 4,
+      "mistakes": [
+        {
+          "answer": 16,
+          "feedback": "500 is a 16th of it. How many halvings are this?"
+        }
+      ],
+      "hints": [
+        {
+          "text": "500 ÷ 8,000 = 0.0625",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.5^t = 0.0625, so t = log₀.₅ 0.0625 = 4.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-log-solve",
+      "type": "numeric",
+      "skills": ["math.functions.undo-functions"],
+      "prompt": "Solve $3\\log_2 x = 15$.",
+      "answer": 32,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "That is log₂ x. Now undo the log."
+        },
+        {
+          "answer": 25,
+          "feedback": "2 to the power of 5 is 32, and not 5²."
+        }
+      ],
+      "hints": [
+        {
+          "text": "First divide by 3. Then take the power.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "log₂ x = 5, so x = 2⁵ = 32.",
+      "difficulty": 2.5
+    }
+  ]
+}

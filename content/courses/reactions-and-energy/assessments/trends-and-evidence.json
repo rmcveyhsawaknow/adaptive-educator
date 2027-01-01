@@ -1,0 +1,370 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "trends-and-evidence",
+  "minutes": 20,
+  "title": "Trends and evidence",
+  "summary": "Ten tasks: predict with the table, explain a trend, and change an explanation when new evidence comes.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-order-metals",
+      "type": "order",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "Put these in order of how readily they give an electron away. Begin with the one that gives it away **least** readily. (Cesium stands at the bottom of the first column, and lithium at the top.)",
+      "entries": [
+        {
+          "id": "a",
+          "text": "lithium"
+        },
+        {
+          "id": "b",
+          "text": "sodium"
+        },
+        {
+          "id": "c",
+          "text": "potassium"
+        },
+        {
+          "id": "d",
+          "text": "cesium"
+        }
+      ],
+      "explanation": "Farther down, the outer electron is farther away and better shielded, so it leaves more easily.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-why-down",
+      "type": "choice",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "Why does potassium react more violently with water than lithium?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has more outer electrons to give away than lithium has.",
+          "feedback": "Both have one."
+        },
+        {
+          "id": "b",
+          "text": "Its nucleus has less positive charge, so it holds nothing.",
+          "feedback": "It has more. What keeps the outer electron from feeling it?"
+        },
+        {
+          "id": "c",
+          "text": "Its outer electron is farther from the nucleus, and more inner layers shield it."
+        }
+      ],
+      "answer": "c",
+      "explanation": "The larger distance and the shielding win over the stronger nucleus.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-across",
+      "type": "choice",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "Sodium, magnesium and aluminum stand side by side in one row. Which one gives electrons away most readily, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "sodium, because its nucleus holds the outer layer most weakly"
+        },
+        {
+          "id": "b",
+          "text": "aluminum, because it has the most outer electrons to give",
+          "feedback": "It has more to give, but each one is held more tightly."
+        },
+        {
+          "id": "c",
+          "text": "all three equally, because their outer electrons are in the same layer",
+          "feedback": "The layer is the same. The nucleus is not."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Along a row, the nucleus gets more positive while the layer stays the same.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-iodine",
+      "type": "choice",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "Iodine stands below bromine. You mix bromine water with potassium iodide, KI. What do you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because iodide already has its full eight outer electrons.",
+          "feedback": "It has. But who pulls more strongly?"
+        },
+        {
+          "id": "b",
+          "text": "Bromine takes electrons from the iodide ions, and iodine appears."
+        },
+        {
+          "id": "c",
+          "text": "Potassium metal appears, because bromine drives it out.",
+          "feedback": "Potassium would have to take an electron back. It gives them away."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Bromine is higher in the column, so it pulls electrons more strongly: Br₂ + 2 I⁻ → 2 Br⁻ + I₂.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-both-trends",
+      "type": "choice",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "An unknown metal X stands **right of** calcium in the row, and **below** magnesium’s row. For which partner can you be sure that it gives electrons away **more** readily than X?",
+      "options": [
+        {
+          "id": "a",
+          "text": "for magnesium, since it is higher up in the table",
+          "feedback": "Magnesium is higher, and this speaks for X. The two trends do not agree."
+        },
+        {
+          "id": "b",
+          "text": "for calcium, since it is in the same row and farther left"
+        },
+        {
+          "id": "c",
+          "text": "for no metal, since X is unknown",
+          "feedback": "The place in the table tells you something."
+        }
+      ],
+      "answer": "b",
+      "explanation": "In one row, the metal on the left gives its electrons more readily. For magnesium, the two trends point in different directions.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-revise-gas",
+      "type": "choice",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "A student explains: “Xenon has eight outer electrons, so it never reacts.” Then the student sees a jar with a solid made of xenon and fluorine. Which change of the explanation is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The rule of eight is false, and the table is of no use for predictions.”",
+          "feedback": "It still predicts thousands of compounds."
+        },
+        {
+          "id": "b",
+          "text": "“The solid can’t be real, because it breaks the rule.”",
+          "feedback": "It stands in the jar. A rule must follow the evidence."
+        },
+        {
+          "id": "c",
+          "text": "“Eight outer electrons are held tightly, but in a large atom they are far out, so something that pulls very strongly can take some.”"
+        }
+      ],
+      "answer": "c",
+      "explanation": "The new version keeps what was right, and explains the new solid with the trend down the column. That is why it was xenon, and not neon.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-revise-pile",
+      "type": "choice",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "Ana explains: “Iron rusts because water eats it.” New evidence: a nail in water **without** oxygen stays clean for months. A nail in dry air stays clean, too. A nail in water with air rusts. Which new version fits all three?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Iron gives electrons to oxygen, and this needs water to happen.”"
+        },
+        {
+          "id": "b",
+          "text": "“Iron rusts because of oxygen alone.”",
+          "feedback": "Then the nail in dry air would rust."
+        },
+        {
+          "id": "c",
+          "text": "“Water eats iron, but only slowly, so the first nail needs more time.”",
+          "feedback": "The third nail rusted in the same time. What did it have?"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Both are needed. Oxygen takes the electrons, and water carries the ions.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-what-explains",
+      "type": "multi",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "What belongs in a good explanation of why calcium reacts faster with water than magnesium does? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both have two outer electrons."
+        },
+        {
+          "id": "b",
+          "text": "In calcium, the outer electrons are one layer farther out."
+        },
+        {
+          "id": "c",
+          "text": "Calcium was discovered later.",
+          "feedback": "This has nothing to do with its atoms."
+        },
+        {
+          "id": "d",
+          "text": "An electron that is held weakly leaves more easily."
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "explanation": "The same number of electrons, a larger distance, a weaker hold: together they make the explanation.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-formula-trend",
+      "type": "numeric",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "Gallium stands below aluminum, in column 13. How many chlorine atoms does **one** atom of gallium take in its usual compound with chlorine?",
+      "answer": 3,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "Column 13 has more than one outer electron."
+        },
+        {
+          "answer": 13,
+          "feedback": "Take away 10 from the column number."
+        }
+      ],
+      "explanation": "Three outer electrons, and each chlorine takes one: GaCl₃, like AlCl₃.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-build-halogen",
+      "type": "task",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "Build an explanation, and exchange a part, with no hints.",
+      "explanation": "The same outer electrons make one family. The distance to the nucleus makes the trend. And the third test speaks against “does not react”.",
+      "difficulty": 2.5,
+      "points": 2,
+      "goal": "Three gases flow over hot iron wool. With chlorine, the wool glows brightly. With bromine, it glows, too, but less. With iodine, there is no glow, but slowly a new solid forms. A student wrote: “Iodine does not react with iron.” Put a better explanation together: one card on each chart. Three cards are left over.",
+      "materials": [
+        {
+          "id": "t-build-halogen-c1",
+          "name": "Chart “Claim”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-halogen-c2",
+          "name": "Chart “What is alike”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-halogen-c3",
+          "name": "Chart “What is different”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-halogen-c4",
+          "name": "Chart “New sentence on iodine”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-halogen-k2",
+          "name": "Card: All three have seven outer electrons",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-halogen-k4",
+          "name": "Card: Iodine reacts with iron, too, but slowly",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-halogen-x2",
+          "name": "Card: Chlorine is a gas, so it is lighter and faster",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-halogen-k1",
+          "name": "Card: Down the column, the elements take electrons less readily",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-halogen-k3",
+          "name": "Card: Farther down, a new electron is farther from the nucleus",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-halogen-x1",
+          "name": "Card: Iodine has no outer electrons",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-halogen-x3",
+          "name": "Card: Iodine does not react with iron",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-build-halogen-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-build-halogen-p1",
+              "instruction": "Put the card that fits on the chart “Claim”.",
+              "action": "place",
+              "target": "t-build-halogen-k1",
+              "to": "t-build-halogen-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The claim names the trend."
+            },
+            {
+              "id": "t-build-halogen-p2",
+              "instruction": "Put the card that fits on the chart “What is alike”.",
+              "action": "place",
+              "target": "t-build-halogen-k2",
+              "to": "t-build-halogen-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What makes them one family?"
+            },
+            {
+              "id": "t-build-halogen-p3",
+              "instruction": "Put the card that fits on the chart “What is different”.",
+              "action": "place",
+              "target": "t-build-halogen-k3",
+              "to": "t-build-halogen-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Why does the pull get weaker?"
+            },
+            {
+              "id": "t-build-halogen-p4",
+              "instruction": "Put the card that fits on the chart “New sentence on iodine”.",
+              "action": "place",
+              "target": "t-build-halogen-k4",
+              "to": "t-build-halogen-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What does the third test show?"
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "sources": ["halogens-iron"]
+    }
+  ]
+}

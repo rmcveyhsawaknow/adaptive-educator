@@ -5,7 +5,7 @@
   "summary": "You compare systems by the same questions, and see how taking part has changed.",
   "skills": ["social-studies.civics.citizens-and-systems"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 22,
   "steps": [
     {
       "id": "recall",
@@ -168,6 +168,157 @@
           "difficulty": 2.8
         }
       ]
+    },
+    {
+      "id": "try-good-citizens",
+      "type": "check",
+      "title": "Does it make good citizens?",
+      "item": {
+        "id": "good-citizens-all",
+        "type": "choice",
+        "skills": ["social-studies.civics.citizens-and-systems"],
+        "prompt": "(Made-up) In city A, people get a letter: “Vote on Sunday: new bridge, yes or no.” In city B, there are first two evenings at which neighbors and engineers talk, and then the vote. Use question 5. What is the best judgment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A is better, since it is quicker and nobody has to leave the house on two evenings",
+            "feedback": "This is about comfort. What is question 5 about?"
+          },
+          {
+            "id": "b",
+            "text": "Both are the same, since in both of them every adult has one vote",
+            "feedback": "That answers question 1."
+          },
+          {
+            "id": "c",
+            "text": "B helps people more to be informed and to hear others, though it reaches only those who have time in the evening"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Informed, talking with others, caring for more than oneself.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A vote counts opinions. Talking first can change them. The fair answer also names the limit: who can’t come?",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-compare-build",
+      "type": "check",
+      "title": "Build a whole comparison",
+      "item": {
+        "id": "compare-systems",
+        "type": "task",
+        "skills": ["social-studies.civics.citizens-and-systems"],
+        "prompt": "Compare two systems by the same questions.",
+        "explanation": "The same questions are asked of both. Neither wins all of them. So a fair judgment says at what each one is better.",
+        "difficulty": 2.7,
+        "points": 2,
+        "goal": "(Made-up) **Norrby** is ruled by a council that all adults elect every four years. A court can stop its decisions. Citizens are asked for nothing between elections. **Sund** decides in a monthly meeting of all who come. Most weeks, 80 of 2,000 come, and nobody can stop them. Put the card with the reason on each chart. Two cards are left over.",
+        "materials": [
+          {
+            "id": "compare-systems-c1",
+            "name": "Chart “Who decides? Norrby is stronger”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "compare-systems-c2",
+            "name": "Chart “Protects a minority? Norrby is stronger”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "compare-systems-c3",
+            "name": "Chart “Helps people to be good citizens? Sund is stronger”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "compare-systems-k2",
+            "name": "Card: a court can stop a decision",
+            "equipment": "card"
+          },
+          {
+            "id": "compare-systems-x1",
+            "name": "Card: its streets are cleaner",
+            "equipment": "card"
+          },
+          {
+            "id": "compare-systems-k1",
+            "name": "Card: all adults choose the council",
+            "equipment": "card"
+          },
+          {
+            "id": "compare-systems-k3",
+            "name": "Card: people meet and talk each month",
+            "equipment": "card"
+          },
+          {
+            "id": "compare-systems-x2",
+            "name": "Card: it is older",
+            "equipment": "card"
+          }
+        ],
+        "stages": [
+          {
+            "id": "compare-systems-stage",
+            "title": "Put it together",
+            "ordered": false,
+            "steps": [
+              {
+                "id": "compare-systems-p1",
+                "instruction": "Put the card that fits on the chart “Who decides? Norrby is stronger”.",
+                "action": "place",
+                "target": "compare-systems-k1",
+                "to": "compare-systems-c1",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "80 of 2,000 is few."
+              },
+              {
+                "id": "compare-systems-p2",
+                "instruction": "Put the card that fits on the chart “Protects a minority? Norrby is stronger”.",
+                "action": "place",
+                "target": "compare-systems-k2",
+                "to": "compare-systems-c2",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "Who can stop a majority?"
+              },
+              {
+                "id": "compare-systems-p3",
+                "instruction": "Put the card that fits on the chart “Helps people to be good citizens? Sund is stronger”.",
+                "action": "place",
+                "target": "compare-systems-k3",
+                "to": "compare-systems-c3",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "What do people learn by taking part?"
+              }
+            ]
+          }
+        ],
+        "hazards": [],
+        "hints": [
+          {
+            "text": "Ask each of the three questions of both towns.",
+            "cost": 0.25
+          }
+        ]
+      }
     },
     {
       "id": "changed",

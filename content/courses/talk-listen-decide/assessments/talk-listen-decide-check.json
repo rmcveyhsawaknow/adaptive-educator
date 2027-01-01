@@ -1,0 +1,968 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "talk-listen-decide-check",
+  "minutes": 36,
+  "title": "Show what you can do",
+  "summary": "Twenty-one tasks on preparing, leading, asking, settling, weighing and speaking.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "prepare-and-lead",
+      "title": "Prepare and lead",
+      "domains": ["ela.speaking.prepare-and-lead"],
+      "floor": 0.25
+    },
+    {
+      "id": "deepen-and-settle",
+      "title": "Dig and settle",
+      "domains": ["ela.speaking.deepen-and-settle"],
+      "floor": 0.25
+    },
+    {
+      "id": "weigh-media-and-speakers",
+      "title": "Weigh media and speakers",
+      "domains": ["ela.speaking.weigh-media-and-speakers"],
+      "floor": 0.25
+    },
+    {
+      "id": "speak-with-media",
+      "title": "Show and speak",
+      "domains": ["ela.speaking.speak-with-media"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-notes",
+      "type": "multi",
+      "skills": ["ela.speaking.prepare-and-lead"],
+      "prompt": "You prepare for a talk: should the library open on Sundays? Which **two** notes help the group most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“On Saturdays, 140 people come. Door counter, March.”"
+        },
+        {
+          "id": "b",
+          "text": "“Sundays are boring.”",
+          "feedback": "Can one look this up?"
+        },
+        {
+          "id": "c",
+          "text": "“One more day costs $18,000 a year. Budget, page 12.”"
+        },
+        {
+          "id": "d",
+          "text": "“My uncle is against it.”",
+          "feedback": "What is his reason?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which ones can be found again?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Facts with their place. The group can check them and then talk.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-against",
+      "type": "choice",
+      "skills": ["ela.speaking.prepare-and-lead"],
+      "prompt": "You are for the open Sunday. You find out that a town nearby tried it, and only 20 people came. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I keep it to myself, and hope that nobody in the group has heard of that town or asks me.",
+          "feedback": "And if somebody does?"
+        },
+        {
+          "id": "b",
+          "text": "I change sides at once.",
+          "feedback": "One town, one try. What was different there?"
+        },
+        {
+          "id": "c",
+          "text": "I bring it, with its source, and ask what was different there."
+        },
+        {
+          "id": "d",
+          "text": "I say that the other town did it wrong.",
+          "feedback": "How do you know?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "You want a good decision.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It makes you easy to believe, and the question may show how to do it better.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "t-agree",
+      "type": "task",
+      "skills": ["ela.speaking.prepare-and-lead"],
+      "prompt": "Make an agreement for a group, with no hints.",
+      "explanation": "A question that can be answered, a rule that one can see, a task with a name and a date, and a way to decide.",
+      "difficulty": 2.8,
+      "points": 3,
+      "goal": "Ten neighbors want to plan a street party. Put the card that fits on each chart. Two cards are left over.",
+      "materials": [
+        {
+          "id": "t-agree-c1",
+          "name": "Chart “Question”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-agree-c2",
+          "name": "Chart “Rule”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-agree-c3",
+          "name": "Chart “Task”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-agree-c4",
+          "name": "Chart “How we decide”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-agree-k2",
+          "name": "Card: Nobody speaks twice before all have spoken once.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-agree-k4",
+          "name": "Card: If not all agree after an hour, we vote.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-agree-x2",
+          "name": "Card: Somebody could ask the town one day.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-agree-k1",
+          "name": "Card: Where and when do we hold the party, with at most $200?",
+          "equipment": "card"
+        },
+        {
+          "id": "t-agree-k3",
+          "name": "Card: Rosa asks the town for a permit by June 1.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-agree-x1",
+          "name": "Card: Everybody should be a bit nicer.",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-agree-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-agree-p1",
+              "instruction": "Put the card that fits on the chart “Question”.",
+              "action": "place",
+              "target": "t-agree-k1",
+              "to": "t-agree-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which card can be answered at the end?"
+            },
+            {
+              "id": "t-agree-p2",
+              "instruction": "Put the card that fits on the chart “Rule”.",
+              "action": "place",
+              "target": "t-agree-k2",
+              "to": "t-agree-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Can one see if it is kept?"
+            },
+            {
+              "id": "t-agree-p3",
+              "instruction": "Put the card that fits on the chart “Task”.",
+              "action": "place",
+              "target": "t-agree-k3",
+              "to": "t-agree-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Who, what, when?"
+            },
+            {
+              "id": "t-agree-p4",
+              "instruction": "Put the card that fits on the chart “How we decide”.",
+              "action": "place",
+              "target": "t-agree-k4",
+              "to": "t-agree-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What happens if they do not agree?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-way",
+      "type": "match",
+      "skills": ["ela.speaking.prepare-and-lead"],
+      "prompt": "Match each case with the way to decide that fits best.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "A boat takes on water.",
+          "right": "one decides"
+        },
+        {
+          "id": "b",
+          "left": "Two partners buy a truck.",
+          "right": "all agree"
+        },
+        {
+          "id": "c",
+          "left": "900 members choose a new name.",
+          "right": "vote"
+        }
+      ],
+      "hints": [
+        {
+          "text": "How much time is there, and how many are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Danger, two who must both pay, and 900 who can’t all talk.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-silent",
+      "type": "choice",
+      "skills": ["ela.speaking.prepare-and-lead"],
+      "prompt": "You lead a talk. Two have spoken eight times, and four not at all. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Let us hear those who have not spoken yet. Would one of you like to begin?”"
+        },
+        {
+          "id": "b",
+          "text": "I let it run, as these two know a lot about the matter, and the others can learn from them.",
+          "feedback": "What do the four know?"
+        },
+        {
+          "id": "c",
+          "text": "“You two, be quiet now!”",
+          "feedback": "Will they help you after that?"
+        },
+        {
+          "id": "d",
+          "text": "I end the talk, since it does not work.",
+          "feedback": "There are four voices that you have not heard."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Open the door, and push nobody.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It makes room without blaming anybody.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-deeper",
+      "type": "choice",
+      "skills": ["ela.speaking.deepen-and-settle"],
+      "prompt": "“Phones make people lonely.” Which question brings the talk further?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do you have a phone yourself, and how many hours a day do you look at it?",
+          "feedback": "At the person."
+        },
+        {
+          "id": "b",
+          "text": "Is it the phone, or do lonely people use it more? How could we find out?"
+        },
+        {
+          "id": "c",
+          "text": "Isn’t that sad?",
+          "feedback": "It asks for a yes."
+        },
+        {
+          "id": "d",
+          "text": "Who wants to say something?",
+          "feedback": "About what?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one tests the link in the claim?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It looks under the claim: does one thing cause the other, or is it the other way around?",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-kinds",
+      "type": "match",
+      "skills": ["ela.speaking.deepen-and-settle"],
+      "prompt": "Match each question with what it does.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "What do you call “a lot”?",
+          "right": "makes clear"
+        },
+        {
+          "id": "b",
+          "left": "Who measured that?",
+          "right": "asks for proof"
+        },
+        {
+          "id": "c",
+          "left": "What if it rains all week?",
+          "right": "tests the idea"
+        },
+        {
+          "id": "d",
+          "left": "What do the cooks say?",
+          "right": "adds a side"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is there after each question that was not there before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A clear word, a ground, a test and a new voice.",
+      "difficulty": 1.9
+    },
+    {
+      "id": "t-challenge",
+      "type": "order",
+      "skills": ["ela.speaking.deepen-and-settle"],
+      "prompt": "Somebody wants to cut down all the old trees at the school, for safety. You do not agree. Put your sentences in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "You want nobody to be hurt by a falling branch. Did I get that right?"
+        },
+        {
+          "id": "b",
+          "text": "I want that, too."
+        },
+        {
+          "id": "c",
+          "text": "But a report of the town says that only two of the nine trees are sick."
+        },
+        {
+          "id": "d",
+          "text": "Could we cut these two, and have the others checked each fall?"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say it back first, and then bring your fact.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "His aim, what you share, your fact, and a way that holds both.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "t-quarrel",
+      "type": "choice",
+      "skills": ["ela.speaking.deepen-and-settle"],
+      "prompt": "“The pool was closed for a year!” “No, for three months!” It turns out that the large pool was closed for a year, and the small one for three months. What kind of quarrel was it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "one about what matters more",
+          "feedback": "Did anybody weigh anything?"
+        },
+        {
+          "id": "b",
+          "text": "one about words: each meant another pool"
+        },
+        {
+          "id": "c",
+          "text": "one that only a vote can settle",
+          "feedback": "Can people vote on what happened?"
+        },
+        {
+          "id": "d",
+          "text": "one in which somebody lied",
+          "feedback": "Both were right about what they meant."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did each mean by “the pool”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "As soon as the word is clear, there is nothing left to fight about.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-settle",
+      "type": "task",
+      "skills": ["ela.speaking.deepen-and-settle"],
+      "prompt": "Sum up and settle, with no hints.",
+      "explanation": "What all want, where they differ, what has to be counted, and a try with a date.",
+      "difficulty": 3.1,
+      "points": 3,
+      "goal": "Side A wants the street in front of the school closed to cars. Side B has a shop there and needs its customers. Put the card that fits on each chart. Two cards are left over. (Made up.)",
+      "materials": [
+        {
+          "id": "t-settle-c1",
+          "name": "Chart “We agree”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-settle-c2",
+          "name": "Chart “We do not agree”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-settle-c3",
+          "name": "Chart “Still open”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-settle-c4",
+          "name": "Chart “Plan”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-settle-k2",
+          "name": "Card: One side wants no cars at all in front of the school, the other wants the street open for its customers.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-settle-k4",
+          "name": "Card: Close it from 7:30 to 8:15 for a month, and then look again.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-settle-x2",
+          "name": "Card: Close it for good, and now.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-settle-k1",
+          "name": "Card: Nobody wants a child to be hit by a car.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-settle-k3",
+          "name": "Card: How many customers come by car? Ben counts them by Friday.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-settle-x1",
+          "name": "Card: The shops think only of their money.",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-settle-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-settle-p1",
+              "instruction": "Put the card that fits on the chart “We agree”.",
+              "action": "place",
+              "target": "t-settle-k1",
+              "to": "t-settle-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Who would sign this?"
+            },
+            {
+              "id": "t-settle-p2",
+              "instruction": "Put the card that fits on the chart “We do not agree”.",
+              "action": "place",
+              "target": "t-settle-k2",
+              "to": "t-settle-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which card names the quarrel?"
+            },
+            {
+              "id": "t-settle-p3",
+              "instruction": "Put the card that fits on the chart “Still open”.",
+              "action": "place",
+              "target": "t-settle-k3",
+              "to": "t-settle-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What can be found out, by whom, and by when?"
+            },
+            {
+              "id": "t-settle-p4",
+              "instruction": "Put the card that fits on the chart “Plan”.",
+              "action": "place",
+              "target": "t-settle-k4",
+              "to": "t-settle-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "It gives both sides something."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-two-numbers",
+      "type": "choice",
+      "skills": ["ela.speaking.weigh-media-and-speakers"],
+      "prompt": "The town writes: “12 accidents on Main Street last year.” A group of parents writes: “34.” You look: the town counts accidents with the police, and the parents also count falls from bikes without a car. What do you tell the group?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The parents have made it up, since the police have to know about every accident. So we take 12 and do not speak of the other number.”",
+          "feedback": "They have counted something else."
+        },
+        {
+          "id": "b",
+          "text": "“It was 23, as the truth is in the middle.”",
+          "feedback": "Nobody has counted 23."
+        },
+        {
+          "id": "c",
+          "text": "“Both are right. 12 came to the police, and 34 is with all falls. For our question, we need to know which ones matter.”"
+        },
+        {
+          "id": "d",
+          "text": "“We leave out both numbers.”",
+          "feedback": "Then we know less than before."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does each one count?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The two do not fight each other. They answer two questions.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "t-sources",
+      "type": "multi",
+      "skills": ["ela.speaking.weigh-media-and-speakers"],
+      "prompt": "Was the festival a success? You have a film made by the festival, the counter at the gate (4,100 people came, and 2,600 came back on the second day), 300 answers on a form, and a song. Which **two** tell you most about what the **visitors** thought and did?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the film",
+          "feedback": "Who made it, and what for?"
+        },
+        {
+          "id": "b",
+          "text": "the 300 answers"
+        },
+        {
+          "id": "c",
+          "text": "the counter at the gate"
+        },
+        {
+          "id": "d",
+          "text": "the song",
+          "feedback": "It is fun. What does it count?"
+        }
+      ],
+      "answers": ["b", "c"],
+      "hints": [
+        {
+          "text": "Which ones come from many visitors, and not from somebody who wants to sell something?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The answers tell what they thought, and the counter tells what they did: more than half came back. The film shows only what the festival wanted to show.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-medium",
+      "type": "choice",
+      "skills": ["ela.speaking.weigh-media-and-speakers"],
+      "prompt": "You want to find out if a new bridge **shakes** when a truck drives over it. What helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the speech at the opening, in which the mayor thanks all who have built the bridge",
+          "feedback": "Would it speak of shaking?"
+        },
+        {
+          "id": "b",
+          "text": "a painting of the bridge",
+          "feedback": "It does not move."
+        },
+        {
+          "id": "c",
+          "text": "a video with a full glass of water on the bridge, filmed without a cut"
+        },
+        {
+          "id": "d",
+          "text": "the price of the bridge",
+          "feedback": "Cost and shaking are two things."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can show a movement?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A film shows movement, and without a cut one can trust it. Measuring would be better still.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-traps",
+      "type": "match",
+      "skills": ["ela.speaking.weigh-media-and-speakers"],
+      "prompt": "Match each sentence with the link that does not hold.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Either this team, or no team at all!",
+          "right": "only two"
+        },
+        {
+          "id": "b",
+          "left": "First no cake, and soon no food at all.",
+          "right": "slide"
+        },
+        {
+          "id": "c",
+          "left": "He is 16. What can he know about buses?",
+          "right": "at a person"
+        },
+        {
+          "id": "d",
+          "left": "I wore red socks, and we won.",
+          "right": "after, so"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which step is missing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "None of them shows what it claims.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-speaker",
+      "type": "choice",
+      "skills": ["ela.speaking.weigh-media-and-speakers"],
+      "prompt": "A speaker: “I have sold cars for 30 years. Trust me, folks: a bus lane kills every shop. Ask anybody!” What is the best judgment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A good speaker, as he knows the town and its people.",
+          "feedback": "What has he shown?"
+        },
+        {
+          "id": "b",
+          "text": "He sells cars, so what he says is wrong.",
+          "feedback": "At the person. His view is a reason to check, and no proof."
+        },
+        {
+          "id": "c",
+          "text": "Too few jokes.",
+          "feedback": "This is not what counts."
+        },
+        {
+          "id": "d",
+          "text": "He has an interest in cars, “every shop” is much too large, and “ask anybody” is no evidence. One would have to look at a street with a bus lane."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "View, size of the claim, evidence.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You name what is missing and what would help, and you leave the person alone.",
+      "difficulty": 3.1
+    },
+    {
+      "id": "t-weight",
+      "type": "choice",
+      "skills": ["ela.speaking.weigh-media-and-speakers"],
+      "prompt": "In a talk on a new medicine, the speaker says very quickly: “One in five had headaches.” Then, slowly and loudly: “And *eighty* of a hundred felt better!” What do you note?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He should have left out the headaches, as they only make people afraid of a good medicine.",
+          "feedback": "That would be worse."
+        },
+        {
+          "id": "b",
+          "text": "Both are equally clear to all in the hall.",
+          "feedback": "Were they equally loud?"
+        },
+        {
+          "id": "c",
+          "text": "He puts weight on the good number. I note both, and ask how bad the headaches were."
+        },
+        {
+          "id": "d",
+          "text": "The medicine is bad.",
+          "feedback": "We do not know this."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Listen to what is quick and quiet.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One in five is twenty in a hundred. Side by side, both numbers tell you more than the voice.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "t-job",
+      "type": "match",
+      "skills": ["ela.speaking.speak-with-media"],
+      "prompt": "Match each aim with what does the job best.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "how a knot is tied, move by move",
+          "right": "short film"
+        },
+        {
+          "id": "b",
+          "left": "that rent has doubled in ten years",
+          "right": "graph"
+        },
+        {
+          "id": "c",
+          "left": "how a rare bird calls",
+          "right": "sound"
+        },
+        {
+          "id": "d",
+          "left": "where the exits are",
+          "right": "map"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it a movement, a change, a noise or a place?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First the job, then the medium.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-slide",
+      "type": "choice",
+      "skills": ["ela.speaking.speak-with-media"],
+      "prompt": "You have one minute and this graph: the trash of your school fell from 80 bags a week to 50 since March. What do you **say** with it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“As you can all see, here is a graph.”",
+          "feedback": "What should they see in it?"
+        },
+        {
+          "id": "b",
+          "text": "all numbers, one after the other, from left to right, and then once more from right to left",
+          "feedback": "They can read."
+        },
+        {
+          "id": "c",
+          "text": "“Each bar is one month. We now throw away 30 fewer bags each week.” Then I wait."
+        },
+        {
+          "id": "d",
+          "text": "nothing, as a picture speaks for itself",
+          "feedback": "Does it say why it matters?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What are the bars, and what do they mean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First how to read it, then what it means, and then time to look.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-picture",
+      "type": "choice",
+      "skills": ["ela.speaking.speak-with-media"],
+      "prompt": "For your talk on the old theater, you find a great photo. In truth, it shows a theater in another city. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I show it, as all old theaters look alike, and the photo makes people want to help ours.",
+          "feedback": "And if somebody knows it?"
+        },
+        {
+          "id": "b",
+          "text": "I don’t show it as ours. I take a photo of our theater, even if it is less beautiful."
+        },
+        {
+          "id": "c",
+          "text": "I show it, and hope that nobody asks.",
+          "feedback": "Would you hope that if it were all right?"
+        },
+        {
+          "id": "d",
+          "text": "I show it in black and white.",
+          "feedback": "This changes the color, and not the truth."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would the picture say that is not true?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Your picture is evidence. If it is wrong, people will doubt the rest as well.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "t-formal",
+      "type": "choice",
+      "skills": ["ela.speaking.speak-with-media"],
+      "prompt": "You speak for your class before the town council. Which beginning fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hi everybody, so, um, we’re here because of the skate thing.",
+          "feedback": "For your friends, fine."
+        },
+        {
+          "id": "b",
+          "text": "Honorable ones, we hereby humbly approach your illustrious assembly.",
+          "feedback": "Two hundred years too late."
+        },
+        {
+          "id": "c",
+          "text": "Me and my class wants a skate park.",
+          "feedback": "Look at the forms."
+        },
+        {
+          "id": "d",
+          "text": "Good evening. We are a class of juniors, and we have a plan for the empty lot on Oak Street."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Polite, right, and short.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A greeting, who you are, and what it is about. Everybody knows at once why to listen.",
+      "difficulty": 2.1
+    },
+    {
+      "id": "t-adapt",
+      "type": "choice",
+      "skills": ["ela.speaking.speak-with-media"],
+      "prompt": "You have to say: “The water is not safe to drink until it has been boiled.” Who needs which version? Choose the one that fits a **sign in a kindergarten**.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Consumption prior to boiling is prohibited.",
+          "feedback": "Who can read this at five?"
+        },
+        {
+          "id": "b",
+          "text": "Dude, don’t.",
+          "feedback": "Don’t what?"
+        },
+        {
+          "id": "c",
+          "text": "A picture of a tap with a red line across, and: “Do not drink! Ask a grown-up.”"
+        },
+        {
+          "id": "d",
+          "text": "The water is not safe to drink until it has been boiled, as tests of May 3 have shown.",
+          "feedback": "For the parents, it is right."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "They are five years old, and it has to work at once.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A picture, three short words and somebody to ask.",
+      "difficulty": 3.0
+    }
+  ]
+}

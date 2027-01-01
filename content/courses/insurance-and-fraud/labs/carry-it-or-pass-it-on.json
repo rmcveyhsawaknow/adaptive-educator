@@ -1,13 +1,13 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "carry-it-or-pass-it-on",
-  "minutes": 18,
+  "minutes": 14,
   "title": "Carry it or pass it on?",
   "summary": "Compare two policies in numbers, then decide what to do with six risks.",
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["social-studies.economics.insurance-choices"],
   "difficulty": 2.05,
-  "goal": "Omar has \\$2,000 in savings. All numbers are made up. Do parts 1 and 2 in order.\n\n1. *Two policies.* Policy A costs \\$100 a month and has a deductible of \\$500. Policy B costs \\$950 a year and has a deductible of \\$1,500. On the chart “One year”, set bar 1 to what A costs in a year without a crash, and bar 2 to what A costs with one crash of \\$5,000. Set bars 3 and 4 in the same way for B.\n2. *When does B win?* Set the line “Years” to the number of years without a crash after which B has saved its higher deductible.\n3. *Six risks.* Bring a loss that could ruin him to “Insure it”. Bring a small loss that he can pay from his savings to “Keep it”. Bring a risk that he can make smaller with a simple habit to “Lower it”.",
+  "goal": "Omar has \\$2,000 in savings. All numbers are made up. Do the three parts in order.\n\n1. *Two policies.* Policy A costs \\$100 a month and has a deductible of \\$500. Policy B costs \\$950 a year and has a deductible of \\$1,500. On the chart “One year”, set bar 1 to what A costs in a year without a crash, and bar 2 to what A costs with one crash of \\$5,000. Set bars 3 and 4 in the same way for B.\n2. *When does B win?* Set the line “Years” to the number of years without a crash after which B has saved the *difference* between the two deductibles.\n3. *Six risks.* First ask if the loss could ruin him. If so, bring it to “Insure it”. If not, ask if *he* makes the loss likely by a bad habit. Then bring it to “Lower it”. Bring all other losses to “Keep it”: they are small, and he can pay them from his savings.",
   "materials": [
     {
       "id": "year",
@@ -55,12 +55,12 @@
     },
     {
       "id": "r-cup",
-      "name": "Cup “His cup breaks”",
+      "name": "Cup “A guest drops a cup”",
       "equipment": "thing-cup"
     },
     {
       "id": "r-pass",
-      "name": "Padlock “A thief guesses his password, 1234”",
+      "name": "Padlock “A thief guesses the password of his music app, 1234”",
       "equipment": "thing-padlock"
     },
     {
@@ -122,7 +122,7 @@
             "value": 950
           },
           "hint": "The price is for a year already.",
-          "feedback": "950."
+          "feedback": "The \\$950 are for the whole year already, and no crash means no deductible."
         },
         {
           "id": "set-b-crash",
@@ -177,11 +177,11 @@
             "value": 1
           },
           "hint": "Could it ruin him?",
-          "feedback": "It could cost far more than he will ever have."
+          "feedback": "It could cost far more than he will ever have. To drive with care helps as well, but it can’t take this risk away."
         },
         {
           "id": "put-cup",
-          "instruction": "“His cup breaks”. Bring it to “Insure it”, “Keep it” or “Lower it”.",
+          "instruction": "“A guest drops a cup”. Bring it to “Insure it”, “Keep it” or “Lower it”.",
           "action": "place",
           "target": "r-cup",
           "to": "keep",
@@ -190,12 +190,12 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "Could it ruin him?",
-          "feedback": "A new cup costs a few dollars."
+          "hint": "Could it ruin him? Is it his habit?",
+          "feedback": "Guests drop things now and then. A new cup costs a few dollars."
         },
         {
           "id": "put-pass",
-          "instruction": "“A thief guesses his password, 1234”. Bring it to “Insure it”, “Keep it” or “Lower it”.",
+          "instruction": "“A thief guesses the password of his music app, 1234”. Bring it to “Insure it”, “Keep it” or “Lower it”.",
           "action": "place",
           "target": "r-pass",
           "to": "lower",
@@ -232,8 +232,8 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "Could it ruin him?",
-          "feedback": "It will happen for sure, and he can plan for it."
+          "hint": "Could it ruin him? Is it his habit?",
+          "feedback": "Every coat wears out. He knows that it will happen, and can save for it."
         },
         {
           "id": "put-key",
@@ -260,7 +260,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 18,
+    "targetMinutes": 14,
     "passScore": 0.7
   },
   "sources": ["deductible"]

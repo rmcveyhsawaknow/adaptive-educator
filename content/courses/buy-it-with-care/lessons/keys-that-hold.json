@@ -5,7 +5,7 @@
   "summary": "Make strong passwords, keep many of them, and know other ways to log in.",
   "skills": ["social-studies.economics.first-account"],
   "modalities": ["read", "interact"],
-  "minutes": 11,
+  "minutes": 14,
   "steps": [
     {
       "id": "hook",
@@ -21,6 +21,44 @@
       "sources": ["passwords"]
     },
     {
+      "id": "try-build",
+      "type": "check",
+      "title": "Build one",
+      "item": {
+        "id": "build-pass",
+        "type": "order",
+        "skills": ["social-studies.economics.first-account"],
+        "prompt": "Make a passphrase with word cards. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Write thirty odd words on cards."
+          },
+          {
+            "id": "b",
+            "text": "Mix them, and pull four without looking."
+          },
+          {
+            "id": "c",
+            "text": "Put a sign or a number between the words."
+          },
+          {
+            "id": "d",
+            "text": "Type it in for one site only."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must be there before you can pull a card?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Chance picks better than you do. A word that you like is a word that others can guess.",
+        "difficulty": 0.95,
+        "sources": ["passwords"]
+      }
+    },
+    {
       "id": "reuse",
       "type": "text",
       "title": "One key for each door",
@@ -33,6 +71,79 @@
       "title": "How to keep fifty of them",
       "body": "A **password manager** is an app that keeps them all behind one very long one.\n\nAdd a second lock: a code from an app, a small key, or your finger. This is called **two-step login**. Codes by text message are weaker, but better than none.\n\nA finger or a face is quick. But you can’t change your finger if somebody copies it.",
       "sources": ["passwords"]
+    },
+    {
+      "id": "try-many",
+      "type": "check",
+      "title": "Many passwords",
+      "item": {
+        "id": "manage-all",
+        "type": "choice",
+        "skills": ["social-studies.economics.first-account"],
+        "prompt": "Tess has 40 accounts. What is a good way to handle the passwords?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a password manager with one very long master key"
+          },
+          {
+            "id": "b",
+            "text": "the same good password for all of them",
+            "feedback": "One breach opens all 40."
+          },
+          {
+            "id": "c",
+            "text": "a list in her email, so that she finds it",
+            "feedback": "Whoever gets into her email has them all."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens if one of them is stolen?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The manager makes a new one for each site. Tess only has to keep the master key in her head, and add a second lock.",
+        "difficulty": 0.95,
+        "sources": ["passwords"]
+      }
+    },
+    {
+      "id": "try-login",
+      "type": "check",
+      "title": "Which second lock?",
+      "item": {
+        "id": "second-lock",
+        "type": "match",
+        "skills": ["social-studies.economics.first-account"],
+        "prompt": "Match each way with one good and one weak side.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a finger",
+            "right": "quick, but you can’t get a new one"
+          },
+          {
+            "id": "b",
+            "left": "a code by text",
+            "right": "easy, but others may read it"
+          },
+          {
+            "id": "c",
+            "left": "a small key on your key ring",
+            "right": "strong, but you can lose it"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What if somebody copies it? What if it is lost?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Choose for each account. For email and bank, take the strongest that you can handle.",
+        "difficulty": 1.45
+      }
     },
     {
       "id": "worked",

@@ -1,0 +1,274 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "three-sources-check",
+  "minutes": 17,
+  "title": "Three sources, one answer",
+  "summary": "Seven tasks: read a graph and a table, hear a speaker, join all three, and find what lies under a speech.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-lib-read",
+      "type": "numeric",
+      "skills": ["ela.speaking.weigh-media-and-speakers"],
+      "prompt": "The school library stays open until 8. Should it close at 6? (Made up.) A librarian counted on each day for a month, and the graph shows a usual day. How many **more** visitors are there at 3 than at 5?",
+      "answer": 25,
+      "mistakes": [
+        {
+          "answer": 35,
+          "feedback": "That is how many there are at 5."
+        },
+        {
+          "answer": 60,
+          "feedback": "That is how many there are at 3."
+        },
+        {
+          "answer": 5,
+          "feedback": "That is the difference to 4."
+        },
+        {
+          "answer": 40,
+          "feedback": "That is the difference to 6."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Find the 3 and the 5 below, go up to each dot, and then subtract.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 − 35 = 25. In two hours, the library loses almost half of its visitors.",
+      "difficulty": 2.2,
+      "image": {
+        "src": "media/library-hours.svg",
+        "alt": "Line graph of visitors in the library by hour. 3 p.m. 60, 4 p.m. 55, 5 p.m. 35, 6 p.m. 20, 7 p.m. 10, 8 p.m. 5."
+      }
+    },
+    {
+      "id": "t-lib-clash",
+      "type": "choice",
+      "skills": ["ela.speaking.weigh-media-and-speakers"],
+      "prompt": "The school library stays open until 8. Should it close at 6? (Made up.) Look at the graph. A student, Lena, says at the meeting: “The library is *packed* every evening. I am there each day until 8.” What do you say about it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lena lies, and so we should not listen to her.",
+          "feedback": "She may well be there each day."
+        },
+        {
+          "id": "b",
+          "text": "The graph must be wrong, since she was there and saw it with her own eyes every evening.",
+          "feedback": "Who counted, and how often?"
+        },
+        {
+          "id": "c",
+          "text": "By the count, only 5 to 10 are there so late. But for these few, like her, it matters."
+        },
+        {
+          "id": "d",
+          "text": "Both are right, so there is nothing to say.",
+          "feedback": "*Packed*, and five visitors?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was counted at 7 and at 8?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You name the point on which they do not agree, you say whom you go by, and you keep what only Lena can tell.",
+      "difficulty": 2.8,
+      "image": {
+        "src": "media/library-hours.svg",
+        "alt": "Line graph of visitors in the library by hour. 3 p.m. 60, 4 p.m. 55, 5 p.m. 35, 6 p.m. 20, 7 p.m. 10, 8 p.m. 5."
+      }
+    },
+    {
+      "id": "t-lib-table",
+      "type": "choice",
+      "skills": ["ela.speaking.weigh-media-and-speakers"],
+      "prompt": "The school library stays open until 8. Should it close at 6? (Made up.) The graph shows that from 4 to 5, the number of visitors falls from 55 to 35. Look at the table of the buses. What could be a reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bus at 4:30 takes many of them home."
+        },
+        {
+          "id": "b",
+          "text": "The library closes at 4:30.",
+          "feedback": "Look at the question: until when is it open?"
+        },
+        {
+          "id": "c",
+          "text": "Lunch is over by then.",
+          "feedback": "At 4 in the afternoon?"
+        },
+        {
+          "id": "d",
+          "text": "The bus at 6:30 comes, and nearly all of the visitors leave with it, since it is the last one of the day.",
+          "feedback": "What time is it when the number falls?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens between 4 and 5?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The graph shows *that* they leave, and the table offers a *why*. Whether it is the reason, one would have to ask them.",
+      "difficulty": 2.8,
+      "image": {
+        "src": "media/library-bus.svg",
+        "alt": "Table. The bus at 4:30 is needed by 140 students, and the one at 6:30 by 45. At 8:30, there is no bus."
+      }
+    },
+    {
+      "id": "t-lib-join",
+      "type": "multi",
+      "skills": ["ela.speaking.weigh-media-and-speakers"],
+      "prompt": "The school library stays open until 8. Should it close at 6? (Made up.) Go by all sources: at 6 there are 20 visitors, at 7 there are 10, at 8 there are 5 (the count). 45 students need the bus at 6:30, and after it there is none (the table). Lena: “At home, I share a room with three brothers. Where else can I study?” Which **two** sentences hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If it closes at 6, those who take the bus at 6:30 need another place for half an hour."
+        },
+        {
+          "id": "b",
+          "text": "Nobody would notice if it closed at 6.",
+          "feedback": "What does the count say? And Lena?"
+        },
+        {
+          "id": "c",
+          "text": "Few are there after 7, and we should find out how many of them have no other place."
+        },
+        {
+          "id": "d",
+          "text": "All 45 from the bus study in the library.",
+          "feedback": "How many visitors were counted at 6?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Check each sentence against the count, the table and the voice.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first joins the table and the question. The second joins the count and the voice, and says what is missing.",
+      "difficulty": 3.0,
+      "points": 2
+    },
+    {
+      "id": "t-basis",
+      "type": "choice",
+      "skills": ["ela.speaking.weigh-media-and-speakers"],
+      "prompt": "A speaker: “Since phones are banned at lunch, it is quiet in our cafeteria. So the ban was a success!” What does the speaker take for granted?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that phones are banned",
+          "feedback": "This is said aloud."
+        },
+        {
+          "id": "b",
+          "text": "that quiet was what lunch should be"
+        },
+        {
+          "id": "c",
+          "text": "that the cafeteria is now quiet, and that it was louder before the phones were banned at lunch",
+          "feedback": "This is said aloud, or nearly."
+        },
+        {
+          "id": "d",
+          "text": "that students hate phones",
+          "feedback": "Does anything hang on it?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "“That only holds if …”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Success* needs an aim. If lunch is there for talking with friends, a quiet cafeteria may even be a bad sign.",
+      "difficulty": 3.0
+    },
+    {
+      "id": "t-word-choice",
+      "type": "choice",
+      "skills": ["ela.speaking.weigh-media-and-speakers"],
+      "prompt": "Two speakers on one plan. One: “The town *takes over* two acres beside the school.” The other: “The town *grabs* two acres from our children.” What does the second one do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She gives more facts.",
+          "feedback": "Count the facts in both."
+        },
+        {
+          "id": "b",
+          "text": "She says something false, because a town can’t grab anything with hands.",
+          "feedback": "It is a figure. What does it suggest?"
+        },
+        {
+          "id": "c",
+          "text": "Her words make the town look like a thief, with no new fact."
+        },
+        {
+          "id": "d",
+          "text": "She speaks more politely.",
+          "feedback": "Would you like to be told that you *grab*?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Put the same facts into both. What is left over?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The acres are the same. *Grabs* and *from our children* carry a judgment. One may judge, but a listener should notice it.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "t-tone-links",
+      "type": "choice",
+      "skills": ["ela.speaking.weigh-media-and-speakers"],
+      "prompt": "“First they paint a bus lane. Then they ban cars. Then *you* may not leave your house without a permit.” The speaker gets quieter with each sentence. What is the best judgment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Strong, as the quiet voice shows that he is sure.",
+          "feedback": "Does a voice prove a link?"
+        },
+        {
+          "id": "b",
+          "text": "Each step would need its own proof. The falling voice makes it feel like a secret that is true."
+        },
+        {
+          "id": "c",
+          "text": "Weak, as he should have shouted.",
+          "feedback": "Is loudness what is missing?"
+        },
+        {
+          "id": "d",
+          "text": "Strong, since three steps are more than one, and together they prove that the town has a plan for all this.",
+          "feedback": "Does the second follow from the first?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the links first, and then at the voice.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a *slide*, or slippery slope. You say what the tone does, and what was not shown.",
+      "difficulty": 2.9
+    }
+  ]
+}

@@ -1,255 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "lend-and-safe-check",
-  "minutes": 22,
-  "title": "Show what you know: lend and stay safe",
-  "summary": "Eighteen questions about loans, deals, risks, secrets and tricks.",
+  "minutes": 20,
+  "title": "Show what you know: stay safe",
+  "summary": "Seventeen questions about risks, insurance, secrets and tricks.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "items": [
-    {
-      "id": "t-more-back",
-      "type": "numeric",
-      "skills": ["social-studies.economics.lend-and-borrow"],
-      "prompt": "Ron borrows \\$80, and pays back \\$87. How many dollars of interest is this?",
-      "answer": 7,
-      "mistakes": [
-        {
-          "answer": 167,
-          "feedback": "Subtract. Do not add."
-        }
-      ],
-      "hints": [
-        {
-          "text": "87 − 80.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "87 − 80 = 7.",
-      "difficulty": -0.6,
-      "unit": "dollars"
-    },
-    {
-      "id": "t-two-sides",
-      "type": "choice",
-      "skills": ["social-studies.economics.lend-and-borrow"],
-      "prompt": "Eli pays \\$5 of interest to a bank. What is it for each side?",
-      "options": [
-        {
-          "id": "a",
-          "text": "a price that both must pay",
-          "feedback": "The bank *gets* the money."
-        },
-        {
-          "id": "b",
-          "text": "Eli’s cost, the bank’s income"
-        },
-        {
-          "id": "c",
-          "text": "a gift for both, once a year",
-          "feedback": "Nobody gives it for free."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Who pays, and who gets?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The same \\$5 has two names.",
-      "difficulty": -0.1,
-      "sources": ["basics"]
-    },
-    {
-      "id": "t-why-more",
-      "type": "choice",
-      "skills": ["social-studies.economics.lend-and-borrow"],
-      "prompt": "Why do you pay back *more* than you borrow?",
-      "options": [
-        {
-          "id": "a",
-          "text": "The bank can’t count.",
-          "feedback": "It can."
-        },
-        {
-          "id": "b",
-          "text": "Money gets heavier and heavier with time.",
-          "feedback": "It does not."
-        },
-        {
-          "id": "c",
-          "text": "You pay for the use of the money."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What did you get to use?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Interest is the price of a loan.",
-      "difficulty": -1.1
-    },
-    {
-      "id": "t-credit-buy",
-      "type": "multi",
-      "skills": ["social-studies.economics.lend-and-borrow"],
-      "prompt": "Why do some people buy a car on credit? Choose all that fit.",
-      "options": [
-        {
-          "id": "a",
-          "text": "They need it now."
-        },
-        {
-          "id": "b",
-          "text": "They can pay bit by bit."
-        },
-        {
-          "id": "c",
-          "text": "It is cheaper than with cash.",
-          "feedback": "With interest, it costs more."
-        }
-      ],
-      "answers": ["a", "b"],
-      "hints": [
-        {
-          "text": "What is good, and what is bad about it?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "They pay more in all, but they do not have to wait.",
-      "difficulty": -0.6
-    },
-    {
-      "id": "t-record",
-      "type": "choice",
-      "skills": ["social-studies.economics.lend-and-borrow"],
-      "prompt": "Two men ask a bank for a loan. Al paid back three loans on time. Bill did not pay his last one. What will the bank most likely do?",
-      "options": [
-        {
-          "id": "a",
-          "text": "It lends to Al."
-        },
-        {
-          "id": "b",
-          "text": "It lends to Bill, so that he can pay the old one.",
-          "feedback": "He may not pay the new one, too."
-        },
-        {
-          "id": "c",
-          "text": "It lends to the taller one.",
-          "feedback": "This does not matter."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "What did each one do before?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Lenders look at how you paid in the past.",
-      "difficulty": -0.6,
-      "sources": ["credit-guide"]
-    },
-    {
-      "id": "t-owes",
-      "type": "choice",
-      "skills": ["social-studies.economics.lend-and-borrow"],
-      "prompt": "Why does a bank not like to lend to a person who owes a lot already?",
-      "options": [
-        {
-          "id": "a",
-          "text": "The person must be bad.",
-          "feedback": "Debt does not make a person bad."
-        },
-        {
-          "id": "b",
-          "text": "Banks want people to have no debt.",
-          "feedback": "Banks live from loans."
-        },
-        {
-          "id": "c",
-          "text": "The pay may be too small for all."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What must the person pay each month?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Each loan takes a part of the pay.",
-      "difficulty": -0.1,
-      "sources": ["credit-guide"]
-    },
-    {
-      "id": "t-deal",
-      "type": "match",
-      "skills": ["social-studies.economics.lend-and-borrow"],
-      "prompt": "Match each question with the line of a deal that answers it.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "Until when?",
-          "right": "“You bring it on Tuesday.”"
-        },
-        {
-          "id": "b",
-          "left": "What if it breaks?",
-          "right": "“You pay to fix it.”"
-        },
-        {
-          "id": "c",
-          "left": "How do you treat it?",
-          "right": "“Do not leave it in the rain.”"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Time, trouble or care?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Write it down, and both sign it.",
-      "difficulty": -0.6
-    },
-    {
-      "id": "t-fair",
-      "type": "choice",
-      "skills": ["social-studies.economics.lend-and-borrow"],
-      "prompt": "Zoe lends you a \\$12 game. Which rule is fair if you bring it one day late?",
-      "options": [
-        {
-          "id": "a",
-          "text": "You owe her \\$500, and you must pay it today.",
-          "feedback": "This is far too much."
-        },
-        {
-          "id": "b",
-          "text": "You say sorry, and wait a week for the next one."
-        },
-        {
-          "id": "c",
-          "text": "She may take your dog for as long as she wants.",
-          "feedback": "This is far too much."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Does it fit what went wrong?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A small mistake needs a small rule.",
-      "difficulty": -0.6
-    },
     {
       "id": "t-risk",
       "type": "choice",
@@ -404,7 +163,7 @@
       "pairs": [
         {
           "id": "a",
-          "left": "A flood ruins the house.",
+          "left": "A fire ruins the house.",
           "right": "insurance"
         },
         {
@@ -543,20 +302,208 @@
       "explanation": "Tell somebody fast. It helps you, and the next person.",
       "difficulty": -0.1,
       "sources": ["handbook"]
-    }
-  ],
-  "parts": [
-    {
-      "id": "lend",
-      "title": "Lend and borrow",
-      "domains": ["social-studies.economics.lend-and-borrow"],
-      "floor": 0.5
     },
     {
-      "id": "safe",
-      "title": "Keep it safe",
-      "domains": ["social-studies.economics.keep-it-safe"],
-      "floor": 0.5
+      "id": "t-risk-why",
+      "type": "choice",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "Why does a woman open a shop, if she may lose her savings?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She does not know that a shop can fail or burn.",
+          "feedback": "Most people know this."
+        },
+        {
+          "id": "b",
+          "text": "She may earn more, and do what she loves."
+        },
+        {
+          "id": "c",
+          "text": "She wants to lose the money.",
+          "feedback": "Nobody wants this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can she gain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People take risks to gain something. A good plan makes the risk smaller.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-hurt",
+      "type": "numeric",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "Lou slips and hurts his foot. The doctor costs \\$120, and he needs \\$35 for medicine. How many dollars does it cost?",
+      "answer": 155,
+      "mistakes": [
+        {
+          "answer": 85,
+          "feedback": "Add the two sums."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Doctor and medicine.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "120 + 35 = 155. The pain and the lost days come on top.",
+      "difficulty": -0.6,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-insure-kinds",
+      "type": "match",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "Which insurance helps?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Two cars crash.",
+          "right": "car insurance"
+        },
+        {
+          "id": "b",
+          "left": "A child has to stay in the hospital.",
+          "right": "health insurance"
+        },
+        {
+          "id": "c",
+          "left": "A storm breaks the windows of a house.",
+          "right": "home insurance"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What was hurt?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Many people pay a bit. The few with bad luck get help.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-list",
+      "type": "choice",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "Why is it good to have a list of your best things?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You can tell what is gone, if they are stolen."
+        },
+        {
+          "id": "b",
+          "text": "Then nobody can take them, not even at night.",
+          "feedback": "A list does not stop a thief."
+        },
+        {
+          "id": "c",
+          "text": "Then they are worth more.",
+          "feedback": "Their worth stays the same."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would you need to know after a theft?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can’t keep it all in your head.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "t-share-ok",
+      "type": "match",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "Is it right to share the fact here?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Dad signs you up at the doctor. She asks for your birthday.",
+          "right": "yes"
+        },
+        {
+          "id": "b",
+          "left": "A pop-up says: “Type your birthday to win!”",
+          "right": "no"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who asks, and is an adult with you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You went to the doctor. The pop-up came to you.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "t-keep-pass",
+      "type": "multi",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "How do you keep a password safe? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell only a parent."
+        },
+        {
+          "id": "b",
+          "text": "Use one for all sites.",
+          "feedback": "One thief could then open them all."
+        },
+        {
+          "id": "c",
+          "text": "Use a new one for each site."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What if one site is broken into?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A strong password helps only if you keep it well.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-lead-to",
+      "type": "choice",
+      "skills": ["social-studies.economics.keep-it-safe"],
+      "prompt": "Ty wrote his full name, address and bank card number in a chat. What can happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because it is only a chat.",
+          "feedback": "All can read it there."
+        },
+        {
+          "id": "b",
+          "text": "Somebody can shop with his money."
+        },
+        {
+          "id": "c",
+          "text": "The chat gives him new friends for life.",
+          "feedback": "They may be thieves."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can a thief do with a card number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It can cost a lot of money, and take a long time to clear up.",
+      "difficulty": -0.6
     }
   ]
 }

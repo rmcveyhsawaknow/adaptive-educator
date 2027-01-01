@@ -1,428 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "invest-and-values-check",
-  "minutes": 32,
-  "title": "Show what you know: invest and value",
-  "summary": "Twenty-three questions about investments, net worth, plans, values and giving.",
+  "minutes": 27,
+  "title": "Show what you know: worth and values",
+  "summary": "Seventeen questions about net worth, plans, values and giving.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "items": [
-    {
-      "id": "t-asset-kinds",
-      "type": "match",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "Match each asset with what it can pay.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "house for rent",
-          "right": "rent"
-        },
-        {
-          "id": "b",
-          "left": "stock",
-          "right": "dividends"
-        },
-        {
-          "id": "c",
-          "left": "bond",
-          "right": "interest"
-        }
-      ],
-      "hints": [
-        {
-          "text": "What does each owner get?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Each of them can also change its price.",
-      "difficulty": 0.9,
-      "sources": ["smart"]
-    },
-    {
-      "id": "t-gain",
-      "type": "numeric",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "You buy 5 shares for \\$20 each. Each pays \\$1. You sell them for \\$26 each. How many dollars do you gain in all?",
-      "answer": 35,
-      "mistakes": [
-        {
-          "answer": 30,
-          "feedback": "Count the payments."
-        },
-        {
-          "answer": 5,
-          "feedback": "Count the change in price."
-        }
-      ],
-      "hints": [
-        {
-          "text": "5 × 6, plus 5 × 1.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "30 + 5 = 35.",
-      "difficulty": 1.35,
-      "unit": "dollars"
-    },
-    {
-      "id": "t-sell",
-      "type": "choice",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "Which of these takes the longest to turn into cash?",
-      "options": [
-        {
-          "id": "a",
-          "text": "a house"
-        },
-        {
-          "id": "b",
-          "text": "shares of a large firm",
-          "feedback": "They sell in seconds."
-        },
-        {
-          "id": "c",
-          "text": "money in a savings account",
-          "feedback": "You can have it at once."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Which one needs a buyer and papers?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "It can take months, and at a bad time, the price is low.",
-      "difficulty": 0.9
-    },
-    {
-      "id": "t-price-where",
-      "type": "choice",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "How do you find the price of a stock today?",
-      "options": [
-        {
-          "id": "a",
-          "text": "You ask the firm’s shop.",
-          "feedback": "The shop sells goods."
-        },
-        {
-          "id": "b",
-          "text": "You look up its ticker."
-        },
-        {
-          "id": "c",
-          "text": "You read what it cost last year.",
-          "feedback": "Prices change each second."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Which short name does it have?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Exchanges, newspapers and money apps show the last price. Funds and bonds have pages, too.",
-      "difficulty": 1.35
-    },
-    {
-      "id": "t-coupon",
-      "type": "numeric",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "A firm sells a bond with a coupon of 4%. You buy it for \\$5,000. How many dollars of interest do you get in 3 years?",
-      "answer": 600,
-      "mistakes": [
-        {
-          "answer": 200,
-          "feedback": "This is for one year."
-        },
-        {
-          "answer": 5600,
-          "feedback": "This is with the loan."
-        }
-      ],
-      "hints": [
-        {
-          "text": "4% of 5,000, three times.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "200 × 3 = 600.",
-      "difficulty": 1.35,
-      "unit": "dollars"
-    },
-    {
-      "id": "t-bond-kinds",
-      "type": "choice",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "Why does a bond of a firm mostly pay more than one of the US government?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Firms are nicer to lenders.",
-          "feedback": "They would like to pay less."
-        },
-        {
-          "id": "b",
-          "text": "The law says so.",
-          "feedback": "There is no such law."
-        },
-        {
-          "id": "c",
-          "text": "A firm can go broke."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What do you want for more risk?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Nobody would take the risk without higher interest.",
-      "difficulty": 1.85,
-      "sources": ["bond"]
-    },
-    {
-      "id": "t-stock-year",
-      "type": "numeric",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "A stock starts the year at \\$25 and ends at \\$24. It paid \\$2 in dividends. How many dollars did one share bring, all together?",
-      "answer": 1,
-      "mistakes": [
-        {
-          "answer": 3,
-          "feedback": "The price fell."
-        },
-        {
-          "answer": 2,
-          "feedback": "Count the change in price, too."
-        }
-      ],
-      "hints": [
-        {
-          "text": "−1 + 2.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "It lost \\$1 and paid \\$2: a gain of \\$1.",
-      "difficulty": 1.35,
-      "unit": "dollars"
-    },
-    {
-      "id": "t-fund",
-      "type": "multi",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "What is good about a fund, compared with one stock? Choose all that fit.",
-      "options": [
-        {
-          "id": "a",
-          "text": "One bad firm can’t ruin you."
-        },
-        {
-          "id": "b",
-          "text": "You need little money to own many firms."
-        },
-        {
-          "id": "c",
-          "text": "It can never lose.",
-          "feedback": "In a bad year, it falls, too."
-        }
-      ],
-      "answers": ["a", "b"],
-      "hints": [
-        {
-          "text": "What does the basket do?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The price for it: a yearly cost, and never only the best stock.",
-      "difficulty": 1.35,
-      "sources": ["fund"]
-    },
-    {
-      "id": "t-calm",
-      "type": "choice",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "Who should *not* put all savings into a stock fund?",
-      "options": [
-        {
-          "id": "a",
-          "text": "a man who needs the money in June"
-        },
-        {
-          "id": "b",
-          "text": "a woman of 25 who saves for old age",
-          "feedback": "She can wait."
-        },
-        {
-          "id": "c",
-          "text": "a girl who has 40 years of time",
-          "feedback": "She can wait."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Who can’t wait after a loss?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "For near goals and for people who can’t bear a loss, savings and CDs fit better.",
-      "difficulty": 0.9
-    },
-    {
-      "id": "t-risk-order",
-      "type": "order",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "Put these in order from the lowest risk to the highest.",
-      "entries": [
-        {
-          "id": "a",
-          "text": "CD at an insured bank"
-        },
-        {
-          "id": "b",
-          "text": "fund of government bonds"
-        },
-        {
-          "id": "c",
-          "text": "fund of 1,000 stocks"
-        },
-        {
-          "id": "d",
-          "text": "one stock of a small firm"
-        }
-      ],
-      "hints": [
-        {
-          "text": "How far can each one fall?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The possible gain goes up in the same order.",
-      "difficulty": 1.85,
-      "sources": ["smart"]
-    },
-    {
-      "id": "t-lump",
-      "type": "numeric",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "\\$600 grows by 8% a year. About how many dollars is it after 18 years?",
-      "answer": 2400,
-      "mistakes": [
-        {
-          "answer": 1200,
-          "feedback": "It doubles twice."
-        },
-        {
-          "answer": 1464,
-          "feedback": "This is simple interest."
-        }
-      ],
-      "hints": [
-        {
-          "text": "72 ÷ 8 = 9 years.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Two doublings: 1,200, and then 2,400.",
-      "difficulty": 1.35,
-      "unit": "dollars"
-    },
-    {
-      "id": "t-series",
-      "type": "numeric",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "You put in \\$1,000 at the end of each year, at 10%. How many dollars do you have after the third payment?",
-      "answer": 3310,
-      "mistakes": [
-        {
-          "answer": 3000,
-          "feedback": "The first two payments earned."
-        },
-        {
-          "answer": 3300,
-          "feedback": "Gains bring gains, too."
-        }
-      ],
-      "hints": [
-        {
-          "text": "1,000, then 2,100. And then?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "2,100 + 210 + 1,000 = 3,310.",
-      "difficulty": 1.85,
-      "unit": "dollars"
-    },
-    {
-      "id": "t-30-40",
-      "type": "choice",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "Two people save the same each year. One starts at 30, and one at 40. Why has the first one *much* more at 65?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Banks pay young people more.",
-          "feedback": "The rate is the same."
-        },
-        {
-          "id": "b",
-          "text": "The gains had ten more years."
-        },
-        {
-          "id": "c",
-          "text": "The first one put in twice as much.",
-          "feedback": "It was not twice as much."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "What works for you while you wait?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Money in the early years has the most time to grow.",
-      "difficulty": 0.9
-    },
-    {
-      "id": "t-bet",
-      "type": "choice",
-      "skills": ["social-studies.economics.first-investments"],
-      "prompt": "Why is a lottery ticket no investment?",
-      "options": [
-        {
-          "id": "a",
-          "text": "It costs too little.",
-          "feedback": "An investment can be small, too."
-        },
-        {
-          "id": "b",
-          "text": "Nobody ever wins.",
-          "feedback": "Somebody does."
-        },
-        {
-          "id": "c",
-          "text": "On average, you lose."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What happens to 1,000 people who play?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "And after the draw, you own nothing.",
-      "difficulty": 1.35,
-      "sources": ["teens"]
-    },
     {
       "id": "t-worth",
       "type": "numeric",
@@ -488,7 +74,7 @@
       "options": [
         {
           "id": "a",
-          "text": "You pay \\$100 more on a loan."
+          "text": "You pay \\$100 of this month’s pay on a loan."
         },
         {
           "id": "b",
@@ -497,7 +83,7 @@
         },
         {
           "id": "c",
-          "text": "You save your birthday money."
+          "text": "You put \\$50 of this month’s pay into savings."
         }
       ],
       "answers": ["a", "c"],
@@ -689,20 +275,248 @@
       "explanation": "They knew hunger and loss, and helped people in Ireland whom they had never met.",
       "difficulty": 1.45,
       "sources": ["irish-gift"]
-    }
-  ],
-  "parts": [
-    {
-      "id": "invest",
-      "title": "Investments",
-      "domains": ["social-studies.economics.first-investments"],
-      "floor": 0.5
     },
     {
-      "id": "worth",
-      "title": "Net worth, values and giving",
-      "domains": ["social-studies.economics.worth-and-values"],
-      "floor": 0.5
+      "id": "t-two-ways",
+      "type": "choice",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Jo owns \\$6,000 and owes \\$2,000. She has \\$500 left from this month’s pay. Which two ways raise her net worth by \\$500?",
+      "options": [
+        {
+          "id": "a",
+          "text": "buy a phone, or go on a trip",
+          "feedback": "The money is then gone, or nearly."
+        },
+        {
+          "id": "b",
+          "text": "borrow \\$500, or lend \\$500",
+          "feedback": "Neither one changes own minus owe."
+        },
+        {
+          "id": "c",
+          "text": "save it, or pay it on her debt"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Own more, or owe less?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both make \\$4,500. If the debt has a high rate, paying it is better over the year.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-change-plan",
+      "type": "match",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Match each person with the best change of plan.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Moe, 26, gets a raise of \\$400.",
+          "right": "save a part of it before getting used to it"
+        },
+        {
+          "id": "b",
+          "left": "Nan, 62, wants to stop work at 65.",
+          "right": "move some money from stocks to safer places"
+        },
+        {
+          "id": "c",
+          "left": "Oz, 35, has twins.",
+          "right": "more life insurance, and less for travel"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What has changed: income, time or people?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A plan is never finished. Look at it after each big change.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-values-loan",
+      "type": "choice",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Bess says: “I never want to owe anybody.” She needs a \\$1,800 bike for work in half a year. What fits her value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a loan with a low rate",
+          "feedback": "She would still owe."
+        },
+        {
+          "id": "b",
+          "text": "a card that she pays off in a year",
+          "feedback": "She would still owe."
+        },
+        {
+          "id": "c",
+          "text": "\\$300 a month into savings"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which way has no debt in it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For another person, a loan may be right. Values lead to different good answers.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-two-groups",
+      "type": "match",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Two families, two habits. Match each habit with its effect on money.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Everybody helps to pay for a cousin’s school.",
+          "right": "less for each one now, more help later"
+        },
+        {
+          "id": "b",
+          "left": "Each child must save half of any gift.",
+          "right": "children learn early to wait"
+        },
+        {
+          "id": "c",
+          "left": "A big feast each year for 200 guests.",
+          "right": "a large sum has to be saved for one day"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does the habit cost, and what does it bring?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What people learn at home shapes how they save, spend and borrow. And in one group, people still differ.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-goal-spend",
+      "type": "multi",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Tia’s goal is to study in Spain. What fits it? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a Spanish course for \\$15 a month"
+        },
+        {
+          "id": "b",
+          "text": "\\$40 a month to a travel fund"
+        },
+        {
+          "id": "c",
+          "text": "a new game each month on credit",
+          "feedback": "It takes money from the goal."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What brings her closer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A budget shows if your spending and your goal pull the same way.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-money-values",
+      "type": "choice",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Two friends have the same \\$1,000. Al puts it in a fund that leaves out tobacco firms. Bo gives \\$200 of it to a school, and saves the rest. What do you see?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Al is good with money, and Bo is not.",
+          "feedback": "Both have a plan."
+        },
+        {
+          "id": "b",
+          "text": "Values shape both investing and giving."
+        },
+        {
+          "id": "c",
+          "text": "Both will have the same sum in ten years.",
+          "feedback": "Nothing shows this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each one care about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can live your values when you earn, spend, save, invest and give.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-sort-worth",
+      "type": "numeric",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Moe’s list, in no order: a \\$900 bike that is paid, a \\$250 dentist bill, \\$1,400 in savings, \\$600 still to pay on a laptop, and the laptop, worth \\$700. What is his net worth in dollars?",
+      "answer": 2150,
+      "mistakes": [
+        {
+          "answer": 3000,
+          "feedback": "This is what he owns. What does he owe?"
+        },
+        {
+          "answer": 1450,
+          "feedback": "The laptop is his, even if he still owes money for it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Make two lists first: own and owe.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Own: 900 + 1,400 + 700 = 3,000. Owe: 250 + 600 = 850. So 3,000 − 850 = 2,150.",
+      "difficulty": 1.45,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-give-ways",
+      "type": "match",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "People give in different ways. Match each custom with what is special about it.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "The whole village works on one family’s roof.",
+          "right": "gift of work, paid back in work"
+        },
+        {
+          "id": "b",
+          "left": "A faith names a part of your goods to give each year.",
+          "right": "a duty with a fixed rule"
+        },
+        {
+          "id": "c",
+          "left": "Coins go into a box, with no names.",
+          "right": "nobody knows the giver"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who gives, what, and who knows of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All three help people in need. What differs is the rule, the gift, and if anybody sees it.",
+      "difficulty": 0.95
     }
   ]
 }

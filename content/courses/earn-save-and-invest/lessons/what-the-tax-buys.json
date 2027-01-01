@@ -21,19 +21,56 @@
       "sources": ["oasdi"]
     },
     {
+      "id": "try-who",
+      "type": "check",
+      "title": "Who gets it?",
+      "item": {
+        "id": "ss-who",
+        "type": "match",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Match each person with the reason why Social Security pays.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Mr. Ott, 68, has stopped working.",
+            "right": "retired"
+          },
+          {
+            "id": "b",
+            "left": "Ms. Paz, 41, can never work again after an accident.",
+            "right": "disabled"
+          },
+          {
+            "id": "c",
+            "left": "Tim, 7, lost his mom, who had worked.",
+            "right": "survivor"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Old age, illness, or a death in the family?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is not only for old people. All three are paid from what workers and bosses pay in now.",
+        "difficulty": 0.95,
+        "sources": ["oasdi"]
+      }
+    },
+    {
       "id": "rate",
       "type": "text",
       "title": "Who pays how much?",
-      "body": "You pay 6.2% of your wages. Your boss pays the same again. So 12.4% goes in.\n\nIf you work for yourself, you are worker *and* boss. You pay the whole 12.4%. For Medicare, it is 1.45% each, or 2.9% if you work for yourself. Very high wages have other rules.",
-      "sources": ["ss-worker", "ss-self"]
+      "body": "You pay 6.2% of your wages. Your boss pays the same again. So 12.4% goes in.\n\nIf you work for yourself, you are worker *and* boss. You pay the whole 12.4%. By law, it is counted on about 92% of your profit. *In this course, we count simply, on all of it.* So the real bill is a bit smaller. For Medicare, it is 1.45% each, or 2.9% if you work for yourself. Very high wages have other rules.",
+      "sources": ["ss-worker", "ss-self", "ss-base"]
     },
     {
       "id": "worked",
       "type": "example",
       "title": "Sam and Pat both earn \\$2,000",
-      "problem": "Sam works in a shop. Pat paints houses and is self-employed. What goes to Social Security?",
+      "problem": "Sam works in a shop. Pat paints houses and is self-employed. What goes to Social Security? Count simply, on all \\$2,000.",
       "work": ["Sam: 6.2% of 2,000 = \\$124.", "Sam’s boss: \\$124 more.", "Pat: 12.4% of 2,000 = \\$248."],
-      "answer": "The same \\$248 goes in for both. But Pat has to pay all of it, and must put it aside."
+      "answer": "Counted simply, \\$248 goes in for both. But Pat has to pay all of it, and must put it aside. Pat’s real bill is a bit smaller, about \\$229."
     },
     {
       "id": "try-rate",
@@ -106,7 +143,7 @@
           "id": "ss-self-tax",
           "type": "numeric",
           "skills": ["social-studies.economics.work-and-take-home"],
-          "prompt": "Ana earns \\$3,000 as a self-employed gardener. How many dollars *more* does she pay for Social Security than a worker with the same pay?",
+          "prompt": "Ana earns \\$3,000 as a self-employed gardener. Count simply, on all \\$3,000. How many dollars *more* does she pay for Social Security than a worker with the same pay?",
           "answer": 186,
           "mistakes": [
             {
@@ -120,7 +157,7 @@
               "cost": 0.25
             }
           ],
-          "explanation": "372 − 186 = 186. It is the part that a boss would pay.",
+          "explanation": "372 − 186 = 186. It is the part that a boss would pay. Her real bill is a bit smaller, because the law counts only about 92% of her profit.",
           "difficulty": 1.45,
           "unit": "dollars",
           "sources": ["ss-self"]
@@ -139,11 +176,126 @@
       "sources": ["ss-share"]
     },
     {
+      "id": "try-part",
+      "type": "check",
+      "title": "Dollars or part?",
+      "item": {
+        "id": "ss-part",
+        "type": "choice",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Use the table. Al earned \\$1,000 a month, and Bea earned \\$6,000. What is true when they retire?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bea gets 90% of the pay that she had before.",
+            "feedback": "2,670 is less than half of 6,000."
+          },
+          {
+            "id": "b",
+            "text": "Bea gets more, but Al keeps a larger part."
+          },
+          {
+            "id": "c",
+            "text": "Al gets more dollars than Bea.",
+            "feedback": "900 is less than 2,670."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare the dollars. Then compare each sum with the old pay.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Al keeps about 90%, and Bea about 45%. So people who earn more need more savings of their own.",
+        "difficulty": 1.45,
+        "sources": ["ss-share"]
+      }
+    },
+    {
       "id": "income",
       "type": "text",
       "title": "Nearly all income is taxed",
       "body": "There is also **income tax**. It counts wages, tips, pay for each sale, interest, gains and money from your own business.\n\nWho earns more pays more, and often a larger part. Here is a made-up country: no tax on the first \\$15,000, then 10%. With \\$20,000, you pay \\$500. With \\$45,000, you pay \\$3,000.\n\nTips count, too. A waiter tells the boss each month how much came in. From 2025 to 2028, many workers may leave tips out when they work out *income* tax. Social Security still takes its part.",
       "sources": ["gross", "brackets", "tips", "tips-off"]
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "What counts?",
+      "item": {
+        "id": "taxed-all",
+        "type": "multi",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Rio adds up the year. Which sums count as income that can be taxed? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "\\$3,200 of tips at the diner"
+          },
+          {
+            "id": "b",
+            "text": "\\$40 of interest from the bank"
+          },
+          {
+            "id": "c",
+            "text": "\\$900 from a small weekend business"
+          },
+          {
+            "id": "d",
+            "text": "\\$100 that a friend paid back",
+            "feedback": "This was Rio’s own money."
+          }
+        ],
+        "answers": ["a", "b", "c"],
+        "hints": [
+          {
+            "text": "Which sums did Rio earn?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tips count, too, and Rio has to report them. For some years, a part of the tips may be left out of income tax, but they still have to be reported.",
+        "difficulty": 0.95,
+        "sources": ["gross", "tips", "tips-off"]
+      }
+    },
+    {
+      "id": "try-tips",
+      "type": "check",
+      "title": "Tips on a slip",
+      "item": {
+        "id": "tips-path",
+        "type": "order",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Ada is a waiter. How is the tax on her tips paid? Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Guests leave 300 dollars of tips in March."
+          },
+          {
+            "id": "b",
+            "text": "Ada writes down the sum and tells the boss."
+          },
+          {
+            "id": "c",
+            "text": "The boss takes Social Security and Medicare for the tips out of her pay."
+          },
+          {
+            "id": "d",
+            "text": "The tax office gets this money."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How does the boss learn of the tips?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The boss can’t know what guests leave in cash. So the law asks Ada to report it.",
+        "difficulty": 0.95,
+        "sources": ["tips"]
+      }
     },
     {
       "id": "try-tax",

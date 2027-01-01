@@ -37,6 +37,42 @@
       "answer": "Marta paid \\$1,100 so that she would *never* owe \\$80,000. She used the insurance on every day of the year, even though she was lucky."
     },
     {
+      "id": "try-wasted",
+      "type": "check",
+      "title": "Was it wasted?",
+      "item": {
+        "id": "wasted-all",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-choices"],
+        "prompt": "Bo has paid for fire insurance for 30 years, and his house never burned. What is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The money is lost, because he got nothing for it.",
+            "feedback": "He was covered on each day."
+          },
+          {
+            "id": "b",
+            "text": "He got 30 years of cover, and others got help from the pot."
+          },
+          {
+            "id": "c",
+            "text": "The company now owes him a part of it.",
+            "feedback": "The premiums paid for losses of others, and for costs."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would have happened if the house had burned?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A year without a claim is good luck, and not a waste. You buy cover for the loss that you could not carry.",
+        "difficulty": 2.0
+      }
+    },
+    {
       "id": "try-pot",
       "type": "check",
       "title": "Fill the pot",
@@ -136,6 +172,53 @@
       "type": "text",
       "title": "When to keep the risk",
       "body": "To **self-insure** means: you pay a loss from your own savings, and buy no policy. This is wise if\n\n- the loss is small for *you*, such as a \\$150 phone\n- you have the money ready\n- the premium is high for what it covers\n\nIt is not wise if the loss could ruin you, or if the law asks for a policy. What is small for one person can be large for another."
+    },
+    {
+      "id": "people-differ",
+      "type": "text",
+      "title": "Different people, different cover",
+      "body": "Which insurance fits depends on four things.\n\n- *Age*: a young adult has long years of pay to lose. An old person mostly has none.\n- *Job*: a roofer who can’t climb loses the whole wage. So disability cover matters.\n- *Way of life*: children, a car, a rented room, a boat.\n- *Money*: with \\$20,000 in savings, you can carry a higher deductible.\n\nMost young adults need health insurance first. Then comes liability cover if they drive, and renter’s insurance if their things are worth it. Disability cover comes with the first full-time pay, and life insurance only when somebody depends on them."
+    },
+    {
+      "id": "try-kinds",
+      "type": "check",
+      "title": "What fits them?",
+      "item": {
+        "id": "kinds-people",
+        "type": "match",
+        "skills": ["social-studies.economics.insurance-choices"],
+        "prompt": "Match each person with the cover that they need next, besides health insurance.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Al, 24, roofer, single, no savings",
+            "right": "disability: his pay hangs on his body"
+          },
+          {
+            "id": "b",
+            "left": "Bea, 33, two small children, main earner",
+            "right": "life: others live on her pay"
+          },
+          {
+            "id": "c",
+            "left": "Cy, 20, student, rents a room, good bike and laptop",
+            "right": "renter’s: his things could be stolen"
+          },
+          {
+            "id": "d",
+            "left": "Di, 70, old car, no children, pension",
+            "right": "liability for the car: she could hurt others"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What could each one lose, or do to others?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Age, job, way of life and money decide. The same list of policies would not fit all four.",
+        "difficulty": 2.45
+      }
     },
     {
       "id": "try-self",

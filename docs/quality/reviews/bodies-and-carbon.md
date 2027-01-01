@@ -1,8 +1,8 @@
 # Review of Balance in bodies and ecosystems
 
 - Verdict: passed
-- Fingerprint: a399d250fddbca91
-- Reviewed: 2026-12-30
+- Fingerprint: 6cf9fee4faf10cb7
+- Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,5 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - 2026-12-29: corrections after the state evaluation. Every change was read again and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/299#issuecomment-8183681400).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. In the lab, the last look counts only at effort 0, and the step says that a real heart needs minutes to slow down. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: three lessons (a whole plan for a test of a loop, a model of the carbon cycle with four stores, energy in a food chain), the lab “A plan of your own” and a second test. The 10 percent rule was compared with the page of the EPA. Everything was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and all numbers, answers and replies to wrong answers were checked. No person has tried the helper tasks yet.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. In the lab, part 4 comes last, and a stop time that was right stays right. The reply to a missing arrow in the carbon model fits its mistake, and a lesson no longer promises a model that runs. Every change was read. The changed lessons, labs and tests play to the end, in flat view and in 3D.

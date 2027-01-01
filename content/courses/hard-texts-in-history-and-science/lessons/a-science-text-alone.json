@@ -1,0 +1,196 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-science-text-alone",
+  "title": "A science text, alone",
+  "summary": "Read a long, hard science text by yourself, and explain it to somebody.",
+  "skills": [
+    "ela.informational.hard-science-texts",
+    "ela.informational.key-words-in-a-text",
+    "ela.informational.how-texts-are-built"
+  ],
+  "modalities": ["read", "hands-on"],
+  "minutes": 50,
+  "steps": [
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Choose your text",
+      "body": "The app has given you hard texts in small bites. Now you take a whole one. Choose one of about 1,500 words or more, written for adults or for students in their last years of school. A good one is the chapter **“Some unanswered questions”** of *This Dynamic Earth*, which is free on the site of the USGS. Or take a chapter of a science book or a long article that you have not read yet.",
+      "sources": ["usgs-unanswered"]
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "How to get through",
+      "body": "*First pass:* read it all without stopping. Put a small mark where you got lost. *Second pass:* go back to the marks. Work out the words from the text, and look up what is left. Write one line beside each part: what does it **do**? *Then close the text.* What you can say now is what you have understood."
+    },
+    {
+      "id": "sample",
+      "type": "example",
+      "title": "What your notes could look like",
+      "problem": "Notes of a reader on a made-up chapter about sleep: what is useful here?",
+      "work": [
+        "Question: why do animals sleep at all?",
+        "Three key words: *REM* (sleep with dreams), *cortex* (outer part of the brain), ~ (about)",
+        "Plan: three ideas, each with “for” and “against”",
+        "Exact place: page 4, “no animal has been found that *never* rests”",
+        "Open: whether fish dream"
+      ],
+      "answer": "Five short notes. They name the question, the words, the plan, one exact quote and an open point. With these, you can explain the chapter without looking."
+    },
+    {
+      "id": "check-notes",
+      "type": "check",
+      "title": "One question first",
+      "item": {
+        "id": "notes-best",
+        "type": "choice",
+        "skills": ["ela.informational.hard-science-texts"],
+        "prompt": "You got lost in the third paragraph on your first pass. What is the best thing to do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mark it, read on to the end, and come back."
+          },
+          {
+            "id": "b",
+            "text": "Stop, and take an easier text.",
+            "feedback": "The end of a text often explains its middle."
+          },
+          {
+            "id": "c",
+            "text": "Read this paragraph ten times before you go on.",
+            "feedback": "What if the next one explains it?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can the rest of the text do for you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Hard texts explain many things later. The second pass is easier, since you know where it goes.",
+        "difficulty": 2.5
+      },
+      "others": [
+        {
+          "id": "notes-easy",
+          "type": "choice",
+          "skills": ["ela.informational.hard-science-texts"],
+          "prompt": "Which note helps you most when the text is closed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“page 4, long”",
+              "feedback": "What would you say with it?"
+            },
+            {
+              "id": "b",
+              "text": "“Question: why do animals sleep?”"
+            },
+            {
+              "id": "c",
+              "text": "“many hard words, look them all up”",
+              "feedback": "Which words, and what for?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you want to tell your helper first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The question holds all the rest together.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "notes-hard",
+          "type": "choice",
+          "skills": ["ela.informational.hard-science-texts"],
+          "prompt": "You can repeat a paragraph word by word, but not in words of your own. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You have understood it very well.",
+              "feedback": "Could a parrot do the same?"
+            },
+            {
+              "id": "b",
+              "text": "The paragraph is badly written.",
+              "feedback": "Perhaps, but how would you know?"
+            },
+            {
+              "id": "c",
+              "text": "You remember it, and have not yet understood it."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would you do if your helper asked, “Why?”",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Saying it in your own words is the test. Go back, and cut the paragraph into steps.",
+          "difficulty": 3.0
+        }
+      ]
+    },
+    {
+      "id": "explain-it",
+      "title": "Explain it to your helper",
+      "type": "helper",
+      "skills": [
+        "ela.informational.hard-science-texts",
+        "ela.informational.key-words-in-a-text",
+        "ela.informational.how-texts-are-built"
+      ],
+      "difficulty": 2.6,
+      "body": "1. Read the whole text alone, in two passes. Make short notes.\n2. Close the text. With your notes only, tell your helper which question the text answers. Explain one hard process in simple words, with its reasons, and three hard words or signs.\n3. Open it again. Show two exact places that back up what you said, and where the three words stand.\n4. Name one thing that the text leaves open.\n\nYour helper does not need to know the topic.",
+      "minutes": 45,
+      "things": [
+        "a science text of about 1,500 words or more",
+        "paper and a pencil",
+        "someone who listens to you"
+      ],
+      "lookFor": [
+        {
+          "id": "alone",
+          "text": "Read the whole text without help",
+          "must": true,
+          "back": "plan"
+        },
+        {
+          "id": "question",
+          "text": "Said in one or two sentences which question the text answers",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "simpler",
+          "text": "Explained one hard process in simple words, with its reasons, so that you could follow it",
+          "must": true,
+          "back": "plan"
+        },
+        {
+          "id": "words",
+          "text": "Explained three hard words or signs, and showed where the text uses them",
+          "back": "plan"
+        },
+        {
+          "id": "exact",
+          "text": "Showed two exact places in the text that back up what was said",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "open",
+          "text": "Named one thing that the text leaves open, or that is missing",
+          "back": "sample"
+        }
+      ]
+    }
+  ]
+}

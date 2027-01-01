@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "career-check",
-  "minutes": 29,
+  "minutes": 32,
   "title": "Show what you know: pay and training",
-  "summary": "Sixteen questions about pay packages, why pay differs, and training.",
+  "summary": "Eighteen questions about pay packages, why pay differs, and training.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -521,6 +521,73 @@
       "explanation": "In both, you earn while you learn. A soldier signs for years and goes where he is sent. An apprentice can quit.",
       "difficulty": 2.0,
       "sources": ["apprentice", "military"]
+    },
+    {
+      "id": "t-two-jobs",
+      "type": "multi",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "An airline pilot earns much more than a waiter. Which are reasons? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pilots train for years before they may fly."
+        },
+        {
+          "id": "b",
+          "text": "Many lives depend on each decision."
+        },
+        {
+          "id": "c",
+          "text": "Waiters work less hard.",
+          "feedback": "Many work very hard. Pay does not measure this."
+        },
+        {
+          "id": "d",
+          "text": "Far fewer people are able to do it."
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "Training, duty, number of people: what fits?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Skill, duty and how rare the skill is make the difference. Effort alone does not.",
+      "difficulty": 2.0,
+      "sources": ["bls-differ"]
+    },
+    {
+      "id": "t-ladder",
+      "type": "order",
+      "skills": ["social-studies.economics.earning-paths"],
+      "prompt": "Put this career ladder in a restaurant kitchen in order. Begin with the lowest rung.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "kitchen helper: washes and peels"
+        },
+        {
+          "id": "b",
+          "text": "cook: makes the dishes at one station"
+        },
+        {
+          "id": "c",
+          "text": "second chef: leads the cooks of one shift"
+        },
+        {
+          "id": "d",
+          "text": "head chef: answers for the whole kitchen"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who leads whom?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each rung asks for more skill and more duty. Most people climb by doing the work below first, and by learning beside it.",
+      "difficulty": 2.0
     }
   ],
   "parts": [
