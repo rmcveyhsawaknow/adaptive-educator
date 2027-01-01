@@ -6,24 +6,24 @@ Department of education: [North Carolina Department of Public Instruction](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 189 published courses. "With all courses" counts the 197 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 103 + 25 of 169, and 18 with a helper | 103 + 25 of 169, and 18 with a helper |
 | Math           | 3-5    | 131 + 21 of 174                       | 131 + 21 of 174                       |
-| Math           | 6-8    | 173 + 27 of 234                       | 173 + 27 of 234                       |
-| Math           | 9-12   | 206 + 88 of 379                       | 206 + 88 of 379                       |
-| English        | K-2    | 62 + 6 of 186, and 45 with a helper   | 62 + 6 of 186, and 45 with a helper   |
-| English        | 3-5    | 58 + 14 of 215, and 29 with a helper  | 58 + 14 of 215, and 29 with a helper  |
-| English        | 6-8    | 13 + 11 of 196, and 19 with a helper  | 13 + 11 of 196, and 19 with a helper  |
+| Math           | 6-8    | 192 + 17 of 234                       | 192 + 17 of 234                       |
+| Math           | 9-12   | 207 + 87 of 379                       | 207 + 87 of 379                       |
+| English        | K-2    | 66 + 9 of 186, and 48 with a helper   | 66 + 9 of 186, and 48 with a helper   |
+| English        | 3-5    | 99 + 12 of 215, and 101 with a helper | 99 + 12 of 215, and 101 with a helper |
+| English        | 6-8    | 123 + 9 of 196, and 64 with a helper  | 123 + 9 of 196, and 64 with a helper  |
 | English        | 9-12   | 35 + 10 of 131, and 43 with a helper  | 35 + 10 of 131, and 43 with a helper  |
 | Science        | K-2    | 14 + 21 of 49, and 4 with a helper    | 14 + 21 of 49, and 4 with a helper    |
-| Science        | 3-5    | 20 + 45 of 77, and 1 with a helper    | 20 + 45 of 77, and 1 with a helper    |
+| Science        | 3-5    | 22 + 43 of 77, and 1 with a helper    | 22 + 43 of 77, and 1 with a helper    |
 | Science        | 6-8    | 28 + 43 of 94                         | 28 + 43 of 94                         |
 | Science        | 9-12   | 6 + 90 of 166                         | 6 + 90 of 166                         |
-| Social studies | K-2    | 24 + 30 of 75                         | 24 + 30 of 75                         |
-| Social studies | 3-5    | 5 + 34 of 76, and 1 with a helper     | 5 + 34 of 76, and 1 with a helper     |
+| Social studies | K-2    | 25 + 29 of 75                         | 25 + 29 of 75                         |
+| Social studies | 3-5    | 6 + 33 of 76, and 1 with a helper     | 6 + 33 of 76, and 1 with a helper     |
 | Social studies | 6-8    | 1 + 33 of 80                          | 1 + 33 of 80                          |
 | Social studies | 9-12   | 3 + 65 of 170                         | 3 + 65 of 170                         |
 
