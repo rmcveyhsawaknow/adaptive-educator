@@ -6,7 +6,7 @@ Department of education: [Vermont Agency of Education](https://education.vermont
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 225 published courses. "With all courses" counts the 233 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -15,7 +15,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 6-8                | 126 + 0 of 126                         | 126 + 0 of 126                         |
 | Math           | 9-12               | 172 + 17 of 192, and 3 with a helper   | 172 + 17 of 192, and 3 with a helper   |
 | English        | K-2                | 100 + 5 of 224, and 39 with a helper   | 100 + 5 of 224, and 39 with a helper   |
-| English        | 3-5                | 154 + 5 of 262, and 103 with a helper  | 154 + 5 of 262, and 103 with a helper  |
+| English        | 3-5                | 155 + 4 of 262, and 103 with a helper  | 155 + 4 of 262, and 103 with a helper  |
 | English        | 6-8                | 160 + 11 of 273, and 102 with a helper | 160 + 11 of 273, and 102 with a helper |
 | English        | 9-12               | 70 + 16 of 228, and 48 with a helper   | 70 + 16 of 228, and 48 with a helper   |
 | English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |

@@ -6,7 +6,7 @@ Department of education: [Tennessee Department of Education](https://www.tn.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 225 published courses. "With all courses" counts the 233 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -15,7 +15,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 6-8    | 127 + 2 of 129                        | 127 + 2 of 129                        |
 | Math           | 9-12   | 234 + 95 of 344, and 2 with a helper  | 234 + 95 of 344, and 2 with a helper  |
 | English        | K-2    | 101 + 21 of 286, and 55 with a helper | 101 + 21 of 286, and 55 with a helper |
-| English        | 3-5    | 143 + 19 of 260, and 95 with a helper | 143 + 19 of 260, and 95 with a helper |
+| English        | 3-5    | 144 + 18 of 260, and 95 with a helper | 144 + 18 of 260, and 95 with a helper |
 | English        | 6-8    | 136 + 30 of 233, and 63 with a helper | 136 + 30 of 233, and 63 with a helper |
 | English        | 9-12   | 30 + 22 of 135, and 49 with a helper  | 30 + 22 of 135, and 49 with a helper  |
 | Science        | K-2    | 14 + 24 of 55, and 3 with a helper    | 14 + 24 of 55, and 3 with a helper    |

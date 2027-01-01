@@ -6,7 +6,7 @@ Department of education: [North Dakota Department of Public Instruction](https:/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 225 published courses. "With all courses" counts the 233 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -15,7 +15,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | 6-8                | 67 + 8 of 79                         | 67 + 8 of 79                         |
 | Math             | 9-12               | 147 + 42 of 197, and 3 with a helper | 147 + 42 of 197, and 3 with a helper |
 | English          | K-2                | 51 + 64 of 202, and 34 with a helper | 51 + 64 of 202, and 34 with a helper |
-| English          | 3-5                | 72 + 80 of 211, and 49 with a helper | 72 + 80 of 211, and 49 with a helper |
+| English          | 3-5                | 73 + 79 of 211, and 49 with a helper | 73 + 79 of 211, and 49 with a helper |
 | English          | 6-8                | 42 + 28 of 123, and 47 with a helper | 42 + 28 of 123, and 47 with a helper |
 | English          | 9-12               | 20 + 35 of 101, and 34 with a helper | 20 + 35 of 101, and 34 with a helper |
 | Science          | K-2                | 23 + 3 of 33, and 6 with a helper    | 23 + 3 of 33, and 6 with a helper    |
@@ -31,8 +31,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 9-12               | 2 + 21 of 50                         | 3 + 22 of 50                         |
 | Personal finance | K-2                | 24 + 9 of 48, and 4 with a helper    | 24 + 9 of 48, and 4 with a helper    |
 | Personal finance | 3-5                | 26 + 16 of 57, and 1 with a helper   | 26 + 16 of 57, and 1 with a helper   |
-| Personal finance | 6-8                | 45 + 16 of 69, and 4 with a helper   | 45 + 16 of 69, and 4 with a helper   |
-| Personal finance | 9-12               | 24 + 3 of 44                         | 24 + 3 of 44                         |
+| Personal finance | 6-8                | 37 + 21 of 69, and 4 with a helper   | 37 + 21 of 69, and 4 with a helper   |
+| Personal finance | 9-12               | 16 + 8 of 44                         | 16 + 8 of 44                         |
 
 Not compared: Arts and Career and technical education. No course was compared with a test of North Dakota itself.
 
