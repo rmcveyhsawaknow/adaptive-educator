@@ -1,13 +1,27 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "why-growth-check",
-  "minutes": 20,
-  "title": "Tools, skills and ideas",
-  "summary": "Nine tasks: tell what raises productivity, and explain how it reaches people.",
+  "minutes": 25,
+  "title": "Tools, skills, ideas and trade",
+  "summary": "Twelve tasks: tell what raises productivity, explain how it reaches people, and say why countries trade goods and services.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "growth-causes",
+      "title": "Tools, skills and ideas",
+      "domains": ["social-studies.economics.growth-causes"],
+      "floor": 0.25
+    },
+    {
+      "id": "trade-gains",
+      "title": "Why countries trade",
+      "domains": ["social-studies.economics.trade-gains"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "wg-kinds",
@@ -265,6 +279,81 @@
         }
       ],
       "explanation": "It goes step by step from the tool to the pay, and it names the skill that the tool needs.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "wg-give-up",
+      "type": "numeric",
+      "skills": ["social-studies.economics.trade-gains"],
+      "prompt": "In a week, a worker in Gale can make 12 coats or plan 3 houses. How many coats does one plan cost?",
+      "answer": 4,
+      "mistakes": [
+        {
+          "answer": 0.25,
+          "feedback": "This is what a coat costs in plans."
+        }
+      ],
+      "explanation": "12 ÷ 3 = 4 coats.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "wg-service",
+      "type": "choice",
+      "skills": ["social-studies.economics.trade-gains"],
+      "prompt": "In Gale, a plan for a house costs 4 coats, and in Hale 6. Hale is a poor country, and its workers make fewer of both. What will the two trade?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, as Gale is better at both",
+          "feedback": "Being better at both does not decide it."
+        },
+        {
+          "id": "b",
+          "text": "Gale sells plans, and Hale sells coats."
+        },
+        {
+          "id": "c",
+          "text": "Gale sells coats, and Hale sells plans.",
+          "feedback": "Who gives up less for a plan?"
+        },
+        {
+          "id": "d",
+          "text": "Hale sells both, since its wages are low",
+          "feedback": "It can’t give up less for both."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Gale gives up fewer coats for a plan. So it has the comparative advantage in this service, and Hale has it in coats.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "wg-why-both",
+      "type": "order",
+      "skills": ["social-studies.economics.trade-gains"],
+      "prompt": "Why do **both** gain when Gale gives 1 plan for 5 coats of Hale? A plan costs Gale 4 coats, and Hale 6. Begin with Gale, and put the explanation in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "For a plan, Gale has to give up 4 coats of its own."
+        },
+        {
+          "id": "b",
+          "text": "By trade, it gets 5 coats for it: one more."
+        },
+        {
+          "id": "c",
+          "text": "Hale, for its part, would have to give up 6 coats to make the plan itself."
+        },
+        {
+          "id": "d",
+          "text": "By trade, it gives only 5: one fewer."
+        },
+        {
+          "id": "e",
+          "text": "So the price lies between the two costs, and each side is better off by a coat."
+        }
+      ],
+      "explanation": "Each country is compared with what it could do alone, and not with the other.",
       "difficulty": 2.9
     }
   ]

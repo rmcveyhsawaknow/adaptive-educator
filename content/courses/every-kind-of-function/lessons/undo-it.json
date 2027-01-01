@@ -5,7 +5,7 @@
   "summary": "Find the inverse of a function, test it, and read it from a graph or table.",
   "skills": ["math.functions.undo-functions"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -246,6 +246,77 @@
         ],
         "explanation": "(√(x − 1))² = x − 1, and plus 1 gives x. So g brings back every x ≥ 1.",
         "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-compose",
+      "type": "check",
+      "title": "Do it yourself",
+      "item": {
+        "id": "compose-order",
+        "type": "order",
+        "skills": ["math.functions.undo-functions"],
+        "prompt": "Does $g(x) = \\sqrt[3]{x - 4}$ undo f(x) = x³ + 4? Work out g(f(x)), and put the lines in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "g(f(x)) = g(x³ + 4)"
+          },
+          {
+            "id": "b",
+            "text": "$= \\sqrt[3]{(x^3 + 4) - 4}$"
+          },
+          {
+            "id": "c",
+            "text": "$= \\sqrt[3]{x^3}$"
+          },
+          {
+            "id": "d",
+            "text": "= x, so g brings back every x."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First put the whole rule of f in place of x in g.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Put f in, take 4 away, and the cube root undoes the cube.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-wrong-pair",
+      "type": "check",
+      "title": "Find the one that fails",
+      "item": {
+        "id": "compose-wrong",
+        "type": "numeric",
+        "skills": ["math.functions.undo-functions"],
+        "prompt": "Somebody says that $g(x) = \\frac{x}{2} - 6$ undoes f(x) = 2x + 6. Test it: what is g(f(4))?",
+        "answer": 1,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "It would be 4 if g undid f. Work it out: f(4) is 14."
+          },
+          {
+            "answer": 14,
+            "feedback": "That is f(4). Now put it into g."
+          },
+          {
+            "answer": -4,
+            "feedback": "Work out f first, and then g."
+          }
+        ],
+        "hints": [
+          {
+            "text": "f(4) = 14. Put 14 into g.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "14 ÷ 2 − 6 = 1, and not 4. So g does not undo f. The right one takes 6 away first: (x − 6) ÷ 2.",
+        "difficulty": 2.4
       }
     },
     {

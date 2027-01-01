@@ -157,37 +157,38 @@
     {
       "id": "try-why",
       "type": "check",
-      "title": "Find the reason",
+      "title": "Put the proof together",
       "item": {
-        "id": "sines-reason",
-        "type": "choice",
+        "id": "sines-order",
+        "type": "order",
         "skills": ["math.geometry.any-triangle"],
-        "prompt": "In the proof, why may you write $b \\sin A = a \\sin B$?",
-        "options": [
+        "prompt": "Why is $\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$? Put the steps of the proof in order.",
+        "entries": [
           {
             "id": "a",
-            "text": "Because the sides a and b are equally long",
-            "feedback": "They need not be. Look at the picture."
+            "text": "Draw the height h from the corner C to the side AB."
           },
           {
             "id": "b",
-            "text": "Because both are the length of the same height"
+            "text": "It cuts the triangle into two right triangles. Read h in both: h = b sin A, and h = a sin B."
           },
           {
             "id": "c",
-            "text": "Because the angles A and B add up to 90°",
-            "feedback": "They need not. C is no right angle here."
+            "text": "It is the same height, so b sin A = a sin B."
+          },
+          {
+            "id": "d",
+            "text": "Divide both sides by sin A and by sin B."
           }
         ],
-        "answer": "b",
         "hints": [
           {
-            "text": "What are both sides of the equation equal to?",
+            "text": "You can read a height only when it has been drawn. What can you say when one thing has two names?",
             "cost": 0.25
           }
         ],
-        "explanation": "Both right triangles share the height h. So both expressions are h.",
-        "difficulty": 2.3
+        "explanation": "One height, read in two right triangles, gives an equation. Dividing by both sines gives the law.",
+        "difficulty": 2.35
       }
     },
     {
@@ -198,7 +199,7 @@
         "src": "media/swing.svg",
         "alt": "From A, a side of 10 goes up to C at 40°. From C, a side of 8 reaches the bottom line at two places, B₁ on the right and B₂ nearer to A."
       },
-      "body": "Now go the other way: two sides and an angle **opposite** one of them. A = 40°, b = 10, a = 8. Then $\\sin B = \\frac{10 \\cdot 0.643}{8} \\approx 0.804$. Your calculator says B ≈ 53.5°. But 180° − 53.5° = 126.5° has the same sine!\n\nLook at the picture: the side of 8 hangs from C and can swing. It reaches the line at two places. So two different triangles fit, and you need one more fact to choose."
+      "body": "Now go the other way: two sides and an angle **opposite** one of them. A = 40°, b = 10, a = 8. Then $\\sin B = \\frac{10 \\cdot 0.643}{8} \\approx 0.804$. Your calculator says B ≈ 53.5°. But 180° − 53.5° = 126.5° has the same sine!\n\nLook at the picture: the side of 8 hangs from C and can swing. It reaches the line at two places. So two different triangles fit, and you need one more fact to choose.\n\nAnd a very short side? The height from C to the line is 10 · sin 40° ≈ 6.4. A side of 5 does not reach the line, so **no** triangle fits. The formula tells you: sin B would be more than 1."
     },
     {
       "id": "try-two",

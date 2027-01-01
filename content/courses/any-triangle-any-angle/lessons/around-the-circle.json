@@ -5,7 +5,7 @@
   "summary": "Use mirrors on the unit circle to find values for other angles, and explain the symmetry.",
   "skills": ["math.functions.angle-sums"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -197,6 +197,72 @@
           }
         ],
         "explanation": "cos(π − x) = −cos x = −0.3.",
+        "difficulty": 2.55
+      }
+    },
+    {
+      "id": "try-tangent",
+      "type": "check",
+      "title": "The tangent in the mirror",
+      "item": {
+        "id": "mirror-tan",
+        "type": "numeric",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "For some angle x, tan x = 0.75. What is tan(π − x)?",
+        "answer": -0.75,
+        "mistakes": [
+          {
+            "answer": 0.75,
+            "feedback": "Only one of sine and cosine changes its sign here. What does this do to the fraction?"
+          },
+          {
+            "answer": 0.25,
+            "feedback": "You subtracted from 1. Mirror the point instead."
+          }
+        ],
+        "hints": [
+          {
+            "text": "sin(π − x) = sin x, and cos(π − x) = −cos x. Divide.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "sin x ÷ (−cos x) = −tan x = −0.75.",
+        "difficulty": 2.55
+      }
+    },
+    {
+      "id": "try-opposite",
+      "type": "check",
+      "title": "Half a turn on",
+      "item": {
+        "id": "mirror-tan-opposite",
+        "type": "choice",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "What is $\\tan\\frac{4\\pi}{3}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$-\\sqrt{3}$",
+            "feedback": "Sine and cosine both change their sign here. Divide them."
+          },
+          {
+            "id": "b",
+            "text": "$\\sqrt{3}$"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{\\sqrt{3}}{2}$",
+            "feedback": "That is a sine. The tangent is sine over cosine."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "$\\frac{4\\pi}{3} = \\pi + \\frac{\\pi}{3}$",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both signs change, so the tangent is the same as for π/3: √3.",
         "difficulty": 2.55
       }
     },

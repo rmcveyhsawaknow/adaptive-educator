@@ -5,7 +5,7 @@
   "summary": "Read from counts how many a place can support, and find out what sets this number.",
   "skills": ["science.ecology.population-growth"],
   "modalities": ["read", "interact"],
-  "minutes": 18,
+  "minutes": 23,
   "steps": [
     {
       "id": "hook",
@@ -274,6 +274,76 @@
         ],
         "explanation": "At a larger scale, dry places count, too. Count many small squares all over the field, and take their mean.",
         "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-two-scales",
+      "type": "check",
+      "title": "The limit at two scales",
+      "item": {
+        "id": "limit-two-scales",
+        "type": "numeric",
+        "skills": ["science.ecology.population-growth"],
+        "prompt": "Each of 12 meadows has summer grass for 50 hares. In winter, all hares of the valley need the same wood, and it has food for 420. What is K for the **whole valley** over the year?",
+        "answer": 420,
+        "mistakes": [
+          {
+            "answer": 600,
+            "feedback": "This is the sum for the summer. What happens in winter?"
+          },
+          {
+            "answer": 50,
+            "feedback": "This is one meadow. The question is about the valley."
+          },
+          {
+            "answer": 35,
+            "feedback": "This would be a share for each meadow. How many live in the whole valley?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which number is smaller for the valley: summer grass or winter food?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 × 50 = 600 in summer, but the wood feeds only 420. The smallest number sets the limit.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-which-factor",
+      "type": "check",
+      "title": "Which factor at which scale?",
+      "item": {
+        "id": "factor-by-scale",
+        "type": "match",
+        "skills": ["science.ecology.population-growth"],
+        "prompt": "These are the same hares. What sets the limit at each scale?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "one meadow in summer",
+            "right": "its grass"
+          },
+          {
+            "id": "b",
+            "left": "the valley in a year",
+            "right": "food in winter"
+          },
+          {
+            "id": "c",
+            "left": "many valleys together",
+            "right": "also a disease"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do all of them have to share?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A limit belongs to a scale. What decides in one meadow does not have to decide in the valley.",
+        "difficulty": 2.6
       }
     },
     {
