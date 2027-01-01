@@ -28,8 +28,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8                | 5 + 83 of 154                          | 5 + 83 of 154                          |
 | Social studies | 9-12               | 6 + 64 of 143, and 3 with a helper     | 6 + 64 of 143, and 3 with a helper     |
 | Computing      | K-2                | 4 + 6 of 18                            | 13 + 0 of 18, and 5 with a helper      |
-| Computing      | 3-5                | 9 + 12 of 21                           | 11 + 10 of 21                          |
-| Computing      | 6-8                | 10 + 9 of 23                           | 13 + 10 of 23                          |
+| Computing      | 3-5                | 9 + 12 of 21                           | 11 + 9 of 21, and 1 with a helper      |
+| Computing      | 6-8                | 10 + 9 of 23                           | 13 + 9 of 23, and 1 with a helper      |
 | Computing      | 9-12               | 9 + 33 of 58                           | 14 + 36 of 58, and 4 with a helper     |
 
 Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Michigan itself.

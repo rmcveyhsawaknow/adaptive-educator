@@ -27,8 +27,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8    | 18 + 64 of 176, and 11 with a helper   | 18 + 64 of 176, and 11 with a helper   |
 | Social studies | 9-12   | 35 + 183 of 398, and 26 with a helper  | 35 + 183 of 398, and 26 with a helper  |
 | Computing      | K-2    | 1 + 15 of 45                           | 12 + 12 of 45, and 4 with a helper     |
-| Computing      | 3-5    | 10 + 26 of 66, and 2 with a helper     | 24 + 20 of 66, and 5 with a helper     |
-| Computing      | 6-8    | 4 + 36 of 71                           | 10 + 41 of 71, and 1 with a helper     |
+| Computing      | 3-5    | 10 + 26 of 66, and 2 with a helper     | 25 + 19 of 66, and 5 with a helper     |
+| Computing      | 6-8    | 4 + 36 of 71                           | 15 + 35 of 71, and 2 with a helper     |
 | Computing      | 9-12   | 3 + 31 of 65, and 2 with a helper      | 5 + 38 of 65, and 2 with a helper      |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 136 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.

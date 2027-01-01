@@ -28,7 +28,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | More than one band | 9 + 31 of 159                         | 9 + 31 of 159                         |
 | Computing      | K-2                | 4 + 11 of 31                          | 7 + 15 of 31, and 4 with a helper     |
 | Computing      | 3-5                | 2 + 21 of 32                          | 5 + 22 of 32                          |
-| Computing      | 6-8                | 5 + 25 of 44, and 1 with a helper     | 7 + 28 of 44, and 1 with a helper     |
+| Computing      | 6-8                | 5 + 25 of 44, and 1 with a helper     | 9 + 25 of 44, and 2 with a helper     |
 | Computing      | 9-12               | 3 + 31 of 52                          | 6 + 32 of 52, and 1 with a helper     |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 22 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.

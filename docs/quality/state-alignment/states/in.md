@@ -27,8 +27,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8    | 17 + 61 of 175, and 5 with a helper   | 17 + 61 of 175, and 5 with a helper   |
 | Social studies | 9-12   | 44 + 138 of 676, and 13 with a helper | 44 + 138 of 676, and 13 with a helper |
 | Computing      | K-2    | 4 + 6 of 17                           | 11 + 1 of 17, and 5 with a helper     |
-| Computing      | 3-5    | 8 + 11 of 19                          | 9 + 9 of 19, and 1 with a helper      |
-| Computing      | 6-8    | 7 + 8 of 20                           | 10 + 9 of 20                          |
+| Computing      | 3-5    | 8 + 11 of 19                          | 9 + 8 of 19, and 2 with a helper      |
+| Computing      | 6-8    | 7 + 8 of 20                           | 10 + 8 of 20, and 1 with a helper     |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 21 of our courses with tests or program standards of Indiana. What they found stands in the result of each course.
 
