@@ -6,22 +6,22 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 217 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2                | 63 + 13 of 108, and 11 with a helper | 63 + 13 of 108, and 11 with a helper |
-| Math             | 3-5                | 116 + 11 of 155                      | 116 + 11 of 155                      |
+| Math             | 3-5                | 135 + 5 of 155                       | 135 + 5 of 155                       |
 | Math             | 6-8                | 128 + 4 of 157                       | 128 + 4 of 157                       |
 | Math             | 9-12               | 154 + 39 of 259, and 3 with a helper | 154 + 39 of 259, and 3 with a helper |
 | English          | K-2                | 41 + 32 of 139, and 27 with a helper | 41 + 32 of 139, and 27 with a helper |
-| English          | 3-5                | 43 + 32 of 137, and 37 with a helper | 43 + 32 of 137, and 37 with a helper |
-| English          | 6-8                | 33 + 24 of 88, and 17 with a helper  | 33 + 24 of 88, and 17 with a helper  |
+| English          | 3-5                | 43 + 31 of 137, and 37 with a helper | 43 + 31 of 137, and 37 with a helper |
+| English          | 6-8                | 33 + 25 of 88, and 13 with a helper  | 33 + 25 of 88, and 13 with a helper  |
 | English          | 9-12               | 9 + 27 of 92, and 34 with a helper   | 9 + 27 of 92, and 34 with a helper   |
 | Science          | K-2                | 18 + 9 of 32, and 5 with a helper    | 18 + 9 of 32, and 5 with a helper    |
-| Science          | 3-5                | 25 + 14 of 40, and 1 with a helper   | 25 + 14 of 40, and 1 with a helper   |
+| Science          | 3-5                | 27 + 12 of 40, and 1 with a helper   | 27 + 12 of 40, and 1 with a helper   |
 | Science          | 6-8                | 53 + 14 of 89                        | 53 + 14 of 89                        |
-| Science          | 9-12               | 34 + 113 of 217, and 2 with a helper | 34 + 113 of 217, and 2 with a helper |
+| Science          | 9-12               | 43 + 97 of 217, and 9 with a helper  | 43 + 97 of 217, and 9 with a helper  |
 | Social studies   | K-2                | 10 + 19 of 53, and 2 with a helper   | 10 + 19 of 53, and 2 with a helper   |
 | Social studies   | 3-5                | 3 + 54 of 77                         | 3 + 54 of 77                         |
 | Social studies   | 6-8                | 0 + 8 of 21                          | 0 + 8 of 21                          |
@@ -30,7 +30,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 3-5                | 13 + 24 of 40                        | 16 + 22 of 40                        |
 | Computing        | 6-8                | 6 + 12 of 21                         | 8 + 13 of 21                         |
 | Computing        | 9-12               | 2 + 23 of 30                         | 2 + 23 of 30                         |
-| Personal finance | 9-12               | 0 + 8 of 15                          | 0 + 8 of 15                          |
+| Personal finance | 9-12               | 0 + 13 of 15                         | 0 + 13 of 15                         |
 
 Not compared: Arts and Career and technical education. The reviewers compared 18 of our courses with tests or program standards of Utah. What they found stands in the result of each course.
 

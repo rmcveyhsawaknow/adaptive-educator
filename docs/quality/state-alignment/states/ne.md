@@ -6,22 +6,22 @@ Department of education: [Nebraska Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 217 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                | With all courses                     |
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2    | 65 + 37 of 118, and 9 with a helper  | 65 + 37 of 118, and 9 with a helper  |
-| Math           | 3-5    | 78 + 26 of 115                       | 78 + 26 of 115                       |
+| Math           | K-2    | 66 + 36 of 118, and 9 with a helper  | 66 + 36 of 118, and 9 with a helper  |
+| Math           | 3-5    | 93 + 18 of 115                       | 93 + 18 of 115                       |
 | Math           | 6-8    | 94 + 28 of 126                       | 94 + 28 of 126                       |
 | Math           | 9-12   | 48 + 68 of 141                       | 48 + 68 of 141                       |
 | English        | K-2    | 58 + 62 of 264, and 50 with a helper | 58 + 62 of 264, and 50 with a helper |
 | English        | 3-5    | 71 + 55 of 233, and 72 with a helper | 71 + 55 of 233, and 72 with a helper |
-| English        | 6-8    | 87 + 44 of 215, and 36 with a helper | 87 + 44 of 215, and 36 with a helper |
+| English        | 6-8    | 87 + 48 of 215, and 31 with a helper | 87 + 48 of 215, and 31 with a helper |
 | English        | 9-12   | 29 + 39 of 139, and 40 with a helper | 29 + 39 of 139, and 40 with a helper |
 | Science        | K-2    | 26 + 5 of 42, and 10 with a helper   | 26 + 5 of 42, and 10 with a helper   |
-| Science        | 3-5    | 50 + 6 of 58, and 2 with a helper    | 50 + 6 of 58, and 2 with a helper    |
+| Science        | 3-5    | 53 + 3 of 58, and 2 with a helper    | 53 + 3 of 58, and 2 with a helper    |
 | Science        | 6-8    | 71 + 6 of 77                         | 71 + 6 of 77                         |
-| Science        | 9-12   | 50 + 118 of 225                      | 50 + 118 of 225                      |
+| Science        | 9-12   | 68 + 83 of 225, and 17 with a helper | 68 + 83 of 225, and 17 with a helper |
 | Social studies | K-2    | 27 + 65 of 142, and 1 with a helper  | 27 + 65 of 142, and 1 with a helper  |
 | Social studies | 3-5    | 14 + 98 of 164                       | 14 + 98 of 164                       |
 | Social studies | 6-8    | 23 + 79 of 145, and 1 with a helper  | 23 + 79 of 145, and 1 with a helper  |

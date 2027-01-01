@@ -6,23 +6,23 @@ Department of education: [Arkansas Department of Education, Division of Elementa
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 217 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 44 + 22 of 77, and 7 with a helper    | 44 + 22 of 77, and 7 with a helper    |
-| Math           | 3-5                | 73 + 15 of 97                         | 73 + 15 of 97                         |
+| Math           | 3-5                | 88 + 8 of 97                          | 88 + 8 of 97                          |
 | Math           | 6-8                | 97 + 16 of 116                        | 97 + 16 of 116                        |
 | Math           | 9-12               | 104 + 69 of 264                       | 104 + 69 of 264                       |
 | Math           | More than one band | 66 + 32 of 101, and 1 with a helper   | 66 + 32 of 101, and 1 with a helper   |
 | English        | K-2                | 91 + 33 of 221, and 31 with a helper  | 91 + 33 of 221, and 31 with a helper  |
 | English        | 3-5                | 120 + 39 of 206, and 30 with a helper | 120 + 39 of 206, and 30 with a helper |
-| English        | 6-8                | 138 + 40 of 279, and 38 with a helper | 138 + 40 of 279, and 38 with a helper |
-| English        | 9-12               | 89 + 81 of 331, and 107 with a helper | 89 + 81 of 331, and 107 with a helper |
+| English        | 6-8                | 138 + 44 of 279, and 31 with a helper | 138 + 44 of 279, and 31 with a helper |
+| English        | 9-12               | 89 + 85 of 331, and 103 with a helper | 89 + 85 of 331, and 103 with a helper |
 | Science        | K-2                | 24 + 3 of 36, and 8 with a helper     | 24 + 3 of 36, and 8 with a helper     |
-| Science        | 3-5                | 42 + 2 of 45, and 1 with a helper     | 42 + 2 of 45, and 1 with a helper     |
+| Science        | 3-5                | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
 | Science        | 6-8                | 67 + 0 of 67                          | 67 + 0 of 67                          |
-| Science        | 9-12               | 91 + 137 of 258                       | 91 + 137 of 258                       |
+| Science        | 9-12               | 144 + 69 of 258, and 15 with a helper | 144 + 69 of 258, and 15 with a helper |
 | Social studies | K-2                | 45 + 44 of 109, and 3 with a helper   | 45 + 44 of 109, and 3 with a helper   |
 | Social studies | 3-5                | 26 + 61 of 104, and 3 with a helper   | 26 + 61 of 104, and 3 with a helper   |
 | Social studies | 6-8                | 6 + 64 of 144                         | 6 + 64 of 144                         |

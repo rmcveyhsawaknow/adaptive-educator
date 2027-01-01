@@ -27,7 +27,7 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "lessons/turn-the-page#count-words-five",
@@ -39,7 +39,7 @@
         },
         {
           "place": "assessments/hear-and-find-check#b-build-words",
-          "note": "The task is wrong in one case. Played: hug and mug in either order, hug corrected last, a train cleared at the end, and a second look at “hug” or at the empty train earn both steps. But a wrong or half-built “hug” with a look at the end, and then the right one, takes the point for “mug”. The six tiles spell no other word that fits a clue."
+          "note": "Mended and played: hug and mug in either order, hug corrected last, a train cleared at the end, and a second look at “hug” or at the empty train earn both steps. The same for a wrong or half-built “hug” that is put right again. A wrong one left at the end costs one step. The six tiles spell no other word that fits a clue."
         },
         {
           "place": "labs/change-a-letter",
@@ -92,9 +92,13 @@
         {
           "place": "lessons/a-sound-for-each-letter#try-x",
           "note": "New and right: “wax” ends with k and s, “bus” only with s and “book” only with k, as the replies say."
+        },
+        {
+          "place": "assessments/hear-and-find-check#b-build-words",
+          "note": "Misleading, not wrong: a wrong try of an earlier answer that is left at the end costs one step, which is fair, but the review puts it down to the last answer."
         }
       ],
-      "improve": "Let a wrong look at an earlier answer stop costing the last answer once the earlier one is right again (app, src/env/procedure/task.ts). In ready-rhyme-fill, say “the middle and the end” instead of “the end”. Move the corner in the open book off the page number."
+      "improve": "When a wrong try of an earlier answer is left at the end, let the review not mark the last answer “Not yet” (app, src/env/procedure/task.ts). In ready-rhyme-fill, say “the middle and the end” instead of “the end”. Move the corner in the open book off the page number."
     },
     {
       "question": "S2",
@@ -549,7 +553,7 @@
         },
         {
           "place": "assessments/hear-and-find-check#b-build-words",
-          "note": "Played in code again: right work gets the full point, also after a wrong try, with the first word put right last, or with the train cleared at the end. Spelling the second word without a look at the first gives half, and the goal says to look. One more look at the emptied train, or at “hug” laid again, costs nothing now. But a wrong or half-built “hug” that is looked at after both were right, and then put right, takes half the point away. The goal is read aloud, so a child who can not read yet can do it."
+          "note": "Played in code again: right work gets the full point, also after a wrong try, with the first word put right last, or with the train cleared at the end. Spelling the second word without a look at the first gives half, and the goal says to look. One more look at the emptied train, or at “hug” laid again, costs nothing now. The same for a wrong or half-built “hug” that is looked at after both were right, and then put right. The goal is read aloud, so a child who can not read yet can do it."
         },
         {
           "place": "assessments/hear-and-find-check#b-letter-says",
@@ -1255,13 +1259,6 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "assessments/hear-and-find-check#b-build-words",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: hug and mug, each with a look, earn every step. Then a wrong or half-built “hug” with a look, and “hug” right again with a look: one of two, and “mug” is gone. The wrong try is put right, yet an answer that was never touched pays for it. The same wrong try before the last answer costs nothing. The page shows no change and says “You can correct what you did until you go on.” Building the last answer again brings the point back, but nothing tells the learner to, and the review then treats the right last answer as a mistake. It is rare. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "stops release"
-    },
-    {
-      "role": "subject",
       "place": "media/open-book.svg",
       "what": "The page number 2 cannot be read, although the picture is there to show page 1 and page 2.",
       "evidence": "The curled corner is drawn over the number, so only the top of the 2 is left. The alt text says that page 2 is on the right.",
@@ -1282,11 +1279,11 @@
       "serious": "can wait"
     },
     {
-      "role": "teacher",
+      "role": "subject",
       "place": "assessments/hear-and-find-check#b-build-words",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: hug and mug, each with a look, earn every step. Then a wrong or half-built “hug” with a look, and “hug” right again with a look: one of two, and “mug” is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "stops release"
+      "what": "A wrong try of an earlier answer that is left at the end is put down to the last answer in the review.",
+      "evidence": "Played in the new app: both words right, then a wrong “hug” with a look, left there: one of two. The review shows “hug” as “Right” and “mug” as “Not yet”. The number of points is fair and the words beside it are true, but they stand at the wrong answer. Put right again, the point comes back. It is rare.",
+      "serious": "can wait"
     },
     {
       "role": "teacher",
@@ -1350,13 +1347,6 @@
       "what": "The point about opposites leads back to the wrong step.",
       "evidence": "When an opposite is missing, the app sends the child to \"Ways to look\", which is about peek and stare. No step of this lesson is about opposites.",
       "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/hear-and-find-check#b-build-words",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: hug and mug, each with a look, earn every step. Then a wrong or half-built “hug” with a look, and “hug” right again with a look: one of two, and “mug” is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "stops release"
     },
     {
       "role": "tests",

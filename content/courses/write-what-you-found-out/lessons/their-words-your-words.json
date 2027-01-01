@@ -1,0 +1,274 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "their-words-your-words",
+  "title": "Their words, your words",
+  "summary": "Quote, say it in your own words, and name where it is from.",
+  "skills": ["ela.writing.search-judge-cite"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-source",
+        "type": "choice",
+        "skills": ["ela.writing.search-judge-cite"],
+        "prompt": "What makes a source credible?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is the first result that the search shows.",
+            "feedback": "The first place says nothing about who wrote it."
+          },
+          {
+            "id": "b",
+            "text": "It has many pictures.",
+            "feedback": "Could pictures be wrong?"
+          },
+          {
+            "id": "c",
+            "text": "You know who wrote it, and how they know."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of the four questions.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the writer and the proof are clear, you can check it.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Eli’s paragraph",
+      "body": "Eli’s paragraph is very good. But he did not write it. He has copied it from a website, without a word about it. That is **plagiarism**: to pass off the words or the ideas of someone else as your own. It is not fair to the writer, and your readers can’t check where it is from."
+    },
+    {
+      "id": "two-ways",
+      "type": "text",
+      "title": "Two honest ways",
+      "body": "**Quote:** Take the exact words, and put them in quotation marks. Do it when the *words themselves* matter.\n\nIn 1816, Thomas Jefferson called it “the most extraordinary year of drought & cold ever known in the history of America.”\n\n**Paraphrase:** Say the idea in your own words and your own sentence. Do it when the *fact* matters.\n\nJefferson expected less than a third of a normal corn harvest.\n\n**Both** need the source.",
+      "sources": ["jefferson-letter"]
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "How to say it in your own words",
+      "body": "1. Read the passage twice.\n\n2. Turn it over, so that you can’t see it.\n\n3. Write down what it says, as if you told a friend.\n\n4. Look again: Is the meaning right? Did three or more words in a row stay the same? Then change them, or put them in quotation marks.\n\nTo swap a word here and there is **not** enough. The sentence is still theirs."
+    },
+    {
+      "id": "cite",
+      "type": "image",
+      "title": "Name the source",
+      "image": {
+        "src": "media/citation.svg",
+        "alt": "A source entry with its parts: who: National Park Service. Title: 1816, The Year Without Summer. Where: nps.gov. When you read it: January 5, 2027."
+      },
+      "body": "At the end of your text stands a **list of sources**. Each entry has the same parts in the same order: **who, title, where, when**. In the text, a short hint is enough: *(National Park Service)*.\n\nThere are fixed forms for this, such as MLA. Ask which one your teacher wants, and then use the same one all the way.",
+      "sources": ["nps-1816"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The source says: “Lighter particles drifted up and spread around the whole globe, where they blocked sunlight.” (Made up for this example.) Eli writes: “Lighter particles floated up and spread around the whole globe, where they stopped sunlight.” What is wrong?",
+      "work": [
+        "He changed two words: *drifted* and *blocked*.",
+        "The order and all the other words are the same. So it is still a copy.",
+        "He turns the page over and asks: What does it say? Fine dust went around the Earth and kept out some of the light."
+      ],
+      "answer": "“The finest dust traveled around the Earth and kept a part of the sunlight out (Museum Guide, p. 4).” Now it is his sentence, and the source is there."
+    },
+    {
+      "id": "try-para",
+      "type": "check",
+      "title": "Is it fair?",
+      "item": {
+        "id": "fair-para",
+        "type": "choice",
+        "skills": ["ela.writing.search-judge-cite"],
+        "prompt": "The source, a made-up book by A. Reyes, says: “By July the wells were dry, and families carried water from the river.” Which use is **fair**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "By July the wells were empty, and families carried water from the river.",
+            "feedback": "One word is new. Is that your sentence? And where is the source?"
+          },
+          {
+            "id": "b",
+            "text": "In the summer, people had to fetch their water from the river (Reyes)."
+          },
+          {
+            "id": "c",
+            "text": "I think that it was dry and that water came from the river.",
+            "feedback": "Whose idea is it? The reader thinks that it is yours."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Own words, own sentence, and the source: which one has all three?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It gives the meaning in a new sentence and names Reyes.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "para-easy",
+          "type": "choice",
+          "skills": ["ela.writing.search-judge-cite"],
+          "prompt": "You use the exact words of a writer. What do they need?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a larger font and a new line of their own",
+              "feedback": "Would readers know whose words they are?"
+            },
+            {
+              "id": "b",
+              "text": "quotation marks and the source"
+            },
+            {
+              "id": "c",
+              "text": "nothing, if it is short",
+              "feedback": "Even one sentence belongs to its writer."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How can readers see that the words are not yours?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The marks show which words, and the source shows whose.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "para-hard",
+          "type": "choice",
+          "skills": ["ela.writing.search-judge-cite"],
+          "prompt": "When is a **quote** better than your own words?",
+          "options": [
+            {
+              "id": "a",
+              "text": "when you have not understood the passage, and time is short",
+              "feedback": "Then readers won’t either. Read it again."
+            },
+            {
+              "id": "b",
+              "text": "when your text is too short",
+              "feedback": "A quote is not there to fill the page."
+            },
+            {
+              "id": "c",
+              "text": "when the way someone said it is itself a piece of evidence"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What gets lost if you put it in your own words?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Eighteen Hundred and Froze to Death” shows how people felt. In other words, this would be lost.",
+          "difficulty": 1.35,
+          "sources": ["nps-1816"]
+        }
+      ]
+    },
+    {
+      "id": "try-cite",
+      "type": "check",
+      "title": "What is missing?",
+      "item": {
+        "id": "cite-missing",
+        "type": "choice",
+        "skills": ["ela.writing.search-judge-cite"],
+        "prompt": "A list of sources says: “Lopez, Maria. *Cold Fields*.” It is a book from 2009 by the publisher Hill Press. (Made up.) What is **missing**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the publisher and the year"
+          },
+          {
+            "id": "b",
+            "text": "how you liked it",
+            "feedback": "A list of sources tells where to find it, and not your opinion."
+          },
+          {
+            "id": "c",
+            "text": "the number of its pictures",
+            "feedback": "Would that help anyone to find the book?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who, title, where, when: which ones are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With publisher and year, others can find the same book.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Step by step",
+      "item": {
+        "id": "para-steps",
+        "type": "order",
+        "skills": ["ela.writing.search-judge-cite"],
+        "prompt": "You want to say a passage in your own words. Put the steps in order, from the **first** to the last.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Read the passage twice."
+          },
+          {
+            "id": "b",
+            "text": "Turn it over."
+          },
+          {
+            "id": "c",
+            "text": "Write down what it says."
+          },
+          {
+            "id": "d",
+            "text": "Compare, and change what is still the same."
+          }
+        ],
+        "hints": [
+          {
+            "text": "When can you compare? When should you not see the passage?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If you write without looking, the sentence becomes your own. Comparing comes last.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why is it better for **you**, too, if you name your sources? Think of someone who says: “I don’t believe that.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The pages say that a volcano can cool the air. Sana does not want to just believe it. She gets a lamp, a jar and a thermometer."
+    }
+  ]
+}

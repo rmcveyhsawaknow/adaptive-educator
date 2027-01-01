@@ -6,22 +6,22 @@ Department of education: [New Jersey Department of Education](https://www.nj.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 217 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                 | With all courses                      |
 | ---------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2    | 59 + 11 of 82, and 9 with a helper    | 59 + 11 of 82, and 9 with a helper    |
-| Math             | 3-5    | 98 + 6 of 124                         | 98 + 6 of 124                         |
+| Math             | 3-5    | 114 + 1 of 124                        | 114 + 1 of 124                        |
 | Math             | 6-8    | 128 + 1 of 129                        | 128 + 1 of 129                        |
 | Math             | 9-12   | 154 + 10 of 193, and 3 with a helper  | 154 + 10 of 193, and 3 with a helper  |
 | English          | K-2    | 95 + 64 of 287, and 58 with a helper  | 95 + 64 of 287, and 58 with a helper  |
 | English          | 3-5    | 112 + 54 of 253, and 71 with a helper | 112 + 54 of 253, and 71 with a helper |
-| English          | 6-8    | 114 + 46 of 211, and 25 with a helper | 114 + 46 of 211, and 25 with a helper |
-| English          | 9-12   | 45 + 24 of 135, and 44 with a helper  | 45 + 24 of 135, and 44 with a helper  |
+| English          | 6-8    | 114 + 46 of 211, and 22 with a helper | 114 + 46 of 211, and 22 with a helper |
+| English          | 9-12   | 45 + 25 of 135, and 43 with a helper  | 45 + 25 of 135, and 43 with a helper  |
 | Science          | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
-| Science          | 3-5    | 42 + 2 of 45, and 1 with a helper     | 42 + 2 of 45, and 1 with a helper     |
+| Science          | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
 | Science          | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
-| Science          | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
+| Science          | 9-12   | 46 + 14 of 71, and 8 with a helper    | 46 + 14 of 71, and 8 with a helper    |
 | Social studies   | K-2    | 18 + 22 of 54, and 1 with a helper    | 18 + 22 of 54, and 1 with a helper    |
 | Social studies   | 3-5    | 15 + 48 of 100                        | 15 + 48 of 100                        |
 | Social studies   | 6-8    | 1 + 59 of 109                         | 1 + 59 of 109                         |
@@ -29,13 +29,13 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | K-2    | 3 + 15 of 34                          | 13 + 9 of 34, and 2 with a helper     |
 | Computing        | 3-5    | 8 + 17 of 38                          | 9 + 17 of 38                          |
 | Computing        | 6-8    | 8 + 23 of 47                          | 10 + 26 of 47                         |
-| Computing        | 9-12   | 3 + 27 of 44                          | 3 + 27 of 44                          |
-| Personal finance | K-2    | 0 + 7 of 9                            | 1 + 7 of 9                            |
-| Personal finance | 3-5    | 0 + 9 of 17                           | 1 + 11 of 17                          |
-| Personal finance | 6-8    | 0 + 23 of 44                          | 1 + 30 of 44                          |
-| Personal finance | 9-12   | 0 + 19 of 55                          | 1 + 22 of 55                          |
+| Computing        | 9-12   | 4 + 26 of 44                          | 4 + 26 of 44                          |
+| Personal finance | K-2    | 5 + 3 of 9                            | 5 + 3 of 9                            |
+| Personal finance | 3-5    | 5 + 7 of 17                           | 5 + 7 of 17                           |
+| Personal finance | 6-8    | 6 + 31 of 44                          | 6 + 31 of 44                          |
+| Personal finance | 9-12   | 19 + 21 of 55                         | 19 + 21 of 55                         |
 
-Not compared: Arts and Career and technical education. The reviewers compared 26 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 28 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
 
 ## Standards
 
