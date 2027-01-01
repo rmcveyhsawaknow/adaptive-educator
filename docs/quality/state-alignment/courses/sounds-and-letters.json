@@ -39,7 +39,7 @@
         },
         {
           "place": "assessments/hear-and-find-check#b-build-words",
-          "note": "The task is wrong in one case. Played: hug and mug in either order, hug corrected last, and a train cleared at the end earn both steps. But looking at “hug” once more at the end, or at the empty train, takes the point for “mug”. The six tiles spell no other word that fits a clue."
+          "note": "The task is wrong in one case. Played: hug and mug in either order, hug corrected last, a train cleared at the end, and a second look at “hug” or at the empty train earn both steps. But a wrong or half-built “hug” with a look at the end, and then the right one, takes the point for “mug”. The six tiles spell no other word that fits a clue."
         },
         {
           "place": "labs/change-a-letter",
@@ -94,7 +94,7 @@
           "note": "New and right: “wax” ends with k and s, “bus” only with s and “book” only with k, as the replies say."
         }
       ],
-      "improve": "Let a right answer count once it was looked at, also when the train is looked at again. In ready-rhyme-fill, say “the middle and the end” instead of “the end”. Move the corner in the open book off the page number."
+      "improve": "Let a wrong look at an earlier answer stop costing the last answer once the earlier one is right again (app, src/env/procedure/task.ts). In ready-rhyme-fill, say “the middle and the end” instead of “the end”. Move the corner in the open book off the page number."
     },
     {
       "question": "S2",
@@ -549,7 +549,7 @@
         },
         {
           "place": "assessments/hear-and-find-check#b-build-words",
-          "note": "Played in code again: right work gets the full point, also after a wrong try, with the first word put right last, or with the train cleared at the end. Spelling the second word without a look at the first gives half, and the goal says to look. But one more look at the emptied train, or at “hug” laid again, takes half the point away. The goal is read aloud, so a child who can not read yet can do it."
+          "note": "Played in code again: right work gets the full point, also after a wrong try, with the first word put right last, or with the train cleared at the end. Spelling the second word without a look at the first gives half, and the goal says to look. One more look at the emptied train, or at “hug” laid again, costs nothing now. But a wrong or half-built “hug” that is looked at after both were right, and then put right, takes half the point away. The goal is read aloud, so a child who can not read yet can do it."
         },
         {
           "place": "assessments/hear-and-find-check#b-letter-says",
@@ -1256,8 +1256,8 @@
     {
       "role": "subject",
       "place": "assessments/hear-and-find-check#b-build-words",
-      "what": "A right answer loses its point when the learner looks at the first right word once more at the end, or looks at the train after clearing it.",
-      "evidence": "Played: hug and mug, each with a look, earn both steps. Then hug again with a look, or a look at the empty train, leaves only the step for hug. The goal never says that the last word has to stay. This comes from the app (src/env/procedure/task.ts) and not from the text of the task.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: hug and mug, each with a look, earn every step. Then a wrong or half-built “hug” with a look, and “hug” right again with a look: one of two, and “mug” is gone. The wrong try is put right, yet an answer that was never touched pays for it. The same wrong try before the last answer costs nothing. The page shows no change and says “You can correct what you did until you go on.” Building the last answer again brings the point back, but nothing tells the learner to, and the review then treats the right last answer as a mistake. It is rare. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
@@ -1284,8 +1284,8 @@
     {
       "role": "teacher",
       "place": "assessments/hear-and-find-check#b-build-words",
-      "what": "A child who finished both answers can lose the last one by looking again.",
-      "evidence": "Known in the app (src/env/procedure/task.ts). Played: both answers right, then the first one built and looked at once more, or the emptied row looked at: only the first step still counts. The first answer corrected last, the second word first, looking twice, and clearing the row at the end all keep both points now.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: hug and mug, each with a look, earn every step. Then a wrong or half-built “hug” with a look, and “hug” right again with a look: one of two, and “mug” is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
@@ -1354,8 +1354,8 @@
     {
       "role": "tests",
       "place": "assessments/hear-and-find-check#b-build-words",
-      "what": "The task takes away the point for the second answer when the child looks at an emptied row, or builds and looks at the first right answer once more.",
-      "evidence": "Played in code: “hug” with a look, “mug” with a look, then the row cleared and one more look: only the first step is left. The same happens when the first answer is laid again and looked at, until the second is laid and looked at once more. The page never says so, so half the point goes for right work. The cause is in src/env/procedure/task.ts, known to the team of the app.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: hug and mug, each with a look, earn every step. Then a wrong or half-built “hug” with a look, and “hug” right again with a look: one of two, and “mug” is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
