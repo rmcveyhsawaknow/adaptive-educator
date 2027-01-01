@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "limits-and-kinds",
-  "minutes": 24,
+  "minutes": 33,
   "title": "Limits and kinds",
-  "summary": "Ten tasks: find a limit and what sets it, count variety, and change an explanation.",
+  "summary": "Fourteen tasks: find a limit and what sets it, count variety, rebuild an explanation, and judge what many links do.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -245,7 +245,7 @@
       "id": "lk-order",
       "type": "order",
       "skills": ["science.ecology.species-interactions"],
-      "prompt": "New counts do not fit your explanation. Put the steps in order.",
+      "prompt": "You have an explanation, and a new place to test it on. The new counts will not fit. Put the steps in order.",
       "entries": [
         {
           "id": "a",
@@ -271,11 +271,11 @@
       "id": "lk-draw",
       "type": "task",
       "skills": ["science.ecology.population-growth"],
-      "prompt": "Show a limit on a graph.",
-      "explanation": "12.5 ÷ 5 = 2.5. So K is about 250 hares.",
-      "difficulty": 2.7,
-      "points": 1,
-      "goal": "The dots are yearly counts of hares, in hundreds. From year 4 on, they have leveled off: 3, 2, 2.5, 3 and 2. Keep the slope of the line at 0, and set its height to the mean of these five counts. Then look closely at the graph.",
+      "prompt": "Show a limit on a graph, and what sets it.",
+      "explanation": "12.5 ÷ 5 = 2.5, so K is about 250 hares. Of the three amounts, the winter food stands for 250. So the graph and the factor fit together.",
+      "difficulty": 2.8,
+      "points": 2,
+      "goal": "The dots are yearly counts of hares in a valley, in hundreds. From year 4 on, they have leveled off: 3, 2, 2.5, 3 and 2. Keep the slope of the line at 0, and set its height to the mean of these five counts. Then look closely at the graph. In the valley, there is grass for 600 hares in summer, food for 250 in winter, and cover for 400. Which of them explains your line? Put its card on the chart “What sets the limit”.",
       "materials": [
         {
           "id": "hares",
@@ -307,6 +307,27 @@
             "dot-8-y": 2,
             "start-slope": 0
           }
+        },
+        {
+          "id": "hare-chart",
+          "name": "Chart “What sets the limit”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "h-summer",
+          "name": "Card: summer grass",
+          "equipment": "card"
+        },
+        {
+          "id": "h-winter",
+          "name": "Card: winter food",
+          "equipment": "card"
+        },
+        {
+          "id": "h-cover",
+          "name": "Card: cover",
+          "equipment": "card"
         }
       ],
       "stages": [
@@ -360,9 +381,236 @@
               "feedback": "A limit is a level line at the mean of the counts."
             }
           ]
+        },
+        {
+          "id": "why-stage",
+          "title": "What sets it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "put-winter",
+              "instruction": "Which card explains the height of your line? Put it on the chart “What sets the limit”.",
+              "action": "place",
+              "target": "h-winter",
+              "to": "hare-chart",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Your line stands at 2.5, so at 250 hares. Which amount fits this number?"
+            }
+          ]
         }
       ],
       "hazards": []
+    },
+    {
+      "id": "lk-area",
+      "type": "numeric",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "A wood of 1,000 hectares has 40 kinds of birds. Each time the area is ten times as small, half as many are left. A road and a town leave 10 hectares of the wood. About how many kinds stay in the long run?",
+      "answer": 10,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "This is for 100 hectares. Go one step further."
+        },
+        {
+          "answer": 0.4,
+          "feedback": "The kinds are halved with each step, and not divided by ten."
+        }
+      ],
+      "explanation": "1,000 to 100 to 10 is two steps. 40, 20, 10.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "lk-rebuild",
+      "type": "task",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "Work out the new data, and rebuild the explanation.",
+      "explanation": "The mean is 12, far below the 40 of a wood of the same size. So size alone does not explain it. The new version keeps the size, adds the links, and says how to test this.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "*Explanation so far:* “The larger the wood, the more kinds of birds.” Woods of 10, 100 and 1,000 hectares have 10, 20 and 40 kinds. *New data:* another wood of 1,000 hectares lies all alone between fields. Three counts there gave 11, 14 and 11 kinds. Work out their mean first. Then put one card on each chart. Three cards are left over.",
+      "materials": [
+        {
+          "id": "lk-rebuild-c1",
+          "name": "Chart “Mean of the new wood”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "lk-rebuild-c2",
+          "name": "Chart “What stays”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "lk-rebuild-c3",
+          "name": "Chart “What is added”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "lk-rebuild-c4",
+          "name": "Chart “What would test it”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "lk-rebuild-k2",
+          "name": "Card: larger woods have more kinds, if they are linked",
+          "equipment": "card"
+        },
+        {
+          "id": "lk-rebuild-k4",
+          "name": "Card: plant a strip of trees to the lone wood, and count again",
+          "equipment": "card"
+        },
+        {
+          "id": "lk-rebuild-x2",
+          "name": "Card: size plays no part",
+          "equipment": "card"
+        },
+        {
+          "id": "lk-rebuild-k1",
+          "name": "Card: 12 kinds",
+          "equipment": "card"
+        },
+        {
+          "id": "lk-rebuild-k3",
+          "name": "Card: a wood that lies alone has far fewer",
+          "equipment": "card"
+        },
+        {
+          "id": "lk-rebuild-x1",
+          "name": "Card: 18 kinds",
+          "equipment": "card"
+        },
+        {
+          "id": "lk-rebuild-x3",
+          "name": "Card: count the same three woods once more",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "lk-rebuild-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "lk-rebuild-p1",
+              "instruction": "Put the card that fits on the chart “Mean of the new wood”.",
+              "action": "place",
+              "target": "lk-rebuild-k1",
+              "to": "lk-rebuild-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "(11 + 14 + 11) ÷ 3"
+            },
+            {
+              "id": "lk-rebuild-p2",
+              "instruction": "Put the card that fits on the chart “What stays”.",
+              "action": "place",
+              "target": "lk-rebuild-k2",
+              "to": "lk-rebuild-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The first three woods still fit the old explanation."
+            },
+            {
+              "id": "lk-rebuild-p3",
+              "instruction": "Put the card that fits on the chart “What is added”.",
+              "action": "place",
+              "target": "lk-rebuild-k3",
+              "to": "lk-rebuild-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "How does the new wood differ from the others?"
+            },
+            {
+              "id": "lk-rebuild-p4",
+              "instruction": "Put the card that fits on the chart “What would test it”.",
+              "action": "place",
+              "target": "lk-rebuild-k4",
+              "to": "lk-rebuild-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "It should change only the thing that you have added."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "lk-net",
+      "type": "multi",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "Claim: “Many links keep a community about the same while conditions are stable.” Which findings **support** it? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "In a wood with 30 kinds of insects, one kind died out. The birds stayed at about 80 pairs for ten years."
+        },
+        {
+          "id": "b",
+          "text": "In a wood with 30 kinds of insects, all trees were cut, and the birds disappeared.",
+          "feedback": "Here, the conditions were not stable."
+        },
+        {
+          "id": "c",
+          "text": "In ponds with many kinds of grazers, the algae went up and down by 5%, and with one kind by 60%."
+        },
+        {
+          "id": "d",
+          "text": "A wood has 30 kinds of insects.",
+          "feedback": "What happened to the numbers?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "explanation": "Support needs both: many links, and numbers that stay about the same. Cutting the trees changes the conditions, so it does not test this claim.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "lk-new-state",
+      "type": "order",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "A sea bay loses its seagrass after ten years of dirty water. Now the water is clean again, but the grass does not return. Put the argument together.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Claim: the bay has become a new community."
+        },
+        {
+          "id": "b",
+          "text": "Evidence: five years after the cleaning, there is still bare sand."
+        },
+        {
+          "id": "c",
+          "text": "Reasoning: without roots, each storm stirs up the sand, and seedlings can’t hold on."
+        },
+        {
+          "id": "d",
+          "text": "So clean water alone is not enough."
+        }
+      ],
+      "explanation": "The old state had something that kept it in place: the roots. Now the loose sand keeps the new one in place.",
+      "difficulty": 2.9
     }
   ]
 }

@@ -1,13 +1,27 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "rules-and-rewards-check",
-  "minutes": 25,
+  "minutes": 32,
   "title": "Rules and rewards",
-  "summary": "Eleven tasks about incentives, the effects of a policy, and why a government may step in.",
+  "summary": "Sixteen tasks about incentives, rivals, the benefits and costs of a policy, and why a government may step in.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "market-failure",
+      "title": "What a policy does",
+      "domains": ["social-studies.economics.market-failure"],
+      "floor": 0.25
+    },
+    {
+      "id": "costs-and-competition",
+      "title": "What rivals do",
+      "domains": ["social-studies.economics.costs-and-competition"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "rr-switch",
@@ -106,7 +120,7 @@
       ],
       "hints": [
         {
-          "text": "200 − 120",
+          "text": "How many are wanted, and how many are there?",
           "cost": 0.25
         }
       ],
@@ -338,6 +352,125 @@
       ],
       "explanation": "What is missing here is a clear right. The limit works like one.",
       "difficulty": 2.6
+    },
+    {
+      "id": "rr-rivals",
+      "type": "multi",
+      "skills": ["social-studies.economics.costs-and-competition"],
+      "prompt": "A town has had one internet company. Now two more may lay cables. Which consequences are likely? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first company lowers its price or offers a faster line."
+        },
+        {
+          "id": "b",
+          "text": "People who are badly treated can change to another one."
+        },
+        {
+          "id": "c",
+          "text": "The first company earns more than before.",
+          "feedback": "It has to share its customers."
+        },
+        {
+          "id": "d",
+          "text": "All three ask the same high price as before, since cables are costly.",
+          "feedback": "Each of them wants the customers of the others."
+        }
+      ],
+      "answers": ["a", "b"],
+      "explanation": "With rivals, customers can leave. So price and service get better for them, and the profit of the first falls.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "rr-merger",
+      "type": "order",
+      "skills": ["social-studies.economics.costs-and-competition"],
+      "prompt": "The two only hospitals of a region merge. What may follow for nurses and patients? Put the explanation in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "There is only one employer and one hospital left."
+        },
+        {
+          "id": "b",
+          "text": "A nurse or a patient who is not content has nowhere else to go."
+        },
+        {
+          "id": "c",
+          "text": "So the hospital can pay less and ask for more."
+        },
+        {
+          "id": "d",
+          "text": "An office should check prices and wages, or forbid the merger."
+        }
+      ],
+      "explanation": "The exit is closed, for workers as well as for buyers. This gives power to the one who is left.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "rr-profit",
+      "type": "numeric",
+      "skills": ["social-studies.economics.costs-and-competition"],
+      "prompt": "The only boat to an island carries 50 people a day at \\$12. Each rider costs it \\$4. A rival comes. Now the first boat has 30 riders at \\$9. How many dollars of profit are left to it each day?",
+      "answer": 150,
+      "mistakes": [
+        {
+          "answer": 400,
+          "feedback": "This was its profit before."
+        },
+        {
+          "answer": 270,
+          "feedback": "This is its income. What do the riders cost?"
+        }
+      ],
+      "explanation": "30 × (9 − 4) = 150. Before, it was 50 × 8 = 400.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "rr-net",
+      "type": "numeric",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "A state pays families to insulate their roofs. It costs the state \\$50 million, and the families another \\$10 million. They save \\$48 million of heating, and cleaner air is worth \\$25 million. How many million dollars are left over?",
+      "answer": 13,
+      "mistakes": [
+        {
+          "answer": 23,
+          "feedback": "The families pay something, too."
+        },
+        {
+          "answer": -2,
+          "feedback": "You have left out the cleaner air."
+        }
+      ],
+      "explanation": "48 + 25 = 73, and 50 + 10 = 60. So 13 million are left over.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "rr-judgment",
+      "type": "order",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "A tax on plastic bags should halve their number. Before, a city used 80 million bags a year, and now it uses 20 million. Benefits are \\$7 million, and costs \\$4 million. Put the judgment together.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The goal was to halve the number, and 75% are gone."
+        },
+        {
+          "id": "b",
+          "text": "The benefits are \\$3 million larger than the costs."
+        },
+        {
+          "id": "c",
+          "text": "But poor families feel the price of a bag the most."
+        },
+        {
+          "id": "d",
+          "text": "So I would keep the tax, and give out free cloth bags."
+        }
+      ],
+      "explanation": "Goal, sum, who pays, and a proposal that answers the last point.",
+      "difficulty": 2.9
     }
   ]
 }
