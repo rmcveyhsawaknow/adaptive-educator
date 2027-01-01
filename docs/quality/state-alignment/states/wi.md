@@ -6,7 +6,7 @@ Department of education: [Wisconsin Department of Public Instruction](https://dp
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 217 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -29,10 +29,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 6-8                | 12 + 46 of 80                        | 14 + 49 of 80                        |
 | Computing        | 9-12               | 3 + 54 of 84                         | 3 + 55 of 84                         |
 | Computing        | More than one band | 4 + 33 of 80                         | 10 + 35 of 80, and 1 with a helper   |
-| Personal finance | K-2                | 1 + 20 of 41                         | 3 + 22 of 41                         |
-| Personal finance | 3-5                | 0 + 27 of 44                         | 0 + 36 of 44                         |
-| Personal finance | 6-8                | 0 + 28 of 43                         | 0 + 37 of 43                         |
-| Personal finance | 9-12               | 0 + 16 of 43                         | 0 + 20 of 43                         |
+| Personal finance | K-2                | 1 + 20 of 41                         | 1 + 20 of 41                         |
+| Personal finance | 3-5                | 0 + 27 of 44                         | 0 + 27 of 44                         |
+| Personal finance | 6-8                | 2 + 36 of 43                         | 2 + 36 of 43                         |
+| Personal finance | 9-12               | 6 + 25 of 43                         | 6 + 25 of 43                         |
 
 Not compared: Arts and Career and technical education. The reviewers compared 27 of our courses with tests or program standards of Wisconsin. What they found stands in the result of each course.
 
