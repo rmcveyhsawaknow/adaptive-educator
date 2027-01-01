@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "from-first-line-to-last",
-  "minutes": 20,
+  "minutes": 26,
   "title": "From the first line to the last",
-  "summary": "Fourteen questions on opening, filling, linking and closing a text, and on the shape of its sentences.",
+  "summary": "Nineteen questions on opening, filling, linking and closing a text, on the shape of its sentences, and on spelling and style.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -18,14 +18,14 @@
     {
       "id": "link-and-name",
       "title": "Links and exact words",
-      "domains": ["ela.writing.link-and-name"],
-      "floor": 0.3
+      "domains": ["ela.writing.link-and-name", "ela.language.rules-and-choices"],
+      "floor": 0.2
     },
     {
       "id": "shape-sentences",
       "title": "Shaping sentences",
       "domains": ["ela.language.shape-sentences"],
-      "floor": 0.3
+      "floor": 0.24
     }
   ],
   "items": [
@@ -197,7 +197,7 @@
         },
         {
           "id": "b",
-          "text": "However, the path is a stream.",
+          "text": "However, the path is a stream in April, and this happens every year.",
           "feedback": "It says the same again."
         },
         {
@@ -294,7 +294,7 @@
         },
         {
           "id": "c",
-          "text": "In conclusion, this was about trails.",
+          "text": "In conclusion, this text was about trails, about puddles and about boots, and I hope that you have learned a lot from it.",
           "feedback": "What follows from it?"
         }
       ],
@@ -372,7 +372,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "“Its banks washed out” has its own noun. “Running past the mill” needs a noun from the sentence: the river.",
+      "explanation": "“Its banks washed out” has its own noun. “Running past the mill” has none: it needs a noun from the sentence that it belongs to.",
       "difficulty": 2.45
     },
     {
@@ -414,7 +414,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Never do it, just to be safe.",
+          "text": "Never do it, just to be safe, since a rule that you have heard once must be right.",
           "feedback": "Then you will not know."
         },
         {
@@ -467,6 +467,143 @@
       ],
       "explanation": "The facts stay the same. But these readers must decide about money, so that comes first and last.",
       "difficulty": 2.45
+    },
+    {
+      "id": "line-media",
+      "type": "choice",
+      "skills": ["ela.writing.open-up-a-subject"],
+      "prompt": "You write a web page that explains how to tell a real bill from a false one by its *sound* when you snap it. What helps the reader most at this place?",
+      "options": [
+        {
+          "id": "a",
+          "text": "two short sounds, one of each bill, with a line that says what to listen for"
+        },
+        {
+          "id": "b",
+          "text": "a long paragraph about the history of paper money in many countries",
+          "feedback": "Will the reader hear the difference?"
+        },
+        {
+          "id": "c",
+          "text": "a film with music, in which people pay in a shop",
+          "feedback": "The music covers what counts."
+        }
+      ],
+      "answer": "a",
+      "explanation": "The reader has to hear it. The line of text says what counts, also for those who can’t play the sound.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "line-more-phrases",
+      "type": "match",
+      "skills": ["ela.language.shape-sentences"],
+      "prompt": "Match each phrase in *italics* with its kind.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "The road was *full of holes*",
+          "right": "adjective phrase"
+        },
+        {
+          "id": "b",
+          "left": "He drove *very slowly*",
+          "right": "adverb phrase"
+        },
+        {
+          "id": "c",
+          "left": "*Hoping for rain*, they waited",
+          "right": "participial"
+        },
+        {
+          "id": "d",
+          "left": "It lay *under a stone*",
+          "right": "prepositional"
+        }
+      ],
+      "explanation": "*Full* is an adjective, *slowly* is an adverb, *hoping* is an *-ing* form, and *under* is a preposition.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "line-colon-quote",
+      "type": "choice",
+      "skills": ["ela.language.shape-sentences"],
+      "prompt": "Which line uses the colon right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The diary says: that the winter was “long and white”.",
+          "feedback": "“That” already leads into it."
+        },
+        {
+          "id": "b",
+          "text": "The diary ends with one short line: “The ice is gone.”"
+        },
+        {
+          "id": "c",
+          "text": "The diary: ends with one short line “The ice is gone.”",
+          "feedback": "There is no whole sentence before the colon."
+        }
+      ],
+      "answer": "b",
+      "explanation": "A whole sentence, then the colon, then the exact words.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "line-spelling",
+      "type": "multi",
+      "skills": ["ela.language.rules-and-choices"],
+      "prompt": "Which lines have a spelling mistake? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bridge was definately closed."
+        },
+        {
+          "id": "b",
+          "text": "It is necessary to wait.",
+          "feedback": "One c and two times s: this one is right."
+        },
+        {
+          "id": "c",
+          "text": "We received a letter.",
+          "feedback": "After c, it is ei: right."
+        },
+        {
+          "id": "d",
+          "text": "There was alot of snow."
+        }
+      ],
+      "answers": ["a", "d"],
+      "explanation": "It is *definitely*, and *a lot* is two words.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "line-guide",
+      "type": "multi",
+      "skills": ["ela.language.rules-and-choices"],
+      "prompt": "A guide says: “Write months in full. Use figures from 10 on, and words below 10. No capitals for seasons.” Which changes does this line need? “In Spring, on Apr. 4, 9 boats came.” Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "*Spring* becomes *spring*."
+        },
+        {
+          "id": "b",
+          "text": "*Apr.* becomes *April*."
+        },
+        {
+          "id": "c",
+          "text": "*9 boats* becomes *nine boats*."
+        },
+        {
+          "id": "d",
+          "text": "*boats* becomes *ships*.",
+          "feedback": "The guide says nothing about this."
+        }
+      ],
+      "answers": ["a", "b", "c"],
+      "explanation": "“In spring, on April 4, nine boats came.” Only what the guide rules is changed.",
+      "difficulty": 2.4
     }
   ]
 }
