@@ -1,0 +1,300 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "tidy-code-that-works",
+  "title": "Tidy code that works",
+  "summary": "Rewrite a program in small steps, so that it is shorter, clearer and faster.",
+  "skills": ["computing.programming.refactor-and-improve"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-secret",
+        "type": "choice",
+        "skills": ["computing.programming.secure-code"],
+        "prompt": "Why is it not enough to delete a password from the code?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Older versions still hold it, and someone may have copied it."
+          },
+          {
+            "id": "b",
+            "text": "Passwords can never be changed.",
+            "feedback": "They can, and that is what helps."
+          },
+          {
+            "id": "c",
+            "text": "The program runs only as long as the line with the password is there.",
+            "feedback": "It can read the password from a store."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where else is the password?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "So the old one must be made useless.",
+        "difficulty": 2,
+        "sources": ["owasp-secrets"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "11 places",
+      "body": "River Watch runs well. But to add the ninth river, Sam has to change 11 places. Last time, he forgot one. Should you touch code that works?"
+    },
+    {
+      "id": "what",
+      "type": "text",
+      "title": "What it is",
+      "body": "**Refactoring** changes how a program is built inside, and not what it does. It makes code easier to understand and to change. Signs that it is time are called *smells*: the same lines twice, a function with 200 lines, a list of nine parameters, a name that says nothing.",
+      "sources": ["colorado-refactoring"]
+    },
+    {
+      "id": "before",
+      "type": "image",
+      "title": "Before",
+      "image": {
+        "src": "media/before.svg",
+        "alt": "Code. If cm_a > 80, a text for Alder is made and sent. If cm_b > 95, the same three lines follow for Birch."
+      },
+      "body": "Here you smell it at once: lines 1 to 3 come back as lines 4 to 6. Only three things differ: the name, the value, the limit."
+    },
+    {
+      "id": "after",
+      "type": "image",
+      "title": "After",
+      "image": {
+        "src": "media/after.svg",
+        "alt": "Code. def check(name, cm, limit): if cm > limit, make the text and send it. Then check(\"Alder\", cm_a, 80) and check(\"Birch\", cm_b, 95)."
+      },
+      "body": "What differs has become a parameter. A new river now needs one line. And if the text changes, it changes in one place.",
+      "sources": ["colorado-refactoring"]
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "One step, one test",
+      "body": "Work in *small steps*. Run the tests first, so that you know what works. Change one thing. Run the tests again. If one fails, you know which step broke it, and you go back by one step. Do not add anything new on the way.",
+      "sources": ["colorado-refactoring"]
+    },
+    {
+      "id": "slow",
+      "type": "image",
+      "title": "A slow line",
+      "image": {
+        "src": "media/slow.svg",
+        "alt": "Code. 1: for cm in levels: 2: if cm == highest(levels): 3: print(cm)."
+      },
+      "body": "Speed is a job of its own. It is not refactoring, and you do it after the tidying, with the same tests. In line 2, `highest` looks at the whole list, and that for each value again. With 1,000 values, that is 1,000 times 1,000, or a million looks.",
+      "sources": ["colorado-refactoring"]
+    },
+    {
+      "id": "fast",
+      "type": "image",
+      "title": "Ask once",
+      "image": {
+        "src": "media/fast.svg",
+        "alt": "Code. 1: top = highest(levels). 2: for cm in levels: 3: if cm == top: 4: print(cm)."
+      },
+      "body": "The highest value does not change in the loop. So ask for it once, before the loop. Now it is 1,000 looks for `highest` and 1,000 for the loop: 2,000 in all. The result is the same. But measure first. Not every slow-looking line matters, and code made only for speed is often harder to read.",
+      "sources": ["cmu-loops", "colorado-refactoring"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A function `f2(x, y)` prints the price with tax in three places of a shop program, and once with a mistake. Refactor it.",
+      "work": [
+        "Tests first: what does each of the places print now? The one with the mistake is a bug. Mend it by itself, not while refactoring.",
+        "Give it a name that says what it does: `price_with_tax(price, rate)`.",
+        "Replace the three copies by calls, one after the other, and test after each."
+      ],
+      "answer": "One function with a clear name, three calls, and the same prices as before."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-refactor",
+        "type": "choice",
+        "skills": ["computing.programming.refactor-and-improve"],
+        "prompt": "Which change is **refactoring**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The program can now also send emails, and a new button for this is at the top of the page.",
+            "feedback": "That is a new feature. It does something new."
+          },
+          {
+            "id": "b",
+            "text": "A wrong price is now right.",
+            "feedback": "That mends a bug. The result changes."
+          },
+          {
+            "id": "c",
+            "text": "A function with 180 lines becomes five short ones, and all results stay the same."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do users notice?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the inside changed.",
+        "difficulty": 2,
+        "sources": ["colorado-refactoring"]
+      },
+      "others": [
+        {
+          "id": "try-refactor-easy",
+          "type": "match",
+          "skills": ["computing.programming.refactor-and-improve"],
+          "prompt": "Match each smell with its cure.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "the same lines in four places",
+              "right": "one function, called four times"
+            },
+            {
+              "id": "p2",
+              "left": "a variable called `x7`",
+              "right": "a name that says what it holds"
+            },
+            {
+              "id": "p3",
+              "left": "a function with 200 lines",
+              "right": "several short functions"
+            }
+          ],
+          "hints": [
+            {
+              "text": "What makes it hard to change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each cure makes the code easier to read and to change.",
+          "difficulty": 1.5,
+          "sources": ["colorado-refactoring"]
+        },
+        {
+          "id": "try-refactor-hard",
+          "type": "numeric",
+          "skills": ["computing.programming.refactor-and-improve"],
+          "prompt": "A loop over 200 names calls `find(name, list)` each time, and `find` looks at all 300 entries of a list. With a table by name, one look for each name is enough, after 300 looks to build the table. How many looks does the new program save?",
+          "answer": 59500,
+          "hints": [
+            {
+              "text": "Work out both, and subtract.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Before: $200 \\cdot 300 = 60{,}000$. After: $300 + 200 = 500$. Saved: 59,500.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "In which order?",
+      "item": {
+        "id": "steps",
+        "type": "order",
+        "skills": ["computing.programming.refactor-and-improve"],
+        "prompt": "In which order do you refactor?",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Run the tests: all pass."
+          },
+          {
+            "id": "b",
+            "text": "Change one small thing."
+          },
+          {
+            "id": "c",
+            "text": "Run the tests again."
+          },
+          {
+            "id": "d",
+            "text": "Save this version, and go on to the next step."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How do you know that it worked before?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "So each step is safe, and you can always go back by one.",
+        "difficulty": 2,
+        "sources": ["colorado-refactoring"]
+      }
+    },
+    {
+      "id": "also-faster",
+      "type": "check",
+      "title": "Make it faster",
+      "item": {
+        "id": "move-out",
+        "type": "choice",
+        "skills": ["computing.programming.refactor-and-improve"],
+        "prompt": "In a loop over 5,000 orders stands `rate = load_rate_from_web()`. The rate is the same all day. What makes the program faster and keeps the result?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Load the rate once, before the loop."
+          },
+          {
+            "id": "b",
+            "text": "Load the rate twice in each round, to be sure.",
+            "feedback": "That is twice as slow."
+          },
+          {
+            "id": "c",
+            "text": "Leave out every second order.",
+            "feedback": "Then the result is wrong."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What stays the same in each round?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5,000 loads become one.",
+        "difficulty": 2,
+        "sources": ["cmu-loops"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Tidy it up",
+      "problem": "Think of a text, a room or a recipe that works but is untidy. What would you change without changing what it does?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What is there twice? What has a bad name?"],
+      "answer": "“My recipe says ‘knead for ten minutes’ in three places. I write it once as ‘make the dough,’ and call it by that name.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the same program has to run on a phone, a laptop and a board at the bridge."
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-changed-it",
+  "title": "Who changed it?",
+  "summary": "Tell local from global variables, and keep the data of a program apart.",
+  "skills": ["computing.programming.scope-and-flow"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One name, two people",
+      "body": "After the last flood, four students start a program called River Watch. Gauges in the creeks measure the water, and the program warns people in time. On day one, Noor adds a function to it. She uses the name `level`, and so does Eli, 200 lines further up. Will her function destroy his value? (The team and its rivers are made up.)"
+    },
+    {
+      "id": "scope",
+      "type": "image",
+      "title": "Two that share a name",
+      "image": {
+        "src": "media/scope.svg",
+        "alt": "Code. 1: level = 3. 3: def report(rain): 4 in: level = rain + 1. 5 in: print(level). 7: report(6). 8: print(level)."
+      },
+      "body": "Line 1 makes a **global** variable. It belongs to the whole file. Line 4 stands inside a function, and what a function sets is **local**. Its parameters are local, too, such as `rain`. A local variable lives only while the function runs. So there are two variables with one name. Line 5 prints 7, and line 8 still prints 3.",
+      "sources": ["python-functions"]
+    },
+    {
+      "id": "unbound",
+      "type": "image",
+      "title": "Why does this stop?",
+      "image": {
+        "src": "media/unbound.svg",
+        "alt": "Code. 1: alarms = 0. 3: def alarm(): 4 in: alarms = alarms + 1. 6: alarm()."
+      },
+      "body": "A function may *read* a global variable. But as soon as it *sets* the name, the name is local in the whole function. So line 4 looks for a local `alarms` that has no value yet, and Python stops with an error.",
+      "sources": ["unbound", "python-functions"]
+    },
+    {
+      "id": "returned",
+      "type": "image",
+      "title": "In by the front door",
+      "image": {
+        "src": "media/returned.svg",
+        "alt": "Code. 1: alarms = 0. 3: def one_more(count): 4 in: return count + 1. 6: alarms = one_more(alarms)."
+      },
+      "body": "The word `global` would let the function change the variable outside. In a larger program, that is risky: any of 60 functions could change the value, and you would have to read all 60 to find out which one did. It is clearer to hand the value in and to **return** the result. Then line 6 shows openly who changes `alarms`.",
+      "sources": ["unbound"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A function has the lines `limit = 80` and `print(limit)`. Outside, the file says `limit = 95`. What is printed by the function, and what by `print(limit)` after it?",
+      "work": [
+        "The function sets `limit`, so this one is local: 80.",
+        "When the function ends, the local one is gone.",
+        "Outside, the global one was never touched: 95."
+      ],
+      "answer": "First 80, then 95."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-scope",
+        "type": "numeric",
+        "skills": ["computing.programming.scope-and-flow"],
+        "prompt": "Outside, a program sets `total = 10`. The function `add()` sets `total = 4` and ends. The program calls `add()` and then prints `total`. What does it print?",
+        "answer": 10,
+        "hints": [
+          {
+            "text": "Which `total` lives on after the function?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The function set its own local `total`. The global one is still 10.",
+        "difficulty": 2,
+        "sources": ["python-functions"]
+      },
+      "others": [
+        {
+          "id": "try-scope-easy",
+          "type": "choice",
+          "skills": ["computing.programming.scope-and-flow"],
+          "prompt": "What is a **local** variable?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one that a function sets, and that lives while it runs"
+            },
+            {
+              "id": "b",
+              "text": "one that is stored on your own computer and not on the web",
+              "feedback": "Local means inside the function. It has nothing to do with the place."
+            },
+            {
+              "id": "c",
+              "text": "one that all functions in the file may change at any time",
+              "feedback": "That would be a global one."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where was it made?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is seen only inside its function.",
+          "difficulty": 1.5,
+          "sources": ["python-functions"]
+        },
+        {
+          "id": "try-scope-hard",
+          "type": "choice",
+          "skills": ["computing.programming.scope-and-flow"],
+          "prompt": "Two functions each use a variable `i` for their loop, and one calls the other. What happens to the first `i`?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It takes the value of the second one, so the loop skips rounds.",
+              "feedback": "They would have to be the same variable for that."
+            },
+            {
+              "id": "b",
+              "text": "Nothing. Each call has its own `i`."
+            },
+            {
+              "id": "c",
+              "text": "Python stops, since a name may be used only once.",
+              "feedback": "Names may be used again in another function."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Do they live in the same function?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both are local, each in its own function. That is why teams can choose names freely.",
+          "difficulty": 2.5,
+          "sources": ["python-functions"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Keep them apart",
+      "item": {
+        "id": "keep-apart",
+        "type": "choice",
+        "skills": ["computing.programming.scope-and-flow"],
+        "prompt": "A program keeps the level of three rivers. Which plan keeps the data apart and makes mistakes easy to find?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One global `level` for all three. Each function changes it when it needs to.",
+            "feedback": "Then one river writes over the other."
+          },
+          {
+            "id": "b",
+            "text": "Each function uses `global`, so that all values can be reached from everywhere.",
+            "feedback": "Then any function can be the one that broke it."
+          },
+          {
+            "id": "c",
+            "text": "Each function gets its river as a parameter and returns its result."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where can you see who changes a value?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What goes in and out is written in the call. No function can touch a value that it was not given.",
+        "difficulty": 2,
+        "sources": ["unbound"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Local names",
+      "problem": "Where in daily life does one word mean two things, depending on where you are? Compare it with scope.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Think of “the boss” or “the office.”"],
+      "answer": "“The coach” is a different person in each team. Inside our team, everyone knows who it is. That is a local name."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you follow a value through a loop and through the whole program."
+    }
+  ]
+}

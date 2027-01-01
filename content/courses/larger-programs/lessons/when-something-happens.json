@@ -1,0 +1,240 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-something-happens",
+  "title": "When something happens",
+  "summary": "Let taps, clocks and new values start the parts of a program.",
+  "skills": ["computing.programming.react-to-events"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-flow",
+        "type": "choice",
+        "skills": ["computing.programming.scope-and-flow"],
+        "prompt": "How do you find the part that spoils a value?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Read the whole program from the first line to the last.",
+            "feedback": "That takes long, and it is easy to miss."
+          },
+          {
+            "id": "b",
+            "text": "Look at the value between two parts, and halve the search each time."
+          },
+          {
+            "id": "c",
+            "text": "Change a few lines and see if it helps.",
+            "feedback": "Guessing can add new mistakes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where do you look first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the value is still right there, the mistake comes later.",
+        "difficulty": 2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No one knows the order",
+      "body": "River Watch shows a map. A visitor may tap on a river, or not. A new value may come in one minute, or in ten. In which order should the lines run?"
+    },
+    {
+      "id": "event",
+      "type": "text",
+      "title": "Event and handler",
+      "body": "An **event** is something that happens and that the system tells the program: a tap, a key, a form that is sent, a window that changes its size, a page that has loaded. A **handler** is a function that runs when the event comes. The program says once which handler belongs to which event. Then it waits.",
+      "sources": ["mdn-events"]
+    },
+    {
+      "id": "events",
+      "type": "image",
+      "title": "Who waits for what?",
+      "image": {
+        "src": "media/events.svg",
+        "alt": "Code. show_place(place) draws name and level. new_value(place, cm) stores the level and, above the limit, sounds the siren. Both are tied to events."
+      },
+      "body": "Lines 9 and 10 do not run the handlers. They only *register* them. If a value comes in, `new_value` runs. If nobody taps, `show_place` never runs. One event can also have two handlers. Then both run.",
+      "sources": ["mdn-events"]
+    },
+    {
+      "id": "good",
+      "type": "text",
+      "title": "What if it comes first?",
+      "body": "A good handler is short and has one job. And it does not trust that something else has come first. What if someone taps on a river before its first value has come in? Then `place.level` is empty. The handler should show “no value yet.”"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Add a reminder: “If a gauge has been silent for 30 minutes, tell the team.” Which event, which handler?",
+      "work": [
+        "The event is not a value, since the point is that none comes. It is a clock: every minute.",
+        "The handler goes through all gauges and compares the time of the last value with now.",
+        "Is it more than 30 minutes? Then send one message, and note that it was sent."
+      ],
+      "answer": "Event: the clock, each minute. Handler: `find_silent()`. Without the note, the team would get a message each minute."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-event",
+        "type": "choice",
+        "skills": ["computing.programming.react-to-events"],
+        "prompt": "A quiz app should save the answers when a player closes the window. What do you write?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a loop that saves over and over until the window is gone",
+            "feedback": "It wastes work, and the last answer can still be lost."
+          },
+          {
+            "id": "b",
+            "text": "a handler that saves, registered for the event “window closes”"
+          },
+          {
+            "id": "c",
+            "text": "a line that saves, at the very end of the file",
+            "feedback": "It runs once at the start, when there are no answers."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What tells the program that it is time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The program cannot know when the player will go. The event tells it.",
+        "difficulty": 2,
+        "sources": ["mdn-events"]
+      },
+      "others": [
+        {
+          "id": "try-event-easy",
+          "type": "match",
+          "skills": ["computing.programming.react-to-events"],
+          "prompt": "Event or handler?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "event",
+              "right": "A key is pressed."
+            },
+            {
+              "id": "p2",
+              "left": "handler",
+              "right": "the function `jump()` that then runs"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one is code that you write?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The event happens. The handler answers it.",
+          "difficulty": 1.5,
+          "sources": ["mdn-events"]
+        },
+        {
+          "id": "try-event-hard",
+          "type": "choice",
+          "skills": ["computing.programming.react-to-events"],
+          "prompt": "The button “Send” has a handler that sends the form. A friend taps three times, since nothing seems to happen. Three forms arrive. What is the best change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tell people to tap only once.",
+              "feedback": "They will forget it."
+            },
+            {
+              "id": "b",
+              "text": "Make the button much smaller and move it to the edge, so that it is harder to hit twice.",
+              "feedback": "That hurts everyone, and it can still happen."
+            },
+            {
+              "id": "c",
+              "text": "After the first tap, the handler turns the button off and shows “Sending …”."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What should the second tap do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Events come as often as people want. The handler has to be ready for that.",
+          "difficulty": 2.5,
+          "sources": ["mdn-events"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Why does nothing happen?",
+      "item": {
+        "id": "never-runs",
+        "type": "choice",
+        "skills": ["computing.programming.react-to-events"],
+        "prompt": "In a game, `on(\"key: space\", jump)` is written, and `jump` is right. Still, no one jumps when a player presses the *arrow up* key. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No handler is registered for that key."
+          },
+          {
+            "id": "b",
+            "text": "Handlers run only once, right at the start of the game.",
+            "feedback": "They run each time their event comes."
+          },
+          {
+            "id": "c",
+            "text": "A program can have just one event.",
+            "feedback": "It can have many."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which key was named?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The arrow key is an event, too, but the program was not told what to do then.",
+        "difficulty": 2,
+        "sources": ["mdn-events"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your own handlers",
+      "problem": "Which events run your day? Name one with its handler.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["The bell, a message, hunger."],
+      "answer": "Event: the oven rings. Handler: take out the bread. If I am not at home, no one handles it."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you design such a program for people who need it."
+    }
+  ]
+}

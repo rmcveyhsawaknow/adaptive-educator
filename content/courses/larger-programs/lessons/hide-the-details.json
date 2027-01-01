@@ -1,0 +1,258 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "hide-the-details",
+  "title": "Hide the details",
+  "summary": "Manage a large problem by giving parts a name and forgetting what is inside.",
+  "skills": ["computing.programming.patterns-at-scale"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-base",
+        "type": "choice",
+        "skills": ["computing.programming.recursion"],
+        "prompt": "What are the two things that every recursive function needs?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a list and an index",
+            "feedback": "Many have neither."
+          },
+          {
+            "id": "b",
+            "text": "a base case, and a step that makes the problem smaller"
+          },
+          {
+            "id": "c",
+            "text": "a loop that counts the calls, and a global variable",
+            "feedback": "`turn` had no loop, and no global variable."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What makes it end? What brings it closer to the end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without them, the stack gets full.",
+        "difficulty": 2,
+        "sources": ["mit-recursion"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "4,000 lines",
+      "body": "River Watch has 4,000 lines now. No one can keep all of it in mind. Still, each of the four can change a part without fear. How do they do that?"
+    },
+    {
+      "id": "hidden",
+      "type": "image",
+      "title": "One name for three jobs",
+      "image": {
+        "src": "media/hidden.svg",
+        "alt": "Code. 1: def warn(place, text): 2: comment, hidden here. 3: send_to_phones. 4: sound_siren. 5: show_on_board. 7: warn(\"Alder Creek\", \"Keep away\")."
+      },
+      "body": "To hide details behind a simple name is called **abstraction**. Whoever writes line 7 has to know one thing: `warn` warns people. How it does that can be forgotten. And if the town gets loudspeakers, only the inside of `warn` changes.",
+      "sources": ["illinois-abstraction"]
+    },
+    {
+      "id": "layers",
+      "type": "image",
+      "title": "Layer on layer",
+      "image": {
+        "src": "media/layers.svg",
+        "alt": "Four layers from top to bottom: warn, send_to_phones, radio and masts, voltages in a chip."
+      },
+      "body": "Large systems are built in **layers**. Each layer uses only the one below it. You drive a car with wheel and pedals and do not think of the engine. In the same way, no one who writes `warn(…)` thinks of radio masts. That is how people can build things that no single head can hold.",
+      "sources": ["illinois-abstraction"]
+    },
+    {
+      "id": "general",
+      "type": "text",
+      "title": "One for all",
+      "body": "There is a second way: treat many cases as one. The team had `warn_alder()`, `warn_birch()` and `warn_cole()`. They did the same, but for the name. Now there is one `warn(place, text)` for all rivers, also for those that will come. What differs becomes a parameter.",
+      "sources": ["illinois-abstraction"]
+    },
+    {
+      "id": "leak",
+      "type": "text",
+      "title": "When it leaks",
+      "body": "No abstraction is perfect. A computer seems to handle all numbers. But with many languages, `0.1 + 0.2` is not exactly 0.3, since the chip works with bits. When something odd happens, you have to look one layer deeper.",
+      "sources": ["illinois-abstraction"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A music app has `play_mp3()`, `play_wav()` and `play_web_radio()`. Each has 80 lines, and 60 of them are the same. Improve it.",
+      "work": [
+        "What is the same? Sound goes to the speaker, with volume and pause.",
+        "What differs? Where the sound comes from.",
+        "Make one `play(source)`. Each source only has to say: here is the next bit of sound."
+      ],
+      "answer": "One `play(source)` for all, and three small sources. A fourth kind needs a new source and no new player."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-abstract",
+        "type": "choice",
+        "skills": ["computing.programming.patterns-at-scale"],
+        "prompt": "A game has 30 places in the code that work out if two things touch, with the same six lines. What does a function `touch(a, b)` bring?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The game needs no memory for a and b any more, so that it also runs on very old computers.",
+            "feedback": "Memory is not the point."
+          },
+          {
+            "id": "b",
+            "text": "Players can see how the game works.",
+            "feedback": "They never see the code."
+          },
+          {
+            "id": "c",
+            "text": "You think “do they touch?” and not of six lines, and you mend a mistake in one place."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do you no longer have to think of?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The details are hidden behind a name that says what it does.",
+        "difficulty": 2,
+        "sources": ["illinois-abstraction"]
+      },
+      "others": [
+        {
+          "id": "try-abstract-easy",
+          "type": "choice",
+          "skills": ["computing.programming.patterns-at-scale"],
+          "prompt": "What is **abstraction**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "hiding details, so that you can work with a simpler idea"
+            },
+            {
+              "id": "b",
+              "text": "writing code that no one else can read",
+              "feedback": "It makes code easier to read."
+            },
+            {
+              "id": "c",
+              "text": "drawing a picture of the program in the style of modern art",
+              "feedback": "The word is the same, but the idea is another one."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you not need to know to drive a car?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You use the wheel and forget the engine.",
+          "difficulty": 1.5,
+          "sources": ["illinois-abstraction"]
+        },
+        {
+          "id": "try-abstract-hard",
+          "type": "choice",
+          "skills": ["computing.programming.patterns-at-scale"],
+          "prompt": "`load(name)` hides if a file comes from the disk or from the web. A loop calls it 5,000 times. On the web, it is very slow. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Abstraction is always slow, so it is better to do without it.",
+              "feedback": "The name costs nothing. The web is slow."
+            },
+            {
+              "id": "b",
+              "text": "An abstraction can leak: here you must know what is behind it."
+            },
+            {
+              "id": "c",
+              "text": "The loop should run 10,000 times.",
+              "feedback": "Then it takes twice as long."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which hidden detail matters suddenly?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The name hides *how* it works, but the time it takes shows through. So load once and keep the result.",
+          "difficulty": 2.5,
+          "sources": ["illinois-abstraction"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Three become one",
+      "item": {
+        "id": "which-parameter",
+        "type": "choice",
+        "skills": ["computing.programming.patterns-at-scale"],
+        "prompt": "`tax_ohio(price)`, `tax_iowa(price)` and `tax_utah(price)` differ only in one number. Which one function replaces all three?",
+        "options": [
+          {
+            "id": "a",
+            "text": "`tax(price)` with the number for Ohio inside",
+            "feedback": "Then Iowa and Utah are wrong."
+          },
+          {
+            "id": "b",
+            "text": "`tax(price, rate)`"
+          },
+          {
+            "id": "c",
+            "text": "`tax_all()` that prints all three results",
+            "feedback": "You need one result, for one state."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What differs between the three?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What differs becomes a parameter. Then it works for other states, too.",
+        "difficulty": 2,
+        "sources": ["illinois-abstraction"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Forget it on purpose",
+      "problem": "Name a thing that you use each day without knowing what is inside. What do you need to know to use it, and what may you forget?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["a phone call, a microwave, a bus line"],
+      "answer": "“Microwave: door, time, start. I may forget the waves. But I must know: no metal. That is where the details come through.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, a problem that is too large for one computer."
+    }
+  ]
+}

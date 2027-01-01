@@ -1,0 +1,405 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-whole-state",
+  "minutes": 20,
+  "title": "The whole state",
+  "summary": "Follow a recursive function through its calls, and split a large count among computers.",
+  "skills": ["computing.programming.recursion", "computing.programming.patterns-at-scale"],
+  "difficulty": 2,
+  "goal": "The rack “Returns” shows in which order the four calls return. The chart “Returned” shows what each call gives back. The wrong line is on the tray “Repair this.” Each note lies on the tray of its river, and the chart “Highest” shows the result of each group. Each job is on “Fits the pattern” or “Does not fit.”",
+  "materials": [
+    {
+      "id": "returns",
+      "name": "Rack “Returns”",
+      "equipment": "row"
+    },
+    {
+      "id": "fox",
+      "name": "Call “water(Fox)”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "owl",
+      "name": "Call “water(Owl)”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "elk",
+      "name": "Call “water(Elk)”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "jay",
+      "name": "Call “water(Jay)”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "back-chart",
+      "name": "Chart “Returned”: Owl, Jay, Elk, Fox",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 20,
+        "step": 1
+      }
+    },
+    {
+      "id": "repair",
+      "name": "Tray “Repair this”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "lineone",
+      "name": "Line “if n == 0: return 1”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "linetwo",
+      "name": "Line “return 2 * double(n)”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "linethree",
+      "name": "Line “print(double(5))”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "pinetray",
+      "name": "Tray “Pine River”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "sandtray",
+      "name": "Tray “Sand River”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "pinea",
+      "name": "Note from A “Pine 48”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sanda",
+      "name": "Note from A “Sand 33”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "pineb",
+      "name": "Note from B “Pine 71”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sandb",
+      "name": "Note from B “Sand 29”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "top-chart",
+      "name": "Chart “Highest”: Pine, Sand",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 80,
+        "step": 1
+      }
+    },
+    {
+      "id": "fits",
+      "name": "Tray “Fits the pattern”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "notfits",
+      "name": "Tray “Does not fit”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "birds",
+      "name": "Job “birds”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "chess",
+      "name": "Job “chess”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "songs",
+      "name": "Job “songs”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "calls",
+      "title": "Call by call",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-returns",
+          "instruction": "Fox River has the side rivers Owl and Elk, in this order. Elk has the side river Jay. Someone calls `water(Fox)`. Lay the four calls on the rack “Returns” in the order in which they **return**.",
+          "action": "set",
+          "target": "returns",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "owl-jay-elk-fox"
+          },
+          "hint": "A river with no side rivers returns at once.",
+          "feedback": "Elk has to wait for Jay, and Fox waits for all of them."
+        },
+        {
+          "id": "b-one",
+          "instruction": "The own water is: Fox 3, Owl 2, Elk 1, Jay 5. What does `water(Owl)` return? Set bar 1.",
+          "action": "set",
+          "target": "back-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 2,
+            "max": 2
+          },
+          "hint": "Owl has no side rivers.",
+          "feedback": "This is the base case: only its own water."
+        },
+        {
+          "id": "b-two",
+          "instruction": "What does `water(Jay)` return? Set bar 2.",
+          "action": "set",
+          "target": "back-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 5,
+            "max": 5
+          },
+          "hint": "Jay has no side rivers.",
+          "feedback": "This is a base case, too."
+        },
+        {
+          "id": "b-three",
+          "instruction": "What does `water(Elk)` return? Set bar 3.",
+          "action": "set",
+          "target": "back-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-3",
+            "min": 6,
+            "max": 6
+          },
+          "hint": "Its own water, and what Jay returns.",
+          "feedback": "1 of its own and 5 from Jay."
+        },
+        {
+          "id": "b-four",
+          "instruction": "And `water(Fox)`? Set bar 4.",
+          "action": "set",
+          "target": "back-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-4",
+            "min": 11,
+            "max": 11
+          },
+          "hint": "Its own water, and what Owl and Elk return. Jay is in Elk already.",
+          "feedback": "3 of its own, 2 from Owl and 6 from Elk."
+        }
+      ]
+    },
+    {
+      "id": "mend",
+      "title": "The stack is full",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-linetwo",
+          "instruction": "`double(n)` should give 2 times 2 times 2 …, n times. `double(0)` is 1. But the program stops with a full stack. Lay the wrong line on the tray “Repair this.”",
+          "action": "place",
+          "target": "linetwo",
+          "to": "repair",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "In which line should the problem get smaller?",
+          "feedback": "It calls `double(n)` with the same n, so it never gets to 0. It must be `double(n - 1)`.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "group",
+      "title": "Split, group, join",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-pinea",
+          "instruction": "Computer A has read its part. Its first note is “Pine 48.” Lay the note on the tray of its key, the river.",
+          "action": "place",
+          "target": "pinea",
+          "to": "pinetray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which river is it?",
+          "feedback": "The key is Pine.",
+          "stays": true
+        },
+        {
+          "id": "put-sanda",
+          "instruction": "The second note of A is “Sand 33.” Lay the note on the tray of its key, the river.",
+          "action": "place",
+          "target": "sanda",
+          "to": "sandtray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which river is it?",
+          "feedback": "The key is Sand.",
+          "stays": true
+        },
+        {
+          "id": "put-pineb",
+          "instruction": "Computer B has read another part. Its first note is “Pine 71.” Lay the note on the tray of its key, the river.",
+          "action": "place",
+          "target": "pineb",
+          "to": "pinetray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Does it matter which computer wrote it?",
+          "feedback": "The same key goes to the same place, no matter who wrote it.",
+          "stays": true
+        },
+        {
+          "id": "put-sandb",
+          "instruction": "The second note of B is “Sand 29.” Lay the note on the tray of its key, the river.",
+          "action": "place",
+          "target": "sandb",
+          "to": "sandtray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which river is it?",
+          "feedback": "The same key goes to the same place.",
+          "stays": true
+        },
+        {
+          "id": "j-one",
+          "instruction": "Now join each group. We look for the highest level. What is the result for Pine River? Set bar 1.",
+          "action": "set",
+          "target": "top-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 71,
+            "max": 71
+          },
+          "hint": "Look at the two notes on its tray.",
+          "feedback": "71 is higher than 48."
+        },
+        {
+          "id": "j-two",
+          "instruction": "And for Sand River? Set bar 2.",
+          "action": "set",
+          "target": "top-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 33,
+            "max": 33
+          },
+          "hint": "Look at the two notes on its tray.",
+          "feedback": "33 is higher than 29."
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "title": "The same pattern?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-birds",
+          "instruction": "A million people each send a list of the birds they saw on one day. How often was each kind seen? Does “split, group, join” fit? Lay it on that tray.",
+          "action": "place",
+          "target": "birds",
+          "to": "fits",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Does one list need another one?",
+          "feedback": "Each list can be read alone. The key is the bird, and you add up.",
+          "stays": true
+        },
+        {
+          "id": "put-chess",
+          "instruction": "A program plays one game of chess. Each move depends on the move before it. Does “split, group, join” fit? Lay it on that tray.",
+          "action": "place",
+          "target": "chess",
+          "to": "notfits",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Can you start in the middle?",
+          "feedback": "No one can work out move 20 before move 19 is known.",
+          "stays": true
+        },
+        {
+          "id": "put-songs",
+          "instruction": "A music service wants the longest song of each of its 90,000 bands. Does “split, group, join” fit? Lay it on that tray.",
+          "action": "place",
+          "target": "songs",
+          "to": "fits",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What would be the key?",
+          "feedback": "The key is the band, and to join means to take the longest.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 20
+  },
+  "sources": ["mit-recursion", "rutgers-mapreduce"]
+}

@@ -1,8 +1,8 @@
 # Review of Show it and guess what comes next
 
 - Verdict: passed
-- Fingerprint: 2c22641cf685dd7f
-- Reviewed: 2026-12-31
+- Fingerprint: a7cf338ac5445fcc
+- Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. Ryan approved the [safety sentences of the four computing courses](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1684#issuecomment-8264782922) on 2026-12-31 on a decision card in the project thread, noted in the comments of that issue. The review compared them word for word with the course, and none was changed
 
@@ -40,3 +40,4 @@
 ## Later changes
 
 - 2026-12-31: changed in [#1746](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1746) after the evaluation of the four courses. The question `t-guess-why` now asks how one knows, which is what the graph can show, and the descriptions of two test pictures say what is in them. New are checks on ways to collect and keep data, on saying a pattern and on what a part of a model stands for, and test questions on each. The two new graphs and the ring of the year were looked at. Every change was read, every answer was worked out again, and every new picture was looked at. The changed lessons, labs and tests, apart from the lesson for a helper, were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
+- 2027-01-01: changed in [#1771](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1771). The description of the picture at `what-is-data#try-it` names the marks now. The change was read, and the changed part was played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
