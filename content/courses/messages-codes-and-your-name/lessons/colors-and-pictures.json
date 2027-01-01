@@ -1,0 +1,248 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "colors-and-pictures",
+  "title": "Colors and pictures",
+  "summary": "Write colors and pictures in several codes, and choose the best one for the job.",
+  "skills": ["computing.data.many-codes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-table",
+        "type": "choice",
+        "skills": ["computing.data.many-codes"],
+        "prompt": "What do two computers need, so that a code works?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the same table"
+          },
+          {
+            "id": "b",
+            "text": "the same make and the same age",
+            "feedback": "The make does not matter."
+          },
+          {
+            "id": "c",
+            "text": "a cable between them that is short",
+            "feedback": "They can be far apart."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How do you know what “2” means?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both sides must know what each pattern stands for.",
+        "difficulty": 1,
+        "sources": ["csta"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which green?",
+      "body": "Tess colors the map. She likes “leaf green.” Ruben’s screen shows quite another “leaf green.” How can they agree on one color?"
+    },
+    {
+      "id": "color",
+      "type": "image",
+      "title": "A color as a number",
+      "image": {
+        "src": "media/leaf-color.svg",
+        "alt": "Red 60 is 3C, green 140 is 8C, blue 50 is 32 in hex. Together #3C8C32, the color of a leaf."
+      },
+      "body": "A screen mixes each color from red, green and blue light. Each gets a number from 0 to 255, so one byte each. Leaf green is red 60, green 140, blue 50. On web pages, the same color is written in hex: *#3C8C32*. The first pair is red, the second green, the third blue. The name, the three numbers and the hex code all mean one color. Only the last two mean it exactly.",
+      "sources": ["csu-color"]
+    },
+    {
+      "id": "runs",
+      "type": "image",
+      "title": "Dots or runs",
+      "image": {
+        "src": "media/runs.svg",
+        "alt": "Left: a small tree of black and white squares. Right: the same rows as runs, such as 4 white, 2 black, 4 white."
+      },
+      "body": "A picture can have several codes, too. One gives a bit to each square: 0000110000. Another one counts the *runs*: 4 white, 2 black, 4 white. Both give the same picture. For large plain areas, runs are much shorter. For a photo of leaves, where each dot differs from the next, runs would be longer than the dots."
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Choose, and say why",
+      "body": "So which code is best? That depends on the job. Ask three things. *Who reads it*: a person or a machine? *What must it do*: be counted, be exact, be short? *What gets lost*? Then choose, and say why."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Where does tree 212 stand? The club can write “Hill Street 9,” the map square “D4,” or two exact numbers, 41.50 and –72.10. Which should they use?",
+      "work": [
+        "A visitor on foot reads “Hill Street 9” at once. But a park has no street numbers.",
+        "“D4” is short, but many trees share the square.",
+        "A program that draws dots on a map needs the two numbers."
+      ],
+      "answer": "They store the two numbers, because the map needs them and they work for each tree. For visitors, the page shows the street. The same place, in two codes."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-color",
+        "type": "choice",
+        "skills": ["computing.data.many-codes"],
+        "prompt": "Which color is *#00C800*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a strong red",
+            "feedback": "The first pair is red, and it is 00."
+          },
+          {
+            "id": "b",
+            "text": "a green"
+          },
+          {
+            "id": "c",
+            "text": "a dark blue",
+            "feedback": "The last pair is blue, and it is 00."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which pair is not 00?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Red 00, green C8, blue 00: only green light.",
+        "difficulty": 1,
+        "sources": ["csu-color"]
+      },
+      "others": [
+        {
+          "id": "try-color-red",
+          "type": "choice",
+          "skills": ["computing.data.many-codes"],
+          "prompt": "Which hex code is the strongest red?",
+          "options": [
+            {
+              "id": "a",
+              "text": "#FF0000"
+            },
+            {
+              "id": "b",
+              "text": "#0000FF",
+              "feedback": "Here only blue has FF."
+            },
+            {
+              "id": "c",
+              "text": "#00FF00",
+              "feedback": "Here only green has FF."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which pair stands for red?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first pair is red, and FF is 255, the most there is.",
+          "difficulty": 0.5,
+          "sources": ["csu-color"]
+        },
+        {
+          "id": "try-choose",
+          "type": "choice",
+          "skills": ["computing.data.many-codes"],
+          "prompt": "The club wants to know which kind of tree is most common. The kinds can be stored as photos, as sentences or as numbers from a list. Which is best, and why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "as photos, since a photo shows the most",
+              "feedback": "No program can count kinds in photos without more work."
+            },
+            {
+              "id": "b",
+              "text": "as sentences, since everyone can read them with ease",
+              "feedback": "“An oak, I think” and “oak tree” would count as two kinds."
+            },
+            {
+              "id": "c",
+              "text": "as numbers from a list, since they are easy to count"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is the job here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The job is counting. A fixed list makes each oak look the same.",
+          "difficulty": 1.5,
+          "sources": ["csta"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "As runs",
+      "item": {
+        "id": "runs-row",
+        "type": "choice",
+        "skills": ["computing.data.many-codes"],
+        "prompt": "A row of a picture is 1110000011. How do you write it as runs, with b for 1 and w for 0?",
+        "options": [
+          {
+            "id": "a",
+            "text": "3 b, 5 w, 2 b"
+          },
+          {
+            "id": "b",
+            "text": "3 w, 5 b, 2 w",
+            "feedback": "You swapped black and white."
+          },
+          {
+            "id": "c",
+            "text": "5 b, 5 w",
+            "feedback": "That would be 1111100000. The order counts."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Go from the left, and count until it changes.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three ones, five zeros, two ones.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "For whom?",
+      "problem": "A weather app shows rain as a number, as a bar and as a drop in a deeper blue. Which would you choose for a pilot, and which for a small child?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Who needs it exact?", "Who cannot read numbers yet?"],
+      "answer": "The pilot needs the number, because a decision hangs on it. The child understands the drop. Same data, other readers, other codes."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you work with holes, bits, hex and colors."
+    }
+  ]
+}

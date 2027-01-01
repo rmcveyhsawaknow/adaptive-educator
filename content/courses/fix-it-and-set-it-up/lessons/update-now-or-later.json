@@ -1,0 +1,247 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "update-now-or-later",
+  "title": "Update now or later?",
+  "summary": "Tell kinds of updates apart, and weigh what happens if you skip them.",
+  "skills": ["computing.systems.updates"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "control"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-log",
+        "type": "choice",
+        "skills": ["computing.systems.find-the-fault"],
+        "prompt": "Why does each line of the log have only one change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "So you can tell which change helped."
+          },
+          {
+            "id": "b",
+            "text": "So the log looks longer.",
+            "feedback": "The length does not matter."
+          },
+          {
+            "id": "c",
+            "text": "Because a cable can only be changed once.",
+            "feedback": "You can change it as often as you like."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What if you change three things at once?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One change, one result.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Later, later, later",
+      "body": "*An update is ready. Restart now?* Jada clicks “Later.” She has done that for five weeks. What can happen?"
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Kinds of updates",
+      "body": "There are several kinds. A **security patch** closes a hole that attackers could use. A *bug fix* repairs a fault. A *feature update* adds something new or changes how it looks. They come for the operating system, for single apps, and for the software inside devices such as routers. One does not bring the others.",
+      "sources": ["cornell-update", "utk", "pitt"]
+    },
+    {
+      "id": "effects",
+      "type": "text",
+      "title": "What they change",
+      "body": "What do they change? *Safety:* once a patch is out, everyone can read about the hole, so old devices are easy targets. *Speed:* many updates make a program faster and stop crashes. *Use:* new features may help you, or a button has moved and you have to look for it. And new devices often work only with new software.",
+      "sources": ["utk", "pitt"]
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "How to do it",
+      "body": "How do you do it well? Save your work, and make a backup. Plug in the charger. Then take the update from the settings of the device or from its app store. Never take it from a pop-up on a web page: that is a common trick. For most devices, let updates come *automatically*.",
+      "sources": ["cornell-update", "cu-popup"]
+    },
+    {
+      "id": "when",
+      "type": "text",
+      "title": "Now or a bit later?",
+      "body": "Security patches should not wait. A large feature update can wait for a day if you have a talk in an hour. A station that runs the pump is best updated when someone is there to watch it, not on Friday night."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Three updates are waiting. *A:* “Closes a security hole in the browser.” *B:* “New colors for the calendar.” *C:* “Fixes a crash when you save.” The club shows its slides in ten minutes.",
+      "work": [
+        "None of them now, or the tablet may restart during the talk.",
+        "Right after the talk, A and C: one keeps out attackers, one protects the work.",
+        "B has no hurry."
+      ],
+      "answer": "After the talk: A and C first, and then B."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-kinds",
+        "type": "match",
+        "skills": ["computing.systems.updates"],
+        "prompt": "Match each note with the kind of update.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“Closes a hole that let others read your files.”",
+            "right": "security patch"
+          },
+          {
+            "id": "p2",
+            "left": "“The app no longer stops when you print.”",
+            "right": "bug fix"
+          },
+          {
+            "id": "p3",
+            "left": "“You can now draw on photos.”",
+            "right": "feature update"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is something closed, repaired or added?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It closes a hole, repairs a fault, or adds something.",
+        "difficulty": 0.5,
+        "sources": ["cornell-update", "pitt"]
+      },
+      "others": [
+        {
+          "id": "try-where",
+          "type": "choice",
+          "skills": ["computing.systems.updates"],
+          "prompt": "A web page flashes: “Your player is too old! Click here to update.” What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Click fast, before it is gone.",
+              "feedback": "The hurry is part of the trick."
+            },
+            {
+              "id": "b",
+              "text": "Close it, and look in the settings of the device."
+            },
+            {
+              "id": "c",
+              "text": "Send it to a friend to try first.",
+              "feedback": "Then your friend is at risk."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where do real updates come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Real updates come from the settings or the app store.",
+          "difficulty": 0
+        },
+        {
+          "id": "try-old",
+          "type": "choice",
+          "skills": ["computing.systems.updates"],
+          "prompt": "The maker of an old phone no longer sends security patches. What does this mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is now perfect and needs none.",
+              "feedback": "New holes are still found."
+            },
+            {
+              "id": "b",
+              "text": "It switches itself off.",
+              "feedback": "It goes on working."
+            },
+            {
+              "id": "c",
+              "text": "New holes stay open."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens to holes that are found next year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It still works, but nobody closes the holes that are found from now on.",
+          "difficulty": 1,
+          "sources": ["utk"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "What is the risk?",
+      "item": {
+        "id": "skip-risk",
+        "type": "choice",
+        "skills": ["computing.systems.updates"],
+        "prompt": "Jada has skipped updates for five weeks. What is the largest risk?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Someone uses a known hole to get in."
+          },
+          {
+            "id": "b",
+            "text": "The battery will hold more energy than before.",
+            "feedback": "That would not be a risk."
+          },
+          {
+            "id": "c",
+            "text": "Her files get older than they are.",
+            "feedback": "A skipped update does not change the date."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who else knows about the hole?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The hole is known, and the patch is out. Only she does not have it.",
+        "difficulty": 0.5,
+        "sources": ["cornell-update", "utk"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "A mistake?",
+      "problem": "After an update, the tablet no longer finds an old printer. Was the update a mistake?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What did the update bring?", "What would you test first?"],
+      "answer": "Not by itself. It may have closed holes, too. Look if there is a new driver for the printer, the small program that lets the two talk. And write it in the log."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, a tank runs over. Find out why."
+    }
+  ]
+}
