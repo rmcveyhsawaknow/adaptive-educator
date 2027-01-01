@@ -106,7 +106,7 @@ Only these kinds may use a helper task:
 
 | Kind                                                                                   | Examples in the shared standards             |
 | -------------------------------------------------------------------------------------- | -------------------------------------------- |
-| Speaking and listening to other people                                                 | `SL.*.1`, `SL.*.4`, `SL.*.6`                 |
+| Speaking and listening to other people                                                 | `SL.*.1`, `SL.*.4`, `SL.*.6`, `SL.3.5`       |
 | A text of the learner's own that is longer than an answer, with planning and revising  | `W.*.1` to `W.*.6`, `W.*.10`                 |
 | A short research project of the learner's own, with notes from two or more sources     | `W.*.7`, `W.*.8`, from grade 3               |
 | Reading aloud                                                                          | `RF.*.4`                                     |
@@ -122,9 +122,17 @@ A helper task must have:
 1. **What to do**, in steps the learner can follow, with the time and the things it takes.
 2. **What the helper looks for:** three to six things that can be seen or heard, each a yes or no. "Good job" or "speaks well" is not one. Together they hold everything the standard asks for that the app has not tested.
 3. **What counts as done:** all points, or which ones. A point that is missing leads back to a named step of the course.
-4. **Who can help**, in words for the age: "Ask a grown-up you know well, a teacher or someone in your class." For young children it is a grown-up they already know. The task never asks for a stranger, a message, a recording or a name.
+4. **Who can help**, in words for the age: "Ask a grown-up you know well, a teacher or someone in your class." For young children it is a grown-up they already know. The task never asks for a stranger, a message, a recording or a name. Only for `SL.3.5`, a grown-up at home may record the learner on the family's own device ([the rules](../content/authoring.md#a-task-for-a-helper)).
 
 The reviewer of curriculum records such a standard as `full` with `"helper": true` and names the task under `tested`. The count shows it in its own column, next to what is covered in the app alone.
+
+A task that a family may leave out (`"optional": true`) cannot make a standard `full`, because some learners never do it. There is one exception, `SL.3.5`, which asks for a recording of the learner's own voice. A family has a right to refuse that, and the owner allowed the lesson on January 1, 2027. It is `full` with a helper when all of this is true:
+
+- Only the recording itself is in the task that may be left out. Everything else the standard asks for is taught, practiced and tested in steps that every learner does.
+- The helper's list checks the recording for all that the standard says about it.
+- The result says in its evidence that a family may leave the recording out.
+
+No other standard may use this. A new case needs a new decision of the owner.
 
 Two examples:
 
@@ -374,7 +382,7 @@ State standards shows a notice for each state with facts older than a year. It g
 | Kindergarten to grade 2 | [What was found](state-alignment/k-2.md)    | 26, December 2026 |
 | Grades 3 to 5           | [What was found](state-alignment/3-5.md)    | 44, December 2026 |
 | Grades 6 to 8           | [What was found](state-alignment/6-8.md)    | 52, December 2026 |
-| Grades 9 to 12          | [What was found](state-alignment/9-12.md)   | 66, January 2027  |
+| Grades 9 to 12          | [What was found](state-alignment/9-12.md)   | 68, January 2027  |
 | Trades                  | [What was found](state-alignment/trades.md) | 31, December 2026 |
 
 ## What the trial changed

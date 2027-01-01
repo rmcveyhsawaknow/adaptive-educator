@@ -1,7 +1,7 @@
 # Review of The right word
 
 - Verdict: passed
-- Fingerprint: f12c7ec0bb9efdde
+- Fingerprint: fdfca5994d9065c0
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -35,3 +35,4 @@
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 - 2027-01-01, [#1806](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1806), rechecked by the Quality team, not the author. A first round found four points, all mended: an answer on the word _reveal_ that the entry does not give, a capital in "Grandma" that no step taught, a gap with two readings, and a quote that was not word for word. Every change was read, each new fact, number and answer was checked, and the changed lessons, labs and tests were played.
+- 2027-01-01, [#1806](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1806), rechecked by the Quality team, not the author. After the fourth evaluation. A comma question no longer has a second right line, and the press task now asks whose dinner it was, so that only the line with _its_ fits. Four small points were mended too: an explanation that did not fit all pairs, an example that skipped the method, the wording on hyphens, and the time of one lesson. Every change was read, each answer was checked again, and the changed lessons, labs and tests were played.

@@ -614,9 +614,15 @@ export const lessonStepSchema = z.discriminatedUnion('type', [
         .optional()
         .describe('What it takes, such as "paper and a pencil"'),
       grownUp: z
+        .union([z.literal(true), z.literal('home')])
+        .optional()
+        .describe(
+          'Only a grown-up may help, for example because of a tool. For K-2 this is always so. With "home" it is a grown-up at home only',
+        ),
+      optional: z
         .literal(true)
         .optional()
-        .describe('Only a grown-up may help, for example because of a tool. For K-2 this is always so'),
+        .describe('The family may leave it out. The lesson is then finished without it'),
       lookFor: z
         .array(
           z.strictObject({

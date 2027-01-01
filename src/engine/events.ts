@@ -55,6 +55,8 @@ export type LearningEvent = { time: number } & (
       score?: number
       /** A part stayed below its floor or a critical step was missing, so it was not passed, whatever the score. */
       floorMissed?: true
+      /** Its task for a helper was left out, because the family may say no. */
+      leftOut?: true
       modality?: Modality
     } & EventPlace)
   /** Stopped before the end. */

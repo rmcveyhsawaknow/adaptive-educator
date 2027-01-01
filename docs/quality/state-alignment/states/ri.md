@@ -6,26 +6,26 @@ Department of education: [Rhode Island Department of Elementary and Secondary Ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 220 published courses. "With all courses" counts the 230 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
 | Math             | K-2                | 59 + 10 of 79, and 9 with a helper     | 59 + 10 of 79, and 9 with a helper     |
 | Math             | 3-5                | 114 + 1 of 115                         | 114 + 1 of 115                         |
 | Math             | 6-8                | 132 + 1 of 135                         | 132 + 1 of 135                         |
-| Math             | 9-12               | 188 + 7 of 200, and 3 with a helper    | 188 + 7 of 200, and 3 with a helper    |
-| English          | K-2                | 91 + 11 of 241, and 38 with a helper   | 91 + 11 of 241, and 38 with a helper   |
-| English          | 3-5                | 139 + 20 of 279, and 102 with a helper | 139 + 20 of 279, and 102 with a helper |
+| Math             | 9-12               | 176 + 11 of 200, and 3 with a helper   | 176 + 11 of 200, and 3 with a helper   |
+| English          | K-2                | 91 + 12 of 241, and 38 with a helper   | 91 + 12 of 241, and 38 with a helper   |
+| English          | 3-5                | 139 + 19 of 279, and 103 with a helper | 139 + 19 of 279, and 103 with a helper |
 | English          | 6-8                | 141 + 36 of 285, and 105 with a helper | 141 + 36 of 285, and 105 with a helper |
-| English          | 9-12               | 94 + 46 of 254, and 111 with a helper  | 94 + 46 of 254, and 111 with a helper  |
+| English          | 9-12               | 57 + 11 of 254, and 49 with a helper   | 57 + 11 of 254, and 49 with a helper   |
 | Science          | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
 | Science          | 3-5                | 44 + 0 of 45, and 1 with a helper      | 44 + 0 of 45, and 1 with a helper      |
 | Science          | 6-8                | 59 + 0 of 59                           | 59 + 0 of 59                           |
-| Science          | 9-12               | 61 + 1 of 71, and 9 with a helper      | 61 + 1 of 71, and 9 with a helper      |
+| Science          | 9-12               | 62 + 0 of 71, and 9 with a helper      | 62 + 0 of 71, and 9 with a helper      |
 | Social studies   | K-2                | 2 + 28 of 46                           | 2 + 28 of 46                           |
 | Social studies   | 3-5                | 0 + 28 of 62                           | 0 + 28 of 62                           |
 | Social studies   | 6-8                | 0 + 38 of 52                           | 0 + 38 of 52                           |
-| Social studies   | 9-12               | 1 + 82 of 167                          | 1 + 82 of 167                          |
+| Social studies   | 9-12               | 1 + 77 of 167                          | 1 + 77 of 167                          |
 | Personal finance | 9-12               | 68 + 0 of 68                           | 68 + 0 of 68                           |
 | Personal finance | More than one band | 58 + 2 of 67, and 7 with a helper      | 58 + 2 of 67, and 7 with a helper      |
 

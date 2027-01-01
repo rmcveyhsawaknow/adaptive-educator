@@ -1,7 +1,7 @@
 # Review of Read it on your own
 
 - Verdict: passed
-- Fingerprint: 3aac05f3935cdec8
+- Fingerprint: 32b8797734f23250
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,3 +37,4 @@
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 - 2027-01-01, [#1797](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1797), rechecked by the Quality team, not the author. After the evaluation. The girl has asked the troll what is wrong, and "sadly" stands at the right speech. The rescue of the men and the sheep by Ida Lewis has no year now, because the sources differ. Two new questions need several parts of a how-to. Every change was read. The changed lessons and tests play to the end, in flat view and in 3D.
+- 2027-01-01, [#1553](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1553), rechecked by the Quality team, not the author. An order task on the whole how-to replaces a question on one step. Two worked examples no longer give away the next question, a division was replaced, algae are no longer called plants, and some replies are better. Every change was read, each answer and order was checked against its text, and the changed lessons and tests were played.

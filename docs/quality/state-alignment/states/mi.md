@@ -6,31 +6,31 @@ Department of education: [Michigan Department of Education](https://www.michigan
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 220 published courses. "With all courses" counts the 230 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
 | Math           | K-2                | 59 + 9 of 77, and 9 with a helper      | 59 + 9 of 77, and 9 with a helper      |
 | Math           | 3-5                | 114 + 0 of 114                         | 114 + 0 of 114                         |
 | Math           | 6-8                | 126 + 0 of 126                         | 126 + 0 of 126                         |
-| Math           | 9-12               | 187 + 2 of 192, and 3 with a helper    | 187 + 2 of 192, and 3 with a helper    |
-| English        | K-2                | 100 + 5 of 224, and 39 with a helper   | 100 + 5 of 224, and 39 with a helper   |
-| English        | 3-5                | 155 + 4 of 262, and 103 with a helper  | 155 + 4 of 262, and 103 with a helper  |
+| Math           | 9-12               | 175 + 6 of 192, and 3 with a helper    | 175 + 6 of 192, and 3 with a helper    |
+| English        | K-2                | 100 + 6 of 224, and 39 with a helper   | 100 + 6 of 224, and 39 with a helper   |
+| English        | 3-5                | 158 + 0 of 262, and 104 with a helper  | 158 + 0 of 262, and 104 with a helper  |
 | English        | 6-8                | 160 + 11 of 273, and 102 with a helper | 160 + 11 of 273, and 102 with a helper |
-| English        | 9-12               | 101 + 29 of 228, and 98 with a helper  | 101 + 29 of 228, and 98 with a helper  |
+| English        | 9-12               | 60 + 6 of 228, and 42 with a helper    | 60 + 6 of 228, and 42 with a helper    |
 | English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science        | K-2                | 23 + 4 of 35, and 7 with a helper      | 23 + 4 of 35, and 7 with a helper      |
 | Science        | 3-5                | 44 + 4 of 49, and 1 with a helper      | 44 + 4 of 49, and 1 with a helper      |
 | Science        | 6-8                | 59 + 1 of 60                           | 59 + 1 of 60                           |
-| Science        | 9-12               | 61 + 1 of 71, and 9 with a helper      | 61 + 1 of 71, and 9 with a helper      |
+| Science        | 9-12               | 62 + 0 of 71, and 9 with a helper      | 62 + 0 of 71, and 9 with a helper      |
 | Social studies | K-2                | 27 + 52 of 106, and 3 with a helper    | 27 + 52 of 106, and 3 with a helper    |
 | Social studies | 3-5                | 9 + 72 of 139                          | 9 + 72 of 139                          |
 | Social studies | 6-8                | 5 + 83 of 154                          | 5 + 83 of 154                          |
-| Social studies | 9-12               | 6 + 64 of 143, and 3 with a helper     | 6 + 64 of 143, and 3 with a helper     |
+| Social studies | 9-12               | 5 + 61 of 143, and 2 with a helper     | 5 + 61 of 143, and 2 with a helper     |
 | Computing      | K-2                | 4 + 6 of 18                            | 13 + 0 of 18, and 5 with a helper      |
 | Computing      | 3-5                | 9 + 12 of 21                           | 11 + 10 of 21                          |
 | Computing      | 6-8                | 10 + 9 of 23                           | 13 + 10 of 23                          |
-| Computing      | 9-12               | 9 + 33 of 58                           | 9 + 33 of 58                           |
+| Computing      | 9-12               | 9 + 33 of 58                           | 14 + 36 of 58, and 4 with a helper     |
 
 Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Michigan itself.
 

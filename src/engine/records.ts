@@ -214,6 +214,8 @@ export interface EngineRecords {
   plan: PlanRecord
   /** When each activity was last finished, by "course.activity". */
   finished: Record<string, number>
+  /** Those of them that were only ever finished with the task for a helper left out. */
+  leftOut: string[]
 }
 
 export interface EngineState {

@@ -6,26 +6,26 @@ Department of education: [Tennessee Department of Education](https://www.tn.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 220 published courses. "With all courses" counts the 230 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 53 + 14 of 76, and 8 with a helper    | 53 + 14 of 76, and 8 with a helper    |
 | Math           | 3-5    | 111 + 5 of 117                        | 111 + 5 of 117                        |
 | Math           | 6-8    | 127 + 2 of 129                        | 127 + 2 of 129                        |
-| Math           | 9-12   | 251 + 78 of 344, and 2 with a helper  | 251 + 78 of 344, and 2 with a helper  |
-| English        | K-2    | 101 + 21 of 286, and 55 with a helper | 101 + 21 of 286, and 55 with a helper |
-| English        | 3-5    | 144 + 18 of 260, and 95 with a helper | 144 + 18 of 260, and 95 with a helper |
-| English        | 6-8    | 136 + 30 of 233, and 63 with a helper | 136 + 30 of 233, and 63 with a helper |
-| English        | 9-12   | 39 + 36 of 135, and 59 with a helper  | 39 + 36 of 135, and 59 with a helper  |
+| Math           | 9-12   | 237 + 74 of 344, and 2 with a helper  | 237 + 74 of 344, and 2 with a helper  |
+| English        | K-2    | 101 + 22 of 286, and 55 with a helper | 101 + 22 of 286, and 55 with a helper |
+| English        | 3-5    | 147 + 14 of 260, and 96 with a helper | 147 + 14 of 260, and 96 with a helper |
+| English        | 6-8    | 135 + 30 of 233, and 62 with a helper | 135 + 30 of 233, and 62 with a helper |
+| English        | 9-12   | 21 + 16 of 135, and 27 with a helper  | 21 + 16 of 135, and 27 with a helper  |
 | Science        | K-2    | 14 + 24 of 55, and 3 with a helper    | 14 + 24 of 55, and 3 with a helper    |
 | Science        | 3-5    | 22 + 30 of 59                         | 22 + 30 of 59                         |
 | Science        | 6-8    | 30 + 27 of 62, and 1 with a helper    | 30 + 27 of 62, and 1 with a helper    |
-| Science        | 9-12   | 61 + 158 of 437, and 5 with a helper  | 61 + 158 of 437, and 5 with a helper  |
+| Science        | 9-12   | 61 + 157 of 437, and 5 with a helper  | 61 + 157 of 437, and 5 with a helper  |
 | Social studies | K-2    | 10 + 26 of 84                         | 10 + 26 of 84                         |
 | Social studies | 3-5    | 0 + 21 of 126                         | 0 + 21 of 126                         |
 | Social studies | 6-8    | 2 + 46 of 202                         | 2 + 46 of 202                         |
-| Social studies | 9-12   | 5 + 83 of 618                         | 5 + 83 of 618                         |
+| Social studies | 9-12   | 4 + 77 of 618                         | 4 + 77 of 618                         |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 48 of our courses with tests or program standards of Tennessee. What they found stands in the result of each course.
 

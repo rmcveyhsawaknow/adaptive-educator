@@ -1,7 +1,7 @@
 # Review of Long texts, all by yourself
 
 - Verdict: passed
-- Fingerprint: 29d232beeb2bebd1
+- Fingerprint: 8ac74fb1a18c9317
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 - 2027-01-01, [#1798](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1798), rechecked by the Quality team, not the author. After the evaluation. In three men’s morris, a blocked player has always lost already: in all eight such positions the other player has a row, checked in code. So the rule on missing a turn is gone. The guard in the museum hears the knight and does not see him. The two long stories are harder now. Both were read again as a whole, and each question on them still fits. New questions need several parts of a how-to. Every change was read. The changed lessons and tests play to the end, in flat view and in 3D.
+- 2027-01-01, [#1553](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1553), rechecked by the Quality team, not the author. A how-to now has a picture of the small loop, compared with step 1 of the bowline: the working end lies on top of the standing part. An order task on two parts of the rain gauge text is new, a question asks for the reason and no longer names it in the hint, and a division was replaced by a plan for a hard book. Five places in the tests are clearer. Every change was read, each answer and order was checked against its text, and the changed lessons and tests were played.

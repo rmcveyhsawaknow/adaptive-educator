@@ -658,6 +658,8 @@ function checkCourse(
   // Skills: the course list, what is taught and what is assessed have to agree.
   const taught = new Set<string>()
   const assessed = new Set<string>()
+  /** Covered only by a task that a family may leave out. */
+  const optional = new Set<string>()
   const known = new Set([...course.skills, ...(course.prerequisites ?? [])])
   const checkSkills = (file: string, path: Path, skills: readonly string[], allowed: Set<string>) =>
     skills.forEach((skill, i) => {
@@ -681,7 +683,8 @@ function checkCourse(
     lesson.steps.forEach((step, s) => {
       if (step.type === 'helper') {
         checkSkills(file, ['steps', s], step.skills, known)
-        step.skills.forEach((skill) => assessed.add(skill))
+        // What a family may leave out tests nothing for some learners.
+        step.skills.forEach((skill) => (step.optional ? optional : assessed).add(skill))
         if (s < lesson.steps.length - 1)
           report(file, ['steps', s], 'A task for a helper is the last step of its lesson')
         step.lookFor.forEach(({ back }, i) => {
@@ -761,7 +764,11 @@ function checkCourse(
   course.skills.forEach((skill, i) => {
     if (!taught.has(skill)) report(courseFile, ['skills', i], `No lesson or lab teaches "${skill}"`)
     if (!assessed.has(skill))
-      report(courseFile, ['skills', i], `No assessment item or task for a helper covers "${skill}"`)
+      report(
+        courseFile,
+        ['skills', i],
+        `No assessment item or task for a helper covers "${skill}"${optional.has(skill) ? '. A task that may be left out does not count' : ''}`,
+      )
   })
 }
 

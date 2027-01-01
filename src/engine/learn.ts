@@ -33,7 +33,7 @@ export function createLearn(graph: SkillGraph, catalog?: Catalog): Learn {
     let behavior = state.records.behavior ?? {}
     let placement = state.records.placement
     let interests = state.records.interests
-    let { plan, finished } = state.records
+    let { plan, finished, leftOut = [] } = state.records
     let sessionEnded = false
     for (const event of events) {
       interests = observeInterest(interests, event, state.records, profileOf)
@@ -45,6 +45,10 @@ export function createLearn(graph: SkillGraph, catalog?: Catalog): Learn {
       if (event.verb !== 'completed' && event.verb !== 'left') continue
       sessionEnded = true
       if (event.verb === 'completed' && planner) {
+        const key = `${event.course}.${event.activity}`
+        const others = leftOut.filter((one) => one !== key)
+        if (!event.leftOut) leftOut = others
+        else if (!finished?.[key]) leftOut = [...others, key]
         const now = { ...state, records: { ...state.records, plan, finished, placement } }
         ;({ plan = plan, finished } = planner.finish(
           now,
@@ -63,6 +67,7 @@ export function createLearn(graph: SkillGraph, catalog?: Catalog): Learn {
     if (changes.mastery!.length)
       changes.records!.strengthHistory = snapshot(graph, mastery, state, weekOf(events.at(-1)!.time))
     if (finished && finished !== state.records.finished) changes.records!.finished = finished
+    if (leftOut.join() !== (state.records.leftOut ?? []).join()) changes.records!.leftOut = leftOut
     // Made again after every session. The first one comes with the first placement, or from makePlan.
     if (planner && sessionEnded && (plan || placement?.results !== state.records.placement?.results)) {
       const records = { ...state.records, ...changes.records, plan }

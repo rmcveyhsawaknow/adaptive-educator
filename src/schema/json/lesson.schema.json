@@ -241,8 +241,9 @@
             "minutes": { "$ref": "#/definitions/__schema108" },
             "things": { "$ref": "#/definitions/__schema109" },
             "grownUp": { "$ref": "#/definitions/__schema111" },
-            "lookFor": { "$ref": "#/definitions/__schema113" },
-            "enough": { "$ref": "#/definitions/__schema116" }
+            "optional": { "$ref": "#/definitions/__schema113" },
+            "lookFor": { "$ref": "#/definitions/__schema115" },
+            "enough": { "$ref": "#/definitions/__schema118" }
           },
           "required": ["id", "type", "skills", "difficulty", "body", "minutes", "lookFor"],
           "additionalProperties": false,
@@ -957,17 +958,27 @@
       "items": { "$ref": "#/definitions/__schema2" }
     },
     "__schema111": {
-      "description": "Only a grown-up may help, for example because of a tool. For K-2 this is always so",
+      "description": "Only a grown-up may help, for example because of a tool. For K-2 this is always so. With \"home\" it is a grown-up at home only",
       "allOf": [{ "$ref": "#/definitions/__schema112" }]
     },
-    "__schema112": { "type": "boolean", "const": true },
+    "__schema112": {
+      "anyOf": [
+        { "type": "boolean", "const": true },
+        { "type": "string", "const": "home" }
+      ]
+    },
     "__schema113": {
+      "description": "The family may leave it out. The lesson is then finished without it",
+      "allOf": [{ "$ref": "#/definitions/__schema114" }]
+    },
+    "__schema114": { "type": "boolean", "const": true },
+    "__schema115": {
       "minItems": 3,
       "maxItems": 6,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema114" }
+      "items": { "$ref": "#/definitions/__schema116" }
     },
-    "__schema114": {
+    "__schema116": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -977,7 +988,7 @@
         },
         "must": {
           "description": "The task is not done without it",
-          "allOf": [{ "$ref": "#/definitions/__schema115" }]
+          "allOf": [{ "$ref": "#/definitions/__schema117" }]
         },
         "back": {
           "description": "Id of the step of this lesson to go back to when it is missing",
@@ -987,11 +998,11 @@
       "required": ["id", "text", "back"],
       "additionalProperties": false
     },
-    "__schema115": { "type": "boolean", "const": true },
-    "__schema116": {
+    "__schema117": { "type": "boolean", "const": true },
+    "__schema118": {
       "description": "How many of them are needed. All of them unless set",
-      "allOf": [{ "$ref": "#/definitions/__schema117" }]
+      "allOf": [{ "$ref": "#/definitions/__schema119" }]
     },
-    "__schema117": { "type": "integer", "minimum": 1, "maximum": 6 }
+    "__schema119": { "type": "integer", "minimum": 1, "maximum": 6 }
   }
 }
