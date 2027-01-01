@@ -1,8 +1,8 @@
 # Review of Physics: energy and electricity
 
 - Verdict: passed
-- Fingerprint: dbdfd6e9d81725ee
-- Reviewed: 2026-12-31
+- Fingerprint: e5eae795b930083d
+- Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -40,3 +40,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: the point of #1226. The change was read, wrong moves were tried in code, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/303#issuecomment-8190357336).
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The final task no longer asks for a gear and a number that the model tells. In the lab, the crank has to stay at the right speed, and the bulb stays in. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. One right answer of seven no longer reaches the goal of the part “Magnets and current” (floor 0.15). The points were worked out again. The test was played in 3D and in flat view with the keyboard on a desktop.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: three lessons (a test of the changing field, a table for the energy in a battery, a wind lift to build), two labs and a second test. The house simulation was tried in code. The safety lines for the fan and for cutting were read. Everything was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and all numbers, answers and replies to wrong answers were checked. No person has tried the helper tasks yet.

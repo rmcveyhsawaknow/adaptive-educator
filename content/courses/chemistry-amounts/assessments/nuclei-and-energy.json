@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "nuclei-and-energy",
+  "minutes": 19,
+  "title": "Nuclei and energy",
+  "summary": "Ten tasks: model decay, fission and fusion, and say where the energy goes.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-model-decay",
+      "type": "task",
+      "skills": ["science.matter.nuclear"],
+      "prompt": "Model a decay, with no hints.",
+      "explanation": "All 95 protons and all 146 neutrons are still there. They are only in two groups now.",
+      "difficulty": 2.4,
+      "points": 2,
+      "goal": "Americium-241 has 95 protons and 146 neutrons. It sends out an alpha particle. On “After the decay”, set bar 1 to the protons and bar 2 to the neutrons of the nucleus that is left. Set bar 3 to the protons and bar 4 to the neutrons of the alpha particle.",
+      "materials": [
+        {
+          "id": "t-after",
+          "name": "After the decay",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 4,
+            "most": 150,
+            "step": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-after-stage",
+          "title": "After the decay",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-one",
+              "instruction": "Set bar 1 to the protons of the nucleus that is left.",
+              "action": "set",
+              "target": "t-after",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 93
+              },
+              "feedback": "95 − 2 = 93."
+            },
+            {
+              "id": "t-two",
+              "instruction": "Set bar 2 to the neutrons of the nucleus that is left.",
+              "action": "set",
+              "target": "t-after",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 144
+              },
+              "feedback": "146 − 2 = 144."
+            },
+            {
+              "id": "t-three",
+              "instruction": "Set bar 3 to the protons of the alpha particle.",
+              "action": "set",
+              "target": "t-after",
+              "check": {
+                "type": "equals",
+                "property": "bar-3",
+                "value": 2
+              },
+              "feedback": "An alpha particle is a helium nucleus."
+            },
+            {
+              "id": "t-four",
+              "instruction": "Set bar 4 to the neutrons of the alpha particle.",
+              "action": "set",
+              "target": "t-after",
+              "check": {
+                "type": "equals",
+                "property": "bar-4",
+                "value": 2
+              },
+              "feedback": "4 − 2 = 2."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-decay-heat",
+      "type": "choice",
+      "skills": ["science.matter.nuclear"],
+      "prompt": "Some space probes far from the Sun get their heat from a lump of plutonium-238, which sends out alpha particles. Where does this heat come from?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The plutonium burns inside the probe with oxygen from a small tank that it carries.",
+          "feedback": "No oxygen is needed. The nucleus itself changes."
+        },
+        {
+          "id": "b",
+          "text": "Sunlight has warmed the lump on Earth, and it keeps this heat for many years.",
+          "feedback": "Any lump would have cooled down long before."
+        },
+        {
+          "id": "c",
+          "text": "Each decay turns a little mass into motion of the alpha particle, which then heats the lump."
+        }
+      ],
+      "answer": "c",
+      "explanation": "The alpha particles are stopped inside the lump. Their energy of motion becomes heat.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-less-mass",
+      "type": "choice",
+      "skills": ["science.matter.nuclear"],
+      "prompt": "Two hydrogen nuclei fuse. The new nucleus and what flies off have a little less mass than the two before. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Energy was set free."
+        },
+        {
+          "id": "b",
+          "text": "Energy was taken in.",
+          "feedback": "Then the mass would be larger afterwards."
+        },
+        {
+          "id": "c",
+          "text": "A proton was destroyed.",
+          "feedback": "The number of protons and neutrons stays the same."
+        }
+      ],
+      "answer": "a",
+      "explanation": "The missing mass times c² is the energy that is set free.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-fission-neutrons",
+      "type": "numeric",
+      "skills": ["science.matter.nuclear"],
+      "prompt": "U-235 + n → Cs-140 + Rb-93 + ? n. The numbers are mass numbers, and n is a neutron. How many neutrons fly off?",
+      "answer": 3,
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "Count the neutron that comes in, too."
+        }
+      ],
+      "explanation": "235 + 1 = 236. 236 − 140 − 93 = 3.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-order-energy",
+      "type": "order",
+      "skills": ["science.matter.nuclear"],
+      "prompt": "Put these in order, from the least energy **for one nucleus or atom** to the most.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "A carbon atom burns."
+        },
+        {
+          "id": "b",
+          "text": "A nucleus of polonium-212 sends out an alpha particle."
+        },
+        {
+          "id": "c",
+          "text": "Hydrogen-2 and hydrogen-3 fuse."
+        },
+        {
+          "id": "d",
+          "text": "A nucleus of uranium-235 splits."
+        }
+      ],
+      "explanation": "0.000004 MeV, about 9, about 18, and about 200. Burning moves only electrons, so it gives far less than any change of a nucleus.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-per-kilogram",
+      "type": "choice",
+      "skills": ["science.matter.nuclear"],
+      "prompt": "One split of uranium gives 200 MeV, and one fusion of hydrogen gives 18. Yet a kilogram of fusion fuel gives more energy than a kilogram of uranium. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fusion happens at a higher temperature, so each fusion counts more than 18 MeV.",
+          "feedback": "The temperature starts it. It does not change what one fusion gives."
+        },
+        {
+          "id": "b",
+          "text": "Hydrogen nuclei are so light that a kilogram holds far more of them."
+        },
+        {
+          "id": "c",
+          "text": "Uranium does not split completely, because half of each nucleus is left over.",
+          "feedback": "It is split into two pieces. The mass number is what counts here."
+        }
+      ],
+      "answer": "b",
+      "explanation": "A split needs 236 particles, and a fusion only 5. For each particle, 18 ÷ 5 = 3.6 MeV is more than 200 ÷ 236 = 0.85.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-which-model",
+      "type": "choice",
+      "skills": ["science.matter.nuclear"],
+      "prompt": "Which drawing is a complete model of a **beta** decay of carbon-14 (6 protons, 8 neutrons)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Before: 6 protons, 8 neutrons. After: 6 protons, 7 neutrons, and a neutron that flies off.",
+          "feedback": "In beta decay, a neutron turns into a proton."
+        },
+        {
+          "id": "b",
+          "text": "Before: 6 protons, 8 neutrons. After: 7 protons, 7 neutrons, and a fast electron."
+        },
+        {
+          "id": "c",
+          "text": "Before: 6 protons, 8 neutrons. After: 7 protons, 7 neutrons, and nothing else moves.",
+          "feedback": "Charge and energy do not match. Something is missing."
+        }
+      ],
+      "answer": "b",
+      "explanation": "14 particles before and after. The charge matches: 6 = 7 − 1. And the energy is in the fast electron.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-true-all",
+      "type": "multi",
+      "skills": ["science.matter.nuclear"],
+      "prompt": "What is true for **all three**: decay, fission and fusion? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The nucleus changes."
+        },
+        {
+          "id": "b",
+          "text": "Energy is set free, because a little mass is gone."
+        },
+        {
+          "id": "c",
+          "text": "They only start at a very high temperature.",
+          "feedback": "Decay happens by itself, at any temperature."
+        },
+        {
+          "id": "d",
+          "text": "The number of protons and neutrons together stays the same."
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "explanation": "Only fusion needs great heat, so that the nuclei come close enough.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-wrong-sentence",
+      "type": "choice",
+      "skills": ["science.matter.nuclear"],
+      "prompt": "“A nuclear plant and a coal plant both burn fuel.” Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A nuclear plant burns uranium, but without smoke, because uranium has no carbon in it.",
+          "feedback": "Nothing is burned there."
+        },
+        {
+          "id": "b",
+          "text": "In a coal plant, atoms join with oxygen. In a nuclear plant, nuclei split."
+        },
+        {
+          "id": "c",
+          "text": "A coal plant splits carbon nuclei, and a nuclear plant splits those of uranium.",
+          "feedback": "The carbon nuclei stay as they are when coal burns."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Burning is a chemical reaction: atoms get new partners. Fission changes the nuclei, and it gives about 50 million times as much for one atom.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-half-energy",
+      "type": "numeric",
+      "skills": ["science.matter.nuclear"],
+      "prompt": "A heat source gives 120 watts from the decay of a substance with a half-life of 90 years. How many watts does it give after 180 years?",
+      "answer": 30,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "That is after one half-life."
+        },
+        {
+          "answer": 0,
+          "feedback": "After two half-lives, a quarter is left."
+        }
+      ],
+      "explanation": "180 years are two half-lives. 120 → 60 → 30. Half as many nuclei give half as much heat.",
+      "difficulty": 2.5,
+      "unit": "W"
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "numbers-models-plans",
+  "minutes": 26,
+  "title": "Numbers, models, plans",
+  "summary": "Twelve tasks: work out forces, build a model of hidden energy, and plan a fair test.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-moon-weight",
+      "type": "numeric",
+      "skills": ["science.forces.far-forces"],
+      "prompt": "The moon has a mass of 7.35 × 10²² kg and a radius of 1.74 × 10⁶ m. With how many newtons does it pull on an astronaut of 80 kg who stands on it? G is 6.67 × 10⁻¹¹.",
+      "answer": 130,
+      "mistakes": [
+        {
+          "answer": 785,
+          "feedback": "That is the pull on Earth."
+        },
+        {
+          "answer": 225400000,
+          "feedback": "Square the distance."
+        }
+      ],
+      "explanation": "6.67 × 7.35 × 80 = 3,922, with 10¹¹. The radius squared is 3.03 × 10¹². 3,922 × 10¹¹ ÷ (3.03 × 10¹²) = about 130 newtons.",
+      "difficulty": 2.4,
+      "unit": "N",
+      "tolerance": 2
+    },
+    {
+      "id": "t-charges",
+      "type": "numeric",
+      "skills": ["science.forces.far-forces"],
+      "prompt": "Two balls carry 6 µC and 3 µC. They are 30 cm apart. How many newtons act between them? k is 9 × 10⁹.",
+      "answer": 1.8,
+      "mistakes": [
+        {
+          "answer": 0.54,
+          "feedback": "Square the distance."
+        },
+        {
+          "answer": 0.00018,
+          "feedback": "Turn centimeters into meters."
+        }
+      ],
+      "explanation": "9 × 6 × 3 = 162, with 10⁻³, is 0.162. Divided by 0.3 × 0.3 = 0.09, that is 1.8 newtons.",
+      "difficulty": 2.4,
+      "unit": "N",
+      "tolerance": 0.03
+    },
+    {
+      "id": "t-predict",
+      "type": "choice",
+      "skills": ["science.forces.far-forces"],
+      "prompt": "Two balls with +1 µC and −1 µC are 10 cm apart. They attract each other with 0.9 N. Then the minus ball gets +3 µC instead, and the distance grows to 30 cm. What will you measure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They repel each other with 0.9 N.",
+          "feedback": "Three times the charge, but nine times less force because of the distance."
+        },
+        {
+          "id": "b",
+          "text": "They repel each other with 0.3 N."
+        },
+        {
+          "id": "c",
+          "text": "They attract each other with 0.3 N.",
+          "feedback": "Both charges are plus now."
+        },
+        {
+          "id": "d",
+          "text": "They repel each other with 2.7 N, or three times as much.",
+          "feedback": "The distance has changed, too."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Three times the charge gives 2.7 N. Three times the distance gives one ninth: 0.3 N. Both are plus now, so they repel.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-two-laws",
+      "type": "choice",
+      "skills": ["science.forces.far-forces"],
+      "prompt": "Two dust grains with equal charge float in a spacecraft. They move apart, although their masses attract each other. Which explanation fits the two laws?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gravity does not act at all between things that are as small as dust grains.",
+          "feedback": "It acts between all masses."
+        },
+        {
+          "id": "b",
+          "text": "Masses repel each other when they are very light.",
+          "feedback": "Gravity only attracts."
+        },
+        {
+          "id": "c",
+          "text": "The constant k is so much larger than G that a tiny charge beats the pull."
+        },
+        {
+          "id": "d",
+          "text": "Gravity gets weaker with distance, and the electric force does not.",
+          "feedback": "Both follow 1 ÷ r²."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Both laws have the same shape. G is about 7 × 10⁻¹¹, and k is about 9 × 10⁹. So even a small charge pushes harder than such small masses pull.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-place-joules",
+      "type": "numeric",
+      "skills": ["science.energy.two-scales"],
+      "prompt": "20 g of ice at 0 °C melt, and the water is warmed to 25 °C. Melting takes 334 joules a gram. How many joules go into the **place** of the particles in your model?",
+      "answer": 6680,
+      "mistakes": [
+        {
+          "answer": 334,
+          "feedback": "That is one gram."
+        },
+        {
+          "answer": 8775,
+          "feedback": "Warming the water goes into motion."
+        }
+      ],
+      "explanation": "20 × 334 = 6,680 joules. Another 20 × 4.19 × 25 = 2,095 joules go into motion.",
+      "difficulty": 2.2,
+      "unit": "J",
+      "tolerance": 10
+    },
+    {
+      "id": "t-model-limit",
+      "type": "choice",
+      "skills": ["science.energy.two-scales"],
+      "prompt": "In a model of water that is warmed from 10 to 90 °C, the bar “place” stays at the same height. Real water swells a little. What does this tell you about the model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model is wrong, so nobody can use it to explain anything.",
+          "feedback": "A model may leave out small things, if you know which ones."
+        },
+        {
+          "id": "b",
+          "text": "It leaves out that the particles also move apart a little."
+        },
+        {
+          "id": "c",
+          "text": "Water breaks the law that energy is kept when it swells.",
+          "feedback": "The energy is all there. Only the split differs a little."
+        }
+      ],
+      "answer": "b",
+      "explanation": "To move particles apart takes energy of place. When water swells, a small part of the energy goes there. The model puts all of it into motion.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-gain",
+      "type": "numeric",
+      "skills": ["science.energy.warm-and-cold"],
+      "prompt": "In a test, 250 g of water warm up from 20 °C to 26 °C. How many joules does the water gain? Water needs 4.19 joules for 1 gram and 1 °C.",
+      "answer": 6285,
+      "mistakes": [
+        {
+          "answer": 27235,
+          "feedback": "Use the change in temperature."
+        },
+        {
+          "answer": 1047.5,
+          "feedback": "It warms by 6 degrees."
+        }
+      ],
+      "explanation": "250 × 4.19 × 6 = 6,285 joules.",
+      "difficulty": 2.1,
+      "unit": "J",
+      "tolerance": 10
+    },
+    {
+      "id": "t-missing",
+      "type": "numeric",
+      "skills": ["science.energy.warm-and-cold"],
+      "prompt": "200 g of water at 60 °C are mixed with 200 g at 20 °C. The highest temperature is 38 °C. How many joules are missing in the water?",
+      "answer": 3352,
+      "mistakes": [
+        {
+          "answer": 18436,
+          "feedback": "That is what the warm part lost."
+        },
+        {
+          "answer": 15084,
+          "feedback": "That is what the cold part gained."
+        }
+      ],
+      "explanation": "Loss: 200 × 4.19 × 22 = 18,436. Gain: 200 × 4.19 × 18 = 15,084. The difference is 3,352 joules. The cup and the air took them.",
+      "difficulty": 2.5,
+      "unit": "J",
+      "tolerance": 15
+    },
+    {
+      "id": "t-plan-weak",
+      "type": "multi",
+      "skills": ["science.energy.warm-and-cold"],
+      "prompt": "Question: does a thicker lid keep water warm for longer? A plan says: “Thick lid on a small cup, thin lid on a large cup. Both start with hot water. After 10 minutes, I feel which one is warmer.” What has to be changed? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both cups need the same size and the same amount of water."
+        },
+        {
+          "id": "b",
+          "text": "A thermometer has to replace the hand."
+        },
+        {
+          "id": "c",
+          "text": "The lids have to be equally thick.",
+          "feedback": "The thickness is the question. It has to differ."
+        },
+        {
+          "id": "d",
+          "text": "The start temperature has to be measured, and equal."
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "explanation": "Only the lid may differ. Amount, cup and start have to be the same, and somebody else must be able to read the numbers.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-decide",
+      "type": "choice",
+      "skills": ["science.energy.warm-and-cold"],
+      "prompt": "Three equal tries with a foam cup end at 39.1, 39.0 and 39.2 °C. The law gives 40.0 °C. What is the best conclusion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The law is wrong, because the reading is always below 40.",
+          "feedback": "First ask what the cup and the air take."
+        },
+        {
+          "id": "b",
+          "text": "The readings differ, so nothing can be said.",
+          "feedback": "They differ by only 0.2 degrees."
+        },
+        {
+          "id": "c",
+          "text": "The readings are steady, and the gap has a cause, such as energy for the cup."
+        },
+        {
+          "id": "d",
+          "text": "One more try will probably give 40.0.",
+          "feedback": "Three tries say the same. The gap is not chance."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Equal tries lie close together, so chance is small. A steady gap has a cause: the cup, the thermometer and the air took some energy.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-bars-task",
+      "type": "task",
+      "skills": ["science.energy.two-scales"],
+      "prompt": "Make a model of melting lead, with no hints.",
+      "explanation": "While lead warms up, its particles move more. While it melts, the thermometer stands still, and the energy pulls the particles out of their places.",
+      "difficulty": 2.4,
+      "points": 2,
+      "goal": "A 10 g piece of lead is at 227 °C. It is warmed until all of it has melted at 327 °C. To warm it up to 327 °C takes 130 joules. To melt it takes 230 joules. (These numbers are rounded.) Start counting at 227 °C. Set the four bars on the chart “Lead”.",
+      "materials": [
+        {
+          "id": "lead",
+          "name": "Lead",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 4,
+            "most": 300,
+            "step": 10
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "lead-stage",
+          "title": "Lead",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "l-one",
+              "instruction": "Solid lead at 327 °C, just before it melts: set bar 1 to the motion of the particles.",
+              "action": "set",
+              "target": "lead",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 130
+              },
+              "feedback": "All of the 130 joules went into motion."
+            },
+            {
+              "id": "l-two",
+              "instruction": "Solid lead at 327 °C: set bar 2 to the place of the particles.",
+              "action": "set",
+              "target": "lead",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 0
+              },
+              "feedback": "Nothing has melted yet."
+            },
+            {
+              "id": "l-three",
+              "instruction": "Liquid lead at 327 °C: set bar 3 to the motion of the particles.",
+              "action": "set",
+              "target": "lead",
+              "check": {
+                "type": "equals",
+                "property": "bar-3",
+                "value": 130
+              },
+              "feedback": "The temperature is the same as before."
+            },
+            {
+              "id": "l-four",
+              "instruction": "Liquid lead at 327 °C: set bar 4 to the place of the particles.",
+              "action": "set",
+              "target": "lead",
+              "check": {
+                "type": "equals",
+                "property": "bar-4",
+                "value": 230
+              },
+              "feedback": "Melting takes 230 joules, and they go into place."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-plan-task",
+      "type": "task",
+      "skills": ["science.energy.warm-and-cold"],
+      "prompt": "Plan a test, with no hints.",
+      "explanation": "One change, everything else the same, and a number that shows the leak.",
+      "difficulty": 2.4,
+      "points": 2,
+      "goal": "The question: **Does a foam cup leak less than a paper cup?** Put one card on each of the three charts. Three cards are left over.",
+      "materials": [
+        {
+          "id": "pl-change",
+          "name": "Chart “I change”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "pl-same",
+          "name": "Chart “I keep the same”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "pl-measure",
+          "name": "Chart “I measure”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "pl-cup",
+          "name": "Card: The material of the cup",
+          "equipment": "card"
+        },
+        {
+          "id": "pl-water",
+          "name": "Card: The amount of water, its start temperature and the lid",
+          "equipment": "card"
+        },
+        {
+          "id": "pl-drop",
+          "name": "Card: By how much the temperature falls in 10 minutes",
+          "equipment": "card"
+        },
+        {
+          "id": "pl-two",
+          "name": "Card: The cup and the lid",
+          "equipment": "card"
+        },
+        {
+          "id": "pl-look",
+          "name": "Card: Which cup looks better",
+          "equipment": "card"
+        },
+        {
+          "id": "pl-end",
+          "name": "Card: Only the time when the water is cold",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "pl-stage",
+          "title": "My plan",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "pl-put-change",
+              "instruction": "What do you change? Put a card on the chart “I change”.",
+              "action": "place",
+              "target": "pl-cup",
+              "to": "pl-change",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Change only what the question asks about: the material of the cup."
+            },
+            {
+              "id": "pl-put-same",
+              "instruction": "What do you keep the same? Put a card on the chart “I keep the same”.",
+              "action": "place",
+              "target": "pl-water",
+              "to": "pl-same",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Water, start temperature and lid change the leak, too. They have to stay the same."
+            },
+            {
+              "id": "pl-put-measure",
+              "instruction": "What do you measure? Put a card on the chart “I measure”.",
+              "action": "place",
+              "target": "pl-drop",
+              "to": "pl-measure",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "You need a number that shows the leak: how far the temperature falls in a fixed time."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ],
+  "parts": [
+    {
+      "id": "forces",
+      "title": "Forces in newtons",
+      "domains": ["science.forces.far-forces"],
+      "floor": 0.3
+    },
+    {
+      "id": "model",
+      "title": "A model of hidden energy",
+      "domains": ["science.energy.two-scales"],
+      "floor": 0.3
+    },
+    {
+      "id": "plan",
+      "title": "A test of your own",
+      "domains": ["science.energy.warm-and-cold"],
+      "floor": 0.3
+    }
+  ]
+}

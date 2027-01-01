@@ -1,8 +1,8 @@
 # Review of From DNA to evolution
 
 - Verdict: passed
-- Fingerprint: 657bd17de740ce27
-- Reviewed: 2026-12-30
+- Fingerprint: 5ed6f0f88407ea75
+- Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -35,3 +35,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: corrections after the state evaluation. Every change was read again and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/298#issuecomment-8183681108).
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `read-change-protect`, beads and cards go to two chains, a penguin, a double helix, a nest and a road. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. A new example and a required question on the shares of the bases. All numbers and wrong answers were worked out again. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: the lessons “From a gene to an organ” and “Ask it yourself”, and a second test. Everything was played with the keyboard, in 3D and in flat view on a desktop. Can wait: without insulin, the cells of many organs starve, and not those of all. Every change was read, and all numbers, answers and replies to wrong answers were checked. No person has tried the helper tasks yet.
