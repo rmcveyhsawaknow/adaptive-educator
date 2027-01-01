@@ -6,26 +6,26 @@ Department of education: [Minnesota Department of Education](https://education.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 209 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                                 | With all courses                      |
-| -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 32 + 32 of 79, and 1 with a helper    | 32 + 32 of 79, and 1 with a helper    |
-| Math           | 3-5    | 37 + 48 of 109                        | 37 + 48 of 109                        |
-| Math           | 6-8    | 59 + 35 of 107                        | 59 + 35 of 107                        |
-| Math           | 9-12   | 41 + 27 of 78                         | 41 + 27 of 78                         |
-| English        | K-2    | 24 + 46 of 224, and 19 with a helper  | 24 + 46 of 224, and 19 with a helper  |
-| English        | 3-5    | 29 + 108 of 208, and 20 with a helper | 29 + 108 of 208, and 20 with a helper |
-| English        | 6-8    | 35 + 82 of 189, and 12 with a helper  | 35 + 82 of 189, and 12 with a helper  |
-| English        | 9-12   | 25 + 111 of 191, and 8 with a helper  | 25 + 111 of 191, and 8 with a helper  |
-| Science        | K-2    | 14 + 16 of 45, and 7 with a helper    | 14 + 16 of 45, and 7 with a helper    |
-| Science        | 3-5    | 29 + 8 of 40                          | 29 + 8 of 40                          |
-| Science        | 6-8    | 46 + 9 of 57                          | 46 + 9 of 57                          |
-| Science        | 9-12   | 27 + 33 of 71                         | 27 + 33 of 71                         |
-| Social studies | K-2    | 6 + 33 of 59                          | 6 + 33 of 59                          |
-| Social studies | 3-5    | 3 + 42 of 68                          | 3 + 42 of 68                          |
-| Social studies | 6-8    | 4 + 54 of 104                         | 4 + 54 of 104                         |
-| Social studies | 9-12   | 0 + 62 of 167                         | 0 + 62 of 167                         |
+| Subject        | Grades | Today                                | With all courses                     |
+| -------------- | ------ | ------------------------------------ | ------------------------------------ |
+| Math           | K-2    | 32 + 32 of 79, and 1 with a helper   | 32 + 32 of 79, and 1 with a helper   |
+| Math           | 3-5    | 30 + 52 of 109                       | 30 + 52 of 109                       |
+| Math           | 6-8    | 59 + 35 of 107                       | 59 + 35 of 107                       |
+| Math           | 9-12   | 41 + 27 of 78                        | 41 + 27 of 78                        |
+| English        | K-2    | 24 + 46 of 224, and 19 with a helper | 24 + 46 of 224, and 19 with a helper |
+| English        | 3-5    | 28 + 95 of 208, and 12 with a helper | 28 + 95 of 208, and 12 with a helper |
+| English        | 6-8    | 35 + 81 of 189, and 12 with a helper | 35 + 81 of 189, and 12 with a helper |
+| English        | 9-12   | 25 + 96 of 191, and 23 with a helper | 25 + 96 of 191, and 23 with a helper |
+| Science        | K-2    | 13 + 16 of 45, and 7 with a helper   | 13 + 16 of 45, and 7 with a helper   |
+| Science        | 3-5    | 21 + 12 of 40                        | 21 + 12 of 40                        |
+| Science        | 6-8    | 46 + 9 of 57                         | 46 + 9 of 57                         |
+| Science        | 9-12   | 27 + 33 of 71                        | 27 + 33 of 71                        |
+| Social studies | K-2    | 6 + 33 of 59                         | 6 + 33 of 59                         |
+| Social studies | 3-5    | 1 + 38 of 68                         | 1 + 38 of 68                         |
+| Social studies | 6-8    | 4 + 54 of 104                        | 4 + 54 of 104                        |
+| Social studies | 9-12   | 0 + 62 of 167                        | 0 + 62 of 167                        |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Minnesota itself.
 

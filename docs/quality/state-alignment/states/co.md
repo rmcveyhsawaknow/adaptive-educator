@@ -6,27 +6,27 @@ Department of education: [Colorado Department of Education](https://ed.cde.state
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 209 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 58 + 10 of 77, and 9 with a helper    | 58 + 10 of 77, and 9 with a helper    |
-| Math           | 3-5                | 113 + 1 of 114                        | 113 + 1 of 114                        |
+| Math           | 3-5                | 88 + 9 of 114                         | 88 + 9 of 114                         |
 | Math           | 6-8                | 123 + 3 of 126                        | 123 + 3 of 126                        |
-| Math           | 9-12               | 150 + 11 of 193, and 3 with a helper  | 150 + 11 of 193, and 3 with a helper  |
-| English        | K-2                | 111 + 43 of 347, and 74 with a helper | 111 + 43 of 347, and 74 with a helper |
-| English        | 3-5                | 173 + 35 of 352, and 95 with a helper | 173 + 35 of 352, and 95 with a helper |
+| Math           | 9-12               | 153 + 11 of 193, and 3 with a helper  | 153 + 11 of 193, and 3 with a helper  |
+| English        | K-2                | 109 + 43 of 347, and 74 with a helper | 109 + 43 of 347, and 74 with a helper |
+| English        | 3-5                | 146 + 45 of 352, and 65 with a helper | 146 + 45 of 352, and 65 with a helper |
 | English        | 6-8                | 134 + 23 of 290, and 48 with a helper | 134 + 23 of 290, and 48 with a helper |
-| English        | 9-12               | 47 + 46 of 198, and 43 with a helper  | 47 + 46 of 198, and 43 with a helper  |
+| English        | 9-12               | 50 + 28 of 198, and 58 with a helper  | 50 + 28 of 198, and 58 with a helper  |
 | Science        | K-2                | 29 + 32 of 73, and 11 with a helper   | 29 + 32 of 73, and 11 with a helper   |
-| Science        | 3-5                | 60 + 22 of 86, and 2 with a helper    | 60 + 22 of 86, and 2 with a helper    |
+| Science        | 3-5                | 46 + 26 of 86, and 2 with a helper    | 46 + 26 of 86, and 2 with a helper    |
 | Science        | 6-8                | 87 + 17 of 105                        | 87 + 17 of 105                        |
 | Science        | 9-12               | 46 + 66 of 116                        | 46 + 66 of 116                        |
 | Science        | More than one band | 0 + 1 of 3                            | 0 + 1 of 3                            |
 | Social studies | K-2                | 9 + 13 of 24                          | 9 + 13 of 24                          |
-| Social studies | 3-5                | 4 + 14 of 24, and 1 with a helper     | 4 + 14 of 24, and 1 with a helper     |
+| Social studies | 3-5                | 3 + 13 of 24                          | 3 + 13 of 24                          |
 | Social studies | 6-8                | 0 + 18 of 24                          | 0 + 18 of 24                          |
-| Social studies | 9-12               | 1 + 11 of 18                          | 1 + 11 of 18                          |
+| Social studies | 9-12               | 1 + 10 of 18, and 1 with a helper     | 1 + 10 of 18, and 1 with a helper     |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Colorado. What they found stands in the result of each course.
 

@@ -6,26 +6,26 @@ Department of education: [West Virginia Department of Education](https://wvde.us
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 209 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
 | Math           | K-2    | 50 + 14 of 75, and 9 with a helper     | 50 + 14 of 75, and 9 with a helper     |
-| Math           | 3-5    | 79 + 2 of 81                           | 79 + 2 of 81                           |
+| Math           | 3-5    | 59 + 11 of 81                          | 59 + 11 of 81                          |
 | Math           | 6-8    | 81 + 5 of 86                           | 81 + 5 of 86                           |
-| Math           | 9-12   | 248 + 112 of 482, and 3 with a helper  | 248 + 112 of 482, and 3 with a helper  |
-| English        | K-2    | 100 + 5 of 236, and 38 with a helper   | 100 + 5 of 236, and 38 with a helper   |
-| English        | 3-5    | 143 + 3 of 262, and 79 with a helper   | 143 + 3 of 262, and 79 with a helper   |
+| Math           | 9-12   | 250 + 111 of 482, and 3 with a helper  | 250 + 111 of 482, and 3 with a helper  |
+| English        | K-2    | 99 + 4 of 236, and 38 with a helper    | 99 + 4 of 236, and 38 with a helper    |
+| English        | 3-5    | 120 + 11 of 262, and 53 with a helper  | 120 + 11 of 262, and 53 with a helper  |
 | English        | 6-8    | 111 + 13 of 246, and 41 with a helper  | 111 + 13 of 246, and 41 with a helper  |
-| English        | 9-12   | 112 + 135 of 537, and 99 with a helper | 112 + 135 of 537, and 99 with a helper |
+| English        | 9-12   | 116 + 95 of 537, and 135 with a helper | 116 + 95 of 537, and 135 with a helper |
 | Science        | K-2    | 24 + 4 of 37, and 8 with a helper      | 24 + 4 of 37, and 8 with a helper      |
-| Science        | 3-5    | 36 + 1 of 38, and 1 with a helper      | 36 + 1 of 38, and 1 with a helper      |
+| Science        | 3-5    | 31 + 3 of 38, and 1 with a helper      | 31 + 3 of 38, and 1 with a helper      |
 | Science        | 6-8    | 56 + 2 of 59                           | 56 + 2 of 59                           |
 | Science        | 9-12   | 31 + 106 of 231                        | 31 + 106 of 231                        |
 | Social studies | K-2    | 4 + 26 of 66, and 1 with a helper      | 4 + 26 of 66, and 1 with a helper      |
-| Social studies | 3-5    | 3 + 31 of 71                           | 3 + 31 of 71                           |
+| Social studies | 3-5    | 2 + 24 of 71                           | 2 + 24 of 71                           |
 | Social studies | 6-8    | 2 + 26 of 70                           | 2 + 26 of 70                           |
-| Social studies | 9-12   | 1 + 99 of 275                          | 1 + 99 of 275                          |
+| Social studies | 9-12   | 2 + 98 of 275                          | 2 + 98 of 275                          |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of West Virginia itself.
 
