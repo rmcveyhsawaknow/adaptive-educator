@@ -1,7 +1,7 @@
 # Review of Write for a reader, then revise
 
 - Verdict: passed
-- Fingerprint: 64bedaa79cc9f9c5
+- Fingerprint: 87bc576bfc89af4a
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -40,3 +40,4 @@ In the lab, a clock that was changed at the end still passed, and one question w
 - 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. Corrected after the evaluation: the made-up style guide says what to do with dates, so its question has one answer. The notes on colons, on phrases without a noun and on ie are exact. New is a text with three helps while writing, and three ticks of the helper lead back to it. The changed lessons were played with the keyboard in flat view on a desktop. The changed test was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every changed answer and reply to a wrong answer was checked. No person has tried the helper tasks yet.
 - 2027-01-01, [#1555](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1555), rechecked by the Quality team, not the author. Two lessons and the test `style-and-habit-check` are new: one style guide for each field, with two small guides that are made up and say so, and two weeks of writing, which a helper checks. Every change was read, each new answer was worked out again, and every changed lesson and test was played.
 - 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. The goal of the lab "A guide that works" names the order of its parts. The third evaluation found these mistakes. Every change was read and worked out again, and the changed parts were played.
+- 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. A first round found one point, mended: the test needed "it’s" for "it has", and the course taught only "it is". Every change was read, each new fact, number and answer was checked, and the changed lessons, labs and tests were played.

@@ -5,7 +5,7 @@
   "summary": "Judge with data the claim that many links keep a community about the same, and find out when this ends.",
   "skills": ["science.ecology.species-interactions"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 19,
   "steps": [
     {
       "id": "recall",
@@ -152,7 +152,7 @@
           "options": [
             {
               "id": "a",
-              "text": "It starves, since mice are its most important food.",
+              "text": "It starves, since mice are the food that it needs more than any other.",
               "feedback": "It has four other kinds."
             },
             {
@@ -216,19 +216,19 @@
         "id": "net-argument",
         "type": "order",
         "skills": ["science.ecology.species-interactions"],
-        "prompt": "The west lake stays green, even in the cool years after the drought. Put the argument together.",
+        "prompt": "The west lake stays green, even in the cool years after the drought. Put the argument together: claim, evidence, reasoning, what follows, and last a test.",
         "entries": [
           {
             "id": "a",
-            "text": "Claim: the lake has turned into a new community."
+            "text": "The lake has turned into a new community."
           },
           {
             "id": "b",
-            "text": "Evidence: three cool years later, the algae still stand near 70, and the water plants are gone."
+            "text": "Three cool years later, the algae still stand near 70, and the water plants are gone."
           },
           {
             "id": "c",
-            "text": "Reasoning: green water keeps out the light that the plants need, and without them young grazers find no shelter."
+            "text": "Green water keeps out the light that the plants need, and without them young grazers find no shelter."
           },
           {
             "id": "d",
@@ -236,17 +236,53 @@
           },
           {
             "id": "e",
-            "text": "A test: plant the bottom again in one fenced corner, and see whether it gets clear."
+            "text": "Plant the bottom again in one fenced corner, and see whether it gets clear."
           }
         ],
         "hints": [
           {
-            "text": "Claim, evidence, reasoning, what follows, and a test.",
+            "text": "Which sentence says what is so? Which one is a count? Which one says why?",
             "cost": 0.25
           }
         ],
         "explanation": "The argument shows more than a bad year: something now holds the new state in place.",
         "difficulty": 2.7
+      }
+    },
+    {
+      "id": "try-judge",
+      "type": "check",
+      "title": "How far does it hold?",
+      "item": {
+        "id": "pc-judge",
+        "type": "choice",
+        "skills": ["science.ecology.species-interactions"],
+        "prompt": "*Claim:* “Our wood has 25 kinds of trees, so nothing can harm it.” *Evidence:* a beetle killed all the ash trees, and ten years later, as many birds nested there as before. *Reasoning:* other trees took the place of the ashes. (Made up.) What is the best judgment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All of it holds, since the number of birds stayed the same after the beetle.",
+            "feedback": "What did the beetle test, and what does “nothing” mean?"
+          },
+          {
+            "id": "b",
+            "text": "Nothing of it holds, since the ashes are gone for good, and so the wood has changed after all.",
+            "feedback": "What does the evidence say on the birds?"
+          },
+          {
+            "id": "c",
+            "text": "The reasoning fits this one beetle, but “nothing can harm it” goes far beyond it."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Judge two things: does the reason link evidence and claim? And how large is the claim?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One kind failed while the conditions stayed the same. Nobody has tested a fire, a long drought or a new climate. A claim that holds: “The wood stands the loss of one kind of tree.”",
+        "difficulty": 2.9
       }
     },
     {

@@ -7,7 +7,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.ecology.population-growth", "science.ecology.species-interactions"],
   "difficulty": 2.7,
-  "goal": "All numbers are made up. Do the parts in order. Press Check each time you have set something.\n\n1. **The limit.** The dots on the graph “Deer” are yearly counts, in hundreds. From year 4 on, the number has leveled off: 4.5, 3.5, 4, 4.5 and 3.5. Keep the slope of the line at 0, and set its height to the mean of these five counts. Then look closely at the graph.\n2. **What sets it?** In hundreds of deer, the valley has summer food for 7, winter food for 4, and places to hide for 9. Bring the card with the limiting factor to the chart “Limiting factor”. A plan would give the valley 50% more winter food. Show the new limit, in hundreds, on the number line “New limit”.\n3. **Three woods.** In each wood, three squares were searched for birds. Small wood: 5, 7 and 6 kinds. Middle wood: 11, 8 and 11. Large wood: 15, 13 and 17. Set the first three bars to the mean of each wood. Then bring the card that explains these three bars to the chart “First explanation”.\n4. **A new wood.** A fourth wood is as large as the large one, but fields lie all around it. Its squares have 7, 9 and 8 kinds. Set the fourth bar to their mean. Then bring the card that fits **all four** bars to the chart “New explanation”.",
+  "goal": "All numbers are made up. Do the parts in order. Press Check each time you have set something.\n\n1. **The limit.** The dots on the graph “Deer” are yearly counts, in hundreds. From year 4 on, the number has leveled off: 4.5, 3.5, 4, 4.5 and 3.5. Keep the slope of the line at 0, and set its height to the mean of these five counts. Then look closely at the graph.\n2. **What sets it?** In hundreds of deer, the valley has summer food for 7, winter food for 4, and places to hide for 9. Bring the card with the limiting factor to the chart “Limiting factor”. A plan would give the valley 50% more winter food. Show the new limit, in hundreds, on the number line “New limit”, and look closely at it.\n3. **Three woods.** All three have strips of trees that link them to other woods. In each wood, three squares were searched for birds. Small wood: 5, 7 and 6 kinds. Middle wood: 11, 8 and 11. Large wood: 15, 13 and 17. Set the first three bars to the mean of each wood. Then bring the card that explains these three bars to the chart “First explanation”.\n4. **A new wood.** A fourth wood is as large as the large one, but fields lie all around it, and nothing links it to other woods. Its squares have 7, 9 and 8 kinds. Set the fourth bar to their mean. Then bring the card that fits **all four** bars to the chart “New explanation”.",
   "materials": [
     {
       "id": "deer",
@@ -201,6 +201,30 @@
           },
           "hint": "4 and a half of 4. Is it still the smallest?",
           "feedback": "4 × 1.5 = 6, and this is still below 7 and 9."
+        },
+        {
+          "id": "look-new",
+          "instruction": "Look closely at the number line “New limit”. Does it show the new limit?",
+          "action": "inspect",
+          "target": "new-limit",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look closely at the number line once it shows the new limit.",
+          "given": [
+            {
+              "target": "new-limit",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "Half of 4 comes on top of 4. Set the number line, and look again."
+            }
+          ],
+          "until": ["new-limit"],
+          "stays": true
         }
       ]
     },

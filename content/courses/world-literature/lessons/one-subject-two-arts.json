@@ -5,7 +5,7 @@
   "summary": "Compare a statue and a poem on the same subject, and say what each one shows and leaves out.",
   "skills": ["ela.literature.across-the-arts"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -52,10 +52,14 @@
     },
     {
       "id": "statue",
-      "type": "text",
+      "type": "image",
       "title": "What the statue shows",
-      "body": "Walk around her in your mind. A woman in a long robe. High up, a **torch**. In her other arm, a **tablet** with a date in Roman numerals: July 4, 1776. At her feet, **a broken shackle and chain**. From below, you can’t see them. The Frenchman who had the idea, Edouard de Laboulaye, fought against slavery. With the gift, he wanted to honor the end of slavery and the victory of the Union, and to call the French to fight for their own freedom.",
-      "sources": ["nps-statue", "nps-abolition"]
+      "image": {
+        "src": "media/statue-below.webp",
+        "alt": "The Statue of Liberty from below: torch high in the right hand, crown with rays, long robe, tablet in the left arm. Behind her are clouds."
+      },
+      "body": "Look at her for a full minute. A woman in a long robe. High up, a **torch**. In her other arm, a **tablet** with a date in Roman numerals: July 4, 1776. At her feet lie **a broken shackle and chain**. From below, and in this photo, you can’t see them. The Frenchman who had the idea, Edouard de Laboulaye, fought against slavery. With the gift, he wanted to honor the end of slavery and the victory of the Union, and to call the French to fight for their own freedom. (Photo: National Park Service.)",
+      "sources": ["nps-statue", "nps-abolition", "nps-gallery"]
     },
     {
       "id": "poem",
@@ -133,7 +137,56 @@
         ],
         "explanation": "The chain speaks of the end of slavery, and the date of independence. Lazarus chose another subject: those who arrive.",
         "difficulty": 2.5,
-        "sources": ["nps-statue", "nps-colossus"]
+        "sources": ["nps-statue", "nps-colossus"],
+        "image": {
+          "src": "media/statue-below.webp",
+          "alt": "The Statue of Liberty from below: torch high in the right hand, crown with rays, long robe, tablet in the left arm. Behind her are clouds."
+        }
+      }
+    },
+    {
+      "id": "try-photo",
+      "type": "check",
+      "title": "The photo chooses, too",
+      "item": {
+        "id": "wl-photo",
+        "type": "multi",
+        "skills": ["ela.literature.across-the-arts"],
+        "prompt": "The photographer, too, has chosen what to show. Look at the photo. Which **two** sentences on it are true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It stresses height: we look up, and the torch stands against the sky."
+          },
+          {
+            "id": "b",
+            "text": "It stresses the harbor, with its ships and the people who arrive.",
+            "feedback": "Where do you see water?"
+          },
+          {
+            "id": "c",
+            "text": "It shows the broken chain, which tells of the end of slavery.",
+            "feedback": "Where does the chain lie? Follow the robe down."
+          },
+          {
+            "id": "d",
+            "text": "The place is absent: no island, no city, no visitor."
+          }
+        ],
+        "answers": ["a", "d"],
+        "hints": [
+          {
+            "text": "Where did the photographer stand? What is at the edges?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From below, she looks large and alone. Another photo, from a ship or from behind, would tell another story of the same statue.",
+        "difficulty": 2.6,
+        "image": {
+          "src": "media/statue-below.webp",
+          "alt": "The Statue of Liberty from below: torch high in the right hand, crown with rays, long robe, tablet in the left arm. Behind her are clouds."
+        },
+        "sources": ["nps-statue", "nps-gallery"]
       }
     },
     {

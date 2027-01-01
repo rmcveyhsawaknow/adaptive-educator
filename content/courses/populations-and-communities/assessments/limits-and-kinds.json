@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "limits-and-kinds",
-  "minutes": 33,
+  "minutes": 37,
   "title": "Limits and kinds",
-  "summary": "Fourteen tasks: find a limit and what sets it, count variety, rebuild an explanation, and judge what many links do.",
+  "summary": "Sixteen tasks: find a limit and what sets it, count variety, rebuild an explanation, and judge what many links do and how far a claim holds.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -266,6 +266,66 @@
       ],
       "explanation": "You can only see a surprise when you know what you expected. And each new version needs its own test.",
       "difficulty": 2.5
+    },
+    {
+      "id": "lk-weak-link",
+      "type": "choice",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "*Claim:* “Many kinds of grazers keep a pond clear.” *Evidence:* five ponds with six kinds stayed clear in a hot summer, and five ponds with one kind turned green. *Reasoning:* “The five clear ponds lie in the shade of a wood, so they stay cool.” (Made up.) What is wrong with this argument?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The evidence is false, as ponds with six kinds can’t be clear.",
+          "feedback": "Nothing speaks against the counts."
+        },
+        {
+          "id": "b",
+          "text": "The reasoning names another cause: shade. So the ponds do not show that the grazers did it."
+        },
+        {
+          "id": "c",
+          "text": "The claim is too small, since it speaks only of ponds.",
+          "feedback": "Does a small claim make an argument weak?"
+        },
+        {
+          "id": "d",
+          "text": "Nothing. Clear ponds, many kinds, and a reason: claim, evidence and reasoning are all there.",
+          "feedback": "Does the reason speak of the grazers?"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Evidence and claim look good together. But the reason belongs to another claim: “Shade keeps a pond clear.” One would have to compare ponds that are all in the shade, or all in the sun.",
+      "difficulty": 3.0
+    },
+    {
+      "id": "lk-too-far",
+      "type": "choice",
+      "skills": ["science.ecology.species-interactions"],
+      "prompt": "For 30 years, rain and heat near a wood stayed about the same, and so did its birds: 78 to 84 pairs, although two kinds of insects died out. (Made up.) Which claim does this evidence carry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A wood with many kinds keeps its birds, whatever happens to the climate.",
+          "feedback": "What did the climate do in these 30 years?"
+        },
+        {
+          "id": "b",
+          "text": "The number of birds in this wood never changes.",
+          "feedback": "Look at 78 and 84."
+        },
+        {
+          "id": "c",
+          "text": "While the climate stays about the same, this wood can lose some kinds of insects, and keep about as many birds."
+        },
+        {
+          "id": "d",
+          "text": "When two kinds of insects die out, there are always more birds.",
+          "feedback": "Did the number rise?"
+        }
+      ],
+      "answer": "c",
+      "explanation": "It names the conditions, the size of the shock, and what “the same” means. Every larger claim needs other evidence.",
+      "difficulty": 3.0
     },
     {
       "id": "lk-draw",
@@ -590,19 +650,19 @@
       "id": "lk-new-state",
       "type": "order",
       "skills": ["science.ecology.species-interactions"],
-      "prompt": "A sea bay loses its seagrass after ten years of dirty water. Now the water is clean again, but the grass does not return. Put the argument together.",
+      "prompt": "A sea bay loses its seagrass after ten years of dirty water. Now the water is clean again, but the grass does not return. Put the argument together: claim, evidence, reasoning, and last what follows.",
       "entries": [
         {
           "id": "a",
-          "text": "Claim: the bay has become a new community."
+          "text": "The bay has become a new community."
         },
         {
           "id": "b",
-          "text": "Evidence: five years after the cleaning, there is still bare sand."
+          "text": "Five years after the cleaning, there is still bare sand."
         },
         {
           "id": "c",
-          "text": "Reasoning: without roots, each storm stirs up the sand, and seedlings can’t hold on."
+          "text": "Without roots, each storm stirs up the sand, and seedlings can’t hold on."
         },
         {
           "id": "d",

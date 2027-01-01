@@ -1,7 +1,7 @@
 # Review of Words that shaped a nation
 
 - Verdict: passed
-- Fingerprint: ea524a514506253b
+- Fingerprint: 8eb38f9539e77536
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@ One sentence on the Fourteenth Amendment in `a-chain-of-sentences` was corrected
 - 2026-12-31, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. New: checks on words that work together, on words of the law, and on whether support is true and enough, with two more questions in the test. Its summary names the right number of questions. The changed lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.
 - 2026-12-31, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. Corrected: a reply on the words “indictment” and “alleged”. The changed lesson was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.
 - 2027-01-01, [#1555](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1555), rechecked by the Quality team, not the author. Three lessons are new: how the Declaration of Independence unfolds, one order of 1942 in several media, and a long text read alone, which a helper checks. The test `steps-and-media-check` is new too. The words about Manzanar were compared with the pages of the Park Service. The National Archives could not be opened from here, so the quotes from the Declaration and from Order 9066 were checked from memory only. Every change was read, each new answer was worked out again, and every changed lesson and test was played.
+- 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. Three photos by Dorothea Lange are new, from the gallery of the National Park Service and in the public domain. Two checks and three test tasks ask the learner to read them beside a text. One step now says what the Declaration calls Native people, and that it is an insult and untrue. An order question with a wrong key was mended. The codes of standard 10 were taken off. Every change was read, each new fact, number and answer was checked, and the changed lessons, labs and tests were played.

@@ -1,7 +1,7 @@
 # Review of The right word
 
 - Verdict: passed
-- Fingerprint: 5bffcc969333f1c5
+- Fingerprint: f12c7ec0bb9efdde
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -34,3 +34,4 @@
 - No helper has tried the helper lessons yet.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+- 2027-01-01, [#1806](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1806), rechecked by the Quality team, not the author. A first round found four points, all mended: an answer on the word _reveal_ that the entry does not give, a capital in "Grandma" that no step taught, a gap with two readings, and a quote that was not word for word. Every change was read, each new fact, number and answer was checked, and the changed lessons, labs and tests were played.

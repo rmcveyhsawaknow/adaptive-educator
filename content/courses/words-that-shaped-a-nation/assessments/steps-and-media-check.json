@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "steps-and-media-check",
-  "minutes": 22,
+  "minutes": 28,
   "title": "Steps, media and your own reading",
-  "summary": "Eleven tasks on how texts unfold, on one event in several media, and on texts that you read without help.",
+  "summary": "Fourteen tasks on how texts unfold, on one event in several media with a photo to read, and on texts that you read without help.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -286,6 +286,125 @@
       "explanation": "Four needs, four kinds of sources.",
       "difficulty": 1.8,
       "sources": ["nps-manzanar"]
+    },
+    {
+      "id": "m-photo",
+      "type": "multi",
+      "skills": ["ela.informational.one-event-many-media"],
+      "prompt": "Lange took this photo inside a barrack at Manzanar. The park writes: “Any combination of eight individuals was allotted a 20-by-25-foot room.” (*To allot*: to give as a share.) Which **two** things does the **photo** give you, and the sentence does not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how people tried to make walls: with cloths on a line"
+        },
+        {
+          "id": "b",
+          "text": "how many people had to share a room",
+          "feedback": "Which of the two counts?"
+        },
+        {
+          "id": "c",
+          "text": "how tired the men on the floor look"
+        },
+        {
+          "id": "d",
+          "text": "how large such a room was, in feet",
+          "feedback": "Which of the two measures?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What can only a camera tell? What can only a report tell?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The report gives the number and the size. The photo gives faces, and what people did with so little room.",
+      "difficulty": 2.8,
+      "image": {
+        "src": "media/inside-barrack.webp",
+        "alt": "Photo by Dorothea Lange: inside a barrack. Two tired men sit on the floor. A woman stands with a baby on her arm. Cloths hang as walls."
+      },
+      "points": 2,
+      "sources": ["nps-manzanar", "nps-lange"]
+    },
+    {
+      "id": "m-photo-join",
+      "type": "choice",
+      "skills": ["ela.informational.one-event-many-media"],
+      "prompt": "A question: “What did it mean to live eight to a room of 20 by 25 feet?” Look at the photo again. Which answer **joins** the photo and the sentence of the park?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eight people got a room of 500 square feet, which is a little more than 60 for each.",
+          "feedback": "Right, and where is the photo?"
+        },
+        {
+          "id": "b",
+          "text": "The woman holds a baby, and the men look down.",
+          "feedback": "Right, and where is the sentence?"
+        },
+        {
+          "id": "c",
+          "text": "With eight to a room, a cloth on a line had to be the wall, and the floor had to be the chair."
+        },
+        {
+          "id": "d",
+          "text": "The photo is from the 1940s, and the sentence was written much later by the park, so that they can’t be joined.",
+          "feedback": "Do they speak of the same rooms?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Each half of the answer should come from one of the two.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The number explains the picture, and the picture shows what the number did.",
+      "difficulty": 3.0,
+      "image": {
+        "src": "media/inside-barrack.webp",
+        "alt": "Photo by Dorothea Lange: inside a barrack. Two tired men sit on the floor. A woman stands with a baby on her arm. Cloths hang as walls."
+      },
+      "sources": ["nps-manzanar", "nps-lange"]
+    },
+    {
+      "id": "m-judge",
+      "type": "choice",
+      "skills": ["ela.informational.one-event-many-media"],
+      "prompt": "Lange worked for the office that ran the camps. Toyo Miyatake took his pictures as a prisoner, at first in secret. You write on life in Manzanar. What do you do with the two?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I use only Miyatake, since whoever is paid can’t show anything true.",
+          "feedback": "What did you see in her photo?"
+        },
+        {
+          "id": "b",
+          "text": "I use both, say who took each and for whom, and look for where they agree or not."
+        },
+        {
+          "id": "c",
+          "text": "I use only Lange, since the office knew the camp best, and a prisoner would only complain.",
+          "feedback": "Who lived there?"
+        },
+        {
+          "id": "d",
+          "text": "I use both, and leave out the names, so that no reader has doubts.",
+          "feedback": "Should a reader not know?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Each of them stood in another place. Should the reader know where?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Who made a source, and for whom, does not decide if it is true. But it tells you what to ask of it.",
+      "difficulty": 2.9,
+      "sources": ["nps-photos", "nps-lange"]
     },
     {
       "id": "m-join",

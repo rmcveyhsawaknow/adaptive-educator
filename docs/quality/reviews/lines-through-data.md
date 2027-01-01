@@ -1,7 +1,7 @@
 # Review of Lines through data, and chance
 
 - Verdict: passed
-- Fingerprint: 4adbbbde51d0b7d1
+- Fingerprint: 679fec6b04095383
 - Reviewed: 2027-01-01
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -42,3 +42,4 @@
 - 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. New: checks on the start of a line, on independent events and on counting orders, an example with a chance from orders, and four more questions in the test, one with a picture of residuals. The reply to a look before every point is right now says “Not every point is at its place yet”. The old one said that a point had moved away, which was often not true. The changed lessons, the lab and the test were played with the keyboard, in 3D and in flat view on a desktop. Can wait: the test takes 36 minutes. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2027-01-01, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. Corrected: the second test has parts now, each with a lowest share that a learner needs, so nobody passes with one part all wrong. The test task is about bean plants with likely numbers, and the replies of the lab are true before a point has been moved, too. The changed lessons, the lab and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and the numbers, answers and replies in it were worked out again.
 - 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. `course.json` names one more code, HSS.ID.B.6, which the lessons teach already. Nothing else was changed. Every change was read, each new number and answer was worked out again, and the changed lessons and tests were played.
+- 2027-01-01, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. The scatter plot is new: how a pair becomes a dot, a check, a part of the lab and a task in the test. Can wait: two points of the lab begin at the right place across. Every change was read, each new fact, number and answer was checked, and the changed lessons, labs and tests were played.
