@@ -1,0 +1,357 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "devices-and-models",
+  "minutes": 19,
+  "title": "Devices and models",
+  "summary": "Ten tasks: plan a test with a coil, work out energy step by step, and improve a device.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-coil-plan",
+      "type": "task",
+      "skills": ["science.electricity.generate-electricity"],
+      "prompt": "Plan a test, with no hints.",
+      "explanation": "One change, turns and speed stay the same, and a control without a magnet.",
+      "difficulty": 2.4,
+      "points": 2,
+      "goal": "The question: **Does a stronger magnet make more voltage in a coil?** Put one card on each of the three charts. Three cards are left over.",
+      "materials": [
+        {
+          "id": "t-change",
+          "name": "Chart “I change”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-same",
+          "name": "Chart “I keep the same”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-control",
+          "name": "Chart “My control”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-magnet",
+          "name": "Card: The magnet",
+          "equipment": "card"
+        },
+        {
+          "id": "t-coil",
+          "name": "Card: The coil and the speed",
+          "equipment": "card"
+        },
+        {
+          "id": "t-iron",
+          "name": "Card: A piece of plain iron moves through the coil",
+          "equipment": "card"
+        },
+        {
+          "id": "t-two",
+          "name": "Card: The magnet and the speed at once",
+          "equipment": "card"
+        },
+        {
+          "id": "t-new-meter",
+          "name": "Card: A second meter beside the first",
+          "equipment": "card"
+        },
+        {
+          "id": "t-any",
+          "name": "Card: The time of day",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-coil-stage",
+          "title": "My plan",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-put-change",
+              "instruction": "What do you change? Put a card on the chart “I change”.",
+              "action": "place",
+              "target": "t-magnet",
+              "to": "t-change",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Change only what the question asks about: the magnet."
+            },
+            {
+              "id": "t-put-same",
+              "instruction": "What do you keep the same? Put a card on the chart “I keep the same”.",
+              "action": "place",
+              "target": "t-coil",
+              "to": "t-same",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Turns and speed change the voltage, too."
+            },
+            {
+              "id": "t-put-control",
+              "instruction": "What is your control? Put a card on the chart “My control”.",
+              "action": "place",
+              "target": "t-iron",
+              "to": "t-control",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "A control is the same test without the thing that you test: without a magnet."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-predict-volts",
+      "type": "numeric",
+      "skills": ["science.electricity.generate-electricity"],
+      "prompt": "With 100 turns and a speed of 0.4 m/s, a coil gives 0.2 V. What do you predict for **100 turns and 1.2 m/s**, in volts?",
+      "answer": 0.6,
+      "mistakes": [
+        {
+          "answer": 0.2,
+          "feedback": "The speed is three times as high."
+        },
+        {
+          "answer": 0.8,
+          "feedback": "Three times as fast, and not 4 times."
+        }
+      ],
+      "explanation": "Three times the speed: the field changes three times as fast, so 3 × 0.2 = 0.6 V.",
+      "difficulty": 2.4,
+      "unit": "V",
+      "tolerance": 0.01
+    },
+    {
+      "id": "t-not-shown",
+      "type": "choice",
+      "skills": ["science.electricity.generate-electricity"],
+      "prompt": "A team tests one magnet and one coil at three speeds. The voltage grows with the speed. They write: “More turns give more voltage.” What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sentence is false, since the number of turns has no effect on the voltage.",
+          "feedback": "It has. But did they test it?"
+        },
+        {
+          "id": "b",
+          "text": "The sentence may be true, but these data do not show it."
+        },
+        {
+          "id": "c",
+          "text": "They needed at least ten speeds before they could write any sentence.",
+          "feedback": "Three are enough to see that the voltage grows."
+        }
+      ],
+      "answer": "b",
+      "explanation": "They changed only the speed. A claim about turns needs a test with different turns at the same speed.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-control",
+      "type": "choice",
+      "skills": ["science.electricity.generate-electricity"],
+      "prompt": "In a test, the meter shows 0.02 V even with the magnet at rest, 1 meter away from the coil. With the magnet moving, it shows 0.50 V. What does the control tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The magnet works over any distance, also when it is at rest.",
+          "feedback": "Only a change drives a current."
+        },
+        {
+          "id": "b",
+          "text": "The whole test is useless, because the meter should have shown 0.",
+          "feedback": "0.02 is small next to 0.50."
+        },
+        {
+          "id": "c",
+          "text": "0.02 V come from something else, so the moving magnet makes about 0.48 V."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Another field nearby, for example from a cable, or the meter itself, gives 0.02 V. The control lets you take it away.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-battery-table",
+      "type": "numeric",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "A battery holds 90 Wh. In four hours, 0, 10, 25 and 25 Wh come in, and 20 Wh go out in **each** hour. How many watt-hours does it hold after four hours?",
+      "answer": 70,
+      "mistakes": [
+        {
+          "answer": 130,
+          "feedback": "20 go out in each hour."
+        },
+        {
+          "answer": 150,
+          "feedback": "Take away what goes out."
+        },
+        {
+          "answer": 10,
+          "feedback": "You left out what comes in."
+        }
+      ],
+      "explanation": "90 → 70 → 60 → 65 → 70.",
+      "difficulty": 2.4,
+      "unit": "Wh"
+    },
+    {
+      "id": "t-unknown-flow",
+      "type": "numeric",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "A tank of hot water holds 8 kWh in the evening. Over night, the heater adds 3 kWh, and a shower takes 2.5 kWh. In the morning, the tank holds 7.3 kWh. How many kilowatt-hours have leaked out as heat?",
+      "answer": 1.2,
+      "mistakes": [
+        {
+          "answer": 0.7,
+          "feedback": "The heater added 3, and the shower took 2.5."
+        },
+        {
+          "answer": 3.7,
+          "feedback": "2.5 of this went into the shower."
+        }
+      ],
+      "explanation": "8 + 3 − 2.5 = 8.5 should be there. 8.5 − 7.3 = 1.2 have leaked out.",
+      "difficulty": 2.4,
+      "unit": "kWh",
+      "tolerance": 0.01
+    },
+    {
+      "id": "t-cell-formula",
+      "type": "choice",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "In a spreadsheet, column B is the energy in a battery, C what comes in, and D what goes out during this hour. Row 5 is hour 5, and row 6 is hour 6. What belongs in B6?",
+      "options": [
+        {
+          "id": "a",
+          "text": "C6 − D6",
+          "feedback": "That is only the change in this hour."
+        },
+        {
+          "id": "b",
+          "text": "B5 + C6 − D6"
+        },
+        {
+          "id": "c",
+          "text": "B5 + C6 + D6",
+          "feedback": "What goes out has to be taken away."
+        },
+        {
+          "id": "d",
+          "text": "B6 + C6 − D6",
+          "feedback": "The cell can’t use itself."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Energy afterwards = energy before + in − out. “Before” stands one row higher.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-improve-lift",
+      "type": "choice",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "A wind-up lift raises 4 clips. The goal is 8. Tests: oil on the axle, 6 clips. Wider blades without oil, 7 clips. A longer axle, 4 clips. What is the best next step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Build it with a longer axle, and test it once more, because this has not helped yet.",
+          "feedback": "It changed nothing. Why spend more time on it?"
+        },
+        {
+          "id": "b",
+          "text": "Use oil *and* wider blades, and test it again."
+        },
+        {
+          "id": "c",
+          "text": "Be content with 7 clips, since a goal can’t always be reached.",
+          "feedback": "Two changes helped. They may help together."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Two changes helped by themselves. Together, they may reach 8. Only a test can tell.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-where-lost",
+      "type": "choice",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "A small water wheel gets 50 J from the water and lifts a load by 6 J. The axle is warm, and most of the water splashes past the blades. Where does the largest loss happen, and what works on it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at the load, so take a lighter load",
+          "feedback": "The load gets the 6 J. That is the use, and not a loss."
+        },
+        {
+          "id": "b",
+          "text": "at the axle, so take a longer rope",
+          "feedback": "The rope does not make the axle rub less."
+        },
+        {
+          "id": "c",
+          "text": "at the blades, so catch more of the water, for example with cups in place of flat blades"
+        }
+      ],
+      "answer": "c",
+      "explanation": "The energy that splashes past never enters the wheel. Improve the step with the largest loss first.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-trade",
+      "type": "choice",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "Two designs for a hand-crank lamp. The goal is 30 minutes of light for 1 minute of cranking, at most 400 g and \\$25. A: 32 minutes, 390 g, \\$24. B: 45 minutes, 520 g, \\$22. Which one, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "B, because it gives the most light and costs less than the other one",
+          "feedback": "520 g is above the limit."
+        },
+        {
+          "id": "b",
+          "text": "A, because it reaches the goal and keeps to both limits"
+        },
+        {
+          "id": "c",
+          "text": "neither, because no design is best in everything",
+          "feedback": "A meets all that was asked."
+        }
+      ],
+      "answer": "b",
+      "explanation": "First check the limits, and then the goal. B breaks the limit for the mass, however good its light is.",
+      "difficulty": 2.4
+    }
+  ],
+  "parts": [
+    {
+      "id": "coil",
+      "title": "Test the changing field",
+      "domains": ["science.electricity.generate-electricity"],
+      "floor": 0.3
+    },
+    {
+      "id": "devices",
+      "title": "Energy and devices",
+      "domains": ["science.energy.energy-conversion"],
+      "floor": 0.3
+    }
+  ]
+}

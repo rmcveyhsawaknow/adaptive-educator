@@ -1,0 +1,255 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "now-or-later",
+  "title": "Now or later",
+  "summary": "Work together online, live and at different times, without losing anyone’s work.",
+  "skills": ["computing.design.many-hands"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-crowd",
+        "type": "choice",
+        "skills": ["computing.design.many-hands"],
+        "prompt": "Only 11 of 20 people agree on a photo. The rule is 75%. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take the answer of the 11.",
+            "feedback": "That is only 55%."
+          },
+          {
+            "id": "b",
+            "text": "Let more people look at it, or ask an expert."
+          },
+          {
+            "id": "c",
+            "text": "Delete the photo, because it has caused a quarrel.",
+            "feedback": "The tree is still there."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the club do with photo 80?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "55% is not enough. More eyes or an expert can settle it.",
+        "difficulty": 1,
+        "sources": ["nebraska"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Never at the same time",
+      "body": "Noor is in the drama club until five. Ruben helps in the shop on weekends. Tess lives with her mother in another state every second week. How can they write one guide?"
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Two ways",
+      "image": {
+        "src": "media/live-later.svg",
+        "alt": "Live, at the same time: decide, solve, plan. Later, each when it fits: write, check, collect."
+      },
+      "body": "You can work together **live**: in a call or in one shared document, all at once. That is good for deciding, planning and solving a problem. Or you work **later**, each when it fits: with comments, a forum or email. That gives time to think, and it works across time zones. Most teams mix both.",
+      "sources": ["wsu-documents"]
+    },
+    {
+      "id": "roles",
+      "type": "text",
+      "title": "Who does what?",
+      "body": "Share the work first. Who writes, who checks, who draws? Give each part a name and a day: “Leaves: Ruben, by Thursday.” Meet live at the start and at the end, and work alone in between.",
+      "sources": ["wsu-documents"]
+    },
+    {
+      "id": "document",
+      "type": "text",
+      "title": "In one document",
+      "body": "In a *shared document*, all see each change. So keep to rules. Do not delete the text of others: write a **comment** at the spot, and let the writer decide. Before large changes, say so. And if something is lost, look at the *version history*. It keeps older versions, with the names of the writers and the time, and you can bring one back.",
+      "sources": ["wsu-documents", "fit-versions"]
+    },
+    {
+      "id": "world",
+      "type": "text",
+      "title": "Around the world",
+      "body": "The Internet has changed how people work together. People on five continents write one encyclopedia or one program and never meet. That brings more ideas and more hands. But it also brings trouble: time zones, other languages, and jokes that no one gets. So write clearly, and ask back."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Ruben opens the guide on Sunday. His part on leaves is gone. Tess had deleted it, “because it was too long.” What now?",
+      "work": [
+        "He does not write an angry message.",
+        "He opens the version history and brings back the version of Friday.",
+        "He writes a comment: “I put my part back. Which sentences are too long?”"
+      ],
+      "answer": "Nothing is lost. For the future they agree: comments first, and no one deletes the text of others."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-way",
+        "type": "match",
+        "skills": ["computing.design.many-hands"],
+        "prompt": "Live, or later?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "live",
+            "right": "The team must choose one of three logos today."
+          },
+          {
+            "id": "p2",
+            "left": "later",
+            "right": "Four people in three time zones check the spelling."
+          },
+          {
+            "id": "p3",
+            "left": "comment in the document",
+            "right": "You think that one sentence of Noor’s is not clear."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Must they talk back and forth? Do all have time at once?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "To decide is faster live. Checking can be done by each when it fits. A comment leaves her text as it is.",
+        "difficulty": 1,
+        "sources": ["wsu-documents"]
+      },
+      "others": [
+        {
+          "id": "try-lost",
+          "type": "choice",
+          "skills": ["computing.design.many-hands"],
+          "prompt": "Half of the shared text is gone since yesterday. Where do you look first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the version history"
+            },
+            {
+              "id": "b",
+              "text": "in the trash of your own laptop",
+              "feedback": "The document is online."
+            },
+            {
+              "id": "c",
+              "text": "in the chat with your family",
+              "feedback": "They did not write it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What keeps older versions?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It keeps the older versions.",
+          "difficulty": 0.5,
+          "sources": ["fit-versions"]
+        },
+        {
+          "id": "try-plan",
+          "type": "choice",
+          "skills": ["computing.design.many-hands"],
+          "prompt": "Five people share a report. Each writes when they like, and no one knows who does what. On the last evening, two parts exist twice and one is missing. What would have helped most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a faster network",
+              "feedback": "The parts were not planned."
+            },
+            {
+              "id": "b",
+              "text": "to write all of it live, each day, with all five",
+              "feedback": "They are never free at the same time."
+            },
+            {
+              "id": "c",
+              "text": "a list at the start: part, name, day"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did no one know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With roles and days, each part is written once.",
+          "difficulty": 1.5,
+          "sources": ["wsu-documents"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Two time zones",
+      "item": {
+        "id": "time-zones",
+        "type": "choice",
+        "skills": ["computing.design.many-hands"],
+        "prompt": "A team in Ohio and in Kenya writes one guide. When it is noon in Ohio, it is evening in Kenya. What works best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "mostly comments and tasks, with one short call a week"
+          },
+          {
+            "id": "b",
+            "text": "calls each day at midnight in Ohio",
+            "feedback": "Half of the team would be asleep."
+          },
+          {
+            "id": "c",
+            "text": "two guides, one for each country, and no talk in between",
+            "feedback": "Then they do not work together."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can be done without a call?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Work at different times, and a little live time to decide things.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Only in writing?",
+      "problem": "What gets lost if a team only ever writes and never talks?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "How do you hear that someone is sad or unsure?",
+        "What takes three days by email and three minutes in a call?"
+      ],
+      "answer": "“You do not notice how the others feel, and small decisions take forever. So I would plan one short call a week.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you turn votes and a survey into the tree map."
+    }
+  ]
+}

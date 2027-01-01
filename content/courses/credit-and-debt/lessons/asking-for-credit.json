@@ -5,7 +5,7 @@
   "summary": "Follow an application from the first form to the answer, and start a record of your own.",
   "skills": ["social-studies.economics.credit-record"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 17,
   "steps": [
     {
       "id": "hook",
@@ -28,8 +28,8 @@
       "id": "steps",
       "type": "text",
       "title": "From the form to the answer",
-      "body": "1. *Compare* offers by APR and fees.\n2. *Collect papers*: photo ID, Social Security number, proof of address, proof of income such as pay stubs, and a list of your debts.\n3. *Fill in the form*, truthfully. A false statement on a loan application is a crime.\n4. The lender *checks*: it orders your credit report and compares income with debts.\n5. The *answer* comes within 30 days after a complete application. If it is no, you can learn the exact reasons.\n6. Before you *sign*, read the contract: APR, payments, fees, what happens when you are late.",
-      "sources": ["basics", "answer", "handbook"]
+      "body": "1. *Compare* offers by APR and fees.\n2. *Collect papers*: photo ID, Social Security number, proof of address, proof of income such as pay stubs, and a list of your debts.\nNo Social Security number? Some lenders accept a taxpayer number (ITIN) from the tax office. Ask first.\n3. *Fill in the form*, truthfully. A false statement on a loan application is a crime.\n4. The lender *checks*: it orders your credit report and compares income with debts.\n5. The *answer* comes within 30 days after a complete application. If it is no, you can learn the exact reasons.\n6. Before you *sign*, read the contract: APR, payments, fees, what happens when you are late.",
+      "sources": ["basics", "answer", "handbook", "tax-number"]
     },
     {
       "id": "try-order",
@@ -162,7 +162,7 @@
         "mistakes": [
           {
             "answer": 23,
-            "feedback": "You left out the car or the card."
+            "feedback": "These are the 700 of rent. Count the car and the card, too."
           },
           {
             "answer": 0.32,
@@ -182,6 +182,41 @@
         "explanation": "700 + 200 + 60 = 960, and 960 ÷ 3,000 = 0.32, which is 32%.",
         "difficulty": 2.0,
         "unit": "%"
+      }
+    },
+    {
+      "id": "try-line",
+      "type": "check",
+      "title": "What goes on the line?",
+      "item": {
+        "id": "form-income",
+        "type": "numeric",
+        "skills": ["social-studies.economics.credit-record"],
+        "prompt": "A form asks for “income a month, before taxes”. Theo earns \\$600 a week before taxes, 52 weeks a year. After taxes, \\$510 a week arrive. What does he write, in dollars?",
+        "answer": 2600,
+        "mistakes": [
+          {
+            "answer": 2400,
+            "feedback": "A month is a little longer than four weeks. Go through the whole year."
+          },
+          {
+            "answer": 2210,
+            "feedback": "The form asks for the income *before* taxes."
+          },
+          {
+            "answer": 600,
+            "feedback": "This is one week."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First the year. Then share it over 12 months.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "600 × 52 = 31,200, and 31,200 ÷ 12 = 2,600. He uses the sum before taxes, because the form asks for it.",
+        "difficulty": 1.55,
+        "unit": "dollars"
       }
     },
     {
@@ -234,6 +269,43 @@
       "title": "What must not count",
       "body": "A US lender may not turn you down because of race, color, religion, national origin, sex or marital status. It may not turn you down because you are older, or because your income is public assistance.",
       "sources": ["equal"]
+    },
+    {
+      "id": "try-never",
+      "type": "check",
+      "title": "A forbidden reason",
+      "item": {
+        "id": "may-count",
+        "type": "match",
+        "skills": ["social-studies.economics.credit-record"],
+        "prompt": "May a lender in the US use this fact to turn somebody down? Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "She already owes half of her income.",
+            "right": "yes, it shows if she can pay"
+          },
+          {
+            "id": "b",
+            "left": "She goes to a mosque.",
+            "right": "no, religion may not count"
+          },
+          {
+            "id": "c",
+            "left": "Her income is a pension from public assistance.",
+            "right": "no, only its size may count"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does the fact show if the loan can be paid back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Debts and income may count. Who somebody is may not. If people are shut out unfairly, whole families and towns get no homes, cars or shops of their own.",
+        "difficulty": 2.0,
+        "sources": ["equal"]
+      }
     },
     {
       "id": "next",

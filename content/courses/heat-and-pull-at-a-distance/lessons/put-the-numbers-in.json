@@ -1,0 +1,271 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "put-the-numbers-in",
+  "title": "Put the numbers in",
+  "summary": "You work out a force from the masses or charges, the distance and the constant.",
+  "skills": ["science.forces.far-forces"],
+  "modalities": ["read", "interact"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-unlike-force",
+        "type": "choice",
+        "skills": ["science.forces.far-forces"],
+        "prompt": "Two charged balls are moved from 10 cm to 20 cm apart. What happens to the force between them?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It drops to one quarter."
+          },
+          {
+            "id": "b",
+            "text": "It drops to one half.",
+            "feedback": "The distance is squared."
+          },
+          {
+            "id": "c",
+            "text": "It stays the same, because the charges are the same.",
+            "feedback": "The distance counts as well."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "The distance stands below the line, and it is squared.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Twice the distance, and 2 × 2 = 4 times less force.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "How many newtons?",
+      "body": "So far you compared: twice as far, one quarter of the force. But an engineer who steers a probe needs the force itself, in newtons. For this you put masses, distance and the constant into the law."
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "Three rules before you start",
+      "body": "1. **Use basic units**: kilograms, meters and coulombs. 20 cm is 0.2 m. A microcoulomb (µC) is a millionth of a coulomb: 10⁻⁶ C.\n2. **Square the distance** first. It is measured from center to center.\n3. **Collect the powers of ten.** Multiply the front numbers, and add the exponents. When you divide, subtract them.\n\nThe two constants are\n\n$G = 6.67 \\times 10^{-11}$ and $k = 9 \\times 10^{9}$",
+      "sources": ["gravity", "electric"]
+    },
+    {
+      "id": "moon",
+      "type": "example",
+      "title": "Earth and moon",
+      "problem": "Earth has a mass of 5.97 × 10²⁴ kg, and the moon has 7.35 × 10²² kg. Their centers are 3.84 × 10⁸ m apart. How hard do they pull on each other?",
+      "work": [
+        "Square the distance: (3.84 × 10⁸)² = 14.7 × 10¹⁶.",
+        "Multiply the masses and G: 6.67 × 5.97 × 7.35 = 292.7. The exponents: −11 + 24 + 22 = 35.",
+        "Divide: 292.7 ÷ 14.7 = 19.9. The exponents: 35 − 16 = 19."
+      ],
+      "answer": "About 19.9 × 10¹⁹, or 2 × 10²⁰ newtons. This pull keeps the moon on its path.",
+      "sources": ["gravity"]
+    },
+    {
+      "id": "try-pull",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "mars-pull",
+        "type": "numeric",
+        "skills": ["science.forces.far-forces"],
+        "prompt": "How hard does Mars pull on an astronaut who stands on it? Mars has a mass of 6.42 × 10²³ kg and a radius of 3.39 × 10⁶ m. The astronaut with the suit has 100 kg. Answer in newtons.",
+        "answer": 373,
+        "mistakes": [
+          {
+            "answer": 981,
+            "feedback": "That is the pull on Earth."
+          },
+          {
+            "answer": 1263000000,
+            "feedback": "You forgot to square the distance."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The distance is the radius. Square it: 11.5 × 10¹². Then multiply 6.67 × 6.42 × 100.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6.67 × 6.42 × 100 = 4,282, and the exponents are −11 + 23 = 12. So 4,282 × 10¹² ÷ (11.49 × 10¹²) = 373 newtons. On Earth it would be 981.",
+        "difficulty": 2.4,
+        "unit": "N",
+        "tolerance": 5
+      },
+      "others": [
+        {
+          "id": "small-square",
+          "type": "numeric",
+          "skills": ["science.forces.far-forces"],
+          "prompt": "Two huge ships have 10⁸ kg each. Multiply the masses and G: the result is 6.67 × 10⁵. The ships are 100 m apart. How many newtons do they pull with?",
+          "answer": 66.7,
+          "mistakes": [
+            {
+              "answer": 6670,
+              "feedback": "Square the distance: 100 × 100."
+            }
+          ],
+          "hints": [
+            {
+              "text": "667,000 divided by the distance squared.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "667,000 ÷ 10,000 = 66.7 newtons. That is less than the weight of a full backpack.",
+          "difficulty": 1.9,
+          "unit": "N",
+          "tolerance": 0.5
+        },
+        {
+          "id": "find-height",
+          "type": "numeric",
+          "skills": ["science.forces.far-forces"],
+          "prompt": "Earth has 5.97 × 10²⁴ kg. A probe of 500 kg is pulled with only 200 newtons. How many **thousand kilometers** is it from the center of Earth? Round to a whole number.",
+          "answer": 32,
+          "mistakes": [
+            {
+              "answer": 998,
+              "feedback": "Take the square root at the end."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Turn the law around: r² = G × m₁ × m₂ ÷ F.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6.67 × 10⁻¹¹ × 5.97 × 10²⁴ × 500 ÷ 200 = 9.96 × 10¹⁴. The square root is 3.16 × 10⁷ m, or about 32,000 km.",
+          "difficulty": 2.9,
+          "tolerance": 0.6
+        }
+      ]
+    },
+    {
+      "id": "charges",
+      "type": "example",
+      "title": "Two charged balls",
+      "problem": "One ball carries +2 µC, and another carries −3 µC. They are 30 cm apart. Which force acts, and in which direction?",
+      "work": [
+        "Units: 2 × 10⁻⁶ C, 3 × 10⁻⁶ C and 0.3 m.",
+        "k × q₁ × q₂: 9 × 2 × 3 = 54, and the exponents are 9 − 6 − 6 = −3. That is 0.054.",
+        "Divide by 0.3 × 0.3 = 0.09: 0.054 ÷ 0.09 = 0.6."
+      ],
+      "answer": "0.6 newtons. The charges are unlike, so the balls attract each other. Work with the sizes of the charges, and find the direction from their signs.",
+      "sources": ["electric"]
+    },
+    {
+      "id": "try-push",
+      "type": "check",
+      "title": "And with charges",
+      "item": {
+        "id": "charge-push",
+        "type": "numeric",
+        "skills": ["science.forces.far-forces"],
+        "prompt": "Two balls carry +4 µC and +5 µC. They are 20 cm apart. How many newtons do they push with?",
+        "answer": 4.5,
+        "mistakes": [
+          {
+            "answer": 0.9,
+            "feedback": "Square the distance: 0.2 × 0.2."
+          },
+          {
+            "answer": 0.00045,
+            "feedback": "Turn the 20 cm into meters first."
+          },
+          {
+            "answer": 45000000000000,
+            "feedback": "A microcoulomb is 10⁻⁶ coulombs."
+          }
+        ],
+        "hints": [
+          {
+            "text": "9 × 4 × 5 = 180, and the exponents give 10⁻³. The distance is 0.2 m.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "k × q₁ × q₂ = 180 × 10⁻³ = 0.18. Divided by 0.2 × 0.2 = 0.04, that is 4.5 newtons. Like charges repel.",
+        "difficulty": 2.4,
+        "unit": "N",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "try-predict",
+      "type": "check",
+      "title": "Predict a change",
+      "item": {
+        "id": "predict-new-force",
+        "type": "choice",
+        "skills": ["science.forces.far-forces"],
+        "prompt": "Two balls carry +2 µC each and are 30 cm apart. They repel with 0.4 N. Now one of them gets −4 µC instead, and the distance grows to 60 cm. What do you predict?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They attract each other with 0.8 N.",
+            "feedback": "That is right for the charge. The distance has changed, too."
+          },
+          {
+            "id": "b",
+            "text": "They repel each other with 0.2 N.",
+            "feedback": "The size is right. Look at the signs."
+          },
+          {
+            "id": "c",
+            "text": "They attract each other with 0.2 N."
+          },
+          {
+            "id": "d",
+            "text": "They attract each other with 0.4 N.",
+            "feedback": "Twice the distance gives a quarter, and not a half."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Do it in two steps: twice the charge, and then twice the distance. What do the signs tell you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Twice the charge gives 0.8 N. Twice the distance gives one quarter of it: 0.2 N. Plus and minus attract.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "compare",
+      "type": "example",
+      "title": "Which one wins?",
+      "problem": "Two small balls of 10 g each carry 1 µC each. They are 10 cm apart. Compare the electric force with their gravity.",
+      "work": [
+        "Electric: 9 × 10⁹ × 10⁻⁶ × 10⁻⁶ ÷ 0.01 = 0.9 newtons.",
+        "Gravity: 6.67 × 10⁻¹¹ × 0.01 × 0.01 ÷ 0.01 = 6.7 × 10⁻¹³ newtons.",
+        "Divide: 0.9 ÷ (6.7 × 10⁻¹³) is about 1.3 × 10¹²."
+      ],
+      "answer": "The electric force is more than a trillion times as strong, although 1 µC is a tiny charge. Both laws have the same shape. The constants make the difference."
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A classmate works out the pull between two people who sit 50 cm apart, 70 kg each, and gets 13,000 newtons. Without a calculator, how do you see that this is wrong? What did the classmate probably forget?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Would you feel 13,000 newtons?",
+        "What do you get if you put in the masses and the distance, but nothing else?"
+      ],
+      "answer": "13,000 newtons is the weight of a car. Nobody feels a pull like this from a neighbor. 70 × 70 ÷ 0.25 = 19,600, so with G the force is 1.3 × 10⁻⁶ newtons. The classmate probably lost the power of ten of G. Always ask in the end whether the size makes sense."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "How does one ball know that the other is there? Next, you look at the space between them."
+    }
+  ]
+}

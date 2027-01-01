@@ -1,252 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "investing-check",
-  "minutes": 34,
-  "title": "Show what you know: investing",
-  "summary": "Seventeen questions about return, risk, prices, costs, mixes and habits.",
+  "minutes": 31,
+  "title": "Show what you know: your choices",
+  "summary": "Seventeen questions about mixes, yardsticks, habits and ways to buy.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "items": [
-    {
-      "id": "t-return",
-      "type": "numeric",
-      "skills": ["social-studies.economics.investment-return-and-risk"],
-      "prompt": "You buy a fund for \\$400. After a year it is worth \\$412, and it paid you \\$8. What is the rate of return, in percent?",
-      "answer": 5,
-      "mistakes": [
-        {
-          "answer": 3,
-          "feedback": "Count the payment."
-        },
-        {
-          "answer": 20,
-          "feedback": "This is in dollars. Divide by 400."
-        }
-      ],
-      "hints": [
-        {
-          "text": "Change in price plus payment, divided by 400.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "20 ÷ 400 = 5%.",
-      "difficulty": 1.8,
-      "unit": "percent"
-    },
-    {
-      "id": "t-speculative",
-      "type": "choice",
-      "skills": ["social-studies.economics.investment-return-and-risk"],
-      "prompt": "Which of these is most speculative?",
-      "options": [
-        {
-          "id": "a",
-          "text": "a government bond that pays interest twice a year",
-          "feedback": "It pays, and the risk is small."
-        },
-        {
-          "id": "b",
-          "text": "a digital picture that pays nothing"
-        },
-        {
-          "id": "c",
-          "text": "an apartment that is rented out for many years",
-          "feedback": "It brings rent each month."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Which one brings no money while you own it?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "If it pays nothing, all depends on the next buyer.",
-      "difficulty": 1.8
-    },
-    {
-      "id": "t-order",
-      "type": "order",
-      "skills": ["social-studies.economics.investment-return-and-risk"],
-      "prompt": "Put these in order from the lowest expected long-run return to the highest.",
-      "entries": [
-        {
-          "id": "a",
-          "text": "Treasury bonds"
-        },
-        {
-          "id": "b",
-          "text": "corporate bonds"
-        },
-        {
-          "id": "c",
-          "text": "stocks of large companies"
-        },
-        {
-          "id": "d",
-          "text": "stocks of small companies"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Where are the swings largest?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "More risk has to offer more expected return. Companies are less safe than the government, and small firms less safe than large ones.",
-      "difficulty": 2.3,
-      "sources": ["smart"]
-    },
-    {
-      "id": "t-young-old",
-      "type": "choice",
-      "skills": ["social-studies.economics.investment-return-and-risk"],
-      "prompt": "Why can the same person have a high risk tolerance at 25 and a low one at 63?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Older people are not allowed to own stocks.",
-          "feedback": "They are."
-        },
-        {
-          "id": "b",
-          "text": "Stocks swing more when their owner is older.",
-          "feedback": "They do not know their owner."
-        },
-        {
-          "id": "c",
-          "text": "There is less time to wait after a fall."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What do 40 years give you?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Age, income, savings and experience change. So the mix should be looked at again every few years.",
-      "difficulty": 2.3,
-      "sources": ["know"]
-    },
-    {
-      "id": "t-prices",
-      "type": "match",
-      "skills": ["social-studies.economics.investment-return-and-risk"],
-      "prompt": "Match each event with its most likely effect.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "Interest rates fall from 6% to 4%.",
-          "right": "old bonds and homes rise in price"
-        },
-        {
-          "id": "b",
-          "left": "An airline earns less than everybody expected.",
-          "right": "its stock falls"
-        },
-        {
-          "id": "c",
-          "left": "A firm reports just what was expected.",
-          "right": "the stock hardly moves"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Is it new? Is it good or bad for the owner?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Old bonds with high interest become more valuable. Surprises move stocks.",
-      "difficulty": 2.75,
-      "sources": ["smart"]
-    },
-    {
-      "id": "t-costs",
-      "type": "numeric",
-      "skills": ["social-studies.economics.investment-return-and-risk"],
-      "prompt": "You have \\$20,000 in a fund that costs 1.2%. An index fund costs 0.05%. How many dollars more does the first one take this year?",
-      "answer": 230,
-      "mistakes": [
-        {
-          "answer": 240,
-          "feedback": "The index fund takes a little, too."
-        },
-        {
-          "answer": 10,
-          "feedback": "This is what the index fund takes."
-        }
-      ],
-      "hints": [
-        {
-          "text": "1.15% of 20,000.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "240 − 10 = 230.",
-      "difficulty": 2.3,
-      "unit": "dollars"
-    },
-    {
-      "id": "t-real",
-      "type": "numeric",
-      "skills": ["social-studies.economics.investment-return-and-risk"],
-      "prompt": "An investment made 5.6% before inflation. Prices rose by 3.4%. What was the real return, in percent?",
-      "answer": 2.2,
-      "mistakes": [
-        {
-          "answer": 9,
-          "feedback": "Take inflation off."
-        },
-        {
-          "answer": 5.6,
-          "feedback": "This is the nominal return."
-        }
-      ],
-      "hints": [
-        {
-          "text": "5.6 − 3.4.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "5.6 − 3.4 = 2.2.",
-      "difficulty": 1.8,
-      "unit": "percent"
-    },
-    {
-      "id": "t-tax",
-      "type": "choice",
-      "skills": ["social-studies.economics.investment-return-and-risk"],
-      "prompt": "Two people each gain \\$1,000. Kay sold her stock after 7 months. Lou got interest on a CD. Who pays the lower long-term rate?",
-      "options": [
-        {
-          "id": "a",
-          "text": "neither of them"
-        },
-        {
-          "id": "b",
-          "text": "Kay, because stock always has the lower rate",
-          "feedback": "She held it for less than a year."
-        },
-        {
-          "id": "c",
-          "text": "Lou, because a CD is safer",
-          "feedback": "Interest is taxed like wages."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "For how long must you own it?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Only gains on things owned for more than one year get the long-term rate.",
-      "difficulty": 2.75,
-      "sources": ["one-year"]
-    },
     {
       "id": "t-spread",
       "type": "match",
@@ -519,20 +281,249 @@
       "explanation": "No fund can promise 50%. After she has the full match, she can use other doors.",
       "difficulty": 2.75,
       "sources": ["k401"]
-    }
-  ],
-  "parts": [
-    {
-      "id": "return",
-      "title": "Return, risk, prices and costs",
-      "domains": ["social-studies.economics.investment-return-and-risk"],
-      "floor": 0.5
     },
     {
-      "id": "choices",
-      "title": "Mix, yardstick and habits",
-      "domains": ["social-studies.economics.investment-choices"],
-      "floor": 0.5
+      "id": "t-same-time",
+      "type": "match",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Jo and Kim are both 30 and save for age 65. Jo sleeps well when prices fall by half. Kim would sell at once. Match each one with a mix.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Jo",
+          "right": "90% stocks, 10% bonds"
+        },
+        {
+          "id": "b",
+          "left": "Kim",
+          "right": "50% stocks, 50% bonds"
+        },
+        {
+          "id": "c",
+          "left": "a cousin who needs the money in one year",
+          "right": "100% cash"
+        }
+      ],
+      "hints": [
+        {
+          "text": "The time is the same for two of them. What is different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Time allows Jo and Kim many stocks. But a mix that Kim can’t hold in a bad year is wrong for Kim.",
+      "difficulty": 2.75,
+      "sources": ["know"]
+    },
+    {
+      "id": "t-robo-weak",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "What is a *disadvantage* of a robo-adviser compared with a person?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It takes much more money each year than an adviser in an office.",
+          "feedback": "It mostly costs less."
+        },
+        {
+          "id": "b",
+          "text": "It does not know about your divorce or your sick father."
+        },
+        {
+          "id": "c",
+          "text": "It gets nervous when prices fall.",
+          "feedback": "A program has no feelings."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would you tell a person, but not a form?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A program follows your answers. When life is complicated, or you need someone to calm you, a person can do more.",
+      "difficulty": 2.3,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-yardstick",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Your fund of small US firms made 9%. Why do you still need a benchmark, and which one is fair?",
+      "options": [
+        {
+          "id": "a",
+          "text": "None is needed, because 9% is always good.",
+          "feedback": "If small firms as a whole made 14%, it was a weak year."
+        },
+        {
+          "id": "b",
+          "text": "An index of small US firms shows if the fund did well for its kind."
+        },
+        {
+          "id": "c",
+          "text": "The Nikkei 225 from Japan, because a good yardstick comes from far away.",
+          "feedback": "These are large firms in Japan."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a runner’s time tell you without the times of the others?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only a like group shows if the fund added something, or if the whole market rose.",
+      "difficulty": 2.3,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-indexes",
+      "type": "match",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Match each index with its firms.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Dow Jones Industrial Average",
+          "right": "30 very large US firms"
+        },
+        {
+          "id": "b",
+          "left": "S&P 500",
+          "right": "about 500 large US firms"
+        }
+      ],
+      "hints": [
+        {
+          "text": "One is broad, and one is short.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both show how large US firms do. The S&P 500 is broader, so many funds use it as a yardstick.",
+      "difficulty": 1.8,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-option",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Max has an option to buy 200 shares of his firm at \\$15. The price is \\$21. He uses it and sells at once. How many dollars does he gain before tax?",
+      "answer": 1200,
+      "mistakes": [
+        {
+          "answer": 4200,
+          "feedback": "He has to pay for the shares first."
+        },
+        {
+          "answer": 3000,
+          "feedback": "This is what he pays."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is the gain for each share?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "21 − 15 = 6, and 200 × 6 = 1,200. If the price fell below 15, the option would be worth nothing.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-channel",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Rita has a simple plan, much time, and wants low costs. Her uncle sold a firm and has no time at all. Who should use what?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rita an online broker, and her uncle an adviser"
+        },
+        {
+          "id": "b",
+          "text": "both an adviser, because each investor needs one",
+          "feedback": "For a simple plan, it costs more than it brings."
+        },
+        {
+          "id": "c",
+          "text": "both the salesperson at the bank",
+          "feedback": "This person earns when they buy."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who needs help, and who mostly needs low costs?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A broker is cheap, but you decide alone. An adviser knows your case, but costs the most.",
+      "difficulty": 2.3,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-stage",
+      "type": "match",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "Match each time of life with the need that fits it best.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "19, first job",
+          "right": "a cushion, and savings within reach"
+        },
+        {
+          "id": "b",
+          "left": "33, two small children",
+          "right": "a home, and a start for old age"
+        },
+        {
+          "id": "c",
+          "left": "64, last year at work",
+          "right": "income for 25 years without pay"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is near for each one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The need decides about time and risk: cash for the first one, a mix for the second one, more bonds for the third one.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-statement",
+      "type": "match",
+      "skills": ["social-studies.economics.investment-choices"],
+      "prompt": "You prepare a net worth statement. Match each line with its place.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a car worth \\$6,000",
+          "right": "what you own"
+        },
+        {
+          "id": "b",
+          "left": "\\$1,900 still owed on the car",
+          "right": "what you owe"
+        },
+        {
+          "id": "c",
+          "left": "\\$48,000 pay a year",
+          "right": "not in the statement"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Own, owe, or income?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6,000 − 1,900 = 4,100 is what the car adds to your net worth. Pay is a flow, and not a thing that you own.",
+      "difficulty": 1.8
     }
   ]
 }

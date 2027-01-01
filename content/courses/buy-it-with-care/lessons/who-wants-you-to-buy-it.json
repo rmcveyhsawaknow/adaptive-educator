@@ -5,7 +5,7 @@
   "summary": "Check claims, prices and reviews, and ask what the speaker gains.",
   "skills": ["social-studies.economics.spend-with-care"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -31,6 +31,85 @@
       "sources": ["paid-posts"]
     },
     {
+      "id": "each-source",
+      "type": "text",
+      "title": "What each source can tell",
+      "body": "- *A lab test*: measures many things in the same way. But it does not show how a thing holds up after two years.\n- *One review*: a real story. But it may be luck, or a paid post.\n- *Many reviews*: show what breaks often. But some may be false.\n- *A printed magazine*: takes time to check. But it can be old.\n- *A web page*: can be new. But anybody can write one.",
+      "sources": ["handbook", "fake-reviews"]
+    },
+    {
+      "id": "try-strong",
+      "type": "check",
+      "title": "Strong or weak point?",
+      "item": {
+        "id": "source-sides",
+        "type": "match",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "Match each source with its weak point.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a lab test of new bikes",
+            "right": "does not show what breaks after two years"
+          },
+          {
+            "id": "b",
+            "left": "one happy buyer",
+            "right": "may just have been lucky"
+          },
+          {
+            "id": "c",
+            "left": "a magazine from 2019",
+            "right": "may not know the new models"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What can each one *not* tell you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No source is perfect. Two that differ in kind are better than two of the same kind.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-weigh",
+      "type": "check",
+      "title": "Weigh three sources",
+      "item": {
+        "id": "weigh-sources",
+        "type": "choice",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "Two speakers cost \\$40 and \\$55. Makers: both “loud and strong”. Lab: the \\$40 one plays 9 hours, the \\$55 one 16. Fifty buyers: the \\$40 one often breaks within a year. Max wants one for daily use for three years. What is the best choice?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the \\$40 one, because the makers say the same of both",
+            "feedback": "The makers want to sell."
+          },
+          {
+            "id": "b",
+            "text": "the \\$55 one, because two sources that gain nothing agree"
+          },
+          {
+            "id": "c",
+            "text": "none, because sources never agree",
+            "feedback": "Here, the lab and the buyers do."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which sources gain nothing? What does Max need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A \\$40 speaker each year costs \\$120 in three years. Price, claims and quality belong together.",
+        "difficulty": 1.45
+      }
+    },
+    {
       "id": "worked",
       "type": "example",
       "title": "Check a pair of headphones",
@@ -50,12 +129,12 @@
         "id": "best-source",
         "type": "choice",
         "skills": ["social-studies.economics.spend-with-care"],
-        "prompt": "You want to know if a helmet fits well. Which source is most useful?",
+        "prompt": "You want to know how well a helmet protects. Which source is most useful?",
         "options": [
           {
             "id": "a",
             "text": "the picture on the box",
-            "feedback": "The model may have another head."
+            "feedback": "A picture does not show a crash."
           },
           {
             "id": "b",
@@ -74,7 +153,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "A test compares many, in the same way. Then try it on in a shop.",
+        "explanation": "A test compares many, in the same way. If it fits *you*, you find out in a shop.",
         "difficulty": 0.95
       },
       "others": [

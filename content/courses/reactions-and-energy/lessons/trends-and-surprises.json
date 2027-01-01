@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "trends-and-surprises",
+  "title": "Trends and surprises",
+  "summary": "You use the table to predict how strongly elements react, and change your explanation when the evidence asks for it.",
+  "skills": ["science.matter.predict-products"],
+  "modalities": ["read", "interact"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-same-column",
+        "type": "choice",
+        "skills": ["science.matter.predict-products"],
+        "prompt": "Sodium and potassium stand in the same column. What does this tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They have the same number of electrons in all, and so their atoms have the same size.",
+            "feedback": "Potassium has 8 more."
+          },
+          {
+            "id": "b",
+            "text": "Both have one outer electron, so they make the same kinds of compounds."
+          },
+          {
+            "id": "c",
+            "text": "They react equally fast with everything.",
+            "feedback": "The column does not promise this. You will test it here."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the column number count?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One outer electron each: NaCl and KCl, Na₂O and K₂O. But *how fast* they react is another question.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same column, different show",
+      "body": "Teachers show it behind a safety screen. A small piece of *lithium* on water fizzes gently. *Sodium* melts into a ball and dashes about. *Potassium* is so fast that the gas catches fire. (Never try this yourself. These metals can burn you badly.) All three have one outer electron. So why is it not the same show?",
+      "sources": ["group-one"]
+    },
+    {
+      "id": "down",
+      "type": "text",
+      "title": "Down a column",
+      "body": "From lithium to potassium, each atom has one more layer of electrons. So the outer electron is **farther** from the nucleus, and the inner layers **shield** it. It is held more weakly.\n\n- *Metals* give electrons away. Farther down, this is easier, so they react more readily.\n- *Nonmetals* pull electrons in. Farther down, the pull is weaker, so they react less readily. Fluorine, at the top, is the strongest of all.\n\nDistance and shielding are a simple picture. In water, something else counts even more: water molecules pull on the new ions, and they pull most strongly on the smallest ones.",
+      "sources": ["group-one", "halogens"]
+    },
+    {
+      "id": "across",
+      "type": "text",
+      "title": "Along a row",
+      "body": "From left to right, the outer layer stays the same, but the nucleus gets more positive. So it holds the outer electrons more tightly, and the atoms get smaller.\n\nSodium, magnesium, aluminum: each gives its electrons less easily than the one before. In cold water, sodium races, and magnesium hardly does anything. On the right side, chlorine pulls in electrons strongly. At the very end, argon does neither.",
+      "sources": ["period-three"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Predict with two reasons",
+      "problem": "Rubidium stands right below potassium. Predict what it makes with water, and how it reacts.",
+      "work": [
+        "What: one outer electron, so it makes RbOH and hydrogen, as potassium makes KOH and hydrogen.",
+        "How: one more layer. The outer electron is held even more weakly.",
+        "So the reaction is even more violent than with potassium."
+      ],
+      "answer": "The *column* tells what is made. The *place in the column* tells how readily."
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Put them in order",
+      "item": {
+        "id": "order-readily",
+        "type": "order",
+        "skills": ["science.matter.predict-products"],
+        "prompt": "These metals stand in one column, from top to bottom: magnesium, calcium, strontium, barium. Put them in order of how readily they give their electrons away. Begin with the one that gives them away **most** readily.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "barium"
+          },
+          {
+            "id": "b",
+            "text": "strontium"
+          },
+          {
+            "id": "c",
+            "text": "calcium"
+          },
+          {
+            "id": "d",
+            "text": "magnesium"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where is the outer electron farthest from the nucleus?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lowest one, barium, has the most layers, so it holds its outer electrons most weakly.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "simple-trend",
+          "type": "choice",
+          "skills": ["science.matter.predict-products"],
+          "prompt": "Bromine stands below chlorine. Which one pulls in an electron more strongly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "chlorine, because its outer layer is closer to the nucleus"
+            },
+            {
+              "id": "b",
+              "text": "bromine, because it has more electrons in all",
+              "feedback": "More layers mean more distance and more shielding."
+            },
+            {
+              "id": "c",
+              "text": "both equally, because they stand in the same column of the table",
+              "feedback": "The column gives the number of outer electrons, and not the distance."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which atom is smaller?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A new electron gets closer to the nucleus of a chlorine atom, so it is held more tightly.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "diagonal-trend",
+          "type": "choice",
+          "skills": ["science.matter.predict-products"],
+          "prompt": "Potassium stands left of calcium. Sodium stands above potassium, and magnesium above calcium. Which of these pairs can the two trends **not** settle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "potassium and magnesium",
+              "feedback": "Potassium is lower *and* farther left. Both trends agree."
+            },
+            {
+              "id": "b",
+              "text": "sodium and calcium"
+            },
+            {
+              "id": "c",
+              "text": "potassium and calcium",
+              "feedback": "They are in one row. The one on the left gives electrons more readily."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "For each pair, ask both trends. Do they agree?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Calcium is lower, which speaks for calcium. Sodium is farther left, which speaks for sodium. The trends disagree, so only a test can tell.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-swap",
+      "type": "check",
+      "title": "Use it on a test",
+      "item": {
+        "id": "halogen-swap",
+        "type": "choice",
+        "skills": ["science.matter.predict-products"],
+        "prompt": "Chlorine water is mixed with a clear solution of potassium bromide, KBr. It turns orange, because bromine appears. With potassium chloride and bromine water, nothing new appears. Which explanation fits both tests?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bromine is the stronger one, so it pushes itself out of the salt whenever there is a chance.",
+            "feedback": "Then the second test would show something, too."
+          },
+          {
+            "id": "b",
+            "text": "Chlorine pulls electrons more strongly, so it takes them from bromide ions, but bromine can’t take them from chloride ions."
+          },
+          {
+            "id": "c",
+            "text": "Chlorine dissolves in water, and bromine does not.",
+            "feedback": "The orange color is dissolved bromine."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who has the electron before, and who has it afterward?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂. The electron goes to the atom that pulls more strongly. The other way does not work.",
+        "difficulty": 2.4,
+        "sources": ["halogens"]
+      }
+    },
+    {
+      "id": "surprise",
+      "type": "text",
+      "title": "When it does not fit",
+      "body": "Sam explains: “Magnesium and sodium are neighbors, so magnesium must race on water, too.” Then Sam sees the test: magnesium lies in cold water, and after a long time there are only a few bubbles. Now what?\n\nDo not throw the whole explanation away, and do not ignore the test. Ask **which part** is wrong, change this part, and check whether the new version explains *all* findings, old and new.",
+      "sources": ["period-three"]
+    },
+    {
+      "id": "worked-revise",
+      "type": "example",
+      "title": "Sam changes the explanation",
+      "problem": "New evidence: in **steam**, hot magnesium burns with a bright white flame and makes a white solid. Which explanation fits both tests?",
+      "work": [
+        "Still right: magnesium gives electrons to oxygen. It *can* react with water.",
+        "Wrong: that a neighbor in the row reacts equally readily. Two electrons have to leave, and a more positive nucleus holds them.",
+        "Also new: in cold water, the first reaction covers the metal with a thin layer that hardly dissolves. This slows the rest."
+      ],
+      "answer": "“Magnesium reacts with water, but it holds its electrons more tightly than sodium, and a layer protects it. Heat helps it over the energy hill.” This explains the cold water, the steam and sodium.",
+      "sources": ["period-three"]
+    },
+    {
+      "id": "try-revise",
+      "type": "check",
+      "title": "Your turn to change one",
+      "item": {
+        "id": "revise-aluminum",
+        "type": "choice",
+        "skills": ["science.matter.predict-products"],
+        "prompt": "Lea explains: “Aluminum does not react with the oxygen of the air, since my window frame has been shiny for years.” New evidence: a freshly scratched frame gains a tiny bit of mass within minutes, and then no more. Which new version fits **all** the evidence?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Aluminum does not react with the oxygen of the air, and the scale must have been wrong by a tiny bit.”",
+            "feedback": "You may doubt a scale, but only with a reason. This throws the evidence away."
+          },
+          {
+            "id": "b",
+            "text": "“Aluminum reacts with oxygen all the time, year after year, until in the end nothing is left of the whole frame.”",
+            "feedback": "Then the mass would go on growing."
+          },
+          {
+            "id": "c",
+            "text": "“Aluminum reacts at once with oxygen. This makes a thin, tight layer, and the layer stops the reaction.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "It gains mass, and then it stops. What could stop it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The reaction is fast, and the product protects the rest. Rust on iron is loose and falls off, so iron goes on rusting.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-trend-data",
+      "type": "check",
+      "title": "Read a new table",
+      "item": {
+        "id": "trend-count",
+        "type": "numeric",
+        "skills": ["science.matter.predict-products"],
+        "prompt": "Four made-up metals of **one column** react with acid. The time until 1 gram is gone: A 90 s, B 12 s, C 35 s, D 4 s. How many of them stand **below** C in the column?",
+        "answer": 2,
+        "mistakes": [
+          {
+            "answer": 1,
+            "feedback": "Count each metal that is faster than C."
+          },
+          {
+            "answer": 3,
+            "feedback": "A is slower than C. Where does it stand?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Farther down means faster.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "B and D are faster than C, so both stand below it. From top to bottom: A, C, B, D.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Cesium stands near the bottom of the first column. Explain in your own words why it reacts so violently with water. Then new evidence comes: under dry oil, a piece of cesium stays unchanged for years. How do you change your explanation, if you wrote that cesium “always reacts”?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which part of the explanation stays?", "What does the electron need besides leaving?"],
+      "answer": "One answer: “Its outer electron is far from the nucleus and well shielded, so it leaves easily. That stays. But an electron that leaves has to go somewhere. Water takes it, and oil does not. So I write: cesium reacts violently *with anything that takes electrons*. This explains the water and the oil.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out where the heat of a reaction comes from."
+    }
+  ]
+}

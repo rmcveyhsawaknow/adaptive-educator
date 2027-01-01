@@ -1,7 +1,7 @@
 # Review of What makes a place
 
 - Verdict: passed
-- Fingerprint: 8b3a4524828cb41e
+- Fingerprint: ab1d9af9a0e09f53
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -41,3 +41,4 @@ These points can wait:
 
 - 2026-12-29, [#1349](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1349), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): The [state evaluation](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340) found points that the first review had missed. The question on millet shows the main foods on the map of climates now. The dots and colors of the new picture were compared with the two older maps. One reply spoke of a table where there is a map. The course was played again in 3D and flat.
 - 2026-12-31, [#1743](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1743), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A new lab "Map it, count it", new steps on conflicts over rivers and on the growth of cities, and three new questions in the check, one of them a task with a graph. The page of UN News was opened, and it gives the two shares. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the changed checks were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. The new task was handed in with right and wrong values and cards, and in reverse. The lab was played in 3D and in flat view, and in code with wrong cards or values, in another order and with settings undone. Corrected before the merge: a question of the check was nearly the same as one in a lesson, and has a new map now. And a question on a map did not show it.
+- 2027-01-01, [#1762](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1762), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A step on making a map or a graph, a question on sorting numbers into groups, and a new task in the check, to finish a map and name its pattern. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the changed checks were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. The new task was handed in with right and wrong values and cards. No fault is left.

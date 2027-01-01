@@ -5,7 +5,7 @@
   "summary": "Describe a pattern on a map, look for its cause, and find the places that do not fit.",
   "skills": ["geography.maps.find-patterns"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "steps": [
     {
       "id": "hook",
@@ -269,6 +269,48 @@
           "difficulty": 1.45
         }
       ]
+    },
+    {
+      "id": "make-one",
+      "type": "text",
+      "title": "Make a map or a graph yourself",
+      "body": "You have a list of places? Turn it into a picture.\n\n**A map:** draw a grid, and say how far one step is. For each place, go *across* first (east), and then *up* (north). Put a dot there. Then look: grouped, in a line, or spread out?\n\n**A graph:** sort the numbers into a few groups that do not overlap, such as 0 to 5 km, 6 to 10 km, and more than 10 km. Each number goes into one group only. Count them, and draw one bar for each group. In the end, the bars together must give the number of places."
+    },
+    {
+      "id": "try-groups",
+      "type": "check",
+      "title": "Sort into groups",
+      "item": {
+        "id": "sort-heights",
+        "type": "match",
+        "skills": ["geography.maps.find-patterns"],
+        "prompt": "(Made up.) Eight huts lie 1, 2, 4, 5, 8, 9, 7 and 30 km from a road. You want a graph with three bars. How high is each bar? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "0 to 5 km",
+            "right": "4 huts"
+          },
+          {
+            "id": "p2",
+            "left": "6 to 10 km",
+            "right": "3 huts"
+          },
+          {
+            "id": "p3",
+            "left": "more than 10 km",
+            "right": "1 hut"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Go through the eight numbers, one after the other. Each one belongs to one bar.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1, 2, 4 and 5 are in the first group, 7, 8 and 9 in the second, and 30 is alone in the third. 4 + 3 + 1 = 8, so no hut is missing.",
+        "difficulty": 0.9
+      }
     },
     {
       "id": "why",

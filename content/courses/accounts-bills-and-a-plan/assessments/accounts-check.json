@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "accounts-check",
-  "minutes": 32,
-  "title": "Show what you know: accounts and bills",
-  "summary": "Seventeen questions about accounts, rates, checks, registers, bills and records.",
+  "minutes": 29,
+  "title": "Show what you know: accounts",
+  "summary": "Sixteen questions about accounts, rates, apps and the offices that watch banks.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -27,7 +27,7 @@
       ],
       "hints": [
         {
-          "text": "2.5% of 520. Then 26 times.",
+          "text": "What does one check cost? How many checks are there in a year?",
           "cost": 0.25
         }
       ],
@@ -256,293 +256,254 @@
       "sources": ["not-insured"]
     },
     {
-      "id": "t-check",
+      "id": "t-cd-why",
       "type": "choice",
-      "skills": ["social-studies.economics.bills-and-records"],
-      "prompt": "What do you write on the line for words for \\$73.20?",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "Why does a CD usually pay more than a savings account at the same bank?",
       "options": [
         {
           "id": "a",
-          "text": "Seventy-three and 20/100"
+          "text": "The government pays a part of the interest.",
+          "feedback": "The bank pays all of it."
         },
         {
           "id": "b",
-          "text": "Seventy-three dollars, and some cents",
-          "feedback": "The cents have to be exact."
+          "text": "The bank can count on the money for a fixed time."
         },
         {
           "id": "c",
-          "text": "73.20 in numbers for the second time",
-          "feedback": "This line is for words."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "How do you write the cents?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The cents are written as a part of 100.",
-      "difficulty": 1.25,
-      "sources": ["check-it-out"]
-    },
-    {
-      "id": "t-paper",
-      "type": "match",
-      "skills": ["social-studies.economics.bills-and-records"],
-      "prompt": "Match each case with what to do.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "You lost a check on the street.",
-          "right": "tell the bank to stop payment"
-        },
-        {
-          "id": "b",
-          "left": "You mail a check to your own bank.",
-          "right": "write “for deposit only” on the back"
-        },
-        {
-          "id": "c",
-          "left": "A seller fears that your check will bounce.",
-          "right": "bring a cashier’s check"
-        }
-      ],
-      "hints": [
-        {
-          "text": "What makes each case safe?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A stop order protects you from a lost check. “For deposit only” protects a check on its way. The bank’s own signature protects the seller.",
-      "difficulty": 1.7,
-      "sources": ["stop", "check-it-out", "bank-on-it"]
-    },
-    {
-      "id": "t-register",
-      "type": "numeric",
-      "skills": ["social-studies.economics.bills-and-records"],
-      "prompt": "A register shows \\$612.40. Then come: check \\$150, deposit \\$85.60, card payment \\$48. What is the balance, in dollars?",
-      "answer": 500,
-      "mistakes": [
-        {
-          "answer": 328.8,
-          "feedback": "The deposit comes in."
-        },
-        {
-          "answer": 548,
-          "feedback": "Take off the card payment, too."
-        },
-        {
-          "answer": 800,
-          "feedback": "The check goes out."
-        }
-      ],
-      "hints": [
-        {
-          "text": "Out, in, out.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "612.40 − 150 + 85.60 − 48 = 500.",
-      "difficulty": 1.7,
-      "unit": "dollars"
-    },
-    {
-      "id": "t-reconcile",
-      "type": "numeric",
-      "skills": ["social-studies.economics.bills-and-records"],
-      "prompt": "A statement ends with \\$935. A check for \\$120 and a card payment of \\$42 are still out. A deposit of \\$60 is missing. The bank also took a fee of \\$8 that is *not* yet in your register. What does your register show *before* you write in the fee, in dollars?",
-      "answer": 841,
-      "mistakes": [
-        {
-          "answer": 833,
-          "feedback": "This is after you write in the fee."
-        },
-        {
-          "answer": 825,
-          "feedback": "The register has not taken off the fee yet, so it shows more."
-        }
-      ],
-      "hints": [
-        {
-          "text": "First correct the bank’s balance. Your register is still \\$8 higher.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "935 − 162 + 60 = 833. The register does not know the fee yet, so it shows 833 + 8 = 841.",
-      "difficulty": 2.2,
-      "unit": "dollars"
-    },
-    {
-      "id": "t-overdraft",
-      "type": "choice",
-      "skills": ["social-studies.economics.bills-and-records"],
-      "prompt": "You do not want to pay \\$35 when your debit card goes below zero. What can you do in the US?",
-      "options": [
-        {
-          "id": "a",
-          "text": "You can’t do anything, because every bank has to charge it.",
-          "feedback": "For cards, it needs your yes."
-        },
-        {
-          "id": "b",
-          "text": "Say no to the overdraft service for card payments."
-        },
-        {
-          "id": "c",
-          "text": "Use the card twice, so that the second payment is free.",
-          "feedback": "This would cost more."
+          "text": "A CD is not insured, so the risk is higher.",
+          "feedback": "CDs are insured, too."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What does the bank need from you before it may charge this fee?",
+          "text": "What do you promise with a CD?",
           "cost": 0.25
         }
       ],
-      "explanation": "Without your yes, the bank may not charge a fee for a card payment. The card is then refused.",
-      "difficulty": 1.7,
-      "sources": ["overdraft"]
-    },
-    {
-      "id": "t-bill",
-      "type": "numeric",
-      "skills": ["social-studies.economics.bills-and-records"],
-      "prompt": "A gas bill: old balance \\$62, paid \\$62, used 30 units at \\$1.40, fee \\$11. What is due, in dollars?",
-      "answer": 53,
-      "mistakes": [
-        {
-          "answer": 42,
-          "feedback": "Add the fee."
-        },
-        {
-          "answer": 115,
-          "feedback": "The old balance is paid."
-        }
-      ],
-      "hints": [
-        {
-          "text": "30 × 1.40, plus the fee.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "30 × 1.40 = 42, and 42 + 11 = 53.",
+      "explanation": "The bank can lend the money for the whole time, and that is worth more to it.",
       "difficulty": 1.25,
-      "unit": "dollars"
+      "sources": ["apy"]
     },
     {
-      "id": "t-auto",
+      "id": "t-choose",
       "type": "choice",
-      "skills": ["social-studies.economics.bills-and-records"],
-      "prompt": "For which bill is automatic payment the *least* safe choice?",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "Ann keeps \\$2,000 for a year. Bank A pays 3% and takes \\$5 a month. Credit union B pays 1.5% and takes nothing. App C pays 4%, but is not insured. She wants it safe. Which one is best?",
       "options": [
         {
           "id": "a",
-          "text": "internet, always \\$50",
-          "feedback": "The sum is fixed."
+          "text": "Bank A, because its rate is twice as high",
+          "feedback": "\\$60 of interest, and \\$60 of fees: nothing is left."
         },
         {
           "id": "b",
-          "text": "car insurance, the same each month",
-          "feedback": "The sum is fixed."
+          "text": "Credit union B, which brings \\$30"
         },
         {
           "id": "c",
-          "text": "a power bill that jumps between \\$60 and \\$240"
+          "text": "App C, because it brings \\$80",
+          "feedback": "She wants it safe, and nobody insures the app."
         }
       ],
-      "answer": "c",
+      "answer": "b",
       "hints": [
         {
-          "text": "Which one could empty your account by surprise?",
+          "text": "Work out what is left after the fees.",
           "cost": 0.25
         }
       ],
-      "explanation": "A large bill in a cold month could cause an overdraft. It is better to look first.",
-      "difficulty": 2.2
+      "explanation": "A: 60 − 60 = 0. B: 1.5% of 2,000 = 30. C would bring 80, but without protection.",
+      "difficulty": 2.2,
+      "sources": ["insured"]
     },
     {
-      "id": "t-system",
+      "id": "t-borrow",
       "type": "choice",
-      "skills": ["social-studies.economics.bills-and-records"],
-      "prompt": "Which system will still work in a year?",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "Many families and firms suddenly want loans. What happens to the rate that banks offer savers, and why?",
       "options": [
         {
           "id": "a",
-          "text": "ten minutes each Sunday, one folder for each kind"
+          "text": "It rises, because banks need more deposits to lend."
         },
         {
           "id": "b",
-          "text": "one evening in December to write down the whole year",
-          "feedback": "Nobody remembers a whole year."
+          "text": "It falls, because banks earn enough with the loans.",
+          "feedback": "They first need the money that they lend."
         },
         {
           "id": "c",
-          "text": "a list in your head, checked when money runs out",
-          "feedback": "Then it is too late."
+          "text": "It stays, because savers and borrowers have no link.",
+          "feedback": "The savers’ money is what the bank lends."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "Which one is small and regular?",
+          "text": "Where does the money for the loans come from?",
           "cost": 0.25
         }
       ],
-      "explanation": "Small steps on a fixed day survive a busy week.",
+      "explanation": "More demand for loans means more demand for deposits. So the price of deposits, the interest, goes up.",
       "difficulty": 1.7
     },
     {
-      "id": "t-data",
-      "type": "multi",
-      "skills": ["social-studies.economics.bills-and-records"],
-      "prompt": "Who has a good reason to ask for some of your money data? Choose all that fit.",
-      "options": [
+      "id": "t-two-apps",
+      "type": "match",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "App Dune: fee of 2% for money at once, balance not insured. App Reef: money after 3 days for free, balance insured by a partner bank. Match each person with the better choice.",
+      "pairs": [
         {
           "id": "a",
-          "text": "a bank where you open an account"
+          "left": "Lou needs \\$30 tonight, and keeps no money there",
+          "right": "Dune, for a fee of 60 cents"
         },
         {
           "id": "b",
-          "text": "a landlord when you apply for an apartment"
-        },
-        {
-          "id": "c",
-          "text": "a stranger who calls about a prize",
-          "feedback": "A real prize costs nothing and needs no data."
-        },
-        {
-          "id": "d",
-          "text": "your employer, to send your pay"
+          "left": "Pia leaves \\$800 there for months",
+          "right": "Reef, or better a savings account"
         }
       ],
-      "answers": ["a", "b", "d"],
       "hints": [
         {
-          "text": "What do they need it for?",
+          "text": "Who needs it fast? Who needs it safe?",
           "cost": 0.25
         }
       ],
-      "explanation": "The bank, the landlord and the employer each need a part of it. Give each one only what is needed.",
-      "difficulty": 1.7,
-      "sources": ["share"]
-    }
-  ],
-  "parts": [
-    {
-      "id": "accounts",
-      "title": "Accounts",
-      "domains": ["social-studies.economics.bank-accounts"],
-      "floor": 0.5
+      "explanation": "Apps differ in fees, speed and protection. Read the conditions, also those of the partner bank.",
+      "difficulty": 2.2,
+      "sources": ["not-insured"]
     },
     {
-      "id": "bills",
-      "title": "Checks, bills and records",
-      "domains": ["social-studies.economics.bills-and-records"],
-      "floor": 0.5
+      "id": "t-areas",
+      "type": "match",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "Match each finding of a bank examiner with the area.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "“Bad loans have eaten most of its own money.”",
+          "right": "is it solvent?"
+        },
+        {
+          "id": "b",
+          "left": "“It hides a fee from its customers.”",
+          "right": "is it fair?"
+        },
+        {
+          "id": "c",
+          "left": "“It has not sent the reports that the rules ask for.”",
+          "right": "does it keep the law?"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it about money, people or rules?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Examiners check if a bank is sound, keeps the law and treats people fairly.",
+      "difficulty": 1.7,
+      "sources": ["regulators"]
+    },
+    {
+      "id": "t-state",
+      "type": "choice",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "First State Bank has a license from the state of Ohio. A customer has a complaint that the bank does not answer. Which office does she ask first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the police in her town",
+          "feedback": "It is no crime, but a complaint."
+        },
+        {
+          "id": "b",
+          "text": "the credit union association",
+          "feedback": "It is a bank, and no credit union."
+        },
+        {
+          "id": "c",
+          "text": "the state’s department for banks"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who gave the bank its license?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each state has an office that licenses and checks its banks, and takes complaints. The name differs from state to state.",
+      "difficulty": 1.7,
+      "sources": ["regulators"]
+    },
+    {
+      "id": "t-age",
+      "type": "match",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "Match each person with the account that fits.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a boy of 16 with a summer job",
+          "right": "one that a parent opens with him"
+        },
+        {
+          "id": "b",
+          "left": "a woman whose income is low and jumps",
+          "right": "one with no fee and no minimum"
+        },
+        {
+          "id": "c",
+          "left": "a man of 80 who sees badly",
+          "right": "one with help at a desk, and large print"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What would get in the way for each of them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Age and income change what a good account is. A high rate is of no use if fees eat it up.",
+      "difficulty": 1.7,
+      "sources": ["open-account"]
+    },
+    {
+      "id": "t-compare-cash",
+      "type": "choice",
+      "skills": ["social-studies.economics.bank-accounts"],
+      "prompt": "Leo cashes a \\$700 check. His bank does it for free, but the way there costs \\$3 by bus. A check-cashing shop next door takes 2%. A supermarket takes \\$5. Which is cheapest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the bank: \\$3"
+        },
+        {
+          "id": "b",
+          "text": "the shop: he can walk there",
+          "feedback": "2% of 700 is \\$14."
+        },
+        {
+          "id": "c",
+          "text": "the supermarket: \\$5",
+          "feedback": "The bus to the bank costs less."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Work out all three, with the bus.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "\\$3, \\$14 and \\$5. Over 26 paydays, the shop costs him \\$286 more than the bank.",
+      "difficulty": 2.2,
+      "sources": ["bank-on-it"]
     }
   ]
 }

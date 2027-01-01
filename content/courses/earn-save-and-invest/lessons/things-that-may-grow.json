@@ -5,13 +5,13 @@
   "summary": "Name common kinds of assets, what they pay, and how fast you can sell them.",
   "skills": ["social-studies.economics.first-investments"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
       "type": "text",
       "title": "Grandma’s three papers",
-      "body": "Grandma dies and leaves three papers: “100 shares”, “bond, 5%” and “deed of a house”. The family needs \\$3,000 by Friday. Which paper can help?"
+      "body": "Grandma has three papers in her desk: “100 shares”, “bond, 5%” and “deed of a house”. She needs \\$3,000 by Friday. Which paper can help?"
     },
     {
       "id": "two-ways",
@@ -27,14 +27,132 @@
         "src": "media/assets.svg",
         "alt": "Table. CD: interest, after its term. Bond: interest, mostly easy to sell. Stock: maybe dividends, in seconds. Fund: both, in a day. House: rent, months."
       },
-      "body": "A *CD* is a deposit that you leave in the bank for a fixed time. A *deed* is the paper that says whose house it is. A stock on an exchange has a buyer at once. A house needs a buyer, papers and patience.",
+      "body": "A *stock* is a small part of a firm. A *bond* is a loan to a firm or a state. A *fund* is a basket of many stocks or bonds. A *CD* is a deposit that you leave in the bank for a fixed time. A *deed* is the paper that says whose house it is. A stock on an exchange has a buyer at once. A house needs a buyer, papers and patience.",
       "sources": ["smart"]
+    },
+    {
+      "id": "try-kinds",
+      "type": "check",
+      "title": "What do you own?",
+      "item": {
+        "id": "assets-all",
+        "type": "match",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "Match each sentence with the asset.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“I own a small part of a bakery chain.”",
+            "right": "stock"
+          },
+          {
+            "id": "b",
+            "left": "“The state owes me \\$1,000 until 2031.”",
+            "right": "bond"
+          },
+          {
+            "id": "c",
+            "left": "“My \\$50 are spread over 300 firms.”",
+            "right": "fund"
+          },
+          {
+            "id": "d",
+            "left": "“My tenant pays me each month.”",
+            "right": "house for rent"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Do you own, or did you lend? One thing, or many?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each one can bring payments, a higher price, or both.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "try-growth",
+      "type": "check",
+      "title": "Payments or growth?",
+      "item": {
+        "id": "grow-pay",
+        "type": "match",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "Match each person with what fits.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Mr. Ives, 70, needs money each month.",
+            "right": "bonds that pay interest twice a year"
+          },
+          {
+            "id": "b",
+            "left": "Jan, 24, wants the most in 40 years.",
+            "right": "a fund of stocks that may grow"
+          },
+          {
+            "id": "c",
+            "left": "Kay needs her \\$2,000 in May.",
+            "right": "a savings account"
+          }
+        ],
+        "hints": [
+          {
+            "text": "When does the person need the money?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Payments now, growth later, or safety: no asset is best at all three.",
+        "difficulty": 1.35
+      }
     },
     {
       "id": "price",
       "type": "text",
       "title": "Where do you find a price?",
       "body": "Each stock and fund has a short name, its *ticker*. Look it up on the site of an exchange, or in a money app. You see the last price, and how much it went up or down today. For a bond, you see its price for each \\$100.\n\nTry it with an adult: pick one firm that you know, and write down its price on Monday and on Friday."
+    },
+    {
+      "id": "try-find",
+      "type": "check",
+      "title": "Find the price",
+      "item": {
+        "id": "price-where",
+        "type": "match",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "Where do you look? Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a stock on an exchange",
+            "right": "search its ticker"
+          },
+          {
+            "id": "b",
+            "left": "a fund",
+            "right": "the fund’s own page, or its ticker"
+          },
+          {
+            "id": "c",
+            "left": "a bond of a city",
+            "right": "a bond page: price for each \\$100"
+          },
+          {
+            "id": "d",
+            "left": "a house",
+            "right": "prices of like houses sold near it"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which of them has a new price each second?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Stocks have a price at once. For a house, you only have a good guess until it is sold.",
+        "difficulty": 1.35
+      }
     },
     {
       "id": "worked",
@@ -139,7 +257,7 @@
         "id": "sell-fast",
         "type": "choice",
         "skills": ["social-studies.economics.first-investments"],
-        "prompt": "Which paper of Grandma’s can become cash by Friday?",
+        "prompt": "What is the *surest* way for Grandma to have cash by Friday?",
         "options": [
           {
             "id": "a",
@@ -152,8 +270,8 @@
           },
           {
             "id": "c",
-            "text": "none of them",
-            "feedback": "One can be sold at once."
+            "text": "the bond of a small town",
+            "feedback": "It may take longer to find a buyer who pays a fair price."
           }
         ],
         "answer": "b",
@@ -163,7 +281,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "Shares on an exchange can be sold in seconds. But the family has to take the price of that day.",
+        "explanation": "Shares on an exchange can be sold in seconds. But Grandma has to take the price of that day.",
         "difficulty": 1.35
       }
     },

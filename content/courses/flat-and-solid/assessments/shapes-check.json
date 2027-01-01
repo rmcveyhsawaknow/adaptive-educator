@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "shapes-check",
-  "minutes": 40,
+  "minutes": 42,
   "title": "Show what you can do",
-  "summary": "Twenty-seven questions and tasks about areas, nets, circles and volumes.",
+  "summary": "Twenty-eight questions and tasks about areas, nets, circles and volumes.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -331,6 +331,37 @@
           "feedback": "You left out the height."
         }
       ]
+    },
+    {
+      "id": "check-cubes-edges",
+      "type": "choice",
+      "skills": ["math.geometry.solids"],
+      "prompt": "A box is $2$ feet long, $1\\frac{1}{2}$ feet wide and $\\frac{1}{2}$ foot high. Ada fills it with cubes that have edges of $\\frac{1}{2}$ foot. It takes 4 × 3 × 1 = 12 cubes. Ben multiplies the edges: 2 × $1\\frac{1}{2}$ × $\\frac{1}{2}$ = $1\\frac{1}{2}$ cubic feet. Why do **both** tell the same volume?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 is always the same as $1\\frac{1}{2}$.",
+          "feedback": "12 of what? Look at the size of one of the cubes."
+        },
+        {
+          "id": "b",
+          "text": "Each cube is $\\frac{1}{8}$ cubic foot, and 12 of them are $1\\frac{1}{2}$."
+        },
+        {
+          "id": "c",
+          "text": "Each cube is $\\frac{1}{2}$ cubic foot, and 12 of them are 6.",
+          "feedback": "A cube with edges of 1 foot holds 2 × 2 × 2 small ones."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many of the small cubes fit into 1 cubic foot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 small cubes fit into 1 cubic foot, so each is $\\frac{1}{8}$. And $\\frac{12}{8} = 1\\frac{1}{2}$. Counting and multiplying give the same volume.",
+      "difficulty": 1.0
     },
     {
       "id": "check-prism-volume",

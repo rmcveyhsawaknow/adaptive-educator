@@ -5,7 +5,7 @@
   "summary": "Use unit prices, coupons and discounts, and compare ways to spend less.",
   "skills": ["social-studies.economics.spend-with-care"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -29,6 +29,37 @@
       "type": "text",
       "title": "More ways to show a price",
       "body": "- *“30% off”*: off which price? Look at the last price.\n- *Coupon*: \\$1 off is good only if you wanted the thing anyway.\n- *“Buy 2, get 1 free”*: a third off, if you need three.\n- *“2 for \\$5”*: often you can buy one for \\$2.50.\n\nA cheap thing that you throw away is not cheap."
+    },
+    {
+      "id": "try-coupon",
+      "type": "check",
+      "title": "Coupon or discount?",
+      "item": {
+        "id": "coupon-all",
+        "type": "numeric",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "Jeans cost \\$50. You can use a \\$12 coupon *or* get 20% off. How many dollars do you pay with the better one?",
+        "answer": 38,
+        "mistakes": [
+          {
+            "answer": 40,
+            "feedback": "This is with 20% off. Work out the coupon, too."
+          },
+          {
+            "answer": 10,
+            "feedback": "This is what 20% takes off."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each one take off?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20% of 50 is 10. The coupon takes off 12, so you pay 38. At \\$80, the 20% would be better.",
+        "difficulty": 0.95,
+        "unit": "dollars"
+      }
     },
     {
       "id": "worked",
@@ -140,6 +171,43 @@
       "type": "text",
       "title": "The price is not the quality",
       "body": "Add your own search. How long does it last? What do tests say? What did people say who have had it for a year?\n\nOther ways to spend less:\n\n- *Ask for less*: at a flea market, you can talk about the price.\n- *Buy used, borrow or share*.\n- *Cut a small daily cost*: a \\$2 drink each school day is \\$360 in 180 days.\n\nComparing shops works best for large things. For small daily things, a habit saves more."
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "Ask for less",
+      "item": {
+        "id": "ask-less",
+        "type": "choice",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "At a flea market, a lamp has a \\$20 tag. You have seen the same one for \\$14. What is the best thing to say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Your price is a joke.”",
+            "feedback": "This makes no friend, and no deal."
+          },
+          {
+            "id": "b",
+            "text": "“I saw it for \\$14. Would you take \\$15?”"
+          },
+          {
+            "id": "c",
+            "text": "nothing, because a price can’t change",
+            "feedback": "At a flea market, it often can."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What makes your offer fair?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A friendly offer with a fact often works. If not, you still know where to buy it for \\$14.",
+        "difficulty": 0.95,
+        "sources": ["handbook"]
+      }
     },
     {
       "id": "try-ways",

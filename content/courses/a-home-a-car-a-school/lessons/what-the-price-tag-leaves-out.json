@@ -5,7 +5,7 @@
   "summary": "Work out the full cost of a thing that lasts for years, with taxes, and weigh costs and benefits.",
   "skills": ["social-studies.economics.big-purchases"],
   "modalities": ["read", "interact"],
-  "minutes": 17,
+  "minutes": 19,
   "steps": [
     {
       "id": "hook",
@@ -150,6 +150,38 @@
       "sources": ["sales-tax", "property-tax", "gas-tax"]
     },
     {
+      "id": "try-house-tax",
+      "type": "check",
+      "title": "The tax that comes back",
+      "item": {
+        "id": "house-tax",
+        "type": "numeric",
+        "skills": ["social-studies.economics.big-purchases"],
+        "prompt": "A town takes 1.5% of the value of a house as property tax each year. A house is worth \\$220,000. How many dollars is this a *month*?",
+        "answer": 275,
+        "mistakes": [
+          {
+            "answer": 3300,
+            "feedback": "This is a whole year."
+          },
+          {
+            "answer": 330,
+            "feedback": "Divide the year by 12."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First 1.5% for the year. Then share it over 12 months.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.015 × 220,000 = 3,300 a year, and 3,300 ÷ 12 = 275 a month. It stays, even when the house is paid off.",
+        "difficulty": 1.8,
+        "unit": "dollars",
+        "sources": ["property-tax"]
+      }
+    },
+    {
       "id": "try-tax",
       "type": "check",
       "title": "With the tax",
@@ -217,7 +249,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "The tax on a house comes every year, so over time it can cost more than the taxes at the purchase.",
+        "explanation": "The tax on a house comes every year, so over time it can cost more than the taxes at the purchase. For the sofa, note one thing: most states want their own tax from people who live there, even if they buy on the other side of the border.",
         "difficulty": 2.75,
         "sources": ["property-tax", "sales-tax", "gas-tax"]
       }
@@ -227,6 +259,47 @@
       "type": "text",
       "title": "A full cost-benefit analysis",
       "body": "For a real decision, write down four things:\n\n1. all costs in dollars, now and later\n2. all benefits in dollars, now and later\n3. what can’t be counted: fun, stress, safety, other people\n4. what else the money could do\n\nThen look at your SMART goal, and decide. A benefit that you can’t count is still a benefit."
+    },
+    {
+      "id": "try-goal-cba",
+      "type": "check",
+      "title": "Start with the goal",
+      "item": {
+        "id": "cba-goal",
+        "type": "match",
+        "skills": ["social-studies.economics.big-purchases"],
+        "prompt": "Dee’s goal: “By September, I spend less than 5 hours a week on the way to work.” She thinks about a car for \\$380 a month. Match each point with its place in the analysis.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "She saves 6 hours a week.",
+            "right": "a benefit that meets the goal"
+          },
+          {
+            "id": "b",
+            "left": "\\$380 a month for car, gas and insurance",
+            "right": "a cost in dollars"
+          },
+          {
+            "id": "c",
+            "left": "Traffic makes her nervous.",
+            "right": "a cost that you can’t count"
+          },
+          {
+            "id": "d",
+            "left": "With \\$380 a month, she could move closer.",
+            "right": "what else the money could do"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it good or bad? Is it in dollars? Is it another way to the goal?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Write points without a number down, too. Then ask: does the choice reach the goal, and is there a cheaper way?",
+        "difficulty": 2.3
+      }
     },
     {
       "id": "try-cba",

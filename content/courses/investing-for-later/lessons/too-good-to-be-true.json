@@ -5,7 +5,7 @@
   "summary": "Recognize investment fraud, know what to do, and see why gambling is no investment.",
   "skills": ["social-studies.economics.investor-protection"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "hook",
@@ -139,6 +139,51 @@
       "sources": ["scams", "feel-good"]
     },
     {
+      "id": "try-report",
+      "type": "check",
+      "title": "Where to report it",
+      "item": {
+        "id": "report-where",
+        "type": "multi",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "Sami’s cousin has lost \\$2,000 to a false fund. Where should he report it? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "to the state’s securities office"
+          },
+          {
+            "id": "b",
+            "text": "to the SEC"
+          },
+          {
+            "id": "c",
+            "text": "to the man who sold it to him",
+            "feedback": "He would only win time."
+          },
+          {
+            "id": "d",
+            "text": "to his bank"
+          },
+          {
+            "id": "e",
+            "text": "to nobody, because it is his own fault",
+            "feedback": "Thieves count on this shame."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Who can stop a payment, and who can go after the thief?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bank may stop a payment. The offices can warn others and take the case to court. The police take a report as well.",
+        "difficulty": 2.3,
+        "sources": ["scams"]
+      }
+    },
+    {
       "id": "try-victim",
       "type": "check",
       "title": "The second bite",
@@ -179,8 +224,50 @@
       "id": "gamble",
       "type": "text",
       "title": "A bet is not an investment",
-      "body": "When you own a broad fund, you own firms that make goods, so all owners *together* can gain. In a lottery, a casino or a sports bet, no goods are made, and the house keeps a part. So all players together *must* lose.\n\nTo win one large US lottery, you need five numbers of 69 and one of 26. The chance is 1 in 292,201,338.\n\nBetting can become an **addiction**: people play longer than they meant to, borrow, lie, and chase what they lost. The costs go far beyond money: missed work and school, debts, broken families, and theft. Society pays, too. About 4% of boys from 14 to 21 have had a problem with it, says one study. There are free helplines, and treatment works for most people.",
+      "body": "When you own a broad fund, you own firms that make goods, so all owners *together* can gain. In a lottery, a casino or a sports bet, no goods are made, and the house keeps a part. So all players together *must* lose.\n\nTo win one large US lottery, you need five numbers of 69 and one of 26. The chance is 1 in 292,201,338.\n\nBetting can become an **addiction**: people play longer than they meant to, borrow, lie, and chase what they lost. The costs go far beyond money: missed work and school, debts, broken families, and theft. Society pays, too. About 4% of boys from 14 to 21 have had a problem with it, says one study. There are free helplines, and treatment works for most people. To find help, search for “problem gambling” with the name of your state, or ask a school counselor, a doctor or an adult whom you trust.",
       "sources": ["teens", "impact"]
+    },
+    {
+      "id": "try-addict",
+      "type": "check",
+      "title": "More than money",
+      "item": {
+        "id": "gamble-costs",
+        "type": "match",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "Devon, 19, can’t stop betting on games. Match each cost with the one who carries it.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "He borrows on three cards.",
+            "right": "Devon himself: debts"
+          },
+          {
+            "id": "b",
+            "left": "He takes \\$300 from his sister.",
+            "right": "his family: trust and money"
+          },
+          {
+            "id": "c",
+            "left": "He sleeps badly and misses shifts.",
+            "right": "his employer: work that is not done"
+          },
+          {
+            "id": "d",
+            "left": "He needs treatment, and a court case follows a theft.",
+            "right": "all of us: public money"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who feels each one first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An addiction costs far more than the bets. It is an illness, and early help works for most people.",
+        "difficulty": 1.8,
+        "sources": ["teens", "impact"]
+      }
     },
     {
       "id": "worked",

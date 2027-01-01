@@ -6,26 +6,26 @@ Department of education: [Kentucky Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 217 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 75 + 17 of 109, and 14 with a helper  | 75 + 17 of 109, and 14 with a helper  |
-| Math           | 3-5    | 145 + 9 of 160, and 1 with a helper   | 145 + 9 of 160, and 1 with a helper   |
-| Math           | 6-8    | 134 + 10 of 147                       | 134 + 10 of 147                       |
-| Math           | 9-12   | 196 + 24 of 306, and 5 with a helper  | 196 + 24 of 306, and 5 with a helper  |
+| Math           | K-2    | 76 + 16 of 109, and 14 with a helper  | 76 + 16 of 109, and 14 with a helper  |
+| Math           | 3-5    | 125 + 18 of 160, and 1 with a helper  | 125 + 18 of 160, and 1 with a helper  |
+| Math           | 6-8    | 136 + 8 of 147                        | 136 + 8 of 147                        |
+| Math           | 9-12   | 202 + 22 of 306, and 5 with a helper  | 202 + 22 of 306, and 5 with a helper  |
 | English        | K-2    | 72 + 50 of 262, and 62 with a helper  | 72 + 50 of 262, and 62 with a helper  |
-| English        | 3-5    | 123 + 28 of 247, and 52 with a helper | 123 + 28 of 247, and 52 with a helper |
-| English        | 6-8    | 104 + 14 of 205, and 38 with a helper | 104 + 14 of 205, and 38 with a helper |
-| English        | 9-12   | 40 + 28 of 133, and 39 with a helper  | 40 + 28 of 133, and 39 with a helper  |
+| English        | 3-5    | 124 + 27 of 247, and 52 with a helper | 124 + 27 of 247, and 52 with a helper |
+| English        | 6-8    | 127 + 12 of 205, and 38 with a helper | 127 + 12 of 205, and 38 with a helper |
+| English        | 9-12   | 44 + 20 of 133, and 43 with a helper  | 44 + 20 of 133, and 43 with a helper  |
 | Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science        | 3-5    | 42 + 2 of 45, and 1 with a helper     | 42 + 2 of 45, and 1 with a helper     |
-| Science        | 6-8    | 58 + 1 of 59                          | 58 + 1 of 59                          |
+| Science        | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
 | Science        | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies | K-2    | 28 + 46 of 98, and 2 with a helper    | 28 + 46 of 98, and 2 with a helper    |
-| Social studies | 3-5    | 17 + 54 of 99, and 3 with a helper    | 17 + 54 of 99, and 3 with a helper    |
-| Social studies | 6-8    | 8 + 68 of 127, and 3 with a helper    | 8 + 68 of 127, and 3 with a helper    |
-| Social studies | 9-12   | 9 + 96 of 130                         | 9 + 96 of 130                         |
+| Social studies | K-2    | 29 + 45 of 98, and 2 with a helper    | 29 + 45 of 98, and 2 with a helper    |
+| Social studies | 3-5    | 21 + 48 of 99, and 5 with a helper    | 21 + 48 of 99, and 5 with a helper    |
+| Social studies | 6-8    | 14 + 62 of 127, and 3 with a helper   | 14 + 62 of 127, and 3 with a helper   |
+| Social studies | 9-12   | 29 + 76 of 130                        | 29 + 76 of 130                        |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Kentucky itself.
 

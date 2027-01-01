@@ -21,6 +21,43 @@
       "sources": ["oasdi"]
     },
     {
+      "id": "try-who",
+      "type": "check",
+      "title": "Who gets it?",
+      "item": {
+        "id": "ss-who",
+        "type": "match",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Match each person with the reason why Social Security pays.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Mr. Ott, 68, has stopped working.",
+            "right": "retired"
+          },
+          {
+            "id": "b",
+            "left": "Ms. Paz, 41, can never work again after an accident.",
+            "right": "disabled"
+          },
+          {
+            "id": "c",
+            "left": "Tim, 7, lost his mom, who had worked.",
+            "right": "survivor"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Old age, illness, or a death in the family?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is not only for old people. All three are paid from what workers and bosses pay in now.",
+        "difficulty": 0.95,
+        "sources": ["oasdi"]
+      }
+    },
+    {
       "id": "rate",
       "type": "text",
       "title": "Who pays how much?",
@@ -139,11 +176,88 @@
       "sources": ["ss-share"]
     },
     {
+      "id": "try-part",
+      "type": "check",
+      "title": "Dollars or part?",
+      "item": {
+        "id": "ss-part",
+        "type": "choice",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Use the table. Al earned \\$1,000 a month, and Bea earned \\$6,000. What is true when they retire?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bea gets 90% of the pay that she had before.",
+            "feedback": "2,670 is less than half of 6,000."
+          },
+          {
+            "id": "b",
+            "text": "Bea gets more, but Al keeps a larger part."
+          },
+          {
+            "id": "c",
+            "text": "Al gets more dollars than Bea.",
+            "feedback": "900 is less than 2,670."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare the dollars. Then compare each sum with the old pay.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Al keeps about 90%, and Bea about 45%. So people who earn more need more savings of their own.",
+        "difficulty": 1.45,
+        "sources": ["ss-share"]
+      }
+    },
+    {
       "id": "income",
       "type": "text",
       "title": "Nearly all income is taxed",
       "body": "There is also **income tax**. It counts wages, tips, pay for each sale, interest, gains and money from your own business.\n\nWho earns more pays more, and often a larger part. Here is a made-up country: no tax on the first \\$15,000, then 10%. With \\$20,000, you pay \\$500. With \\$45,000, you pay \\$3,000.\n\nTips count, too. A waiter tells the boss each month how much came in. From 2025 to 2028, many workers may leave tips out when they work out *income* tax. Social Security still takes its part.",
       "sources": ["gross", "brackets", "tips", "tips-off"]
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "What counts?",
+      "item": {
+        "id": "taxed-all",
+        "type": "multi",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Rio adds up the year. Which sums count as income that can be taxed? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "\\$3,200 of tips at the diner"
+          },
+          {
+            "id": "b",
+            "text": "\\$40 of interest from the bank"
+          },
+          {
+            "id": "c",
+            "text": "\\$900 from a small weekend business"
+          },
+          {
+            "id": "d",
+            "text": "\\$100 that a friend paid back",
+            "feedback": "This was Rio’s own money."
+          }
+        ],
+        "answers": ["a", "b", "c"],
+        "hints": [
+          {
+            "text": "Which sums did Rio earn?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tips count, too, and Rio has to report them. For some years, a part of the tips may be left out of income tax, but they still have to be reported.",
+        "difficulty": 0.95,
+        "sources": ["gross", "tips", "tips-off"]
+      }
     },
     {
       "id": "try-tax",

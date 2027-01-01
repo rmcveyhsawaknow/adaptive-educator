@@ -5,7 +5,7 @@
   "summary": "Weigh payday loans, pawnshops, check cashing and other quick services against a bank or credit union.",
   "skills": ["social-studies.economics.credit-offers"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -17,8 +17,53 @@
       "id": "kinds",
       "type": "text",
       "title": "Outside the bank",
-      "body": "Some businesses sell money services without being a bank. They are called **alternative financial services**.\n\n- A **payday loan**: a small loan until the next paycheck, for a fee\n- A **pawnshop**: a loan for a thing you leave there. If you do not pay, the shop keeps it\n- A **car title loan**: a short loan with your car as the pledge. Some states, such as Michigan, do not allow it\n- **Check cashing**: cash for a check at once, for a part of it\n- **Rent-to-own**: you rent a thing until you have paid enough to own it\n- A **refund loan**: a loan on the tax refund that you wait for",
+      "body": "Some businesses sell money services without being a bank. They are called **alternative financial services**.\n\n- A **payday loan**: a small loan until the next paycheck, for a fee\n- A **pawnshop**: a loan for a thing you leave there. If you do not pay, the shop keeps it\n- A **car title loan**: a short loan with your car as the pledge. Some states, such as Michigan, do not allow it\n- **Check cashing**: cash for a check at once, for a part of it\n- **Rent-to-own**: you rent a thing until you have paid enough to own it\n- A **refund loan**: a loan on the tax refund that you wait for\n- *Pay in four*: an app lets you pay for a purchase in four parts. Often there is no interest, but a missed part can bring a fee",
       "sources": ["payday", "title-loan", "basics"]
+    },
+    {
+      "id": "try-which",
+      "type": "check",
+      "title": "Bank or not?",
+      "item": {
+        "id": "which-services",
+        "type": "multi",
+        "skills": ["social-studies.economics.credit-offers"],
+        "prompt": "Which of these are *alternative* financial services? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a loan on your car from a title lender"
+          },
+          {
+            "id": "b",
+            "text": "a savings account at a bank",
+            "feedback": "A bank is the usual kind."
+          },
+          {
+            "id": "c",
+            "text": "cash for a check at a shop, for 2% of it"
+          },
+          {
+            "id": "d",
+            "text": "a small loan from a credit union",
+            "feedback": "A credit union is the usual kind, like a bank."
+          },
+          {
+            "id": "e",
+            "text": "a couch that you rent until it is yours"
+          }
+        ],
+        "answers": ["a", "c", "e"],
+        "hints": [
+          {
+            "text": "Which ones do not come from a bank or a credit union?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Title loans, check cashing and rent-to-own come from other businesses. They are fast, and they cost more.",
+        "difficulty": 1.2,
+        "sources": ["title-loan", "basics"]
+      }
     },
     {
       "id": "worked",

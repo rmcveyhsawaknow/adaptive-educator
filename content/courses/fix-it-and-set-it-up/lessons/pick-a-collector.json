@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "pick-a-collector",
+  "title": "Pick a collector",
+  "summary": "Compare devices that collect data, and know how far to trust them.",
+  "skills": ["computing.data.data-cycle"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "control"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-jobs",
+        "type": "choice",
+        "skills": ["computing.data.data-cycle"],
+        "prompt": "A car beeps when you back up to a wall. What is the beep?",
+        "options": [
+          {
+            "id": "a",
+            "text": "input",
+            "feedback": "The sensor at the back is the input."
+          },
+          {
+            "id": "b",
+            "text": "output"
+          },
+          {
+            "id": "c",
+            "text": "storage",
+            "feedback": "Nothing is kept."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does it bring data in, or give a result?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The beep tells you the result.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Every hour, also at night",
+      "body": "A person could look at the tank every hour, also at night. A device does it without getting tired. But which one? And is it right?"
+    },
+    {
+      "id": "kinds",
+      "type": "image",
+      "title": "Who collects what?",
+      "image": {
+        "src": "media/collectors.svg",
+        "alt": "Table: soil or level sensor, GPS receiver, barcode scanner, RFID reader and wristband. For each, what it collects and what to watch out for."
+      },
+      "body": "A **sensor** turns something in the world, such as light, heat or water, into a signal. A *GPS receiver* works out where it is from the time signals of at least four satellites. A scanner reads the bars on a label. **RFID** uses radio: the reader sends out waves, and a small tag answers with its number.",
+      "sources": ["nist-gps", "rfid"]
+    },
+    {
+      "id": "compare",
+      "type": "text",
+      "title": "Two ways to count boxes",
+      "body": "Compare a barcode and an RFID tag. The scanner must see the bars, and it reads one after another. An RFID reader needs no clear view and is very fast. But it costs more. And anyone with a fitting reader may be able to read the tag.",
+      "sources": ["rfid"]
+    },
+    {
+      "id": "trust",
+      "type": "text",
+      "title": "How far can you trust it?",
+      "body": "No device is perfect. GPS finds a place to about 5 meters. In a test of 7 wristbands with 60 people, 6 of them got the pulse right to within 5%. But the best was 27% off for the energy people used. So ask of each number: was it measured, or worked out by a guess?",
+      "sources": ["nist-gps", "stanford"]
+    },
+    {
+      "id": "place",
+      "type": "text",
+      "title": "The right place",
+      "body": "Where you put a sensor matters, too. A soil sensor has to touch the soil, with no air gap. And one spot does not speak for a whole field, so farmers put in several.",
+      "sources": ["umn-soil"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The club wants to know if the back bed is drier than the front bed. How do they collect the data?",
+      "work": [
+        "Water in soil is what counts, so they need soil sensors.",
+        "One sensor in each bed could sit in an odd spot. They take three for each bed.",
+        "They read all six at the same hour, for a week, and write down the unit."
+      ],
+      "answer": "Three soil sensors in each bed, read at the same time each day. Then they compare the averages."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-collector",
+        "type": "choice",
+        "skills": ["computing.data.data-cycle"],
+        "prompt": "A shop wants to count all shirts in closed boxes, fast. Which device fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a barcode scanner",
+            "feedback": "It must see each label, so they would open every box."
+          },
+          {
+            "id": "b",
+            "text": "an RFID reader with a tag on each shirt"
+          },
+          {
+            "id": "c",
+            "text": "a GPS receiver in each box",
+            "feedback": "It tells where the box is, to a few meters. It does not count shirts."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "The boxes are closed. Which device needs no clear view?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Radio waves do not need a clear view of the tag.",
+        "difficulty": 0.5,
+        "sources": ["rfid"]
+      },
+      "others": [
+        {
+          "id": "try-gps",
+          "type": "choice",
+          "skills": ["computing.data.data-cycle"],
+          "prompt": "You want to draw a map of the path you walk. Which device collects the data?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a light sensor",
+              "feedback": "It tells how bright it is."
+            },
+            {
+              "id": "b",
+              "text": "a barcode scanner",
+              "feedback": "It reads labels."
+            },
+            {
+              "id": "c",
+              "text": "a GPS receiver"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one knows where it is?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It finds the place where you are, again and again.",
+          "difficulty": 0,
+          "sources": ["nist-gps"]
+        },
+        {
+          "id": "try-limit",
+          "type": "choice",
+          "skills": ["computing.data.data-cycle"],
+          "prompt": "Could a phone with GPS tell in which of two beds, 1 meter apart, a plant stands?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, satellites see everything.",
+              "feedback": "They only send signals. They see nothing."
+            },
+            {
+              "id": "b",
+              "text": "No, it can be off by about 5 meters."
+            },
+            {
+              "id": "c",
+              "text": "Yes, if you wait for a day with a clear sky.",
+              "feedback": "The error is larger than 1 meter on any day."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare the error with the distance.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The error is larger than the distance between the beds.",
+          "difficulty": 1,
+          "sources": ["nist-gps"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "One more",
+      "item": {
+        "id": "mean-soil",
+        "type": "numeric",
+        "skills": ["computing.data.data-cycle"],
+        "prompt": "Three soil sensors in one bed read 22%, 25% and 31%. What is the average, in percent?",
+        "answer": 26,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Add them, and divide by how many there are.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$22 + 25 + 31 = 78$, and $78 \\div 3 = 26$. The average speaks for the bed better than one spot.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "devices",
+      "type": "check",
+      "title": "Know the weak side",
+      "item": {
+        "id": "weak-side",
+        "type": "match",
+        "skills": ["computing.data.data-cycle"],
+        "prompt": "Each device has a weak side. Match them.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "GPS receiver",
+            "right": "It can be off by some meters."
+          },
+          {
+            "id": "p2",
+            "left": "barcode scanner",
+            "right": "It has to see the label."
+          },
+          {
+            "id": "p3",
+            "left": "RFID reader",
+            "right": "Others with a reader could read the tag, too."
+          },
+          {
+            "id": "p4",
+            "left": "wristband",
+            "right": "Some of its numbers are guesses."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one uses light? Which one uses radio?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "GPS finds a place, but not to the centimeter. A scanner needs a clear view, and radio waves do not. A wristband measures the pulse and guesses the energy.",
+        "difficulty": 0.5,
+        "sources": ["nist-gps", "rfid", "stanford"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "200 calories?",
+      "problem": "A wristband says that Mateo used 200 calories on his run. Would you plan a diet with this number?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Did the band measure the energy, or work it out?",
+        "How far off were the bands in the test?"
+      ],
+      "answer": "No. Bands measure pulse and movement, and then guess the energy. In the test, the best one was still off by 27% on average."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you plan the tank station, from the sensor to the tablet."
+    }
+  ]
+}

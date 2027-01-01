@@ -1,0 +1,259 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-fault",
+  "title": "Find the fault",
+  "summary": "Search for a fault in order, one change at a time.",
+  "skills": ["computing.systems.find-the-fault"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "place": {
+    "bay": "control"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-weight",
+        "type": "choice",
+        "skills": ["computing.systems.fit-for-the-task"],
+        "prompt": "A point on the list has the weight 3. What does this mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It matters a lot for the task."
+          },
+          {
+            "id": "b",
+            "text": "The device weighs 3 kilograms.",
+            "feedback": "It is not about kilograms."
+          },
+          {
+            "id": "c",
+            "text": "Three people wrote it down.",
+            "feedback": "It says how much the point counts."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do you multiply the rating by?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A high weight makes the rating count more.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No readings",
+      "body": "Monday, 8 o’clock. The tablet shows no readings since 7:00. “Buy a new sensor!” says Mateo. Would you?"
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Six steps",
+      "body": "Good fixers follow the same order. First, say exactly what is wrong, and since when. Second, think of causes. Third, test one cause, and start with the quick and easy ones. Fourth, fix it. Fifth, check that all of it works again. Sixth, write it down.",
+      "sources": ["york", "csun"]
+    },
+    {
+      "id": "easy",
+      "type": "text",
+      "title": "Quick and easy first",
+      "body": "Quick and easy comes first: Is it on? Is the cable in at both ends? Is the sound off? Do others have the same problem? What changed since it last worked? Then restart it. Many faults end right here.",
+      "sources": ["csun"]
+    },
+    {
+      "id": "half",
+      "type": "image",
+      "title": "Cut it in half",
+      "image": {
+        "src": "media/half.svg",
+        "alt": "A chain of four boxes: sensor, board, radio, tablet."
+      },
+      "body": "If that does not help, cut the chain in half. Check in the middle: is the level right on the board itself? If yes, sensor and board are fine, and the fault is in the radio or the tablet. One test, and half of the parts are cleared."
+    },
+    {
+      "id": "swap",
+      "type": "text",
+      "title": "Swap one part",
+      "body": "Or *swap*: put a part that you know is good in the place of the one you doubt. Say the keyboard does not work. Try it on another computer. If it works there, the keyboard is fine. Change only **one** thing at a time. If you change three and it works, you do not know what it was.",
+      "sources": ["csun"]
+    },
+    {
+      "id": "stop",
+      "type": "text",
+      "title": "When to stop",
+      "body": "Some faults are not yours to test. If a device or its battery is hot, bulging, leaking or smoking, or if it smells burnt, stop. Do not touch it. Move away, and tell an adult right away.",
+      "sources": ["wisconsin", "kent"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The tablet shows no readings. The level on the board itself is right. What does the club test next?",
+      "work": [
+        "Sensor and board are cleared.",
+        "Left are the radio and the tablet. Quick test: does another tablet get readings? No.",
+        "So the tablet is fine, too. That leaves the radio.",
+        "They change its cable, and nothing else. The readings are back."
+      ],
+      "answer": "It was the cable of the radio. A new sensor would have changed nothing."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-order",
+        "type": "order",
+        "skills": ["computing.systems.find-the-fault"],
+        "prompt": "The speaker of the club makes no sound. Put the steps in a good order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Say what is wrong: no sound since this morning, in all programs."
+          },
+          {
+            "id": "b",
+            "text": "Look if the sound is off and the cable is in."
+          },
+          {
+            "id": "c",
+            "text": "Try a speaker that surely works."
+          },
+          {
+            "id": "d",
+            "text": "Play a song to check the fix, and write it down."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you need to know before you test?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Describe, check the easy things, swap a part, then test and write it down.",
+        "difficulty": 1,
+        "sources": ["csun"]
+      },
+      "others": [
+        {
+          "id": "try-first",
+          "type": "choice",
+          "skills": ["computing.systems.find-the-fault"],
+          "prompt": "A screen stays black. What do you check first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "whether the chip inside is broken",
+              "feedback": "That is slow, and you would have to open it."
+            },
+            {
+              "id": "b",
+              "text": "whether it is on and the cable is in"
+            },
+            {
+              "id": "c",
+              "text": "whether a new screen is on sale this week",
+              "feedback": "You do not know yet if you need one."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which check is quick and easy?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It takes ten seconds, and it is a common cause.",
+          "difficulty": 0.5,
+          "sources": ["csun"]
+        },
+        {
+          "id": "try-three",
+          "type": "choice",
+          "skills": ["computing.systems.find-the-fault"],
+          "prompt": "Priya changes the cable, installs an update and restarts, all at once. Now it works. What does she know?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It was the cable.",
+              "feedback": "It could have been any of the three."
+            },
+            {
+              "id": "b",
+              "text": "It was the update.",
+              "feedback": "It could have been any of the three."
+            },
+            {
+              "id": "c",
+              "text": "It was one of the three."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many things did she change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Because she changed three things, she cannot tell which one helped.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "How far did it get?",
+      "item": {
+        "id": "half-test",
+        "type": "choice",
+        "skills": ["computing.systems.find-the-fault"],
+        "prompt": "A light at the end of a chain stays dark: *button, board, cable, light*. You press the button, and the board shows that it noticed. Which parts are cleared?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the button"
+          },
+          {
+            "id": "b",
+            "text": "the cable and the light",
+            "feedback": "The test did not reach them."
+          },
+          {
+            "id": "c",
+            "text": "all four",
+            "feedback": "The light is still dark."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How far did the signal get?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The signal of the button reached the board. The fault comes after that: in the board’s output, the cable or the light.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "A new sensor?",
+      "problem": "Mateo wants to buy a new sensor at once. What do you tell him?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which parts could it be?", "How could you clear the sensor for free?"],
+      "answer": "“Read the level on the board first. If it is right, the sensor works, and a new one would be wasted money.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: what do you do when you are stuck?"
+    }
+  ]
+}

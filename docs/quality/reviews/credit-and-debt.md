@@ -1,7 +1,7 @@
 # Review of Credit and debt
 
 - Verdict: passed
-- Fingerprint: 1b06fa189a79f45f
+- Fingerprint: 2e39078b25d890f4
 - Reviewed: 2026-12-31
 - Reviewer: [Money skills review](https://claude.ai/code/session_012bX6k6hFErTq93MFn3LmED). Not the author
 - Owner sign-off: not needed. A money course without tools, body models or safety steps
@@ -16,8 +16,8 @@
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no tools and no physical hazards
 - [x] Assessment items cover every skill at three difficulties, and none gives away another
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner. Every lab piece was tried on every wrong place
-- [x] The whole course was finished in 3D. PR 1727 changed no lab, so 3D was not played again
-- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`. All of it was played again after the corrections
+- [x] The whole course was finished in 3D. The whole course was played again on the version of PR 1755
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`. All of it was played again on the version of PR 1755
 - [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
 
 ## Found and fixed
@@ -29,7 +29,10 @@
 
 ## Not checked
 
-- The 3D view was played in full on the version of PR 1696. PR 1727 changed only wording, so only the flat view was played again.
 - No debt counselor or lawyer has read it.
 - No teacher has read the course, and no learner has tried it yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 - The read-aloud voice was not listened to.
+
+## Later changes
+
+- 2026-12-31, [#1755](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1755): corrections and new parts after the state evaluation ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)). The rights of an owner whose car is taken, the credit freeze, a fee in advance for debt relief and the four laws were added, and the order questions now have one right order. The first test became two, and a test about rights is new. Every change was read, every key and number was worked out again, every new source was opened, and every lab piece was tried on every wrong place. The points found in this recheck are in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1671#issuecomment-8268325524), and all are corrected. After that, the lessons and tests were played again in flat view.

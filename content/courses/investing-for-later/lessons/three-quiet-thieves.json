@@ -5,7 +5,7 @@
   "summary": "Work out what inflation, costs and taxes leave of a return.",
   "skills": ["social-studies.economics.investment-return-and-risk"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 18,
   "steps": [
     {
       "id": "hook",
@@ -129,6 +129,49 @@
       "title": "Thief number two: inflation",
       "body": "The *nominal* return is the number on the paper. The *real* return is what it buys: about nominal minus inflation. With 7% and inflation of 3%, you are 4% richer.\n\nTry it now: look up what a bank pays for a one-year CD today, and last year’s inflation. Take one from the other. Is anything left?",
       "sources": ["smart"]
+    },
+    {
+      "id": "several",
+      "type": "example",
+      "title": "Five years of rising prices",
+      "problem": "You keep \\$1,000 in a drawer for 5 years. Prices rise by 3% a year. What do you need after 5 years to buy the same?",
+      "work": [
+        "Year 1: 1,000 × 1.03 = \\$1,030.",
+        "Year 2: 1,030 × 1.03 = \\$1,060.90. Prices rise on the new prices.",
+        "After year 5: 1,000 × 1.03 × 1.03 × 1.03 × 1.03 × 1.03 = about \\$1,159."
+      ],
+      "answer": "About \\$1,159. An investment has to grow by 3% a year only to stand still."
+    },
+    {
+      "id": "try-years",
+      "type": "check",
+      "title": "Two years",
+      "item": {
+        "id": "years-real",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investment-return-and-risk"],
+        "prompt": "Prices rise by 5% a year. How many dollars do you need in 2 years to buy what costs \\$2,000 today?",
+        "answer": 2205,
+        "mistakes": [
+          {
+            "answer": 2200,
+            "feedback": "In the second year, prices rise on the *new* price."
+          },
+          {
+            "answer": 2100,
+            "feedback": "This is after one year."
+          }
+        ],
+        "hints": [
+          {
+            "text": "2,000 × 1.05, and then once more × 1.05.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,000 × 1.05 = 2,100, and 2,100 × 1.05 = 2,205. Now look up what a one-year CD pays today, and what prices did last year. Is the real rate above zero?",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      }
     },
     {
       "id": "try-real",

@@ -1,0 +1,290 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "change-the-lake",
+  "title": "Change the rules of the lake",
+  "summary": "You make a simulation of a fishery with birds in it, change what goes in, and compare the plans.",
+  "skills": ["science.earth.model-plans"],
+  "modalities": ["read", "interact"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-less-catch",
+        "type": "choice",
+        "skills": ["science.earth.model-plans"],
+        "prompt": "In the bay, boats that took 40 of each 100 fish caught less in the end than boats that took 25. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The fish learned to stay away from the nets.",
+            "feedback": "The model has no such rule."
+          },
+          {
+            "id": "b",
+            "text": "With 40 of 100, the boats were too full to work well.",
+            "feedback": "The model does not count the space on a boat."
+          },
+          {
+            "id": "c",
+            "text": "Too few fish were left to have young."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do the next fish come from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "New fish come from the stock. A small stock gives few young, so the catch falls.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "You make the rules",
+      "body": "A lake feeds a village and a colony of herons. The village asks: how much may we catch? Nobody wants to try it out on the real lake. So you make a simulation. It needs rules, a start, and something that you can change. (The lake and all numbers are made up.)"
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "Four rules",
+      "body": "The lake has room for 2,000 tons of fish. Each year:\n\n1. **New fish** = 0.4 × stock × free share. The free share is 1 − stock ÷ 2,000.\n2. **Catch** = stock × the share that the village allows.\n3. **Next stock** = stock + new fish − catch.\n4. **Herons**: 1 pair for each 20 tons of stock.\n\nRule 4 puts other living things into the model. So it has two results: fish for people, and birds."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Two years with 20 of 100",
+      "problem": "Start with 1,000 tons. The village may catch 20 of each 100 tons. Run two years.",
+      "work": [
+        "Free share: 1 − 1,000 ÷ 2,000 = 0.5. New fish: 0.4 × 1,000 × 0.5 = 200.",
+        "Catch: 1,000 × 0.2 = 200. Next stock: 1,000 + 200 − 200 = 1,000.",
+        "Year 2 is the same as year 1."
+      ],
+      "answer": "The stock stays at 1,000 tons, the village catches 200 tons each year, and 50 pairs of herons live there. The village takes just what grows back."
+    },
+    {
+      "id": "try-run",
+      "type": "check",
+      "title": "Run it with more boats",
+      "item": {
+        "id": "lake-thirty",
+        "type": "numeric",
+        "skills": ["science.earth.model-plans"],
+        "prompt": "Now the village catches **30 of each 100** tons. Start with 1,000 tons. How many tons are in the lake after **two** years? Round to whole tons each year.",
+        "answer": 828,
+        "mistakes": [
+          {
+            "answer": 900,
+            "feedback": "That is after one year."
+          },
+          {
+            "answer": 800,
+            "feedback": "In year 2, the stock is 900. Work out new fish and catch again."
+          },
+          {
+            "answer": 1000,
+            "feedback": "That is with 20 of 100."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Year 1: 1,000 + 200 − 300. In year 2, the free share is 1 − 900 ÷ 2,000 = 0.55.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Year 1: 900. Year 2: new fish 0.4 × 900 × 0.55 = 198, catch 270. 900 + 198 − 270 = 828.",
+        "difficulty": 2.4,
+        "tolerance": 1
+      },
+      "others": [
+        {
+          "id": "lake-herons",
+          "type": "numeric",
+          "skills": ["science.earth.model-plans"],
+          "prompt": "The model gives 1 pair of herons for each 20 tons of fish. How many pairs live at the lake with 828 tons? Round **down**.",
+          "answer": 41,
+          "mistakes": [
+            {
+              "answer": 16560,
+              "feedback": "Divide by 20."
+            },
+            {
+              "answer": 42,
+              "feedback": "41.4 pairs: round down."
+            }
+          ],
+          "hints": [
+            {
+              "text": "828 ÷ 20.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "828 ÷ 20 = 41.4, so 41 pairs.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "lake-reserve",
+          "type": "numeric",
+          "skills": ["science.earth.model-plans"],
+          "prompt": "Another rule: half of the lake is closed to boats, so they can only reach half of the stock. In the open half, they catch 30 of each 100 tons. Start with 1,000 tons. How many tons are in the lake after **two** years?",
+          "answer": 1092,
+          "mistakes": [
+            {
+              "answer": 1050,
+              "feedback": "That is after one year."
+            },
+            {
+              "answer": 828,
+              "feedback": "The boats reach only half of the stock."
+            }
+          ],
+          "hints": [
+            {
+              "text": "The catch is 0.3 × half of the stock. Year 1: 1,000 + 200 − 150.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Year 1: 1,050. Year 2: free share 0.475, new fish 199.5, catch 157.5. 1,050 + 199.5 − 157.5 = 1,092.",
+          "difficulty": 2.8,
+          "tolerance": 2
+        }
+      ]
+    },
+    {
+      "id": "try-change",
+      "type": "check",
+      "title": "Now with fewer",
+      "item": {
+        "id": "lake-ten",
+        "type": "numeric",
+        "skills": ["science.earth.model-plans"],
+        "prompt": "Start again with 1,000 tons. Now the village catches only **10 of each 100** tons. How many tons are in the lake after **two** years?",
+        "answer": 1188,
+        "mistakes": [
+          {
+            "answer": 1100,
+            "feedback": "That is after one year."
+          },
+          {
+            "answer": 1200,
+            "feedback": "In year 2, the stock is 1,100. Work out new fish and catch again."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Year 1: 1,000 + 200 − 100. In year 2, the free share is 0.45.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Year 1: 1,100. Year 2: new fish 0.4 × 1,100 × 0.45 = 198, catch 110. 1,100 + 198 − 110 = 1,188.",
+        "difficulty": 2.4,
+        "tolerance": 1
+      }
+    },
+    {
+      "id": "long",
+      "type": "text",
+      "title": "Let it run for a long time",
+      "body": "A computer runs the same rules until nothing changes any more.\n\n- 10 of 100: 1,500 tons in the lake, 150 tons of catch a year, 75 pairs of herons.\n- 20 of 100: 1,000 tons, 200 tons of catch, 50 pairs.\n- 30 of 100: 500 tons, 150 tons of catch, 25 pairs.\n\nSee the surprise: 10 and 30 of 100 give the same catch in the end. But with 30, the village needs three times as many boats and nets for it, and only a third of the herons are left."
+    },
+    {
+      "id": "try-decide",
+      "type": "check",
+      "title": "Decide with two results",
+      "item": {
+        "id": "lake-decide",
+        "type": "choice",
+        "skills": ["science.earth.model-plans"],
+        "prompt": "The village needs at least 140 tons of fish a year. A law protects at least 60 pairs of herons. Which rule fits, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "20 of 100, because it gives the largest catch, and the largest catch is always best for a village",
+            "feedback": "50 pairs of herons are fewer than the law asks for."
+          },
+          {
+            "id": "b",
+            "text": "10 of 100: 150 tons and 75 pairs keep to both"
+          },
+          {
+            "id": "c",
+            "text": "30 of 100, because it gives 150 tons, too",
+            "feedback": "25 pairs of herons are far too few."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Check both numbers for each rule.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only 10 of 100 gives at least 140 tons *and* at least 60 pairs. A model with one result would have hidden this.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-new-rule",
+      "type": "check",
+      "title": "Add a rule",
+      "item": {
+        "id": "lake-new-rule",
+        "type": "choice",
+        "skills": ["science.earth.model-plans"],
+        "prompt": "In reality, the village throws trash into the lake. It harms young fish. How do you put this into the model?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take a fixed number of herons away each year.",
+            "feedback": "Trash harms the young fish first. The herons follow from rule 4."
+          },
+          {
+            "id": "b",
+            "text": "Make the lake smaller for the boats.",
+            "feedback": "Boats are not the point here."
+          },
+          {
+            "id": "c",
+            "text": "Make the 0.4 in rule 1 smaller, for example 0.3, and run it again."
+          },
+          {
+            "id": "d",
+            "text": "Leave the rules as they are, and lower the result in the end by a number that looks right.",
+            "feedback": "Then the model does not show how it works."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which rule stands for the young fish?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.4 says how well the fish have young. With fewer young, it falls. Then run the model again, and see what the same catch does now.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your own simulation",
+      "problem": "Make a simulation for something else that grows back or runs low: a forest with wood for a village, or a well that rain fills. Write the rules, run three years, change one number, and run it again. Think first. Then open the answer and compare.",
+      "work": [
+        "What is the stock, what comes in, and what goes out?",
+        "Which other living things belong in it?"
+      ],
+      "answer": "One example, a well: “Stock: 500 barrels. Rain brings 60 a year. People take 80. Next stock = stock + 60 − 80. After three years: 440. Trees at the edge live only as long as more than 400 are left. Now people take 70: after three years, 470, and the trees last twice as long.” Your model is good if somebody else can run it from your rules and gets the same numbers."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now let a computer run the lake for 30 years, and find a catch that suits everyone."
+    }
+  ]
+}
