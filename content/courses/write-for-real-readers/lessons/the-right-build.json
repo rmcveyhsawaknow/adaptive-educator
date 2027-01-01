@@ -1,0 +1,272 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-right-build",
+  "title": "The right build",
+  "summary": "Choose the order that fits your text, and say enough.",
+  "skills": ["ela.writing.fit-the-reader"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ask-first",
+        "type": "choice",
+        "skills": ["ela.writing.fit-the-reader"],
+        "prompt": "What do you ask **before** you write?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Who will read it, and what for?"
+          },
+          {
+            "id": "b",
+            "text": "How many lines are on my paper?",
+            "feedback": "Does that tell you what to say?"
+          },
+          {
+            "id": "c",
+            "text": "Which pen do I like best?",
+            "feedback": "Does the reader see that?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of Kofi’s letter.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The reader and the purpose decide what you say and how.",
+        "difficulty": -1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Steps in a soup",
+      "body": "Mei’s first try: “Bring the book back on Friday. Before that, read it. Show your card, but first choose a book.” All of it is true. But could a first grader do it?"
+    },
+    {
+      "id": "builds",
+      "type": "image",
+      "title": "Four builds",
+      "image": {
+        "src": "media/four-builds.svg",
+        "alt": "A table. How-to: step 1, 2, 3. Letter: wish, reasons, thanks. Report: topic, groups, end. Story: start, trouble, end."
+      },
+      "body": "The order belongs to the task:\n\n- **How-to:** each step in the order in which you do it\n\n- **Letter with a wish:** what you want, why, and thanks\n\n- **Report:** the topic, then facts in groups, then an end\n\n- **Story:** who and where, then trouble, then how it ends",
+      "sources": ["ies-writing"]
+    },
+    {
+      "id": "enough",
+      "type": "text",
+      "title": "Say enough",
+      "body": "A text can have the right order and still be too thin. “The boat is good.” Why? For whom? **Grow** it with a fact, an example or a reason: “The boat is good for us, because the next library is two hours away.” Stop when the reader has what they need.",
+      "sources": ["ies-writing"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Help Mei to put her steps in order, and to say enough.",
+      "work": [
+        "What do you do first? Choose a book.",
+        "Then show the card. Then read at home. Last, bring it back.",
+        "What is too thin? *When* do you bring it back?"
+      ],
+      "answer": "“1. Choose a book. 2. Show your card. 3. Read at home. 4. Bring the book back next Friday.”"
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "order-letter",
+        "type": "order",
+        "skills": ["ela.writing.fit-the-reader"],
+        "prompt": "Rosa writes to the captain. Put the parts in this order: the greeting, the wish, the reason, the thanks.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Dear Captain Reyes,"
+          },
+          {
+            "id": "b",
+            "text": "Could the boat stay one hour longer on Fridays?"
+          },
+          {
+            "id": "c",
+            "text": "Last week, 12 people were still in line when it left."
+          },
+          {
+            "id": "d",
+            "text": "Thank you for thinking about it. Yours, Rosa"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is the wish, and what is the reason for it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First comes the greeting. Then she says what she wants, and then why. She ends with thanks.",
+        "difficulty": -0.7
+      }
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Which build?",
+      "item": {
+        "id": "match-build",
+        "type": "match",
+        "skills": ["ela.writing.fit-the-reader"],
+        "prompt": "Which build fits each task? Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Tell how to mend a torn page",
+            "right": "steps in order"
+          },
+          {
+            "id": "b",
+            "left": "Ask for a bench at the pier",
+            "right": "a wish, reasons, thanks"
+          },
+          {
+            "id": "c",
+            "left": "Tell what you found out about boats",
+            "right": "a topic and groups of facts"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the reader do with each text?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Mending has steps. A request needs reasons. What you found out goes into groups.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-grow",
+      "type": "check",
+      "title": "Say enough",
+      "item": {
+        "id": "grow-thin",
+        "type": "choice",
+        "skills": ["ela.writing.fit-the-reader"],
+        "prompt": "“The pier needs a bench.” Which sentence **grows** this best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The pier really, really, really needs a bench, and soon.",
+            "feedback": "This says the same once more, only louder."
+          },
+          {
+            "id": "b",
+            "text": "Older people stand in line there for half an hour."
+          },
+          {
+            "id": "c",
+            "text": "A bench is a thing to sit on.",
+            "feedback": "Does this tell why the pier needs one?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one answers “Why?”",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It gives a reason that a reader can check.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "grow-easy",
+          "type": "choice",
+          "skills": ["ela.writing.fit-the-reader"],
+          "prompt": "“Our cat is funny.” Which sentence tells **more**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She is a funny cat.",
+              "feedback": "This is the same again."
+            },
+            {
+              "id": "b",
+              "text": "Cats are animals.",
+              "feedback": "This is true, but it says nothing on what is funny."
+            },
+            {
+              "id": "c",
+              "text": "She sleeps in the sink."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one gives an example?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Now the reader can see why she is funny.",
+          "difficulty": -1.2
+        },
+        {
+          "id": "too-much",
+          "type": "choice",
+          "skills": ["ela.writing.fit-the-reader"],
+          "prompt": "A poster for the boat has these lines. Which one can go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Friday, 3 to 5 o’clock",
+              "feedback": "People need to know when."
+            },
+            {
+              "id": "b",
+              "text": "At the pier on Hill Street",
+              "feedback": "People need to know where."
+            },
+            {
+              "id": "c",
+              "text": "The boat was built by two brothers."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does someone who walks by need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It may be nice in a report. On a poster, people need what, when and where.",
+          "difficulty": -0.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You write a how-to, and a friend tries it out. What can you learn from this?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Your friend does only what stands there.",
+        "Where they stop or do something else, a step is missing or not clear."
+      ],
+      "answer": "You see what your text does not say yet."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "On the desk of the library boat lie some texts with gaps. In the lab, you fill them for the right readers."
+    }
+  ]
+}

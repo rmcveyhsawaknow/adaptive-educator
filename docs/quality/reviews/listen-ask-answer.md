@@ -1,8 +1,8 @@
 # Review of Listen, ask, answer
 
 - Verdict: passed
-- Fingerprint: e41230c60ba5557f
-- Reviewed: 2026-12-31
+- Fingerprint: 5d47cbabdcb59500
+- Reviewed: 2027-01-01
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -40,3 +40,4 @@ Nothing had to be fixed before release.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. One reply in the test speaks of three facts, and the option above it holds three. The test was played in 3D and in flat view with the keyboard on a desktop. Each changed line was compared with the question, story or text that it belongs to.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: jobs in a group talk, a longer task with a helper who leads the talk, and a question in the test. Everything the helper ticks is asked of the learner, and the minutes fit. The review had no points. The lesson and the test were played with the keyboard, in 3D and in flat view on a desktop. Can wait: no person has tried the task with a helper. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. Corrected: the question on planning a talk says when each step happens, so only one order is right. The lesson was played with the keyboard, in 3D and in flat view on a desktop. Nothing else changed. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2027-01-01, [#1553](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1553), rechecked by the Quality team, not the author. One new lesson, "One thing after another", on the order of a talk and on details that listeners can picture, with three new test questions (29 now, 35 minutes). The task "Give your talk" asks for the order and for one detail. So the course now names SL.3.4, SL.4.4 and SL.5.4. The lessons and the test play to the end, in flat view and in 3D. Every change was read, and every new answer and reply was checked. Each new order question has one right order.

@@ -1,0 +1,436 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "reader-and-proof-check",
+  "title": "Readers and proof: test",
+  "summary": "Thirteen questions on texts that fit their readers, and on proof from a text. The stories are new.",
+  "minutes": 22,
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "fit",
+      "title": "Fit the reader",
+      "domains": ["ela.writing.fit-the-reader"],
+      "floor": 0.25
+    },
+    {
+      "id": "proof",
+      "title": "Point and proof",
+      "domains": ["ela.writing.prove-it-from-a-text"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-fit-poster",
+      "type": "choice",
+      "skills": ["ela.writing.fit-the-reader"],
+      "prompt": "Your class sells cakes on Monday. Which line fits a **poster** at the school gate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On Monday, after we had talked about it for a week, we baked.",
+          "feedback": "How long do people stop at a poster?"
+        },
+        {
+          "id": "b",
+          "text": "We would be glad if you could think about it.",
+          "feedback": "What should people do, and when?"
+        },
+        {
+          "id": "c",
+          "text": "Cakes! Monday, 10 o’clock, room 4"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does someone who walks by need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What, when and where, in a few words.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "t-fit-match",
+      "type": "match",
+      "skills": ["ela.writing.fit-the-reader"],
+      "prompt": "The school’s turtle is gone. Who is each text for? Match.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "“Lost! Small, green, slow. Seen it? Room 7!”",
+          "right": "people who walk by"
+        },
+        {
+          "id": "b",
+          "left": "“The door of the tank was open from 9 to 10 o’clock.”",
+          "right": "the principal, who wants to know what happened"
+        },
+        {
+          "id": "c",
+          "left": "“Close the lid. Push until it clicks.”",
+          "right": "the child who feeds the next turtle"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each reader want to know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first one catches the eye. The second one gives exact facts. The third one tells what to do.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "t-fit-request",
+      "type": "choice",
+      "skills": ["ela.writing.fit-the-reader"],
+      "prompt": "You ask the principal for a longer break. Which reason fits **this reader** best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Breaks are cool, and everybody knows that they are.",
+          "feedback": "What could the principal do with this?"
+        },
+        {
+          "id": "b",
+          "text": "The line at the tap is so long that ten children got no water."
+        },
+        {
+          "id": "c",
+          "text": "My friend says so, too, and she is always right.",
+          "feedback": "Who is that, and what does it show?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one could the principal check?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a fact that the principal can check. It shows a real problem.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "t-fit-steps",
+      "type": "order",
+      "skills": ["ela.writing.fit-the-reader"],
+      "prompt": "Put this how-to in the order that fits.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Take two slices of bread."
+        },
+        {
+          "id": "b",
+          "text": "Spread butter on one of them."
+        },
+        {
+          "id": "c",
+          "text": "Lay cheese on the butter."
+        },
+        {
+          "id": "d",
+          "text": "Put the second slice on top."
+        },
+        {
+          "id": "e",
+          "text": "Cut the sandwich in half."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Think of your hands. What can you not do yet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A how-to goes step by step, just as you do it.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "t-fit-grow",
+      "type": "choice",
+      "skills": ["ela.writing.fit-the-reader"],
+      "prompt": "“The park is a good place.” This is for someone who has **never** been there. Which sentence grows it best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is the best park of all the parks in our town.",
+          "feedback": "Does the reader know now what is good there?"
+        },
+        {
+          "id": "b",
+          "text": "You can row a boat there, and the slide is two floors high."
+        },
+        {
+          "id": "c",
+          "text": "You know the park, of course, and how it looks.",
+          "feedback": "Has the reader been there?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one would you want to hear if you did not know the park?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It gives two examples that a new reader can picture.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "t-fit-build",
+      "type": "choice",
+      "skills": ["ela.writing.fit-the-reader"],
+      "prompt": "You found out 12 facts about owls. How do you build your **report**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in groups: what owls eat, where they live, how they hunt"
+        },
+        {
+          "id": "b",
+          "text": "in the order in which I found them, from 1 to 12",
+          "feedback": "Does this order help the reader?"
+        },
+        {
+          "id": "c",
+          "text": "as steps: first be an owl, then fly, then hunt",
+          "feedback": "Can the reader do these steps?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What goes together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In groups, the reader finds the facts that belong together.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "t-proof-nia",
+      "type": "choice",
+      "skills": ["ela.writing.prove-it-from-a-text"],
+      "prompt": "**Six beans.** Nia planted six beans and told everyone. Each day, she dug one up to see if it was growing. On Saturday, none were left. “Beans do not like to be watched,” said Grandpa. Nia planted six more. Then she put a chair next to them, and sat down with her back to the beans.\n\nPoint: “At first, Nia cannot wait.” Which proof fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Nia planted six more.”",
+          "feedback": "This comes later, when she tries again."
+        },
+        {
+          "id": "b",
+          "text": "“Each day, she dug one up to see if it was growing.”"
+        },
+        {
+          "id": "c",
+          "text": "“Beans do not like to be watched,” said Grandpa.",
+          "feedback": "Here Grandpa speaks. What does Nia do?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the start of the story.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She does not give the beans time. She digs them up to look.",
+      "difficulty": -1.0
+    },
+    {
+      "id": "t-proof-because",
+      "type": "choice",
+      "skills": ["ela.writing.prove-it-from-a-text"],
+      "prompt": "Here is the story again. **Six beans.** Nia planted six beans and told everyone. Each day, she dug one up to see if it was growing. On Saturday, none were left. “Beans do not like to be watched,” said Grandpa. Nia planted six more. Then she put a chair next to them, and sat down with her back to the beans.\n\nPoint: “Nia has learned something.” Proof: She sits “with her back to the beans.” Which **because** fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She is angry with the beans, and she wants to punish them.",
+          "feedback": "Would she plant more and stay next to them?"
+        },
+        {
+          "id": "b",
+          "text": "She wants to look at the house, since the beans are boring.",
+          "feedback": "Does the story say this?"
+        },
+        {
+          "id": "c",
+          "text": "She does not look at them any more, so that they can grow in peace."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did she do before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Before, she looked every day. Now she turns away, as Grandpa’s words told her.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "t-proof-compare",
+      "type": "choice",
+      "skills": ["ela.writing.prove-it-from-a-text"],
+      "prompt": "**Six beans.** Nia planted six beans and told everyone. Each day, she dug one up to see if it was growing. On Saturday, none were left. “Beans do not like to be watched,” said Grandpa. Nia planted six more. Then she put a chair next to them, and sat down with her back to the beans.\n\n**The kite.** Tom’s kite did not fly. He threw it in the grass and went home. In the evening, he stood at his window. A girl had picked up the kite. She ran and fell. She ran and fell again. At the sixth try, the kite was over the roofs. Tom stayed at the window until it was dark.\n\nCompare **Tom** with **Nia**. Which sentence is right, and uses both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nia tries again in another way, while Tom goes home."
+        },
+        {
+          "id": "b",
+          "text": "Both of them try again after it goes wrong.",
+          "feedback": "What does Tom do when his kite does not fly?"
+        },
+        {
+          "id": "c",
+          "text": "Tom has a kite, and he has a window.",
+          "feedback": "Where is Nia?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Ask the same question for both: What do they do after it goes wrong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both of them fail at first. But only Nia goes on.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "t-proof-both",
+      "type": "multi",
+      "skills": ["ela.writing.prove-it-from-a-text"],
+      "prompt": "Here is the story again. **The kite.** Tom’s kite did not fly. He threw it in the grass and went home. In the evening, he stood at his window. A girl had picked up the kite. She ran and fell. She ran and fell again. At the sixth try, the kite was over the roofs. Tom stayed at the window until it was dark.\n\nPoint: “The girl does not give up, and Tom sees it.” Which details prove this? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "“She ran and fell again.”"
+        },
+        {
+          "id": "b",
+          "text": "Tom’s kite did not fly.",
+          "feedback": "This is at the start. Is the girl there yet?"
+        },
+        {
+          "id": "c",
+          "text": "“Tom stayed at the window until it was dark.”"
+        },
+        {
+          "id": "d",
+          "text": "He threw it in the grass.",
+          "feedback": "This is what Tom did before."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Your point has two parts. Each one needs a proof.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One detail shows the girl, and the other one shows Tom.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "t-proof-weak",
+      "type": "choice",
+      "skills": ["ela.writing.prove-it-from-a-text"],
+      "prompt": "**A place for bikes.** Our school needs a second bike rack. Forty children come by bike, but the rack has room for 15. The other bikes lie in the grass. In May, three of them were damaged there. My own bike is red.\n\nWhich sentence does **not** back up the point?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Forty children come by bike, but the rack has room for 15.",
+          "feedback": "This shows that the rack is too small."
+        },
+        {
+          "id": "b",
+          "text": "My own bike is red."
+        },
+        {
+          "id": "c",
+          "text": "In May, three of them were damaged there.",
+          "feedback": "This shows what happens without a rack."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Ask of each one: So what?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The color of one bike does not show that the school needs a rack.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "t-proof-judge",
+      "type": "choice",
+      "skills": ["ela.writing.prove-it-from-a-text"],
+      "prompt": "Here is the text again. **A place for bikes.** Our school needs a second bike rack. Forty children come by bike, but the rack has room for 15. The other bikes lie in the grass. In May, three of them were damaged there. My own bike is red.\n\nWhich sentences on this text are best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I have a bike, too, so the writer is right, and I agree with it.",
+          "feedback": "This is about you, not about the text."
+        },
+        {
+          "id": "b",
+          "text": "The numbers show that 25 bikes have no place. That is a strong reason."
+        },
+        {
+          "id": "c",
+          "text": "The text is short, and it has a title and some long sentences.",
+          "feedback": "This is true. But do the reasons hold?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one speaks about the reasons?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 – 15 = 25. They take a fact from the text and say what it shows.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "t-proof-order",
+      "type": "order",
+      "skills": ["ela.writing.prove-it-from-a-text"],
+      "prompt": "Put these sentences in the order point, proof, because.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Grandpa is kind to Nia."
+        },
+        {
+          "id": "b",
+          "text": "He only says, “Beans do not like to be watched.”"
+        },
+        {
+          "id": "c",
+          "text": "He could have been angry, but he makes a small joke and lets her try again."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one has words from the story in it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The point comes first. Then come words from the story, and then how they show it.",
+      "difficulty": -0.6
+    }
+  ]
+}
