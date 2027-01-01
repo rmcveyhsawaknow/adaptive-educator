@@ -1,7 +1,7 @@
 # Review of Trade, growth and development
 
 - Verdict: passed
-- Fingerprint: f40800d079fd1428
+- Fingerprint: 0c24395c0d89a712
 - Reviewed: 2027-01-01
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,3 +37,4 @@
 - 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. New first unit "Tools, skills and ideas", which can be taken alone: why tools, skills and ideas raise what an hour of work brings, a lab with a workshop, a test of nine tasks, and an explanation of one invention for a helper. All numbers were worked out again. Every new step was read. The new lessons, the lab and the test play to the end, in flat view and in 3D.
 - 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. In the lab `three-steps-up`, each card has to lie on its chart at the end. Every change was read and compared with the steps around it, and every changed lesson, lab and test was played.
 - 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. The lesson "Better at both, and still buying" is new: comparative advantage, trade in services, and the limits of the model. The test has three new tasks. The review found faults, which the author corrected. Every change was read, each new number, answer and reply was worked out again, and the changed lessons, labs and tests were played.
+- 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. The lab "Three steps up" ended as passed with a wrong card on a chart. The charts refuse it now. The reply on the longer route names the usual slip, and the lesson no longer names a year for the dollars. The third evaluation found these mistakes. Every change was read and worked out again, and the changed parts were played.
