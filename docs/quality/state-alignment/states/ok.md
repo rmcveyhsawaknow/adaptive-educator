@@ -6,7 +6,7 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 225 published courses. "With all courses" counts the 233 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -17,15 +17,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | K-2                | 46 + 48 of 182, and 30 with a helper  | 46 + 48 of 182, and 30 with a helper  |
 | English          | 3-5                | 48 + 83 of 175, and 31 with a helper  | 48 + 83 of 175, and 31 with a helper  |
 | English          | 6-8                | 37 + 89 of 162, and 29 with a helper  | 37 + 89 of 162, and 29 with a helper  |
-| English          | 9-12               | 21 + 110 of 210, and 41 with a helper | 21 + 110 of 210, and 41 with a helper |
+| English          | 9-12               | 36 + 115 of 210, and 46 with a helper | 36 + 115 of 210, and 46 with a helper |
 | Science          | K-2                | 41 + 10 of 69, and 9 with a helper    | 41 + 10 of 69, and 9 with a helper    |
 | Science          | 3-5                | 52 + 8 of 99, and 1 with a helper     | 52 + 8 of 99, and 1 with a helper     |
 | Science          | 6-8                | 67 + 20 of 133                        | 67 + 20 of 133                        |
-| Science          | 9-12               | 79 + 54 of 200, and 16 with a helper  | 79 + 54 of 200, and 16 with a helper  |
+| Science          | 9-12               | 94 + 41 of 200, and 18 with a helper  | 94 + 41 of 200, and 18 with a helper  |
 | Social studies   | K-2                | 11 + 24 of 55                         | 11 + 24 of 55                         |
 | Social studies   | 3-5                | 2 + 29 of 69                          | 2 + 29 of 69                          |
 | Social studies   | 6-8                | 1 + 52 of 127                         | 1 + 52 of 127                         |
-| Social studies   | 9-12               | 2 + 114 of 265                        | 2 + 114 of 265                        |
+| Social studies   | 9-12               | 3 + 119 of 265                        | 3 + 119 of 265                        |
 | Computing        | K-2                | 13 + 22 of 57                         | 36 + 10 of 57, and 11 with a helper   |
 | Computing        | 3-5                | 13 + 41 of 66                         | 21 + 38 of 66, and 6 with a helper    |
 | Computing        | 6-8                | 16 + 36 of 66                         | 27 + 35 of 66                         |

@@ -1,6 +1,6 @@
 {
   "course": "every-kind-of-function",
-  "fingerprint": "20c14307c8163e94",
+  "fingerprint": "a92fab83907e167f",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,15 +27,15 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 3,
       "evidence": [
         {
           "place": "lessons/let-a-tool-draw#try-window",
-          "note": "The text is wrong: in a window from −10 to 10 both ways, the screen is not empty. The curve of x² − 40x + 250 crosses it between x = 7.4 and x = 8.2."
+          "note": "Mended. x² − 40x + 450 has its lowest point at (20, 50), and from −10 to 10 it is never below 150, so the screen is really empty. 100 − 400 + 450 = 150 is not 0, and the window of the explanation shows the curve."
         },
         {
           "place": "labs/draw-one-of-each#gap-look",
-          "note": "The lab is wrong: with a line that never was level, a look is answered with \"The line is not level any more\". The line starts with the slope 1."
+          "note": "Mended: “The line is not level yet, or it has moved” is true in both cases. Played at guided and independent, in four orders, with early looks, each wrong card and each setting spoiled before the end: no right work is refused, and no wrong drawing passes."
         },
         {
           "place": "lessons/corners-jumps-and-roots#roots",
@@ -64,9 +64,13 @@
         {
           "place": "labs/build-and-undo",
           "note": "The replies to a look are true now, and the number lines stay checked."
+        },
+        {
+          "place": "assessments/draw-and-read-check#t-tool",
+          "note": "Mended: the zero is at −0.767, and with a tolerance of 0.04 only −0.8 and closer values count. −0.7 and −0.9 do not."
         }
       ],
-      "improve": "Take a function whose screen is really empty, such as x² + 250, and say \"The line is not level.\""
+      "improve": ""
     },
     {
       "question": "S2",
@@ -146,15 +150,15 @@
           "note": "Says what to type and what to read, but not how to change the window or find a zero in a tool. Somebody who works alone has to find out before “Type it yourself” and before the test."
         },
         {
-          "place": "lessons/let-a-tool-draw#try-window",
-          "note": "Says that the screen is empty. Whoever tries it sees a steep line near x = 7.8 and is confused."
-        },
-        {
           "place": "lessons/two-gaps#factor",
           "note": "New and clear: factor first, then four marks, then the side of each part, each with numbers."
+        },
+        {
+          "place": "lessons/let-a-tool-draw#try-window",
+          "note": "Mended: with + 450, the height is at least 150 from −10 to 10, so the screen is really empty. Whoever types it sees what the question says."
         }
       ],
-      "improve": "Show once, on one free tool, how to type a rule, change the window and find a zero. Correct the task with the empty screen."
+      "improve": "Show once, on one free tool, how to type a rule, change the window and find a zero."
     },
     {
       "question": "T2",
@@ -201,7 +205,11 @@
         },
         {
           "place": "labs/draw-one-of-each#gap-look",
-          "note": "At the graph with the gap, an early look with the points right and the line never set is still told that the line is “not level any more”."
+          "note": "Mended and played at guided and independent: an early look now gets that a point or the line is not right yet, or has moved. That is true in every case."
+        },
+        {
+          "place": "assessments/draw-and-read-check#t-tool",
+          "note": "Mended: −0.8, −0.77 and −0.76 count, and −0.7 and −0.9 do not. So a rough look at the picture no longer earns the point."
         }
       ],
       "improve": "Let the first reply ask a question, such as “For which x is the inside 1?”, and name the point that is wrong."
@@ -366,6 +374,10 @@
         {
           "place": "assessments/draw-and-read-check#t-steps-root",
           "note": "Played in code: in all three drawing tasks and in t-profit, every order earns all steps when each graph is looked at after it is right, as the goal says. A point spoiled at the end loses its step."
+        },
+        {
+          "place": "assessments/draw-and-read-check#t-tool",
+          "note": "The tolerance is now 0.04. So −0.8 and the finer −0.77 are right, and −0.7 and −0.9 earn nothing."
         }
       ],
       "improve": "Make one of the four questions on graphs in the last check a typed answer."
@@ -924,34 +936,6 @@
   ],
   "mistakes": [
     {
-      "role": "subject",
-      "place": "lessons/let-a-tool-draw#try-window",
-      "what": "The prompt says that the screen is empty for y = x² − 40x + 250 with a window from −10 to 10 both ways. It is not.",
-      "evidence": "f(7.4) = 8.8, f(7.8) = −1.2 and f(8.1) = −8.4, so a steep piece of the curve crosses the window and the x-axis at about 7.75. A learner who types it, as the lesson asks, sees this. The best option stays b.",
-      "serious": "stops release"
-    },
-    {
-      "role": "subject",
-      "place": "labs/draw-one-of-each#gap-look",
-      "what": "\"The line is not level any more.\" comes also when the line was never level.",
-      "evidence": "Played guided: all other parts of the graph set, the slope left at its start of 1, and then a look. The reply is untrue. The replies about points in this lab were mended. No right work is refused.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
-      "place": "assessments/draw-and-read-check#t-tool",
-      "what": "The tolerance of 0.11 lets wrongly rounded answers pass.",
-      "evidence": "The zero lies at −0.767. The task asks for one decimal place, so −0.8. −0.7 and −0.9 count as right, too.",
-      "serious": "can wait"
-    },
-    {
-      "role": "teacher",
-      "place": "lessons/let-a-tool-draw#try-window",
-      "what": "The question says that the screen is empty, but a part of the graph is in this window.",
-      "evidence": "y = x² − 40x + 250 is 8.8 at x = 7.4, 0 near x = 7.75 and −8.4 at x = 8.1. So a window from −10 to 10 both ways shows a steep falling line on the right. Who types it, as the lesson asks for, sees that the task is untrue. With + 450 in place of 250 the window would be empty.",
-      "serious": "stops release"
-    },
-    {
       "role": "teacher",
       "place": "labs/lines-and-corners",
       "what": "The lab has too much work for its 20 minutes.",
@@ -959,47 +943,13 @@
       "serious": "can wait"
     },
     {
-      "role": "teacher",
-      "place": "labs/draw-one-of-each#gap-look",
-      "what": "Whoever looks before the line was ever level reads that it is not level any more.",
-      "evidence": "Played at independent and guided: points right, line never set, then a look. The reply is “The line is not level any more.” and a miss is counted. The goal says to look last, so no right work is refused and only the words are wrong. Better: “The line is not level yet, or it has moved.”",
-      "serious": "fix first"
-    },
-    {
       "role": "standards",
       "place": "labs/build-and-undo#undo",
       "what": "The learner can copy this part from a picture of the lesson.",
       "evidence": "The four dots are the same as in lessons/undo-it, step mirror, where the picture and its description already show the four swapped points.",
       "serious": "can wait"
-    },
-    {
-      "role": "standards",
-      "place": "assessments/draw-and-read-check#t-v-look",
-      "what": "The task still holds the sentence that a point has moved away, for somebody who never put it at its place.",
-      "evidence": "All eight conditions (given) of this step have it. Played in code with the task session: the review never shows it, and gives “Look when all four points are at their places.” or “This was right, but something you did later undid it.” Learners see nothing untrue today, so only the text in the file needs the new words of the labs.",
-      "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "lessons/let-a-tool-draw#try-window",
-      "what": "The question says that the screen is empty, but the graph does cross this window.",
-      "evidence": "y = x² − 40x + 250 is 0 at 20 − √150 ≈ 7.75. Between x ≈ 7.35 and x ≈ 8.19 its height falls from 10 to −10. So a window from −10 to 10 both ways shows a steep line on the right. A learner who types it in, as the lesson asks, sees that the statement is untrue. With + 450 in place of 250 the height at 10 is 150, and the window is empty.",
-      "serious": "stops release"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/draw-and-read-check#t-tool",
-      "what": "The tolerance accepts −0.7 and −0.9, although the task asks for one decimal place.",
-      "evidence": "The curve crosses at about −0.77, so only −0.8 is right. The tolerance is 0.11, so −0.7 (cut off and not rounded) and −0.9 earn the full point. 0.06 would do, as in the other questions of this kind.",
-      "serious": "can wait"
     }
   ],
-  "disagreements": [
-    {
-      "about": "labs/draw-one-of-each#gap-look, evaluation of January 1: is the reply on the line untrue?",
-      "views": ["subject: yes, fix first", "teacher: not noticed"],
-      "ended": "The teacher reviewer played it again and agreed. No right work is refused."
-    }
-  ],
+  "disagreements": [],
   "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465"]
 }

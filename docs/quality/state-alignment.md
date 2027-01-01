@@ -374,7 +374,7 @@ State standards shows a notice for each state with facts older than a year. It g
 | Kindergarten to grade 2 | [What was found](state-alignment/k-2.md)    | 26, December 2026 |
 | Grades 3 to 5           | [What was found](state-alignment/3-5.md)    | 44, December 2026 |
 | Grades 6 to 8           | [What was found](state-alignment/6-8.md)    | 52, December 2026 |
-| Grades 9 to 12          | [What was found](state-alignment/9-12.md)   | 62, January 2027  |
+| Grades 9 to 12          | [What was found](state-alignment/9-12.md)   | 66, January 2027  |
 | Trades                  | [What was found](state-alignment/trades.md) | 31, December 2026 |
 
 ## What the trial changed

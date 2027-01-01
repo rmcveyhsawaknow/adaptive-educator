@@ -6,26 +6,26 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 225 published courses. "With all courses" counts the 233 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2                | 66 + 13 of 90, and 8 with a helper    | 66 + 13 of 90, and 8 with a helper    |
 | Math           | 3-5                | 123 + 4 of 128, and 1 with a helper   | 123 + 4 of 128, and 1 with a helper   |
 | Math           | 6-8                | 122 + 4 of 127                        | 122 + 4 of 127                        |
-| Math           | 9-12               | 176 + 34 of 211                       | 176 + 34 of 211                       |
+| Math           | 9-12               | 177 + 33 of 211                       | 177 + 33 of 211                       |
 | English        | K-2                | 54 + 22 of 156, and 29 with a helper  | 54 + 22 of 156, and 29 with a helper  |
 | English        | 3-5                | 80 + 18 of 184, and 79 with a helper  | 80 + 18 of 184, and 79 with a helper  |
-| English        | 6-8                | 105 + 39 of 225, and 75 with a helper | 105 + 39 of 225, and 75 with a helper |
-| English        | 9-12               | 19 + 21 of 112, and 49 with a helper  | 19 + 21 of 112, and 49 with a helper  |
+| English        | 6-8                | 105 + 35 of 225, and 79 with a helper | 105 + 35 of 225, and 79 with a helper |
+| English        | 9-12               | 24 + 29 of 112, and 55 with a helper  | 24 + 29 of 112, and 55 with a helper  |
 | Science        | K-2                | 23 + 3 of 34, and 7 with a helper     | 23 + 3 of 34, and 7 with a helper     |
 | Science        | 3-5                | 44 + 0 of 46, and 1 with a helper     | 44 + 0 of 46, and 1 with a helper     |
 | Science        | 6-8                | 59 + 1 of 62                          | 59 + 1 of 62                          |
-| Science        | 9-12               | 52 + 11 of 79, and 7 with a helper    | 52 + 11 of 79, and 7 with a helper    |
+| Science        | 9-12               | 61 + 2 of 79, and 9 with a helper     | 61 + 2 of 79, and 9 with a helper     |
 | Social studies | K-2                | 18 + 47 of 105                        | 18 + 47 of 105                        |
 | Social studies | 3-5                | 3 + 32 of 95                          | 3 + 32 of 95                          |
 | Social studies | 6-8                | 0 + 62 of 130                         | 0 + 62 of 130                         |
-| Social studies | 9-12               | 16 + 81 of 241, and 2 with a helper   | 16 + 81 of 241, and 2 with a helper   |
+| Social studies | 9-12               | 23 + 78 of 241, and 3 with a helper   | 23 + 78 of 241, and 3 with a helper   |
 | Social studies | More than one band | 0 + 8 of 15                           | 0 + 8 of 15                           |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of New York itself.

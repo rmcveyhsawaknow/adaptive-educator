@@ -6,7 +6,7 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 225 published courses. "With all courses" counts the 233 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -17,16 +17,16 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2                | 100 + 5 of 224, and 39 with a helper   | 100 + 5 of 224, and 39 with a helper   |
 | English        | 3-5                | 155 + 4 of 262, and 103 with a helper  | 155 + 4 of 262, and 103 with a helper  |
 | English        | 6-8                | 160 + 11 of 273, and 102 with a helper | 160 + 11 of 273, and 102 with a helper |
-| English        | 9-12               | 80 + 32 of 228, and 59 with a helper   | 80 + 32 of 228, and 59 with a helper   |
+| English        | 9-12               | 101 + 29 of 228, and 98 with a helper  | 101 + 29 of 228, and 98 with a helper  |
 | English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science        | K-2                | 7 + 1 of 13, and 4 with a helper       | 7 + 1 of 13, and 4 with a helper       |
 | Science        | 3-5                | 16 + 0 of 17, and 1 with a helper      | 16 + 0 of 17, and 1 with a helper      |
 | Science        | 6-8                | 26 + 2 of 28                           | 26 + 2 of 28                           |
-| Science        | 9-12               | 16 + 8 of 29, and 5 with a helper      | 16 + 8 of 29, and 5 with a helper      |
+| Science        | 9-12               | 21 + 4 of 29, and 4 with a helper      | 21 + 4 of 29, and 4 with a helper      |
 | Social studies | K-2                | 0 + 8 of 20                            | 0 + 8 of 20                            |
 | Social studies | 3-5                | 2 + 18 of 29                           | 2 + 18 of 29                           |
 | Social studies | 6-8                | 3 + 18 of 35, and 1 with a helper      | 3 + 18 of 35, and 1 with a helper      |
-| Social studies | 9-12               | 2 + 19 of 41                           | 2 + 19 of 41                           |
+| Social studies | 9-12               | 2 + 20 of 41, and 1 with a helper      | 2 + 20 of 41, and 1 with a helper      |
 | Computing      | K-2                | 2 + 3 of 6                             | 4 + 1 of 6                             |
 | Computing      | 3-5                | 0 + 4 of 6                             | 3 + 2 of 6, and 1 with a helper        |
 | Computing      | 6-8                | 3 + 5 of 10                            | 5 + 5 of 10                            |

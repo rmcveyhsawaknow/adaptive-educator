@@ -6,23 +6,23 @@ Department of education: [Ohio Department of Education and Workforce](https://ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 225 published courses. "With all courses" counts the 233 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
 | Math             | K-2                | 56 + 14 of 79, and 9 with a helper     | 56 + 14 of 79, and 9 with a helper     |
 | Math             | 3-5                | 114 + 7 of 121                         | 114 + 7 of 121                         |
 | Math             | 6-8                | 128 + 13 of 143                        | 128 + 13 of 143                        |
-| Math             | 9-12               | 211 + 19 of 234, and 3 with a helper   | 211 + 19 of 234, and 3 with a helper   |
+| Math             | 9-12               | 212 + 18 of 234, and 3 with a helper   | 212 + 18 of 234, and 3 with a helper   |
 | English          | K-2                | 106 + 8 of 232, and 39 with a helper   | 106 + 8 of 232, and 39 with a helper   |
 | English          | 3-5                | 161 + 10 of 272, and 101 with a helper | 161 + 10 of 272, and 101 with a helper |
 | English          | 6-8                | 183 + 17 of 299, and 99 with a helper  | 183 + 17 of 299, and 99 with a helper  |
-| English          | 9-12               | 44 + 28 of 126, and 30 with a helper   | 44 + 28 of 126, and 30 with a helper   |
+| English          | 9-12               | 55 + 22 of 126, and 49 with a helper   | 55 + 22 of 126, and 49 with a helper   |
 | English          | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science          | K-2                | 5 + 7 of 18, and 1 with a helper       | 5 + 7 of 18, and 1 with a helper       |
 | Science          | 3-5                | 11 + 7 of 23                           | 11 + 7 of 23                           |
 | Science          | 6-8                | 18 + 7 of 33                           | 18 + 7 of 33                           |
-| Science          | 9-12               | 20 + 42 of 115                         | 20 + 42 of 115                         |
+| Science          | 9-12               | 21 + 41 of 115, and 1 with a helper    | 21 + 41 of 115, and 1 with a helper    |
 | Social studies   | K-2                | 9 + 18 of 43, and 1 with a helper      | 9 + 18 of 43, and 1 with a helper      |
 | Social studies   | 3-5                | 8 + 29 of 58                           | 8 + 29 of 58                           |
 | Social studies   | 6-8                | 8 + 34 of 63                           | 8 + 34 of 63                           |
@@ -33,7 +33,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Personal finance | K-2                | 2 + 4 of 8                             | 2 + 4 of 8                             |
 | Personal finance | 3-5                | 5 + 5 of 10                            | 5 + 5 of 10                            |
 | Personal finance | 6-8                | 8 + 15 of 23                           | 8 + 15 of 23                           |
-| Personal finance | 9-12               | 7 + 10 of 26                           | 7 + 10 of 26                           |
+| Personal finance | 9-12               | 7 + 12 of 26                           | 7 + 12 of 26                           |
 
 Not compared: Arts and Career and technical education. The reviewers compared 13 of our courses with tests or program standards of Ohio. What they found stands in the result of each course.
 
