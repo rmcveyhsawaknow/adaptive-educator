@@ -5,7 +5,7 @@
   "summary": "Work out what inflation, costs and taxes leave of a return.",
   "skills": ["social-studies.economics.investment-return-and-risk"],
   "modalities": ["read", "interact"],
-  "minutes": 18,
+  "minutes": 19,
   "steps": [
     {
       "id": "hook",
@@ -174,6 +174,41 @@
       }
     },
     {
+      "id": "try-cd-list",
+      "type": "check",
+      "title": "Read the bank’s list",
+      "item": {
+        "id": "cd-list",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investment-return-and-risk"],
+        "prompt": "A bank’s page says today: “Savings 0.4% APY. CD, 6 months: 3.5% APY. CD, 1 year: 3.9% APY. Car loan: 7.2% APR.” Prices rose by 2.7% last year. What is the real rate of the one-year CD, in percent?",
+        "answer": 1.2,
+        "mistakes": [
+          {
+            "answer": 3.9,
+            "feedback": "This is the nominal rate. Take inflation off."
+          },
+          {
+            "answer": 0.8,
+            "feedback": "This is the CD for 6 months."
+          },
+          {
+            "answer": 4.5,
+            "feedback": "This is the loan. You would pay this rate."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Find the right line first. Then take the inflation off.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3.9 − 2.7 = 1.2. You find such a list on the site of each bank, under “CD rates”. Look at one now.",
+        "difficulty": 1.8,
+        "unit": "percent"
+      }
+    },
+    {
       "id": "try-real",
       "type": "check",
       "title": "Real return",
@@ -259,7 +294,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, the lab: “What time and costs do”. You set the growth of three plans."
+      "body": "Next, the lab: “What time and costs do”. You watch money double, and see what costs take."
     }
   ]
 }

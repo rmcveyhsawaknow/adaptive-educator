@@ -107,7 +107,7 @@
           },
           {
             "id": "d",
-            "text": "The bank gives you 2% of it as your part."
+            "text": "The bank gives you 2% of your 500 dollars, and keeps the rest."
           }
         ],
         "hints": [
@@ -216,6 +216,38 @@
       "title": "If the bank fails",
       "body": "A bank can fail. In the US, a sign tells you that your account is insured.\n\n- *FDIC*: banks, up to \\$250,000 for each person in one bank\n- *NCUA*: credit unions, up to \\$250,000, too\n\nThis holds for checking, savings and *CDs*, which are savings that you leave alone for a set time. It does **not** hold for things that you buy: stocks, bonds, funds or crypto. (A *stock* is a part of a firm. A *bond* is a loan to a firm or a state. A *fund* is a basket of both. *Crypto* is digital money.) They are not insured, even if you bought them in a bank. Why is this good for all? Nobody has to run to the bank in a panic.",
       "sources": ["insured", "cu-insured", "smart"]
+    },
+    {
+      "id": "try-two-limits",
+      "type": "check",
+      "title": "Bank and credit union",
+      "item": {
+        "id": "two-limits",
+        "type": "numeric",
+        "skills": ["social-studies.economics.save-and-grow"],
+        "prompt": "Ms. Oh has \\$200,000 at an insured bank, and \\$270,000 at an insured credit union. Both fail. How many dollars does she *not* get back?",
+        "answer": 20000,
+        "mistakes": [
+          {
+            "answer": 220000,
+            "feedback": "The limit holds for each of the two places."
+          },
+          {
+            "answer": 0,
+            "feedback": "One of the sums is above the limit."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Compare each sum with the limit of its insurer.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bank is insured by the FDIC, and the credit union by the NCUA. Each pays up to \\$250,000. So only 20,000 at the credit union are over the limit.",
+        "difficulty": 0.95,
+        "unit": "dollars",
+        "sources": ["insured", "cu-insured"]
+      }
     },
     {
       "id": "try-why-insured",

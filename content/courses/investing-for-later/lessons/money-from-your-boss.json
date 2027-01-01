@@ -5,7 +5,7 @@
   "summary": "Use the employer match, compare pensions with savings plans, and read a vesting schedule.",
   "skills": ["social-studies.economics.retirement-income"],
   "modalities": ["read", "interact"],
-  "minutes": 17,
+  "minutes": 18,
   "steps": [
     {
       "id": "hook",
@@ -170,6 +170,13 @@
       "sources": ["pension", "state-plans"]
     },
     {
+      "id": "vest",
+      "type": "text",
+      "title": "When is it yours?",
+      "body": "What *you* put in is always yours. The employer’s part may become yours step by step. This is **vesting**. In a 401(k), it may take at most three years for all at once, or up to six years in steps.",
+      "sources": ["vesting", "pension"]
+    },
+    {
       "id": "try-rules",
       "type": "check",
       "title": "Who protects you?",
@@ -208,13 +215,6 @@
         "difficulty": 2.6,
         "sources": ["k401", "state-plans", "vesting"]
       }
-    },
-    {
-      "id": "vest",
-      "type": "text",
-      "title": "When is it yours?",
-      "body": "What *you* put in is always yours. The employer’s part may become yours step by step. This is **vesting**. In a 401(k), it may take at most three years for all at once, or up to six years in steps.",
-      "sources": ["vesting", "pension"]
     },
     {
       "id": "worked",
@@ -291,6 +291,47 @@
         "explanation": "An **annuity** is bought from an insurance company. It turns a sum into payments, often for life.",
         "difficulty": 2.6,
         "sources": ["pension", "annuity"]
+      }
+    },
+    {
+      "id": "try-pension-sides",
+      "type": "check",
+      "title": "Good and bad of a pension",
+      "item": {
+        "id": "pension-sides",
+        "type": "multi",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Which are *bad* sides of a pension for the worker? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "You often need many years with one employer."
+          },
+          {
+            "id": "b",
+            "text": "It pays for as long as you live.",
+            "feedback": "This is its best side."
+          },
+          {
+            "id": "c",
+            "text": "Few private firms still offer one."
+          },
+          {
+            "id": "d",
+            "text": "The employer carries the risk of falling prices.",
+            "feedback": "This is good for the worker."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "What if you change your job often?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A pension is safe and lasts for life. But it ties you to one employer, and it is rare today.",
+        "difficulty": 2.1,
+        "sources": ["pension"]
       }
     },
     {
