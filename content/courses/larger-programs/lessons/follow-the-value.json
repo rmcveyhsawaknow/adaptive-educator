@@ -183,6 +183,88 @@
       }
     },
     {
+      "id": "also-gets",
+      "type": "check",
+      "title": "In and out",
+      "item": {
+        "id": "gets-gives",
+        "type": "match",
+        "skills": ["computing.programming.scope-and-flow"],
+        "prompt": "A parking garage has four parts. What does each one get, and what does it give?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "`read_plate`",
+            "right": "gets a photo, gives the text “KLM 482”"
+          },
+          {
+            "id": "p2",
+            "left": "`find_entry`",
+            "right": "gets the text “KLM 482,” gives the time 2:10 p.m."
+          },
+          {
+            "id": "p3",
+            "left": "`work_out_fee`",
+            "right": "gets the time 2:10 p.m., gives 6 dollars"
+          },
+          {
+            "id": "p4",
+            "left": "`show_sign`",
+            "right": "gets 6 dollars, gives a picture for the screen"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Read the name of the part. What does it need for its job?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The output of each part is the input of the next one.",
+        "difficulty": 2
+      }
+    },
+    {
+      "id": "also-order",
+      "type": "check",
+      "title": "Lay out the flow",
+      "item": {
+        "id": "order-parts",
+        "type": "order",
+        "skills": ["computing.programming.scope-and-flow"],
+        "prompt": "A speaker answers the question “Will it rain?” Lay out the data flow: each part needs what the one before it gives.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "`listen`: sound → text"
+          },
+          {
+            "id": "b",
+            "text": "`understand`: text → task “weather, today”"
+          },
+          {
+            "id": "c",
+            "text": "`ask_service`: task → “70% rain”"
+          },
+          {
+            "id": "d",
+            "text": "`make_sentence`: “70% rain” → a sentence"
+          },
+          {
+            "id": "e",
+            "text": "`speak`: sentence → sound"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is there at the very start? Which part can work with it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sound comes in and sound goes out. In between, the data change their form four times.",
+        "difficulty": 2
+      }
+    },
+    {
       "id": "why",
       "type": "example",
       "title": "An app you know",

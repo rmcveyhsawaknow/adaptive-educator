@@ -1,7 +1,7 @@
 # Review of Kind and safe on a screen
 
 - Verdict: passed
-- Fingerprint: 947428c02f440269
+- Fingerprint: 79d6e456e2634e96
 - Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. Ryan approved the [safety sentences of the four computing courses](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1684#issuecomment-8264782922) on 2026-12-31 on a decision card in the project thread, noted in the comments of that issue. The review compared them word for word with the course, and none was changed. Ryan also approved the [three new sentences](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1684#issuecomment-8267878420) on 2026-12-31 on a decision card in the project thread. They were compared word for word, too. Ryan also approved the [changed question](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1684#issuecomment-8278960266) on 2027-01-01
@@ -43,3 +43,4 @@
 
 - 2026-12-31: changed in [#1746](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1746) after the evaluation of the four courses. A step said that there were no phones when a great-grandma was a kid, which stopped a release. Now it says no cell phones. The test task on logging off could be done in the wrong order and is an order question now. New are who may know a private thing, how a scanner changed the work of a clerk, the name digital identity, and reasons for a password and for telling a grown-up. The article of Smithsonian Magazine was read through a tool that sums up pages. Every change was read, every answer was worked out again, and every new picture was looked at. The changed lessons, labs and tests, apart from the lesson for a helper, were played in 3D and in flat view with the keyboard on a desktop. Two points were mended first: two test questions repeated questions of the lessons. The three new safety sentences were approved by the owner. The source of the first says only that one gives no answers to people one does not know. The rest is the wording of the author.
 - 2027-01-01: changed in [#1771](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1771). The test question `t-is-bully` asks for three cases now, and `t-picture-you` says that Ida may be someone else. The change was read, and the changed part was played in 3D and in flat view with the keyboard on a desktop. The changed safety question was approved by the owner.
+- 2027-01-01: changed in [#1847](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1847) after the evaluation. The test has one more question on digital identity. It was read, and the test was played in 3D and in flat view. No safety sentence is new or changed.

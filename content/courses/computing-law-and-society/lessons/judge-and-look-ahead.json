@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "judge-and-look-ahead",
+  "title": "Judge it, then look ahead",
+  "summary": "Judge how fairly a technology spreads in the world, and make a forecast of your own.",
+  "skills": ["computing.design.access-worldwide", "computing.design.trends-and-forecasts"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 65,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-anytime",
+        "type": "choice",
+        "skills": ["computing.design.work-across-borders"],
+        "prompt": "Your partner lives nine hours away and has a weak net. Which tool do you take for most of the work?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a video call each evening",
+            "feedback": "It is the middle of the night there, and the net is weak."
+          },
+          {
+            "id": "b",
+            "text": "a shared text that each of you opens when it fits"
+          },
+          {
+            "id": "c",
+            "text": "a phone call each time that you have an idea",
+            "feedback": "Your partner may be asleep."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "When is your partner awake?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tools for any time suit partners who are hardly ever awake together. A call now and then helps you to know each other.",
+        "difficulty": 2,
+        "sources": ["rmit-tools"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two questions",
+      "body": "At its last meeting, the board asks the council for two things: “Which technology spreads in the world right now, and is it fair? And what will it be like in ten years?” No one has an answer ready. You can work one out."
+    },
+    {
+      "id": "judge",
+      "type": "text",
+      "title": "Is it fair?",
+      "body": "For the **judgment**, take one technology and two countries. *Access*: how many people have it in each? Look for a number with its source, for example from the International Telecommunication Union. *Equity*: which group cannot take part, and what would it need? *Influence*: who decides on prices, places and languages, and who was not asked? Then say in one or two sentences if it spreads fairly.",
+      "sources": ["itu-2025"]
+    },
+    {
+      "id": "ahead",
+      "type": "text",
+      "title": "What comes next?",
+      "body": "For the **forecast**, take an innovation that has changed how people live, such as the phone camera or maps on the phone. What has it changed so far? How often did such things happen before? What pushes it on, and what holds it back? Then give a number and a date, one good effect and one bad one. And look hard at one of your sources: who says it, how do they know, and what do they gain?",
+      "sources": ["ai-impacts", "tetlock"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Priya judges fast mobile Internet, 5G, in rich and in poor countries.",
+      "work": [
+        "Access: it reaches 84% of people in rich countries and 4% in poor ones, says the ITU.",
+        "Equity: a farmer with an old phone gains nothing from a new mast. Cheap phones would have to come first.",
+        "Influence: a few firms decide where masts pay. The villages have no say."
+      ],
+      "answer": "“5G spreads fast where people have money, and hardly at all where they have little. That is not fair, and it will not change by itself. I say 70%: in 2035, fewer than half of the people in poor countries have it. I trust the number for today, since it is counted each year. My forecast is only a guess with reasons.”"
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-judge",
+        "type": "choice",
+        "skills": ["computing.design.access-worldwide"],
+        "prompt": "Which judgment on computers in schools rests on access, equity **and** influence?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Both countries have computers in schools, so all is well.”",
+            "feedback": "Who can use them? Who decided?"
+          },
+          {
+            "id": "b",
+            "text": "“Half of the schools in the south have none, blind students can use none, and the ministry asked no teacher.”"
+          },
+          {
+            "id": "c",
+            "text": "“The computers in the north are newer, and they are black.”",
+            "feedback": "That says nothing on who can take part, or who decides."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for three things: who has it, who needs more, who decides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half of the schools: access. Blind students: equity. No teacher asked: influence.",
+        "difficulty": 2
+      },
+      "others": [
+        {
+          "id": "try-judge-easy",
+          "type": "choice",
+          "skills": ["computing.design.access-worldwide"],
+          "prompt": "Which finding is about **influence**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A village has no signal.",
+              "feedback": "That is access."
+            },
+            {
+              "id": "b",
+              "text": "A page cannot be read aloud to a blind person.",
+              "feedback": "That is equity."
+            },
+            {
+              "id": "c",
+              "text": "One firm sets the price of the net for the whole country."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who has the say?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The firm decides, and the others have to live with it.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "try-judge-hard",
+          "type": "choice",
+          "skills": ["computing.design.access-worldwide"],
+          "prompt": "A firm gives free net to all schools of a country. Its own shop is the start page, and no one may change that. What is the fairest judgment?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is fair, since all schools get the same for nothing.",
+              "feedback": "That looks at access only."
+            },
+            {
+              "id": "b",
+              "text": "It is unfair, so the schools should go back to no net at all.",
+              "feedback": "Then they would lose the access, too."
+            },
+            {
+              "id": "c",
+              "text": "Access is good. But the firm gains influence over what children see, and no one was asked."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the firm decide for the others?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A judgment can be good on one point and bad on another. Say both, and then what should change.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "The facts change",
+      "item": {
+        "id": "new-law",
+        "type": "choice",
+        "skills": ["computing.design.trends-and-forecasts"],
+        "prompt": "Your forecast says, “80%: in 2035, half of all shops here take no cash.” In 2030, a new law says that shops must take cash. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. A good forecast is never changed.",
+            "feedback": "Good forecasters change theirs when facts change."
+          },
+          {
+            "id": "b",
+            "text": "Lower the number a lot, and say that the law is the reason."
+          },
+          {
+            "id": "c",
+            "text": "Say that you never believed it.",
+            "feedback": "Then no one can learn from it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did you learn about people who forecast well?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You named a date, a number and reasons. So everyone can see what the law changes.",
+        "difficulty": 2,
+        "sources": ["tetlock", "ai-impacts"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Before you start",
+      "problem": "Which two countries will you compare, and which innovation will you look at? Why these?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which country do you or your friends know?", "What has the innovation already changed?"],
+      "answer": "“Ghana and the US, since my aunt lives in Accra. And the phone camera, since people now take a photo before they eat.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you write a page together with someone else. Then comes the test."
+    },
+    {
+      "id": "judge-ahead",
+      "title": "Your judgment and your forecast",
+      "type": "helper",
+      "skills": ["computing.design.access-worldwide", "computing.design.trends-and-forecasts"],
+      "difficulty": 2,
+      "body": "1. Choose a technology, and two countries.\n2. Find one number on access for each country, and write down its source.\n3. Write who cannot take part and what they would need, and who decides.\n4. Say in one or two sentences if it spreads fairly.\n5. Choose an innovation that has changed how people live. Write what it has changed so far, and make a forecast with a number and a date.\n6. Add one good effect, one bad effect, and your reasons.\n7. Tell it all to a helper. Say how far you trust one of your sources, and why.",
+      "minutes": 50,
+      "things": ["something to write with", "a way to look things up"],
+      "lookFor": [
+        {
+          "id": "access",
+          "text": "Compared access in two countries, with numbers and their source",
+          "must": true,
+          "back": "judge"
+        },
+        {
+          "id": "equity",
+          "text": "Said which group cannot take part, and what it would need",
+          "must": true,
+          "back": "judge"
+        },
+        {
+          "id": "influence",
+          "text": "Said who decides and who was not asked, and if it spreads fairly",
+          "must": true,
+          "back": "judge"
+        },
+        {
+          "id": "forecast",
+          "text": "Made a forecast on an innovation that changed how people live, with a number, a date and reasons",
+          "must": true,
+          "back": "ahead"
+        },
+        {
+          "id": "effects",
+          "text": "Named one good and one bad effect that it may have",
+          "must": true,
+          "back": "ahead"
+        },
+        {
+          "id": "trust",
+          "text": "Said how far to trust one source, and why",
+          "must": true,
+          "back": "ahead"
+        }
+      ],
+      "enough": 6
+    }
+  ]
+}

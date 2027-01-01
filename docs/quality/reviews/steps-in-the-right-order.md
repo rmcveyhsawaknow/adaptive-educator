@@ -1,7 +1,7 @@
 # Review of Steps in the right order
 
 - Verdict: passed
-- Fingerprint: d98df6ea44592978
+- Fingerprint: a0c9b450862f6724
 - Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. Ryan approved the [safety sentences of the four computing courses](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1684#issuecomment-8264782922) on 2026-12-31 on a decision card in the project thread, noted in the comments of that issue. The review compared them word for word with the course, and none was changed
@@ -41,3 +41,4 @@
 
 - 2026-12-31: changed in [#1746](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1746) after the evaluation of the four courses. The test question `t-story-order` had more than one right order, which stopped a release. Now it has one. The lab `codes-and-score` checks the blocks and not only the number: programs with 5, with 3 and 2, and in the wrong order were tried and held back. In `train-of-steps`, a wrong card in the basket is noticed. New are the words pattern and copyright, reasons for a choice and for credit, and three test questions on them. Every change was read, every answer was worked out again, and every new picture was looked at. The changed lessons, labs and tests, apart from the lesson for a helper, were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
 - 2027-01-01: changed in [#1771](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1771). In `codes-and-score`, the blocks of `make-five` are looked at again at the end. The change was read, and the changed part was played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
+- 2027-01-01: changed in [#1847](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1847) after the evaluation. The labs `plan-and-build` and `fix-the-robot` now notice when the program is changed after its run. A test checks it. Both labs were played in 3D and in flat view. No safety sentence is new or changed.
