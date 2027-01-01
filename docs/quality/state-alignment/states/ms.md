@@ -6,7 +6,7 @@ Department of education: [Mississippi Department of Education](https://mdek12.or
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 225 published courses. "With all courses" counts the 233 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -15,7 +15,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 6-8    | 187 + 6 of 193                         | 187 + 6 of 193                         |
 | Math           | 9-12   | 159 + 75 of 290, and 4 with a helper   | 159 + 75 of 290, and 4 with a helper   |
 | English        | K-2    | 99 + 5 of 237, and 39 with a helper    | 99 + 5 of 237, and 39 with a helper    |
-| English        | 3-5    | 154 + 6 of 272, and 102 with a helper  | 154 + 6 of 272, and 102 with a helper  |
+| English        | 3-5    | 155 + 5 of 272, and 102 with a helper  | 155 + 5 of 272, and 102 with a helper  |
 | English        | 6-8    | 159 + 12 of 276, and 101 with a helper | 159 + 12 of 276, and 101 with a helper |
 | English        | 9-12   | 144 + 51 of 548, and 144 with a helper | 144 + 51 of 548, and 144 with a helper |
 | Science        | K-2    | 9 + 45 of 81, and 3 with a helper      | 9 + 45 of 81, and 3 with a helper      |
