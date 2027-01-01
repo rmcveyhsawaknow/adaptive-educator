@@ -13,11 +13,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | K-2    | 59 + 10 of 79, and 9 with a helper     | 59 + 10 of 79, and 9 with a helper     |
 | Math           | 3-5    | 114 + 1 of 115                         | 114 + 1 of 115                         |
 | Math           | 6-8    | 132 + 1 of 135                         | 132 + 1 of 135                         |
-| Math           | 9-12   | 623 + 34 of 672, and 9 with a helper   | 623 + 34 of 672, and 9 with a helper   |
+| Math           | 9-12   | 626 + 31 of 672, and 9 with a helper   | 626 + 31 of 672, and 9 with a helper   |
 | English        | K-2    | 92 + 13 of 235, and 37 with a helper   | 92 + 13 of 235, and 37 with a helper   |
 | English        | 3-5    | 140 + 22 of 275, and 99 with a helper  | 140 + 22 of 275, and 99 with a helper  |
 | English        | 6-8    | 141 + 40 of 282, and 101 with a helper | 141 + 40 of 282, and 101 with a helper |
-| English        | 9-12   | 94 + 46 of 252, and 111 with a helper  | 94 + 46 of 252, and 111 with a helper  |
+| English        | 9-12   | 109 + 14 of 252, and 124 with a helper | 109 + 14 of 252, and 124 with a helper |
 | Science        | K-2    | 16 + 11 of 32, and 3 with a helper     | 16 + 11 of 32, and 3 with a helper     |
 | Science        | 3-5    | 32 + 14 of 49, and 1 with a helper     | 32 + 14 of 49, and 1 with a helper     |
 | Science        | 6-8    | 45 + 16 of 73                          | 45 + 16 of 73                          |
@@ -25,11 +25,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 29 + 36 of 154, and 20 with a helper   | 29 + 36 of 154, and 20 with a helper   |
 | Social studies | 3-5    | 29 + 82 of 234, and 66 with a helper   | 29 + 82 of 234, and 66 with a helper   |
 | Social studies | 6-8    | 18 + 64 of 176, and 11 with a helper   | 18 + 64 of 176, and 11 with a helper   |
-| Social studies | 9-12   | 32 + 191 of 398, and 21 with a helper  | 32 + 191 of 398, and 21 with a helper  |
+| Social studies | 9-12   | 35 + 183 of 398, and 26 with a helper  | 35 + 183 of 398, and 26 with a helper  |
 | Computing      | K-2    | 1 + 14 of 45                           | 12 + 11 of 45, and 4 with a helper     |
 | Computing      | 3-5    | 10 + 26 of 66, and 2 with a helper     | 24 + 20 of 66, and 5 with a helper     |
 | Computing      | 6-8    | 4 + 36 of 71                           | 10 + 40 of 71, and 1 with a helper     |
-| Computing      | 9-12   | 3 + 32 of 65, and 1 with a helper      | 4 + 32 of 65, and 1 with a helper      |
+| Computing      | 9-12   | 3 + 31 of 65, and 2 with a helper      | 4 + 31 of 65, and 2 with a helper      |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 136 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
 

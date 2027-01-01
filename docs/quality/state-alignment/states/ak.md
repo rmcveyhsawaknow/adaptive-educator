@@ -13,15 +13,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | K-2    | 56 + 21 of 94, and 8 with a helper     | 56 + 21 of 94, and 8 with a helper     |
 | Math           | 3-5    | 106 + 16 of 125                        | 106 + 16 of 125                        |
 | Math           | 6-8    | 119 + 10 of 134                        | 119 + 10 of 134                        |
-| Math           | 9-12   | 181 + 8 of 192, and 3 with a helper    | 181 + 8 of 192, and 3 with a helper    |
+| Math           | 9-12   | 182 + 7 of 192, and 3 with a helper    | 182 + 7 of 192, and 3 with a helper    |
 | English        | K-2    | 94 + 19 of 224, and 32 with a helper   | 94 + 19 of 224, and 32 with a helper   |
 | English        | 3-5    | 138 + 29 of 262, and 95 with a helper  | 138 + 29 of 262, and 95 with a helper  |
 | English        | 6-8    | 152 + 20 of 273, and 101 with a helper | 152 + 20 of 273, and 101 with a helper |
-| English        | 9-12   | 91 + 42 of 228, and 95 with a helper   | 91 + 42 of 228, and 95 with a helper   |
+| English        | 9-12   | 103 + 15 of 228, and 106 with a helper | 103 + 15 of 228, and 106 with a helper |
 | Science        | K-2    | 22 + 3 of 33, and 7 with a helper      | 22 + 3 of 33, and 7 with a helper      |
 | Science        | 3-5    | 41 + 2 of 44, and 1 with a helper      | 41 + 2 of 44, and 1 with a helper      |
 | Science        | 6-8    | 60 + 0 of 60                           | 60 + 0 of 60                           |
-| Science        | 9-12   | 59 + 2 of 71, and 10 with a helper     | 59 + 2 of 71, and 10 with a helper     |
+| Science        | 9-12   | 60 + 1 of 71, and 10 with a helper     | 60 + 1 of 71, and 10 with a helper     |
 | Social studies | K-2    | 104 + 62 of 227, and 7 with a helper   | 104 + 62 of 227, and 7 with a helper   |
 | Social studies | 3-5    | 103 + 118 of 258, and 9 with a helper  | 103 + 118 of 258, and 9 with a helper  |
 | Social studies | 6-8    | 21 + 108 of 205, and 4 with a helper   | 21 + 108 of 205, and 4 with a helper   |

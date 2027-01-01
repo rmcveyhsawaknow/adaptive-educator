@@ -13,15 +13,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | K-2    | 63 + 14 of 91, and 9 with a helper     | 63 + 14 of 91, and 9 with a helper     |
 | Math           | 3-5    | 113 + 1 of 114                         | 113 + 1 of 114                         |
 | Math           | 6-8    | 122 + 1 of 123                         | 122 + 1 of 123                         |
-| Math           | 9-12   | 207 + 31 of 284, and 3 with a helper   | 207 + 31 of 284, and 3 with a helper   |
+| Math           | 9-12   | 209 + 29 of 284, and 3 with a helper   | 209 + 29 of 284, and 3 with a helper   |
 | English        | K-2    | 84 + 22 of 242, and 37 with a helper   | 84 + 22 of 242, and 37 with a helper   |
 | English        | 3-5    | 150 + 7 of 267, and 99 with a helper   | 150 + 7 of 267, and 99 with a helper   |
 | English        | 6-8    | 166 + 15 of 289, and 104 with a helper | 166 + 15 of 289, and 104 with a helper |
-| English        | 9-12   | 96 + 42 of 232, and 90 with a helper   | 96 + 42 of 232, and 90 with a helper   |
+| English        | 9-12   | 108 + 14 of 232, and 102 with a helper | 108 + 14 of 232, and 102 with a helper |
 | Science        | K-2    | 25 + 4 of 39, and 9 with a helper      | 25 + 4 of 39, and 9 with a helper      |
 | Science        | 3-5    | 50 + 0 of 51, and 1 with a helper      | 50 + 0 of 51, and 1 with a helper      |
 | Science        | 6-8    | 67 + 0 of 67                           | 67 + 0 of 67                           |
-| Science        | 9-12   | 61 + 2 of 71, and 8 with a helper      | 61 + 2 of 71, and 8 with a helper      |
+| Science        | 9-12   | 62 + 1 of 71, and 8 with a helper      | 62 + 1 of 71, and 8 with a helper      |
 | Social studies | K-2    | 13 + 31 of 64, and 4 with a helper     | 13 + 31 of 64, and 4 with a helper     |
 | Social studies | 3-5    | 7 + 39 of 71, and 3 with a helper      | 7 + 39 of 71, and 3 with a helper      |
 | Social studies | 6-8    | 19 + 56 of 142                         | 19 + 56 of 142                         |

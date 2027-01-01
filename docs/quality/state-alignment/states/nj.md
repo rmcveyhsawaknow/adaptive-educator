@@ -13,15 +13,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | K-2    | 59 + 11 of 82, and 9 with a helper    | 59 + 11 of 82, and 9 with a helper    |
 | Math             | 3-5    | 114 + 1 of 124                        | 114 + 1 of 124                        |
 | Math             | 6-8    | 129 + 0 of 129                        | 129 + 0 of 129                        |
-| Math             | 9-12   | 188 + 2 of 193, and 3 with a helper   | 188 + 2 of 193, and 3 with a helper   |
+| Math             | 9-12   | 189 + 1 of 193, and 3 with a helper   | 189 + 1 of 193, and 3 with a helper   |
 | English          | K-2    | 95 + 66 of 287, and 59 with a helper  | 95 + 66 of 287, and 59 with a helper  |
 | English          | 3-5    | 118 + 51 of 253, and 82 with a helper | 118 + 51 of 253, and 82 with a helper |
-| English          | 6-8    | 121 + 31 of 211, and 59 with a helper | 121 + 31 of 211, and 59 with a helper |
-| English          | 9-12   | 53 + 27 of 135, and 55 with a helper  | 53 + 27 of 135, and 55 with a helper  |
+| English          | 6-8    | 122 + 30 of 211, and 59 with a helper | 122 + 30 of 211, and 59 with a helper |
+| English          | 9-12   | 61 + 17 of 135, and 57 with a helper  | 61 + 17 of 135, and 57 with a helper  |
 | Science          | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science          | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
 | Science          | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
-| Science          | 9-12   | 61 + 1 of 71, and 9 with a helper     | 61 + 1 of 71, and 9 with a helper     |
+| Science          | 9-12   | 62 + 0 of 71, and 9 with a helper     | 62 + 0 of 71, and 9 with a helper     |
 | Social studies   | K-2    | 18 + 22 of 54, and 1 with a helper    | 18 + 22 of 54, and 1 with a helper    |
 | Social studies   | 3-5    | 15 + 48 of 100                        | 15 + 48 of 100                        |
 | Social studies   | 6-8    | 1 + 59 of 109                         | 1 + 59 of 109                         |

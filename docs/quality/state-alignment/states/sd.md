@@ -13,15 +13,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | K-2    | 70 + 13 of 92, and 9 with a helper     | 70 + 13 of 92, and 9 with a helper     |
 | Math             | 3-5    | 131 + 1 of 132                         | 131 + 1 of 132                         |
 | Math             | 6-8    | 129 + 0 of 129                         | 129 + 0 of 129                         |
-| Math             | 9-12   | 190 + 24 of 227, and 3 with a helper   | 190 + 24 of 227, and 3 with a helper   |
+| Math             | 9-12   | 191 + 23 of 227, and 3 with a helper   | 191 + 23 of 227, and 3 with a helper   |
 | English          | K-2    | 91 + 39 of 305, and 64 with a helper   | 91 + 39 of 305, and 64 with a helper   |
 | English          | 3-5    | 149 + 44 of 309, and 104 with a helper | 149 + 44 of 309, and 104 with a helper |
 | English          | 6-8    | 188 + 54 of 369, and 112 with a helper | 188 + 54 of 369, and 112 with a helper |
-| English          | 9-12   | 95 + 91 of 280, and 82 with a helper   | 95 + 91 of 280, and 82 with a helper   |
+| English          | 9-12   | 107 + 65 of 280, and 91 with a helper  | 107 + 65 of 280, and 91 with a helper  |
 | Science          | K-2    | 19 + 6 of 33, and 7 with a helper      | 19 + 6 of 33, and 7 with a helper      |
 | Science          | 3-5    | 43 + 1 of 45, and 1 with a helper      | 43 + 1 of 45, and 1 with a helper      |
 | Science          | 6-8    | 56 + 1 of 57                           | 56 + 1 of 57                           |
-| Science          | 9-12   | 58 + 2 of 69, and 9 with a helper      | 58 + 2 of 69, and 9 with a helper      |
+| Science          | 9-12   | 59 + 1 of 69, and 9 with a helper      | 59 + 1 of 69, and 9 with a helper      |
 | Social studies   | K-2    | 3 + 24 of 183, and 1 with a helper     | 3 + 24 of 183, and 1 with a helper     |
 | Social studies   | 3-5    | 3 + 46 of 229                          | 3 + 46 of 229                          |
 | Social studies   | 6-8    | 4 + 65 of 304, and 2 with a helper     | 4 + 65 of 304, and 2 with a helper     |
