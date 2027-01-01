@@ -126,6 +126,14 @@ A helper task must have:
 
 The reviewer of curriculum records such a standard as `full` with `"helper": true` and names the task under `tested`. The count shows it in its own column, next to what is covered in the app alone.
 
+A task that a family may leave out (`"optional": true`) cannot make a standard `full`, because some learners never do it. There is one exception, `SL.3.5`, which asks for a recording of the learner's own voice. A family has a right to refuse that, and the owner allowed the lesson on January 1, 2027. It is `full` with a helper when all of this is true:
+
+- Only the recording itself is in the task that may be left out. Everything else the standard asks for is taught, practiced and tested in steps that every learner does.
+- The helper's list checks the recording for all that the standard says about it.
+- The result says in its evidence that a family may leave the recording out.
+
+No other standard may use this. A new case needs a new decision of the owner.
+
 Two examples:
 
 - **Speaking, `SL.4.4`** (telling about a topic in an order that makes sense, with facts and details that fit, clearly and at a pace others can follow). The lesson shows two talks and asks which order works. The learner puts cards for their own talk in order, and the app checks that each fact belongs to the topic. Then the helper task: give the talk in two minutes. The helper ticks: said what the talk is about at the start; gave at least three facts; every fact was about the topic; the helper could follow every sentence without asking to repeat. Three of four, with the last one among them, is done. An app question alone, such as "Which talk is in a good order?", would be `part`.
