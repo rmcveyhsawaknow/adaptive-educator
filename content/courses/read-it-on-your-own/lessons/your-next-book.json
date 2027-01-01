@@ -1,0 +1,196 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "your-next-book",
+  "title": "Your next book",
+  "summary": "Choose a longer text for yourself, and plan how to get to the end.",
+  "skills": ["ela.literature.long-story-alone", "ela.informational.long-facts-alone"],
+  "modalities": ["read", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three chapters, then the shelf",
+      "body": "Omar has started four books and finished none. “They were all boring,” he says. Perhaps he only chose the wrong ones, or he lost his way."
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Try it first",
+      "body": "Before you take a book, do this:\n\n1. Read the back cover. Does it make you ask something?\n\n2. Read one **whole** page in the middle. Can you tell what it says?\n\n3. Too hard? Keep it for later. Too easy? That is fine for today, but take a harder one next."
+    },
+    {
+      "id": "mix",
+      "type": "text",
+      "title": "Mix your reading",
+      "body": "If you always read the same kind, the other kinds stay hard. So take turns: a story, a book on animals, a play, some poems, a true story from long ago, a how-to."
+    },
+    {
+      "id": "plan-it",
+      "type": "text",
+      "title": "Plan it",
+      "body": "A book of 90 pages is long. Ten pages a day are not. Put a slip of paper into the book, and write one sentence on it after each part. When you start again the next day, read your slip first."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Lina has a book with 84 pages, and she reads 12 pages each day. How long does it take? What does she do after a week?",
+      "work": [
+        "84 ÷ 12 = 7. So it takes seven days.",
+        "Each day, she writes one sentence on her slip.",
+        "After a week, seven sentences tell the whole book."
+      ],
+      "answer": "It takes a week. Then she takes another kind of text, such as a book on volcanoes."
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "choose-page",
+        "type": "choice",
+        "skills": ["ela.literature.long-story-alone"],
+        "prompt": "You read a page in the middle of a book. You know nearly all of the words, but you have to read two sentences twice. What now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is too hard, so I put it back.",
+            "feedback": "You could mend it by yourself."
+          },
+          {
+            "id": "b",
+            "text": "I only look at the pictures.",
+            "feedback": "You can read it."
+          },
+          {
+            "id": "c",
+            "text": "It is a good book for me to grow with."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Could you tell what the page says?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A little hard is good. You know what to do when you are stuck.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "choose-easy",
+          "type": "choice",
+          "skills": ["ela.literature.long-story-alone"],
+          "prompt": "What tells you most about whether you can read a book?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how thick it is",
+              "feedback": "A thick book can be easy."
+            },
+            {
+              "id": "b",
+              "text": "a whole page from the middle"
+            },
+            {
+              "id": "c",
+              "text": "the color of the cover",
+              "feedback": "What does this say about the words?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where do you meet the writer’s sentences?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "On a real page, you see the words and the sentences.",
+          "difficulty": -1.9
+        },
+        {
+          "id": "choose-mix",
+          "type": "choice",
+          "skills": ["ela.literature.long-story-alone"],
+          "prompt": "Kai has read six books on sharks. What should he take **next**, if he wants to become a stronger reader?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a seventh one on sharks",
+              "feedback": "He can do this, but what will he learn to read?"
+            },
+            {
+              "id": "b",
+              "text": "nothing for a month",
+              "feedback": "What happens to a skill that you do not use?"
+            },
+            {
+              "id": "c",
+              "text": "a story or a play"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What has he not read for a long time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Another kind of text trains other things. The sharks will wait.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Plan it",
+      "item": {
+        "id": "plan-pages",
+        "type": "choice",
+        "skills": ["ela.informational.long-facts-alone"],
+        "prompt": "You have a true story with 60 pages, and ten days. How many pages do you read each day?",
+        "options": [
+          {
+            "id": "a",
+            "text": "6"
+          },
+          {
+            "id": "b",
+            "text": "60",
+            "feedback": "That is the whole book in one day."
+          },
+          {
+            "id": "c",
+            "text": "10",
+            "feedback": "Then you need only 6 days. This works, but the question asks for ten days."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Share the pages among the days.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60 ÷ 10 = 6 pages a day.",
+        "difficulty": -1.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You have put a book away for a week. How do you find your way back in?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Read your sentences on the slip.", "Read the last page that you know once more."],
+      "answer": "I read my slip and the last page, and then I go on."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Well done so far",
+      "body": "You have read stories, plays, poems and texts with facts to the end, all on your own. Take your next book, and start today."
+    }
+  ]
+}

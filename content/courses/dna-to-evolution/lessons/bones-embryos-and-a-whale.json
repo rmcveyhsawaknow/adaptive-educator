@@ -5,7 +5,7 @@
   "summary": "Join several lines of evidence, and explain them to someone else.",
   "skills": ["science.life.evolution-evidence"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 15,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -316,6 +316,52 @@
           "sources": ["ucmp-baer"]
         }
       ]
+    },
+    {
+      "id": "try-build-case",
+      "type": "check",
+      "title": "Build the case for the whale",
+      "item": {
+        "id": "build-whale",
+        "type": "match",
+        "skills": ["science.life.evolution-evidence"],
+        "prompt": "You want to tell a friend that whales come from animals on land. Put your talk together: which sentence does which job?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Claim",
+            "right": "The ancestors of whales walked on land."
+          },
+          {
+            "id": "b",
+            "left": "Evidence from fossils",
+            "right": "Whales with legs, about 50 million years old, were found."
+          },
+          {
+            "id": "c",
+            "left": "Evidence from DNA",
+            "right": "The genes of whales are most like those of hippos."
+          },
+          {
+            "id": "d",
+            "left": "Evidence from bodies",
+            "right": "Whales breathe air and feed their young with milk."
+          },
+          {
+            "id": "e",
+            "left": "Why it counts",
+            "right": "These lines do not depend on each other, and they agree."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which sentence is the answer? Which one says why three kinds are better than one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One claim, three kinds of evidence, and the reason why they are strong together. Now it is a talk, and not a list.",
+        "difficulty": 2.3
+      }
     },
     {
       "id": "task",

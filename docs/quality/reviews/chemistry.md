@@ -1,7 +1,7 @@
 # Review of Chemistry: bonds and rates
 
 - Verdict: passed
-- Fingerprint: fd49b3cc6006738a
+- Fingerprint: 1c49984bcdbbae01
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29: the points of #1148. Every change was read again, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/300#issuecomment-8186136484).
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: the lessons “Explain a material to others” and “From a drop to a force”, and a second test. The points of the first round are corrected. The two tasks with a helper have 40 and 30 minutes. Everything was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and all numbers, answers and replies to wrong answers were checked. No person has tried the helper tasks yet.
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. The test "Tests and reasons" now stands last in its unit, after the lessons that it asks about. The coin is washed and dried between two liquids. Every change was read. The changed lessons, labs and tests play to the end, in flat view and in 3D.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: an explanation of a faster reaction is built from its parts, and a wrong reason is mended. One new task in the test. Every new step was read, and the cards that are left over were compared with the charts. The changed lessons and the test play to the end, in flat view and in 3D.

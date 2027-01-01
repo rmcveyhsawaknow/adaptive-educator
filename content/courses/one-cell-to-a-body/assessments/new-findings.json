@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "new-findings",
-  "minutes": 16,
+  "minutes": 24,
   "title": "New findings",
-  "summary": "Eight questions: new evidence comes in, and an explanation has to change.",
+  "summary": "Eleven tasks: new evidence comes in, and an explanation has to change.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -203,6 +203,376 @@
       "answer": "c",
       "explanation": "Evidence decides, the old and the new together.",
       "difficulty": 2.3
+    },
+    {
+      "id": "t-model-heat",
+      "type": "task",
+      "skills": ["science.life.interacting-systems"],
+      "prompt": "Put a model of the body together, with no hints.",
+      "explanation": "Nerves, blood and skin work together. Two arrows carry information, and two carry matter or energy.",
+      "difficulty": 2.4,
+      "points": 2,
+      "goal": "On a hot day, sweat cools the body. Build the model. Each chart is an **arrow** between two parts. Put the card on it that says what goes along this arrow. Two cards are left over.",
+      "materials": [
+        {
+          "id": "t-model-heat-c1",
+          "name": "Chart “Skin → brain”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-model-heat-c2",
+          "name": "Chart “Brain → sweat glands”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-model-heat-c3",
+          "name": "Chart “Blood → sweat glands”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-model-heat-c4",
+          "name": "Chart “Skin → air”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-model-heat-k2",
+          "name": "Card: a signal: make sweat",
+          "equipment": "card"
+        },
+        {
+          "id": "t-model-heat-k4",
+          "name": "Card: heat and water vapor",
+          "equipment": "card"
+        },
+        {
+          "id": "t-model-heat-x2",
+          "name": "Card: light",
+          "equipment": "card"
+        },
+        {
+          "id": "t-model-heat-k1",
+          "name": "Card: a signal: it is too hot",
+          "equipment": "card"
+        },
+        {
+          "id": "t-model-heat-k3",
+          "name": "Card: water and a bit of salt",
+          "equipment": "card"
+        },
+        {
+          "id": "t-model-heat-x1",
+          "name": "Card: bits of food",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-model-heat-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-model-heat-p1",
+              "instruction": "Put the card that fits on the chart “Skin → brain”.",
+              "action": "place",
+              "target": "t-model-heat-k1",
+              "to": "t-model-heat-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The brain has to learn first that it is hot."
+            },
+            {
+              "id": "t-model-heat-p2",
+              "instruction": "Put the card that fits on the chart “Brain → sweat glands”.",
+              "action": "place",
+              "target": "t-model-heat-k2",
+              "to": "t-model-heat-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The glands start when a signal comes."
+            },
+            {
+              "id": "t-model-heat-p3",
+              "instruction": "Put the card that fits on the chart “Blood → sweat glands”.",
+              "action": "place",
+              "target": "t-model-heat-k3",
+              "to": "t-model-heat-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Sweat is made from what the blood brings."
+            },
+            {
+              "id": "t-model-heat-p4",
+              "instruction": "Put the card that fits on the chart “Skin → air”.",
+              "action": "place",
+              "target": "t-model-heat-k4",
+              "to": "t-model-heat-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "When sweat dries, it takes heat along into the air."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-build-yeast",
+      "type": "task",
+      "skills": ["science.life.sugar-to-parts"],
+      "prompt": "Build an explanation, with no hints.",
+      "explanation": "Claim, evidence and reason belong together: the atoms of the amino acids come from two sources.",
+      "difficulty": 2.5,
+      "points": 2,
+      "goal": "Question: **How does yeast make its protein?** Findings (made up): yeast gets sugar with *marked* carbon. With ammonia, a compound of nitrogen, it makes fat and protein, and both hold marked carbon. Without ammonia, it makes fat but no new protein. Put one card on each chart. Three cards are left over.",
+      "materials": [
+        {
+          "id": "t-build-yeast-c1",
+          "name": "Chart “Claim”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-yeast-c2",
+          "name": "Chart “Evidence”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-yeast-c3",
+          "name": "Chart “Reason”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-yeast-k2",
+          "name": "Card: Marked carbon is in the protein, and without ammonia there is none",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-yeast-x1",
+          "name": "Card: Yeast builds protein from sugar alone",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-yeast-x3",
+          "name": "Card: Protein is heavier than fat",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-yeast-k1",
+          "name": "Card: Yeast builds protein from sugar and from nitrogen in ammonia",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-yeast-k3",
+          "name": "Card: Amino acids are made of carbon, hydrogen, oxygen and nitrogen",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-yeast-x2",
+          "name": "Card: Bread with yeast tastes better",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-build-yeast-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-build-yeast-p1",
+              "instruction": "Put the card that fits on the chart “Claim”.",
+              "action": "place",
+              "target": "t-build-yeast-k1",
+              "to": "t-build-yeast-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The claim has to answer the question, and fit both findings."
+            },
+            {
+              "id": "t-build-yeast-p2",
+              "instruction": "Put the card that fits on the chart “Evidence”.",
+              "action": "place",
+              "target": "t-build-yeast-k2",
+              "to": "t-build-yeast-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Evidence is what was found, for the carbon and for the nitrogen."
+            },
+            {
+              "id": "t-build-yeast-p3",
+              "instruction": "Put the card that fits on the chart “Reason”.",
+              "action": "place",
+              "target": "t-build-yeast-k3",
+              "to": "t-build-yeast-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The reason says why sugar alone is not enough."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-build-bags",
+      "type": "task",
+      "skills": ["science.life.energy-and-oxygen"],
+      "prompt": "Explain the two bags, with no hints.",
+      "explanation": "In both bags, living things break the grass down. Without oxygen they get little energy from it, so they are few and slow.",
+      "difficulty": 2.5,
+      "points": 2,
+      "goal": "Two bags hold the same wet grass. Bag A has holes, and bag B is closed tightly. (The numbers are made up.) After 10 days, A has lost half of its dry mass and is warm. B has lost a tenth, is cool, and holds methane. **Why do they differ?** Put one card on each chart. Three cards are left over.",
+      "materials": [
+        {
+          "id": "t-build-bags-c1",
+          "name": "Chart “Claim”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-bags-c2",
+          "name": "Chart “Evidence with air”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-bags-c3",
+          "name": "Chart “Evidence without air”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-bags-c4",
+          "name": "Chart “Reason”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-bags-k2",
+          "name": "Card: Bag A lost half of its dry mass and got warm",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-bags-k4",
+          "name": "Card: With oxygen, living things get more energy from the same grass",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-bags-x2",
+          "name": "Card: Bag A was warm, and warm things weigh less",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-bags-k1",
+          "name": "Card: Grass breaks down in both bags, but much faster with oxygen",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-bags-k3",
+          "name": "Card: Bag B lost a tenth, and methane formed",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-bags-x1",
+          "name": "Card: Without oxygen, nothing in the grass can live",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-bags-x3",
+          "name": "Card: The holes let the grass fall out",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-build-bags-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-build-bags-p1",
+              "instruction": "Put the card that fits on the chart “Claim”.",
+              "action": "place",
+              "target": "t-build-bags-k1",
+              "to": "t-build-bags-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "B has lost a tenth. So did nothing happen there?"
+            },
+            {
+              "id": "t-build-bags-p2",
+              "instruction": "Put the card that fits on the chart “Evidence with air”.",
+              "action": "place",
+              "target": "t-build-bags-k2",
+              "to": "t-build-bags-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look for the numbers of bag A."
+            },
+            {
+              "id": "t-build-bags-p3",
+              "instruction": "Put the card that fits on the chart “Evidence without air”.",
+              "action": "place",
+              "target": "t-build-bags-k3",
+              "to": "t-build-bags-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look for the numbers of bag B."
+            },
+            {
+              "id": "t-build-bags-p4",
+              "instruction": "Put the card that fits on the chart “Reason”.",
+              "action": "place",
+              "target": "t-build-bags-k4",
+              "to": "t-build-bags-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What does oxygen give to the living things in the grass?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

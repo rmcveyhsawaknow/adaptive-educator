@@ -1,0 +1,268 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "follow-the-reward",
+  "title": "Follow the reward",
+  "summary": "Tell how rewards steer what is made, how it is made, and who gets it.",
+  "skills": ["social-studies.economics.market-failure"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Nobody gave the order",
+      "body": "One spring, farmers in a whole valley plant beans where corn used to grow. Nobody told them to. No office made a plan. And yet they all did the same thing in the same year. What gave the order?"
+    },
+    {
+      "id": "incentive",
+      "type": "text",
+      "title": "A reason to act",
+      "body": "An **incentive** is anything that makes an action more or less attractive: a price, a wage, a prize, a tax, a fine. In a market, the strongest one is **profit**, the money that is left after all costs.\n\nIncentives answer three questions that every economy has:\n\n1. **What** is made? That which brings more than it costs.\n2. **How** is it made? In the way that costs least.\n3. **Who gets it?** Those who can and will pay the price."
+    },
+    {
+      "id": "fields",
+      "type": "image",
+      "title": "What is made?",
+      "image": {
+        "src": "media/profit-per-field.svg",
+        "alt": "Three bars with the profit for each field: corn 180 dollars, beans 240 dollars, flax 90 dollars."
+      },
+      "body": "This is why the valley plants beans: a field of beans brings \\$240, and corn only \\$180.\n\nBut look what happens next. Many farmers sell beans, so the price of beans falls. Few sell corn, so its price rises. The reward itself changes, until no crop is clearly better. (The numbers are made up.)"
+    },
+    {
+      "id": "subsidy",
+      "type": "example",
+      "title": "A new reward",
+      "problem": "The state now pays \\$80 for each field of corn, because it wants more fuel made from corn. What happens to production, and who gets what?",
+      "work": [
+        "**What is made**: corn now brings 180 + 80 = \\$260. That is more than beans with 240. Farmers switch to corn.",
+        "**Who gets it**: more corn goes to fuel plants. Fewer beans come to the market, so they cost more in the shop.",
+        "**Who pays**: the taxpayers pay the \\$80. Families who eat many beans pay, too, through the price."
+      ],
+      "answer": "One payment changes what is grown, how it is shared out, and what other people pay. (The numbers are made up.)"
+    },
+    {
+      "id": "who-gets",
+      "type": "text",
+      "title": "Who gets it?",
+      "body": "A hall has 500 seats, and 2,000 people want one. Somebody will not get in, whatever the rule is. But *who* depends on the rule:\n\n- **Price**: those who pay most. It rewards earning money, and it brings the singer back.\n- **Waiting in line**: those who have time. It rewards coming early.\n- **Drawing lots**: pure luck. It rewards nobody, and friends may not sit together.\n\nEach rule is an incentive, and each is fair in one sense and unfair in another."
+    },
+    {
+      "id": "try-switch",
+      "type": "check",
+      "title": "What will they plant?",
+      "item": {
+        "id": "needed-payment",
+        "type": "numeric",
+        "skills": ["social-studies.economics.market-failure"],
+        "prompt": "A field of corn brings \\$180, beans \\$240, and flax \\$90. What payment for each field of **flax** would make it bring exactly as much as the best other crop, in dollars?",
+        "answer": 150,
+        "mistakes": [
+          {
+            "answer": 90,
+            "feedback": "Then flax brings as much as corn. Beans bring more."
+          }
+        ],
+        "hints": [
+          {
+            "text": "240 − 90",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "\\$150. Anything above this, and farmers start to switch.",
+        "difficulty": 2.5
+      },
+      "others": [
+        {
+          "id": "what-made",
+          "type": "choice",
+          "skills": ["social-studies.economics.market-failure"],
+          "prompt": "The price of wool triples, and everything else stays the same. What do farmers most likely do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "keep more sheep"
+            },
+            {
+              "id": "b",
+              "text": "keep fewer sheep, as they already earn enough",
+              "feedback": "Each extra sheep now brings more than before."
+            },
+            {
+              "id": "c",
+              "text": "change nothing, as a price only matters to buyers",
+              "feedback": "It is what sellers earn."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the price reward?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A higher price is a reason to make more.",
+          "difficulty": 2.0
+        },
+        {
+          "id": "how-made",
+          "type": "choice",
+          "skills": ["social-studies.economics.market-failure"],
+          "prompt": "The wages of packers double, and packing machines cost the same as before. What changes most directly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "*what* is packed",
+              "feedback": "The wish for the goods has not changed."
+            },
+            {
+              "id": "b",
+              "text": "*who* wants the goods",
+              "feedback": "Buyers are the same."
+            },
+            {
+              "id": "c",
+              "text": "*how* it is packed: with more machines and fewer people"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which of the three questions is this about?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cheapest way to do the work has changed.",
+          "difficulty": 3.0
+        }
+      ]
+    },
+    {
+      "id": "try-pay",
+      "type": "check",
+      "title": "Paid by what?",
+      "item": {
+        "id": "paid-by-call",
+        "type": "choice",
+        "skills": ["social-studies.economics.market-failure"],
+        "prompt": "A company pays the people on its help line for each *call* that they finish, and not for each problem that they solve. What will it most likely get?",
+        "options": [
+          {
+            "id": "a",
+            "text": "many solved problems, as each call is a chance to help",
+            "feedback": "What does the pay count?"
+          },
+          {
+            "id": "b",
+            "text": "short calls, and customers who have to call again"
+          },
+          {
+            "id": "c",
+            "text": "fewer calls, as nobody likes to hurry",
+            "feedback": "More calls mean more pay."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the rule reward?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People do what is counted. To get solved problems, count those.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-share",
+      "type": "check",
+      "title": "Who gains, who pays?",
+      "item": {
+        "id": "gain-pay",
+        "type": "match",
+        "skills": ["social-studies.economics.market-failure"],
+        "prompt": "A state pays half the price of every electric bike. Match each group with what happens to it.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "buyers of bikes",
+            "right": "pay less"
+          },
+          {
+            "id": "b",
+            "left": "makers of bikes",
+            "right": "sell more"
+          },
+          {
+            "id": "c",
+            "left": "taxpayers",
+            "right": "carry the cost"
+          },
+          {
+            "id": "d",
+            "left": "sellers of bus tickets",
+            "right": "may lose riders"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Follow the money. Then look at what people use less.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A reward for one thing nearly always touches people who were not part of the plan.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-lines",
+      "type": "check",
+      "title": "Price or line?",
+      "item": {
+        "id": "line-or-price",
+        "type": "choice",
+        "skills": ["social-studies.economics.market-failure"],
+        "prompt": "Before a storm, a shop sells water at the old, low price. The first ten people buy all of it. Which statement is best supported?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The low price made sure that those who needed it most got the water.",
+            "feedback": "Those who came first got it."
+          },
+          {
+            "id": "b",
+            "text": "The low price shared the water out by who came first, and gave no reason to buy less."
+          },
+          {
+            "id": "c",
+            "text": "With a high price, everybody would have got some water.",
+            "feedback": "People with little money might have got none."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who got the water, and why?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each rule leaves somebody out. A limit of two bottles for each family would be another rule.",
+        "difficulty": 2.7
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A town wants fewer rats and pays \\$1 for each dead one. After a year, it has paid for more rats than ever.\n\nWhat could have gone wrong?",
+      "work": ["How could somebody earn even more with this rule?"],
+      "answer": "Some people may breed rats to sell them. The rule pays for dead rats, and not for a town without rats. Better: pay for clean yards and closed trash cans."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What else will it do?” You follow a rule through a whole market, with numbers."
+    }
+  ]
+}
