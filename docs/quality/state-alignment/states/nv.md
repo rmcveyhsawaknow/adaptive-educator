@@ -6,7 +6,7 @@ Department of education: [Nevada Department of Education](https://doe.nv.gov/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 242 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
