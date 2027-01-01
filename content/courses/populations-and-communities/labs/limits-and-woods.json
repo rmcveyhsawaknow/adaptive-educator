@@ -7,7 +7,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.ecology.population-growth", "science.ecology.species-interactions"],
   "difficulty": 2.7,
-  "goal": "All numbers are made up. Do the parts in order. Press Check each time you have set something.\n\n1. **The limit.** The dots on the graph “Deer” are yearly counts, in hundreds. From year 4 on, the number has leveled off: 4.5, 3.5, 4, 4.5 and 3.5. Keep the slope of the line at 0, and set its height to the mean of these five counts.\n2. **What sets it?** In hundreds of deer, the valley has summer food for 7, winter food for 4, and places to hide for 9. Bring the card with the limiting factor to the chart “Limiting factor”. A plan would give the valley 50% more winter food. Show the new limit, in hundreds, on the number line “New limit”.\n3. **Three woods.** In each wood, three squares were searched for birds. Small wood: 5, 7 and 6 kinds. Middle wood: 11, 8 and 11. Large wood: 15, 13 and 17. Set the first three bars to the mean of each wood. Then bring the card that explains these three bars to the chart “First explanation”.\n4. **A new wood.** A fourth wood is as large as the large one, but fields lie all around it. Its squares have 7, 9 and 8 kinds. Set the fourth bar to their mean. Then bring the card that fits **all four** bars to the chart “New explanation”.",
+  "goal": "All numbers are made up. Do the parts in order. Press Check each time you have set something.\n\n1. **The limit.** The dots on the graph “Deer” are yearly counts, in hundreds. From year 4 on, the number has leveled off: 4.5, 3.5, 4, 4.5 and 3.5. Keep the slope of the line at 0, and set its height to the mean of these five counts. Then look closely at the graph.\n2. **What sets it?** In hundreds of deer, the valley has summer food for 7, winter food for 4, and places to hide for 9. Bring the card with the limiting factor to the chart “Limiting factor”. A plan would give the valley 50% more winter food. Show the new limit, in hundreds, on the number line “New limit”.\n3. **Three woods.** In each wood, three squares were searched for birds. Small wood: 5, 7 and 6 kinds. Middle wood: 11, 8 and 11. Large wood: 15, 13 and 17. Set the first three bars to the mean of each wood. Then bring the card that explains these three bars to the chart “First explanation”.\n4. **A new wood.** A fourth wood is as large as the large one, but fields lie all around it. Its squares have 7, 9 and 8 kinds. Set the fourth bar to their mean. Then bring the card that fits **all four** bars to the chart “New explanation”.",
   "materials": [
     {
       "id": "deer",
@@ -36,7 +36,8 @@
         "dot-7-x": 7,
         "dot-7-y": 4.5,
         "dot-8-x": 8,
-        "dot-8-y": 3.5
+        "dot-8-y": 3.5,
+        "start-slope": 0
       }
     },
     {
@@ -133,6 +134,38 @@
           },
           "hint": "(4.5 + 3.5 + 4 + 4.5 + 3.5) ÷ 5",
           "feedback": "Use only years 4 to 8. Their sum is 20."
+        },
+        {
+          "id": "look-k",
+          "instruction": "Look closely at the graph “Deer”. Is the line level, and at the mean of the five counts?",
+          "action": "inspect",
+          "target": "deer",
+          "check": {
+            "type": "done"
+          },
+          "given": [
+            {
+              "target": "deer",
+              "check": {
+                "type": "equals",
+                "property": "slope",
+                "value": 0
+              },
+              "feedback": "The line has to be level: set its slope to 0."
+            },
+            {
+              "target": "deer",
+              "check": {
+                "type": "equals",
+                "property": "start",
+                "value": 4
+              },
+              "feedback": "The height should be the mean of years 4 to 8. Their sum is 20."
+            }
+          ],
+          "until": ["deer"],
+          "stays": true,
+          "feedback": "Look closely at the graph once the line is set."
         }
       ]
     },
