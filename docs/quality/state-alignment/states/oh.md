@@ -6,7 +6,7 @@ Department of education: [Ohio Department of Education and Workforce](https://ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 210 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -17,12 +17,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | K-2                | 106 + 7 of 232, and 39 with a helper  | 106 + 7 of 232, and 39 with a helper  |
 | English          | 3-5                | 158 + 18 of 272, and 90 with a helper | 158 + 18 of 272, and 90 with a helper |
 | English          | 6-8                | 183 + 17 of 299, and 99 with a helper | 183 + 17 of 299, and 99 with a helper |
-| English          | 9-12               | 37 + 16 of 126, and 24 with a helper  | 37 + 16 of 126, and 24 with a helper  |
+| English          | 9-12               | 37 + 12 of 126, and 20 with a helper  | 37 + 12 of 126, and 20 with a helper  |
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science          | K-2                | 5 + 7 of 18, and 1 with a helper      | 5 + 7 of 18, and 1 with a helper      |
 | Science          | 3-5                | 11 + 7 of 23                          | 11 + 7 of 23                          |
-| Science          | 6-8                | 18 + 7 of 33                          | 18 + 7 of 33                          |
-| Science          | 9-12               | 16 + 45 of 115, and 1 with a helper   | 16 + 45 of 115, and 1 with a helper   |
+| Science          | 6-8                | 18 + 6 of 33                          | 18 + 6 of 33                          |
+| Science          | 9-12               | 4 + 38 of 115                         | 4 + 38 of 115                         |
 | Social studies   | K-2                | 9 + 18 of 43, and 1 with a helper     | 9 + 18 of 43, and 1 with a helper     |
 | Social studies   | 3-5                | 8 + 29 of 58                          | 8 + 29 of 58                          |
 | Social studies   | 6-8                | 8 + 34 of 63                          | 8 + 34 of 63                          |

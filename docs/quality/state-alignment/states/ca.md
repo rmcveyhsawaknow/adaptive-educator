@@ -6,7 +6,7 @@ Department of education: [California Department of Education](https://www.cde.ca
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 210 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -17,16 +17,16 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2                | 99 + 7 of 241, and 41 with a helper    | 99 + 7 of 241, and 41 with a helper    |
 | English        | 3-5                | 146 + 21 of 269, and 92 with a helper  | 146 + 21 of 269, and 92 with a helper  |
 | English        | 6-8                | 154 + 21 of 279, and 102 with a helper | 154 + 21 of 279, and 102 with a helper |
-| English        | 9-12               | 69 + 23 of 235, and 49 with a helper   | 69 + 23 of 235, and 49 with a helper   |
+| English        | 9-12               | 69 + 22 of 235, and 37 with a helper   | 69 + 22 of 235, and 37 with a helper   |
 | English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science        | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
 | Science        | 3-5                | 44 + 0 of 45, and 1 with a helper      | 44 + 0 of 45, and 1 with a helper      |
-| Science        | 6-8                | 59 + 0 of 59                           | 59 + 0 of 59                           |
-| Science        | 9-12               | 46 + 14 of 71, and 8 with a helper     | 46 + 14 of 71, and 8 with a helper     |
+| Science        | 6-8                | 58 + 1 of 59                           | 58 + 1 of 59                           |
+| Science        | 9-12               | 12 + 26 of 71, and 1 with a helper     | 12 + 26 of 71, and 1 with a helper     |
 | Social studies | K-2                | 5 + 13 of 44, and 1 with a helper      | 5 + 13 of 44, and 1 with a helper      |
 | Social studies | 3-5                | 6 + 23 of 95                           | 6 + 23 of 95                           |
 | Social studies | 6-8                | 0 + 40 of 179                          | 0 + 40 of 179                          |
-| Social studies | 9-12               | 0 + 87 of 178                          | 0 + 87 of 178                          |
+| Social studies | 9-12               | 0 + 81 of 178                          | 0 + 81 of 178                          |
 | Social studies | More than one band | 0 + 5 of 5                             | 0 + 5 of 5                             |
 | Computing      | K-2                | 3 + 8 of 20                            | 13 + 2 of 20, and 4 with a helper      |
 | Computing      | 3-5                | 9 + 13 of 23                           | 11 + 12 of 23                          |

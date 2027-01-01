@@ -6,7 +6,7 @@ Department of education: [South Dakota Department of Education](https://doe.sd.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 210 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                  | With all courses                       |
 | ---------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | K-2    | 91 + 39 of 305, and 63 with a helper   | 91 + 39 of 305, and 63 with a helper   |
 | English          | 3-5    | 141 + 47 of 309, and 91 with a helper  | 141 + 47 of 309, and 91 with a helper  |
 | English          | 6-8    | 188 + 54 of 369, and 112 with a helper | 188 + 54 of 369, and 112 with a helper |
-| English          | 9-12   | 70 + 68 of 280, and 55 with a helper   | 70 + 68 of 280, and 55 with a helper   |
+| English          | 9-12   | 70 + 65 of 280, and 33 with a helper   | 70 + 65 of 280, and 33 with a helper   |
 | Science          | K-2    | 19 + 6 of 33, and 7 with a helper      | 19 + 6 of 33, and 7 with a helper      |
 | Science          | 3-5    | 43 + 1 of 45, and 1 with a helper      | 43 + 1 of 45, and 1 with a helper      |
-| Science          | 6-8    | 56 + 1 of 57                           | 56 + 1 of 57                           |
-| Science          | 9-12   | 44 + 14 of 69, and 8 with a helper     | 44 + 14 of 69, and 8 with a helper     |
+| Science          | 6-8    | 55 + 2 of 57                           | 55 + 2 of 57                           |
+| Science          | 9-12   | 11 + 27 of 69, and 1 with a helper     | 11 + 27 of 69, and 1 with a helper     |
 | Social studies   | K-2    | 3 + 24 of 183, and 1 with a helper     | 3 + 24 of 183, and 1 with a helper     |
 | Social studies   | 3-5    | 3 + 46 of 229                          | 3 + 46 of 229                          |
 | Social studies   | 6-8    | 4 + 65 of 304, and 2 with a helper     | 4 + 65 of 304, and 2 with a helper     |
