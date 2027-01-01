@@ -1,7 +1,7 @@
 # Review of Work with large numbers
 
 - Verdict: passed
-- Fingerprint: 43c290a87415137f
+- Fingerprint: 5cf8deae3c15cd9d
 - Reviewed: 2027-01-01
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,3 +39,4 @@ In the lab “Plan the trip”, the seat line and the water mat could be changed
 - 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. Corrected: the goal of the lab “Plan the trip” names the order of its parts, as the steps ask for it. The lab was played with the keyboard, in 3D and in flat view on a desktop. Nothing else changed. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. Corrected: the goal of the lab “Plan the trip” says that the card with the total comes before the one with the money that is left. The lab was played with the keyboard, in 3D and in flat view on a desktop. Nothing else changed. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2027-01-01, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. Corrected: in the helper task, reading the numbers back is a point that must be seen. The lesson was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.
+- 2027-01-01, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: rounding a decimal to a whole number, with one step and one question in the lesson and one question in the test. The lesson was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and all answers and replies to wrong answers were checked.
