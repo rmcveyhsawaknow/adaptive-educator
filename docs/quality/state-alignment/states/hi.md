@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 133 + 31 of 330, and 45 with a helper | 133 + 31 of 330, and 45 with a helper |
 | English        | 3-5    | 222 + 12 of 343, and 93 with a helper | 222 + 12 of 343, and 93 with a helper |
 | English        | 6-8    | 219 + 9 of 310, and 80 with a helper  | 219 + 9 of 310, and 80 with a helper  |
-| English        | 9-12   | 113 + 8 of 195, and 74 with a helper  | 113 + 8 of 195, and 74 with a helper  |
+| English        | 9-12   | 115 + 6 of 195, and 74 with a helper  | 115 + 6 of 195, and 74 with a helper  |
 | Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science        | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
 | Science        | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
