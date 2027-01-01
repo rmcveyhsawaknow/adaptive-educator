@@ -6,21 +6,21 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 33 + 63 of 123, and 9 with a helper   | 33 + 63 of 123, and 9 with a helper   |
 | Math             | 3-5                | 52 + 73 of 137                        | 52 + 73 of 137                        |
-| Math             | 6-8                | 56 + 38 of 97                         | 56 + 38 of 97                         |
-| Math             | More than one band | 117 + 110 of 268                      | 117 + 110 of 268                      |
-| English          | K-2                | 46 + 47 of 182, and 29 with a helper  | 46 + 47 of 182, and 29 with a helper  |
-| English          | 3-5                | 48 + 81 of 175, and 22 with a helper  | 48 + 81 of 175, and 22 with a helper  |
-| English          | 6-8                | 37 + 85 of 162, and 14 with a helper  | 37 + 85 of 162, and 14 with a helper  |
-| English          | 9-12               | 21 + 110 of 210, and 41 with a helper | 21 + 110 of 210, and 41 with a helper |
+| Math             | 6-8                | 53 + 39 of 97                         | 53 + 39 of 97                         |
+| Math             | More than one band | 117 + 123 of 268                      | 117 + 123 of 268                      |
+| English          | K-2                | 44 + 46 of 182, and 27 with a helper  | 44 + 46 of 182, and 27 with a helper  |
+| English          | 3-5                | 17 + 54 of 175, and 4 with a helper   | 17 + 54 of 175, and 4 with a helper   |
+| English          | 6-8                | 8 + 37 of 162, and 9 with a helper    | 8 + 37 of 162, and 9 with a helper    |
+| English          | 9-12               | 16 + 110 of 210, and 41 with a helper | 16 + 110 of 210, and 41 with a helper |
 | Science          | K-2                | 41 + 10 of 69, and 9 with a helper    | 41 + 10 of 69, and 9 with a helper    |
-| Science          | 3-5                | 52 + 8 of 99, and 1 with a helper     | 52 + 8 of 99, and 1 with a helper     |
-| Science          | 6-8                | 67 + 20 of 133                        | 67 + 20 of 133                        |
+| Science          | 3-5                | 48 + 11 of 99, and 1 with a helper    | 48 + 11 of 99, and 1 with a helper    |
+| Science          | 6-8                | 67 + 15 of 133                        | 67 + 15 of 133                        |
 | Science          | 9-12               | 69 + 60 of 200, and 17 with a helper  | 69 + 60 of 200, and 17 with a helper  |
 | Social studies   | K-2                | 11 + 24 of 55                         | 11 + 24 of 55                         |
 | Social studies   | 3-5                | 2 + 28 of 69                          | 2 + 28 of 69                          |
@@ -28,7 +28,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 9-12               | 2 + 115 of 265                        | 2 + 115 of 265                        |
 | Computing        | K-2                | 13 + 22 of 57                         | 36 + 10 of 57, and 11 with a helper   |
 | Computing        | 3-5                | 13 + 41 of 66                         | 21 + 38 of 66, and 6 with a helper    |
-| Computing        | 6-8                | 16 + 36 of 66                         | 27 + 35 of 66                         |
+| Computing        | 6-8                | 16 + 34 of 66                         | 27 + 33 of 66                         |
 | Computing        | 9-12               | 6 + 37 of 54                          | 6 + 38 of 54                          |
 | Personal finance | More than one band | 9 + 27 of 39                          | 9 + 27 of 39                          |
 

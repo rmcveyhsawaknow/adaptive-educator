@@ -6,20 +6,20 @@ Department of education: [Mississippi Department of Education](https://mdek12.or
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
 | Math           | K-2    | 59 + 15 of 86, and 9 with a helper     | 59 + 15 of 86, and 9 with a helper     |
 | Math           | 3-5    | 112 + 1 of 113                         | 112 + 1 of 113                         |
-| Math           | 6-8    | 184 + 5 of 193                         | 184 + 5 of 193                         |
-| Math           | 9-12   | 135 + 63 of 290, and 4 with a helper   | 135 + 63 of 290, and 4 with a helper   |
-| English        | K-2    | 99 + 4 of 237, and 38 with a helper    | 99 + 4 of 237, and 38 with a helper    |
-| English        | 3-5    | 146 + 2 of 272, and 79 with a helper   | 146 + 2 of 272, and 79 with a helper   |
-| English        | 6-8    | 155 + 18 of 276, and 81 with a helper  | 155 + 18 of 276, and 81 with a helper  |
-| English        | 9-12   | 144 + 51 of 548, and 144 with a helper | 144 + 51 of 548, and 144 with a helper |
+| Math           | 6-8    | 172 + 11 of 193                        | 172 + 11 of 193                        |
+| Math           | 9-12   | 153 + 79 of 290, and 4 with a helper   | 153 + 79 of 290, and 4 with a helper   |
+| English        | K-2    | 94 + 1 of 237, and 36 with a helper    | 94 + 1 of 237, and 36 with a helper    |
+| English        | 3-5    | 63 + 8 of 272, and 28 with a helper    | 63 + 8 of 272, and 28 with a helper    |
+| English        | 6-8    | 29 + 13 of 276, and 20 with a helper   | 29 + 13 of 276, and 20 with a helper   |
+| English        | 9-12   | 142 + 53 of 548, and 144 with a helper | 142 + 53 of 548, and 144 with a helper |
 | Science        | K-2    | 9 + 45 of 81, and 3 with a helper      | 9 + 45 of 81, and 3 with a helper      |
-| Science        | 3-5    | 25 + 52 of 98                          | 25 + 52 of 98                          |
+| Science        | 3-5    | 23 + 53 of 98                          | 23 + 53 of 98                          |
 | Science        | 6-8    | 25 + 62 of 109, and 1 with a helper    | 25 + 62 of 109, and 1 with a helper    |
 | Science        | 9-12   | 35 + 203 of 608, and 5 with a helper   | 35 + 203 of 608, and 5 with a helper   |
 | Social studies | K-2    | 13 + 39 of 133, and 1 with a helper    | 13 + 39 of 133, and 1 with a helper    |
