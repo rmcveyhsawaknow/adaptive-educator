@@ -106,7 +106,7 @@ Only these kinds may use a helper task:
 
 | Kind                                                                                   | Examples in the shared standards             |
 | -------------------------------------------------------------------------------------- | -------------------------------------------- |
-| Speaking and listening to other people                                                 | `SL.*.1`, `SL.*.4`, `SL.*.6`                 |
+| Speaking and listening to other people                                                 | `SL.*.1`, `SL.*.4`, `SL.*.6`, `SL.3.5`       |
 | A text of the learner's own that is longer than an answer, with planning and revising  | `W.*.1` to `W.*.6`, `W.*.10`                 |
 | A short research project of the learner's own, with notes from two or more sources     | `W.*.7`, `W.*.8`, from grade 3               |
 | Reading aloud                                                                          | `RF.*.4`                                     |
@@ -122,7 +122,7 @@ A helper task must have:
 1. **What to do**, in steps the learner can follow, with the time and the things it takes.
 2. **What the helper looks for:** three to six things that can be seen or heard, each a yes or no. "Good job" or "speaks well" is not one. Together they hold everything the standard asks for that the app has not tested.
 3. **What counts as done:** all points, or which ones. A point that is missing leads back to a named step of the course.
-4. **Who can help**, in words for the age: "Ask a grown-up you know well, a teacher or someone in your class." For young children it is a grown-up they already know. The task never asks for a stranger, a message, a recording or a name.
+4. **Who can help**, in words for the age: "Ask a grown-up you know well, a teacher or someone in your class." For young children it is a grown-up they already know. The task never asks for a stranger, a message, a recording or a name. Only for `SL.3.5`, a grown-up at home may record the learner on the family's own device ([the rules](../content/authoring.md#a-task-for-a-helper)).
 
 The reviewer of curriculum records such a standard as `full` with `"helper": true` and names the task under `tested`. The count shows it in its own column, next to what is covered in the app alone.
 
