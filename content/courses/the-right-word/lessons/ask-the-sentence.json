@@ -1,0 +1,243 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ask-the-sentence",
+  "title": "Ask the sentence",
+  "summary": "Work out a hard word from its job, its neighbors and the whole text, and check your guess.",
+  "skills": ["ela.vocabulary.find-and-check"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One word in the way",
+      "body": "“The captain would *brook* no delay.” A brook is a small stream. But what does a stream do in this sentence? Nothing. You have met a word that you know, with a meaning that you don’t. This happens all the time in law, in science and in old books."
+    },
+    {
+      "id": "three-clues",
+      "type": "image",
+      "title": "Three questions",
+      "image": {
+        "src": "media/three-clues.svg",
+        "alt": "A table. What job has it? A verb. What is around it? No delay. What is the text about? A captain in a storm. So: to put up with."
+      },
+      "body": "Ask from small to large. **The job:** *brook* stands after *would*, so here it is a verb. **The neighbors:** *no delay*. **The whole text:** a storm comes, and the captain shouts orders. So she does not *put up with* a delay. That is what the verb *brook* means."
+    },
+    {
+      "id": "signals",
+      "type": "text",
+      "title": "How a text helps",
+      "body": "Writers often help without saying so. Look for\n\n- an **explanation**: “the *estuary*, where the river meets the sea”\n- an **opposite**: “not candid, but full of excuses”\n- an **example**: “*provisions* such as flour, oil and beans”\n- a **cause or result**: “so *frail* that she could not lift the cup”\n\nSometimes the help comes only two sentences later. So read on before you give up."
+    },
+    {
+      "id": "check-guess",
+      "type": "text",
+      "title": "A guess is not yet an answer",
+      "body": "**Check it.** First put your meaning in the place of the word, and read the whole sentence. Does it still make sense? Does it fit the sentence after it, too? Then, when much hangs on the word, look it up. A wrong guess in a recipe costs you a cake. In a contract, it may cost you a year’s pay."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A word from a report",
+      "problem": "“The new wall will *mitigate* the floods. In the past, water stood three feet deep in the streets. With the wall, it should be one foot.” What does *mitigate* mean?",
+      "work": [
+        "The job: a verb, something that the wall does to the floods.",
+        "A first guess: “stop.” Put it in: “The wall will stop the floods.”",
+        "Read on: with the wall, there is still one foot of water. So “stop” is wrong.",
+        "A second guess: “make less bad.” It fits both sentences."
+      ],
+      "answer": "To *mitigate* is to make something less bad. The guess “stop” fitted the first sentence, and only the third one showed that it was wrong."
+    },
+    {
+      "id": "try-job",
+      "type": "check",
+      "title": "What fits?",
+      "item": {
+        "id": "guess-obviate",
+        "type": "choice",
+        "skills": ["ela.vocabulary.find-and-check"],
+        "prompt": "“The new bridge *obviates* the ferry. The last boat ran on Sunday, and the crew has found other work.” What does *obviate* mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "to make busier, with more work for all",
+            "feedback": "Would the crew look for other work then?"
+          },
+          {
+            "id": "b",
+            "text": "to make no longer needed"
+          },
+          {
+            "id": "c",
+            "text": "to make safer",
+            "feedback": "Who talks about danger here?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Why did the last boat run?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There is a bridge now, so nobody needs the ferry. The second sentence proves it.",
+        "difficulty": 2.6
+      },
+      "others": [
+        {
+          "id": "guess-easy",
+          "type": "choice",
+          "skills": ["ela.vocabulary.find-and-check"],
+          "prompt": "“The path was *arduous*. After an hour, we were out of breath, and our legs hurt.” What does *arduous* mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "hard to do"
+            },
+            {
+              "id": "b",
+              "text": "pretty",
+              "feedback": "Which words speak of beauty?"
+            },
+            {
+              "id": "c",
+              "text": "short",
+              "feedback": "They walked for an hour and more."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How did they feel after an hour?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Out of breath, with legs that hurt: it was a hard path.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "guess-hard",
+          "type": "choice",
+          "skills": ["ela.vocabulary.find-and-check"],
+          "prompt": "“His praise was *fulsome*. He called the soup a miracle, kissed the cook’s hand, and winked at us.” Which guess fits the **whole** text?",
+          "options": [
+            {
+              "id": "a",
+              "text": "rich and honest, from the heart",
+              "feedback": "Look at the wink."
+            },
+            {
+              "id": "b",
+              "text": "short and cool",
+              "feedback": "Is “a miracle” cool?"
+            },
+            {
+              "id": "c",
+              "text": "too much to be honest"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the wink tell you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A miracle, a kiss and a wink: nobody is meant to believe it. Some dictionaries give a friendlier meaning as well, so the sentence has to decide.",
+          "difficulty": 3.0
+        }
+      ]
+    },
+    {
+      "id": "try-check-guess",
+      "type": "check",
+      "title": "Does the guess hold?",
+      "item": {
+        "id": "check-austere",
+        "type": "multi",
+        "skills": ["ela.vocabulary.find-and-check"],
+        "prompt": "“The room was *austere*: a bed, a chair, white walls. Still, the monk said that it was all he wanted.” Somebody guesses that *austere* means “cozy.” Which **two** parts speak against it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“a bed, a chair, white walls”"
+          },
+          {
+            "id": "b",
+            "text": "“Still”"
+          },
+          {
+            "id": "c",
+            "text": "“the monk said”",
+            "feedback": "It tells who speaks, and no more."
+          },
+          {
+            "id": "d",
+            "text": "“The room was”",
+            "feedback": "This fits any room."
+          }
+        ],
+        "answers": ["a", "b"],
+        "hints": [
+          {
+            "text": "Which word shows a turn?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There is almost nothing in the room, and *still* says: you would not expect anybody to like it. So *austere* is “bare and plain.”",
+        "difficulty": 2.7
+      }
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "The way to work",
+      "item": {
+        "id": "order-steps",
+        "type": "order",
+        "skills": ["ela.vocabulary.find-and-check"],
+        "prompt": "You meet a word that you don’t know in a contract. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Look at its job in the sentence."
+          },
+          {
+            "id": "b",
+            "text": "Make a guess from the words around it."
+          },
+          {
+            "id": "c",
+            "text": "Put the guess in, and read the sentence again."
+          },
+          {
+            "id": "d",
+            "text": "Look it up, and compare with the guess."
+          }
+        ],
+        "hints": [
+          {
+            "text": "You can’t test a guess that you have not made.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Job, guess, test, dictionary. The guess first: then the dictionary tells you more than a meaning, since you see how near you were.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Take a text that is a bit too hard for you: a news story on money, a page on health, an old poem. Find one word that you don’t know. Write down the sentence, the job of the word, your guess, and what speaks for it.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What stands before and after it?", "What would make sense there?"],
+      "answer": "One example: “‘The court *upheld* the fine, so she had to pay.’ A verb. She had to pay, so the fine stayed. My guess: *uphold* means to say that something stays as it is. I put it in: ‘The court said that the fine stays.’ It fits.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Some words bring their own key along: they belong to a family."
+    }
+  ]
+}
