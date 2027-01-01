@@ -6,7 +6,7 @@ Department of education: [Kentucky Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -17,15 +17,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 72 + 51 of 262, and 64 with a helper  | 72 + 51 of 262, and 64 with a helper  |
 | English        | 3-5    | 130 + 30 of 247, and 80 with a helper | 130 + 30 of 247, and 80 with a helper |
 | English        | 6-8    | 128 + 20 of 205, and 53 with a helper | 128 + 20 of 205, and 53 with a helper |
-| English        | 9-12   | 44 + 19 of 133, and 39 with a helper  | 44 + 19 of 133, and 39 with a helper  |
+| English        | 9-12   | 44 + 20 of 133, and 43 with a helper  | 44 + 20 of 133, and 43 with a helper  |
 | Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science        | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
-| Science        | 6-8    | 58 + 1 of 59                          | 58 + 1 of 59                          |
-| Science        | 9-12   | 12 + 26 of 71, and 1 with a helper    | 12 + 26 of 71, and 1 with a helper    |
+| Science        | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
+| Science        | 9-12   | 59 + 3 of 71, and 9 with a helper     | 59 + 3 of 71, and 9 with a helper     |
 | Social studies | K-2    | 29 + 45 of 98, and 2 with a helper    | 29 + 45 of 98, and 2 with a helper    |
 | Social studies | 3-5    | 21 + 48 of 99, and 5 with a helper    | 21 + 48 of 99, and 5 with a helper    |
-| Social studies | 6-8    | 14 + 62 of 127, and 3 with a helper   | 14 + 62 of 127, and 3 with a helper   |
-| Social studies | 9-12   | 25 + 68 of 130                        | 25 + 68 of 130                        |
+| Social studies | 6-8    | 14 + 63 of 127, and 3 with a helper   | 14 + 63 of 127, and 3 with a helper   |
+| Social studies | 9-12   | 30 + 79 of 130                        | 30 + 79 of 130                        |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Kentucky itself.
 

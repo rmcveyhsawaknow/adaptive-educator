@@ -6,7 +6,7 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -17,21 +17,21 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2                | 101 + 7 of 225, and 38 with a helper   | 101 + 7 of 225, and 38 with a helper   |
 | English        | 3-5                | 154 + 5 of 262, and 103 with a helper  | 154 + 5 of 262, and 103 with a helper  |
 | English        | 6-8                | 160 + 11 of 272, and 101 with a helper | 160 + 11 of 272, and 101 with a helper |
-| English        | 9-12               | 67 + 19 of 228, and 35 with a helper   | 67 + 19 of 228, and 35 with a helper   |
+| English        | 9-12               | 67 + 21 of 228, and 47 with a helper   | 67 + 21 of 228, and 47 with a helper   |
 | English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science        | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
 | Science        | 3-5                | 43 + 1 of 44                           | 43 + 1 of 44                           |
-| Science        | 6-8                | 53 + 5 of 58                           | 53 + 5 of 58                           |
-| Science        | 9-12               | 12 + 28 of 73, and 1 with a helper     | 12 + 28 of 73, and 1 with a helper     |
+| Science        | 6-8                | 54 + 4 of 58                           | 54 + 4 of 58                           |
+| Science        | 9-12               | 52 + 10 of 73, and 7 with a helper     | 52 + 10 of 73, and 7 with a helper     |
 | Social studies | K-2                | 15 + 50 of 85                          | 15 + 50 of 85                          |
 | Social studies | 3-5                | 4 + 28 of 64                           | 4 + 28 of 64                           |
 | Social studies | 6-8                | 3 + 32 of 46                           | 3 + 32 of 46                           |
-| Social studies | 9-12               | 4 + 53 of 73                           | 4 + 53 of 73                           |
+| Social studies | 9-12               | 9 + 51 of 73, and 2 with a helper      | 9 + 51 of 73, and 2 with a helper      |
 | Computing      | 6-8                | 6 + 23 of 37                           | 8 + 22 of 37                           |
 | Computing      | 9-12               | 3 + 35 of 49                           | 3 + 35 of 49                           |
 | Computing      | More than one band | 4 + 17 of 34                           | 7 + 18 of 34, and 1 with a helper      |
 
-Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 99 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 102 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
 
 ## Standards
 
