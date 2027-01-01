@@ -1,7 +1,7 @@
 # Review of Argue from sources
 
 - Verdict: passed
-- Fingerprint: a131bf513a7edaf0
+- Fingerprint: 2bc0fbb410d53943
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@
 - No helper has tried the two helper lessons yet.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+- 2027-01-01, [#1803](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1803), rechecked by the Quality team, not the author. The course was changed after the evaluation of its standards: three order questions have only one right order now, a research project over two weeks, full source lines in MLA style, the values and biases of a reader, links between sections, and the test `search-and-name-check` are new. Every change was read, each new answer was worked out again, and every changed lesson and test was played.
