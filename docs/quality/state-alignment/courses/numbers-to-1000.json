@@ -47,7 +47,7 @@
         },
         {
           "place": "assessments/know-why-check#b-write-803",
-          "note": "The key is right, but the task takes a point from right work. Played: 830 and then 800 + 30 earn 2 of 2, in either order, and clearing the row at the end now costs nothing. A look at the emptied row, or 830 built and looked at once more, takes the point of the sum away. The cause is in the app."
+          "note": "The key is right, but the task takes a point from right work. Played: 830 and then 800 + 30 earn 2 of 2, in either order, and clearing the row, a look at the emptied row, or 830 built once more cost nothing now. But a wrong or half-built 830 with a look at the end, and then the right one, still takes the point of the sum. The cause is in the app."
         },
         {
           "place": "assessments/know-why-check#b-words-412",
@@ -74,7 +74,7 @@
           "note": "Played again with Check after each card: a row that is not full gets “Not finished yet” and no miss. The old point about this is gone."
         }
       ],
-      "improve": "In b-write-803, give each number its own row, or let a look at an empty row or at an earlier answer cost nothing (app, src/env/procedure/task.ts). Let the blocks of 108 count in any order, as in make-a-trade."
+      "improve": "In b-write-803, give each number its own row, or let a wrong look at 830 stop costing the sum once 830 is right again (app, src/env/procedure/task.ts). Let the blocks of 108 count in any order, as in make-a-trade."
     },
     {
       "question": "S2",
@@ -285,7 +285,7 @@
         },
         {
           "place": "assessments/know-why-check#b-write-803",
-          "note": "Played: a wrong 830 that is put right at the end, and the sum written before the digits, both count now. The same for a row that is cleared at the end. Only a second look at the emptied row, or at 830 built once more, still takes the point of the sum."
+          "note": "Played: a wrong 830 that is put right at the end, and the sum written before the digits, both count now. The same for a row that is cleared at the end. A second look at the emptied row, or at 830 built once more, costs nothing now. Only a wrong or half-built 830 that is looked at after both were right, and then put right, still takes the point of the sum."
         }
       ],
       "improve": "Where feedback only says “That is one too many”, add what to try. Let the review say so when a row was never looked at."
@@ -521,7 +521,7 @@
         },
         {
           "place": "assessments/know-why-check#b-write-803",
-          "note": "Gap left in the app: when both answers are right and the child then looks at the emptied row, or lays and looks at the first number once more, the sum loses its half point. That is half of 1 point of 21, so it hardly ever decides the check."
+          "note": "Gap left in the app: when both answers are right and the child then looks at a wrong or half-laid first number before putting it right again, the sum loses its half point. A look at the emptied row or at the right number costs nothing now. That is half of 1 point of 21, so it hardly ever decides the check."
         }
       ],
       "improve": "Use a floor of about 0.4 for the skill with four pair items, because pairs are easy to guess. Move one of the two checks forward, so that a lesson or lab stands between them. Set the floor of Count and compare in thousand-check to 0.15."
@@ -1025,8 +1025,8 @@
     {
       "role": "subject",
       "place": "assessments/know-why-check#b-write-803",
-      "what": "Right work loses the point of the last answer when the learner looks at the cleared row, or builds and looks at 830 once more.",
-      "evidence": "Played: 830, look, clear, 800 + 30, look earns both steps. Then clear and look: only t-830 is left. The same with 830 laid and looked at again after the sum. The goal asks for a look after each answer and does not say that the sum has to stay. Known in the app and with its team (src/env/procedure/task.ts).",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: 830 and 800 + 30, each with a look, earn every step. Then a wrong or half-built 830 with a look, and 830 right again with a look: one of two, and the sum is gone. The wrong try is put right, yet an answer that was never touched pays for it. The same wrong try before the last answer costs nothing. The page shows no change and says “You can correct what you did until you go on.” Building the last answer again brings the point back, but nothing tells the learner to, and the review then treats the right last answer as a mistake. It is rare. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
@@ -1039,15 +1039,15 @@
     {
       "role": "teacher",
       "place": "assessments/know-why-check#b-write-803",
-      "what": "One more look at the end takes the point of a right answer.",
-      "evidence": "Known in the app and with its team (src/env/procedure/task.ts). Played: 830, look, clear, 800 + 30, look: both steps are right. If the child then clears the row and looks at it, or builds 830 once more and looks, the step t-sum-830 is lost, although the sum was right.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: 830 and 800 + 30, each with a look, earn every step. Then a wrong or half-built 830 with a look, and 830 right again with a look: one of two, and the sum is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
       "role": "tests",
       "place": "assessments/know-why-check#b-write-803",
-      "what": "The task takes back a right answer when the child repeats the first answer or looks at the emptied row.",
-      "evidence": "Played in code: 830, look, clear, 800 + 30, look gives both steps. Clearing the row and looking once more, or laying 830 again and looking, leaves only the first step. The cause is in src/env/procedure/task.ts and is already known to the team of the app.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: 830 and 800 + 30, each with a look, earn every step. Then a wrong or half-built 830 with a look, and 830 right again with a look: one of two, and the sum is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     }
   ],

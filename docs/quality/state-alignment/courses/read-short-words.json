@@ -47,7 +47,7 @@
         },
         {
           "place": "assessments/read-and-spell-check#b-spell-train",
-          "note": "The task is wrong in one case. Played: both words in either order, an early word corrected last, and a train cleared at the end earn both steps. But looking at “shelf” once more at the end, or at the empty train, takes the point for “come”."
+          "note": "The task is wrong in one case. Played: both words in either order, an early word corrected last, a train cleared at the end, and a second look at “shelf” or at the empty train earn both steps. But a wrong or half-built “shelf” with a look at the end, and then the right one, takes the point for “come”."
         },
         {
           "place": "lessons/try-the-other-sound",
@@ -103,10 +103,10 @@
         },
         {
           "place": "assessments/read-and-spell-check#b-spell-pattern",
-          "note": "The same: point and page in either order earn both steps, and “point” corrected last does, too. A second look at “point” or a look at the empty train at the end takes the point for “page”."
+          "note": "The same: point and page in either order earn both steps, and “point” corrected last does, too. A second look at “point” or at the empty train costs nothing now. But a wrong or half-built “point” with a look at the end, and then the right one, takes the point for “page”."
         }
       ],
-      "improve": "Let a right answer count once it was looked at, also when the train is looked at again. In spell-flag, describe a flag and do not print the word. In the lab, answer the first miss with the hint and not with the word."
+      "improve": "Let a wrong look at an earlier answer stop costing the last answer once the earlier one is right again (app, src/env/procedure/task.ts). In spell-flag, describe a flag and do not print the word. In the lab, answer the first miss with the hint and not with the word."
     },
     {
       "question": "S2",
@@ -569,7 +569,7 @@
         },
         {
           "place": "assessments/read-and-spell-check#b-spell-pattern",
-          "note": "Played in code again: right work earns both steps, a wrong try can be put right, and the first word can be put right last. Two words without a look earn nothing, and a look only at the end earns just the second one. But one more look at the emptied train, or at the first word laid again, takes the second step away."
+          "note": "Played in code again: right work earns both steps, a wrong try can be put right, and the first word can be put right last. Two words without a look earn nothing, and a look only at the end earns just the second one. One more look at the emptied train, or at the first word laid again, costs nothing now. But a wrong or half-built try of an earlier answer that is looked at after all was right, and then put right, still takes the point of the last answer."
         }
       ],
       "improve": "Let the floor for spelling in the second check ask for one word that the child spelled with tiles. In b-inside, ask what the long word means."
@@ -1204,8 +1204,8 @@
     {
       "role": "subject",
       "place": "assessments/read-and-spell-check#b-spell-train",
-      "what": "A right answer loses its point when the learner looks at the first right word once more at the end, or looks at the train after clearing it. The task b-spell-pattern does the same.",
-      "evidence": "Played: shelf and come, each with a look, earn both steps. Then shelf again with a look, or a look at the empty train, leaves only the step for shelf. The goal asks to look closely and never says that the last word has to stay. This comes from the app (src/env/procedure/task.ts) and not from the text of the task.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: shelf and come, each with a look, earn every step. Then a wrong or half-built “shelf” with a look, and “shelf” right again with a look: one of two, and “come” is gone. b-spell-pattern does the same with “point” and “page”. The wrong try is put right, yet an answer that was never touched pays for it. The same wrong try before the last answer costs nothing. The page shows no change and says “You can correct what you did until you go on.” Building the last answer again brings the point back, but nothing tells the learner to, and the review then treats the right last answer as a mistake. It is rare. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
@@ -1225,8 +1225,8 @@
     {
       "role": "teacher",
       "place": "assessments/read-and-spell-check#b-spell-train",
-      "what": "A child who finished both answers can lose the last one by looking again.",
-      "evidence": "Known in the app (src/env/procedure/task.ts). Played: both answers right, then the first one built and looked at once more, or the emptied row looked at: only the first step still counts. The first answer corrected last, the second word first, looking twice, and clearing the row at the end all keep both points now. The same in b-spell-pattern.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: shelf and come, each with a look, earn every step. Then a wrong or half-built “shelf” with a look, and “shelf” right again with a look: one of two, and “come” is gone. b-spell-pattern does the same with “point” and “page”. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
@@ -1260,8 +1260,8 @@
     {
       "role": "tests",
       "place": "assessments/read-and-spell-check#b-spell-train",
-      "what": "The task takes away the point for the second answer when the child looks at an emptied row, or builds and looks at the first right answer once more.",
-      "evidence": "Played in code: “shelf” with a look, “come” with a look, then the row cleared and one more look: only the first step is left. The same happens when the first answer is laid again and looked at, until the second is laid and looked at once more. The page never says so, so half the point goes for right work. b-spell-pattern does the same with “point” and “page”. The cause is in src/env/procedure/task.ts, known to the team of the app.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: shelf and come, each with a look, earn every step. Then a wrong or half-built “shelf” with a look, and “shelf” right again with a look: one of two, and “come” is gone. b-spell-pattern does the same with “point” and “page”. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
@@ -1287,6 +1287,11 @@
       "about": "labs/spell-on-the-train#s-they, evaluation after PR 1710 and PR 1720: how serious is it that “both” fits the riddle, too?",
       "views": ["subject: stops release at first", "teacher: fix first"],
       "ended": "A lab that refuses right work is fix first. It takes no point in a test."
+    },
+    {
+      "about": "assessments/read-and-spell-check#b-spell-train, evaluation after PR 1774 and PR 1775: is it right work when an earlier word goes wrong after everything was right, and is then put right?",
+      "views": ["subject: yes, stops release", "teacher: a real wrong look came first, so fix first"],
+      "ended": "Stops release, by the stricter view. The point that is lost belongs to another answer, and the page does not say so."
     }
   ],
   "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1540"]

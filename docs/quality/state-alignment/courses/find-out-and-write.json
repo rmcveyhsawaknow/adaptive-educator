@@ -35,7 +35,7 @@
         },
         {
           "place": "assessments/small-marks-check#check-set-owner",
-          "note": "Mended for the usual cases and played: the first sign corrected last, the other order and a cleared press all earn two of two. Trying a finished sign again still costs the other one."
+          "note": "Mended for the usual cases and played: the first sign corrected last, the other order and a cleared press all earn two of two. A finished sign built again, or a look at the cleared press, costs nothing now. But a wrong look on the way to the first sign again still costs the second one."
         },
         {
           "place": "labs/a-report-about-hail#lay-report",
@@ -75,11 +75,11 @@
         },
         {
           "place": "assessments/small-marks-check#check-spell-patterns",
-          "note": "The task holds the rating at 1. Four right words in any order, and a cleared press, now earn four of four. But a learner who doubts a right word, tries another spelling and goes back to the right one loses “taught,” which was right."
+          "note": "The task holds the rating at 1. Four right words in any order, a cleared press, and a second look at a right word or at the empty press now earn four of four. But a learner who doubts a right word, looks at another spelling and goes back to the right one still loses “taught,” which was right."
         },
         {
           "place": "assessments/small-marks-check#check-spell-long",
-          "note": "Played: right work in either order and a cleared press earn two of two. Going back to “neighbor” once more costs “necessary.”"
+          "note": "Played: right work in either order and a cleared press earn two of two. Looking at “neighbor” once more, or at the cleared press, costs nothing now. But a wrong or half-built “neighbor” with a look, and then the right one, still costs “necessary.”"
         },
         {
           "place": "labs/set-the-type",
@@ -98,7 +98,7 @@
           "note": "Mended: Check on a cleared press says “Not finished yet” and counts no miss, and no reply spells the word any more. All nine new replies are true."
         }
       ],
-      "improve": "In a task with several words on one press, a later try of one word should never take the point of another word. In the lab, say that the third sign stays in the press."
+      "improve": "Let a wrong look at an earlier answer stop costing the last answer once the earlier one is right again (app, src/env/procedure/task.ts). In the lab, say that the third sign stays in the press."
     },
     {
       "question": "S2",
@@ -380,7 +380,7 @@
         },
         {
           "place": "assessments/small-marks-check#check-spell-patterns",
-          "note": "Mended in part, and played: clearing the press at the end, spelling the last word first and correcting a wrong early word last keep every point, also in check-spell-long and check-set-owner. But building an early word that was right already once more, and looking at it, takes the point of the last one."
+          "note": "Mended in part, and played: clearing the press at the end, spelling the last word first and correcting a wrong early word last keep every point, also in check-spell-long and check-set-owner. Building an early right word once more costs nothing now, either. But a wrong or half-built try of an earlier answer that is looked at after all was right, and then put right, still takes the point of the last answer."
         },
         {
           "place": "labs/a-report-about-hail#put-source",
@@ -581,14 +581,14 @@
         },
         {
           "place": "assessments/small-marks-check#check-spell-long",
-          "note": "Played in code: each word counts by itself. Words in any order, a first word that is corrected last, and a press that is cleared at the end now earn the full point. But to build an earlier right word once more and look at it still takes the last one away. See the mistakes."
+          "note": "Played in code: each word counts by itself. Words in any order, a first word that is corrected last, and a press that is cleared at the end now earn the full point. To build an earlier right word once more costs nothing now. But a wrong or half-built try of an earlier answer that is looked at after all was right, and then put right, still takes the point of the last answer. See the mistakes."
         },
         {
           "place": "assessments/small-marks-check#check-spell-patterns",
           "note": "A learner who gets both spelling tasks wrong and all else right still passes, with 91 percent. The result then does not show that the learner cannot spell without seeing the word."
         }
       ],
-      "improve": "Let a second look at a word that was right already change nothing in the other words. Ask for two right answers of four on research and on notes, with one or two more questions on each."
+      "improve": "Let a wrong look at an earlier word stop costing the last word once the earlier one is right again. Ask for two right answers of four on research and on notes, with one or two more questions on each."
     }
   ],
   "coverage": [
@@ -1930,8 +1930,8 @@
     {
       "role": "subject",
       "place": "assessments/small-marks-check#check-spell-patterns",
-      "what": "A learner who goes back to a word that was right already loses the point of the last word, although every word is right at the end.",
-      "evidence": "Played in code: hopping, tries, again and taught, each with a look, earn four of four. Then “hoping” as a second thought and “hopping” again: three of four, and “taught” is the one that is gone. Spelling “hopping” right once more does the same. In check-spell-long and check-set-owner it costs one of two. The page says that work can be corrected, and nothing tells of the loss. It needs a second look at a finished word, so it is rarer than the old fault. The cause is in src/env/procedure/task.ts: a look that fits no open step takes away the last step for this press.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: hopping, tries, again and taught, each with a look, earn every step. Then a wrong or half-built “hopping” with a look, and “hopping” right again with a look: three of four, and “taught” is gone. “tries” and “again” do the same. check-spell-long and check-set-owner do the same and leave one of two. The wrong try is put right, yet an answer that was never touched pays for it. The same wrong try before the last answer costs nothing. The page shows no change and says “You can correct what you did until you go on.” Building the last answer again brings the point back, but nothing tells the learner to, and the review then treats the right last answer as a mistake. It is rare. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
@@ -1979,22 +1979,22 @@
     {
       "role": "teacher",
       "place": "assessments/small-marks-check#check-spell-patterns",
-      "what": "A learner who builds an early answer again, although it was right, and looks at it loses the point for the last word.",
-      "evidence": "Played: all four words right, each with a look, then “hopping”, “tries” or “again” built once more and looked at. Only three of four count: “taught” is lost. Clearing the press and then looking at it does the same. The page says that work can be corrected until one goes on, and nothing tells the learner of the loss. It is rare, because nobody is asked for it, and correcting a wrong answer last costs nothing. The cause is the app (src/env/procedure/task.ts): once every step is right, another look that does not fit the last step undoes that step.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: hopping, tries, again and taught, each with a look, earn every step. Then a wrong or half-built “hopping” with a look, and “hopping” right again with a look: three of four, and “taught” is gone. “tries” and “again” do the same. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
       "role": "teacher",
       "place": "assessments/small-marks-check#check-spell-long",
-      "what": "A learner who builds an early answer again, although it was right, and looks at it loses the point for the last word.",
-      "evidence": "Played: “neighbor”, “necessary”, then “neighbor” again, each with a look. Only “neighbor” counts, so half of the task is lost. The page says that work can be corrected until one goes on, and nothing tells the learner of the loss. It is rare, because nobody is asked for it, and correcting a wrong answer last costs nothing. The cause is the app (src/env/procedure/task.ts): once every step is right, another look that does not fit the last step undoes that step.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: neighbor and necessary, each with a look, earn every step. Then a wrong or half-built “neighbor” with a look, and “neighbor” right again with a look: one of two, and “necessary” is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "fix first"
     },
     {
       "role": "teacher",
       "place": "assessments/small-marks-check#check-set-owner",
-      "what": "A learner who builds an early answer again, although it was right, and looks at it loses the point for the second sign.",
-      "evidence": "Played: both signs right, then the sign for the boys built once more and looked at. Only that one counts. Clearing the press and then looking at it does the same. The page says that work can be corrected until one goes on, and nothing tells the learner of the loss. It is rare, because nobody is asked for it, and correcting a wrong answer last costs nothing. The cause is the app (src/env/procedure/task.ts): once every step is right, another look that does not fit the last step undoes that step.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: both signs, each with a look, earn every step. Then a wrong or half-built sign for the boys with a look, and sign for the boys right again with a look: one of two, and the sign for the women is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "fix first"
     },
     {
@@ -2014,8 +2014,8 @@
     {
       "role": "tests",
       "place": "assessments/small-marks-check#check-spell-patterns",
-      "what": "A learner who has every word right, and then builds an earlier one again to check it, loses the last word. The tasks check-set-owner and check-spell-long do the same.",
-      "evidence": "Played in code with TaskSession: all four words right, each with its look. Then “hopping” or “again” is built once more, right, and looked at: 3 of 4, because “taught” is taken away. In check-set-owner and check-spell-long it leaves 1 of 2. A look at the cleared press at the end costs the same. Building the last word again brings the point back, but nothing says so, and the page says “You can correct what you did until you go on.” The old cause (until and stays) is gone. This one is in src/env/procedure/task.ts: when no step is open, a look that does not fit the last step of the press deletes that step.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: hopping, tries, again and taught, each with a look, earn every step. Then a wrong or half-built “hopping” with a look, and “hopping” right again with a look: three of four, and “taught” is gone. “tries” and “again” do the same. check-spell-long and check-set-owner do the same and leave one of two. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     }
   ],

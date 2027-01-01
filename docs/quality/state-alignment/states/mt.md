@@ -6,26 +6,26 @@ Department of education: [Montana Office of Public Instruction](https://opi.mt.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 217 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 55 + 16 of 81, and 9 with a helper    | 55 + 16 of 81, and 9 with a helper    |
-| Math           | 3-5                | 106 + 12 of 118                       | 106 + 12 of 118                       |
-| Math           | 6-8                | 87 + 14 of 101                        | 87 + 14 of 101                        |
+| Math           | K-2                | 56 + 15 of 81, and 9 with a helper    | 56 + 15 of 81, and 9 with a helper    |
+| Math           | 3-5                | 95 + 11 of 118                        | 95 + 11 of 118                        |
+| Math           | 6-8                | 89 + 12 of 101                        | 89 + 12 of 101                        |
 | Math           | 9-12               | 70 + 53 of 145                        | 70 + 53 of 145                        |
 | English        | K-2                | 91 + 14 of 224, and 37 with a helper  | 91 + 14 of 224, and 37 with a helper  |
-| English        | 3-5                | 131 + 22 of 262, and 73 with a helper | 131 + 22 of 262, and 73 with a helper |
-| English        | 6-8                | 110 + 34 of 274, and 35 with a helper | 110 + 34 of 274, and 35 with a helper |
+| English        | 3-5                | 133 + 21 of 262, and 73 with a helper | 133 + 21 of 262, and 73 with a helper |
+| English        | 6-8                | 137 + 30 of 274, and 35 with a helper | 137 + 30 of 274, and 35 with a helper |
 | English        | 9-12               | 49 + 38 of 228, and 47 with a helper  | 49 + 38 of 228, and 47 with a helper  |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 20 + 3 of 30, and 6 with a helper     | 20 + 3 of 30, and 6 with a helper     |
-| Science        | 3-5                | 33 + 7 of 42, and 1 with a helper     | 33 + 7 of 42, and 1 with a helper     |
-| Science        | 6-8                | 46 + 6 of 52                          | 46 + 6 of 52                          |
+| Science        | 3-5                | 35 + 6 of 42, and 1 with a helper     | 35 + 6 of 42, and 1 with a helper     |
+| Science        | 6-8                | 47 + 5 of 52                          | 47 + 5 of 52                          |
 | Science        | 9-12               | 29 + 29 of 61                         | 29 + 29 of 61                         |
 | Social studies | K-2                | 13 + 7 of 35, and 1 with a helper     | 13 + 7 of 35, and 1 with a helper     |
 | Social studies | 3-5                | 13 + 19 of 59, and 2 with a helper    | 13 + 19 of 59, and 2 with a helper    |
-| Social studies | 6-8                | 7 + 15 of 33                          | 7 + 15 of 33                          |
+| Social studies | 6-8                | 8 + 14 of 33                          | 8 + 14 of 33                          |
 | Social studies | 9-12               | 18 + 19 of 47, and 1 with a helper    | 18 + 19 of 47, and 1 with a helper    |
 | Computing      | K-2                | 4 + 19 of 35                          | 24 + 3 of 35, and 8 with a helper     |
 | Computing      | 3-5                | 14 + 24 of 41                         | 18 + 19 of 41, and 1 with a helper    |
