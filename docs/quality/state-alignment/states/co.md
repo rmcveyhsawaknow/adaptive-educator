@@ -6,7 +6,7 @@ Department of education: [Colorado Department of Education](https://ed.cde.state
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2                | 111 + 46 of 347, and 75 with a helper  | 111 + 46 of 347, and 75 with a helper  |
 | English        | 3-5                | 200 + 22 of 352, and 128 with a helper | 200 + 22 of 352, and 128 with a helper |
 | English        | 6-8                | 170 + 20 of 290, and 100 with a helper | 170 + 20 of 290, and 100 with a helper |
-| English        | 9-12               | 87 + 12 of 198, and 88 with a helper   | 87 + 12 of 198, and 88 with a helper   |
+| English        | 9-12               | 89 + 17 of 198, and 88 with a helper   | 89 + 17 of 198, and 88 with a helper   |
 | Science        | K-2                | 29 + 32 of 73, and 11 with a helper    | 29 + 32 of 73, and 11 with a helper    |
 | Science        | 3-5                | 63 + 19 of 86, and 2 with a helper     | 63 + 19 of 86, and 2 with a helper     |
 | Science        | 6-8                | 90 + 15 of 105                         | 90 + 15 of 105                         |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 10 + 12 of 24                          | 10 + 12 of 24                          |
 | Social studies | 3-5                | 5 + 13 of 24, and 1 with a helper      | 5 + 13 of 24, and 1 with a helper      |
 | Social studies | 6-8                | 1 + 17 of 24                           | 1 + 17 of 24                           |
-| Social studies | 9-12               | 1 + 9 of 18, and 1 with a helper       | 1 + 9 of 18, and 1 with a helper       |
+| Social studies | 9-12               | 1 + 10 of 18, and 1 with a helper      | 1 + 10 of 18, and 1 with a helper      |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Colorado. What they found stands in the result of each course.
 

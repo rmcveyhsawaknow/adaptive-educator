@@ -6,7 +6,7 @@ Department of education: [Vermont Agency of Education](https://education.vermont
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2                | 100 + 6 of 224, and 39 with a helper   | 100 + 6 of 224, and 39 with a helper   |
 | English        | 3-5                | 158 + 0 of 262, and 104 with a helper  | 158 + 0 of 262, and 104 with a helper  |
 | English        | 6-8                | 160 + 11 of 273, and 102 with a helper | 160 + 11 of 273, and 102 with a helper |
-| English        | 9-12               | 113 + 1 of 228, and 110 with a helper  | 113 + 1 of 228, and 110 with a helper  |
+| English        | 9-12               | 114 + 2 of 228, and 110 with a helper  | 114 + 2 of 228, and 110 with a helper  |
 | English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science        | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
 | Science        | 3-5                | 44 + 0 of 45, and 1 with a helper      | 44 + 0 of 45, and 1 with a helper      |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 47 + 5 of 75, and 3 with a helper      | 47 + 5 of 75, and 3 with a helper      |
 | Social studies | 3-5                | 66 + 0 of 75, and 6 with a helper      | 66 + 0 of 75, and 6 with a helper      |
 | Social studies | 6-8                | 68 + 0 of 75, and 2 with a helper      | 68 + 0 of 75, and 2 with a helper      |
-| Social studies | 9-12               | 56 + 3 of 75, and 2 with a helper      | 56 + 3 of 75, and 2 with a helper      |
+| Social studies | 9-12               | 67 + 0 of 75, and 8 with a helper      | 67 + 0 of 75, and 8 with a helper      |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Vermont itself.
 

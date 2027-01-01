@@ -6,7 +6,7 @@ Department of education: [Florida Department of Education](https://www.fldoe.org
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -25,8 +25,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12               | 22 + 76 of 210, and 1 with a helper  | 22 + 76 of 210, and 1 with a helper  |
 | Social studies | K-2                | 21 + 21 of 90, and 1 with a helper   | 21 + 21 of 90, and 1 with a helper   |
 | Social studies | 3-5                | 9 + 52 of 175, and 1 with a helper   | 9 + 52 of 175, and 1 with a helper   |
-| Social studies | 6-8                | 7 + 82 of 293                        | 7 + 82 of 293                        |
-| Social studies | 9-12               | 9 + 161 of 874                       | 9 + 161 of 874                       |
+| Social studies | 6-8                | 7 + 83 of 293                        | 7 + 83 of 293                        |
+| Social studies | 9-12               | 9 + 173 of 874                       | 9 + 173 of 874                       |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Florida itself.
 

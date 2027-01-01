@@ -6,7 +6,7 @@ Department of education: [Office of the State Superintendent of Education](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | K-2                | 100 + 6 of 224, and 39 with a helper   | 100 + 6 of 224, and 39 with a helper   |
 | English          | 3-5                | 158 + 0 of 262, and 104 with a helper  | 158 + 0 of 262, and 104 with a helper  |
 | English          | 6-8                | 160 + 11 of 273, and 102 with a helper | 160 + 11 of 273, and 102 with a helper |
-| English          | 9-12               | 113 + 1 of 228, and 110 with a helper  | 113 + 1 of 228, and 110 with a helper  |
+| English          | 9-12               | 114 + 2 of 228, and 110 with a helper  | 114 + 2 of 228, and 110 with a helper  |
 | English          | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science          | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
 | Science          | 3-5                | 44 + 0 of 45, and 1 with a helper      | 44 + 0 of 45, and 1 with a helper      |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2                | 11 + 48 of 94, and 2 with a helper     | 11 + 48 of 94, and 2 with a helper     |
 | Social studies   | 3-5                | 4 + 56 of 151                          | 4 + 56 of 151                          |
 | Social studies   | 6-8                | 9 + 78 of 215                          | 9 + 78 of 215                          |
-| Social studies   | 9-12               | 1 + 70 of 338                          | 1 + 70 of 338                          |
+| Social studies   | 9-12               | 1 + 77 of 338                          | 1 + 77 of 338                          |
 | Personal finance | 9-12               | 24 + 28 of 57                          | 24 + 28 of 57                          |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 23 of our courses with tests or program standards of District of Columbia. What they found stands in the result of each course.
