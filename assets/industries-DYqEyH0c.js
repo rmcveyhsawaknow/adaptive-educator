@@ -1,0 +1,1 @@
+async function e(e){try{let{industries:t}=await e.fields();return new Map(t.map(e=>[e.id,e]))}catch(e){return console.warn(`The industries did not load, so their names are left out.`,e),new Map}}export{e as t};

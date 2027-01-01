@@ -1,0 +1,1 @@
+function e(e){let t=Math.round(e*16);if(Math.abs(t/16-e)>.002)return`${Number(e.toFixed(2))} in`;let[n,r]=[t%16,16];for(;n&&n%2==0;)[n,r]=[n/2,r/2];let i=Math.floor(t/16);return n?`${i||``} ${n}/${r} in`.trimStart():`${i} in`}export{e as t};

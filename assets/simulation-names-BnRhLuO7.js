@@ -1,0 +1,1 @@
+var e=`simulation-board`,t=[`start`,`add`,`take`,`grow`,`lose`,`rest`,`room`,`harm`,`harm-chance`],n=(t=``)=>t===e,r={},i={[e]:{name:`simulation board`,about:(e,t)=>r.board?.about(e,t)??`A screen that works out a model step by step.`,controls:(e,t)=>{let{controls:n=[]}=r.board??{};return typeof n==`function`?n(e,t):n}}};export{n as i,t as n,i as r,r as t};

@@ -1,0 +1,1 @@
+var e=/^(card|chart|label|letter|number|picture|word)\b/i,t=/\d(:|$)/,n=/[,:(“]| (about|for|from|in|marked|of|on|that|under|with|without) /i,r=/(ss|us|is|\b(atlas|canvas|gas|lens))$/i;function i(i){let[a=``]=i.split(n);return!e.test(i)&&!t.test(i)&&/([a-z]s|\b(feet|teeth))$/i.test(a.trim())&&!r.test(a.trim())}function a(e){return i(e)?`are`:`is`}export{i as n,a as t};

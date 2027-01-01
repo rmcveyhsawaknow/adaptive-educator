@@ -1,0 +1,1 @@
+var e={science:`Science`,health:`Health and care`,build:`Build and power`,computing:`Computers and data`,land:`Food, land and sea`,people:`People and money`,arts:`Arts and ideas`},t=[`technician`,`professional`,`researcher`];export{t as n,e as t};

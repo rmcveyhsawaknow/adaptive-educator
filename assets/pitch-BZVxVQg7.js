@@ -1,0 +1,1 @@
+var e=e=>e<180?`low`:e<320?`middle`:`high`;export{e as t};

@@ -1,0 +1,1 @@
+import{b as e}from"./ui-CQas5Js6.js";import{O as t}from"./index-Ba3LqsP_.js";async function n({content:n},r=`Fields and industries`,i={name:`fields`}){let{courses:a,pathways:o}=await n.index();return[...a,...o].some(({fields:e})=>e)&&e(`a`,{class:`button plain`,href:t(i)},r)}export{n as t};
