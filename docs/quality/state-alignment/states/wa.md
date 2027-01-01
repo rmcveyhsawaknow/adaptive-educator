@@ -6,7 +6,7 @@ Department of education: [Office of Superintendent of Public Instruction](https:
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 242 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 244 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -30,7 +30,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | K-2                | 4 + 6 of 18                            | 13 + 0 of 18, and 5 with a helper      |
 | Computing        | 3-5                | 9 + 12 of 21                           | 11 + 10 of 21                          |
 | Computing        | 6-8                | 10 + 9 of 23                           | 13 + 10 of 23                          |
-| Computing        | 9-12               | 9 + 33 of 58                           | 9 + 33 of 58                           |
+| Computing        | 9-12               | 9 + 33 of 58                           | 14 + 36 of 58, and 4 with a helper     |
 | Personal finance | K-2                | 31 + 16 of 68, and 3 with a helper     | 31 + 16 of 68, and 3 with a helper     |
 | Personal finance | 3-5                | 46 + 39 of 115, and 13 with a helper   | 46 + 39 of 115, and 13 with a helper   |
 | Personal finance | 6-8                | 103 + 58 of 219, and 16 with a helper  | 103 + 58 of 219, and 16 with a helper  |

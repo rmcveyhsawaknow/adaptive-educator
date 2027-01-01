@@ -6,7 +6,7 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 242 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 244 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -29,10 +29,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | K-2                | 6 + 10 of 28                         | 16 + 5 of 28, and 5 with a helper    |
 | Computing        | 3-5                | 13 + 24 of 40                        | 16 + 22 of 40                        |
 | Computing        | 6-8                | 6 + 12 of 21                         | 8 + 13 of 21                         |
-| Computing        | 9-12               | 2 + 23 of 30                         | 2 + 23 of 30                         |
+| Computing        | 9-12               | 2 + 23 of 30                         | 4 + 23 of 30, and 1 with a helper    |
 | Personal finance | 9-12               | 0 + 13 of 15                         | 0 + 13 of 15                         |
 
-Not compared: Arts and Career and technical education. The reviewers compared 18 of our courses with tests or program standards of Utah. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 20 of our courses with tests or program standards of Utah. What they found stands in the result of each course.
 
 ## Standards
 
