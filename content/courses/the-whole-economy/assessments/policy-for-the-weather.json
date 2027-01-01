@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "policy-for-the-weather",
-  "minutes": 24,
+  "minutes": 34,
   "title": "A policy for the weather",
-  "summary": "Twelve questions: read the state of an economy from its numbers, say where it is likely to go, choose a policy, and judge what the choice costs.",
+  "summary": "Sixteen questions: read the state of an economy from its numbers, explain what spending, production and money do, say where it is likely to go, choose a policy, and judge what the choice costs.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -317,6 +317,118 @@
         }
       ],
       "explanation": "The present, the early signs, direction and time, the late number, and the limit of the forecast.",
+      "difficulty": 3.0
+    },
+    {
+      "id": "w-m2-fall",
+      "type": "numeric",
+      "skills": ["social-studies.economics.measure-economy"],
+      "prompt": "In June 2022, the US money supply M2 was \\$21,666 billion. In June 2023, it was \\$20,890 billion. By how many percent did it *shrink*? Round to one decimal place.",
+      "answer": 3.6,
+      "mistakes": [
+        {
+          "answer": 776,
+          "feedback": "This is the fall in billion dollars."
+        },
+        {
+          "answer": 3.7,
+          "feedback": "Divide by the earlier number."
+        },
+        {
+          "answer": 96.4,
+          "feedback": "This is what was left. How much went away?"
+        }
+      ],
+      "explanation": "21,666 − 20,890 = 776. And 776 ÷ 21,666 = 0.0358, so about 3.6%.",
+      "difficulty": 2.7,
+      "tolerance": 0.04,
+      "unit": "%",
+      "sources": ["fed-m2-2023"]
+    },
+    {
+      "id": "w-m2-why",
+      "type": "choice",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "From June 2022 to June 2023, the Fed raised its rate from about 1.6% to about 5.1%. The money supply shrank by 3.6%. Prices had risen by 6.8% in the year before, and now rose by 3.0%. Which explanation fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Money shrank, so all prices fell, and things cost less in 2023 than in 2022.",
+          "feedback": "Did prices fall, or did they rise more slowly?"
+        },
+        {
+          "id": "b",
+          "text": "Dear loans slowed borrowing and spending, so prices rose more slowly. That goods were less scarce may have helped."
+        },
+        {
+          "id": "c",
+          "text": "The rate had nothing to do with it, since only production can change the prices in a country.",
+          "feedback": "What do dear loans do to spending?"
+        },
+        {
+          "id": "d",
+          "text": "The rate alone explains all of it. Nothing else happened in that year.",
+          "feedback": "Can one number alone ever explain everything?"
+        }
+      ],
+      "answer": "b",
+      "explanation": "A higher rate works through loans, money and spending. But one can’t watch the same year without it, so a careful answer names other causes, too.",
+      "difficulty": 2.8,
+      "sources": ["fed-m2-2023", "bea-june-2022", "bea-june-2023", "fed-june-2022", "fed-june-2023"]
+    },
+    {
+      "id": "w-three-movers",
+      "type": "match",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "Three made-up countries. Everything else stays as it is. Match the change with what it most likely does.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Spending +6%, production +2%",
+          "right": "prices speed up"
+        },
+        {
+          "id": "b",
+          "left": "Spending −5%, production −3%",
+          "right": "more people out of work"
+        },
+        {
+          "id": "c",
+          "left": "Spending +2%, production +4%",
+          "right": "prices slow down"
+        }
+      ],
+      "explanation": "Compare the two. When spending runs ahead, prices rise. When it falls, firms need fewer workers. When production runs ahead, there is enough for all.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "w-build-data",
+      "type": "order",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "Explain a year in Sudmark (made up). Order: the growth of money, what people did with it, what production did, what happened to prices, and last the limit of the explanation.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Banks lent a lot, and the money supply grew by 12%."
+        },
+        {
+          "id": "b",
+          "text": "Families used the loans to buy cars and furniture."
+        },
+        {
+          "id": "c",
+          "text": "But factories were full, and made only 1% more."
+        },
+        {
+          "id": "d",
+          "text": "So more dollars met nearly the same goods, and prices rose by 9%."
+        },
+        {
+          "id": "e",
+          "text": "A rise in the price of oil may explain a part of it as well."
+        }
+      ],
+      "explanation": "Money, spending, production, prices, and what else could be behind it.",
       "difficulty": 3.0
     }
   ],
