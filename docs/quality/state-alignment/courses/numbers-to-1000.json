@@ -47,7 +47,7 @@
         },
         {
           "place": "assessments/know-why-check#b-write-803",
-          "note": "The key is right, but the task takes a point from right work. Played: 830 and then 800 + 30 earn 2 of 2, in either order, and clearing the row at the end now costs nothing. A look at the emptied row, or 830 built and looked at once more, takes the point of the sum away. The cause is in the app."
+          "note": "The key is right, but the task takes a point from right work. Played: 830 and then 800 + 30 earn 2 of 2, in either order, and clearing the row, a look at the emptied row, or 830 built once more cost nothing now. But a wrong or half-built 830 with a look at the end, and then the right one, still takes the point of the sum. The cause is in the app."
         },
         {
           "place": "assessments/know-why-check#b-words-412",
@@ -74,7 +74,7 @@
           "note": "Played again with Check after each card: a row that is not full gets “Not finished yet” and no miss. The old point about this is gone."
         }
       ],
-      "improve": "In b-write-803, give each number its own row, or let a look at an empty row or at an earlier answer cost nothing (app, src/env/procedure/task.ts). Let the blocks of 108 count in any order, as in make-a-trade."
+      "improve": "In b-write-803, give each number its own row, or let a wrong look at 830 stop costing the sum once 830 is right again (app, src/env/procedure/task.ts). Let the blocks of 108 count in any order, as in make-a-trade."
     },
     {
       "question": "S2",
@@ -285,7 +285,7 @@
         },
         {
           "place": "assessments/know-why-check#b-write-803",
-          "note": "Played: a wrong 830 that is put right at the end, and the sum written before the digits, both count now. The same for a row that is cleared at the end. Only a second look at the emptied row, or at 830 built once more, still takes the point of the sum."
+          "note": "Played: a wrong 830 that is put right at the end, and the sum written before the digits, both count now. The same for a row that is cleared at the end. A second look at the emptied row, or at 830 built once more, costs nothing now. Only a wrong or half-built 830 that is looked at after both were right, and then put right, still takes the point of the sum."
         }
       ],
       "improve": "Where feedback only says “That is one too many”, add what to try. Let the review say so when a row was never looked at."
@@ -521,7 +521,7 @@
         },
         {
           "place": "assessments/know-why-check#b-write-803",
-          "note": "Gap left in the app: when both answers are right and the child then looks at the emptied row, or lays and looks at the first number once more, the sum loses its half point. That is half of 1 point of 21, so it hardly ever decides the check."
+          "note": "Gap left in the app: when both answers are right and the child then looks at a wrong or half-laid first number before putting it right again, the sum loses its half point. A look at the emptied row or at the right number costs nothing now. That is half of 1 point of 21, so it hardly ever decides the check."
         }
       ],
       "improve": "Use a floor of about 0.4 for the skill with four pair items, because pairs are easy to guess. Move one of the two checks forward, so that a lesson or lab stands between them. Set the floor of Count and compare in thousand-check to 0.15."
@@ -571,16 +571,27 @@
         "lessons/more-or-less#try-many",
         "lessons/sums-by-heart#recall"
       ],
-      "tested": ["assessments/thousand-check#a-compare-87-91", "assessments/thousand-check#b-compare-same"],
+      "tested": [
+        "assessments/thousand-check#a-compare-87-91",
+        "assessments/thousand-check#b-compare-same"
+      ],
       "missing": "Small gap: in the test the right sign is once < and once =. The sign > is there only to refuse, but it is the right one in two practice items."
     },
     {
       "framework": "ccss-math",
       "code": "K.OA.A.5",
       "coverage": "full",
-      "taught": ["lessons/sums-by-heart#small"],
-      "practiced": ["lessons/sums-by-heart#try-small", "lessons/know-them-fast#small"],
-      "tested": ["assessments/thousand-check#a-sum-4-1", "assessments/know-why-check#b-fast-5"],
+      "taught": [
+        "lessons/sums-by-heart#small"
+      ],
+      "practiced": [
+        "lessons/sums-by-heart#try-small",
+        "lessons/know-them-fast#small"
+      ],
+      "tested": [
+        "assessments/thousand-check#a-sum-4-1",
+        "assessments/know-why-check#b-fast-5"
+      ],
       "missing": ""
     },
     {
@@ -665,9 +676,18 @@
       "framework": "ccss-math",
       "code": "1.NBT.C.6",
       "coverage": "full",
-      "taught": ["lessons/jump-by-tens#tens", "lessons/why-tens-work#minus"],
-      "practiced": ["lessons/jump-by-tens#try-tens-away", "lessons/why-tens-work#try-why-minus"],
-      "tested": ["assessments/thousand-check#a-tens-90-60", "assessments/know-why-check#b-why-60-20"],
+      "taught": [
+        "lessons/jump-by-tens#tens",
+        "lessons/why-tens-work#minus"
+      ],
+      "practiced": [
+        "lessons/jump-by-tens#try-tens-away",
+        "lessons/why-tens-work#try-why-minus"
+      ],
+      "tested": [
+        "assessments/thousand-check#a-tens-90-60",
+        "assessments/know-why-check#b-why-60-20"
+      ],
       "missing": ""
     },
     {
@@ -708,9 +728,15 @@
       "framework": "ccss-math",
       "code": "2.NBT.B.6",
       "coverage": "full",
-      "taught": ["lessons/add-big-numbers#worked"],
-      "practiced": ["lessons/add-big-numbers#try-four"],
-      "tested": ["assessments/thousand-check#a-four-numbers"],
+      "taught": [
+        "lessons/add-big-numbers#worked"
+      ],
+      "practiced": [
+        "lessons/add-big-numbers#try-four"
+      ],
+      "tested": [
+        "assessments/thousand-check#a-four-numbers"
+      ],
       "missing": ""
     },
     {
@@ -855,14 +881,19 @@
       "framework": "ccss-math",
       "code": "1.OA.D.8",
       "coverage": "part",
-      "where": ["lessons/add-some-ones#add-77-missing", "assessments/thousand-check#a-tens-90-60"],
+      "where": [
+        "lessons/add-some-ones#add-77-missing",
+        "assessments/thousand-check#a-tens-90-60"
+      ],
       "note": "Finding a missing number in an equation. It is tested with 90 minus a number, but practiced only in extra items."
     },
     {
       "framework": "ccss-math",
       "code": "1.OA.D.7",
       "coverage": "part",
-      "where": ["lessons/add-some-ones#try-same"],
+      "where": [
+        "lessons/add-some-ones#try-same"
+      ],
       "note": "One item asks which sum equals 39 + 7."
     },
     {
@@ -973,21 +1004,29 @@
     {
       "state": "tn",
       "name": "TCAP Mathematics, grade 2",
-      "grades": [2],
+      "grades": [
+        2
+      ],
       "url": "https://www.tn.gov/content/dam/tn/education/blueprints/Math_Blueprints_Grade_2.pdf",
       "note": "Optional for districts. A quarter to a third of the items are on computation, and the group with place value makes up another 22 to 30 percent."
     },
     {
       "state": "al",
       "name": "ACAP Summative Mathematics",
-      "grades": [2],
+      "grades": [
+        2
+      ],
       "url": "https://www.alabamaachieves.org/wp-content/uploads/2024/10/ASMT_20241010_2024-Summative-Test-Blueprints-Math_v1.0.pdf",
       "note": "11 of 38 points are for numbers in base ten and 7 for operations. The level descriptions (https://www.alabamaachieves.org/wp-content/uploads/2025/12/ASMT_20251217_ACAPMathPLDsGr2_v1.pdf) and the kinds of items (https://www.alabamaachieves.org/wp-content/uploads/2025/12/ASMT_20251230_ACAPSummative2024TechnicalReportwithAppendices_v1.pdf) were read too."
     },
     {
       "state": "la",
       "name": "K-3 Numeracy Screener",
-      "grades": [0, 1, 2],
+      "grades": [
+        0,
+        1,
+        2
+      ],
       "url": "https://doe.louisiana.gov/educators/instructional-support/louisiana-math/numeracy-screener",
       "note": "Read in the public decks for the middle of 2026-27. Children count from 97, find ten and a hundred more or less, compare, take numbers apart and type answers."
     }
@@ -1025,8 +1064,8 @@
     {
       "role": "subject",
       "place": "assessments/know-why-check#b-write-803",
-      "what": "Right work loses the point of the last answer when the learner looks at the cleared row, or builds and looks at 830 once more.",
-      "evidence": "Played: 830, look, clear, 800 + 30, look earns both steps. Then clear and look: only t-830 is left. The same with 830 laid and looked at again after the sum. The goal asks for a look after each answer and does not say that the sum has to stay. Known in the app and with its team (src/env/procedure/task.ts).",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: 830 and 800 + 30, each with a look, earn every step. Then a wrong or half-built 830 with a look, and 830 right again with a look: one of two, and the sum is gone. The wrong try is put right, yet an answer that was never touched pays for it. The same wrong try before the last answer costs nothing. The page shows no change and says “You can correct what you did until you go on.” Building the last answer again brings the point back, but nothing tells the learner to, and the review then treats the right last answer as a mistake. It is rare. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
@@ -1039,24 +1078,29 @@
     {
       "role": "teacher",
       "place": "assessments/know-why-check#b-write-803",
-      "what": "One more look at the end takes the point of a right answer.",
-      "evidence": "Known in the app and with its team (src/env/procedure/task.ts). Played: 830, look, clear, 800 + 30, look: both steps are right. If the child then clears the row and looks at it, or builds 830 once more and looks, the step t-sum-830 is lost, although the sum was right.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: 830 and 800 + 30, each with a look, earn every step. Then a wrong or half-built 830 with a look, and 830 right again with a look: one of two, and the sum is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
       "role": "tests",
       "place": "assessments/know-why-check#b-write-803",
-      "what": "The task takes back a right answer when the child repeats the first answer or looks at the emptied row.",
-      "evidence": "Played in code: 830, look, clear, 800 + 30, look gives both steps. Clearing the row and looking once more, or laying 830 again and looking, leaves only the first step. The cause is in src/env/procedure/task.ts and is already known to the team of the app.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: 830 and 800 + 30, each with a look, earn every step. Then a wrong or half-built 830 with a look, and 830 right again with a look: one of two, and the sum is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     }
   ],
   "disagreements": [
     {
       "about": "labs/write-big-numbers#lay-ones, evaluation after #1536, #1544 and #1548: is it a mistake that the ones are refused before the hundred?",
-      "views": ["subject: yes", "teacher: can wait at first"],
+      "views": [
+        "subject: yes",
+        "teacher: can wait at first"
+      ],
       "ended": "The teacher played it and agreed. T4 went from 2 to 1."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1536"]
+  "issues": [
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1536"
+  ]
 }

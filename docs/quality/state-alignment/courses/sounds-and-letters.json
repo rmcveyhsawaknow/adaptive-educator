@@ -39,7 +39,7 @@
         },
         {
           "place": "assessments/hear-and-find-check#b-build-words",
-          "note": "The task is wrong in one case. Played: hug and mug in either order, hug corrected last, and a train cleared at the end earn both steps. But looking at “hug” once more at the end, or at the empty train, takes the point for “mug”. The six tiles spell no other word that fits a clue."
+          "note": "The task is wrong in one case. Played: hug and mug in either order, hug corrected last, a train cleared at the end, and a second look at “hug” or at the empty train earn both steps. But a wrong or half-built “hug” with a look at the end, and then the right one, takes the point for “mug”. The six tiles spell no other word that fits a clue."
         },
         {
           "place": "labs/change-a-letter",
@@ -94,7 +94,7 @@
           "note": "New and right: “wax” ends with k and s, “bus” only with s and “book” only with k, as the replies say."
         }
       ],
-      "improve": "Let a right answer count once it was looked at, also when the train is looked at again. In ready-rhyme-fill, say “the middle and the end” instead of “the end”. Move the corner in the open book off the page number."
+      "improve": "Let a wrong look at an earlier answer stop costing the last answer once the earlier one is right again (app, src/env/procedure/task.ts). In ready-rhyme-fill, say “the middle and the end” instead of “the end”. Move the corner in the open book off the page number."
     },
     {
       "question": "S2",
@@ -549,7 +549,7 @@
         },
         {
           "place": "assessments/hear-and-find-check#b-build-words",
-          "note": "Played in code again: right work gets the full point, also after a wrong try, with the first word put right last, or with the train cleared at the end. Spelling the second word without a look at the first gives half, and the goal says to look. But one more look at the emptied train, or at “hug” laid again, takes half the point away. The goal is read aloud, so a child who can not read yet can do it."
+          "note": "Played in code again: right work gets the full point, also after a wrong try, with the first word put right last, or with the train cleared at the end. Spelling the second word without a look at the first gives half, and the goal says to look. One more look at the emptied train, or at “hug” laid again, costs nothing now. But a wrong or half-built “hug” that is looked at after both were right, and then put right, takes half the point away. The goal is read aloud, so a child who can not read yet can do it."
         },
         {
           "place": "assessments/hear-and-find-check#b-letter-says",
@@ -610,31 +610,55 @@
       "framework": "ccss-ela",
       "code": "RF.K.1.a",
       "coverage": "full",
-      "taught": ["lessons/how-to-look-at-a-page#page", "lessons/turn-the-page#turn"],
+      "taught": [
+        "lessons/how-to-look-at-a-page#page",
+        "lessons/turn-the-page#turn"
+      ],
       "practiced": [
         "lessons/how-to-look-at-a-page#start-here",
         "lessons/big-and-small-letters#recall-next-line",
         "lessons/turn-the-page#after-right-page"
       ],
-      "tested": ["assessments/sounds-check#a-last-word", "assessments/hear-and-find-check#b-next-page"],
+      "tested": [
+        "assessments/sounds-check#a-last-word",
+        "assessments/hear-and-find-check#b-next-page"
+      ],
       "missing": ""
     },
     {
       "framework": "ccss-ela",
       "code": "RF.K.1.b",
       "coverage": "full",
-      "taught": ["lessons/turn-the-page#same", "lessons/turn-the-page#worked", "lessons/turn-the-page#why"],
-      "practiced": ["lessons/turn-the-page#find-dog-again", "lessons/name-the-letters#recall-same-word"],
-      "tested": ["assessments/hear-and-find-check#b-same-word-tap"],
+      "taught": [
+        "lessons/turn-the-page#same",
+        "lessons/turn-the-page#worked",
+        "lessons/turn-the-page#why"
+      ],
+      "practiced": [
+        "lessons/turn-the-page#find-dog-again",
+        "lessons/name-the-letters#recall-same-word"
+      ],
+      "tested": [
+        "assessments/hear-and-find-check#b-same-word-tap"
+      ],
       "missing": ""
     },
     {
       "framework": "ccss-ela",
       "code": "RF.K.1.c",
       "coverage": "full",
-      "taught": ["lessons/how-to-look-at-a-page#spaces", "lessons/how-to-look-at-a-page#worked"],
-      "practiced": ["lessons/turn-the-page#recall-space-use", "lessons/turn-the-page#count-words-five"],
-      "tested": ["assessments/sounds-check#a-no-space", "assessments/hear-and-find-check#b-count-words"],
+      "taught": [
+        "lessons/how-to-look-at-a-page#spaces",
+        "lessons/how-to-look-at-a-page#worked"
+      ],
+      "practiced": [
+        "lessons/turn-the-page#recall-space-use",
+        "lessons/turn-the-page#count-words-five"
+      ],
+      "tested": [
+        "assessments/sounds-check#a-no-space",
+        "assessments/hear-and-find-check#b-count-words"
+      ],
       "missing": ""
     },
     {
@@ -774,7 +798,10 @@
         "lessons/put-words-together#glue-ball",
         "lessons/first-middle-last#recall-ball-no-start"
       ],
-      "tested": ["assessments/sounds-check#a-glue-bed", "assessments/hear-and-find-check#b-no-start-clip"],
+      "tested": [
+        "assessments/sounds-check#a-glue-bed",
+        "assessments/hear-and-find-check#b-no-start-clip"
+      ],
       "missing": ""
     },
     {
@@ -965,35 +992,55 @@
       "framework": "ccss-ela",
       "code": "RF.K.3.d",
       "coverage": "full",
-      "taught": ["lessons/five-busy-letters#one", "lessons/five-busy-letters#worked"],
+      "taught": [
+        "lessons/five-busy-letters#one",
+        "lessons/five-busy-letters#worked"
+      ],
       "practiced": [
         "lessons/words-that-go-together#recall-find-my",
         "lessons/five-busy-letters#middle-of-hat",
         "labs/change-a-letter#build-big",
         "labs/change-a-letter#build-bug"
       ],
-      "tested": ["assessments/sounds-check#a-middle-cup", "assessments/hear-and-find-check#b-build-words"],
+      "tested": [
+        "assessments/sounds-check#a-middle-cup",
+        "assessments/hear-and-find-check#b-build-words"
+      ],
       "missing": ""
     },
     {
       "framework": "ccss-ela",
       "code": "L.K.5.a",
       "coverage": "full",
-      "taught": ["lessons/words-that-go-together#groups", "lessons/words-that-go-together#worked"],
+      "taught": [
+        "lessons/words-that-go-together#groups",
+        "lessons/words-that-go-together#worked"
+      ],
       "practiced": [
         "lessons/words-that-go-together#odd-one-out",
         "lessons/opposites-and-ways-to-walk#recall-group-tools"
       ],
-      "tested": ["assessments/sounds-check#a-odd-drum", "assessments/sounds-check#a-group-name"],
+      "tested": [
+        "assessments/sounds-check#a-odd-drum",
+        "assessments/sounds-check#a-group-name"
+      ],
       "missing": ""
     },
     {
       "framework": "ccss-ela",
       "code": "L.K.5.b",
       "coverage": "full",
-      "taught": ["lessons/words-that-go-together#opp", "lessons/opposites-and-ways-to-walk#opp"],
-      "practiced": ["lessons/opposites-and-ways-to-walk#match-opposites"],
-      "tested": ["assessments/sounds-check#a-opposite-fast", "assessments/hear-and-find-check#b-opposites"],
+      "taught": [
+        "lessons/words-that-go-together#opp",
+        "lessons/opposites-and-ways-to-walk#opp"
+      ],
+      "practiced": [
+        "lessons/opposites-and-ways-to-walk#match-opposites"
+      ],
+      "tested": [
+        "assessments/sounds-check#a-opposite-fast",
+        "assessments/hear-and-find-check#b-opposites"
+      ],
       "missing": ""
     },
     {
@@ -1007,8 +1054,14 @@
         "lessons/act-it-out#walks",
         "lessons/act-it-out#worked"
       ],
-      "practiced": ["lessons/opposites-and-ways-to-walk#how-they-go", "lessons/act-it-out#ready-act-stomp"],
-      "tested": ["assessments/hear-and-find-check#b-how-to-go", "lessons/act-it-out#act-words"],
+      "practiced": [
+        "lessons/opposites-and-ways-to-walk#how-they-go",
+        "lessons/act-it-out#ready-act-stomp"
+      ],
+      "tested": [
+        "assessments/hear-and-find-check#b-how-to-go",
+        "lessons/act-it-out#act-words"
+      ],
       "missing": "",
       "helper": true
     },
@@ -1027,7 +1080,9 @@
         "labs/change-a-letter#build-bus",
         "labs/change-a-letter#build-sub"
       ],
-      "tested": ["assessments/hear-and-find-check#b-build-words"],
+      "tested": [
+        "assessments/hear-and-find-check#b-build-words"
+      ],
       "coverage": "full",
       "missing": ""
     },
@@ -1202,21 +1257,33 @@
       "state": "ak",
       "name": "Early Literacy Screener (mCLASS with DIBELS 8th Edition)",
       "url": "https://education.alaska.gov/Media/Default/akreads/dibelsparentguide.pdf",
-      "grades": [0, 1, 2, 3],
+      "grades": [
+        0,
+        1,
+        2,
+        3
+      ],
       "note": "Read the state's parent guide (2018), which lists the measures. No sample items. DIBELS in kindergarten and grade 1: letter names, first sounds, sounds in a word, nonsense words, word reading. Spoken and timed."
     },
     {
       "state": "id",
       "name": "Idaho Reading Indicator (IRI, Amira ISIP)",
       "url": "https://www.sde.idaho.gov/wp-content/uploads/2026/03/IRI-Blueprint-Subscore-Mapping.pdf",
-      "grades": [0, 1, 2, 3],
+      "grades": [
+        0,
+        1,
+        2,
+        3
+      ],
       "note": "Read the task list by grade and the 2026-27 test administration manual. Kindergarten and grade 1 require deletion, segmentation, blending, substitution and choosing a picture for a spoken word."
     },
     {
       "state": "al",
       "name": "ACAP Summative English Language Arts, grade 2",
       "url": "https://www.alabamaachieves.org/wp-content/uploads/2024/10/ASMT_20241010_2024-Summative-Test-Blueprints%E2%80%93English-Language-Arts_v1.0.pdf",
-      "grades": [2],
+      "grades": [
+        2
+      ],
       "note": "Read the grade 2 blueprint (2024) and the level descriptions of December 2025. No sample items. Six of 58 points are for working with sounds in spoken words, at a level above this course. Used only as a view of what comes next."
     }
   ],
@@ -1256,8 +1323,8 @@
     {
       "role": "subject",
       "place": "assessments/hear-and-find-check#b-build-words",
-      "what": "A right answer loses its point when the learner looks at the first right word once more at the end, or looks at the train after clearing it.",
-      "evidence": "Played: hug and mug, each with a look, earn both steps. Then hug again with a look, or a look at the empty train, leaves only the step for hug. The goal never says that the last word has to stay. This comes from the app (src/env/procedure/task.ts) and not from the text of the task.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: hug and mug, each with a look, earn every step. Then a wrong or half-built “hug” with a look, and “hug” right again with a look: one of two, and “mug” is gone. The wrong try is put right, yet an answer that was never touched pays for it. The same wrong try before the last answer costs nothing. The page shows no change and says “You can correct what you did until you go on.” Building the last answer again brings the point back, but nothing tells the learner to, and the review then treats the right last answer as a mistake. It is rare. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
@@ -1284,8 +1351,8 @@
     {
       "role": "teacher",
       "place": "assessments/hear-and-find-check#b-build-words",
-      "what": "A child who finished both answers can lose the last one by looking again.",
-      "evidence": "Known in the app (src/env/procedure/task.ts). Played: both answers right, then the first one built and looked at once more, or the emptied row looked at: only the first step still counts. The first answer corrected last, the second word first, looking twice, and clearing the row at the end all keep both points now.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: hug and mug, each with a look, earn every step. Then a wrong or half-built “hug” with a look, and “hug” right again with a look: one of two, and “mug” is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
@@ -1354,8 +1421,8 @@
     {
       "role": "tests",
       "place": "assessments/hear-and-find-check#b-build-words",
-      "what": "The task takes away the point for the second answer when the child looks at an emptied row, or builds and looks at the first right answer once more.",
-      "evidence": "Played in code: “hug” with a look, “mug” with a look, then the row cleared and one more look: only the first step is left. The same happens when the first answer is laid again and looked at, until the second is laid and looked at once more. The page never says so, so half the point goes for right work. The cause is in src/env/procedure/task.ts, known to the team of the app.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: hug and mug, each with a look, earn every step. Then a wrong or half-built “hug” with a look, and “hug” right again with a look: one of two, and “mug” is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
@@ -1381,5 +1448,7 @@
     }
   ],
   "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1540"]
+  "issues": [
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1540"
+  ]
 }

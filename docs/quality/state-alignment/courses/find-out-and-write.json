@@ -35,7 +35,7 @@
         },
         {
           "place": "assessments/small-marks-check#check-set-owner",
-          "note": "Mended for the usual cases and played: the first sign corrected last, the other order and a cleared press all earn two of two. Trying a finished sign again still costs the other one."
+          "note": "Mended for the usual cases and played: the first sign corrected last, the other order and a cleared press all earn two of two. A finished sign built again, or a look at the cleared press, costs nothing now. But a wrong look on the way to the first sign again still costs the second one."
         },
         {
           "place": "labs/a-report-about-hail#lay-report",
@@ -75,11 +75,11 @@
         },
         {
           "place": "assessments/small-marks-check#check-spell-patterns",
-          "note": "The task holds the rating at 1. Four right words in any order, and a cleared press, now earn four of four. But a learner who doubts a right word, tries another spelling and goes back to the right one loses “taught,” which was right."
+          "note": "The task holds the rating at 1. Four right words in any order, a cleared press, and a second look at a right word or at the empty press now earn four of four. But a learner who doubts a right word, looks at another spelling and goes back to the right one still loses “taught,” which was right."
         },
         {
           "place": "assessments/small-marks-check#check-spell-long",
-          "note": "Played: right work in either order and a cleared press earn two of two. Going back to “neighbor” once more costs “necessary.”"
+          "note": "Played: right work in either order and a cleared press earn two of two. Looking at “neighbor” once more, or at the cleared press, costs nothing now. But a wrong or half-built “neighbor” with a look, and then the right one, still costs “necessary.”"
         },
         {
           "place": "labs/set-the-type",
@@ -98,7 +98,7 @@
           "note": "Mended: Check on a cleared press says “Not finished yet” and counts no miss, and no reply spells the word any more. All nine new replies are true."
         }
       ],
-      "improve": "In a task with several words on one press, a later try of one word should never take the point of another word. In the lab, say that the third sign stays in the press."
+      "improve": "Let a wrong look at an earlier answer stop costing the last answer once the earlier one is right again (app, src/env/procedure/task.ts). In the lab, say that the third sign stays in the press."
     },
     {
       "question": "S2",
@@ -380,7 +380,7 @@
         },
         {
           "place": "assessments/small-marks-check#check-spell-patterns",
-          "note": "Mended in part, and played: clearing the press at the end, spelling the last word first and correcting a wrong early word last keep every point, also in check-spell-long and check-set-owner. But building an early word that was right already once more, and looking at it, takes the point of the last one."
+          "note": "Mended in part, and played: clearing the press at the end, spelling the last word first and correcting a wrong early word last keep every point, also in check-spell-long and check-set-owner. Building an early right word once more costs nothing now, either. But a wrong or half-built try of an earlier answer that is looked at after all was right, and then put right, still takes the point of the last answer."
         },
         {
           "place": "labs/a-report-about-hail#put-source",
@@ -581,14 +581,14 @@
         },
         {
           "place": "assessments/small-marks-check#check-spell-long",
-          "note": "Played in code: each word counts by itself. Words in any order, a first word that is corrected last, and a press that is cleared at the end now earn the full point. But to build an earlier right word once more and look at it still takes the last one away. See the mistakes."
+          "note": "Played in code: each word counts by itself. Words in any order, a first word that is corrected last, and a press that is cleared at the end now earn the full point. To build an earlier right word once more costs nothing now. But a wrong or half-built try of an earlier answer that is looked at after all was right, and then put right, still takes the point of the last answer. See the mistakes."
         },
         {
           "place": "assessments/small-marks-check#check-spell-patterns",
           "note": "A learner who gets both spelling tasks wrong and all else right still passes, with 91 percent. The result then does not show that the learner cannot spell without seeing the word."
         }
       ],
-      "improve": "Let a second look at a word that was right already change nothing in the other words. Ask for two right answers of four on research and on notes, with one or two more questions on each."
+      "improve": "Let a wrong look at an earlier word stop costing the last word once the earlier one is right again. Ask for two right answers of four on research and on notes, with one or two more questions on each."
     }
   ],
   "coverage": [
@@ -680,7 +680,11 @@
       "framework": "ccss-ela",
       "code": "W.3.8",
       "coverage": "full",
-      "taught": ["lessons/take-notes#card", "lessons/take-notes#own-words", "lessons/take-notes#sort"],
+      "taught": [
+        "lessons/take-notes#card",
+        "lessons/take-notes#own-words",
+        "lessons/take-notes#sort"
+      ],
       "practiced": [
         "lessons/take-notes#try-note",
         "lessons/build-the-report#recall-note",
@@ -731,7 +735,11 @@
       "framework": "ccss-ela",
       "code": "W.5.8",
       "coverage": "full",
-      "taught": ["lessons/take-notes#own-words", "lessons/take-notes#list", "lessons/take-notes#sort"],
+      "taught": [
+        "lessons/take-notes#own-words",
+        "lessons/take-notes#list",
+        "lessons/take-notes#sort"
+      ],
       "practiced": [
         "lessons/take-notes#try-note",
         "lessons/build-the-report#recall-note",
@@ -780,7 +788,10 @@
       "framework": "ccss-ela",
       "code": "W.4.2.a",
       "coverage": "full",
-      "taught": ["lessons/build-the-report#plan", "lessons/build-the-report#headings"],
+      "taught": [
+        "lessons/build-the-report#plan",
+        "lessons/build-the-report#headings"
+      ],
       "practiced": [
         "lessons/build-the-report#try-report",
         "labs/a-report-about-hail#lay-report",
@@ -799,9 +810,18 @@
       "framework": "ccss-ela",
       "code": "W.4.2.b",
       "coverage": "full",
-      "taught": ["lessons/build-the-report#evidence", "lessons/build-the-report#report"],
-      "practiced": ["labs/a-report-about-hail#put-up", "labs/a-report-about-hail#put-drops"],
-      "tested": ["assessments/find-out-check#check-evidence", "lessons/your-own-question#own-research"],
+      "taught": [
+        "lessons/build-the-report#evidence",
+        "lessons/build-the-report#report"
+      ],
+      "practiced": [
+        "labs/a-report-about-hail#put-up",
+        "labs/a-report-about-hail#put-drops"
+      ],
+      "tested": [
+        "assessments/find-out-check#check-evidence",
+        "lessons/your-own-question#own-research"
+      ],
       "missing": "",
       "helper": true
     },
@@ -809,18 +829,33 @@
       "framework": "ccss-ela",
       "code": "W.4.2.c",
       "coverage": "full",
-      "taught": ["lessons/build-the-report#join", "lessons/build-the-report#worked"],
-      "practiced": ["lessons/build-the-report#try-report", "lessons/an-opinion-with-facts#recall-link"],
-      "tested": ["assessments/find-out-check#check-link"],
+      "taught": [
+        "lessons/build-the-report#join",
+        "lessons/build-the-report#worked"
+      ],
+      "practiced": [
+        "lessons/build-the-report#try-report",
+        "lessons/an-opinion-with-facts#recall-link"
+      ],
+      "tested": [
+        "assessments/find-out-check#check-link"
+      ],
       "missing": ""
     },
     {
       "framework": "ccss-ela",
       "code": "W.4.2.d",
       "coverage": "full",
-      "taught": ["lessons/build-the-report#join", "lessons/build-the-report#subject-words"],
-      "practiced": ["lessons/build-the-report#term-dissolve"],
-      "tested": ["assessments/find-out-check#check-report-term"],
+      "taught": [
+        "lessons/build-the-report#join",
+        "lessons/build-the-report#subject-words"
+      ],
+      "practiced": [
+        "lessons/build-the-report#term-dissolve"
+      ],
+      "tested": [
+        "assessments/find-out-check#check-report-term"
+      ],
       "missing": ""
     },
     {
@@ -832,8 +867,14 @@
         "lessons/build-the-report#report",
         "lessons/your-own-question#write"
       ],
-      "practiced": ["lessons/build-the-report#try-report", "labs/a-report-about-hail#lay-report"],
-      "tested": ["assessments/find-out-check#check-report-end", "lessons/your-own-question#own-research"],
+      "practiced": [
+        "lessons/build-the-report#try-report",
+        "labs/a-report-about-hail#lay-report"
+      ],
+      "tested": [
+        "assessments/find-out-check#check-report-end",
+        "lessons/your-own-question#own-research"
+      ],
       "missing": "",
       "helper": true
     },
@@ -841,28 +882,38 @@
       "framework": "ccss-ela",
       "code": "W.4.9.b",
       "coverage": "full",
-      "taught": ["lessons/build-the-report#evidence", "lessons/build-the-report#report"],
+      "taught": [
+        "lessons/build-the-report#evidence",
+        "lessons/build-the-report#report"
+      ],
       "practiced": [
         "labs/a-report-about-hail#put-up",
         "labs/a-report-about-hail#put-drops",
         "lessons/take-notes#own-note",
         "lessons/your-own-question#own-research"
       ],
-      "tested": ["assessments/find-out-check#check-evidence"],
+      "tested": [
+        "assessments/find-out-check#check-evidence"
+      ],
       "missing": ""
     },
     {
       "framework": "ccss-ela",
       "code": "W.5.9.b",
       "coverage": "full",
-      "taught": ["lessons/build-the-report#evidence", "lessons/build-the-report#report"],
+      "taught": [
+        "lessons/build-the-report#evidence",
+        "lessons/build-the-report#report"
+      ],
       "practiced": [
         "labs/a-report-about-hail#put-up",
         "labs/a-report-about-hail#put-drops",
         "lessons/take-notes#own-note",
         "lessons/your-own-question#own-research"
       ],
-      "tested": ["assessments/find-out-check#check-evidence"],
+      "tested": [
+        "assessments/find-out-check#check-evidence"
+      ],
       "missing": ""
     },
     {
@@ -976,9 +1027,18 @@
       "framework": "ccss-ela",
       "code": "W.4.1.b",
       "coverage": "full",
-      "taught": ["lessons/an-opinion-with-facts#plan", "lessons/an-opinion-with-facts#worked"],
-      "practiced": ["lessons/an-opinion-with-facts#try-opinion", "lessons/fast-and-slow#recall-opinion"],
-      "tested": ["assessments/opinion-story-check#check-fact", "lessons/change-a-mind#opinion-with-facts"],
+      "taught": [
+        "lessons/an-opinion-with-facts#plan",
+        "lessons/an-opinion-with-facts#worked"
+      ],
+      "practiced": [
+        "lessons/an-opinion-with-facts#try-opinion",
+        "lessons/fast-and-slow#recall-opinion"
+      ],
+      "tested": [
+        "assessments/opinion-story-check#check-fact",
+        "lessons/change-a-mind#opinion-with-facts"
+      ],
       "missing": "",
       "helper": true
     },
@@ -1009,7 +1069,9 @@
       "framework": "ccss-ela",
       "code": "W.4.1.c",
       "coverage": "full",
-      "taught": ["lessons/an-opinion-with-facts#links"],
+      "taught": [
+        "lessons/an-opinion-with-facts#links"
+      ],
       "practiced": [
         "lessons/an-opinion-with-facts#link-in-order-to",
         "lessons/an-opinion-with-facts#order-station"
@@ -1166,8 +1228,14 @@
       "framework": "ccss-ela",
       "code": "W.4.3.a",
       "coverage": "full",
-      "taught": ["lessons/fast-and-slow#open", "lessons/from-start-to-end#chain"],
-      "practiced": ["lessons/fast-and-slow#good-opening", "lessons/from-start-to-end#events-goat"],
+      "taught": [
+        "lessons/fast-and-slow#open",
+        "lessons/from-start-to-end#chain"
+      ],
+      "practiced": [
+        "lessons/fast-and-slow#good-opening",
+        "lessons/from-start-to-end#events-goat"
+      ],
       "tested": [
         "assessments/opinion-story-check#check-story-opening",
         "assessments/opinion-story-check#check-events",
@@ -1180,8 +1248,14 @@
       "framework": "ccss-ela",
       "code": "W.5.3.a",
       "coverage": "full",
-      "taught": ["lessons/fast-and-slow#open", "lessons/from-start-to-end#chain"],
-      "practiced": ["lessons/fast-and-slow#good-opening", "lessons/from-start-to-end#events-goat"],
+      "taught": [
+        "lessons/fast-and-slow#open",
+        "lessons/from-start-to-end#chain"
+      ],
+      "practiced": [
+        "lessons/fast-and-slow#good-opening",
+        "lessons/from-start-to-end#events-goat"
+      ],
       "tested": [
         "assessments/opinion-story-check#check-story-opening",
         "assessments/opinion-story-check#check-events",
@@ -1239,8 +1313,12 @@
       "framework": "ccss-ela",
       "code": "W.4.3.c",
       "coverage": "full",
-      "taught": ["lessons/fast-and-slow#time"],
-      "practiced": ["lessons/from-start-to-end#when-words"],
+      "taught": [
+        "lessons/fast-and-slow#time"
+      ],
+      "practiced": [
+        "lessons/from-start-to-end#when-words"
+      ],
       "tested": [
         "assessments/opinion-story-check#check-time",
         "assessments/opinion-story-check#check-events"
@@ -1278,7 +1356,10 @@
         "lessons/fast-and-slow#tools",
         "lessons/from-start-to-end#senses"
       ],
-      "practiced": ["lessons/from-start-to-end#senses-kitchen", "lessons/from-start-to-end#verb-hall"],
+      "practiced": [
+        "lessons/from-start-to-end#senses-kitchen",
+        "lessons/from-start-to-end#verb-hall"
+      ],
       "tested": [
         "assessments/opinion-story-check#check-slow",
         "assessments/opinion-story-check#check-sensory",
@@ -1296,7 +1377,10 @@
         "lessons/fast-and-slow#tools",
         "lessons/from-start-to-end#senses"
       ],
-      "practiced": ["lessons/from-start-to-end#senses-kitchen", "lessons/from-start-to-end#verb-hall"],
+      "practiced": [
+        "lessons/from-start-to-end#senses-kitchen",
+        "lessons/from-start-to-end#verb-hall"
+      ],
       "tested": [
         "assessments/opinion-story-check#check-slow",
         "assessments/opinion-story-check#check-sensory",
@@ -1309,9 +1393,17 @@
       "framework": "ccss-ela",
       "code": "W.4.3.e",
       "coverage": "full",
-      "taught": ["lessons/fast-and-slow#time", "lessons/from-start-to-end#end"],
-      "practiced": ["lessons/from-start-to-end#ending-song"],
-      "tested": ["assessments/opinion-story-check#check-ending", "lessons/a-story-of-your-own#own-story"],
+      "taught": [
+        "lessons/fast-and-slow#time",
+        "lessons/from-start-to-end#end"
+      ],
+      "practiced": [
+        "lessons/from-start-to-end#ending-song"
+      ],
+      "tested": [
+        "assessments/opinion-story-check#check-ending",
+        "lessons/a-story-of-your-own#own-story"
+      ],
       "missing": "",
       "helper": true
     },
@@ -1319,9 +1411,17 @@
       "framework": "ccss-ela",
       "code": "W.5.3.e",
       "coverage": "full",
-      "taught": ["lessons/fast-and-slow#time", "lessons/from-start-to-end#end"],
-      "practiced": ["lessons/from-start-to-end#ending-song"],
-      "tested": ["assessments/opinion-story-check#check-ending", "lessons/a-story-of-your-own#own-story"],
+      "taught": [
+        "lessons/fast-and-slow#time",
+        "lessons/from-start-to-end#end"
+      ],
+      "practiced": [
+        "lessons/from-start-to-end#ending-song"
+      ],
+      "tested": [
+        "assessments/opinion-story-check#check-ending",
+        "lessons/a-story-of-your-own#own-story"
+      ],
       "missing": "",
       "helper": true
     },
@@ -1329,43 +1429,69 @@
       "framework": "ccss-ela",
       "code": "L.3.2.b",
       "coverage": "full",
-      "taught": ["lessons/where-commas-go#address"],
-      "practiced": ["lessons/where-commas-go#try-address"],
-      "tested": ["assessments/small-marks-check#check-address"],
+      "taught": [
+        "lessons/where-commas-go#address"
+      ],
+      "practiced": [
+        "lessons/where-commas-go#try-address"
+      ],
+      "tested": [
+        "assessments/small-marks-check#check-address"
+      ],
       "missing": ""
     },
     {
       "framework": "ccss-ela",
       "code": "L.4.2.c",
       "coverage": "full",
-      "taught": ["lessons/where-commas-go#join"],
-      "practiced": ["lessons/where-commas-go#try-join"],
-      "tested": ["assessments/small-marks-check#check-join"],
+      "taught": [
+        "lessons/where-commas-go#join"
+      ],
+      "practiced": [
+        "lessons/where-commas-go#try-join"
+      ],
+      "tested": [
+        "assessments/small-marks-check#check-join"
+      ],
       "missing": ""
     },
     {
       "framework": "ccss-ela",
       "code": "L.5.2.a",
       "coverage": "full",
-      "taught": ["lessons/where-commas-go#list"],
-      "practiced": ["lessons/where-commas-go#try-list"],
-      "tested": ["assessments/small-marks-check#check-list"],
+      "taught": [
+        "lessons/where-commas-go#list"
+      ],
+      "practiced": [
+        "lessons/where-commas-go#try-list"
+      ],
+      "tested": [
+        "assessments/small-marks-check#check-list"
+      ],
       "missing": ""
     },
     {
       "framework": "ccss-ela",
       "code": "L.5.2.b",
       "coverage": "full",
-      "taught": ["lessons/where-commas-go#start"],
-      "practiced": ["lessons/where-commas-go#try-comma"],
-      "tested": ["assessments/small-marks-check#check-intro"],
+      "taught": [
+        "lessons/where-commas-go#start"
+      ],
+      "practiced": [
+        "lessons/where-commas-go#try-comma"
+      ],
+      "tested": [
+        "assessments/small-marks-check#check-intro"
+      ],
       "missing": ""
     },
     {
       "framework": "ccss-ela",
       "code": "L.5.2.c",
       "coverage": "full",
-      "taught": ["lessons/where-commas-go#name"],
+      "taught": [
+        "lessons/where-commas-go#name"
+      ],
       "practiced": [
         "lessons/marks-and-capitals#recall-name",
         "labs/a-report-about-hail#lay-sentence",
@@ -1381,8 +1507,13 @@
       "framework": "ccss-ela",
       "code": "L.3.2.a",
       "coverage": "full",
-      "taught": ["lessons/marks-and-capitals#titles"],
-      "practiced": ["lessons/spell-and-repair#recall-title", "lessons/marks-and-capitals#title-poem"],
+      "taught": [
+        "lessons/marks-and-capitals#titles"
+      ],
+      "practiced": [
+        "lessons/spell-and-repair#recall-title",
+        "lessons/marks-and-capitals#title-poem"
+      ],
       "tested": [
         "assessments/small-marks-check#check-title",
         "assessments/small-marks-check#check-short-title"
@@ -1393,16 +1524,24 @@
       "framework": "ccss-ela",
       "code": "L.3.2.c",
       "coverage": "full",
-      "taught": ["lessons/marks-and-capitals#speech"],
-      "practiced": ["lessons/marks-and-capitals#try-marks"],
-      "tested": ["assessments/small-marks-check#check-speech"],
+      "taught": [
+        "lessons/marks-and-capitals#speech"
+      ],
+      "practiced": [
+        "lessons/marks-and-capitals#try-marks"
+      ],
+      "tested": [
+        "assessments/small-marks-check#check-speech"
+      ],
       "missing": ""
     },
     {
       "framework": "ccss-ela",
       "code": "L.3.2.d",
       "coverage": "full",
-      "taught": ["lessons/marks-and-capitals#owner"],
+      "taught": [
+        "lessons/marks-and-capitals#owner"
+      ],
       "practiced": [
         "lessons/marks-and-capitals#owner-marks",
         "labs/set-the-type#own-one",
@@ -1419,8 +1558,13 @@
       "framework": "ccss-ela",
       "code": "L.4.2.a",
       "coverage": "full",
-      "taught": ["lessons/marks-and-capitals#capitals"],
-      "practiced": ["lessons/spell-and-repair#recall-title", "lessons/marks-and-capitals#capital-trip"],
+      "taught": [
+        "lessons/marks-and-capitals#capitals"
+      ],
+      "practiced": [
+        "lessons/spell-and-repair#recall-title",
+        "lessons/marks-and-capitals#capital-trip"
+      ],
       "tested": [
         "assessments/small-marks-check#check-capital",
         "assessments/small-marks-check#check-title"
@@ -1431,17 +1575,31 @@
       "framework": "ccss-ela",
       "code": "L.4.2.b",
       "coverage": "full",
-      "taught": ["lessons/marks-and-capitals#speech", "lessons/marks-and-capitals#from-text"],
-      "practiced": ["lessons/marks-and-capitals#try-marks", "lessons/marks-and-capitals#quote-book"],
-      "tested": ["assessments/small-marks-check#check-speech", "assessments/small-marks-check#check-quote"],
+      "taught": [
+        "lessons/marks-and-capitals#speech",
+        "lessons/marks-and-capitals#from-text"
+      ],
+      "practiced": [
+        "lessons/marks-and-capitals#try-marks",
+        "lessons/marks-and-capitals#quote-book"
+      ],
+      "tested": [
+        "assessments/small-marks-check#check-speech",
+        "assessments/small-marks-check#check-quote"
+      ],
       "missing": ""
     },
     {
       "framework": "ccss-ela",
       "code": "L.5.2.d",
       "coverage": "full",
-      "taught": ["lessons/marks-and-capitals#titles"],
-      "practiced": ["lessons/spell-and-repair#recall-title", "lessons/marks-and-capitals#title-poem"],
+      "taught": [
+        "lessons/marks-and-capitals#titles"
+      ],
+      "practiced": [
+        "lessons/spell-and-repair#recall-title",
+        "lessons/marks-and-capitals#title-poem"
+      ],
       "tested": [
         "assessments/small-marks-check#check-title",
         "assessments/small-marks-check#check-short-title"
@@ -1509,9 +1667,15 @@
       "framework": "ccss-ela",
       "code": "L.3.2.g",
       "coverage": "full",
-      "taught": ["lessons/spell-and-repair#look-up"],
-      "practiced": ["lessons/spell-and-repair#look-up-rong"],
-      "tested": ["assessments/small-marks-check#check-dictionary"],
+      "taught": [
+        "lessons/spell-and-repair#look-up"
+      ],
+      "practiced": [
+        "lessons/spell-and-repair#look-up-rong"
+      ],
+      "tested": [
+        "assessments/small-marks-check#check-dictionary"
+      ],
       "missing": ""
     },
     {
@@ -1585,16 +1749,26 @@
       "framework": "ccss-ela",
       "code": "L.4.1.g",
       "coverage": "full",
-      "taught": ["lessons/spell-and-repair#sound"],
-      "practiced": ["lessons/spell-and-repair#try-repair"],
-      "tested": ["assessments/small-marks-check#check-its", "assessments/small-marks-check#check-two-too"],
+      "taught": [
+        "lessons/spell-and-repair#sound"
+      ],
+      "practiced": [
+        "lessons/spell-and-repair#try-repair"
+      ],
+      "tested": [
+        "assessments/small-marks-check#check-its",
+        "assessments/small-marks-check#check-two-too"
+      ],
       "missing": "Small gap: everybody practices there, their and they’re. The items on to, too and two, and on its, are extra or have no feedback, although the test asks for both."
     },
     {
       "framework": "ccss-ela",
       "code": "W.5.5",
       "coverage": "full",
-      "taught": ["lessons/spell-and-repair#repair", "lessons/change-a-mind#plan"],
+      "taught": [
+        "lessons/spell-and-repair#repair",
+        "lessons/change-a-mind#plan"
+      ],
       "practiced": [
         "lessons/spell-and-repair#mend-kite",
         "lessons/spell-and-repair#new-way-story",
@@ -1616,7 +1790,11 @@
       "framework": "ccss-ela",
       "code": "W.6.8",
       "coverage": "part",
-      "where": ["lessons/take-notes#who", "lessons/take-notes#own-words", "lessons/take-notes#list"],
+      "where": [
+        "lessons/take-notes#who",
+        "lessons/take-notes#own-words",
+        "lessons/take-notes#list"
+      ],
       "note": "Who wrote a source, own words and a list of sources. Judging whether a source can be trusted is not practiced."
     },
     {
@@ -1879,42 +2057,56 @@
     {
       "state": "tx",
       "name": "STAAR Reading Language Arts grade 3, spring 2026, answer explanations",
-      "grades": [3],
+      "grades": [
+        3
+      ],
       "url": "https://tea.texas.gov/data-reports/staar/released-test-questions/2026-staar-3-rla-rationales.pdf",
       "note": "Commas, fragments, verb forms and spelling in short drafts, with written answers."
     },
     {
       "state": "tx",
       "name": "STAAR Reading Language Arts grade 4, spring 2026, answer explanations",
-      "grades": [4],
+      "grades": [
+        4
+      ],
       "url": "https://tea.texas.gov/data-reports/staar/released-test-questions/2026-staar-4-rla-rationales.pdf",
       "note": "Capitals, verb forms and joined sentences in drafts, with written answers. The blueprint gives writing about half of the points."
     },
     {
       "state": "tx",
       "name": "STAAR Reading Language Arts grade 5, spring 2026, answer explanations",
-      "grades": [5],
+      "grades": [
+        5
+      ],
       "url": "https://tea.texas.gov/data-reports/staar/released-test-questions/2026-staar-5-rla-rationales.pdf",
       "note": "Links between ideas, joined sentences and a comma after an opening part. One long written answer."
     },
     {
       "state": "ma",
       "name": "MCAS English Language Arts grade 4, spring 2026, released items",
-      "grades": [4],
+      "grades": [
+        4
+      ],
       "url": "https://www.doe.mass.edu/mcas/2026/release/g4-ela.pdf",
       "note": "Purpose of marks and parts of speech in a passage, and an essay that explains an idea from it."
     },
     {
       "state": "ma",
       "name": "MCAS English Language Arts grade 5, spring 2026, released items",
-      "grades": [5],
+      "grades": [
+        5
+      ],
       "url": "https://www.doe.mass.edu/mcas/2026/release/g5-ela.pdf",
       "note": "Purpose of marks, and essays from one or two passages."
     },
     {
       "state": "la",
       "name": "LEAP English Language Arts, assessment guide for grades 3 to 8, July 2026",
-      "grades": [3, 4, 5],
+      "grades": [
+        3,
+        4,
+        5
+      ],
       "url": "https://doe.louisiana.gov/docs/default-source/assessment-guidance/leap-2025-assessment-guide-for-grades-3-8-english-language-arts.pdf?sfvrsn=21bc6418_7",
       "note": "Each test has one long writing task from texts, and passage sets with two-part questions, several right answers and drag items. The sample items are pictures, so only the design was compared."
     }
@@ -1930,8 +2122,8 @@
     {
       "role": "subject",
       "place": "assessments/small-marks-check#check-spell-patterns",
-      "what": "A learner who goes back to a word that was right already loses the point of the last word, although every word is right at the end.",
-      "evidence": "Played in code: hopping, tries, again and taught, each with a look, earn four of four. Then “hoping” as a second thought and “hopping” again: three of four, and “taught” is the one that is gone. Spelling “hopping” right once more does the same. In check-spell-long and check-set-owner it costs one of two. The page says that work can be corrected, and nothing tells of the loss. It needs a second look at a finished word, so it is rarer than the old fault. The cause is in src/env/procedure/task.ts: a look that fits no open step takes away the last step for this press.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: hopping, tries, again and taught, each with a look, earn every step. Then a wrong or half-built “hopping” with a look, and “hopping” right again with a look: three of four, and “taught” is gone. “tries” and “again” do the same. check-spell-long and check-set-owner do the same and leave one of two. The wrong try is put right, yet an answer that was never touched pays for it. The same wrong try before the last answer costs nothing. The page shows no change and says “You can correct what you did until you go on.” Building the last answer again brings the point back, but nothing tells the learner to, and the review then treats the right last answer as a mistake. It is rare. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
@@ -1979,22 +2171,22 @@
     {
       "role": "teacher",
       "place": "assessments/small-marks-check#check-spell-patterns",
-      "what": "A learner who builds an early answer again, although it was right, and looks at it loses the point for the last word.",
-      "evidence": "Played: all four words right, each with a look, then “hopping”, “tries” or “again” built once more and looked at. Only three of four count: “taught” is lost. Clearing the press and then looking at it does the same. The page says that work can be corrected until one goes on, and nothing tells the learner of the loss. It is rare, because nobody is asked for it, and correcting a wrong answer last costs nothing. The cause is the app (src/env/procedure/task.ts): once every step is right, another look that does not fit the last step undoes that step.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: hopping, tries, again and taught, each with a look, earn every step. Then a wrong or half-built “hopping” with a look, and “hopping” right again with a look: three of four, and “taught” is gone. “tries” and “again” do the same. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     },
     {
       "role": "teacher",
       "place": "assessments/small-marks-check#check-spell-long",
-      "what": "A learner who builds an early answer again, although it was right, and looks at it loses the point for the last word.",
-      "evidence": "Played: “neighbor”, “necessary”, then “neighbor” again, each with a look. Only “neighbor” counts, so half of the task is lost. The page says that work can be corrected until one goes on, and nothing tells the learner of the loss. It is rare, because nobody is asked for it, and correcting a wrong answer last costs nothing. The cause is the app (src/env/procedure/task.ts): once every step is right, another look that does not fit the last step undoes that step.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: neighbor and necessary, each with a look, earn every step. Then a wrong or half-built “neighbor” with a look, and “neighbor” right again with a look: one of two, and “necessary” is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "fix first"
     },
     {
       "role": "teacher",
       "place": "assessments/small-marks-check#check-set-owner",
-      "what": "A learner who builds an early answer again, although it was right, and looks at it loses the point for the second sign.",
-      "evidence": "Played: both signs right, then the sign for the boys built once more and looked at. Only that one counts. Clearing the press and then looking at it does the same. The page says that work can be corrected until one goes on, and nothing tells the learner of the loss. It is rare, because nobody is asked for it, and correcting a wrong answer last costs nothing. The cause is the app (src/env/procedure/task.ts): once every step is right, another look that does not fit the last step undoes that step.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: both signs, each with a look, earn every step. Then a wrong or half-built sign for the boys with a look, and sign for the boys right again with a look: one of two, and the sign for the women is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "fix first"
     },
     {
@@ -2014,20 +2206,26 @@
     {
       "role": "tests",
       "place": "assessments/small-marks-check#check-spell-patterns",
-      "what": "A learner who has every word right, and then builds an earlier one again to check it, loses the last word. The tasks check-set-owner and check-spell-long do the same.",
-      "evidence": "Played in code with TaskSession: all four words right, each with its look. Then “hopping” or “again” is built once more, right, and looked at: 3 of 4, because “taught” is taken away. In check-set-owner and check-spell-long it leaves 1 of 2. A look at the cleared press at the end costs the same. Building the last word again brings the point back, but nothing says so, and the page says “You can correct what you did until you go on.” The old cause (until and stays) is gone. This one is in src/env/procedure/task.ts: when no step is open, a look that does not fit the last step of the press deletes that step.",
+      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
+      "evidence": "Played in the new app: hopping, tries, again and taught, each with a look, earn every step. Then a wrong or half-built “hopping” with a look, and “hopping” right again with a look: three of four, and “taught” is gone. “tries” and “again” do the same. check-spell-long and check-set-owner do the same and leave one of two. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
       "serious": "stops release"
     }
   ],
   "disagreements": [
     {
       "about": "labs/a-report-about-hail#lay-report, second evaluation of the rebuilt labs: how serious are two missing commas in the printed report?",
-      "views": ["subject: they have to be fixed first", "teacher: did not find them"],
+      "views": [
+        "subject: they have to be fixed first",
+        "teacher: did not find them"
+      ],
       "ended": "The teacher looked again and agreed: fix first. T4 stays 2, because the learner is not refused."
     },
     {
       "about": "lessons/from-start-to-end#try-events, evaluation after PR 1723 and PR 1730: are there two right orders?",
-      "views": ["subject: yes, stops release", "teacher: not noticed at first"],
+      "views": [
+        "subject: yes, stops release",
+        "teacher: not noticed at first"
+      ],
       "ended": "The teacher read it again and agreed: Sam can run to the store before the guests come. T3 went from 3 to 2."
     },
     {
@@ -2049,5 +2247,7 @@
       "ended": "The stricter level stands: stops release. The cause is in the app (src/env/procedure/task.ts), and the Environments team has it."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541"]
+  "issues": [
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541"
+  ]
 }
