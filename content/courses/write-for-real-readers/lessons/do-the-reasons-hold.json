@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "do-the-reasons-hold",
+  "title": "Do the reasons hold?",
+  "summary": "Write about a text that wants something from you.",
+  "skills": ["ela.writing.prove-it-from-a-text"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-because",
+        "type": "choice",
+        "skills": ["ela.writing.prove-it-from-a-text"],
+        "prompt": "Point, proof, and what comes **last**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the title of the story",
+            "feedback": "This stands at the top."
+          },
+          {
+            "id": "b",
+            "text": "a new point about someone else",
+            "feedback": "Finish the first one before you begin a new one."
+          },
+          {
+            "id": "c",
+            "text": "how the proof shows the point"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of Juno’s socks.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The last part ties the proof to the point.",
+        "difficulty": -1.0
+      }
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "title": "What the captain wants",
+      "body": "**Two days for the boat,** by Captain Reyes. The library boat should come to Pine Island twice a week. On most Fridays, 30 people wait in line. The boat can stay for only two hours. Last week, 12 people went home without a book. And our boat is the prettiest one in the bay."
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Is she right?",
+      "body": "“She is right,” says Ben. “I love the boat.” “That is no reason,” says Kofi. “Does **her text** show that she is right?”"
+    },
+    {
+      "id": "check-it",
+      "type": "text",
+      "title": "Look at each reason",
+      "body": "When a writer wants something from you, ask three things:\n\n1. What is the **point**?\n\n2. Which **reasons** and facts back it up?\n\n3. Does each reason really belong to the point? Some sentences only sound good.\n\nThen write what you think of the **text**, with proof from it.",
+      "sources": ["ccss-w4"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Does “12 people went home without a book” back up the captain’s point?",
+      "work": [
+        "Her point: The boat should come twice a week.",
+        "What does the fact show? One visit is not enough for all.",
+        "So it belongs to the point."
+      ],
+      "answer": "“The fact that 12 people got no book backs up her point. It shows that one day is too short for all.”"
+    },
+    {
+      "id": "try-weak",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "weak-reason",
+        "type": "choice",
+        "skills": ["ela.writing.prove-it-from-a-text"],
+        "prompt": "Which sentence of the captain does **not** back up her point?",
+        "options": [
+          {
+            "id": "a",
+            "text": "On most Fridays, 30 people wait in line.",
+            "feedback": "It shows that many people want books. Does this belong to the point?"
+          },
+          {
+            "id": "b",
+            "text": "And our boat is the prettiest one in the bay."
+          },
+          {
+            "id": "c",
+            "text": "The boat can stay for only two hours.",
+            "feedback": "It shows why there is not enough time."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Ask of each one: So what?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A pretty boat does not need to come twice. It sounds nice, but it is no reason.",
+        "difficulty": -0.7
+      },
+      "others": [
+        {
+          "id": "find-point",
+          "type": "choice",
+          "skills": ["ela.writing.prove-it-from-a-text"],
+          "prompt": "What does the captain want?",
+          "options": [
+            {
+              "id": "a",
+              "text": "People should stand in a better line.",
+              "feedback": "She tells about the line. But what does she ask for?"
+            },
+            {
+              "id": "b",
+              "text": "The boat should come twice a week."
+            },
+            {
+              "id": "c",
+              "text": "The boat should be painted.",
+              "feedback": "She says that it is pretty already."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look for the word “should.”",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It stands right at the start, with the word *should*.",
+          "difficulty": -1.3
+        },
+        {
+          "id": "more-proof",
+          "type": "choice",
+          "skills": ["ela.writing.prove-it-from-a-text"],
+          "prompt": "Which new fact would make her text **stronger**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The boat is 20 years old.",
+              "feedback": "Does its age show that one day is not enough?"
+            },
+            {
+              "id": "b",
+              "text": "Captain Reyes likes Pine Island.",
+              "feedback": "This is about her, not about the need."
+            },
+            {
+              "id": "c",
+              "text": "In all of June, 50 people went home without a book."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one shows that one day is not enough?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It shows that the problem was not only there last week.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "try-write",
+      "type": "check",
+      "title": "Write about it",
+      "item": {
+        "id": "write-on-text",
+        "type": "choice",
+        "skills": ["ela.writing.prove-it-from-a-text"],
+        "prompt": "Which sentences on the captain’s text are best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Her numbers show that many people get no book. But the last sentence is no reason."
+          },
+          {
+            "id": "b",
+            "text": "The captain is right, because I love books and I love her boat.",
+            "feedback": "This is about you. What does the text show?"
+          },
+          {
+            "id": "c",
+            "text": "Her text has six sentences, and they are not very long.",
+            "feedback": "This is true. But does it say if the reasons hold?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one speaks about her reasons?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They say what holds and what does not. And each part can be found in the text.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Can you think that a text is right, and still say that one of its reasons is weak?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Yes. The point and the reasons are two things.",
+        "If you take away the weak reason, the strong ones still stand."
+      ],
+      "answer": "Yes. “The boat should come twice a week” can be right, even if “it is pretty” is no reason."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next comes a test on readers and on proof. All the texts in it are new."
+    }
+  ]
+}
