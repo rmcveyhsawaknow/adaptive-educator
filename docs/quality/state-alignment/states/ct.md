@@ -6,12 +6,12 @@ Department of education: [Connecticut State Department of Education](https://por
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 216 published courses. "With all courses" counts the 224 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 59 + 9 of 77, and 9 with a helper     | 59 + 9 of 77, and 9 with a helper     |
-| Math             | 3-5                | 98 + 5 of 114                         | 98 + 5 of 114                         |
+| Math             | 3-5                | 113 + 1 of 114                        | 113 + 1 of 114                        |
 | Math             | 6-8                | 125 + 1 of 126                        | 125 + 1 of 126                        |
 | Math             | 9-12               | 153 + 10 of 192, and 3 with a helper  | 153 + 10 of 192, and 3 with a helper  |
 | Math             | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
@@ -32,7 +32,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 3-5                | 9 + 12 of 21                          | 11 + 10 of 21                         |
 | Computing        | 6-8                | 10 + 9 of 23                          | 13 + 10 of 23                         |
 | Computing        | 9-12               | 6 + 18 of 30                          | 6 + 18 of 30                          |
-| Personal finance | 9-12               | 1 + 26 of 34                          | 1 + 26 of 34                          |
+| Personal finance | 9-12               | 1 + 27 of 34                          | 1 + 27 of 34                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 4 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
 

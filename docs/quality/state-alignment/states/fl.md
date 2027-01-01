@@ -6,12 +6,12 @@ Department of education: [Florida Department of Education](https://www.fldoe.org
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 216 published courses. "With all courses" counts the 224 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2                | 32 + 35 of 75, and 6 with a helper   | 32 + 35 of 75, and 6 with a helper   |
-| Math           | 3-5                | 47 + 53 of 109                       | 47 + 53 of 109                       |
+| Math           | 3-5                | 57 + 48 of 109                       | 57 + 48 of 109                       |
 | Math           | 6-8                | 83 + 25 of 114                       | 83 + 25 of 114                       |
 | Math           | 9-12               | 104 + 93 of 337, and 4 with a helper | 104 + 93 of 337, and 4 with a helper |
 | English        | K-2                | 12 + 17 of 79, and 19 with a helper  | 12 + 17 of 79, and 19 with a helper  |

@@ -6,12 +6,12 @@ Department of education: [Kansas State Department of Education](https://www.ksde
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 216 published courses. "With all courses" counts the 224 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 61 + 13 of 84, and 10 with a helper   | 61 + 13 of 84, and 10 with a helper   |
-| Math             | 3-5                | 93 + 5 of 109                         | 93 + 5 of 109                         |
+| Math             | 3-5                | 108 + 1 of 109                        | 108 + 1 of 109                        |
 | Math             | 6-8                | 116 + 13 of 133                       | 116 + 13 of 133                       |
 | Math             | 9-12               | 146 + 25 of 201, and 3 with a helper  | 146 + 25 of 201, and 3 with a helper  |
 | English          | K-2                | 117 + 16 of 293, and 39 with a helper | 117 + 16 of 293, and 39 with a helper |
@@ -30,7 +30,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 3-5                | 12 + 48 of 75                         | 23 + 42 of 75, and 3 with a helper    |
 | Computing        | 9-12               | 9 + 43 of 76                          | 9 + 43 of 76                          |
 | Personal finance | 9-12               | 51 + 17 of 68                         | 51 + 17 of 68                         |
-| Personal finance | More than one band | 1 + 46 of 67                          | 1 + 46 of 67                          |
+| Personal finance | More than one band | 43 + 23 of 67, and 1 with a helper    | 43 + 23 of 67, and 1 with a helper    |
 
 Not compared: Arts and Career and technical education. The reviewers compared 8 of our courses with tests or program standards of Kansas. What they found stands in the result of each course.
 

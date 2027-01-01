@@ -6,12 +6,12 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 216 published courses. "With all courses" counts the 224 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2                | 66 + 13 of 90, and 8 with a helper   | 66 + 13 of 90, and 8 with a helper   |
-| Math           | 3-5                | 105 + 11 of 128, and 1 with a helper | 105 + 11 of 128, and 1 with a helper |
+| Math           | 3-5                | 122 + 5 of 128, and 1 with a helper  | 122 + 5 of 128, and 1 with a helper  |
 | Math           | 6-8                | 121 + 5 of 127                       | 121 + 5 of 127                       |
 | Math           | 9-12               | 143 + 41 of 211                      | 143 + 41 of 211                      |
 | English        | K-2                | 54 + 21 of 156, and 29 with a helper | 54 + 21 of 156, and 29 with a helper |

@@ -6,12 +6,12 @@ Department of education: [Office of the State Superintendent of Education](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 216 published courses. "With all courses" counts the 224 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 59 + 12 of 101, and 9 with a helper   | 59 + 12 of 101, and 9 with a helper   |
-| Math             | 3-5                | 104 + 8 of 138                        | 104 + 8 of 138                        |
+| Math             | 3-5                | 119 + 4 of 138                        | 119 + 4 of 138                        |
 | Math             | 6-8                | 125 + 1 of 150                        | 125 + 1 of 150                        |
 | Math             | 9-12               | 153 + 10 of 200, and 3 with a helper  | 153 + 10 of 200, and 3 with a helper  |
 | English          | K-2                | 100 + 4 of 224, and 38 with a helper  | 100 + 4 of 224, and 38 with a helper  |
@@ -27,7 +27,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 3-5                | 4 + 56 of 151                         | 4 + 56 of 151                         |
 | Social studies   | 6-8                | 9 + 78 of 215                         | 9 + 78 of 215                         |
 | Social studies   | 9-12               | 1 + 76 of 338                         | 1 + 76 of 338                         |
-| Personal finance | 9-12               | 16 + 35 of 57                         | 16 + 35 of 57                         |
+| Personal finance | 9-12               | 17 + 35 of 57                         | 17 + 35 of 57                         |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 19 of our courses with tests or program standards of District of Columbia. What they found stands in the result of each course.
 

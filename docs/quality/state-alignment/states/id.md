@@ -6,12 +6,12 @@ Department of education: [Idaho Department of Education](https://www.sde.idaho.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 216 published courses. "With all courses" counts the 224 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2                | 63 + 14 of 112, and 14 with a helper | 63 + 14 of 112, and 14 with a helper |
-| Math           | 3-5                | 130 + 19 of 175                      | 130 + 19 of 175                      |
+| Math           | 3-5                | 150 + 10 of 175                      | 150 + 10 of 175                      |
 | Math           | 6-8                | 125 + 4 of 153                       | 125 + 4 of 153                       |
 | Math           | 9-12               | 162 + 13 of 214, and 3 with a helper | 162 + 13 of 214, and 3 with a helper |
 | English        | K-2                | 78 + 28 of 198, and 25 with a helper | 78 + 28 of 198, and 25 with a helper |

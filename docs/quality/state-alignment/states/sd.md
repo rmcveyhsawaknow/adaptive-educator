@@ -6,12 +6,12 @@ Department of education: [South Dakota Department of Education](https://doe.sd.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 216 published courses. "With all courses" counts the 224 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                 | With all courses                      |
 | ---------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2    | 70 + 13 of 92, and 9 with a helper    | 70 + 13 of 92, and 9 with a helper    |
-| Math             | 3-5    | 115 + 6 of 132                        | 115 + 6 of 132                        |
+| Math             | 3-5    | 130 + 2 of 132                        | 130 + 2 of 132                        |
 | Math             | 6-8    | 128 + 1 of 129                        | 128 + 1 of 129                        |
 | Math             | 9-12   | 161 + 29 of 227, and 3 with a helper  | 161 + 29 of 227, and 3 with a helper  |
 | English          | K-2    | 91 + 38 of 305, and 62 with a helper  | 91 + 38 of 305, and 62 with a helper  |
@@ -29,7 +29,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | K-2    | 1 + 6 of 11                           | 5 + 5 of 11, and 1 with a helper      |
 | Computing        | 3-5    | 6 + 13 of 19                          | 7 + 12 of 19                          |
 | Computing        | 6-8    | 10 + 9 of 23                          | 13 + 10 of 23                         |
-| Personal finance | 9-12   | 2 + 3 of 11                           | 2 + 3 of 11                           |
+| Personal finance | 9-12   | 3 + 2 of 11                           | 3 + 2 of 11                           |
 
 Not compared: Arts and Career and technical education. No course was compared with a test of South Dakota itself.
 

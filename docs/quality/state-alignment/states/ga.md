@@ -6,12 +6,12 @@ Department of education: [Georgia Department of Education](https://gadoe.org/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 216 published courses. "With all courses" counts the 224 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
 | Math           | K-2    | 40 + 30 of 114, and 9 with a helper    | 40 + 30 of 114, and 9 with a helper    |
-| Math           | 3-5    | 71 + 38 of 135                         | 71 + 38 of 135                         |
+| Math           | 3-5    | 82 + 33 of 135                         | 82 + 33 of 135                         |
 | Math           | 6-8    | 118 + 17 of 164                        | 118 + 17 of 164                        |
 | Math           | 9-12   | 166 + 147 of 954, and 1 with a helper  | 166 + 147 of 954, and 1 with a helper  |
 | English        | K-2    | 78 + 140 of 584, and 41 with a helper  | 78 + 140 of 584, and 41 with a helper  |

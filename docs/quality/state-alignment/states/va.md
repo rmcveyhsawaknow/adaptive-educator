@@ -6,13 +6,13 @@ Department of education: [Virginia Department of Education](https://www.doe.virg
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 216 published courses. "With all courses" counts the 224 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 44 + 110 of 211, and 6 with a helper  | 44 + 110 of 211, and 6 with a helper  |
-| Math           | 3-5    | 86 + 157 of 310                       | 86 + 157 of 310                       |
-| Math           | 6-8    | 123 + 103 of 265                      | 123 + 103 of 265                      |
+| Math           | K-2    | 47 + 112 of 211, and 6 with a helper  | 47 + 112 of 211, and 6 with a helper  |
+| Math           | 3-5    | 103 + 140 of 310, and 5 with a helper | 103 + 140 of 310, and 5 with a helper |
+| Math           | 6-8    | 124 + 103 of 265                      | 124 + 103 of 265                      |
 | Math           | 9-12   | 185 + 271 of 868                      | 185 + 271 of 868                      |
 | English        | K-2    | 69 + 52 of 234, and 31 with a helper  | 69 + 52 of 234, and 31 with a helper  |
 | English        | 3-5    | 62 + 102 of 257, and 50 with a helper | 62 + 102 of 257, and 50 with a helper |
