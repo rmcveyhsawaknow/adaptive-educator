@@ -1,0 +1,512 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "whole-language-check",
+  "minutes": 18,
+  "title": "All of it at once",
+  "summary": "Fifteen questions on new lines. In each one, sentences, verbs, marks, spelling or style can be the trouble.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "sentences",
+      "title": "Sentences",
+      "domains": ["ela.language.build-sentences"],
+      "floor": 0.25
+    },
+    {
+      "id": "place",
+      "title": "Place and trim",
+      "domains": ["ela.language.place-and-trim"],
+      "floor": 0.25
+    },
+    {
+      "id": "verbs",
+      "title": "Verbs",
+      "domains": ["ela.language.verbs-at-work"],
+      "floor": 0.25
+    },
+    {
+      "id": "marks",
+      "title": "Marks and capitals",
+      "domains": ["ela.language.marks-that-matter"],
+      "floor": 0.25
+    },
+    {
+      "id": "voice",
+      "title": "Voice and spelling",
+      "domains": ["ela.language.one-voice"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "w-whole",
+      "type": "choice",
+      "skills": ["ela.language.build-sentences"],
+      "prompt": "Which one is a **whole** sentence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because the bridge was closed until the end of May.",
+          "feedback": "What happened because of it?"
+        },
+        {
+          "id": "b",
+          "text": "The bridge was closed until the end of May."
+        },
+        {
+          "id": "c",
+          "text": "The bridge, which was closed until the end of May.",
+          "feedback": "What did the bridge do?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one can stand alone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has someone or something, a verb, and nothing is left open.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "w-join",
+      "type": "choice",
+      "skills": ["ela.language.build-sentences"],
+      "prompt": "Join them best: “The museum was nearly empty. We had time for each picture.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "The museum was nearly empty, so we had time for each picture."
+        },
+        {
+          "id": "b",
+          "text": "The museum was nearly empty, but we had time for each picture.",
+          "feedback": "Is the second part a surprise?"
+        },
+        {
+          "id": "c",
+          "text": "The museum was nearly empty, or we had time for each picture.",
+          "feedback": "Are these two choices?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How do the two hang together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The empty museum is the reason. *So* shows it.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "w-beat",
+      "type": "choice",
+      "skills": ["ela.language.build-sentences"],
+      "prompt": "Five short sentences follow one another: “The dog barked. The door opened. …” When is this a **good** choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "always, since short sentences are easier",
+          "feedback": "Would you like to read ten pages like this?"
+        },
+        {
+          "id": "b",
+          "text": "never, since a good text mixes its sentences",
+          "feedback": "Can a writer have a reason to do it?"
+        },
+        {
+          "id": "c",
+          "text": "when everything has to feel quick and tense"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does your breath do when you read them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A writer can choose it for an effect. As a habit, it gets dull.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "w-near",
+      "type": "choice",
+      "skills": ["ela.language.place-and-trim"],
+      "prompt": "“Ben gave a sandwich to the man with cheese.” How is it clear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "With cheese, Ben gave a sandwich to the man.",
+          "feedback": "Who has the cheese now?"
+        },
+        {
+          "id": "b",
+          "text": "Ben gave the man with cheese a sandwich.",
+          "feedback": "Who has the cheese now?"
+        },
+        {
+          "id": "c",
+          "text": "Ben gave the man a cheese sandwich."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What belongs to the cheese?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The words about the sandwich have to stand next to it.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "w-trim",
+      "type": "choice",
+      "skills": ["ela.language.place-and-trim"],
+      "prompt": "Which version says the same with the **fewest** words that do no work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Due to the fact that it was raining, we stayed at home.",
+          "feedback": "Which one word can do the job of the first five?"
+        },
+        {
+          "id": "b",
+          "text": "Because it was raining, we stayed at home."
+        },
+        {
+          "id": "c",
+          "text": "Because of the rain that was falling down from above, we stayed at home.",
+          "feedback": "Where else does rain fall from?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for words that you can take out without a loss.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Because* does the work of *due to the fact that*. And rain always falls down.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "w-dangle",
+      "type": "choice",
+      "skills": ["ela.language.place-and-trim"],
+      "prompt": "“Walking to school, the sun came out.” What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It sounds as if the sun were walking to school."
+        },
+        {
+          "id": "b",
+          "text": "The comma has to go, since the line is short.",
+          "feedback": "What would be better without it?"
+        },
+        {
+          "id": "c",
+          "text": "*Came* should be *comes*.",
+          "feedback": "When did it happen?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who is walking?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sentence does not name who walks. “Walking to school, *we* saw the sun come out” puts it right.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "w-agree",
+      "type": "choice",
+      "skills": ["ela.language.verbs-at-work"],
+      "prompt": "Which verb fits? “The box with the old letters ___ in the attic.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "are",
+          "feedback": "What is in the attic: the letters, or the box?"
+        },
+        {
+          "id": "b",
+          "text": "were",
+          "feedback": "What is in the attic: the letters, or the box?"
+        },
+        {
+          "id": "c",
+          "text": "is"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Cover “with the old letters.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The *box* is in the attic. The words between do not change the verb.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "w-shift",
+      "type": "choice",
+      "skills": ["ela.language.verbs-at-work"],
+      "prompt": "Which one keeps to **one** time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "We packed the car, and then it starts to rain.",
+          "feedback": "When did they pack? When does it rain?"
+        },
+        {
+          "id": "b",
+          "text": "We packed the car, and then it started to rain."
+        },
+        {
+          "id": "c",
+          "text": "We pack the car, and then it started to rain.",
+          "feedback": "When do they pack? When did it rain?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at both verbs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both verbs tell of the past.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "w-if",
+      "type": "choice",
+      "skills": ["ela.language.verbs-at-work"],
+      "prompt": "“If I ___ the mayor, I would open the pool at night.” The speaker is not the mayor. Which verb fits a formal text?",
+      "options": [
+        {
+          "id": "a",
+          "text": "were"
+        },
+        {
+          "id": "b",
+          "text": "am",
+          "feedback": "Then it would be a real possibility."
+        },
+        {
+          "id": "c",
+          "text": "will be",
+          "feedback": "Is it about the future?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "It is only imagined.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*If I were* shows that it is not real.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "w-capitals",
+      "type": "choice",
+      "skills": ["ela.language.marks-that-matter"],
+      "prompt": "Which line has all its capitals right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the Fall, mayor Lee visits Lincoln school.",
+          "feedback": "A season, a title before a name, the name of a school: what does each need?"
+        },
+        {
+          "id": "b",
+          "text": "In the fall, Mayor Lee visits Lincoln School."
+        },
+        {
+          "id": "c",
+          "text": "In the fall, Mayor Lee visits lincoln school.",
+          "feedback": "What about the name of the school?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Check the season, the title and the name.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A season gets none. A title before a name and the name of a school do.",
+      "difficulty": 0.5,
+      "sources": ["owl-capitals"]
+    },
+    {
+      "id": "w-splice",
+      "type": "choice",
+      "skills": ["ela.language.marks-that-matter"],
+      "prompt": "Which one has the right mark between the two halves?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The store was closed, we went home.",
+          "feedback": "Can a comma alone join two whole sentences?"
+        },
+        {
+          "id": "b",
+          "text": "The store was closed we went home.",
+          "feedback": "Where does the first one end?"
+        },
+        {
+          "id": "c",
+          "text": "The store was closed; we went home."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Could each half stand alone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A semicolon can join two whole sentences that belong together. A comma alone can’t.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "w-extra",
+      "type": "choice",
+      "skills": ["ela.language.marks-that-matter"],
+      "prompt": "“My sister, who lives in Maine, is a pilot.” What do the two commas tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The words between them are extra, and she is my only sister, or you know which one I mean."
+        },
+        {
+          "id": "b",
+          "text": "I have several sisters, and only the one in Maine is a pilot, so you need these words to know which one.",
+          "feedback": "Then there would be no commas."
+        },
+        {
+          "id": "c",
+          "text": "Here the reader has to take two long breaths, since the sentence is so long and has so many words in it.",
+          "feedback": "Is the sentence long? What do the commas do to the words between them?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Take the words out. Do you still know whom I mean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two commas mark an extra. Without them, the words would pick one sister out of several.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "w-standard",
+      "type": "choice",
+      "skills": ["ela.language.one-voice"],
+      "prompt": "Which sentence is in **standard English** all the way through?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Him and Rosa has never seen no snow.”",
+          "feedback": "Cover one half, and count the nos."
+        },
+        {
+          "id": "b",
+          "text": "“He and Rosa have never seen snow.”"
+        },
+        {
+          "id": "c",
+          "text": "“He and Rosa ain’t never seen snow.”",
+          "feedback": "Would this stand in a newspaper report?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Use three tools: cover one half, swap for *they*, count the nos.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*He and Rosa* are *they*, so it is *have*. And *never* is the only *no* word.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "w-why",
+      "type": "choice",
+      "skills": ["ela.language.one-voice"],
+      "prompt": "Mia’s uncle says: “We was born here.” In his thank-you speech, he wants to use standard English. What is the best way to help him?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell him that his way of speaking is wrong and that he should give it up for good.",
+          "feedback": "Every way of speaking has rules. What does he want help with?"
+        },
+        {
+          "id": "b",
+          "text": "Tell him to say nothing at all, and let someone else give the speech.",
+          "feedback": "Does he want to speak?"
+        },
+        {
+          "id": "c",
+          "text": "Look for each “we was” in the speech together with him, and change it to “we were.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does he want, and how do you find the spot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "His way is fine. For the speech he chooses another one. To him, “we was” sounds right, so it helps to look for the words themselves.",
+      "difficulty": 0.5,
+      "sources": ["lsa-varieties"]
+    },
+    {
+      "id": "w-spell",
+      "type": "choice",
+      "skills": ["ela.language.one-voice"],
+      "prompt": "How many words are spelled wrong? “Their are to many people hear.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "one",
+          "feedback": "Say what each word means: *their, to, hear*."
+        },
+        {
+          "id": "b",
+          "text": "three"
+        },
+        {
+          "id": "c",
+          "text": "none, since a spelling checker finds nothing",
+          "feedback": "Does a checker know what you mean?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at each word that sounds like another one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It should be: “There are too many people here.”",
+      "difficulty": 1.4
+    }
+  ]
+}

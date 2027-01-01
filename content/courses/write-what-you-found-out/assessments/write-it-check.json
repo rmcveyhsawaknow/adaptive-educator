@@ -2,8 +2,8 @@
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "write-it-check",
   "title": "Write it: test",
-  "summary": "Sixteen questions on arguments, on explanations, and on writing about texts. Each example is new.",
-  "minutes": 24,
+  "summary": "Eighteen questions on arguments, on explanations, and on writing about texts. Each example is new.",
+  "minutes": 26,
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -283,6 +283,37 @@
       "difficulty": 0.9
     },
     {
+      "id": "t-groups",
+      "type": "match",
+      "skills": ["ela.writing.explain-in-a-subject"],
+      "prompt": "You explain the life of a lighthouse keeper. Under which **heading** does each fact belong? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "He lit the lamp at sunset and cleaned the glass at dawn.",
+          "right": "The work of a day"
+        },
+        {
+          "id": "p2",
+          "left": "In 1910, a motor took over the turning of the lamp.",
+          "right": "What changed"
+        },
+        {
+          "id": "p3",
+          "left": "The family lived in four rooms at the foot of the tower.",
+          "right": "The home"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is each fact about: what he did, how he lived, or what became different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Facts on the same thing go into one group, and the heading says what the group is about.",
+      "difficulty": 0.95
+    },
+    {
       "id": "t-help",
       "type": "match",
       "skills": ["ela.writing.explain-in-a-subject"],
@@ -376,6 +407,37 @@
       "difficulty": 1.1
     },
     {
+      "id": "t-explain-end",
+      "type": "choice",
+      "skills": ["ela.writing.explain-in-a-subject"],
+      "prompt": "Your page explains how a seed becomes a tree: it takes in water, sends down a root, and then grows toward the light. Which **ending** fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“By the way, some people are allergic to trees.”",
+          "feedback": "Is that a new fact, or an end?"
+        },
+        {
+          "id": "b",
+          "text": "“So each large tree began with water, a root and a way to the light.”"
+        },
+        {
+          "id": "c",
+          "text": "“This is why you should all give some money for our new school garden.”",
+          "feedback": "Did the page explain, or did it want to convince?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "It should close the circle, and bring nothing new.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It sums up the three steps in one sentence and leads back to the topic.",
+      "difficulty": 1.0
+    },
+    {
       "id": "t-objective",
       "type": "choice",
       "skills": ["ela.writing.explain-in-a-subject"],
@@ -414,7 +476,7 @@
       "options": [
         {
           "id": "a",
-          "text": "“Grandpa said that he was not tired. Then he sat down”",
+          "text": "“Grandpa said that he was not tired.”",
           "feedback": "That is what he says. What shows that it is not true?"
         },
         {

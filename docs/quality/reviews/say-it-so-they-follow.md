@@ -1,7 +1,7 @@
 # Review of Say it so they follow
 
 - Verdict: passed
-- Fingerprint: 32dbd943a42ec4ea
+- Fingerprint: 2f2857b5a798cc5e
 - Reviewed: 2027-01-01
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -34,6 +34,9 @@ The smaller points are in the [comment](https://github.com/rmcveyhsawaknow/adapt
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No helper has tried the two last lessons with a child yet.
-- Can wait: the lesson "Hold a real discussion" says 15 minutes, and its task for a helper takes 20 more.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2027-01-01, [#1791](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1791), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. New questions in five lessons and in the three tests, stricter lists for the helper, and a true time for the two lessons with a helper. Every change was read, and each reply was checked against its wrong answer. The changed lessons and tests were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide.

@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-second-scene-and-poem",
+  "title": "A second scene, a second poem",
+  "summary": "You read a comic scene with a serious end, and a poem in the voice of a seed.",
+  "skills": [
+    "ela.literature.characters-and-events",
+    "ela.literature.words-and-tone",
+    "ela.literature.infer-and-cite",
+    "ela.literature.theme-development"
+  ],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-directions",
+        "type": "choice",
+        "skills": ["ela.literature.characters-and-events"],
+        "prompt": "What do **stage directions** give you that the spoken lines do not?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a list of all the actors and how old they are",
+            "feedback": "Does that change within a scene?"
+          },
+          {
+            "id": "b",
+            "text": "what the people do, and how they say something"
+          },
+          {
+            "id": "c",
+            "text": "what the audience thinks of each of the people",
+            "feedback": "Who writes the directions?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of Isolde, who takes up the pen and puts it down again.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In a play, a gesture can say what nobody says aloud.",
+        "difficulty": 0.6
+      }
+    },
+    {
+      "id": "scene",
+      "type": "text",
+      "title": "The Village versus the Wind",
+      "body": "*(A village court. The JUDGE sits high up. A CLERK writes. MARA, a baker, stands beside an empty chair. The scene was written for this course.)*\n\n**JUDGE.** If I understand your complaint correctly, madam, you accuse the wind.\n\n**MARA.** I do, Your Honor. It has been in possession of my roof since Tuesday.\n\n**CLERK** *(writing).* And the accused declines to appear.\n\n**MARA.** It appeared on Tuesday.\n\n**JUDGE.** The court, unfortunately, cannot sentence what it cannot seat. Is there nobody else who might be held responsible? The carpenter, for instance, who examined the building in the spring?\n\n**MARA** *(after a moment).* The carpenter informed me that the beams were rotten.\n\n**JUDGE.** And what did you reply?\n\n**MARA** *(looking at the empty chair).* That the weather had always been kind to us.\n\n*(Silence. The CLERK stops writing.)*\n\n**JUDGE** *(more gently).* Shall the clerk put that down?\n\n**MARA** *(sitting down, slowly, in the empty chair).* He had better. How does one spell “kind”?"
+    },
+    {
+      "id": "try-chair",
+      "type": "check",
+      "title": "The empty chair",
+      "item": {
+        "id": "chair-sits",
+        "type": "choice",
+        "skills": ["ela.literature.characters-and-events"],
+        "prompt": "For whom was the empty chair meant, and what does it mean that Mara sits down in it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It was meant for the accused, and now she takes the blame on herself."
+          },
+          {
+            "id": "b",
+            "text": "It was meant for the carpenter, and she wants to show that he is late again.",
+            "feedback": "Whom does she accuse at the start?"
+          },
+          {
+            "id": "c",
+            "text": "It was meant for guests, and she is tired from standing for so long.",
+            "feedback": "What has she just admitted?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "“The accused declines to appear.” So whose chair is empty?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She came to accuse the wind. With one move, and without saying it, she says who did not listen in the spring.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "try-turn",
+      "type": "check",
+      "title": "Where the scene turns",
+      "item": {
+        "id": "clerk-stops",
+        "type": "choice",
+        "skills": ["ela.literature.characters-and-events"],
+        "prompt": "Up to one point, the scene is funny. Which stage direction marks the **turn**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "*(writing)*",
+            "feedback": "What is the mood while he writes?"
+          },
+          {
+            "id": "b",
+            "text": "*(A village court. The JUDGE sits high up.)*",
+            "feedback": "Has anything happened yet?"
+          },
+          {
+            "id": "c",
+            "text": "*(Silence. The CLERK stops writing.)*"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "When does everyone in the room understand something at the same time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Until then, the clerk writes down each joke. Now even he understands that this is no joke.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "poem",
+      "type": "text",
+      "title": "Instructions from a seed",
+      "body": "Forget the hand that let me fall.  \nI do not need it. Give me frost,  \nthe patient dark, the garden wall,  \na month in which I count as lost.\n\nYou call it nothing, what I do:  \nI break. I have no other art.  \nWhat looks like ruin, seen by you,  \nis how a green thing learns to start.\n\nSo do not dig to see me thrive.  \nAll winter, let the silence stand.  \nWhatever means to come alive  \nwill not be hurried by a hand.\n\n(This poem was written for this course.)"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“I break. I have no other **art**.” What does the word *art* do here?",
+      "work": [
+        "Swap it: “I have no other *choice*.” Then the seed would be helpless.",
+        "“I have no other *trick*.” Then it would be sly, or funny.",
+        "*Art* is something that one can do well, and is proud of."
+      ],
+      "answer": "The seed speaks with pride. Breaking is no accident. It is the one thing that it has mastered."
+    },
+    {
+      "id": "try-patient",
+      "type": "check",
+      "title": "A patient dark",
+      "item": {
+        "id": "seed-patient",
+        "type": "choice",
+        "skills": ["ela.literature.words-and-tone"],
+        "prompt": "The seed asks for “the **patient** dark.” How would the tone change with “the **gloomy** dark”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The dark would be longer, since gloomy nights take more time.",
+            "feedback": "Does *gloomy* say how long it takes?"
+          },
+          {
+            "id": "b",
+            "text": "The dark would seem sad, and no longer like a friend who waits."
+          },
+          {
+            "id": "c",
+            "text": "Nothing would change, as it is dark in both lines.",
+            "feedback": "Who can be patient: a thing, or a person?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Would you like to spend a winter with someone patient? And with someone gloomy?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*Patient* gives the dark the feelings of someone kind, who can wait. This fits a seed that wants to be there.",
+        "difficulty": 1.1
+      },
+      "others": [
+        {
+          "id": "seed-easy",
+          "type": "choice",
+          "skills": ["ela.literature.words-and-tone"],
+          "prompt": "Which word makes the winter sound most **friendly**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a *bitter* winter",
+              "feedback": "Would you like to taste it?"
+            },
+            {
+              "id": "b",
+              "text": "a *gentle* winter"
+            },
+            {
+              "id": "c",
+              "text": "a *cruel* winter",
+              "feedback": "Is someone cruel a friend?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which word would you use for a friend?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "*Gentle* is a word for someone who is careful with others.",
+          "difficulty": 0.6
+        },
+        {
+          "id": "seed-hard",
+          "type": "choice",
+          "skills": ["ela.literature.words-and-tone"],
+          "prompt": "The poem begins with “the **hand** that let me fall” and ends with “will not be hurried by a **hand**.” What does this return do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It shows that the poet could not find another word to rhyme with *stand*.",
+              "feedback": "Are there no others, such as *land* or *sand*?"
+            },
+            {
+              "id": "b",
+              "text": "It tells that the same person comes back in spring to pick the flower.",
+              "feedback": "Does a hand pick something in the last stanza?"
+            },
+            {
+              "id": "c",
+              "text": "It frames the poem: the hand may drop the seed, but it can’t make it grow."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can the hand do in the first line? What can’t it do in the last one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At both ends stands the gardener’s hand, and between them the seed’s own work. So the poem shows who does the growing.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-seed",
+      "type": "check",
+      "title": "More than a seed",
+      "item": {
+        "id": "seed-theme",
+        "type": "choice",
+        "skills": ["ela.literature.theme-development"],
+        "prompt": "What does the poem say beyond gardens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Growth can look like failure for a while, and it needs time and trust."
+          },
+          {
+            "id": "b",
+            "text": "Winter is the best season for all kinds of work in the garden.",
+            "feedback": "Does the seed speak about work that people do?"
+          },
+          {
+            "id": "c",
+            "text": "It is better to do everything alone, and never to ask anyone for help.",
+            "feedback": "Is the seed against help, or against being hurried?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "“What looks like ruin, seen by you …” Where have you seen something like this with people?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Someone who learns something new also “breaks” at first. The poem asks those who watch to be patient.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Choose a whole book that you have never read, and use the same five steps. Before that, the last test: a story, a scene and a poem that you have not seen."
+    }
+  ]
+}
