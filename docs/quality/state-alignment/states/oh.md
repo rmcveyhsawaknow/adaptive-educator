@@ -6,7 +6,7 @@ Department of education: [Ohio Department of Education and Workforce](https://ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 223 published courses. "With all courses" counts the 231 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -30,10 +30,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 3-5                | 17 + 53 of 108                        | 35 + 43 of 108                        |
 | Computing        | 6-8                | 25 + 67 of 131                        | 32 + 68 of 131                        |
 | Computing        | 9-12               | 5 + 50 of 97                          | 6 + 54 of 97                          |
-| Personal finance | K-2                | 1 + 5 of 8                            | 1 + 5 of 8                            |
-| Personal finance | 3-5                | 3 + 7 of 10                           | 3 + 7 of 10                           |
-| Personal finance | 6-8                | 5 + 18 of 23                          | 5 + 18 of 23                          |
-| Personal finance | 9-12               | 5 + 12 of 26                          | 5 + 12 of 26                          |
+| Personal finance | K-2                | 2 + 4 of 8                            | 2 + 4 of 8                            |
+| Personal finance | 3-5                | 5 + 5 of 10                           | 5 + 5 of 10                           |
+| Personal finance | 6-8                | 2 + 18 of 23                          | 2 + 18 of 23                          |
+| Personal finance | 9-12               | 0 + 13 of 26                          | 0 + 13 of 26                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 13 of our courses with tests or program standards of Ohio. What they found stands in the result of each course.
 

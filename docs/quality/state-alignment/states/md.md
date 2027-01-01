@@ -6,7 +6,7 @@ Department of education: [Maryland State Department of Education](https://msde.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 223 published courses. "With all courses" counts the 231 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                    | With all courses                         |
 | ---------------- | ------ | ---------------------------------------- | ---------------------------------------- |
@@ -30,9 +30,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 3-5    | 16 + 42 of 65                            | 19 + 40 of 65, and 4 with a helper       |
 | Computing        | 6-8    | 11 + 43 of 66                            | 18 + 46 of 66                            |
 | Computing        | 9-12   | 6 + 41 of 64                             | 6 + 41 of 64                             |
-| Personal finance | 3-5    | 3 + 10 of 14                             | 3 + 10 of 14                             |
-| Personal finance | 6-8    | 1 + 16 of 18                             | 1 + 16 of 18                             |
-| Personal finance | 9-12   | 3 + 14 of 19                             | 3 + 14 of 19                             |
+| Personal finance | 3-5    | 4 + 9 of 14                              | 4 + 9 of 14                              |
+| Personal finance | 6-8    | 4 + 12 of 18                             | 4 + 12 of 18                             |
+| Personal finance | 9-12   | 0 + 14 of 19                             | 0 + 14 of 19                             |
 
 Not compared: Arts and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of Maryland. What they found stands in the result of each course.
 

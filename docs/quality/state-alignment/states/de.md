@@ -6,7 +6,7 @@ Department of education: [Delaware Department of Education](https://education.de
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 223 published courses. "With all courses" counts the 231 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -27,10 +27,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 6-8                | 4 + 11 of 23, and 1 with a helper      | 4 + 11 of 23, and 1 with a helper      |
 | Social studies   | 9-12               | 2 + 11 of 21                           | 2 + 11 of 21                           |
 | Social studies   | More than one band | 5 + 12 of 19, and 1 with a helper      | 5 + 12 of 19, and 1 with a helper      |
-| Personal finance | 3-5                | 0 + 4 of 4                             | 0 + 4 of 4                             |
-| Personal finance | 6-8                | 3 + 1 of 4                             | 3 + 1 of 4                             |
-| Personal finance | 9-12               | 3 + 3 of 7                             | 3 + 3 of 7                             |
-| Personal finance | More than one band | 1 + 3 of 5                             | 1 + 3 of 5                             |
+| Personal finance | 3-5                | 1 + 2 of 4, and 1 with a helper        | 1 + 2 of 4, and 1 with a helper        |
+| Personal finance | 6-8                | 4 + 0 of 4                             | 4 + 0 of 4                             |
+| Personal finance | 9-12               | 2 + 2 of 7                             | 2 + 2 of 7                             |
+| Personal finance | More than one band | 1 + 1 of 5, and 2 with a helper        | 1 + 1 of 5, and 2 with a helper        |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Delaware. What they found stands in the result of each course.
 

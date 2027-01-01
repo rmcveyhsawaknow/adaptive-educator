@@ -5,9 +5,9 @@ Written on 2027-01-01 for the 50 states and Washington, D.C. ([#356](https://git
 ## In short
 
 - **Evaluated:** 229 courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. 221 of them are published.
-- **Mistakes:** 15 courses have a mistake that has to be fixed before the next release. In 28 at least one statement, answer or lab is still wrong. Most of these are in a lab.
+- **Mistakes:** 12 courses have a mistake that has to be fixed before the next release. In 25 at least one statement, answer or lab is still wrong. Most of these are in a lab.
 - **Checks:** In 227 courses the final check shows who has learned each skill. In 2 it does not: somebody could pass without one skill, or fail although they have it.
-- **Standards:** Of 2303 standards and parts that the courses name, 2011 are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
+- **Standards:** Of 2303 standards and parts that the courses name, 2039 are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
 - **States:** In the middle state the published courses cover 81 percent of the codes for Math in full, 2 percent with a helper and 11 percent in part; 43 percent of the codes for English in full, 27 percent with a helper and 11 percent in part; 76 percent of the codes for Science in full, 7 percent with a helper and 13 percent in part; 8 percent of the codes for Social studies in full, 1 percent with a helper and 39 percent in part. A code that is covered in part still needs other teaching.
 - **What is left:** [One page](gaps.md) lists every standard of every state that is not covered in full yet, and why.
 - **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
@@ -25,18 +25,20 @@ Washington, D.C. counts as a state here.
 | Group                             | Courses | Published | A mistake stops release | Something is wrong | Check with a gap | Codes in full |
 | --------------------------------- | ------- | --------- | ----------------------- | ------------------ | ---------------- | ------------- |
 | [Kindergarten to grade 2](k-2.md) | 31      | 27        | 1                       | 3                  | 0                | 310 of 319    |
-| [Grades 3 to 5](3-5.md)           | 48      | 46        | 3                       | 2                  | 1                | 574 of 634    |
-| [Grades 6 to 8](6-8.md)           | 59      | 57        | 3                       | 4                  | 0                | 602 of 702    |
+| [Grades 3 to 5](3-5.md)           | 48      | 46        | 2                       | 1                  | 1                | 586 of 634    |
+| [Grades 6 to 8](6-8.md)           | 59      | 57        | 1                       | 2                  | 0                | 618 of 702    |
 | [Grades 9 to 12](9-12.md)         | 60      | 60        | 8                       | 15                 | 1                | 515 of 605    |
 | [Trades](trades.md)               | 31      | 31        | 0                       | 4                  | 0                | 10 of 43      |
 
 The pages of the groups say what was found and which issues hold the work. For the trades, most states have no academic test, so 41 career programs of four states were compared instead.
 
+These courses were changed after their result, so they are not counted for any state: `a-home-a-car-a-school`, `accounts-bills-and-a-plan`, `credit-and-debt`, `insurance-and-fraud`, `investing-for-later`, `pay-taxes-and-a-career`.
+
 ## Every state
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. All grades together. **Do not rank states by these numbers.** States cut their standards into pieces of different size, and some list every elective.
 
-### With all 231 evaluated courses
+### With all 225 evaluated courses
 
 | State                                | Math                                    | English                                    | Science                                | Social studies                          |
 | ------------------------------------ | --------------------------------------- | ------------------------------------------ | -------------------------------------- | --------------------------------------- |
@@ -92,7 +94,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | [Wisconsin](states/wi.md)            | 346 + 25 of 384, and 12 with a helper   | 255 + 151 of 668, and 154 with a helper    | 76 + 145 of 337, and 9 with a helper   | 50 + 136 of 254, and 5 with a helper    |
 | [Wyoming](states/wy.md)              | 311 + 29 of 358, and 17 with a helper   | 479 + 46 of 988, and 281 with a helper     | 67 + 9 of 87, and 10 with a helper     | 7 + 63 of 125, and 1 with a helper      |
 
-### Today, with the 223 published courses
+### Today, with the 217 published courses
 
 | State                                | Math                                    | English                                    | Science                                | Social studies                          |
 | ------------------------------------ | --------------------------------------- | ------------------------------------------ | -------------------------------------- | --------------------------------------- |
@@ -185,27 +187,27 @@ Computing ([#1639](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1
 
 No list for computing: Arizona, Arkansas, Colorado, Delaware, District of Columbia, Florida, Georgia, Kentucky, Maine, Minnesota, Mississippi, Missouri, Nevada, New Hampshire, New Mexico, New York, North Carolina, Oregon, Rhode Island, Tennessee, Vermont, Virginia and West Virginia. The state has none, or our tools could not open its document. The page of the state says what we found.
 
-| State                                | Personal finance, all evaluated courses | Today, with the published courses     |
-| ------------------------------------ | --------------------------------------- | ------------------------------------- |
-| [Alabama](states/al.md)              | 4 + 25 of 32                            | 4 + 25 of 32                          |
-| [Connecticut](states/ct.md)          | 1 + 27 of 34                            | 1 + 27 of 34                          |
-| [Delaware](states/de.md)             | 7 + 11 of 20                            | 7 + 11 of 20                          |
-| [District of Columbia](states/dc.md) | 17 + 35 of 57                           | 17 + 35 of 57                         |
-| [Kansas](states/ks.md)               | 94 + 40 of 135, and 1 with a helper     | 94 + 40 of 135, and 1 with a helper   |
-| [Maryland](states/md.md)             | 7 + 40 of 51                            | 7 + 40 of 51                          |
-| [Missouri](states/mo.md)             | 35 + 24 of 73                           | 35 + 24 of 73                         |
-| [New Jersey](states/nj.md)           | 35 + 62 of 125                          | 35 + 62 of 125                        |
-| [North Dakota](states/nd.md)         | 97 + 75 of 218                          | 97 + 75 of 218                        |
-| [Ohio](states/oh.md)                 | 14 + 42 of 67                           | 14 + 42 of 67                         |
-| [Oklahoma](states/ok.md)             | 9 + 27 of 39                            | 9 + 27 of 39                          |
-| [Oregon](states/or.md)               | 7 + 4 of 16                             | 7 + 4 of 16                           |
-| [Pennsylvania](states/pa.md)         | 54 + 73 of 147, and 2 with a helper     | 54 + 73 of 147, and 2 with a helper   |
-| [Rhode Island](states/ri.md)         | 94 + 40 of 135, and 1 with a helper     | 94 + 40 of 135, and 1 with a helper   |
-| [South Carolina](states/sc.md)       | 15 + 21 of 50                           | 15 + 21 of 50                         |
-| [South Dakota](states/sd.md)         | 3 + 2 of 11                             | 3 + 2 of 11                           |
-| [Utah](states/ut.md)                 | 0 + 13 of 15                            | 0 + 13 of 15                          |
-| [Washington](states/wa.md)           | 235 + 280 of 655, and 7 with a helper   | 235 + 280 of 655, and 7 with a helper |
-| [Wisconsin](states/wi.md)            | 35 + 97 of 171, and 2 with a helper     | 35 + 97 of 171, and 2 with a helper   |
+| State                                | Personal finance, all evaluated courses | Today, with the published courses      |
+| ------------------------------------ | --------------------------------------- | -------------------------------------- |
+| [Alabama](states/al.md)              | 2 + 16 of 32, and 1 with a helper       | 2 + 16 of 32, and 1 with a helper      |
+| [Connecticut](states/ct.md)          | 0 + 15 of 34                            | 0 + 15 of 34                           |
+| [Delaware](states/de.md)             | 8 + 5 of 20, and 3 with a helper        | 8 + 5 of 20, and 3 with a helper       |
+| [District of Columbia](states/dc.md) | 1 + 21 of 57                            | 1 + 21 of 57                           |
+| [Kansas](states/ks.md)               | 58 + 21 of 135, and 7 with a helper     | 58 + 21 of 135, and 7 with a helper    |
+| [Maryland](states/md.md)             | 8 + 35 of 51                            | 8 + 35 of 51                           |
+| [Missouri](states/mo.md)             | 13 + 24 of 73                           | 13 + 24 of 73                          |
+| [New Jersey](states/nj.md)           | 23 + 47 of 125, and 3 with a helper     | 23 + 47 of 125, and 3 with a helper    |
+| [North Dakota](states/nd.md)         | 91 + 60 of 218, and 9 with a helper     | 91 + 60 of 218, and 9 with a helper    |
+| [Ohio](states/oh.md)                 | 9 + 40 of 67                            | 9 + 40 of 67                           |
+| [Oklahoma](states/ok.md)             | 2 + 18 of 39                            | 2 + 18 of 39                           |
+| [Oregon](states/or.md)               | 0 + 7 of 16, and 1 with a helper        | 0 + 7 of 16, and 1 with a helper       |
+| [Pennsylvania](states/pa.md)         | 43 + 48 of 147, and 5 with a helper     | 43 + 48 of 147, and 5 with a helper    |
+| [Rhode Island](states/ri.md)         | 58 + 21 of 135, and 7 with a helper     | 58 + 21 of 135, and 7 with a helper    |
+| [South Carolina](states/sc.md)       | 4 + 15 of 50                            | 4 + 15 of 50                           |
+| [South Dakota](states/sd.md)         | 1 + 2 of 11                             | 1 + 2 of 11                            |
+| [Utah](states/ut.md)                 | 0 + 8 of 15                             | 0 + 8 of 15                            |
+| [Washington](states/wa.md)           | 155 + 190 of 655, and 32 with a helper  | 155 + 190 of 655, and 32 with a helper |
+| [Wisconsin](states/wi.md)            | 38 + 73 of 171, and 4 with a helper     | 38 + 73 of 171, and 4 with a helper    |
 
 No list for personal finance: Alaska, Arizona, Arkansas, California, Colorado, Florida, Georgia, Hawaii, Idaho, Illinois, Indiana, Iowa, Kentucky, Louisiana, Maine, Massachusetts, Michigan, Minnesota, Mississippi, Montana, Nebraska, Nevada, New Hampshire, New Mexico, New York, North Carolina, Tennessee, Texas, Vermont, Virginia, West Virginia and Wyoming. The state has none, or our tools could not open its document. The page of the state says what we found.
 
@@ -246,6 +248,7 @@ Standards covered in full, of all standards in math, English, science and social
 | 2027-01-01 | 66,380     | 57.0%               | 18.1%  | 80.5%   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | 2027-01-01 | 52,047     | 45.5%               | 16.1%  | 63.7%   | Changed and waiting for a new evaluation: below-the-surface, crack-a-new-word, every-word-has-a-job, find-out-and-write, listen-ask-answer, matter-in-pieces, money-and-trade, move-turn-measure, own-your-words, read-like-an-investigator, read-with-ease, say-it-so-they-follow, sentences-that-say-more, write-it-so-it-works, write-what-you-found-out                                                                                                                                                                                                |
 | 2027-01-01 | 69,045     | 59.6%               | 18.8%  | 83.7%   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| 2027-01-01 | 69,045     | 59.6%               | 18.8%  | 83.7%   | Changed and waiting for a new evaluation: a-home-a-car-a-school, accounts-bills-and-a-plan, credit-and-debt, insurance-and-fraud, investing-for-later, pay-taxes-and-a-career                                                                                                                                                                                                                                                                                                                                                                              |
 
 ## How it was done
 

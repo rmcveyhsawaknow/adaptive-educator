@@ -6,7 +6,7 @@ Department of education: [Office of Superintendent of Public Instruction](https:
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 223 published courses. "With all courses" counts the 231 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -31,10 +31,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 3-5                | 9 + 12 of 21                           | 11 + 10 of 21                          |
 | Computing        | 6-8                | 10 + 9 of 23                           | 13 + 10 of 23                          |
 | Computing        | 9-12               | 9 + 33 of 58                           | 9 + 33 of 58                           |
-| Personal finance | K-2                | 25 + 25 of 68                          | 25 + 25 of 68                          |
-| Personal finance | 3-5                | 33 + 61 of 115, and 4 with a helper    | 33 + 61 of 115, and 4 with a helper    |
-| Personal finance | 6-8                | 79 + 98 of 219                         | 79 + 98 of 219                         |
-| Personal finance | 9-12               | 98 + 96 of 253, and 3 with a helper    | 98 + 96 of 253, and 3 with a helper    |
+| Personal finance | K-2                | 31 + 16 of 68, and 3 with a helper     | 31 + 16 of 68, and 3 with a helper     |
+| Personal finance | 3-5                | 46 + 39 of 115, and 13 with a helper   | 46 + 39 of 115, and 13 with a helper   |
+| Personal finance | 6-8                | 72 + 62 of 219, and 16 with a helper   | 72 + 62 of 219, and 16 with a helper   |
+| Personal finance | 9-12               | 6 + 73 of 253                          | 6 + 73 of 253                          |
 
 Not compared: Arts and Career and technical education. The reviewers compared 25 of our courses with tests or program standards of Washington. What they found stands in the result of each course.
 

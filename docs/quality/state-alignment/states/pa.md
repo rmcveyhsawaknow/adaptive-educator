@@ -6,7 +6,7 @@ Department of education: [Pennsylvania Department of Education](https://www.pa.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 223 published courses. "With all courses" counts the 231 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                | With all courses                     |
 | ---------------- | ------ | ------------------------------------ | ------------------------------------ |
@@ -30,10 +30,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 3-5    | 9 + 12 of 21                         | 11 + 10 of 21                        |
 | Computing        | 6-8    | 10 + 9 of 23                         | 13 + 10 of 23                        |
 | Computing        | 9-12   | 9 + 33 of 58                         | 9 + 33 of 58                         |
-| Personal finance | K-2    | 7 + 9 of 19                          | 7 + 9 of 19                          |
-| Personal finance | 3-5    | 10 + 9 of 26, and 1 with a helper    | 10 + 9 of 26, and 1 with a helper    |
-| Personal finance | 6-8    | 17 + 22 of 41, and 1 with a helper   | 17 + 22 of 41, and 1 with a helper   |
-| Personal finance | 9-12   | 20 + 33 of 61                        | 20 + 33 of 61                        |
+| Personal finance | K-2    | 9 + 6 of 19, and 1 with a helper     | 9 + 6 of 19, and 1 with a helper     |
+| Personal finance | 3-5    | 15 + 3 of 26, and 2 with a helper    | 15 + 3 of 26, and 2 with a helper    |
+| Personal finance | 6-8    | 16 + 14 of 41, and 2 with a helper   | 16 + 14 of 41, and 2 with a helper   |
+| Personal finance | 9-12   | 3 + 25 of 61                         | 3 + 25 of 61                         |
 
 Not compared: Arts and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of Pennsylvania. What they found stands in the result of each course.
 
