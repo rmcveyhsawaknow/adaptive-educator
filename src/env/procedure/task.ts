@@ -54,6 +54,8 @@ export class TaskSession {
   readonly #from = new Map<string, string | undefined>()
   readonly #world: World
   readonly #passed = new Set<string>()
+  /** For a row with several answers, the step that a wrong last look took away. */
+  readonly #taken = new Map<string, string>()
   /** When the deed of a step was last done, right or not, and when a measurement counted. */
   readonly #tried = new Map<string, number>()
   readonly #credited = new Map<string, number>()
@@ -340,18 +342,25 @@ export class TaskSession {
         this.#credited.set(right.id, this.#deeds + 1)
       }
       // Doing it once more replaces the last try. Measuring something else as well undoes nothing.
-      else if (
-        !open.length &&
-        deed.action !== 'measure' &&
-        !passes(others.at(-1)!) &&
-        !(
-          deed.action === 'inspect' &&
-          others.length > 1 &&
-          this.#isRow(deed.target) &&
-          (others.some(passes) || this.#isEmpty(deed.target))
-        )
-      )
-        this.#passed.delete(others.at(-1)!.id)
+      else if (!open.length && deed.action !== 'measure' && !passes(others.at(-1)!)) {
+        const last = others.at(-1)!.id
+        const isOneOfSeveral = deed.action === 'inspect' && others.length > 1 && this.#isRow(deed.target)
+        if (!isOneOfSeveral) this.#passed.delete(last)
+        else if (!others.some(passes) && !this.#isEmpty(deed.target)) {
+          this.#passed.delete(last)
+          this.#taken.set(deed.target, last)
+        }
+      }
+      // The wrong word was about an earlier answer, and it is put right.
+      const taken = this.#taken.get(deed.target)
+      if (
+        taken &&
+        deed.action === 'inspect' &&
+        others.some((step) => this.#passed.has(step.id) && passes(step))
+      ) {
+        this.#passed.add(taken)
+        this.#taken.delete(deed.target)
+      }
     }
     if (deed.action === 'inspect') this.#look(deed.target)
     this.#deeds++
