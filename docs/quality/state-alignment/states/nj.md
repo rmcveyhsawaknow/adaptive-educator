@@ -11,19 +11,19 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject          | Grades | Today                                 | With all courses                      |
 | ---------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2    | 58 + 12 of 82, and 9 with a helper    | 58 + 12 of 82, and 9 with a helper    |
-| Math             | 3-5    | 113 + 2 of 124                        | 113 + 2 of 124                        |
+| Math             | 3-5    | 114 + 1 of 124                        | 114 + 1 of 124                        |
 | Math             | 6-8    | 126 + 3 of 129                        | 126 + 3 of 129                        |
 | Math             | 9-12   | 151 + 10 of 193, and 3 with a helper  | 151 + 10 of 193, and 3 with a helper  |
 | English          | K-2    | 95 + 64 of 287, and 58 with a helper  | 95 + 64 of 287, and 58 with a helper  |
-| English          | 3-5    | 111 + 55 of 253, and 71 with a helper | 111 + 55 of 253, and 71 with a helper |
+| English          | 3-5    | 112 + 54 of 253, and 71 with a helper | 112 + 54 of 253, and 71 with a helper |
 | English          | 6-8    | 86 + 51 of 211, and 25 with a helper  | 86 + 51 of 211, and 25 with a helper  |
 | English          | 9-12   | 40 + 45 of 135, and 28 with a helper  | 40 + 45 of 135, and 28 with a helper  |
 | Science          | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
-| Science          | 3-5    | 42 + 2 of 45, and 1 with a helper     | 42 + 2 of 45, and 1 with a helper     |
+| Science          | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
 | Science          | 6-8    | 58 + 1 of 59                          | 58 + 1 of 59                          |
 | Science          | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
 | Social studies   | K-2    | 17 + 23 of 54, and 1 with a helper    | 17 + 23 of 54, and 1 with a helper    |
-| Social studies   | 3-5    | 13 + 50 of 100                        | 13 + 50 of 100                        |
+| Social studies   | 3-5    | 14 + 49 of 100                        | 14 + 49 of 100                        |
 | Social studies   | 6-8    | 1 + 59 of 109                         | 1 + 59 of 109                         |
 | Social studies   | 9-12   | 2 + 195 of 266                        | 2 + 195 of 266                        |
 | Computing        | K-2    | 3 + 15 of 34                          | 13 + 9 of 34, and 2 with a helper     |

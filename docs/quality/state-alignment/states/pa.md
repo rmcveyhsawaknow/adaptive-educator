@@ -15,16 +15,16 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | 6-8    | 28 + 3 of 31                         | 28 + 3 of 31                         |
 | Math             | 9-12   | 32 + 11 of 47, and 2 with a helper   | 32 + 11 of 47, and 2 with a helper   |
 | English          | K-2    | 36 + 14 of 164, and 47 with a helper | 36 + 14 of 164, and 47 with a helper |
-| English          | 3-5    | 60 + 19 of 168, and 55 with a helper | 60 + 19 of 168, and 55 with a helper |
+| English          | 3-5    | 64 + 15 of 168, and 55 with a helper | 64 + 15 of 168, and 55 with a helper |
 | English          | 6-8    | 58 + 24 of 162, and 29 with a helper | 58 + 24 of 162, and 29 with a helper |
 | English          | 9-12   | 22 + 34 of 108, and 24 with a helper | 22 + 34 of 108, and 24 with a helper |
 | Science          | K-2    | 24 + 6 of 65, and 6 with a helper    | 24 + 6 of 65, and 6 with a helper    |
-| Science          | 3-5    | 42 + 13 of 84, and 1 with a helper   | 42 + 13 of 84, and 1 with a helper   |
+| Science          | 3-5    | 44 + 11 of 84, and 1 with a helper   | 44 + 11 of 84, and 1 with a helper   |
 | Science          | 6-8    | 67 + 9 of 121                        | 67 + 9 of 121                        |
 | Science          | 9-12   | 43 + 47 of 157                       | 43 + 47 of 157                       |
 | Social studies   | K-2    | 22 + 38 of 222, and 1 with a helper  | 22 + 38 of 222, and 1 with a helper  |
-| Social studies   | 3-5    | 23 + 63 of 222, and 1 with a helper  | 23 + 63 of 222, and 1 with a helper  |
-| Social studies   | 6-8    | 29 + 86 of 252                       | 29 + 86 of 252                       |
+| Social studies   | 3-5    | 24 + 62 of 222, and 1 with a helper  | 24 + 62 of 222, and 1 with a helper  |
+| Social studies   | 6-8    | 30 + 85 of 252                       | 30 + 85 of 252                       |
 | Social studies   | 9-12   | 20 + 155 of 429                      | 20 + 155 of 429                      |
 | Computing        | K-2    | 4 + 6 of 18                          | 13 + 0 of 18, and 5 with a helper    |
 | Computing        | 3-5    | 9 + 12 of 21                         | 10 + 11 of 21                        |
