@@ -6,7 +6,7 @@ Department of education: [South Dakota Department of Education](https://doe.sd.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                  | With all courses                       |
 | ---------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | K-2    | 91 + 40 of 305, and 64 with a helper   | 91 + 40 of 305, and 64 with a helper   |
 | English          | 3-5    | 155 + 37 of 309, and 105 with a helper | 155 + 37 of 309, and 105 with a helper |
 | English          | 6-8    | 188 + 54 of 369, and 112 with a helper | 188 + 54 of 369, and 112 with a helper |
-| English          | 9-12   | 107 + 65 of 280, and 91 with a helper  | 107 + 65 of 280, and 91 with a helper  |
+| English          | 9-12   | 107 + 67 of 280, and 91 with a helper  | 107 + 67 of 280, and 91 with a helper  |
 | Science          | K-2    | 19 + 6 of 33, and 7 with a helper      | 19 + 6 of 33, and 7 with a helper      |
 | Science          | 3-5    | 43 + 1 of 45, and 1 with a helper      | 43 + 1 of 45, and 1 with a helper      |
 | Science          | 6-8    | 56 + 1 of 57                           | 56 + 1 of 57                           |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 3-5    | 3 + 46 of 229                          | 3 + 46 of 229                          |
 | Social studies   | 6-8    | 4 + 65 of 304, and 2 with a helper     | 4 + 65 of 304, and 2 with a helper     |
 | Social studies   | 9-12   | 5 + 149 of 653                         | 5 + 149 of 653                         |
-| Computing        | K-2    | 1 + 6 of 11                            | 2 + 7 of 11                            |
+| Computing        | K-2    | 5 + 5 of 11, and 1 with a helper       | 5 + 5 of 11, and 1 with a helper       |
 | Computing        | 3-5    | 6 + 13 of 19                           | 7 + 11 of 19, and 1 with a helper      |
 | Computing        | 6-8    | 10 + 9 of 23                           | 13 + 9 of 23, and 1 with a helper      |
 | Personal finance | 9-12   | 5 + 0 of 11                            | 5 + 0 of 11                            |

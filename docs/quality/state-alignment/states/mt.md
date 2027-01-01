@@ -6,7 +6,7 @@ Department of education: [Montana Office of Public Instruction](https://opi.mt.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2                | 91 + 16 of 224, and 38 with a helper  | 91 + 16 of 224, and 38 with a helper  |
 | English        | 3-5                | 145 + 20 of 262, and 97 with a helper | 145 + 20 of 262, and 97 with a helper |
 | English        | 6-8                | 144 + 32 of 274, and 97 with a helper | 144 + 32 of 274, and 97 with a helper |
-| English        | 9-12               | 88 + 28 of 228, and 108 with a helper | 88 + 28 of 228, and 108 with a helper |
+| English        | 9-12               | 91 + 27 of 228, and 108 with a helper | 91 + 27 of 228, and 108 with a helper |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 20 + 3 of 30, and 6 with a helper     | 20 + 3 of 30, and 6 with a helper     |
 | Science        | 3-5                | 37 + 4 of 42, and 1 with a helper     | 37 + 4 of 42, and 1 with a helper     |
@@ -26,9 +26,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 13 + 7 of 35, and 1 with a helper     | 13 + 7 of 35, and 1 with a helper     |
 | Social studies | 3-5                | 13 + 19 of 59, and 2 with a helper    | 13 + 19 of 59, and 2 with a helper    |
 | Social studies | 6-8                | 8 + 14 of 33                          | 8 + 14 of 33                          |
-| Social studies | 9-12               | 23 + 14 of 47, and 2 with a helper    | 23 + 14 of 47, and 2 with a helper    |
-| Computing      | K-2                | 4 + 19 of 35                          | 13 + 10 of 35, and 8 with a helper    |
-| Computing      | 3-5                | 14 + 24 of 41                         | 18 + 16 of 41, and 4 with a helper    |
+| Social studies | 9-12               | 24 + 13 of 47, and 2 with a helper    | 24 + 13 of 47, and 2 with a helper    |
+| Computing      | K-2                | 23 + 3 of 35, and 9 with a helper     | 24 + 3 of 35, and 8 with a helper     |
+| Computing      | 3-5                | 14 + 23 of 41, and 1 with a helper    | 18 + 16 of 41, and 4 with a helper    |
 | Computing      | 6-8                | 10 + 9 of 23                          | 13 + 9 of 23, and 1 with a helper     |
 | Computing      | 9-12               | 9 + 33 of 57                          | 15 + 33 of 57, and 5 with a helper    |
 

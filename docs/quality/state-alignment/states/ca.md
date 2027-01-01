@@ -6,7 +6,7 @@ Department of education: [California Department of Education](https://www.cde.ca
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2                | 99 + 8 of 241, and 42 with a helper    | 99 + 8 of 241, and 42 with a helper    |
 | English        | 3-5                | 155 + 6 of 269, and 104 with a helper  | 155 + 6 of 269, and 104 with a helper  |
 | English        | 6-8                | 154 + 21 of 279, and 102 with a helper | 154 + 21 of 279, and 102 with a helper |
-| English        | 9-12               | 112 + 8 of 235, and 108 with a helper  | 112 + 8 of 235, and 108 with a helper  |
+| English        | 9-12               | 115 + 7 of 235, and 108 with a helper  | 115 + 7 of 235, and 108 with a helper  |
 | English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science        | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
 | Science        | 3-5                | 44 + 0 of 45, and 1 with a helper      | 44 + 0 of 45, and 1 with a helper      |
@@ -28,7 +28,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8                | 0 + 40 of 179                          | 0 + 40 of 179                          |
 | Social studies | 9-12               | 0 + 92 of 178                          | 0 + 92 of 178                          |
 | Social studies | More than one band | 0 + 5 of 5                             | 0 + 5 of 5                             |
-| Computing      | K-2                | 3 + 8 of 20                            | 7 + 5 of 20, and 2 with a helper       |
+| Computing      | K-2                | 12 + 2 of 20, and 5 with a helper      | 13 + 2 of 20, and 4 with a helper      |
 | Computing      | 3-5                | 9 + 13 of 23                           | 12 + 10 of 23, and 1 with a helper     |
 | Computing      | 6-8                | 9 + 11 of 24                           | 12 + 11 of 24, and 1 with a helper     |
 | Computing      | 9-12               | 6 + 37 of 60                           | 12 + 36 of 60, and 7 with a helper     |

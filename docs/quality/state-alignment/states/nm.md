@@ -6,7 +6,7 @@ Department of education: [New Mexico Public Education Department](https://web.pe
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2                | 100 + 14 of 240, and 39 with a helper  | 100 + 14 of 240, and 39 with a helper  |
 | English        | 3-5                | 158 + 16 of 289, and 104 with a helper | 158 + 16 of 289, and 104 with a helper |
 | English        | 6-8                | 160 + 26 of 298, and 102 with a helper | 160 + 26 of 298, and 102 with a helper |
-| English        | 9-12               | 113 + 5 of 236, and 110 with a helper  | 113 + 5 of 236, and 110 with a helper  |
+| English        | 9-12               | 116 + 4 of 236, and 110 with a helper  | 116 + 4 of 236, and 110 with a helper  |
 | English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science        | K-2                | 23 + 2 of 34, and 7 with a helper      | 23 + 2 of 34, and 7 with a helper      |
 | Science        | 3-5                | 44 + 0 of 46, and 1 with a helper      | 44 + 0 of 46, and 1 with a helper      |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 12 + 40 of 81, and 3 with a helper     | 12 + 40 of 81, and 3 with a helper     |
 | Social studies | 3-5                | 19 + 29 of 91, and 6 with a helper     | 19 + 29 of 91, and 6 with a helper     |
 | Social studies | 6-8                | 15 + 82 of 238, and 7 with a helper    | 15 + 82 of 238, and 7 with a helper    |
-| Social studies | 9-12               | 76 + 164 of 379, and 26 with a helper  | 76 + 164 of 379, and 26 with a helper  |
+| Social studies | 9-12               | 76 + 157 of 379, and 33 with a helper  | 76 + 157 of 379, and 33 with a helper  |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 12 of our courses with tests or program standards of New Mexico. What they found stands in the result of each course.
 

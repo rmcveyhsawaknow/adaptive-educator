@@ -6,7 +6,7 @@ Department of education: [Arizona Department of Education](https://www.azed.gov/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 123 + 40 of 292, and 43 with a helper | 123 + 40 of 292, and 43 with a helper |
 | English        | 3-5    | 166 + 5 of 286, and 105 with a helper | 166 + 5 of 286, and 105 with a helper |
 | English        | 6-8    | 140 + 8 of 232, and 84 with a helper  | 140 + 8 of 232, and 84 with a helper  |
-| English        | 9-12   | 66 + 5 of 149, and 74 with a helper   | 66 + 5 of 149, and 74 with a helper   |
+| English        | 9-12   | 69 + 4 of 149, and 74 with a helper   | 69 + 4 of 149, and 74 with a helper   |
 | Social studies | K-2    | 35 + 29 of 87, and 3 with a helper    | 35 + 29 of 87, and 3 with a helper    |
 | Social studies | 3-5    | 39 + 29 of 87, and 7 with a helper    | 39 + 29 of 87, and 7 with a helper    |
 | Social studies | 6-8    | 81 + 39 of 159, and 3 with a helper   | 81 + 39 of 159, and 3 with a helper   |
-| Social studies | 9-12   | 32 + 30 of 94, and 4 with a helper    | 32 + 30 of 94, and 4 with a helper    |
+| Social studies | 9-12   | 32 + 29 of 94, and 5 with a helper    | 32 + 29 of 94, and 5 with a helper    |
 
 Not compared: Science, Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Arizona itself.
 

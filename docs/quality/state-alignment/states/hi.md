@@ -6,7 +6,7 @@ Department of education: [Hawaiʻi State Department of Education](https://hawaii
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 133 + 31 of 330, and 45 with a helper | 133 + 31 of 330, and 45 with a helper |
 | English        | 3-5    | 222 + 12 of 343, and 93 with a helper | 222 + 12 of 343, and 93 with a helper |
 | English        | 6-8    | 219 + 9 of 310, and 80 with a helper  | 219 + 9 of 310, and 80 with a helper  |
-| English        | 9-12   | 112 + 7 of 195, and 74 with a helper  | 112 + 7 of 195, and 74 with a helper  |
+| English        | 9-12   | 115 + 6 of 195, and 74 with a helper  | 115 + 6 of 195, and 74 with a helper  |
 | Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science        | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
 | Science        | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
@@ -25,8 +25,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 23 + 18 of 50, and 2 with a helper    | 23 + 18 of 50, and 2 with a helper    |
 | Social studies | 3-5    | 18 + 22 of 67, and 1 with a helper    | 18 + 22 of 67, and 1 with a helper    |
 | Social studies | 6-8    | 10 + 29 of 77, and 1 with a helper    | 10 + 29 of 77, and 1 with a helper    |
-| Social studies | 9-12   | 7 + 61 of 95, and 1 with a helper     | 7 + 61 of 95, and 1 with a helper     |
-| Computing      | K-2    | 4 + 6 of 18                           | 7 + 3 of 18, and 3 with a helper      |
+| Social studies | 9-12   | 7 + 60 of 95, and 2 with a helper     | 7 + 60 of 95, and 2 with a helper     |
+| Computing      | K-2    | 12 + 0 of 18, and 6 with a helper     | 13 + 0 of 18, and 5 with a helper     |
 | Computing      | 3-5    | 9 + 12 of 21                          | 11 + 9 of 21, and 1 with a helper     |
 | Computing      | 6-8    | 10 + 9 of 23                          | 13 + 9 of 23, and 1 with a helper     |
 | Computing      | 9-12   | 9 + 33 of 58                          | 15 + 32 of 58, and 7 with a helper    |

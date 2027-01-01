@@ -6,7 +6,7 @@ Department of education: [Ohio Department of Education and Workforce](https://ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | K-2                | 106 + 9 of 232, and 39 with a helper  | 106 + 9 of 232, and 39 with a helper  |
 | English          | 3-5                | 164 + 6 of 272, and 102 with a helper | 164 + 6 of 272, and 102 with a helper |
 | English          | 6-8                | 183 + 17 of 299, and 99 with a helper | 183 + 17 of 299, and 99 with a helper |
-| English          | 9-12               | 61 + 7 of 126, and 57 with a helper   | 61 + 7 of 126, and 57 with a helper   |
+| English          | 9-12               | 61 + 8 of 126, and 57 with a helper   | 61 + 8 of 126, and 57 with a helper   |
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science          | K-2                | 5 + 7 of 18, and 1 with a helper      | 5 + 7 of 18, and 1 with a helper      |
 | Science          | 3-5                | 11 + 7 of 23                          | 11 + 7 of 23                          |
@@ -26,8 +26,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2                | 9 + 18 of 43, and 1 with a helper     | 9 + 18 of 43, and 1 with a helper     |
 | Social studies   | 3-5                | 8 + 29 of 58                          | 8 + 29 of 58                          |
 | Social studies   | 6-8                | 8 + 34 of 63                          | 8 + 34 of 63                          |
-| Computing        | K-2                | 9 + 26 of 88                          | 17 + 23 of 88, and 10 with a helper   |
-| Computing        | 3-5                | 17 + 53 of 108                        | 33 + 42 of 108, and 3 with a helper   |
+| Computing        | K-2                | 31 + 15 of 88, and 16 with a helper   | 37 + 12 of 88, and 13 with a helper   |
+| Computing        | 3-5                | 20 + 53 of 108                        | 37 + 38 of 108, and 3 with a helper   |
 | Computing        | 6-8                | 25 + 67 of 131                        | 37 + 62 of 131, and 1 with a helper   |
 | Computing        | 9-12               | 5 + 50 of 97                          | 11 + 56 of 97, and 2 with a helper    |
 | Personal finance | K-2                | 2 + 4 of 8                            | 2 + 4 of 8                            |

@@ -6,7 +6,7 @@ Department of education: [Iowa Department of Education](https://educate.iowa.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 84 + 23 of 242, and 37 with a helper   | 84 + 23 of 242, and 37 with a helper   |
 | English        | 3-5    | 153 + 3 of 267, and 100 with a helper  | 153 + 3 of 267, and 100 with a helper  |
 | English        | 6-8    | 166 + 15 of 289, and 104 with a helper | 166 + 15 of 289, and 104 with a helper |
-| English        | 9-12   | 108 + 14 of 232, and 102 with a helper | 108 + 14 of 232, and 102 with a helper |
+| English        | 9-12   | 111 + 13 of 232, and 102 with a helper | 111 + 13 of 232, and 102 with a helper |
 | Science        | K-2    | 25 + 4 of 39, and 9 with a helper      | 25 + 4 of 39, and 9 with a helper      |
 | Science        | 3-5    | 50 + 0 of 51, and 1 with a helper      | 50 + 0 of 51, and 1 with a helper      |
 | Science        | 6-8    | 67 + 0 of 67                           | 67 + 0 of 67                           |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 3-5    | 7 + 39 of 71, and 3 with a helper      | 7 + 39 of 71, and 3 with a helper      |
 | Social studies | 6-8    | 19 + 56 of 142                         | 19 + 56 of 142                         |
 | Social studies | 9-12   | 13 + 95 of 212, and 4 with a helper    | 13 + 95 of 212, and 4 with a helper    |
-| Computing      | K-2    | 4 + 6 of 18                            | 7 + 3 of 18, and 3 with a helper       |
+| Computing      | K-2    | 12 + 0 of 18, and 6 with a helper      | 13 + 0 of 18, and 5 with a helper      |
 | Computing      | 3-5    | 9 + 12 of 21                           | 11 + 9 of 21, and 1 with a helper      |
 | Computing      | 6-8    | 10 + 9 of 23                           | 13 + 9 of 23, and 1 with a helper      |
 | Computing      | 9-12   | 9 + 33 of 58                           | 15 + 32 of 58, and 7 with a helper     |
