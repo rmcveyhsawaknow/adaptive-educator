@@ -6,29 +6,29 @@ Department of education: [Pennsylvania Department of Education](https://www.pa.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                | With all courses                     |
 | ---------------- | ------ | ------------------------------------ | ------------------------------------ |
-| Math             | K-2    | 9 + 12 of 32, and 6 with a helper    | 9 + 12 of 32, and 6 with a helper    |
-| Math             | 3-5    | 26 + 11 of 41                        | 26 + 11 of 41                        |
+| Math             | K-2    | 18 + 8 of 32, and 6 with a helper    | 18 + 8 of 32, and 6 with a helper    |
+| Math             | 3-5    | 34 + 6 of 41                         | 34 + 6 of 41                         |
 | Math             | 6-8    | 28 + 3 of 31                         | 28 + 3 of 31                         |
 | Math             | 9-12   | 34 + 10 of 47, and 2 with a helper   | 34 + 10 of 47, and 2 with a helper   |
-| English          | K-2    | 31 + 11 of 164, and 44 with a helper | 31 + 11 of 164, and 44 with a helper |
-| English          | 3-5    | 64 + 18 of 168, and 31 with a helper | 64 + 18 of 168, and 31 with a helper |
+| English          | K-2    | 36 + 14 of 164, and 47 with a helper | 36 + 14 of 164, and 47 with a helper |
+| English          | 3-5    | 59 + 17 of 168, and 55 with a helper | 59 + 17 of 168, and 55 with a helper |
 | English          | 6-8    | 58 + 24 of 162, and 29 with a helper | 58 + 24 of 162, and 29 with a helper |
 | English          | 9-12   | 23 + 18 of 108, and 39 with a helper | 23 + 18 of 108, and 39 with a helper |
-| Science          | K-2    | 15 + 8 of 65, and 5 with a helper    | 15 + 8 of 65, and 5 with a helper    |
-| Science          | 3-5    | 42 + 13 of 84, and 1 with a helper   | 42 + 13 of 84, and 1 with a helper   |
+| Science          | K-2    | 24 + 6 of 65, and 6 with a helper    | 24 + 6 of 65, and 6 with a helper    |
+| Science          | 3-5    | 41 + 13 of 84, and 1 with a helper   | 41 + 13 of 84, and 1 with a helper   |
 | Science          | 6-8    | 67 + 9 of 121                        | 67 + 9 of 121                        |
 | Science          | 9-12   | 44 + 45 of 157, and 1 with a helper  | 44 + 45 of 157, and 1 with a helper  |
-| Social studies   | K-2    | 22 + 33 of 222                       | 22 + 33 of 222                       |
-| Social studies   | 3-5    | 24 + 60 of 222                       | 24 + 60 of 222                       |
+| Social studies   | K-2    | 23 + 37 of 222, and 1 with a helper  | 23 + 37 of 222, and 1 with a helper  |
+| Social studies   | 3-5    | 24 + 62 of 222, and 1 with a helper  | 24 + 62 of 222, and 1 with a helper  |
 | Social studies   | 6-8    | 30 + 85 of 252                       | 30 + 85 of 252                       |
 | Social studies   | 9-12   | 24 + 150 of 429, and 2 with a helper | 24 + 150 of 429, and 2 with a helper |
-| Computing        | K-2    | 4 + 6 of 18                          | 12 + 0 of 18, and 6 with a helper    |
-| Computing        | 3-5    | 9 + 12 of 21                         | 9 + 12 of 21                         |
-| Computing        | 6-8    | 10 + 9 of 23                         | 10 + 9 of 23                         |
+| Computing        | K-2    | 4 + 6 of 18                          | 13 + 0 of 18, and 5 with a helper    |
+| Computing        | 3-5    | 9 + 12 of 21                         | 11 + 10 of 21                        |
+| Computing        | 6-8    | 10 + 9 of 23                         | 13 + 10 of 23                        |
 | Computing        | 9-12   | 9 + 33 of 58                         | 9 + 33 of 58                         |
 | Personal finance | K-2    | 1 + 11 of 19                         | 2 + 14 of 19                         |
 | Personal finance | 3-5    | 0 + 17 of 26                         | 2 + 18 of 26                         |

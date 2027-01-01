@@ -21,10 +21,116 @@
       "sources": ["taxes"]
     },
     {
+      "id": "try-service",
+      "type": "check",
+      "title": "What do taxes pay for?",
+      "item": {
+        "id": "tax-pays-all",
+        "type": "multi",
+        "skills": ["social-studies.economics.earn-and-share-costs"],
+        "prompt": "Which things in a town do taxes pay for? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "the road to the school"
+          },
+          {
+            "id": "b",
+            "text": "the police"
+          },
+          {
+            "id": "c",
+            "text": "the pizza at a party",
+            "feedback": "The host pays for it."
+          },
+          {
+            "id": "d",
+            "text": "the public library"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Which ones can all people use?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Taxes pay for what we share.",
+        "difficulty": -0.6
+      }
+    },
+    {
       "id": "must",
       "type": "text",
       "title": "Why must all pay?",
       "body": "What if only some paid? A fire does not ask who paid. It jumps to the next house. So the law says that all must help. Most people pay a part of what they earn, too."
+    },
+    {
+      "id": "try-must",
+      "type": "check",
+      "title": "What if some do not pay?",
+      "item": {
+        "id": "must-pay",
+        "type": "choice",
+        "skills": ["social-studies.economics.earn-and-share-costs"],
+        "prompt": "Ten homes share one road. Two of them say: “We will not pay for it.” Why is this not fair?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The road gets longer with each day that they do not pay.",
+            "feedback": "It stays the same."
+          },
+          {
+            "id": "b",
+            "text": "They still use the road, and the others pay for them."
+          },
+          {
+            "id": "c",
+            "text": "The two homes have no cars or bikes.",
+            "feedback": "We do not know this. A fire truck may come to them, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who uses the road? Who pays for it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All use it, so all must pay. That is why it is a law.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-income-tax",
+      "type": "check",
+      "title": "A part of the pay",
+      "item": {
+        "id": "income-tax",
+        "type": "numeric",
+        "skills": ["social-studies.economics.earn-and-share-costs"],
+        "prompt": "Mom earns \\$800 a week. The tax on her pay is 10 cents for each dollar. How many dollars does she take home?",
+        "answer": 720,
+        "mistakes": [
+          {
+            "answer": 80,
+            "feedback": "This is the tax."
+          },
+          {
+            "answer": 790,
+            "feedback": "It is 10 cents for *each* dollar."
+          }
+        ],
+        "hints": [
+          {
+            "text": "800 × 10 cents is how many dollars?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "800 × 10 cents = 8,000 cents = \\$80. 800 − 80 = 720. We pay tax on what we earn *and* on much of what we buy.",
+        "difficulty": -0.1,
+        "unit": "dollars"
+      }
     },
     {
       "id": "sales",
@@ -152,7 +258,7 @@
         "id": "no-taxes",
         "type": "choice",
         "skills": ["social-studies.economics.earn-and-share-costs"],
-        "prompt": "A town stops all taxes. What happens first?",
+        "prompt": "A town stops all taxes. What happens?",
         "options": [
           {
             "id": "a",
@@ -176,7 +282,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "People have more money at first. But then they must pay for a school by themselves.",
+        "explanation": "People keep more of their pay. But then they must pay for a school by themselves.",
         "difficulty": -0.6
       }
     },

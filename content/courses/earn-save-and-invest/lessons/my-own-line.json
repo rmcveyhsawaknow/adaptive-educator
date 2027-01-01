@@ -1,0 +1,198 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "my-own-line",
+  "title": "My line of years",
+  "summary": "Talk with somebody about a career, draw a line of years, look at your own strengths and values, and show it to a helper.",
+  "skills": ["social-studies.economics.work-and-take-home", "social-studies.economics.worth-and-values"],
+  "modalities": ["hands-on", "read"],
+  "minutes": 60,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Whose line is straight?",
+      "body": "You have read about careers of other people. Now find a real one, and then draw your own. You need paper, a pen and a helper: a parent, a teacher or an older friend. The helper can also be the person whom you ask."
+    },
+    {
+      "id": "ask",
+      "type": "text",
+      "title": "Ask six questions",
+      "body": "Choose a grown-up whom you know. Ask:\n\n1. What did you learn first?\n2. Which jobs came next?\n3. Did you stay in one field, and why?\n4. Which choice changed your pay the most?\n5. What is hard about it?\n6. What would you do in another way?\n\nNobody has to tell you what they earn."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The line of Mr. Haddad",
+      "problem": "He told his niece his story in ten minutes. What does she draw?",
+      "work": [
+        "16: washes dishes, learns to be fast.",
+        "19: cooking school, one year.",
+        "23: cook. 30: runs a kitchen.",
+        "44: a bad back. He now teaches, too."
+      ],
+      "answer": "A line with five marks. Under 19 she writes: “This choice doubled his pay.” Under 44: “Health changed the plan.”"
+    },
+    {
+      "id": "try-strengths",
+      "type": "check",
+      "title": "What does it say about you?",
+      "item": {
+        "id": "strengths-career",
+        "type": "match",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Match each strength with work where it counts most.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "stays calm when others panic",
+            "right": "emergency medical technician"
+          },
+          {
+            "id": "b",
+            "left": "sees at once if a line is not straight",
+            "right": "carpenter"
+          },
+          {
+            "id": "c",
+            "left": "writes clearly and asks a lot",
+            "right": "reporter"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does this work ask for every day?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A strength is a clue, and not an order. Many jobs need the same one.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "strength-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.work-and-take-home"],
+          "prompt": "Which one is a strength that helps at work?",
+          "options": [
+            {
+              "id": "a",
+              "text": "has a new phone",
+              "feedback": "This is a thing."
+            },
+            {
+              "id": "b",
+              "text": "finishes what she starts"
+            },
+            {
+              "id": "c",
+              "text": "lives on the third floor",
+              "feedback": "This is a place."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does she *do* well?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Strengths are things that you do well, again and again.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "strength-new",
+          "type": "choice",
+          "skills": ["social-studies.economics.work-and-take-home"],
+          "prompt": "Sam is good at drawing and likes machines. He hates to sit all day. Which career fits all three?",
+          "options": [
+            {
+              "id": "a",
+              "text": "bookkeeper in the office of a machine shop",
+              "feedback": "He would sit all day, and draw nothing."
+            },
+            {
+              "id": "b",
+              "text": "bus driver",
+              "feedback": "There is a machine, but he sits, and does not draw."
+            },
+            {
+              "id": "c",
+              "text": "sign maker: designs and cuts signs"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Check all three points for each career.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Look for work that uses more than one thing about you.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "own",
+      "type": "text",
+      "title": "Your line",
+      "body": "Draw a line from today to age 30. Mark school, training and jobs that you could imagine. Write three strengths of yours above it, and mark where each one helps.\n\nThen think about money: Do you like to save, or to spend? Ask a friend the same. Write one sentence on how you differ."
+    },
+    {
+      "id": "own-give",
+      "type": "text",
+      "title": "One gift",
+      "body": "Choose one way to give that fits you: time, money, a thing or a skill. Write to whom, how much, and when."
+    },
+    {
+      "id": "show-line",
+      "title": "Show your line",
+      "type": "helper",
+      "skills": [
+        "social-studies.economics.work-and-take-home",
+        "social-studies.economics.worth-and-values"
+      ],
+      "difficulty": 0.95,
+      "body": "Show your helper the line of the person whom you asked, and your own line. Name one choice that changed this person’s later work or pay, and how. Name one good and one bad side of staying in one field, from your talk. Tell what surprised you. Read your sentence about saving, and your plan for one gift.",
+      "minutes": 25,
+      "things": ["paper and a pen", "somebody who will talk about work for ten minutes"],
+      "lookFor": [
+        {
+          "id": "line-other",
+          "text": "Drew the line of a real person, with at least four marks and years",
+          "must": true,
+          "back": "worked"
+        },
+        {
+          "id": "line-choice",
+          "text": "Named one choice that changed this person’s later work or pay, and how",
+          "must": true,
+          "back": "ask"
+        },
+        {
+          "id": "line-sides",
+          "text": "Named one good and one bad side of staying in one field, from the talk",
+          "back": "ask"
+        },
+        {
+          "id": "own-strength",
+          "text": "Named three own strengths, and a career in which each one helps",
+          "must": true,
+          "back": "try-strengths"
+        },
+        {
+          "id": "own-attitude",
+          "text": "Said how a friend sees saving, and how this differs from your own way",
+          "must": true,
+          "back": "own"
+        },
+        {
+          "id": "own-gift",
+          "text": "Planned one gift, with whom, how much and when",
+          "must": true,
+          "back": "own-give"
+        }
+      ]
+    }
+  ]
+}

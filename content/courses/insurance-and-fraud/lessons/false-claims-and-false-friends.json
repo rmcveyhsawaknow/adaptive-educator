@@ -21,6 +21,46 @@
       "sources": ["false-claim", "health-fraud", "false-prison"]
     },
     {
+      "id": "try-punish",
+      "type": "check",
+      "title": "What can happen to Cal?",
+      "item": {
+        "id": "fraud-law",
+        "type": "multi",
+        "skills": ["social-studies.economics.fraud-and-rights"],
+        "prompt": "Cal is found guilty of insurance fraud. What can follow? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a fine"
+          },
+          {
+            "id": "b",
+            "text": "time in prison"
+          },
+          {
+            "id": "c",
+            "text": "a criminal record, which an employer may see"
+          },
+          {
+            "id": "d",
+            "text": "nothing, because the sum was small",
+            "feedback": "A small lie is fraud, too."
+          }
+        ],
+        "answers": ["a", "b", "c"],
+        "hints": [
+          {
+            "text": "It is a crime. What do courts do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He may also have to pay the money back, and may find it hard to get a policy again. All this for a laptop that never was.",
+        "difficulty": 2.0,
+        "sources": ["false-claim", "false-prison"]
+      }
+    },
+    {
       "id": "try-fraud",
       "type": "check",
       "title": "Fraud or not?",
@@ -187,8 +227,45 @@
       "id": "others",
       "type": "text",
       "title": "Five more schemes",
-      "body": "- **Multi-level marketing** sells real goods through sellers who also bring in new sellers. It can be legal. The warning sign: you earn more from new members than from goods.\n- *Forgery*: a false signature, check or paper\n- *False billing*: a bill for something that you never ordered, often sent to busy firms\n- *Tax fraud*: hiding income, making up children, or a helper who changes your return to get a larger refund\n- *Online shops* that take the money and send nothing\n\nIn all of them, someone hurries you, and wants a way of paying that can’t be taken back: gift cards, cash, crypto or a wire.",
+      "body": "- **Multi-level marketing** sells real goods through sellers who also bring in new sellers. It can be legal. The warning sign: you earn more from new members than from goods.\n- *Forgery*: a false signature, check or paper\n- *False billing*: a bill for something that you never ordered, often sent to busy firms\n- *Tax fraud*: hiding income, making up children, or a helper who changes your return to get a larger refund\n- *Online shops* that take the money and send nothing\n\nIf someone wants *your* money, two signs are common: they hurry you, and they want a way of paying that can’t be taken back, such as gift cards, cash, crypto or a wire. But tax fraud and forgery have no such signs. There, only a look at the papers helps.",
       "sources": ["pyramid", "handbook", "scammed"]
+    },
+    {
+      "id": "try-mlm",
+      "type": "check",
+      "title": "Goods or people?",
+      "item": {
+        "id": "mlm",
+        "type": "choice",
+        "skills": ["social-studies.economics.fraud-and-rights"],
+        "prompt": "Two firms ask Tess to sell creams. Firm 1: she earns \\$8 for each cream that she sells. Firm 2: she buys a box for \\$600 and earns \\$200 for each new seller. What is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both are the same, because both sell creams.",
+            "feedback": "Look at what she is paid for."
+          },
+          {
+            "id": "b",
+            "text": "Firm 1 looks like a pyramid, because \\$8 for each sale is very little.",
+            "feedback": "It pays for goods."
+          },
+          {
+            "id": "c",
+            "text": "Firm 2 looks like a pyramid: the money comes from new sellers."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is she paid for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "When the pay comes from new members and not from goods, those who join last pay for the others.",
+        "difficulty": 2.0,
+        "sources": ["pyramid"]
+      }
     },
     {
       "id": "try-scheme",

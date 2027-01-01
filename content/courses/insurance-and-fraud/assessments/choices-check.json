@@ -1,0 +1,385 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "choices-check",
+  "minutes": 22,
+  "title": "Show what you know: risks and prices",
+  "summary": "Twelve questions about risks, premiums, deductibles and warranties.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-ways",
+      "type": "match",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "Match each risk with the best way to handle it.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a hospital stay for \\$60,000",
+          "right": "insure it"
+        },
+        {
+          "id": "b",
+          "left": "losing a \\$15 hat",
+          "right": "keep it"
+        },
+        {
+          "id": "c",
+          "left": "slipping in the bathtub",
+          "right": "lower it with a rubber mat"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Large, small, or easy to prevent?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Pass on what could ruin you, and carry what is small.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "t-pot",
+      "type": "numeric",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "500 people insure bikes worth \\$800 each. In a year, 25 bikes are stolen. How many dollars must each person pay just to cover the thefts?",
+      "answer": 40,
+      "mistakes": [
+        {
+          "answer": 20000,
+          "feedback": "This is the whole pot."
+        },
+        {
+          "answer": 800,
+          "feedback": "This is one bike."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How much do all the thefts cost together? Who shares it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20,000 ÷ 500 = 40.",
+      "difficulty": 2.0,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-deductible",
+      "type": "numeric",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "A crash does \\$3,200 of damage to Nia’s car. Her deductible is \\$750. How many dollars does the company pay?",
+      "answer": 2450,
+      "mistakes": [
+        {
+          "answer": 750,
+          "feedback": "This is her part."
+        },
+        {
+          "answer": 3950,
+          "feedback": "Take it off the damage."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The deductible is her part.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3,200 − 750 = 2,450.",
+      "difficulty": 1.55,
+      "unit": "dollars",
+      "sources": ["deductible"]
+    },
+    {
+      "id": "t-course",
+      "type": "choice",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "Why does an insurance company give a discount for a safe-driving course?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It expects fewer claims."
+        },
+        {
+          "id": "b",
+          "text": "The state pays the company for each student.",
+          "feedback": "No such payment is needed."
+        },
+        {
+          "id": "c",
+          "text": "The course makes the car worth more.",
+          "feedback": "The car stays the same."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does it cost the company if you crash?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Fewer or smaller claims are worth more to it than the discount.",
+      "difficulty": 2.0,
+      "sources": ["handbook"]
+    },
+    {
+      "id": "t-warranty",
+      "type": "numeric",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "A phone plan costs \\$12 a month for 24 months. There is a 20% chance of a \\$350 repair in that time, and each repair has a \\$50 fee in the plan. How many dollars more does the plan cost, on average, than having no plan?",
+      "answer": 228,
+      "mistakes": [
+        {
+          "answer": 218,
+          "feedback": "Count the fee in one case of five."
+        },
+        {
+          "answer": 288,
+          "feedback": "Take off the repairs that you would pay without the plan."
+        },
+        {
+          "answer": 298,
+          "feedback": "Take off the repairs that you would pay without the plan."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Work out what each way costs on average. The fee is due only in some cases.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Plan: 288 + 10 = 298. No plan: 70. 298 − 70 = 228.",
+      "difficulty": 2.45,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-type",
+      "type": "choice",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "Two people of the same age choose different amounts of insurance. Which reason has to do with risk *attitude*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One of them has three children.",
+          "feedback": "This is about need."
+        },
+        {
+          "id": "b",
+          "text": "One of them lives in a town with floods.",
+          "feedback": "This is about exposure."
+        },
+        {
+          "id": "c",
+          "text": "One of them hates surprises."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is about feelings?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Need, exposure and price differ from person to person. The attitude is how much a possible loss worries them.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "t-wasted",
+      "type": "choice",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "Uma never had a claim in 12 years and wants to end her home insurance. “All wasted!” What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“True. After 12 years, a fire is less likely.”",
+          "feedback": "The chance is the same each year."
+        },
+        {
+          "id": "b",
+          "text": "“You paid for cover, and you had it on every day.”"
+        },
+        {
+          "id": "c",
+          "text": "“Wait one more year, then they pay you back.”",
+          "feedback": "Premiums are not paid back."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did she buy?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Luck in the past does not change the risk of next year. The house is still her largest thing.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-fit",
+      "type": "match",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "Match each person with the cover that matters most to them now, besides health insurance.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Ike, 29, father of a baby, only earner",
+          "right": "life insurance"
+        },
+        {
+          "id": "b",
+          "left": "Jo, 23, single, dances for a living",
+          "right": "disability insurance"
+        },
+        {
+          "id": "c",
+          "left": "Kit, 21, no car, rents a room with a \\$2,000 camera",
+          "right": "renter’s insurance"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What would each one lose, and who else would?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Family, job and way of life decide. Jo has nobody who depends on her, but a broken foot ends her pay.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "t-young",
+      "type": "choice",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "When does a young adult *first* need life insurance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "on the 18th birthday",
+          "feedback": "Age alone does not decide it."
+        },
+        {
+          "id": "b",
+          "text": "with the first car, because the law asks for it",
+          "feedback": "This calls for liability cover."
+        },
+        {
+          "id": "c",
+          "text": "when somebody would be in trouble without their pay"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "For whom is this insurance?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A child, a partner, or a parent who cosigned a loan: they are the reason. Without them, health and disability cover come first.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-trade",
+      "type": "choice",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "Policy A: \\$1,300 a year, deductible \\$500. Policy B: \\$1,000 a year, deductible \\$2,000. Len has \\$600 in savings. What fits him better, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "B, because it saves him \\$300 in each year",
+          "feedback": "After a crash, he could not pay \\$2,000."
+        },
+        {
+          "id": "b",
+          "text": "A, because he can pay \\$500 but not \\$2,000"
+        },
+        {
+          "id": "c",
+          "text": "B, because careful people never have a crash",
+          "feedback": "Others can hit him, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens after a crash next week?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A lower premium means that you carry more of the loss. This works only with savings as large as the deductible.",
+      "difficulty": 2.45,
+      "sources": ["deductible"]
+    },
+    {
+      "id": "t-cheaper",
+      "type": "multi",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "Which can lower the premium of a car? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a car that is cheaper to repair"
+        },
+        {
+          "id": "b",
+          "text": "driving 6,000 miles a year in place of 15,000"
+        },
+        {
+          "id": "c",
+          "text": "a speeding ticket",
+          "feedback": "It raises the premium."
+        },
+        {
+          "id": "d",
+          "text": "a higher deductible"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "Which makes a claim smaller or less likely?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A cheaper car, fewer miles and a larger share of your own: all three cost the company less.",
+      "difficulty": 1.55,
+      "sources": ["handbook"]
+    },
+    {
+      "id": "t-contract",
+      "type": "multi",
+      "skills": ["social-studies.economics.insurance-choices"],
+      "prompt": "What does a service contract for a washer have *in common* with insurance? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "You pay now for something that may happen later."
+        },
+        {
+          "id": "b",
+          "text": "You may never use it."
+        },
+        {
+          "id": "c",
+          "text": "It protects you from a loss that could ruin you.",
+          "feedback": "A new washer does not ruin most people."
+        },
+        {
+          "id": "d",
+          "text": "It has terms that leave some damage out."
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "Think of a car policy. Which sentences fit both?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both share a risk for a price. The difference is the size of the loss: insurance is worth it for large ones.",
+      "difficulty": 2.0,
+      "sources": ["service"]
+    }
+  ]
+}

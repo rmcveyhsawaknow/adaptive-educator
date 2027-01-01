@@ -20,6 +20,78 @@
       "body": "- *Friends*: “All of us have one!”\n- *Ads*: “Only today! Buy now!”\n- *Price*: “It is so cheap!”\n- *Feelings*: you are sad, mad or bored.\n\nWhen friends push you, it is called **peer pressure**."
     },
     {
+      "id": "try-price",
+      "type": "check",
+      "title": "Is it the price?",
+      "item": {
+        "id": "push-price",
+        "type": "match",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "What pushes each one to buy?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“Three pens for \\$1! I have ten pens, but this is so cheap.”",
+            "right": "the price"
+          },
+          {
+            "id": "b",
+            "left": "“My best friend has it, so I need it.”",
+            "right": "a friend"
+          },
+          {
+            "id": "c",
+            "left": "“The song in the ad says that I will be cool.”",
+            "right": "an ad"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each one talk about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A low price is only good if you need the thing.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-type",
+      "type": "check",
+      "title": "What are they like?",
+      "item": {
+        "id": "money-type",
+        "type": "match",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "People act in different ways with money. Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Ann gets \\$10 and spends it in an hour.",
+            "right": "spends fast"
+          },
+          {
+            "id": "b",
+            "left": "Ben has \\$90, and will not buy a warm hat.",
+            "right": "holds on to each cent"
+          },
+          {
+            "id": "c",
+            "left": "Cy gives a part of his money each week.",
+            "right": "loves to give"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each one do with it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No way is always best. Ann can wait a day. Ben can buy what he needs.",
+        "difficulty": -0.6
+      }
+    },
+    {
       "id": "you",
       "type": "text",
       "title": "What are you like?",
@@ -31,6 +103,41 @@
       "title": "Whom can you trust?",
       "body": "An **ad** wants to sell. So look for somebody who does *not* sell it. Read a test in a library magazine. Ask a person who has had it for a long time. Ask two people, not one.",
       "sources": ["handbook"]
+    },
+    {
+      "id": "try-trust",
+      "type": "check",
+      "title": "Whom do you ask?",
+      "item": {
+        "id": "trust-all",
+        "type": "multi",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "You want a good backpack. Whom can you trust most? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a girl who has had hers for two years"
+          },
+          {
+            "id": "b",
+            "text": "the ad on a bus",
+            "feedback": "The maker pays for the ad."
+          },
+          {
+            "id": "c",
+            "text": "a test in a library magazine"
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Who does not sell it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People who do not sell it have no reason to hide the bad sides.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "worked",

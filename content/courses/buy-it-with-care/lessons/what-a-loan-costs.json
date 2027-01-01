@@ -5,7 +5,7 @@
   "summary": "Compare lenders by their yearly rate, work out an APR, and spot a rate that will jump.",
   "skills": ["social-studies.economics.cost-of-credit"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -17,14 +17,14 @@
       "id": "apr",
       "type": "text",
       "title": "One number for all loans",
-      "body": "Lenders show the cost of a loan as the **APR**, the annual percentage rate. It says what the loan costs *in one year*, as a percent of the loan. It counts interest and most fees. By law, lenders must show it. So you can compare.",
+      "body": "Lenders show the cost of a loan as the **APR**, the annual percentage rate. It says what the loan costs *in one year*, as a percent of the loan. It counts interest and most fees. By law, lenders must show it. So you can compare.\n\nThe math is easy if you pay all of it back in *one sum after a year*. If you pay it back month by month, you owe less and less. Then the same dollars of interest mean a *higher* APR. The lender has to work it out for you.",
       "sources": ["apr"]
     },
     {
       "id": "worked",
       "type": "example",
       "title": "Find the APR",
-      "problem": "You borrow \\$400 for one year. You pay \\$48 of interest and fees.",
+      "problem": "You borrow \\$400. After one year, you pay it back in one sum, plus \\$48 of interest and fees.",
       "work": ["48 ÷ 400 = 0.12.", "0.12 = 12%."],
       "answer": "The APR is 12%. For Mr. Lund: \\$15 for two weeks is 15%. A year has 26 times two weeks. 26 × 15 = 390%."
     },
@@ -40,6 +40,81 @@
       "sources": ["payday", "basics"]
     },
     {
+      "id": "fees-too",
+      "type": "text",
+      "title": "Rate and fees",
+      "body": "Two lenders with the same rate can still differ. One takes a fee to open the loan, one a fee if you pay late, and one a fee if you pay back *early*. The APR counts the fees that you must pay to get the loan. It does not count late fees. So ask: “Which fees can come, and when?”",
+      "sources": ["apr", "basics"]
+    },
+    {
+      "id": "try-fees",
+      "type": "check",
+      "title": "Same rate, other fees",
+      "item": {
+        "id": "fee-compare",
+        "type": "numeric",
+        "skills": ["social-studies.economics.cost-of-credit"],
+        "prompt": "You need \\$1,000 for one year. Lender A: 9% interest and a fee of \\$60. Lender B: 12% interest and no fee. How many dollars do you save with the cheaper lender?",
+        "answer": 30,
+        "mistakes": [
+          {
+            "answer": 90,
+            "feedback": "This is the interest of A. Add its fee."
+          },
+          {
+            "answer": 120,
+            "feedback": "This is the cost of B."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Work out the whole cost for each one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A: 90 + 60 = 150. B: 120. So the lender with the higher rate is \\$30 cheaper.",
+        "difficulty": 1.35,
+        "unit": "dollars",
+        "sources": ["apr"]
+      }
+    },
+    {
+      "id": "try-market",
+      "type": "check",
+      "title": "When the market moves",
+      "item": {
+        "id": "market-all",
+        "type": "choice",
+        "skills": ["social-studies.economics.cost-of-credit"],
+        "prompt": "Last year, banks could get money for 2%. Now they pay 5%. Kim asks for a car loan. What will she see?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Most lenders ask for a higher rate."
+          },
+          {
+            "id": "b",
+            "text": "Her rate depends only on her record.",
+            "feedback": "The record counts, but so does the market."
+          },
+          {
+            "id": "c",
+            "text": "Banks ask for less, because money is worth less.",
+            "feedback": "They pay more, so they ask for more."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who pays the bank’s higher cost?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two things make a rate: what money costs the bank, and how risky the loan is.",
+        "difficulty": 1.35
+      }
+    },
+    {
       "id": "try-apr",
       "type": "check",
       "title": "Your turn",
@@ -47,7 +122,7 @@
         "id": "apr-find",
         "type": "numeric",
         "skills": ["social-studies.economics.cost-of-credit"],
-        "prompt": "A loan of \\$250 for one year costs \\$40 in interest and fees. What is the APR, in percent?",
+        "prompt": "You borrow \\$250 and pay it back in one sum after a year. Interest and fees are \\$40. What is the APR, in percent?",
         "answer": 16,
         "mistakes": [
           {
@@ -137,6 +212,43 @@
       "title": "The rate that jumps",
       "body": "“0% for 6 months!” This is an **introductory rate**. Read on: “After that, 26%.” If you pay more than 60 days late, the low rate can end sooner. A late fee can come after one day.\n\nIt is fine if you can pay it all back in six months. If not, look at the rate that comes *after*.",
       "sources": ["late-rate"]
+    },
+    {
+      "id": "try-late",
+      "type": "check",
+      "title": "One missed payment",
+      "item": {
+        "id": "late-intro",
+        "type": "choice",
+        "skills": ["social-studies.economics.cost-of-credit"],
+        "prompt": "Jo’s card has “0% for 12 months, then 25%”. She pays nothing in months 3, 4 and 5. What can happen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, since 0% is promised for the whole year.",
+            "feedback": "Read what stands after it."
+          },
+          {
+            "id": "b",
+            "text": "The debt is gone after 12 months.",
+            "feedback": "She still owes all of it."
+          },
+          {
+            "id": "c",
+            "text": "Late fees come, and the 25% can start now."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the text say about 60 days?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After more than 60 days without a payment, the low rate can end. So put the smallest payment on automatic, at least.",
+        "difficulty": 1.35,
+        "sources": ["late-rate"]
+      }
     },
     {
       "id": "try-intro",
