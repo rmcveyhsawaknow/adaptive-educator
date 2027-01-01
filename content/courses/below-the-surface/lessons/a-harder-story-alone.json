@@ -1,0 +1,258 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-harder-story-alone",
+  "title": "A harder story, alone",
+  "summary": "You read a second whole story, with longer sentences, and find out what it says beyond its plot.",
+  "skills": [
+    "ela.literature.infer-and-cite",
+    "ela.literature.theme-development",
+    "ela.literature.characters-and-events"
+  ],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-parts",
+        "type": "choice",
+        "skills": ["ela.literature.infer-and-cite"],
+        "prompt": "You have read the first part of a long story. What do you do before the next part?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Say in one sentence what has happened."
+          },
+          {
+            "id": "b",
+            "text": "Look up each word that you did not know.",
+            "feedback": "Would you still be in the story after that?"
+          },
+          {
+            "id": "c",
+            "text": "Read the last lines first, to know how it ends.",
+            "feedback": "What would you lose?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How do you find out if you have understood it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If you can say it in one sentence, you can go on. If not, read the part again.",
+        "difficulty": 0.6
+      }
+    },
+    {
+      "id": "scale-one",
+      "type": "text",
+      "title": "The scale, part 1",
+      "body": "*(This story was written for this course.)*\n\nIn the market hall of Harrow Cross there stood a brass scale so old that people no longer thought of it as a machine; they thought of it, rather, as a stern but reliable aunt. Nobody in the valley bought wool, seed or honey without carrying it first to the scale, where Mr. Pell, the weighmaster, set the weights upon the opposite pan, waited until the needle had finished trembling, and announced the result in a voice that had never been known to hesitate. When his eyes began to fail, he took on an apprentice, a quiet girl named Odile, who had been chosen, he explained to the astonished council, because she was the only one who had asked him what happened if the scale was wrong.\n\n“And what did you answer?” inquired the mayor.\n\n“That it never had been,” said Mr. Pell. “But I have been thinking about her question ever since.”"
+    },
+    {
+      "id": "scale-two",
+      "type": "text",
+      "title": "The scale, part 2",
+      "body": "For a year, Odile polished, carried and recorded, and said little. Then, on a wet evening in October, when the hall was empty, she did what nobody had done within living memory: she weighed the same sack of seed first upon one pan and then upon the other, and compared. The two results should have been identical, and they were not. She repeated the experiment until the lamp burned low.\n\nA century of use had worn away one arm of the scale, so slightly that no eye could detect it; but whoever laid goods upon the left pan, as everybody did, since it stood nearer to the door, was credited with a little less than they had brought. One honest ounce in every fifty had been disappearing for years, and nobody had stolen it."
+    },
+    {
+      "id": "scale-three",
+      "type": "text",
+      "title": "The scale, part 3",
+      "body": "She found Mr. Pell at his supper and laid her figures beside his plate. He held the paper close to his face and read it as slowly as if it had been a letter from someone whom he had wronged.\n\n“We could repair the arm tonight,” said Odile carefully, “and say nothing. From tomorrow on, it would be right.”\n\n“From tomorrow on,” the old man repeated. He folded his napkin. “And which would you rather have them trust, the scale or us?”\n\nOn Saturday, when the hall was at its fullest, Mr. Pell climbed with some difficulty upon a crate and, in the voice that had never been known to hesitate, hesitated. Then he told them everything. There was a silence, and after it a good deal of noise; two farmers demanded their ounces back to the time of their grandfathers, and one woman laughed until she had to sit down. But on the following Saturday they all came again, with their wool, their seed and their honey; and each of them, before lifting a sack onto the pan, paused and looked, not at the needle, but at the girl who was watching it."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How does Mr. Pell change between part 1 and part 3?",
+      "work": [
+        "Part 1: his voice “had never been known to hesitate.” He says that the scale has never been wrong.",
+        "A crack is there already: “I have been thinking about her question ever since.”",
+        "Part 3: his voice, “that had never been known to hesitate, **hesitated**.” The same words come back, and now they turn around."
+      ],
+      "answer": "He was sure, and he learns to admit a mistake. The story shows it by repeating a phrase and breaking it."
+    },
+    {
+      "id": "try-nobody",
+      "type": "check",
+      "title": "A loss with no thief",
+      "item": {
+        "id": "scale-nobody",
+        "type": "choice",
+        "skills": ["ela.literature.infer-and-cite"],
+        "prompt": "“… and **nobody had stolen it**.” What does this tell you about the lost ounces?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The farmers had never brought as much as they said they had.",
+            "feedback": "What was worn: the farmers’ honesty, or the scale?"
+          },
+          {
+            "id": "b",
+            "text": "Odile thinks that Mr. Pell has kept them for himself.",
+            "feedback": "How does he read her paper?"
+          },
+          {
+            "id": "c",
+            "text": "A wrong can be done to people without anyone wanting it."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who got the ounces? Who is to blame?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The scale took them, and no one knew. This makes the choice in part 3 so hard: nobody is guilty, and yet somebody has to say it.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "try-offer",
+      "type": "check",
+      "title": "An offer at supper",
+      "item": {
+        "id": "scale-offer",
+        "type": "choice",
+        "skills": ["ela.literature.characters-and-events"],
+        "prompt": "Odile says that they could repair the arm “and say nothing.” What does Mr. Pell’s question do in the scene?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes both of them see that silence would cost them the trust of the town."
+          },
+          {
+            "id": "b",
+            "text": "It shows that he is angry with her, since she has tested his scale without asking him.",
+            "feedback": "Does he scold her? What does he ask about?"
+          },
+          {
+            "id": "c",
+            "text": "It shows that he has not understood her figures.",
+            "feedback": "What does he repeat, and how?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "“The scale or us?” Which of the two can be repaired in one night?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The arm can be repaired in secret, but trust can’t. After this question, there is only one way left.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "try-theme",
+      "type": "check",
+      "title": "The whole story",
+      "item": {
+        "id": "scale-theme",
+        "type": "choice",
+        "skills": ["ela.literature.theme-development"],
+        "prompt": "Which **theme** do all three parts carry?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Old tools should be replaced by new and better ones before they wear out.",
+            "feedback": "Do they buy a new scale at the end?"
+          },
+          {
+            "id": "b",
+            "text": "People earn trust by owning up to a mistake, and not by never making one."
+          },
+          {
+            "id": "c",
+            "text": "Children always see more clearly than grown-ups do.",
+            "feedback": "Who decides to tell the town?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where do the people look at the end, and where did they look before?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At first, they trust the scale. At the end, they look at the girl. They trust people who told them the truth.",
+        "difficulty": 1.15
+      },
+      "others": [
+        {
+          "id": "scale-easy",
+          "type": "choice",
+          "skills": ["ela.literature.theme-development"],
+          "prompt": "What **happens** at the end of the story?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The people come back to have their goods weighed."
+            },
+            {
+              "id": "b",
+              "text": "The scale is sold to another town in the valley.",
+              "feedback": "Is there a word about a sale?"
+            },
+            {
+              "id": "c",
+              "text": "Mr. Pell blames Odile in front of everyone.",
+              "feedback": "Whom does he speak about on the crate?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at the last sentence: who comes, and with what?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They come again on the following Saturday. That is the event. The theme says what it means.",
+          "difficulty": 0.6
+        },
+        {
+          "id": "scale-hard",
+          "type": "choice",
+          "skills": ["ela.literature.theme-development"],
+          "prompt": "At the start, the scale is “a stern but reliable **aunt**.” How does the last sentence answer this picture?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It shows that the aunt was only a dream of the people in the valley.",
+              "feedback": "Did they dream the scale?"
+            },
+            {
+              "id": "b",
+              "text": "It makes the picture stronger, since the scale is now even more like a person.",
+              "feedback": "Where do they look at the end?"
+            },
+            {
+              "id": "c",
+              "text": "It takes the trust that a thing was given, and gives it to a real person."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "First a thing is treated as a person. Who gets that trust at the end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They had treated a machine as one of the family. Now they look past the needle, at a person who watches over it.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you read a scene from a play and a poem, each one as a whole."
+    }
+  ]
+}
