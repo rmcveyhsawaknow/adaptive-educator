@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "risk-check",
-  "minutes": 27,
+  "minutes": 31,
   "title": "Show what you know: return and risk",
-  "summary": "Fifteen questions about return, risk, prices, inflation and costs.",
+  "summary": "Seventeen questions about return, risk, prices, inflation and costs.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -465,6 +465,68 @@
       "explanation": "The gain is 120. Trades cost 70 and the fund 10. 120 − 80 = 40, so two thirds of the gain went to costs.",
       "difficulty": 2.75,
       "unit": "dollars"
+    },
+    {
+      "id": "t-growth-why",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Why do people expect a higher return from a growth stock than from a value stock?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Growth stocks pay the larger dividends.",
+          "feedback": "Mostly they pay none."
+        },
+        {
+          "id": "b",
+          "text": "They hope that the firm will earn far more one day, and take a larger risk for it."
+        },
+        {
+          "id": "c",
+          "text": "The law promises a higher return for young firms.",
+          "feedback": "Nobody promises a return."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is paid for with more risk?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Nobody would take the larger risk for the same return. The hope can also fail.",
+      "difficulty": 2.3,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-cd-rate",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "You want to lock in your money for one year. A bank’s page shows: “Savings 0.5% APY. CD, 1 year: 4.1% APY. CD, 5 years: 3.8% APY. Personal loan, 1 year: 11.0% APR.” What does the bank pay you, in percent?",
+      "answer": 4.1,
+      "mistakes": [
+        {
+          "answer": 11,
+          "feedback": "This is a loan. You would pay this rate."
+        },
+        {
+          "answer": 0.5,
+          "feedback": "This is the savings account."
+        },
+        {
+          "answer": 3.8,
+          "feedback": "This is the CD for five years."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which line is a CD, and which one is for one year?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The APY of the one-year CD counts. An APR is the price of a loan.",
+      "difficulty": 1.8,
+      "unit": "percent"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "credit-and-risk-check",
-  "minutes": 24,
+  "minutes": 29,
   "title": "Show what you know: bad luck",
-  "summary": "Fifteen questions about risks, insurance, warranties and thieves.",
+  "summary": "Eighteen questions about risks, insurance, warranties and thieves.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -478,6 +478,103 @@
       ],
       "explanation": "Cover the value of your things. Your savings carry the deductible.",
       "difficulty": 1.85
+    },
+    {
+      "id": "t-year-all",
+      "type": "numeric",
+      "skills": ["social-studies.economics.risk-and-cover"],
+      "prompt": "Plan: \\$50 a month. Each visit has a copayment of \\$20. For a hospital bill, the deductible is \\$400, then coinsurance is 10%. Noa has 5 visits and one hospital bill of \\$2,400. How many dollars does she pay in the whole year?",
+      "answer": 1300,
+      "mistakes": [
+        {
+          "answer": 700,
+          "feedback": "Add the premium for 12 months."
+        },
+        {
+          "answer": 1200,
+          "feedback": "Add the copayments for 5 visits."
+        },
+        {
+          "answer": 1100,
+          "feedback": "Add the coinsurance: 10% of the rest."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Go through the four words, one by one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "600 + 5 × 20 + 400 + 10% of 2,000 = 600 + 100 + 400 + 200 = 1,300.",
+      "difficulty": 1.85,
+      "unit": "dollars",
+      "sources": ["health-words"]
+    },
+    {
+      "id": "t-driver",
+      "type": "match",
+      "skills": ["social-studies.economics.risk-and-cover"],
+      "prompt": "How does each driver deal with the risk of a crash?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Al buys car insurance.",
+          "right": "transfer"
+        },
+        {
+          "id": "b",
+          "left": "Bea drives slower in the rain.",
+          "right": "reduce"
+        },
+        {
+          "id": "c",
+          "left": "Cal takes the train when it snows.",
+          "right": "avoid"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Gone, smaller, or somebody else’s?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Insurance does not stop a crash. It pays for it.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "t-plan-kinds",
+      "type": "multi",
+      "skills": ["social-studies.economics.risk-and-cover"],
+      "prompt": "For which things do shops often offer an extended warranty? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a game console"
+        },
+        {
+          "id": "b",
+          "text": "a washing machine"
+        },
+        {
+          "id": "c",
+          "text": "a movie ticket",
+          "feedback": "There is nothing to repair."
+        },
+        {
+          "id": "d",
+          "text": "a used car"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What can break and be repaired?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Before you say yes, compare the price of the plan with the average repair.",
+      "difficulty": 0.9,
+      "sources": ["service"]
     }
   ]
 }
