@@ -1,0 +1,249 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "corners-jumps-and-roots",
+  "title": "Corners, jumps and roots",
+  "summary": "Draw functions in pieces, steps, absolute values, square roots and cube roots.",
+  "skills": ["math.functions.graph-kinds"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-zeros",
+        "type": "numeric",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "What is the larger zero of y = (x − 2)(x + 9)?",
+        "answer": 2,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "Put 9 in. Is the result 0?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "When is one of the two factors 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 and −9 are the zeros.",
+        "difficulty": 1.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two hours and one minute",
+      "body": "A garage (made up) asks 2 dollars for up to 2 hours, 4 dollars for more than 2 and up to 4 hours, and 6 dollars for more than 4 and up to 6. One minute too long, and the price jumps. No line and no parabola can do this."
+    },
+    {
+      "id": "steps",
+      "type": "image",
+      "title": "A graph that jumps",
+      "image": {
+        "src": "media/v-and-steps.svg",
+        "alt": "Three level pieces at 2, 4 and 6 dollars, each 2 hours long. Each piece has an open dot at its left end and a full dot at its right end."
+      },
+      "body": "This is a **step function**. Each piece is level, and then the graph jumps. At 2 hours there are two dots: the **full** one counts, so 2 hours cost 2 dollars. The **open** one does not count.\n\nA **piecewise function** has a rule of its own for each part. The pieces may also be slanted or curved. Draw each rule only on its part, and ask at each border: which piece does this point belong to?",
+      "sources": ["im-pieces"]
+    },
+    {
+      "id": "vee",
+      "type": "image",
+      "title": "The distance: absolute value",
+      "image": {
+        "src": "media/vee.svg",
+        "alt": "A graph like the letter V with its corner at (2, −3). It crosses the x-axis at −1 and 5, and the y-axis at −1."
+      },
+      "body": "|x| is how far x is from 0. Its graph is a V. Here is y = |x − 2| − 3. The corner lies where the inside is 0: at x = 2, with y = −3. From there, go up by 1 for each step to both sides. Really it has two pieces: x − 5 for x ≥ 2, and −x − 1 for x < 2.",
+      "sources": ["im-absolute"]
+    },
+    {
+      "id": "roots",
+      "type": "image",
+      "title": "Two roots",
+      "image": {
+        "src": "media/roots.svg",
+        "alt": "The square root starts at (0, 0) and rises through (4, 2) and (9, 3). The cube root goes through (−8, −2), (0, 0) and (8, 2)."
+      },
+      "body": "**Square root**, $y = \\sqrt{x}$: it starts at (0, 0), since a negative number has no real square root. Mark squares: (1, 1), (4, 2), (9, 3).\n\n**Cube root**, $y = \\sqrt[3]{x}$: it goes on to both sides, because (−2)³ = −8. Mark cubes: (−8, −2), (−1, −1), (0, 0), (1, 1), (8, 2).\n\nBoth rise more and more slowly. A number inside moves the start: $\\sqrt{x - 3}$ starts at x = 3."
+    },
+    {
+      "id": "draw-root",
+      "type": "example",
+      "title": "Draw a moved root",
+      "problem": "Sketch $y = \\sqrt{x + 4} - 1$.",
+      "work": [
+        "The start: the inside is 0 at x = −4, and there y = −1.",
+        "Go on with squares: inside 1 at x = −3 gives 0. Inside 4 at x = 0 gives 1. Inside 9 at x = 5 gives 2.",
+        "Draw a curve that rises from (−4, −1) and bends to the right."
+      ],
+      "answer": "It starts at (−4, −1), crosses the x-axis at −3, and crosses the y-axis at 1."
+    },
+    {
+      "id": "try-border",
+      "type": "check",
+      "title": "At the border",
+      "item": {
+        "id": "border-value",
+        "type": "numeric",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "f(x) = x + 3 for x < 2, and f(x) = 10 − x for x ≥ 2. What is f(2)?",
+        "answer": 8,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "That rule holds only for x below 2."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which rule includes 2 itself?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 belongs to the second piece: 10 − 2 = 8. At 5 stands an open dot.",
+        "difficulty": 1.9
+      },
+      "others": [
+        {
+          "id": "step-easy",
+          "type": "numeric",
+          "skills": ["math.functions.graph-kinds"],
+          "prompt": "In the garage of the picture, what do exactly 4 hours cost, in dollars?",
+          "answer": 4,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "The open dot does not count. Look for the full one."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Look for the full dot at 4 hours.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The full dot at 4 hours lies at 4 dollars.",
+          "difficulty": 1.6,
+          "unit": "$"
+        },
+        {
+          "id": "piece-hard",
+          "type": "numeric",
+          "skills": ["math.functions.graph-kinds"],
+          "prompt": "f(x) = 2x for x ≤ 3, and f(x) = x + k for x > 3. Which k closes the gap, so that the graph does not jump?",
+          "answer": 3,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "That is the height at the border. Then 3 + k = 6."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Both pieces have to reach the same height at x = 3.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 × 3 = 6, and 3 + k = 6. So k = 3.",
+          "difficulty": 2.6
+        }
+      ]
+    },
+    {
+      "id": "try-corner",
+      "type": "check",
+      "title": "Find the corner",
+      "item": {
+        "id": "corner-place",
+        "type": "choice",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "Where is the corner of y = |x + 5| + 2?",
+        "options": [
+          {
+            "id": "a",
+            "text": "(−5, 2)"
+          },
+          {
+            "id": "b",
+            "text": "(5, 2)",
+            "feedback": "Put 5 in: the inside is 10, and not 0."
+          },
+          {
+            "id": "c",
+            "text": "(−5, −2)",
+            "feedback": "The number outside is added as it stands."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "For which x is the inside 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "x + 5 = 0 at x = −5, and there y = 2.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-root",
+      "type": "check",
+      "title": "Root to root",
+      "item": {
+        "id": "root-match",
+        "type": "match",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "Match each function with what is true of its graph.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "$y = \\sqrt{x - 6}$",
+            "right": "starts at (6, 0)"
+          },
+          {
+            "id": "b",
+            "left": "$y = \\sqrt{x} - 6$",
+            "right": "starts at (0, −6)"
+          },
+          {
+            "id": "c",
+            "left": "$y = \\sqrt[3]{x}$",
+            "right": "has no start and no end"
+          },
+          {
+            "id": "d",
+            "left": "y = |x − 6|",
+            "right": "has a corner at (6, 0)"
+          }
+        ],
+        "hints": [
+          {
+            "text": "For which x is the inside 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A number inside moves the graph across, and a number outside moves it up or down.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "The square root of −4 is no real number. The cube root of −8 is −2.\n\nWhy does one work and the other one not?",
+      "work": ["What is the sign of a number times itself? And times itself twice?"],
+      "answer": "A real number times itself is never negative, so nothing gives −4. But three negative factors give a negative result: (−2)(−2)(−2) = −8."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Zeros and ends”. You draw polynomials with higher powers."
+    }
+  ]
+}

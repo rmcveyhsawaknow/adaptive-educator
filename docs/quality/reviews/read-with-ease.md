@@ -1,8 +1,8 @@
 # Review of Read with ease
 
 - Verdict: passed
-- Fingerprint: 5a1c6165362bd7d2
-- Reviewed: 2026-12-31
+- Fingerprint: bf8a7dc2bf8841bd
+- Reviewed: 2027-01-01
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -40,3 +40,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: six lessons, on hard words, reading for a reason, staying on track and harder texts, and on reading aloud, two of them with a helper. Taught, practiced by every learner and tested: RF.3.3 (.a,.b,.d), RF.3.4 (.a-.c), RF.5.4 (.a-.c), L.4.4.c. The review asked for US words in two questions. The review also asked for wrong options that are as long as the right one. In the lessons with a helper, everything that the helper ticks is asked of the learner. No grown-up has tried them with a child yet. Every new and changed step was read and answered, and new sources and pictures were opened. The changed lessons and the test were played in flat view with the keyboard on a desktop, the new lessons in 3D, too.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. In “Read a harder text”, the helper now ticks how long the learner stops after two lines of the poem, as the signs ask. The lesson teaches it in “Plan your voice”. It was played in 3D and in flat view with the keyboard on a desktop. Can wait: no person has tried the task with the helper. Each changed line was compared with the question, story or text that it belongs to.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: how fast to read, a reason to read, a poem in the task with the helper, and a question in the test. Everything the helper ticks is asked of the learner. The review had no points. The lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. Can wait: no person has tried the task with a helper. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2027-01-01, [#1553](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1553), rechecked by the Quality team, not the author. The course only names RF.4.4 in addition. Its parts are taught and practiced: reading for a reason, reading aloud in groups of words, and going back when something does not make sense. The whole change was read, and every answer and reply was checked.

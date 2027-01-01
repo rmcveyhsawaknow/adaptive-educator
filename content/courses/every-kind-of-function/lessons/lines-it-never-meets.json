@@ -1,0 +1,268 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "lines-it-never-meets",
+  "title": "Lines it never meets",
+  "summary": "Draw a function with x in the denominator: zeros, asymptotes and ends.",
+  "skills": ["math.functions.graph-kinds"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ends",
+        "type": "choice",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "Where do the ends of y = −3x² + x go?",
+        "options": [
+          {
+            "id": "a",
+            "text": "left up, right down",
+            "feedback": "That is for odd powers."
+          },
+          {
+            "id": "b",
+            "text": "both up",
+            "feedback": "The number before the largest power is negative."
+          },
+          {
+            "id": "c",
+            "text": "both down"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "The largest power is −3x².",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Even and negative: both ends go down.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The price of one shirt",
+      "body": "A screen for printing shirts costs 120 dollars, and each shirt 4 dollars more (made up). One shirt alone costs 124 dollars. With 20 shirts, each one costs 10. With a million, nearly 4. Can it ever be exactly 4? No, a tiny part of the 120 is always left."
+    },
+    {
+      "id": "cost",
+      "type": "image",
+      "title": "Coming close",
+      "image": {
+        "src": "media/paint-cost.svg",
+        "alt": "A curve that falls quickly and then flattens out above a dashed line at 4 dollars. It goes through 10 shirts and 16 dollars, and 40 shirts and 7 dollars."
+      },
+      "body": "The cost for each shirt is $y = \\frac{120 + 4x}{x} = 4 + \\frac{120}{x}$. For large x, the fraction nearly disappears. So the curve comes closer and closer to the line y = 4. Such a line is an **asymptote**. At x = 0 stands another one: you can’t divide by 0.",
+      "sources": ["im-level"]
+    },
+    {
+      "id": "full",
+      "type": "image",
+      "title": "What to mark",
+      "image": {
+        "src": "media/rational.svg",
+        "alt": "A curve in two parts around a dashed line at x = 2 and a dashed line at y = 1. It crosses the x-axis at −4 and the y-axis at −2."
+      },
+      "body": "Draw $y = \\frac{x + 4}{x - 2}$ in four steps:\n\n1. **Bottom 0**: at x = 2. Draw the vertical asymptote x = 2.\n2. **Top 0**: at x = −4. This is the zero.\n3. **Far out**: x + 4 and x − 2 are nearly the same there. So y comes close to 1. Draw the level asymptote y = 1.\n4. **x = 0**: y = 4 ÷ (−2) = −2. Test a point on the other side: x = 5 gives 9 ÷ 3 = 3.\n\nThen draw two parts that cling to both lines.",
+      "sources": ["im-rational", "im-level"]
+    },
+    {
+      "id": "far",
+      "type": "text",
+      "title": "How to see the level line",
+      "body": "Compare the largest powers at the top and at the bottom:\n\n- **Same power**: divide the numbers in front. $\\frac{6x + 1}{2x - 5}$ comes close to 3.\n- **Larger at the bottom**: y comes close to 0, as in $\\frac{5}{x^2}$.\n- **Larger at the top**: there is no level line. The ends go up or down.",
+      "sources": ["im-level"]
+    },
+    {
+      "id": "draw",
+      "type": "example",
+      "title": "Another one",
+      "problem": "Find what to mark for $y = \\frac{2x - 6}{x + 1}$.",
+      "work": [
+        "Bottom 0 at x = −1: the vertical asymptote.",
+        "Top 0 at x = 3: the zero.",
+        "Same powers, 2 ÷ 1: the level asymptote y = 2.",
+        "x = 0 gives −6."
+      ],
+      "answer": "Two dashed lines, x = −1 and y = 2, and the points (3, 0) and (0, −6). On the left side, x = −3 gives −12 ÷ (−2) = 6."
+    },
+    {
+      "id": "try-vertical",
+      "type": "check",
+      "title": "The gap",
+      "item": {
+        "id": "vertical-line",
+        "type": "numeric",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "At which x does $y = \\frac{x - 7}{2x + 6}$ have its vertical asymptote?",
+        "answer": -3,
+        "mistakes": [
+          {
+            "answer": 7,
+            "feedback": "There the top is 0. That is the zero."
+          },
+          {
+            "answer": 3,
+            "feedback": "2 × 3 + 6 is 12, and not 0."
+          }
+        ],
+        "hints": [
+          {
+            "text": "When is the bottom 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2x + 6 = 0, so x = −3.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "try-level",
+      "type": "check",
+      "title": "The level line",
+      "item": {
+        "id": "level-line",
+        "type": "numeric",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "Which height does $y = \\frac{10x + 3}{5x - 8}$ come close to far out?",
+        "answer": 2,
+        "mistakes": [
+          {
+            "answer": -0.375,
+            "feedback": "That is the height at x = 0."
+          },
+          {
+            "answer": 5,
+            "feedback": "Divide 10 by 5."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Far out, only the largest powers count.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10x ÷ 5x = 2.",
+        "difficulty": 2.2
+      },
+      "others": [
+        {
+          "id": "level-easy",
+          "type": "numeric",
+          "skills": ["math.functions.graph-kinds"],
+          "prompt": "Which height does $y = 6 + \\frac{1}{x}$ come close to far out?",
+          "answer": 6,
+          "mistakes": [
+            {
+              "answer": 7,
+              "feedback": "That is the height at x = 1."
+            },
+            {
+              "answer": 0,
+              "feedback": "The fraction comes close to 0. What is left?"
+            }
+          ],
+          "hints": [
+            {
+              "text": "What does 1 ÷ 1,000,000 do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The fraction nearly disappears, and 6 is left.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "level-hard",
+          "type": "choice",
+          "skills": ["math.functions.graph-kinds"],
+          "prompt": "Which function has the zero 4, the vertical asymptote x = 1 and the level asymptote y = 3?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y = \\frac{x - 4}{3(x - 1)}$",
+              "feedback": "Far out, this comes close to ⅓."
+            },
+            {
+              "id": "b",
+              "text": "$y = \\frac{3(x - 4)}{x - 1}$"
+            },
+            {
+              "id": "c",
+              "text": "$y = \\frac{3(x - 1)}{x - 4}$",
+              "feedback": "Zero and gap have changed places."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "The top gives the zero, and the bottom the gap.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Top 0 at 4, bottom 0 at 1, and 3x ÷ x = 3.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-steps",
+      "type": "check",
+      "title": "What to mark",
+      "item": {
+        "id": "mark-match",
+        "type": "match",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "For $y = \\frac{x + 5}{x - 10}$, match each question with its answer.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Where is the zero?",
+            "right": "x = −5"
+          },
+          {
+            "id": "b",
+            "left": "Where is the gap?",
+            "right": "x = 10"
+          },
+          {
+            "id": "c",
+            "left": "Which height far out?",
+            "right": "y = 1"
+          },
+          {
+            "id": "d",
+            "left": "Where at x = 0?",
+            "right": "y = −0.5"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Top 0, bottom 0, largest powers, and x = 0.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Zero from the top, gap from the bottom, x ÷ x = 1, and 5 ÷ (−10) = −0.5.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Somebody draws the two parts of $y = \\frac{x + 4}{x - 2}$ joined by a line straight through x = 2.\n\nWhat is wrong with that?",
+      "work": ["What is the value at x = 1.99, and at x = 2.01?"],
+      "answer": "At 1.99 it is about −599, and at 2.01 about 601. At 2 itself there is no value. The line would say that the function takes values in between there, and it does not."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Growth, logs and waves”. Three more kinds, and then you draw in the lab."
+    }
+  ]
+}

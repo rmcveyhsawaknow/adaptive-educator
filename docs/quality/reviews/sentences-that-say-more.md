@@ -1,8 +1,8 @@
 # Review of Sentences that say more
 
 - Verdict: passed
-- Fingerprint: e4da74b80bfe09cf
-- Reviewed: 2026-12-31
+- Fingerprint: 1f79573e02b64278
+- Reviewed: 2027-01-01
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -41,3 +41,4 @@
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: three lessons, on had, has and will have, on states and ifs, and on longer and shorter sentences. Taught, practiced by every learner and tested: L.4.1.a, L.4.1.e, L.5.1.a, L.5.1.b, L.5.1.c, L.5.1.d, L.5.3.a, L.5.3.b. The review asked for wrong options that are as long as the right one. Every new and changed step was read and answered, and new sources and pictures were opened. The changed lessons and the test were played in flat view with the keyboard on a desktop, the new lessons in 3D, too. Can wait: the test has 30 questions, so a second, shorter one would help.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: _that_ and _which_, verbs with helpers, loose sentences, and a first test, so that the last test is shorter. The review had no points. The lessons and the tests were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. Corrected: the question on small helping verbs had two right answers. Each gap now tells what the speaker means, so only one verb fits. New: a question on “were” with “-ing”. The test was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2027-01-01, [#1553](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1553), rechecked by the Quality team, not the author. New: the lesson "Whole and right" on fragments, run-ons, _there, their, they’re_ and _to, too, two_, with four test questions (24 now), and the lesson "A page of your own" with a task for a helper. So the course now names L.4.1 with f and g, L.4.3, L.5.1 and L.5.3. Every change was read, and every new answer and reply was checked. The new lessons and the test play to the end, in flat view and in 3D. No person has tried the tasks with a helper yet.

@@ -1,0 +1,273 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-machine-for-right-triangles",
+  "title": "A machine for right triangles",
+  "summary": "Use identities to find out something about numbers.",
+  "skills": ["math.algebra.identities"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-trick",
+        "type": "numeric",
+        "skills": ["math.algebra.identities"],
+        "prompt": "Work out 64 · 56 with a² − b².",
+        "answer": 3584,
+        "mistakes": [
+          {
+            "answer": 3600,
+            "feedback": "Do not forget to take b² away."
+          },
+          {
+            "answer": 3616,
+            "feedback": "b² is taken away, and not added."
+          }
+        ],
+        "hints": [
+          {
+            "text": "(60 + 4)(60 − 4)",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3,600 − 16 = 3,584.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "3, 4, 5 and then?",
+      "body": "3² + 4² = 5². And 5² + 12² = 13². Builders have used such triples for a right angle for a very long time. But how do you find more of them? Trying takes forever. An identity is a machine that makes them."
+    },
+    {
+      "id": "machine",
+      "type": "example",
+      "title": "The machine",
+      "problem": "Show that $(x^2 + y^2)^2 = (x^2 - y^2)^2 + (2xy)^2$.",
+      "work": [
+        "Right side: $x^4 - 2x^2y^2 + y^4 + 4x^2y^2$",
+        "Put together: $x^4 + 2x^2y^2 + y^4$",
+        "This is $(x^2 + y^2)^2$, the left side."
+      ],
+      "answer": "So x² − y², 2xy and x² + y² are always the sides of a right triangle, when x is larger than y and both are positive.",
+      "sources": ["im-identity-2"]
+    },
+    {
+      "id": "run",
+      "type": "example",
+      "title": "Let it run",
+      "problem": "Put in x = 3 and y = 2. Then x = 4 and y = 1.",
+      "work": [
+        "3 and 2: 9 − 4 = 5, 2 · 6 = 12, and 9 + 4 = 13.",
+        "4 and 1: 16 − 1 = 15, 2 · 4 = 8, and 16 + 1 = 17.",
+        "Test: 225 + 64 = 289 = 17²."
+      ],
+      "answer": "5, 12, 13 and 8, 15, 17. Two whole numbers go in, and a right triangle with whole sides comes out. Each time.",
+      "sources": ["im-identity-2"]
+    },
+    {
+      "id": "numbers",
+      "type": "text",
+      "title": "What identities say about numbers",
+      "body": "- n² − (n − 1)² = 2n − 1. So two squares next to each other differ by an odd number: 1, 3, 5, 7 …\n- Add them up: 1 + 3 + 5 + … + (2n − 1) = n². The sum of the first 10 odd numbers is 100.\n- (n − 1)(n + 1) = n² − 1. So 1 less than a square always has two factors: 24 = 4 · 6, 35 = 5 · 7."
+    },
+    {
+      "id": "try-triple",
+      "type": "check",
+      "title": "Make a triple",
+      "item": {
+        "id": "make-triple",
+        "type": "numeric",
+        "skills": ["math.algebra.identities"],
+        "prompt": "Put x = 5 and y = 2 into the machine: x² − y², 2xy and x² + y². What is the **longest** side?",
+        "answer": 29,
+        "mistakes": [
+          {
+            "answer": 21,
+            "feedback": "That is x² − y²."
+          },
+          {
+            "answer": 20,
+            "feedback": "That is 2xy."
+          }
+        ],
+        "hints": [
+          {
+            "text": "x² + y²",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "25 + 4 = 29. The sides are 20, 21 and 29: 400 + 441 = 841.",
+        "difficulty": 2.2
+      },
+      "others": [
+        {
+          "id": "triple-easy",
+          "type": "numeric",
+          "skills": ["math.algebra.identities"],
+          "prompt": "Put x = 2 and y = 1 into the machine. What is 2xy?",
+          "answer": 4,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "Two times x times y."
+            }
+          ],
+          "hints": [
+            {
+              "text": "2 · 2 · 1",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4. The other two are 3 and 5.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "triple-back",
+          "type": "numeric",
+          "skills": ["math.algebra.identities"],
+          "prompt": "The machine has made the sides 9, 40 and 41. So x² − y² = 9 and x² + y² = 41. What is x?",
+          "answer": 5,
+          "mistakes": [
+            {
+              "answer": 25,
+              "feedback": "That is x²."
+            },
+            {
+              "answer": 4,
+              "feedback": "That is y."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Add both equations.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2x² = 50, so x² = 25, and x = 5. Then y = 4, and 2 · 5 · 4 = 40.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Why does it always work?",
+      "item": {
+        "id": "why-machine",
+        "type": "choice",
+        "skills": ["math.algebra.identities"],
+        "prompt": "Why does the machine give a right triangle for **every** pair x > y > 0?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because 3, 4, 5 and 5, 12, 13 are right triangles",
+            "feedback": "Two examples do not speak for all pairs."
+          },
+          {
+            "id": "b",
+            "text": "Because the squares of its sides fit the theorem of Pythagoras, by an identity"
+          },
+          {
+            "id": "c",
+            "text": "Because x and y are the short sides",
+            "feedback": "x² − y² and 2xy are."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which statement is true for all x and y?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "(x² − y²)² + (2xy)² is the same as (x² + y²)², whatever you put in.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-odd",
+      "type": "check",
+      "title": "Odd numbers",
+      "item": {
+        "id": "sum-odd",
+        "type": "numeric",
+        "skills": ["math.algebra.identities"],
+        "prompt": "What is 1 + 3 + 5 + … + 39? (39 is the 20th odd number.)",
+        "answer": 400,
+        "mistakes": [
+          {
+            "answer": 780,
+            "feedback": "That is 20 · 39. The mean of these numbers is 20, not 39."
+          },
+          {
+            "answer": 1521,
+            "feedback": "Square the number of numbers, and not the last one."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The first n odd numbers add up to n².",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20² = 400.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "try-structure",
+      "type": "check",
+      "title": "Say it about all numbers",
+      "item": {
+        "id": "say-identity",
+        "type": "choice",
+        "skills": ["math.algebra.identities"],
+        "prompt": "n² − 1 = (n − 1)(n + 1). What does this say about the number 1 less than the square of a whole number n > 2?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is never prime."
+          },
+          {
+            "id": "b",
+            "text": "It is always even.",
+            "feedback": "Test n = 4: 15."
+          },
+          {
+            "id": "c",
+            "text": "It is never a multiple of 3.",
+            "feedback": "Test n = 4: 15."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Can a prime number be a product of two numbers that are both larger than 1?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "For n > 2, both factors are larger than 1. So it is never prime.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Put x = 6 and y = 3 into the machine. You get 27, 36 and 45.\n\nWhat do you notice?",
+      "work": ["Divide all three by 9."],
+      "answer": "It is 3, 4, 5 again, nine times as large. When x and y share a factor, the triangle is only a larger copy. So for new shapes, take x and y without a shared factor."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The triangle of Pascal”. Here the powers get higher."
+    }
+  ]
+}
