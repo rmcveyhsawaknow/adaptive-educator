@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "devices-and-models",
-  "minutes": 19,
+  "minutes": 24,
   "title": "Devices and models",
   "summary": "Ten tasks: plan a test with a coil, work out energy step by step, and improve a device.",
   "passScore": 0.7,
@@ -338,6 +338,163 @@
       "answer": "b",
       "explanation": "First check the limits, and then the goal. B breaks the limit for the mass, however good its light is.",
       "difficulty": 2.4
+    },
+    {
+      "id": "t-set-up",
+      "type": "task",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "Set up a model, with no hints.",
+      "explanation": "In each hour, the heat changes by 4 − 5 = −1 kWh. The rule starts from the cell above, adds what comes in, and takes away what goes out.",
+      "difficulty": 2.5,
+      "points": 2,
+      "goal": "A cold store holds food at a low temperature. In each hour, 4 kWh of heat leak in through the walls, and the cooling machine takes 5 kWh of heat out. You want a spreadsheet for the **heat in the store**, hour by hour. Column B is the heat in the store, column C the heat through the walls, and column D the heat that the machine takes out. Put one card on each chart. Three cards are left over.",
+      "materials": [
+        {
+          "id": "t-set-up-c1",
+          "name": "Chart “The system”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-set-up-c2",
+          "name": "Chart “Column C, in each row”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-set-up-c3",
+          "name": "Chart “Column D, in each row”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-set-up-c4",
+          "name": "Chart “Cell B3”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-set-up-k2",
+          "name": "Card: 4",
+          "equipment": "card"
+        },
+        {
+          "id": "t-set-up-k4",
+          "name": "Card: B2 + C2 − D2",
+          "equipment": "card"
+        },
+        {
+          "id": "t-set-up-x2",
+          "name": "Card: the cooling machine alone",
+          "equipment": "card"
+        },
+        {
+          "id": "t-set-up-k1",
+          "name": "Card: everything inside the walls of the store",
+          "equipment": "card"
+        },
+        {
+          "id": "t-set-up-k3",
+          "name": "Card: 5",
+          "equipment": "card"
+        },
+        {
+          "id": "t-set-up-x1",
+          "name": "Card: B2 − C2 + D2",
+          "equipment": "card"
+        },
+        {
+          "id": "t-set-up-x3",
+          "name": "Card: C2 − D2",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-set-up-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-set-up-p1",
+              "instruction": "Put the card that fits on the chart “The system”.",
+              "action": "place",
+              "target": "t-set-up-k1",
+              "to": "t-set-up-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Draw the line where the heat is counted."
+            },
+            {
+              "id": "t-set-up-p2",
+              "instruction": "Put the card that fits on the chart “Column C, in each row”.",
+              "action": "place",
+              "target": "t-set-up-k2",
+              "to": "t-set-up-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What comes in goes into column C."
+            },
+            {
+              "id": "t-set-up-p3",
+              "instruction": "Put the card that fits on the chart “Column D, in each row”.",
+              "action": "place",
+              "target": "t-set-up-k3",
+              "to": "t-set-up-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What goes out goes into column D."
+            },
+            {
+              "id": "t-set-up-p4",
+              "instruction": "Put the card that fits on the chart “Cell B3”.",
+              "action": "place",
+              "target": "t-set-up-k4",
+              "to": "t-set-up-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Before, plus in, minus out."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-run-set-up",
+      "type": "numeric",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "In the same store, 30 kWh of heat are inside at noon. Each hour, 4 kWh leak in and 5 kWh are taken out. At 3 p.m., the machine stops. How many kilowatt-hours of heat are in the store at **5 p.m.**?",
+      "answer": 35,
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "After 3 p.m., the machine takes nothing out any more."
+        },
+        {
+          "answer": 38,
+          "feedback": "Up to 3 p.m., the machine takes out 5 in each hour."
+        },
+        {
+          "answer": 27,
+          "feedback": "That is the heat at 3 p.m. What happens then?"
+        }
+      ],
+      "explanation": "Three hours with −1: 27. Then two hours with +4: 35.",
+      "difficulty": 2.5,
+      "unit": "kWh"
     }
   ],
   "parts": [

@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "trends-and-evidence",
-  "minutes": 17,
+  "minutes": 20,
   "title": "Trends and evidence",
   "summary": "Nine questions: predict with the table, explain a trend, and change an explanation when new evidence comes.",
   "passScore": 0.7,
@@ -231,6 +231,140 @@
       ],
       "explanation": "Three outer electrons, and each chlorine takes one: GaCl₃, like AlCl₃.",
       "difficulty": 2.3
+    },
+    {
+      "id": "t-build-halogen",
+      "type": "task",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "Build an explanation, and exchange a part, with no hints.",
+      "explanation": "The same outer electrons make one family. The distance to the nucleus makes the trend. And the third test speaks against “does not react”.",
+      "difficulty": 2.5,
+      "points": 2,
+      "goal": "Three gases flow over hot iron wool. With chlorine, the wool glows brightly. With bromine, it glows weakly. With iodine, there is no glow, but slowly a new solid forms. A student wrote: “Iodine does not react with iron.” Put a better explanation together: one card on each chart. Three cards are left over.",
+      "materials": [
+        {
+          "id": "t-build-halogen-c1",
+          "name": "Chart “Claim”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-halogen-c2",
+          "name": "Chart “What is alike”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-halogen-c3",
+          "name": "Chart “What is different”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-halogen-c4",
+          "name": "Chart “New sentence on iodine”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-halogen-k2",
+          "name": "Card: All three have seven outer electrons",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-halogen-k4",
+          "name": "Card: Iodine reacts with iron, too, but slowly",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-halogen-x2",
+          "name": "Card: Chlorine is a gas, so it is lighter and faster",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-halogen-k1",
+          "name": "Card: Down the column, the elements take electrons less readily",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-halogen-k3",
+          "name": "Card: Farther down, a new electron is farther from the nucleus",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-halogen-x1",
+          "name": "Card: Iodine has no outer electrons",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-halogen-x3",
+          "name": "Card: Iodine does not react with iron",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-build-halogen-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-build-halogen-p1",
+              "instruction": "Put the card that fits on the chart “Claim”.",
+              "action": "place",
+              "target": "t-build-halogen-k1",
+              "to": "t-build-halogen-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The claim names the trend."
+            },
+            {
+              "id": "t-build-halogen-p2",
+              "instruction": "Put the card that fits on the chart “What is alike”.",
+              "action": "place",
+              "target": "t-build-halogen-k2",
+              "to": "t-build-halogen-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What makes them one family?"
+            },
+            {
+              "id": "t-build-halogen-p3",
+              "instruction": "Put the card that fits on the chart “What is different”.",
+              "action": "place",
+              "target": "t-build-halogen-k3",
+              "to": "t-build-halogen-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Why does the pull get weaker?"
+            },
+            {
+              "id": "t-build-halogen-p4",
+              "instruction": "Put the card that fits on the chart “New sentence on iodine”.",
+              "action": "place",
+              "target": "t-build-halogen-k4",
+              "to": "t-build-halogen-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What does the third test show?"
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "sources": ["halogens-iron"]
     }
   ]
 }

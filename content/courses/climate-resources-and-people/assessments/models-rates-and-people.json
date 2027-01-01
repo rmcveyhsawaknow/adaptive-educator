@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "models-rates-and-people",
-  "minutes": 30,
+  "minutes": 36,
   "title": "Models, rates and people",
   "summary": "Thirteen tasks: build a model of carbon, find a rate in data, run a simulation, and explain where people live.",
   "passScore": 0.7,
@@ -386,6 +386,170 @@
       ],
       "answers": ["a", "b"],
       "explanation": "The song names the reason, and the other island shows what happens without the wave. The salty wells would be another cause.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-build-move",
+      "type": "task",
+      "skills": ["science.earth.people-and-land"],
+      "prompt": "Build an explanation, with no hints.",
+      "explanation": "The claim names the causes, the evidence covers both those who left and those who stayed, and the reason links water to food.",
+      "difficulty": 2.5,
+      "points": 2,
+      "goal": "A made-up valley had 12 villages along its river in 1850. From 1860 to 1880, the rain became less and less, and sheep ate the grass on the hills bare. In 1890, 9 of the villages were empty. The three others lie at springs that never run dry. **Why did people leave, and why did some stay?** Put one card on each chart. Three cards are left over.",
+      "materials": [
+        {
+          "id": "t-build-move-c1",
+          "name": "Chart “Claim”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-move-c2",
+          "name": "Chart “Evidence”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-move-c3",
+          "name": "Chart “Reason”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-move-k2",
+          "name": "Card: 9 of 12 villages were empty, and the 3 others lie at springs",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-move-x1",
+          "name": "Card: People left because they like to travel",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-move-x3",
+          "name": "Card: All villages were given up at the same time",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-move-k1",
+          "name": "Card: Less water and bare hills drove people out, except at the springs",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-move-k3",
+          "name": "Card: Without water and grass, neither fields nor sheep can feed a family",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-move-x2",
+          "name": "Card: The river had fish of many kinds",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-build-move-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-build-move-p1",
+              "instruction": "Put the card that fits on the chart “Claim”.",
+              "action": "place",
+              "target": "t-build-move-k1",
+              "to": "t-build-move-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "It has to explain who left and who stayed."
+            },
+            {
+              "id": "t-build-move-p2",
+              "instruction": "Put the card that fits on the chart “Evidence”.",
+              "action": "place",
+              "target": "t-build-move-k2",
+              "to": "t-build-move-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Evidence is what was found in the valley."
+            },
+            {
+              "id": "t-build-move-p3",
+              "instruction": "Put the card that fits on the chart “Reason”.",
+              "action": "place",
+              "target": "t-build-move-k3",
+              "to": "t-build-move-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Why would less rain make people go?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-whose-need",
+      "type": "match",
+      "skills": ["science.earth.model-plans"],
+      "prompt": "A town wants to build a new bridge. Match each criterion with the group whose need it meets.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "A wheelchair gets across without a step.",
+          "right": "people who can’t climb"
+        },
+        {
+          "id": "b",
+          "left": "Boats 20 feet high fit under it.",
+          "right": "sailors"
+        },
+        {
+          "id": "c",
+          "left": "It carries a truck of 30 tons.",
+          "right": "the farm that sells milk"
+        },
+        {
+          "id": "d",
+          "left": "Its lamps shine only downward.",
+          "right": "bats at the river"
+        }
+      ],
+      "explanation": "Each criterion comes from the need of somebody. Bats can’t speak at a meeting, so somebody has to speak for them.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-cut-problem",
+      "type": "choice",
+      "skills": ["science.earth.model-plans"],
+      "prompt": "“There is too much traffic in our town.” Which is the best way to begin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Build a second road around the town at once, since more room always means less traffic.",
+          "feedback": "This is a solution. What exactly is the problem?"
+        },
+        {
+          "id": "b",
+          "text": "Cut it up: where, when and for whom is it too much? Then take one part, such as the street at the school at 8 a.m."
+        },
+        {
+          "id": "c",
+          "text": "Wait until all towns have solved it together.",
+          "feedback": "Your town can begin with a part."
+        }
+      ],
+      "answer": "b",
+      "explanation": "A part that has a place, a time and a group can be measured, and somebody can work on it. Who was forgotten is easier to see, too.",
       "difficulty": 2.4
     }
   ],

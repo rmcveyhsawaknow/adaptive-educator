@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "chemistry-check",
-  "minutes": 46,
+  "minutes": 49,
   "title": "Show what you can do",
   "summary": "Twenty-three questions about the elements, bonds and reaction rates, and one task at the converter.",
   "passScore": 0.7,
@@ -833,6 +833,115 @@
                 "value": 4
               },
               "feedback": "In this model, fuel and oxygen react in the second block, in the fourth step."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-build-rate",
+      "type": "task",
+      "skills": ["science.matter.reaction-rates"],
+      "prompt": "Build an explanation, with no hints.",
+      "explanation": "The claim keeps speed and amount apart, the numbers support both halves, and the particles explain the speed.",
+      "difficulty": 2.4,
+      "points": 2,
+      "goal": "The same powder is put into two beakers with the same acid. In the beaker at 15 °C, it makes 10 mL of gas in the first minute. In the one at 35 °C, it makes 40 mL. In the end, both have made 90 mL. (The numbers are made up.) **What does heat do here, and why?** Put one card on each chart. Three cards are left over.",
+      "materials": [
+        {
+          "id": "t-build-rate-c1",
+          "name": "Chart “Claim”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-rate-c2",
+          "name": "Chart “Evidence”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-rate-c3",
+          "name": "Chart “Reason”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-rate-k2",
+          "name": "Card: 40 mL and not 10 in the first minute, and 90 mL for both in the end",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-rate-x1",
+          "name": "Card: Heat makes more gas in the end",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-rate-x3",
+          "name": "Card: The warm beaker looked better",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-rate-k1",
+          "name": "Card: Heat makes the reaction faster, but it does not make more gas",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-rate-k3",
+          "name": "Card: In the warm acid, a larger share of the hits has enough energy",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-rate-x2",
+          "name": "Card: Warm particles are larger, so they can’t miss",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-build-rate-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-build-rate-p1",
+              "instruction": "Put the card that fits on the chart “Claim”.",
+              "action": "place",
+              "target": "t-build-rate-k1",
+              "to": "t-build-rate-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look at the first minute, and at the end."
+            },
+            {
+              "id": "t-build-rate-p2",
+              "instruction": "Put the card that fits on the chart “Evidence”.",
+              "action": "place",
+              "target": "t-build-rate-k2",
+              "to": "t-build-rate-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Evidence is a number that somebody measured."
+            },
+            {
+              "id": "t-build-rate-p3",
+              "instruction": "Put the card that fits on the chart “Reason”.",
+              "action": "place",
+              "target": "t-build-rate-k3",
+              "to": "t-build-rate-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Say it with particles and their hits."
             }
           ]
         }

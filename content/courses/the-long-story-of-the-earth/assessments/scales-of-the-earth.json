@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "scales-of-the-earth",
-  "minutes": 15,
+  "minutes": 25,
   "title": "Scales of the Earth",
   "summary": "Eight tasks: compare times and sizes, and model how land and sea floor change.",
   "passScore": 0.7,
@@ -222,7 +222,7 @@
       "id": "t-doubt",
       "type": "choice",
       "skills": ["science.earth.inside-engine"],
-      "prompt": "A model says: “This valley was cut by the river at 0.2 mm a year.” The valley is 300 meters deep. A lava flow that lies **on the floor** of the valley is 2 million years old. Does the model fit?",
+      "prompt": "A model says: “This valley was cut by the river at 0.2 mm a year.” The valley is 300 meters deep. A lava flow that lies **on the floor** of the valley is 2 million years old. Since then, the river has taken another way, and the valley has not become any deeper. Does the model fit?",
       "options": [
         {
           "id": "a",
@@ -240,8 +240,408 @@
         }
       ],
       "answer": "a",
-      "explanation": "300,000 mm ÷ 0.2 = 1.5 million years. The floor was reached before the lava came, so the river began at least 3.5 million years ago.",
+      "explanation": "300,000 mm ÷ 0.2 = 1.5 million years. The floor was reached before the lava came, and nothing was cut after it. So the river began at least 3.5 million years ago.",
       "difficulty": 2.4
+    },
+    {
+      "id": "t-build-start",
+      "type": "task",
+      "skills": ["science.earth.big-bang"],
+      "prompt": "Build an explanation, with no hints.",
+      "explanation": "Motion, light and matter are three kinds of evidence. The reason joins them: a hot start leaves all three.",
+      "difficulty": 2.5,
+      "points": 2,
+      "goal": "A friend asks: **“Why do scientists think that the universe began hot and dense?”** Put one card on each chart. Three cards are left over.",
+      "materials": [
+        {
+          "id": "t-build-start-c1",
+          "name": "Chart “From motion”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-start-c2",
+          "name": "Chart “From light”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-start-c3",
+          "name": "Chart “From matter”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-start-c4",
+          "name": "Chart “Reason”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-start-k2",
+          "name": "Card: The same faint glow comes from every part of the sky",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-start-k4",
+          "name": "Card: Only a hot start explains all three at once",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-start-x2",
+          "name": "Card: Stars shine brighter on clear nights",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-start-k1",
+          "name": "Card: Light from far galaxies is stretched, and most in the farthest ones",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-start-k3",
+          "name": "Card: Clouds without iron still hold a quarter of helium",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-start-x1",
+          "name": "Card: The Sun is hot and dense",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-start-x3",
+          "name": "Card: Many scientists believe it",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-build-start-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-build-start-p1",
+              "instruction": "Put the card that fits on the chart “From motion”.",
+              "action": "place",
+              "target": "t-build-start-k1",
+              "to": "t-build-start-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which card tells how galaxies move?"
+            },
+            {
+              "id": "t-build-start-p2",
+              "instruction": "Put the card that fits on the chart “From light”.",
+              "action": "place",
+              "target": "t-build-start-k2",
+              "to": "t-build-start-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which card is about the oldest light?"
+            },
+            {
+              "id": "t-build-start-p3",
+              "instruction": "Put the card that fits on the chart “From matter”.",
+              "action": "place",
+              "target": "t-build-start-k3",
+              "to": "t-build-start-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which card is about the first elements?"
+            },
+            {
+              "id": "t-build-start-p4",
+              "instruction": "Put the card that fits on the chart “Reason”.",
+              "action": "place",
+              "target": "t-build-start-k4",
+              "to": "t-build-start-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Why do these findings support the idea?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-build-account",
+      "type": "task",
+      "skills": ["science.earth.rock-ages"],
+      "prompt": "Tell the first chapter of the Earth, with no hints.",
+      "explanation": "The Earth formed about 4.54 billion years ago, soon had a solid crust, and was hit by many rocks. Its own moving surface has wiped out most of the traces.",
+      "difficulty": 2.5,
+      "points": 2,
+      "goal": "Rocks from the first 500 million years of the Earth are gone. Put an account together from other finds. On each chart goes the card that says what this find **shows**. Two cards are left over.",
+      "materials": [
+        {
+          "id": "t-build-account-c1",
+          "name": "Chart “Zircon grains, 4.4 billion years old”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-account-c2",
+          "name": "Chart “Meteorites, 4.5 to 4.6 billion years old”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-account-c3",
+          "name": "Chart “Many craters on the old land of the Moon”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-account-c4",
+          "name": "Chart “No such craters left on the Earth”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-account-k2",
+          "name": "Card: The Earth formed at about this time, from the same cloud",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-account-k4",
+          "name": "Card: Plates, rain and rivers have wiped out the traces",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-account-x2",
+          "name": "Card: Rocks from space never hit the Earth",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-account-k1",
+          "name": "Card: There was a solid crust by then",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-account-k3",
+          "name": "Card: Early on, many rocks fell on the Moon, and on the Earth, too",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-account-x1",
+          "name": "Card: The Earth is younger than its oldest grain",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-build-account-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-build-account-p1",
+              "instruction": "Put the card that fits on the chart “Zircon grains, 4.4 billion years old”.",
+              "action": "place",
+              "target": "t-build-account-k1",
+              "to": "t-build-account-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "A grain from a rock needs a rock to grow in."
+            },
+            {
+              "id": "t-build-account-p2",
+              "instruction": "Put the card that fits on the chart “Meteorites, 4.5 to 4.6 billion years old”.",
+              "action": "place",
+              "target": "t-build-account-k2",
+              "to": "t-build-account-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Meteorites and the Earth share their beginning."
+            },
+            {
+              "id": "t-build-account-p3",
+              "instruction": "Put the card that fits on the chart “Many craters on the old land of the Moon”.",
+              "action": "place",
+              "target": "t-build-account-k3",
+              "to": "t-build-account-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What made the craters? And how far away is the Earth?"
+            },
+            {
+              "id": "t-build-account-p4",
+              "instruction": "Put the card that fits on the chart “No such craters left on the Earth”.",
+              "action": "place",
+              "target": "t-build-account-k4",
+              "to": "t-build-account-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What does the Earth have that the Moon does not?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-build-mantle",
+      "type": "match",
+      "skills": ["science.earth.inside-engine"],
+      "prompt": "Put a model of the mantle together. What happens to the rock at each place?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "deep down, near the core",
+          "right": "It is heated, and gets less dense."
+        },
+        {
+          "id": "b",
+          "left": "below a ridge",
+          "right": "It rises, and a part of it melts."
+        },
+        {
+          "id": "c",
+          "left": "on the way to the coast",
+          "right": "It cools, and gets denser."
+        },
+        {
+          "id": "d",
+          "left": "at a trench",
+          "right": "It sinks, and pulls the plate along."
+        }
+      ],
+      "explanation": "Heated, rises, cools, sinks: density drives the cycle, and heat from inside drives the density.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-build-planet",
+      "type": "task",
+      "skills": ["science.earth.life-and-air"],
+      "prompt": "Build an argument, with no hints.",
+      "explanation": "One example for each direction. In both, the cause comes before its effect, and a reason links the two.",
+      "difficulty": 2.5,
+      "points": 2,
+      "goal": "A made-up planet has left these traces in its rocks: 900 million years ago, the first green cells. 800: the first oxygen in the air. 600: an ozone layer. 500: the first life on land. 400: the first deep soil, with roots in it. Claim: **Life and the planet changed each other.** Put one card on each chart. Three cards are left over.",
+      "materials": [
+        {
+          "id": "t-build-planet-c1",
+          "name": "Chart “Life changed the planet”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-planet-c2",
+          "name": "Chart “The planet changed life”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-planet-c3",
+          "name": "Chart “Reason”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-build-planet-k2",
+          "name": "Card: The ozone layer came first, and 100 million years later life was on land",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-planet-x1",
+          "name": "Card: Life on land came first, and made the ozone layer",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-planet-x3",
+          "name": "Card: All five things happened at the same time",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-planet-k1",
+          "name": "Card: Green cells came first, and 100 million years later oxygen was in the air",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-planet-k3",
+          "name": "Card: Ozone keeps out the light that would harm cells on land",
+          "equipment": "card"
+        },
+        {
+          "id": "t-build-planet-x2",
+          "name": "Card: Deep soil came first, and made the green cells",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-build-planet-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-build-planet-p1",
+              "instruction": "Put the card that fits on the chart “Life changed the planet”.",
+              "action": "place",
+              "target": "t-build-planet-k1",
+              "to": "t-build-planet-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look for living things that act first."
+            },
+            {
+              "id": "t-build-planet-p2",
+              "instruction": "Put the card that fits on the chart “The planet changed life”.",
+              "action": "place",
+              "target": "t-build-planet-k2",
+              "to": "t-build-planet-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look for a change of the air that acts first."
+            },
+            {
+              "id": "t-build-planet-p3",
+              "instruction": "Put the card that fits on the chart “Reason”.",
+              "action": "place",
+              "target": "t-build-planet-k3",
+              "to": "t-build-planet-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Why would ozone matter for life?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

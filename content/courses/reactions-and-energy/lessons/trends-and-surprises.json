@@ -5,7 +5,7 @@
   "summary": "You use the table to predict how strongly elements react, and change your explanation when the evidence asks for it.",
   "skills": ["science.matter.predict-products"],
   "modalities": ["read", "interact"],
-  "minutes": 19,
+  "minutes": 23,
   "steps": [
     {
       "id": "recall",
@@ -54,7 +54,7 @@
       "id": "down",
       "type": "text",
       "title": "Down a column",
-      "body": "From lithium to potassium, each atom has one more layer of electrons. So the outer electron is **farther** from the nucleus, and the inner layers **shield** it. It is held more weakly.\n\n- *Metals* give electrons away. Farther down, this is easier, so they react more readily.\n- *Nonmetals* pull electrons in. Farther down, the pull is weaker, so they react less readily. Fluorine, at the top, is the strongest of all.\n\nDistance and shielding are a simple picture. In water, something else counts even more: water molecules pull on the new ions, and they pull most strongly on the smallest ones.",
+      "body": "From lithium to potassium, each atom has one more layer of electrons. So the outer electron is **farther** from the nucleus, and the inner layers **shield** it. It is held more weakly.\n\n- *Metals* give electrons away. Farther down, this is easier, so they react more readily.\n- *Nonmetals* pull electrons in. Farther down, the pull is weaker, so they react less readily. Fluorine, at the top, is the strongest of all.\n\nDistance and shielding are a simple picture. For the nonmetals in water, something else counts even more: water molecules pull on the new ions, and they pull most strongly on the smallest ones.",
       "sources": ["group-one", "halogens"]
     },
     {
@@ -233,6 +233,83 @@
       ],
       "answer": "“Magnesium reacts with water, but it holds its electrons more tightly than sodium, and a layer protects it. Heat helps it over the energy hill.” This explains the cold water, the steam and sodium.",
       "sources": ["period-three"]
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Build an explanation",
+      "item": {
+        "id": "build-calcium",
+        "type": "match",
+        "skills": ["science.matter.predict-products"],
+        "prompt": "In cold water, calcium makes bubbles at once, and magnesium hardly any. Explain it. Which sentence does which job?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Claim",
+            "right": "Calcium gives its electrons away more readily than magnesium."
+          },
+          {
+            "id": "b",
+            "left": "What is alike",
+            "right": "Both stand in one column, with two outer electrons."
+          },
+          {
+            "id": "c",
+            "left": "What is different",
+            "right": "Calcium has one more layer, so the outer ones are farther out."
+          },
+          {
+            "id": "d",
+            "left": "Evidence",
+            "right": "In cold water, only calcium makes bubbles at once."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which sentence tells what somebody saw? Which one holds for both metals?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What is alike says *what* they make: both lose two electrons. What is different says *how readily*.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-exchange",
+      "type": "check",
+      "title": "Exchange one part",
+      "item": {
+        "id": "exchange-calcium",
+        "type": "choice",
+        "skills": ["science.matter.predict-products"],
+        "prompt": "You add: “So magnesium never reacts with water.” Then you see magnesium powder in **hot** water: many small bubbles rise. Which part do you exchange?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The claim: now magnesium is the one that gives its electrons away more readily.",
+            "feedback": "Calcium does it in cold water already."
+          },
+          {
+            "id": "b",
+            "text": "What is different, since the number of layers must be wrong.",
+            "feedback": "The bubbles do not change how many layers an atom has."
+          },
+          {
+            "id": "c",
+            "text": "Only the new sentence: “Magnesium reacts with water, but it needs heat and a large surface to do it fast.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which sentence does the new test speak against?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Never” was too much. The claim, the layers and the first evidence still stand.",
+        "difficulty": 2.5
+      }
     },
     {
       "id": "try-revise",

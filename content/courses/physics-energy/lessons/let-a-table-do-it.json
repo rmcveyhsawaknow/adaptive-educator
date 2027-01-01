@@ -5,7 +5,7 @@
   "summary": "You make a table that works out step by step how the energy in a battery changes.",
   "skills": ["science.energy.energy-conversion"],
   "modalities": ["read", "interact"],
-  "minutes": 17,
+  "minutes": 22,
   "steps": [
     {
       "id": "recall",
@@ -88,8 +88,12 @@
             "feedback": "Take away what goes out."
           },
           {
-            "answer": 10,
+            "answer": 15,
             "feedback": "You left out what comes in."
+          },
+          {
+            "answer": 10,
+            "feedback": "You left out the 60 Wh that were there at the start."
           }
         ],
         "hints": [
@@ -205,7 +209,7 @@
           },
           {
             "answer": 6,
-            "feedback": "The first two hours bring some energy, too."
+            "feedback": "These are the hours after the first three. Count those three, too."
           }
         ],
         "hints": [
@@ -216,6 +220,92 @@
         ],
         "explanation": "After three hours, 36 Wh are left. 36 ÷ 6 = 6 more hours. Together 9: until 2 a.m. One number was changed, and the same rule worked out the rest.",
         "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-set-up",
+      "type": "check",
+      "title": "Set up a model yourself",
+      "item": {
+        "id": "set-up-tank",
+        "type": "match",
+        "skills": ["science.energy.energy-conversion"],
+        "prompt": "A tank of hot water holds 6 kWh at 8 p.m. A heater gives it 2 kWh in each hour. Showers take 3 kWh in the first hour and nothing later, and 0.5 kWh leak out as heat in each hour. Set up the model as a spreadsheet. Row 2 stands for 8 p.m., and column B is the energy in the tank. What belongs where?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "the system",
+            "right": "the water in the tank"
+          },
+          {
+            "id": "b",
+            "left": "column C: in",
+            "right": "2, 2, 2, 2, …"
+          },
+          {
+            "id": "c",
+            "left": "column D: showers",
+            "right": "3, 0, 0, 0, …"
+          },
+          {
+            "id": "d",
+            "left": "column E: leaks",
+            "right": "0.5, 0.5, 0.5, 0.5, …"
+          },
+          {
+            "id": "e",
+            "left": "cell B3",
+            "right": "B2 + C2 − D2 − E2"
+          }
+        ],
+        "hints": [
+          {
+            "text": "First draw the line around the system. Then name each flow that crosses it: one in, and two out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Row 2 holds what flows in the hour after 8 p.m. So the energy at 9 p.m. is the cell above, plus what came in, minus both flows out.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-run",
+      "type": "check",
+      "title": "Now use your model",
+      "item": {
+        "id": "run-tank",
+        "type": "numeric",
+        "skills": ["science.energy.energy-conversion"],
+        "prompt": "Let your table work: 6 kWh at 8 p.m., 2 in each hour, 3 for showers in the first hour only, and 0.5 that leak out in each hour. How many kilowatt-hours are in the tank at **11 p.m.**?",
+        "answer": 7.5,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "0.5 leak out in each of the three hours."
+          },
+          {
+            "answer": 1.5,
+            "feedback": "The showers run only in the first hour."
+          },
+          {
+            "answer": 10.5,
+            "feedback": "Take away the 3 for the showers."
+          },
+          {
+            "answer": 6,
+            "feedback": "One hour is missing. From 8 to 11, there are three."
+          }
+        ],
+        "hints": [
+          {
+            "text": "9 p.m.: 6 + 2 − 3 − 0.5 = 4.5",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 → 4.5 → 6 → 7.5. The same rule, three times.",
+        "difficulty": 2.4,
+        "unit": "kWh",
+        "tolerance": 0.05
       }
     },
     {
