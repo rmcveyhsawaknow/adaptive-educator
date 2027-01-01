@@ -344,7 +344,12 @@ export class TaskSession {
         !open.length &&
         deed.action !== 'measure' &&
         !passes(others.at(-1)!) &&
-        !(deed.action === 'inspect' && (others.some(passes) || this.#isCleared(deed.target)))
+        !(
+          deed.action === 'inspect' &&
+          others.length > 1 &&
+          this.#isRow(deed.target) &&
+          (others.some(passes) || this.#isEmpty(deed.target))
+        )
       )
         this.#passed.delete(others.at(-1)!.id)
     }
@@ -368,9 +373,16 @@ export class TaskSession {
     this.#onChange()
   }
 
-  /** Nothing lies in the row or on the card any more, so a look at it is no answer. */
-  #isCleared(unit: string): boolean {
-    return this.#world.value(unit, 'pieces') === 0
+  /**
+   * A row is cleared for each answer, so what lies there is one answer of several. A machine or a map is one piece of
+   * work, and its last state counts.
+   */
+  #isRow(unit: string): boolean {
+    return this.#world.thing(unit).equipment === 'row'
+  }
+
+  #isEmpty(row: string): boolean {
+    return this.#world.value(row, 'pieces') === 0
   }
 
   /**
