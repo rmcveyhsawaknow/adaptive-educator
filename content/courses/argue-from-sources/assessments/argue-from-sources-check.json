@@ -1,0 +1,1011 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "argue-from-sources-check",
+  "minutes": 42,
+  "title": "Show what you can do",
+  "summary": "Eighteen tasks on questions and sources, claims, both sides, links, tone and endings.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "research-in-a-subject",
+      "title": "Questions and sources",
+      "domains": ["ela.writing.research-in-a-subject"],
+      "floor": 0.25
+    },
+    {
+      "id": "claims-in-order",
+      "title": "Claims in order",
+      "domains": ["ela.writing.claims-in-order"],
+      "floor": 0.25
+    },
+    {
+      "id": "both-sides-with-limits",
+      "title": "Both sides",
+      "domains": ["ela.writing.both-sides-with-limits"],
+      "floor": 0.25
+    },
+    {
+      "id": "links-tone-ending",
+      "title": "Links, tone and ending",
+      "domains": ["ela.writing.links-tone-ending"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-question",
+      "type": "choice",
+      "skills": ["ela.writing.research-in-a-subject"],
+      "prompt": "Which one is a good research question for a paper of four pages?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What is history, what is it good for, and why do people study it at all?",
+          "feedback": "Far too wide."
+        },
+        {
+          "id": "b",
+          "text": "In which year did the mill open?",
+          "feedback": "One number answers it."
+        },
+        {
+          "id": "c",
+          "text": "How did the mill change the work of women in our town between 1890 and 1920?"
+        },
+        {
+          "id": "d",
+          "text": "Why were all mill owners such greedy people?",
+          "feedback": "It has the answer built in."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Use the three tests: open, answerable, and it matters.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A place, a group and a time, and no answer built in.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-carry",
+      "type": "match",
+      "skills": ["ela.writing.research-in-a-subject"],
+      "prompt": "You write on a flood of 1913. (Made up.) Which source carries each sentence best?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "The river rose by 19 feet.",
+          "right": "record of the water office"
+        },
+        {
+          "id": "b",
+          "left": "People were afraid to sleep.",
+          "right": "diary of a girl"
+        },
+        {
+          "id": "c",
+          "left": "The mayor wanted to look good.",
+          "right": "his speech, read with care"
+        },
+        {
+          "id": "d",
+          "left": "Such floods come more often now.",
+          "right": "a study of 2022"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who measured? Who felt it? Who wanted something? Who can look back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Measure, feeling, aim and long view: each comes from another kind of source.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-limit",
+      "type": "choice",
+      "skills": ["ela.writing.research-in-a-subject"],
+      "prompt": "A company that sells bottled water pays for a study. It says that tap water tastes worse. The study names its method and its numbers. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I leave it out, since the company wants to sell something.",
+          "feedback": "A wish does not make the numbers wrong."
+        },
+        {
+          "id": "b",
+          "text": "I use it like any other study, since it names its method, and since numbers stay the same whoever pays for them.",
+          "feedback": "Who paid for it?"
+        },
+        {
+          "id": "c",
+          "text": "I say who paid for it, look at the method, and search for a study that nobody in the trade paid for."
+        },
+        {
+          "id": "d",
+          "text": "I use it, and write that the result may be wrong or right.",
+          "feedback": "This does not help the reader."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Judge its purpose **and** its method.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Name the interest, test the method, and look for a second source.",
+      "difficulty": 3.1
+    },
+    {
+      "id": "t-weave",
+      "type": "task",
+      "skills": ["ela.writing.research-in-a-subject"],
+      "prompt": "Weave two sources, with no hints.",
+      "explanation": "A fact, a link, a voice, and what they show together. The sentence without quotation marks and name would be copied.",
+      "difficulty": 2.7,
+      "points": 3,
+      "goal": "Source 1, a count (Lee, 2019): “In 2018, 62 pairs of storks nested in the valley. In 1988, it was 4.” Source 2, a farmer (Novak, 1990): “When the wet meadows were drained, the storks went away.” (Both made up.) Build a paragraph on **why the storks came back**. In 1995, the meadows were flooded again. Put one card on each chart. Two cards are left over.",
+      "materials": [
+        {
+          "id": "t-weave-c1",
+          "name": "Chart “Fact, in own words, with its source”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-weave-c2",
+          "name": "Chart “My link”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-weave-c3",
+          "name": "Chart “Exact words”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-weave-c4",
+          "name": "Chart “What they show together”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-weave-k2",
+          "name": "Card: The reason seems to lie in the ground.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-weave-k4",
+          "name": "Card: So when the meadows were flooded again in 1995, the birds had a place to feed.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-weave-x2",
+          "name": "Card: Storks are white birds with long red legs.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-weave-k1",
+          "name": "Card: Within thirty years, the number of pairs rose from 4 to 62 (Lee, 2019).",
+          "equipment": "card"
+        },
+        {
+          "id": "t-weave-k3",
+          "name": "Card: A farmer saw the storks leave “when the wet meadows were drained” (Novak, 1990).",
+          "equipment": "card"
+        },
+        {
+          "id": "t-weave-x1",
+          "name": "Card: In 2018, 62 pairs of storks nested in the valley.",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-weave-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-weave-p1",
+              "instruction": "Put the card that fits on the chart “Fact, in own words, with its source”.",
+              "action": "place",
+              "target": "t-weave-k1",
+              "to": "t-weave-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look for a fact that is told in new words, with the name."
+            },
+            {
+              "id": "t-weave-p2",
+              "instruction": "Put the card that fits on the chart “My link”.",
+              "action": "place",
+              "target": "t-weave-k2",
+              "to": "t-weave-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which sentence stands in no source?"
+            },
+            {
+              "id": "t-weave-p3",
+              "instruction": "Put the card that fits on the chart “Exact words”.",
+              "action": "place",
+              "target": "t-weave-k3",
+              "to": "t-weave-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look for quotation marks."
+            },
+            {
+              "id": "t-weave-p4",
+              "instruction": "Put the card that fits on the chart “What they show together”.",
+              "action": "place",
+              "target": "t-weave-k4",
+              "to": "t-weave-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "It joins both sources, and answers the question."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-cite",
+      "type": "choice",
+      "skills": ["ela.writing.research-in-a-subject"],
+      "prompt": "A book by Lee says: “The storks left because their food was gone.” Which use is fair?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The storks left because their food was gone.",
+          "feedback": "Whose words are these?"
+        },
+        {
+          "id": "b",
+          "text": "The storks went away because their food was gone.",
+          "feedback": "Two new words, and no name."
+        },
+        {
+          "id": "c",
+          "text": "According to Lee, hunger drove the storks away."
+        },
+        {
+          "id": "d",
+          "text": "Everybody knows why the storks left.",
+          "feedback": "Lee found it out, and not everybody."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "New words **and** the name.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The idea is from Lee, so the name belongs to it, even without a quote.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-claim",
+      "type": "choice",
+      "skills": ["ela.writing.claims-in-order"],
+      "prompt": "Which claim is exact enough for a case?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Something has to be done about the library.",
+          "feedback": "What, and why?"
+        },
+        {
+          "id": "b",
+          "text": "Although it costs a second salary, the library should open on Sundays, because most workers are free only then."
+        },
+        {
+          "id": "c",
+          "text": "The library is a nice place.",
+          "feedback": "Nobody will argue about this."
+        },
+        {
+          "id": "d",
+          "text": "The library has 40,000 books.",
+          "feedback": "This is a fact."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for what, because and although.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What should happen, the reason, and the price.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-matter",
+      "type": "choice",
+      "skills": ["ela.writing.claims-in-order"],
+      "prompt": "Claim: “The old fire tower should be saved.” Which sentence says why this matters **now**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tower is 82 feet tall, it was built in 1934, and it has 112 steps, as anyone can count who climbs it.",
+          "feedback": "Two facts. What do they mean for today?"
+        },
+        {
+          "id": "b",
+          "text": "Towers are often made of wood or steel.",
+          "feedback": "This is about all towers."
+        },
+        {
+          "id": "c",
+          "text": "I have always liked the tower.",
+          "feedback": "Would this move a town?"
+        },
+        {
+          "id": "d",
+          "text": "On May 1, the county decides if it will be torn down, and it is the last one in the state."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Who has to decide, and what would be lost?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A date, somebody who decides, and something that can’t come back.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-case",
+      "type": "task",
+      "skills": ["ela.writing.claims-in-order"],
+      "prompt": "Build a whole case, with no hints.",
+      "explanation": "Claim, why it matters, reason with evidence, the other side, the answer, and what follows.",
+      "difficulty": 2.7,
+      "points": 3,
+      "goal": "The town of Arlen wants to light its river path all night. You are **against** it. Put the card that fits on each chart. Two cards are left over. (Made up.)",
+      "materials": [
+        {
+          "id": "t-case-c1",
+          "name": "Chart “Claim”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-case-c2",
+          "name": "Chart “Why it matters”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-case-c3",
+          "name": "Chart “Reason and evidence”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-case-c4",
+          "name": "Chart “The other side”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-case-c5",
+          "name": "Chart “Answer”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-case-c6",
+          "name": "Chart “What follows”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-case-k2",
+          "name": "Card: The council votes in March, and the lamps would stay for 30 years.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-case-k4",
+          "name": "Card: It is true that 40 people signed for more light on their way home.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-case-k6",
+          "name": "Card: So the council should test such lamps for a year before it buys any.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-case-x2",
+          "name": "Card: The path was built in 1988.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-case-k1",
+          "name": "Card: Although light feels safe, the path should be dark after eleven, because bats hunt there.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-case-k3",
+          "name": "Card: In 2021, a lit part of the path had a third of the bats of the dark part.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-case-k5",
+          "name": "Card: Lamps that switch on when somebody comes would help them, too.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-case-x1",
+          "name": "Card: Bats are totally cute animals!!",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-case-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-case-p1",
+              "instruction": "Put the card that fits on the chart “Claim”.",
+              "action": "place",
+              "target": "t-case-k1",
+              "to": "t-case-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What, because, although"
+            },
+            {
+              "id": "t-case-p2",
+              "instruction": "Put the card that fits on the chart “Why it matters”.",
+              "action": "place",
+              "target": "t-case-k2",
+              "to": "t-case-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Who decides, and for how long?"
+            },
+            {
+              "id": "t-case-p3",
+              "instruction": "Put the card that fits on the chart “Reason and evidence”.",
+              "action": "place",
+              "target": "t-case-k3",
+              "to": "t-case-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Look for something that was counted."
+            },
+            {
+              "id": "t-case-p4",
+              "instruction": "Put the card that fits on the chart “The other side”.",
+              "action": "place",
+              "target": "t-case-k4",
+              "to": "t-case-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which card grants a point?"
+            },
+            {
+              "id": "t-case-p5",
+              "instruction": "Put the card that fits on the chart “Answer”.",
+              "action": "place",
+              "target": "t-case-k5",
+              "to": "t-case-c5",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "It answers the 40 people."
+            },
+            {
+              "id": "t-case-p6",
+              "instruction": "Put the card that fits on the chart “What follows”.",
+              "action": "place",
+              "target": "t-case-k6",
+              "to": "t-case-c6",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "It comes last, and says what to do."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-order",
+      "type": "choice",
+      "skills": ["ela.writing.claims-in-order"],
+      "prompt": "A writer shows first that a factory brought jobs, then that it made people ill, and last that the owners knew it. Why is “the owners knew it” at the **end**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "because it happened last, after the jobs and after the illness",
+          "feedback": "They may have known it from the start."
+        },
+        {
+          "id": "b",
+          "text": "because it is the strongest point, and needs the other two"
+        },
+        {
+          "id": "c",
+          "text": "because it is the least important",
+          "feedback": "Then why would it be there at all?"
+        },
+        {
+          "id": "d",
+          "text": "because the reader must not see it",
+          "feedback": "The last place is the one that readers remember."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would the sentence mean if you did not yet know that people got ill?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only after the illness does “they knew it” have its full weight.",
+      "difficulty": 3.1
+    },
+    {
+      "id": "t-best",
+      "type": "choice",
+      "skills": ["ela.writing.both-sides-with-limits"],
+      "prompt": "You argue for a park without cars. Which version of the other side should you answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Car drivers are too lazy to walk.",
+          "feedback": "Would they sign this?"
+        },
+        {
+          "id": "b",
+          "text": "There is no reason for anybody to drive a car into a park.",
+          "feedback": "Somebody has one."
+        },
+        {
+          "id": "c",
+          "text": "Some people do not like the idea.",
+          "feedback": "What is their reason?"
+        },
+        {
+          "id": "d",
+          "text": "People who can’t walk far would lose their way to the lake."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Which one is the strongest, and can be checked?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This is a real loss for real people. A good case needs an answer to it.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-limits",
+      "type": "match",
+      "skills": ["ela.writing.both-sides-with-limits"],
+      "prompt": "Match each piece of evidence with its honest limit.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "I asked 20 people at the pool if they like to swim.",
+          "right": "asked the wrong place"
+        },
+        {
+          "id": "b",
+          "left": "After the sign, there were fewer accidents.",
+          "right": "after is not because"
+        },
+        {
+          "id": "c",
+          "left": "In one school in Ohio, it worked.",
+          "right": "one case only"
+        },
+        {
+          "id": "d",
+          "left": "An expert said so in 1962.",
+          "right": "perhaps out of date"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What could a clever reader say against each one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Name the limit yourself. Then say why the evidence still counts, or look for better evidence.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-reader",
+      "type": "choice",
+      "skills": ["ela.writing.both-sides-with-limits"],
+      "prompt": "You want the farmers of a valley to leave a strip of wild flowers beside their fields. What should come **first** in a text for them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "what it costs them, and that the bees of the strip also visit their apple trees"
+        },
+        {
+          "id": "b",
+          "text": "the Latin names of the flowers",
+          "feedback": "Is this what they worry about?"
+        },
+        {
+          "id": "c",
+          "text": "that farmers have harmed nature for a hundred years, and that it is high time for them to stop",
+          "feedback": "Would you read on?"
+        },
+        {
+          "id": "d",
+          "text": "how beautiful flowers are in spring",
+          "feedback": "They know. What do they have to decide?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do they know, and what do they worry about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Cost and harvest are their worries. The facts stay the same for every reader, and the order changes.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-fair",
+      "type": "task",
+      "skills": ["ela.writing.both-sides-with-limits"],
+      "prompt": "Give both sides their best, and name both limits, with no hints.",
+      "explanation": "Each side has a point that can be checked, and each point has an edge. A reader can now weigh them.",
+      "difficulty": 2.8,
+      "points": 3,
+      "goal": "Question: **Should the school replace books with tablets?** (Made up.) Put the card that fits on each chart. Two cards are left over.",
+      "materials": [
+        {
+          "id": "t-fair-c1",
+          "name": "Chart “Best point for tablets”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-fair-c2",
+          "name": "Chart “Its limit”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-fair-c3",
+          "name": "Chart “Best point for books”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-fair-c4",
+          "name": "Chart “Its limit, too”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-fair-k2",
+          "name": "Card: It counts only if the tablet is charged and not broken.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-fair-k4",
+          "name": "Card: It was one class and one text.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-fair-x2",
+          "name": "Card: Tablets are the future, and nobody can stop it.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-fair-k1",
+          "name": "Card: A tablet weighs one pound, and the books of one day weigh fifteen.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-fair-k3",
+          "name": "Card: In our test, 24 students remembered more of a long text from paper.",
+          "equipment": "card"
+        },
+        {
+          "id": "t-fair-x1",
+          "name": "Card: Books are for old people.",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-fair-stage",
+          "title": "Put it together",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-fair-p1",
+              "instruction": "Put the card that fits on the chart “Best point for tablets”.",
+              "action": "place",
+              "target": "t-fair-k1",
+              "to": "t-fair-c1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "A fact that can be checked, for tablets"
+            },
+            {
+              "id": "t-fair-p2",
+              "instruction": "Put the card that fits on the chart “Its limit”.",
+              "action": "place",
+              "target": "t-fair-k2",
+              "to": "t-fair-c2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "When does this point fail?"
+            },
+            {
+              "id": "t-fair-p3",
+              "instruction": "Put the card that fits on the chart “Best point for books”.",
+              "action": "place",
+              "target": "t-fair-k3",
+              "to": "t-fair-c3",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "A fact that can be checked, for books"
+            },
+            {
+              "id": "t-fair-p4",
+              "instruction": "Put the card that fits on the chart “Its limit, too”.",
+              "action": "place",
+              "target": "t-fair-k4",
+              "to": "t-fair-c4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What does a single test not show?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-own",
+      "type": "choice",
+      "skills": ["ela.writing.both-sides-with-limits"],
+      "prompt": "Your best evidence is a letter of 1920 from one worker. Which sentence uses it honestly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All workers were unhappy, as a letter of 1920 proves.",
+          "feedback": "How many workers wrote it?"
+        },
+        {
+          "id": "b",
+          "text": "A letter of 1920 is too old to be of any use.",
+          "feedback": "It is from the very time."
+        },
+        {
+          "id": "c",
+          "text": "At least one worker felt cheated, and his letter names two others who “think the same”."
+        },
+        {
+          "id": "d",
+          "text": "I have a letter, but one letter means nothing.",
+          "feedback": "It means something. What exactly?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can one letter show, and what not?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“At least one” is small and safe, and the two others make it a bit larger.",
+      "difficulty": 3.1
+    },
+    {
+      "id": "t-link",
+      "type": "choice",
+      "skills": ["ela.writing.links-tone-ending"],
+      "prompt": "“The bridge was closed for repairs. ___, the shops on both sides sold more than before.” Which link fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For this reason",
+          "feedback": "Would you expect this result?"
+        },
+        {
+          "id": "b",
+          "text": "For example",
+          "feedback": "Is it an example of repairs?"
+        },
+        {
+          "id": "c",
+          "text": "Surprisingly, however"
+        },
+        {
+          "id": "d",
+          "text": "In quite the same way",
+          "feedback": "Nothing is compared here."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Did you expect this after the first sentence?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The second sentence goes against what one would expect.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "t-para",
+      "type": "order",
+      "skills": ["ela.writing.links-tone-ending"],
+      "prompt": "Put the paragraph in order. The links tell you how.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "In 1990, the town closed its only train station."
+        },
+        {
+          "id": "b",
+          "text": "As a result, people without a car could no longer get to the hospital in the city."
+        },
+        {
+          "id": "c",
+          "text": "It is true that a bus was promised to them."
+        },
+        {
+          "id": "d",
+          "text": "This bus, however, came only twice a week."
+        },
+        {
+          "id": "e",
+          "text": "So for many of them, the nearest doctor was suddenly an hour away."
+        }
+      ],
+      "hints": [
+        {
+          "text": "To what do “a result”, “to them” and “this bus” look back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Cause, result, a point that is granted, its limit, and what it all meant.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-tone",
+      "type": "choice",
+      "skills": ["ela.writing.links-tone-ending"],
+      "prompt": "Which sentence fits a formal paper in history?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The king was a real loser, everybody hated him, and honestly, who would not have done the same in their place?",
+          "feedback": "Slang, and who is everybody?"
+        },
+        {
+          "id": "b",
+          "text": "I feel so sorry for the people of 1848.",
+          "feedback": "The reader wants to know what happened to them."
+        },
+        {
+          "id": "c",
+          "text": "In 1848, bread cost twice as much as the year before, and crowds gathered in front of the palace."
+        },
+        {
+          "id": "d",
+          "text": "So, like, in 1848 there is a big crowd.",
+          "feedback": "Look at the style and the tense."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Whole words, past tense, and facts that carry the feeling.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Nobody has to be told that this was a hard year.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-end",
+      "type": "choice",
+      "skills": ["ela.writing.links-tone-ending"],
+      "prompt": "A paper has shown that a small town saved water by mending its pipes, and that new showers hardly helped. Which ending follows from it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In this paper, I wrote about pipes and showers.",
+          "feedback": "What should the reader do with this?"
+        },
+        {
+          "id": "b",
+          "text": "So no one should ever buy a new shower again.",
+          "feedback": "This is more than you have shown."
+        },
+        {
+          "id": "c",
+          "text": "By the way, the town also has a swimming pool.",
+          "feedback": "This is new, and it leads away."
+        },
+        {
+          "id": "d",
+          "text": "So towns that want to save water could look under the street first, and then into the bathroom."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "It uses both results and goes one step on.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both findings are in it, and the word “could” keeps it within what was shown.",
+      "difficulty": 3.0
+    }
+  ]
+}
