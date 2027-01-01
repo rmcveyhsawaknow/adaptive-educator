@@ -1,0 +1,241 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "carry-it-over",
+  "title": "Carry it over",
+  "summary": "Follow two more methods into new fields, and judge if a method fits.",
+  "skills": ["computing.design.one-idea-many-fields"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-distance",
+        "type": "numeric",
+        "skills": ["computing.design.one-idea-many-fields"],
+        "prompt": "Before you start: what is the edit distance from GATTC to GATC?",
+        "answer": 1,
+        "hints": [
+          {
+            "text": "One row is shorter.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Take out one T.",
+        "difficulty": 2,
+        "sources": ["cmu-align"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A lake and a search engine",
+      "body": "A lake near Alder Creek loses its perch. Will other animals vanish, too? An ecologist on the council’s panel says, “We used an idea from a web search engine for that.” What does a lake have to do with web pages?"
+    },
+    {
+      "id": "rank",
+      "type": "text",
+      "title": "Important by links",
+      "body": "A search engine must decide which page to show first. One famous method, *PageRank*, says: a page is important if important pages link to it. It works on any **network**, that is, on things joined by links.",
+      "sources": ["food-webs"]
+    },
+    {
+      "id": "web",
+      "type": "image",
+      "title": "What had to change",
+      "image": {
+        "src": "media/web.svg",
+        "alt": "Arrows go from soil to grass and algae, and on to deer and fish. Red lines go from the animals back to the soil."
+      },
+      "body": "In a *food web*, the links say who eats whom. Researchers used the method to find the species whose loss would do the most harm. But there was a catch. Links between pages can go round in circles, and food goes one way, from plants to animals. So they added one more knot: dead things feed the soil, and the soil feeds the plants. Now the circle was closed, and it is true to nature.",
+      "sources": ["food-webs"]
+    },
+    {
+      "id": "route",
+      "type": "text",
+      "title": "The shortest way",
+      "body": "A third method finds the shortest way through a network. Edsger Dijkstra first showed it for a trip between two cities. Today, the same method sends data through the Internet: machines are the towns, cables are the roads. And it steers robots: each square of the floor is a town, and rough ground makes a road “longer.”",
+      "sources": ["ksu-dijkstra"]
+    },
+    {
+      "id": "careers",
+      "type": "text",
+      "title": "New work in old fields",
+      "body": "So computing moves other fields ahead, and it creates work in them. Ecologists rank species. Biologists compare genes. Surgeons practice in *virtual reality*: in a small study with 20 people, the group that did so got more steps right and was faster. In each case, someone had to know both the field and the method. New ideas often start with a person who knows two worlds.",
+      "sources": ["food-webs", "stanford-edit", "vr-surgery"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The county wants to plan bus routes with the method for shortest ways. Does it fit?",
+      "work": [
+        "Is it a network? Yes: stops joined by streets.",
+        "What is “short”? For riders it is time and not miles. So each street gets its minutes.",
+        "What does the method leave out? It does not know that 40 people wait at one stop and no one at the next."
+      ],
+      "answer": "It fits for the way between two stops. For the choice of stops, people have to add what the method does not see."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-fit",
+        "type": "choice",
+        "skills": ["computing.design.one-idea-many-fields"],
+        "prompt": "Which job is made for the method of the **shortest way**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "finding which of 5,000 words a wrongly typed word is closest to",
+            "feedback": "That is edit distance."
+          },
+          {
+            "id": "b",
+            "text": "finding the way for a fire engine that takes the least time"
+          },
+          {
+            "id": "c",
+            "text": "finding which species a food web can spare least",
+            "feedback": "That is ranking by links."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where are knots, links and lengths?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Crossings are the knots, streets are the links, and minutes are the lengths.",
+        "difficulty": 2,
+        "sources": ["ksu-dijkstra"]
+      },
+      "others": [
+        {
+          "id": "try-fit-easy",
+          "type": "choice",
+          "skills": ["computing.design.one-idea-many-fields"],
+          "prompt": "What do the web, a food web and a road map have in common?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are things joined by links."
+            },
+            {
+              "id": "b",
+              "text": "They are all made by engineers.",
+              "feedback": "No one made the food web."
+            },
+            {
+              "id": "c",
+              "text": "They are all found only on computers.",
+              "feedback": "Lakes and roads are not."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of dots and lines.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All three are networks. So methods for networks can work on each.",
+          "difficulty": 1.5,
+          "sources": ["food-webs", "ksu-dijkstra"]
+        },
+        {
+          "id": "try-fit-hard",
+          "type": "choice",
+          "skills": ["computing.design.one-idea-many-fields"],
+          "prompt": "A sports fan ranks teams like web pages: “A team is strong if strong teams lost to it.” What is a fair doubt?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Teams are not web pages, so no method from the web can ever work.",
+              "feedback": "They form a network as well."
+            },
+            {
+              "id": "b",
+              "text": "Numbers have no place in sports.",
+              "feedback": "They are used all the time."
+            },
+            {
+              "id": "c",
+              "text": "Teams that never met are joined only by a long chain of games."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does the new network differ from the old one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The method can work, but a long chain says little. A good transfer names where the new field differs.",
+          "difficulty": 2.5,
+          "sources": ["food-webs"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "What had to change?",
+      "item": {
+        "id": "what-changed",
+        "type": "choice",
+        "skills": ["computing.design.one-idea-many-fields"],
+        "prompt": "Why did the researchers add “dead things feed the soil” to the method?",
+        "options": [
+          {
+            "id": "a",
+            "text": "to make the picture easier to draw",
+            "feedback": "It was not about the picture."
+          },
+          {
+            "id": "b",
+            "text": "because the program was too slow without it and had to be sped up",
+            "feedback": "Speed was not the reason."
+          },
+          {
+            "id": "c",
+            "text": "because the method needs links that go round in circles"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How do links between web pages differ from “eats”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Pages link in circles, but food goes one way. The soil closes the circle.",
+        "difficulty": 2,
+        "sources": ["food-webs"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "A job you know",
+      "problem": "Pick a job you know well. Which of the three methods could help there, and what would have to change?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Closest match, ranking by links, shortest way.",
+        "What are the signs, the knots or the lengths?"
+      ],
+      "answer": "“My aunt runs a bakery with deliveries. The shortest way could plan her tour. The lengths must be minutes at five in the morning, not at noon.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you use one method for a library and a hospital."
+    }
+  ]
+}

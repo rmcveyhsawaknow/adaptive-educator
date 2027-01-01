@@ -1,0 +1,258 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-license",
+  "title": "Which license?",
+  "summary": "Tell the types of software licenses apart, and choose one with reasons.",
+  "skills": ["computing.design.laws-on-ideas"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ip",
+        "type": "choice",
+        "skills": ["computing.design.laws-on-ideas"],
+        "prompt": "Which right does a programmer have at once, without asking for it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "copyright on the code"
+          },
+          {
+            "id": "b",
+            "text": "a patent on the idea",
+            "feedback": "A patent has to be applied for."
+          },
+          {
+            "id": "c",
+            "text": "a trademark on the name",
+            "feedback": "That grows with use or is registered."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one starts by itself?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Copyright starts by itself when the work is made.",
+        "difficulty": 2,
+        "sources": ["ucf-ip"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The best deal",
+      "body": "The council needs three programs: one to draw maps, one to edit videos and one to plan its meetings. One is free, one is free for 30 days, and one costs 9 dollars a month. Which is the best deal?"
+    },
+    {
+      "id": "types",
+      "type": "image",
+      "title": "Four types",
+      "image": {
+        "src": "media/license-types.svg",
+        "alt": "Table of license types: open source, freeware, shareware, commercial, with price and what you may do with the code."
+      },
+      "body": "You do not buy a program. You get a **license**: the right to use it under some rules. **Open source**: you may read, change and share the code. **Freeware**: no price, but the code is closed and the maker sets the rules. **Shareware**: free to try, then you pay for all of it. **Commercial**: you pay, once or each month (a *subscription*).",
+      "sources": ["ncsu-ethics", "tulane-licenses"]
+    },
+    {
+      "id": "how-many",
+      "type": "text",
+      "title": "For whom?",
+      "body": "A commercial license also says *for whom*. A *single-user* license is for one person or device. A *site* license covers a whole school or firm. An *academic* one is cheaper, but only for learning and teaching.",
+      "sources": ["tulane-licenses"]
+    },
+    {
+      "id": "compare",
+      "type": "text",
+      "title": "Strong and weak sides",
+      "body": "Each type has a strong and a weak side. Open source does not tie you to one maker, and others can check the code. But you may have to find help yourself. Freeware costs nothing, but it can end any day, and you cannot change it. Shareware lets you test first. Commercial software often comes with help, but the bill returns each year, and the maker may change the price.",
+      "sources": ["ncsu-ethics", "tulane-licenses"]
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Five questions",
+      "body": "So ask: What do we need to do with it? Who may use it? What does it cost over five years? Who helps us? What happens to our files if we leave? The last question is easy to forget."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A town library wants to change its catalog program so that it speaks Hmong. No firm offers that. Which license fits?",
+      "work": [
+        "It must change the code. Freeware, shareware and most commercial programs do not allow that.",
+        "Open source does.",
+        "Someone has to do the work and keep it up. That costs money, too."
+      ],
+      "answer": "Open source, with some money for a programmer. And the library can give the Hmong version back to others."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-types",
+        "type": "match",
+        "skills": ["computing.design.laws-on-ideas"],
+        "prompt": "Which type of license is it?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "open source",
+            "right": "“Read the code, change it, pass it on.”"
+          },
+          {
+            "id": "p2",
+            "left": "freeware",
+            "right": "“No charge. The code is closed.”"
+          },
+          {
+            "id": "p3",
+            "left": "shareware",
+            "right": "“All functions for 30 days. Then please pay.”"
+          },
+          {
+            "id": "p4",
+            "left": "commercial",
+            "right": "“9 dollars a month for each user.”"
+          }
+        ],
+        "hints": [
+          {
+            "text": "May you change it? Do you pay?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Look at two things: the price, and what you may do with the code.",
+        "difficulty": 2,
+        "sources": ["ncsu-ethics", "tulane-licenses"]
+      },
+      "others": [
+        {
+          "id": "try-type-easy",
+          "type": "choice",
+          "skills": ["computing.design.laws-on-ideas"],
+          "prompt": "What is an advantage of open source software?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You can check and change how it works."
+            },
+            {
+              "id": "b",
+              "text": "It never has a fault.",
+              "feedback": "Every program can have faults."
+            },
+            {
+              "id": "c",
+              "text": "The maker must help you at any time, day or night.",
+              "feedback": "No one has to."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is open?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The code is open to read. In return, you may have to find help yourself.",
+          "difficulty": 1.5,
+          "sources": ["ncsu-ethics"]
+        },
+        {
+          "id": "try-type-hard",
+          "type": "choice",
+          "skills": ["computing.design.laws-on-ideas"],
+          "prompt": "A school buys one single-user license for a video program and installs it in 25 rooms. What is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is fine, since the school has paid.",
+              "feedback": "It paid for one user."
+            },
+            {
+              "id": "b",
+              "text": "It is fine, since it is for teaching.",
+              "feedback": "That does not change what the license says."
+            },
+            {
+              "id": "c",
+              "text": "It breaks the license. The school needs a site license or 25 licenses."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "For how many did it pay?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A license says for how many people or devices it holds.",
+          "difficulty": 2.5,
+          "sources": ["tulane-licenses", "tulane-piracy"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "The skipped question",
+      "item": {
+        "id": "best-fit",
+        "type": "choice",
+        "skills": ["computing.design.laws-on-ideas"],
+        "prompt": "The council plans its meetings with free, closed software. One day the maker shuts it down. Which of the five questions had they skipped?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“What do we need to do with it, this year and next?”",
+            "feedback": "It did what they needed."
+          },
+          {
+            "id": "b",
+            "text": "“What happens to our files if we leave?”"
+          },
+          {
+            "id": "c",
+            "text": "“Who may use it?”",
+            "feedback": "All of them could."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do they need now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Freeware can end any day. Whoever can take the files along can move on.",
+        "difficulty": 2,
+        "sources": ["ncsu-ethics"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your program",
+      "problem": "Look at one program you use often. Which license type is it? Would another one be better for you?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Do you pay? With money, or with ads and data?", "May you change it?"],
+      "answer": "“My note app is freeware. If it ended, my notes would be gone. An open program that saves plain files would be safer for me.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, four boxes: what is legal, and what is right?"
+    }
+  ]
+}

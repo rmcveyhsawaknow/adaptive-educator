@@ -1,0 +1,471 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-hearing",
+  "minutes": 22,
+  "title": "The hearing",
+  "summary": "Sort cases by law and ethics, pick licenses and rights, weigh evidence on a law, and build a statement.",
+  "skills": [
+    "computing.design.laws-on-ideas",
+    "computing.design.legal-and-ethical",
+    "computing.design.debate-rules"
+  ],
+  "difficulty": 2,
+  "goal": "Each case is in its box. On the trays “Jonah,” “Library” and “Studio” lies the license or right that fits. The chart shows new apps before and after the law. Each piece of evidence is on “For the law,” “Against the law” or “Proves nothing.” The rack “Statement” holds claim, evidence, other side, answer and limit, in this order.",
+  "materials": [
+    {
+      "id": "okay",
+      "name": "Box “Legal and right”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "sly",
+      "name": "Box “Legal, but not right”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "bad",
+      "name": "Box “Not legal and not right”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "tester",
+      "name": "Case “paid tester”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "ransom",
+      "name": "Case “locked clinic”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "trap",
+      "name": "Case “hard to leave”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "copies",
+      "name": "Case “25 rooms”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "review",
+      "name": "Case “film review”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "jonah",
+      "name": "Tray “Jonah”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "lib-tray",
+      "name": "Tray “Library”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "studio",
+      "name": "Tray “Studio”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "trademark",
+      "name": "Right “trademark”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "opensource",
+      "name": "License “open source”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "trial",
+      "name": "License “shareware”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "single",
+      "name": "License “freeware”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "app-chart",
+      "name": "Chart “New apps, before and after”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 100,
+        "step": 1
+      }
+    },
+    {
+      "id": "pro",
+      "name": "Tray “For the law”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "con",
+      "name": "Tray “Against the law”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "nothing",
+      "name": "Tray “Proves nothing”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "left",
+      "name": "Evidence “curious apps left”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fewer",
+      "name": "Evidence “fewer new apps”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "uncle",
+      "name": "Evidence “my uncle”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "burden",
+      "name": "Evidence “survey of makers”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "statement",
+      "name": "Rack “Statement”",
+      "equipment": "row"
+    },
+    {
+      "id": "slimit",
+      "name": "Line “If good apps still stayed away, I would change it.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sclaim",
+      "name": "Line “Apps should ask first.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sanswer",
+      "name": "Line “Give small makers a simple form.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sother",
+      "name": "Line “But fewer new apps came.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sevidence",
+      "name": "Line “A third of the most curious apps left.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sinsult",
+      "name": "Line “Only fools are against it.”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "cases",
+      "title": "Law and ethics",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-tester",
+          "instruction": "A bank pays a woman to break into its system and report the holes. Lay it in the box that fits.",
+          "action": "place",
+          "target": "tester",
+          "to": "okay",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Who gave permission?",
+          "feedback": "The owner agreed, and it makes the bank safer.",
+          "stays": true
+        },
+        {
+          "id": "put-ransom",
+          "instruction": "A group locks the files of a clinic and asks for money. Lay it in the box that fits.",
+          "action": "place",
+          "target": "ransom",
+          "to": "bad",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What does the law say? Who is harmed?",
+          "feedback": "It is a crime, and patients pay for it with their health.",
+          "stays": true
+        },
+        {
+          "id": "put-trap",
+          "instruction": "In a country with no law on it, an app lets you join with one tap. To leave, you must send a letter. Lay it in the box that fits.",
+          "action": "place",
+          "target": "trap",
+          "to": "sly",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "No law forbids it. Is it fair?",
+          "feedback": "No law forbids it there, but it uses people’s patience against them.",
+          "stays": true
+        },
+        {
+          "id": "put-copies",
+          "instruction": "A school puts a program with one license in 25 rooms, and does not tell the maker. Lay it in the box that fits.",
+          "action": "place",
+          "target": "copies",
+          "to": "bad",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "For how many users did they pay?",
+          "feedback": "It breaks the license, and the makers lose their pay.",
+          "stays": true
+        },
+        {
+          "id": "put-review",
+          "instruction": "A student shows eight seconds of a film in a review and names it. Lay it in the box that fits.",
+          "action": "place",
+          "target": "review",
+          "to": "okay",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "How much is shown, and what for?",
+          "feedback": "A small part to comment on a work can be fair use.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "licenses",
+      "title": "Licenses and rights",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-trademark",
+          "instruction": "No one else should use the name and logo of Jonah’s app. What does he need? Lay it on the tray “Jonah.”",
+          "action": "place",
+          "target": "trademark",
+          "to": "jonah",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Is it about code, a price or a name?",
+          "feedback": "It protects names and signs. His code is under copyright anyway.",
+          "stays": true
+        },
+        {
+          "id": "put-opensource",
+          "instruction": "The library must change its catalog program so that it speaks Hmong. Lay the license on the tray “Library.”",
+          "action": "place",
+          "target": "opensource",
+          "to": "lib-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Who may change the code?",
+          "feedback": "Only here may they change the code.",
+          "stays": true
+        },
+        {
+          "id": "put-trial",
+          "instruction": "A film studio wants to test all functions of a program for a month before it pays. Lay the license on the tray “Studio.”",
+          "action": "place",
+          "target": "trial",
+          "to": "studio",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which type lets you test first?",
+          "feedback": "Free to try, then pay.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "The number",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "before",
+          "instruction": "A study of the GDPR says that 47% fewer new apps came to the store. Let the number before the law be 100. Set bar 1.",
+          "action": "set",
+          "target": "app-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 100,
+            "max": 100
+          },
+          "hint": "Bar 1 is “before.”",
+          "feedback": "Before the law, it is 100."
+        },
+        {
+          "id": "after",
+          "instruction": "Now set bar 2 to the number after the law.",
+          "action": "set",
+          "target": "app-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 53,
+            "max": 53
+          },
+          "hint": "47 of 100 are missing.",
+          "feedback": "100 less 47."
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "For or against?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-left",
+          "instruction": "“About a third of the apps that asked for sensitive data left the store.” Does it speak for the law, against it, or prove nothing? Lay it on that tray.",
+          "action": "place",
+          "target": "left",
+          "to": "pro",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What was the aim of the law?",
+          "feedback": "The law was made to protect data, and it did something for that.",
+          "stays": true
+        },
+        {
+          "id": "put-fewer",
+          "instruction": "“47% fewer new apps came to the store.” Does it speak for the law, against it, or prove nothing? Lay it on that tray.",
+          "action": "place",
+          "target": "fewer",
+          "to": "con",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Is that a gain or a cost?",
+          "feedback": "That is a cost of the law. Users may miss good apps.",
+          "stays": true
+        },
+        {
+          "id": "put-burden",
+          "instruction": "“In a survey, 85% of the makers named more office work as a burden.” Does it speak for the law, against it, or prove nothing? Lay it on that tray.",
+          "action": "place",
+          "target": "burden",
+          "to": "con",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Who has to do more work?",
+          "feedback": "It is a cost for makers, and it hits small ones most.",
+          "stays": true
+        },
+        {
+          "id": "put-uncle",
+          "instruction": "“My uncle says that the law is silly.” Does it speak for the law, against it, or prove nothing? Lay it on that tray.",
+          "action": "place",
+          "target": "uncle",
+          "to": "nothing",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Does it give a fact with a source?",
+          "feedback": "One opinion without a reason is no evidence.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "speak",
+      "title": "Your statement",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-statement",
+          "instruction": "Lay five lines on the rack “Statement”: claim, evidence, other side, answer, limit. One line does not belong in a fair debate.",
+          "action": "set",
+          "target": "statement",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "sclaim-sevidence-sother-sanswer-slimit"
+          },
+          "hint": "First say what you want. At the end, say what would change your mind.",
+          "feedback": "Read it from the left: claim, evidence, other side, answer, limit. Is there an insult in it?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 22
+  },
+  "sources": [
+    "ucf-ip",
+    "tulane-licenses",
+    "ncsu-ethics",
+    "law-1201",
+    "law-fair-use",
+    "tulane-piracy",
+    "nber-gdpr"
+  ]
+}

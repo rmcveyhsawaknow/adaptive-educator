@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-is-connected",
+  "title": "Who is connected?",
+  "summary": "Read who is online in the world and find the five causes of the gaps.",
+  "skills": ["computing.design.access-worldwide"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-method",
+        "type": "choice",
+        "skills": ["computing.design.one-idea-many-fields"],
+        "prompt": "Why can one algorithm serve a library and a hospital?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both use the same brand of computer.",
+            "feedback": "The brand does not matter."
+          },
+          {
+            "id": "b",
+            "text": "It works on the form of the data, not on their meaning."
+          },
+          {
+            "id": "c",
+            "text": "Both have the same kind of customers with the same kind of wishes.",
+            "feedback": "Customers are not part of the method."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does edit distance compare?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rows of signs are rows of signs, whether letters or bases.",
+        "difficulty": 2,
+        "sources": ["stanford-edit"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Is everyone online?",
+      "body": "The board wants to move all forms of the county to the web. “Everyone is online by now,” says one member. Priya has numbers in her bag. Is it true?"
+    },
+    {
+      "id": "world",
+      "type": "image",
+      "title": "The world in 2025",
+      "image": {
+        "src": "media/online.svg",
+        "alt": "Table for 2025. Online: about 3 of 4 people in all, 94% in rich and 23% in the poorest countries, 85% in towns, 58% in the countryside."
+      },
+      "body": "In 2025, about 6 billion people used the Internet, and 2.2 billion did not. Nearly all of those, 96%, live in countries with low or middle incomes. In towns more people are online than in the countryside, and more men than women: 77% and 71%.",
+      "sources": ["itu-2025"]
+    },
+    {
+      "id": "five",
+      "type": "image",
+      "title": "Five causes",
+      "image": {
+        "src": "media/causes.svg",
+        "alt": "Five causes and a question for each: location, infrastructure, funding, regulation, audience."
+      },
+      "body": "Such a gap has causes, and mostly several at once. **Location**: a valley is far from the next cable. **Infrastructure**: there is no line, no mast or no steady power. **Funding**: no one pays for the line, or people cannot pay the bill. **Regulation**: laws decide who may build and sell. **Audience**: it was made for some users and not for others, for example in one language only."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Close to home",
+      "body": "The same causes work at home. In a US survey of 2018, 24% of people in the countryside had trouble getting fast Internet, and 13% in towns. Companies build where many customers live close together. There, one mile of cable pays for itself. In a valley with six farms, it does not. So money and place act together.",
+      "sources": ["iowa-divide"]
+    },
+    {
+      "id": "audience",
+      "type": "text",
+      "title": "A fast line is not enough",
+      "body": "A site can shut people out even if the line is fast. A picture without a description says nothing to a blind person whose *screen reader* speaks the page. That is why a US rule asks states and counties to make their web pages and apps usable for people with disabilities.",
+      "sources": ["ada-web"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In one part of Cedar County, a line lies in each street. Still, a third of the homes are offline. Which causes are left?",
+      "work": [
+        "Location and infrastructure are fine: the line is there.",
+        "A survey says: “It costs too much” and “The pages are only in English.”",
+        "That is funding and audience."
+      ],
+      "answer": "A new cable would change nothing here. Lower prices and pages in Spanish and Vietnamese would."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-causes",
+        "type": "match",
+        "skills": ["computing.design.access-worldwide"],
+        "prompt": "Which cause fits best?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "location",
+            "right": "The island is 60 miles from the coast."
+          },
+          {
+            "id": "p2",
+            "left": "regulation",
+            "right": "A law forbids the town to sell Internet access."
+          },
+          {
+            "id": "p3",
+            "left": "audience",
+            "right": "The form can be used only with a mouse."
+          },
+          {
+            "id": "p4",
+            "left": "funding",
+            "right": "The line is there, but the bill is a tenth of the pay."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What would have to change to solve it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Place, law, design, money. The fifth cause, infrastructure, would be a missing line or mast.",
+        "difficulty": 2,
+        "sources": ["iowa-divide", "ada-web"]
+      },
+      "others": [
+        {
+          "id": "try-cause-easy",
+          "type": "choice",
+          "skills": ["computing.design.access-worldwide"],
+          "prompt": "A village has no steady power, so the mast is off half the day. Which cause is that?",
+          "options": [
+            {
+              "id": "a",
+              "text": "infrastructure"
+            },
+            {
+              "id": "b",
+              "text": "audience",
+              "feedback": "It has nothing to do with how the pages are made."
+            },
+            {
+              "id": "c",
+              "text": "regulation",
+              "feedback": "No law is named here."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Power belongs to what a network needs under it.",
+          "difficulty": 1.5,
+          "sources": ["itu-2025"]
+        },
+        {
+          "id": "try-cause-hard",
+          "type": "choice",
+          "skills": ["computing.design.access-worldwide"],
+          "prompt": "Fast 5G reaches 84% of people in rich countries and 4% in poor ones. A firm says, “They just do not want it.” What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That is right, since most people there have other needs and wishes.",
+              "feedback": "People can want only what they can get."
+            },
+            {
+              "id": "b",
+              "text": "That is wrong, since 5G is free of charge everywhere.",
+              "feedback": "It is not free."
+            },
+            {
+              "id": "c",
+              "text": "You cannot tell what people want where it is not on offer."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the number measure?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The number shows what is built and says nothing about wishes. Firms build first where people can pay.",
+          "difficulty": 2.5,
+          "sources": ["itu-2025"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Look behind the number",
+      "item": {
+        "id": "offline-who",
+        "type": "choice",
+        "skills": ["computing.design.access-worldwide"],
+        "prompt": "The board says, “2 of 100 people in our county seat are offline, so all is well.” What should Priya check first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the numbers for the valleys and for older people"
+          },
+          {
+            "id": "b",
+            "text": "whether the 2 people could be asked to move to another town",
+            "feedback": "That does not solve the cause."
+          },
+          {
+            "id": "c",
+            "text": "if other counties are worse",
+            "feedback": "That says nothing about people here."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Whom does the number leave out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An average or one town can hide a gap. Look at groups: place, income, age, disability.",
+        "difficulty": 2,
+        "sources": ["itu-2025"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Two at once",
+      "problem": "Think of a place or a group you know with poor access. Which two causes act together?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which of the five fits first?", "What makes it worse?"],
+      "answer": "“My grandparents live on a farm. The place is far out, so no firm lays a line, and the satellite costs a lot. Location and funding.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: who decides where the cables go?"
+    }
+  ]
+}

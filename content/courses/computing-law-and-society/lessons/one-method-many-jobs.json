@@ -1,0 +1,185 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-method-many-jobs",
+  "title": "One method, many jobs",
+  "summary": "See how one method corrects spelling, compares genes and checks speech programs.",
+  "skills": ["computing.design.one-idea-many-fields"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Paying twice?",
+      "body": "Cedar County has a youth council on technology. Twelve students advise the county board. Their first task comes from the hospital: “Our lab pays for a program that compares genes. The library pays for one that corrects search words. Are we paying twice for the same idea?” How can spelling and genes have anything in common?"
+    },
+    {
+      "id": "edit",
+      "type": "image",
+      "title": "How far apart are two words?",
+      "image": {
+        "src": "media/edit.svg",
+        "alt": "The typed word g r a p f above the meant word g r a f. One letter, p, must be taken out. That is 1 step."
+      },
+      "body": "A spelling program asks: which real word is *closest* to what was typed? To measure “close,” it counts steps. A step puts in a letter, takes one out, or replaces one. The smallest number of steps that turns one word into the other is the **edit distance**. From *grapf* to *graf* it is 1.",
+      "sources": ["stanford-edit"]
+    },
+    {
+      "id": "genes",
+      "type": "image",
+      "title": "The same steps in genes",
+      "image": {
+        "src": "media/genes.svg",
+        "alt": "The bases A C G T T A G C of a mouse above A C G T C A G C of a rat. One base differs. That is 1 step."
+      },
+      "body": "Genes are long rows of four letters: A, C, G and T, the *bases*. When living things change over time, bases get replaced, lost or added. Those are the same three steps. So the same method tells how close two genes are. Few steps speak for close relatives. The rows in the picture are made up and very short.",
+      "sources": ["cmu-align", "stanford-edit"]
+    },
+    {
+      "id": "speech",
+      "type": "text",
+      "title": "And in speech",
+      "body": "There is a third job. A speech program writes down what it hears. To test it, people compare its text with the right one and count the steps, this time with whole *words* instead of letters. The method does not care what the signs mean. It needs only two rows of signs and a cost for each step.",
+      "sources": ["stanford-edit"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is the edit distance from *bord* to *board*? And from the bases GATC to GTTC?",
+      "work": [
+        "*bord* to *board*: put in an *a*. One step.",
+        "GATC to GTTC: replace the A with a T. One step.",
+        "Could there be zero steps? Only if both were the same."
+      ],
+      "answer": "Both are 1. One method, two fields. Only the signs differ."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-distance",
+        "type": "numeric",
+        "skills": ["computing.design.one-idea-many-fields"],
+        "prompt": "What is the edit distance from *tabel* to *cable*?",
+        "answer": 3,
+        "hints": [
+          {
+            "text": "Write them one above the other. Which letters can stay?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Replace t with c, take out the e before the l, and put an e at the end: 3 steps.",
+        "difficulty": 2,
+        "sources": ["stanford-edit"]
+      },
+      "others": [
+        {
+          "id": "try-dist-easy",
+          "type": "numeric",
+          "skills": ["computing.design.one-idea-many-fields"],
+          "prompt": "What is the edit distance from *libary* to *library*?",
+          "answer": 1,
+          "hints": [
+            {
+              "text": "Which letter is missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Put in the missing r.",
+          "difficulty": 1.5,
+          "sources": ["stanford-edit"]
+        },
+        {
+          "id": "try-dist-hard",
+          "type": "choice",
+          "skills": ["computing.design.one-idea-many-fields"],
+          "prompt": "The program is moved from spelling to genes. Some bases are often lost in nature, and some changes are rare. What should change in the method?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing, since the method must stay the same",
+              "feedback": "The idea stays, but the costs may fit the field."
+            },
+            {
+              "id": "b",
+              "text": "the cost of each kind of step"
+            },
+            {
+              "id": "c",
+              "text": "the signs, which must be turned into English words",
+              "feedback": "The signs can be anything."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is a “step” worth in the new field?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The steps stay the same, but a rare change can cost more than a common one.",
+          "difficulty": 2.5,
+          "sources": ["cmu-align"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "What are the signs?",
+      "item": {
+        "id": "same-role",
+        "type": "match",
+        "skills": ["computing.design.one-idea-many-fields"],
+        "prompt": "The same method works in three fields. What are the signs that it compares?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "spelling program",
+            "right": "letters"
+          },
+          {
+            "id": "p2",
+            "left": "comparing genes",
+            "right": "bases"
+          },
+          {
+            "id": "p3",
+            "left": "testing a speech program",
+            "right": "words"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is a row made of in each field?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each field puts its own signs into the same method.",
+        "difficulty": 2,
+        "sources": ["stanford-edit"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your own field",
+      "problem": "Name another pair of things that are rows of signs. What could edit distance tell about them?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Songs are rows of notes. Program code is rows of lines.",
+        "What would “few steps” mean there?"
+      ],
+      "answer": "For example two versions of a program: the steps show what was changed between them. Or two tunes: few steps may mean that one comes from the other."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, a method moves from the web into a lake, and something in it has to change."
+    }
+  ]
+}
