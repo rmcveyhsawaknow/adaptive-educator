@@ -5,7 +5,7 @@
   "summary": "Use a process with weights to rank choices, and name what you give up.",
   "skills": ["social-studies.economics.big-purchases"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 17,
   "steps": [
     {
       "id": "hook",
@@ -17,8 +17,47 @@
       "id": "steps",
       "type": "text",
       "title": "Five steps",
-      "body": "1. *Goal*: say what you want to reach. A **SMART goal** is specific, measurable, achievable, relevant and has a time: “From May 1, get to work by 8 a.m. for less than \\$150 a month.”\n2. *Options*: list at least three. Doing nothing is one of them.\n3. **Criteria**: what counts for you? Price, the price of other options, your budget, your taste, and effects on others.\n4. *Compare and choose*: rank the options. Name the **opportunity cost**, the best thing that you give up.\n5. *Look back*: did it work? Change it if not.",
+      "body": "1. *Goal*: say what you want to reach. A **SMART goal** is specific, measurable, achievable, relevant and has a time: “From May 1, get to work by 8 a.m. for less than \\$150 a month.”\n2. *Options*: list at least three. Doing nothing is one of them.\n3. **Criteria**: what counts for you? Price, the price of other options, your budget, your taste, and effects on others.\n(Steps 2 and 3 can also change places.)\n4. *Compare and choose*: rank the options. Name the **opportunity cost**, the best thing that you give up.\n5. *Look back*: did it work? Change it if not.",
       "sources": ["five-steps", "words"]
+    },
+    {
+      "id": "try-smart",
+      "type": "check",
+      "title": "A goal that you can check",
+      "item": {
+        "id": "smart-parts",
+        "type": "multi",
+        "skills": ["social-studies.economics.big-purchases"],
+        "prompt": "“I want a better way to get to work.” Which changes make this goal SMART? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Say by when: “from May 1”."
+          },
+          {
+            "id": "b",
+            "text": "Say how much it may cost: “under \\$150 a month”."
+          },
+          {
+            "id": "c",
+            "text": "Say that you want it very much.",
+            "feedback": "A feeling can’t be measured."
+          },
+          {
+            "id": "d",
+            "text": "Say what “better” means: “there by 8 a.m.”"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What could a friend check on May 2?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“From May 1, be at work by 8 a.m. for less than \\$150 a month.” Now you can see if a choice meets the goal.",
+        "difficulty": 1.8
+      }
     },
     {
       "id": "table",
@@ -188,15 +227,15 @@
           },
           {
             "id": "b",
-            "text": "list the options"
+            "text": "list the options, and decide what counts"
           },
           {
             "id": "c",
-            "text": "choose what counts, and give weights"
+            "text": "rank the options"
           },
           {
             "id": "d",
-            "text": "rank the options and pick one"
+            "text": "pick one"
           },
           {
             "id": "e",
@@ -209,7 +248,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "Without a goal, you can’t say which option is better.",
+        "explanation": "The goal comes first, because it tells you which options and which points matter. You can list options before or after you decide what counts, but both have to stand before you rank.",
         "difficulty": 2.3
       }
     },
@@ -247,6 +286,83 @@
         ],
         "explanation": "A choice can have good effects, too: the \\$4 shirt helps a family with little money. Name both sides, and decide what counts for you.",
         "difficulty": 2.75
+      }
+    },
+    {
+      "id": "try-good-bad",
+      "type": "check",
+      "title": "Good for whom, bad for whom?",
+      "item": {
+        "id": "good-bad",
+        "type": "match",
+        "skills": ["social-studies.economics.big-purchases"],
+        "prompt": "Rosa buys a used washing machine from a repair shop in town, and not a new one. Match each effect with its kind.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Less metal and plastic is thrown away.",
+            "right": "environment: good"
+          },
+          {
+            "id": "b",
+            "left": "It uses more water in each wash.",
+            "right": "environment: bad"
+          },
+          {
+            "id": "c",
+            "left": "The repair shop keeps its two workers.",
+            "right": "economy: good"
+          },
+          {
+            "id": "d",
+            "left": "A young couple finds none left at the shop.",
+            "right": "society: bad for them"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about nature, people or trade? Does it help or harm?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Most purchases have both kinds of effect. Look for one good and one bad effect before you decide.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-three",
+      "type": "check",
+      "title": "Three phones, three prices",
+      "item": {
+        "id": "three-phones",
+        "type": "choice",
+        "skills": ["social-studies.economics.big-purchases"],
+        "prompt": "Kai looks for a phone for three years that lasts a day per charge and does little harm. Phone A: \\$300, weak battery, can’t be repaired. B: \\$420, strong battery, new battery for \\$30. C: \\$900, strong battery, best camera. Which one fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A, because it is the cheapest",
+            "feedback": "The battery is weak, and it soon ends in the trash."
+          },
+          {
+            "id": "b",
+            "text": "B: it does what he needs, and can be repaired"
+          },
+          {
+            "id": "c",
+            "text": "C, because more features are always better",
+            "feedback": "He pays \\$480 more for a camera that he did not ask for."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Hold each phone against his three points.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "B meets all three: a strong battery, three years of use, and less waste. Price, features and effects belong in one comparison.",
+        "difficulty": 2.3
       }
     },
     {

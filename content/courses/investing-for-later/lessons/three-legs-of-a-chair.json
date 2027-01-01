@@ -5,7 +5,7 @@
   "summary": "Name the sources of income in old age, close a gap, and plan as a self-employed person.",
   "skills": ["social-studies.economics.retirement-income"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 19,
   "steps": [
     {
       "id": "hook",
@@ -25,11 +25,78 @@
       "sources": ["average", "social"]
     },
     {
+      "id": "try-legs",
+      "type": "check",
+      "title": "One leg breaks",
+      "item": {
+        "id": "leg-breaks",
+        "type": "numeric",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Tom gets \\$2,000 a month from Social Security, \\$600 from a plan at work and \\$500 from a part-time job. Ed gets \\$3,100 a month, all from a job. Both fall ill and must stop working. How many dollars a month more does Tom have than Ed then?",
+        "answer": 2600,
+        "mistakes": [
+          {
+            "answer": 3100,
+            "feedback": "Tom loses the pay from his job as well."
+          },
+          {
+            "answer": 500,
+            "feedback": "This is what Tom loses."
+          },
+          {
+            "answer": 2000,
+            "feedback": "Count the plan at work, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is left for each of them without the job?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tom keeps 2,000 + 600 = 2,600. Ed keeps nothing until he applies for help. Several sources make a fall softer.",
+        "difficulty": 2.6,
+        "unit": "dollars"
+      }
+    },
+    {
       "id": "social",
       "type": "text",
       "title": "How Social Security is set",
-      "body": "Workers and employers pay a tax on wages. Later, the program pays a monthly sum for life. It depends on three things:\n\n- *Your best years*: for most people today, the 35 years with the highest pay, corrected for wage growth. Missing years count as zero.\n- *Your age at the start*: at 62 at the earliest, but then it is less for life. The full sum comes at 67 for people born in 1960 or later. It grows for each month that you wait, up to 70.\n- *Prices*: the payments are raised each year when prices rise.\n\nIn September 2025, the average for a retired worker was about \\$2,016 a month. That is not much more than many people’s rent.",
+      "body": "Workers and employers pay a tax on wages. Later, the program pays a monthly sum for life. It depends on three things:\n\n- *Your best years*: for most people today, the 35 years with the highest pay, corrected for wage growth. Missing years count as zero.\n- *Your age at the start*: at 62 at the earliest, but then it is less for life. The full sum comes at 67 for people born in 1960 or later. It grows for each month that you wait, up to 70.\n- *Prices*: the payments are raised each year when prices rise.\n\nHow much is that? A newsletter for teachers in Oklahoma (fall 2026) names about \\$2,016 a month as the average for somebody who starts at the full age. That is not much more than many people’s rent.",
       "sources": ["best-years", "full-age", "wait", "average"]
+    },
+    {
+      "id": "try-average",
+      "type": "check",
+      "title": "Is it enough?",
+      "item": {
+        "id": "average-gap",
+        "type": "numeric",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Lou starts Social Security at the full age and gets the average of about \\$2,016 a month. Rent, food and all the rest cost \\$2,716 a month. How many dollars a month have to come from another source?",
+        "answer": 700,
+        "mistakes": [
+          {
+            "answer": 2016,
+            "feedback": "This is what Social Security pays."
+          },
+          {
+            "answer": 2716,
+            "feedback": "This is all that Lou needs."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is missing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,716 − 2,016 = 700. Social Security was never meant to pay for everything.",
+        "difficulty": 2.1,
+        "unit": "dollars",
+        "sources": ["average"]
+      }
     },
     {
       "id": "try-social",
@@ -185,11 +252,96 @@
       "sources": ["annuity", "smart"]
     },
     {
+      "id": "try-annuity",
+      "type": "check",
+      "title": "Pay for life",
+      "item": {
+        "id": "annuity-two",
+        "type": "multi",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Mr. Bell, 68, gives an insurance company \\$100,000 and gets \\$580 a month for life. What is true? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "He gets the money even if he lives to be 100."
+          },
+          {
+            "id": "b",
+            "text": "He can take the \\$100,000 back at any time.",
+            "feedback": "It is hard and costly to get out."
+          },
+          {
+            "id": "c",
+            "text": "In 20 years, \\$580 will buy less."
+          },
+          {
+            "id": "d",
+            "text": "If the company fails, his pay is in danger."
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "What is good about pay for life, and what can go wrong?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An annuity takes away the fear of living longer than the money lasts. It costs fees and freedom, and prices still rise.",
+        "difficulty": 2.6,
+        "sources": ["annuity"]
+      }
+    },
+    {
       "id": "self",
       "type": "text",
       "title": "If you are your own boss",
       "body": "Self-employed people have no plan at work and no match. They pay *both* halves of the Social Security tax, and get the same protection. All else is up to them:\n\n- an *IRA*, traditional or Roth, as for everybody\n- a **SEP IRA**: easy to open, with a much higher limit\n- a *solo 401(k)* or another plan for self-employed people\n\nA good rule: a fixed percent of each payment that comes in goes into the account on the same day.",
       "sources": ["sep", "keogh", "ira"]
+    },
+    {
+      "id": "try-accounts",
+      "type": "check",
+      "title": "Which account?",
+      "item": {
+        "id": "self-accounts",
+        "type": "multi",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Lena paints houses on her own. Which accounts can she open for old age? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "an IRA"
+          },
+          {
+            "id": "b",
+            "text": "a SEP IRA"
+          },
+          {
+            "id": "c",
+            "text": "a 401(k) with a match from her employer",
+            "feedback": "She has no employer."
+          },
+          {
+            "id": "d",
+            "text": "a solo 401(k)"
+          },
+          {
+            "id": "e",
+            "text": "a pension from the painters whom she knows",
+            "feedback": "No firm promises her one."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Which ones need no employer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She can use an IRA as everybody can, and two kinds that are made for people who work for themselves. She has to begin on her own, because nobody signs her up and nobody adds a match.",
+        "difficulty": 2.6,
+        "sources": ["sep", "ira"]
+      }
     },
     {
       "id": "try-self",

@@ -1,8 +1,8 @@
 # Review of Light, warmth and a push
 
 - Verdict: passed
-- Fingerprint: f2c8efb9d8322826
-- Reviewed: 2026-12-31
+- Fingerprint: 03d132aa410abecb
+- Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. The safety sentences were [approved by Ryan](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189294003) with their [list](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1210#issuecomment-8189241722)
 
@@ -42,3 +42,4 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1
 - 2026-12-31: deepened in [#1670](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1670) for [#1544](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1544), so that each state standard is taught, practiced and tested. New are lessons on testing things in a beam and on building shade, the labs `in-the-beam` and `shade-for-a-dog`, two test tasks, and a lesson for a helper, who looks at a shade that the child built. Every new and changed part was read, every answer was worked out again, and every new picture was looked at at phone size. The new and changed activities were played in 3D and in flat view with the keyboard on a desktop. One point was mended first: a card in a wrong place was not noticed at the end of a new lab. The helper task was read on a phone screen. No helper has tried it with a child yet. No safety sentence is new or changed.
 - 2026-12-31: changed in [#1731](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1731) after the evaluation of the deepened courses. A question put thin paper on a lamp, which stopped a release. Now it is the paper window of a play house. The lab `in-the-beam` looks at the flashlight again at the end. Every change was read, every answer was worked out again, and every new picture was looked at. The changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
 - 2026-12-31: changed in [#1751](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1751) after the last evaluation. Three replies in the labs `in-the-beam` and `shade-for-a-dog` were untrue when another card was laid. They name the card now. Every change was read, every answer was worked out again, and every new picture was looked at. The changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
+- 2027-01-01: changed in [#1763](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1763) after the last evaluation. Four replies in the lab `in-the-beam` name the thing that they are about. Every change was read, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.

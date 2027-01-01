@@ -6,28 +6,28 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 209 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 56 + 21 of 94, and 8 with a helper    | 56 + 21 of 94, and 8 with a helper    |
-| Math           | 3-5    | 82 + 23 of 125                        | 82 + 23 of 125                        |
+| Math           | K-2    | 34 + 23 of 94, and 8 with a helper    | 34 + 23 of 94, and 8 with a helper    |
+| Math           | 3-5    | 84 + 22 of 125                        | 84 + 22 of 125                        |
 | Math           | 6-8    | 117 + 12 of 134                       | 117 + 12 of 134                       |
 | Math           | 9-12   | 147 + 16 of 192, and 3 with a helper  | 147 + 16 of 192, and 3 with a helper  |
-| English        | K-2    | 93 + 17 of 224, and 31 with a helper  | 93 + 17 of 224, and 31 with a helper  |
-| English        | 3-5    | 107 + 32 of 262, and 45 with a helper | 107 + 32 of 262, and 45 with a helper |
+| English        | K-2    | 42 + 24 of 224, and 22 with a helper  | 42 + 24 of 224, and 22 with a helper  |
+| English        | 3-5    | 109 + 28 of 262, and 47 with a helper | 109 + 28 of 262, and 47 with a helper |
 | English        | 6-8    | 120 + 22 of 273, and 39 with a helper | 120 + 22 of 273, and 39 with a helper |
 | English        | 9-12   | 60 + 25 of 228, and 53 with a helper  | 60 + 25 of 228, and 53 with a helper  |
-| Science        | K-2    | 22 + 3 of 33, and 7 with a helper     | 22 + 3 of 33, and 7 with a helper     |
-| Science        | 3-5    | 31 + 7 of 44, and 1 with a helper     | 31 + 7 of 44, and 1 with a helper     |
+| Science        | K-2    | 14 + 4 of 33, and 6 with a helper     | 14 + 4 of 33, and 6 with a helper     |
+| Science        | 3-5    | 41 + 2 of 44, and 1 with a helper     | 41 + 2 of 44, and 1 with a helper     |
 | Science        | 6-8    | 59 + 1 of 60                          | 59 + 1 of 60                          |
 | Science        | 9-12   | 31 + 37 of 71                         | 31 + 37 of 71                         |
-| Social studies | K-2    | 101 + 65 of 227, and 7 with a helper  | 101 + 65 of 227, and 7 with a helper  |
-| Social studies | 3-5    | 66 + 116 of 258, and 1 with a helper  | 66 + 116 of 258, and 1 with a helper  |
-| Social studies | 6-8    | 20 + 102 of 205                       | 20 + 102 of 205                       |
+| Social studies | K-2    | 95 + 49 of 227, and 4 with a helper   | 95 + 49 of 227, and 4 with a helper   |
+| Social studies | 3-5    | 103 + 118 of 258, and 9 with a helper | 103 + 118 of 258, and 9 with a helper |
+| Social studies | 6-8    | 20 + 103 of 205                       | 20 + 103 of 205                       |
 | Social studies | 9-12   | 24 + 137 of 301, and 3 with a helper  | 24 + 137 of 301, and 3 with a helper  |
 | Computing      | K-2    | 13 + 17 of 47                         | 29 + 4 of 47, and 13 with a helper    |
-| Computing      | 3-5    | 12 + 21 of 38                         | 14 + 23 of 38                         |
+| Computing      | 3-5    | 12 + 21 of 38                         | 14 + 20 of 38                         |
 | Computing      | 6-8    | 10 + 34 of 50                         | 10 + 34 of 50                         |
 | Computing      | 9-12   | 6 + 32 of 48                          | 6 + 32 of 48                          |
 

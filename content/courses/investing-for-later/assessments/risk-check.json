@@ -1,0 +1,470 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "risk-check",
+  "minutes": 27,
+  "title": "Show what you know: return and risk",
+  "summary": "Fifteen questions about return, risk, prices, inflation and costs.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-return",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "You buy a fund for \\$400. After a year it is worth \\$412, and it paid you \\$8. What is the rate of return, in percent?",
+      "answer": 5,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "Count the payment."
+        },
+        {
+          "answer": 20,
+          "feedback": "This is in dollars. Divide by 400."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Count the change in price and the payment. Compare both with what you paid.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 ÷ 400 = 5%.",
+      "difficulty": 1.8,
+      "unit": "percent"
+    },
+    {
+      "id": "t-speculative",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Which of these is most speculative?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a government bond that pays interest twice a year",
+          "feedback": "It pays, and the risk is small."
+        },
+        {
+          "id": "b",
+          "text": "a digital picture that pays nothing"
+        },
+        {
+          "id": "c",
+          "text": "an apartment that is rented out for many years",
+          "feedback": "It brings rent each month."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one brings no money while you own it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If it pays nothing, all depends on the next buyer.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-order",
+      "type": "order",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Put these in order from the lowest expected long-run return to the highest.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Treasury bonds"
+        },
+        {
+          "id": "b",
+          "text": "corporate bonds"
+        },
+        {
+          "id": "c",
+          "text": "stocks of large companies"
+        },
+        {
+          "id": "d",
+          "text": "stocks of small companies"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where are the swings largest?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More risk has to offer more expected return. Companies are less safe than the government, and small firms less safe than large ones.",
+      "difficulty": 2.3,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-young-old",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Why can the same person have a high risk tolerance at 25 and a low one at 63?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Older people are not allowed to own stocks.",
+          "feedback": "They are."
+        },
+        {
+          "id": "b",
+          "text": "Stocks swing more when their owner is older.",
+          "feedback": "They do not know their owner."
+        },
+        {
+          "id": "c",
+          "text": "There is less time to wait after a fall."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do 40 years give you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Age, income, savings and experience change. So the mix should be looked at again every few years.",
+      "difficulty": 2.3,
+      "sources": ["know"]
+    },
+    {
+      "id": "t-prices",
+      "type": "match",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Match each event with its most likely effect.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Interest rates fall from 6% to 4%.",
+          "right": "old bonds and homes rise in price"
+        },
+        {
+          "id": "b",
+          "left": "An airline earns less than everybody expected.",
+          "right": "its stock falls"
+        },
+        {
+          "id": "c",
+          "left": "A firm reports just what was expected.",
+          "right": "the stock hardly moves"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it new? Is it good or bad for the owner?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Old bonds with high interest become more valuable. Surprises move stocks.",
+      "difficulty": 2.75,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-costs",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "You have \\$20,000 in a fund that costs 1.2%. An index fund costs 0.05%. How many dollars more does the first one take this year?",
+      "answer": 230,
+      "mistakes": [
+        {
+          "answer": 240,
+          "feedback": "The index fund takes a little, too."
+        },
+        {
+          "answer": 10,
+          "feedback": "This is what the index fund takes."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each fund take of the \\$20,000?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "240 − 10 = 230.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-real",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "An investment made 5.6% before inflation. Prices rose by 3.4%. What was the real return, in percent?",
+      "answer": 2.2,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "Take inflation off."
+        },
+        {
+          "answer": 5.6,
+          "feedback": "This is the nominal return."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What part of the gain did higher prices take away?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5.6 − 3.4 = 2.2.",
+      "difficulty": 1.8,
+      "unit": "percent"
+    },
+    {
+      "id": "t-tax",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Two people each gain \\$1,000. Kay sold her stock after 7 months. Lou got interest on a CD. Who pays the lower long-term rate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "neither of them"
+        },
+        {
+          "id": "b",
+          "text": "Kay, because stock always has the lower rate",
+          "feedback": "She held it for less than a year."
+        },
+        {
+          "id": "c",
+          "text": "Lou, because a CD is safer",
+          "feedback": "Interest is taxed like wages."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "For how long must you own it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only gains on things owned for more than one year get the long-term rate.",
+      "difficulty": 2.75,
+      "sources": ["one-year"]
+    },
+    {
+      "id": "t-form",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Ella’s form: what she *can* bear, 13 of 15 points, high. What she *wants* to bear, 3 of 10 points, low. What does this mean for her?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She should buy only stocks, since 13 is a high number.",
+          "feedback": "She would sell in a panic when they fall."
+        },
+        {
+          "id": "b",
+          "text": "She should choose a careful mix, because the lower result counts."
+        },
+        {
+          "id": "c",
+          "text": "The form is useless, because the parts differ.",
+          "feedback": "The difference is the useful part."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which of the two would break first in a bad year?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She has time and savings, but large swings would make her sell at the worst moment. So a careful mix fits.",
+      "difficulty": 2.3,
+      "sources": ["know"]
+    },
+    {
+      "id": "t-growth",
+      "type": "match",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Match each firm with the kind of stock.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "It puts every dollar into new ideas, and people hope for a lot.",
+          "right": "growth stock"
+        },
+        {
+          "id": "b",
+          "left": "It has sold soap for 80 years, pays a dividend, and its stock is cheap.",
+          "right": "value stock"
+        },
+        {
+          "id": "c",
+          "left": "It has only a plan so far, and nobody knows if it works.",
+          "right": "speculative stock"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where is the hope largest, and where the risk?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Growth stocks have a higher expected return than value stocks, and more risk. A firm with only a plan is a bet.",
+      "difficulty": 2.3,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-long",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "The same firm sells a 3-year bond and a 20-year bond. Why does the longer one usually pay more?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More can go wrong in 20 years."
+        },
+        {
+          "id": "b",
+          "text": "The law asks for it.",
+          "feedback": "There is no such law."
+        },
+        {
+          "id": "c",
+          "text": "The firm is safer after 3 years.",
+          "feedback": "Nobody knows this today."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can happen while you wait?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Over a long time, prices can rise and the firm can fail. Lenders want to be paid for this risk.",
+      "difficulty": 1.8,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-inflation",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "You put \\$1,000 in a CD at 4% for 2 years, and the interest stays in. Prices rise by 6% each year. What does the CD lack after 2 years to buy what \\$1,000 bought at the start? Round to the nearest dollar.",
+      "answer": 42,
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "Count the second year on the new sums."
+        },
+        {
+          "answer": 20,
+          "feedback": "This is one year."
+        }
+      ],
+      "hints": [
+        {
+          "text": "1,000 × 1.04 × 1.04, and 1,000 × 1.06 × 1.06.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,081.60 and 1,123.60. The difference is 42. The CD grew, and still buys less.",
+      "difficulty": 2.75,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-slump",
+      "type": "multi",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Unemployment rises fast, and people buy less. What probably happens to investments? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stock prices fall, because firms earn less."
+        },
+        {
+          "id": "b",
+          "text": "Some people have to sell, which pushes prices down more."
+        },
+        {
+          "id": "c",
+          "text": "All bonds lose their value at once.",
+          "feedback": "Safe bonds may even rise when rates fall."
+        },
+        {
+          "id": "d",
+          "text": "Fewer people can buy homes, so prices there may fall, too."
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What do people do when they lose their pay?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A recession hits stocks and often homes. Safe bonds can hold up. This is why a mix helps.",
+      "difficulty": 2.3,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-manager",
+      "type": "choice",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Why does a fund with a manager usually have a higher expense ratio than an index fund?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It always earns more, so it may charge more.",
+          "feedback": "After costs, the average one earns less."
+        },
+        {
+          "id": "b",
+          "text": "The government sets the price for each kind of fund.",
+          "feedback": "Each company sets its own."
+        },
+        {
+          "id": "c",
+          "text": "It pays people who study firms and trade often."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What work is done in each fund?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An index fund just buys the list. Research and many trades cost money, and all investors in the fund pay for it.",
+      "difficulty": 1.8,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-trades",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investment-return-and-risk"],
+      "prompt": "Al invests \\$2,000, and it earns 6% before costs. He trades 10 times a year at \\$7 each. The fund that he uses takes 0.5% of the \\$2,000. How many dollars does he keep of the gain?",
+      "answer": 40,
+      "mistakes": [
+        {
+          "answer": 120,
+          "feedback": "This is the gain before costs."
+        },
+        {
+          "answer": 50,
+          "feedback": "The fund takes a part as well."
+        },
+        {
+          "answer": 110,
+          "feedback": "Count the ten trades, too."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does he earn? What do the trades and the fund cost?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The gain is 120. Trades cost 70 and the fund 10. 120 − 80 = 40, so two thirds of the gain went to costs.",
+      "difficulty": 2.75,
+      "unit": "dollars"
+    }
+  ]
+}

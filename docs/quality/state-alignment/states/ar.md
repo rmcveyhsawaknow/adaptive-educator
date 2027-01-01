@@ -6,26 +6,26 @@ Department of education: [Arkansas Department of Education, Division of Elementa
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 209 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 193 published courses. "With all courses" counts the 202 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 43 + 23 of 77, and 7 with a helper    | 43 + 23 of 77, and 7 with a helper    |
-| Math           | 3-5                | 67 + 18 of 97                         | 67 + 18 of 97                         |
+| Math           | K-2                | 21 + 27 of 77, and 6 with a helper    | 21 + 27 of 77, and 6 with a helper    |
+| Math           | 3-5                | 70 + 15 of 97                         | 70 + 15 of 97                         |
 | Math           | 6-8                | 96 + 17 of 116                        | 96 + 17 of 116                        |
 | Math           | 9-12               | 104 + 69 of 264                       | 104 + 69 of 264                       |
 | Math           | More than one band | 66 + 32 of 101, and 1 with a helper   | 66 + 32 of 101, and 1 with a helper   |
-| English        | K-2                | 89 + 34 of 221, and 31 with a helper  | 89 + 34 of 221, and 31 with a helper  |
-| English        | 3-5                | 89 + 49 of 206, and 16 with a helper  | 89 + 49 of 206, and 16 with a helper  |
+| English        | K-2                | 29 + 33 of 221, and 23 with a helper  | 29 + 33 of 221, and 23 with a helper  |
+| English        | 3-5                | 92 + 35 of 206, and 19 with a helper  | 92 + 35 of 206, and 19 with a helper  |
 | English        | 6-8                | 116 + 41 of 279, and 38 with a helper | 116 + 41 of 279, and 38 with a helper |
 | English        | 9-12               | 85 + 77 of 331, and 107 with a helper | 85 + 77 of 331, and 107 with a helper |
-| Science        | K-2                | 24 + 3 of 36, and 8 with a helper     | 24 + 3 of 36, and 8 with a helper     |
-| Science        | 3-5                | 31 + 8 of 45, and 1 with a helper     | 31 + 8 of 45, and 1 with a helper     |
+| Science        | K-2                | 15 + 3 of 36, and 7 with a helper     | 15 + 3 of 36, and 7 with a helper     |
+| Science        | 3-5                | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
 | Science        | 6-8                | 66 + 1 of 67                          | 66 + 1 of 67                          |
 | Science        | 9-12               | 91 + 137 of 258                       | 91 + 137 of 258                       |
-| Social studies | K-2                | 40 + 46 of 109, and 3 with a helper   | 40 + 46 of 109, and 3 with a helper   |
-| Social studies | 3-5                | 24 + 59 of 104                        | 24 + 59 of 104                        |
-| Social studies | 6-8                | 4 + 65 of 144                         | 4 + 65 of 144                         |
+| Social studies | K-2                | 40 + 39 of 109, and 2 with a helper   | 40 + 39 of 109, and 2 with a helper   |
+| Social studies | 3-5                | 26 + 60 of 104, and 3 with a helper   | 26 + 60 of 104, and 3 with a helper   |
+| Social studies | 6-8                | 5 + 65 of 144                         | 5 + 65 of 144                         |
 | Social studies | 9-12               | 13 + 92 of 298                        | 13 + 92 of 298                        |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Arkansas. What they found stands in the result of each course.

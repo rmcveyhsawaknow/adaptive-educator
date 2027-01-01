@@ -5,7 +5,7 @@
   "summary": "See why a higher return comes with a higher risk, and find out how much risk fits you.",
   "skills": ["social-studies.economics.investment-return-and-risk"],
   "modalities": ["read", "interact"],
-  "minutes": 15,
+  "minutes": 17,
   "steps": [
     {
       "id": "hook",
@@ -130,8 +130,8 @@
     {
       "id": "three",
       "type": "text",
-      "title": "Three smaller rules",
-      "body": "- *Longer bonds usually pay more.* A loan for 20 years has more time to go wrong, and prices can rise meanwhile.\n- *Growth stocks* belong to firms that put all profit into growing. People hope for a lot, and may lose a lot.\n- *Value stocks* belong to steady firms with a low price for what they earn, often with a dividend. The risk is seen as smaller, so people *expect* less. What really happens can differ for many years."
+      "title": "Four smaller rules",
+      "body": "- *Bonds of companies usually pay more than bonds of the US government.* A company can go broke. The government has always paid back its **Treasury bonds**. So lenders ask a company for more.\n- *Longer bonds usually pay more.* A loan for 20 years has more time to go wrong, and prices can rise meanwhile.\n- *Growth stocks* belong to firms that put all profit into growing. People hope for a lot, and may lose a lot.\n- *Value stocks* belong to steady firms with a low price for what they earn, often with a dividend. The risk is seen as smaller, so people *expect* less. What really happens can differ for many years."
     },
     {
       "id": "try-bond",
@@ -170,11 +170,90 @@
       }
     },
     {
+      "id": "try-kinds",
+      "type": "check",
+      "title": "Who has to offer more?",
+      "item": {
+        "id": "risk-pairs",
+        "type": "match",
+        "skills": ["social-studies.economics.investment-return-and-risk"],
+        "prompt": "Four investments want your money. Match each one with the reason for its expected return.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a Treasury bond",
+            "right": "low: the government pays back"
+          },
+          {
+            "id": "b",
+            "left": "a bond of a shoe company",
+            "right": "a little higher: the firm can go broke"
+          },
+          {
+            "id": "c",
+            "left": "a growth stock",
+            "right": "high: all hope is on what comes later"
+          },
+          {
+            "id": "d",
+            "left": "a value stock",
+            "right": "less than growth: a steady firm, bought cheaply"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who can fail? Where do people hope for the most?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "More risk has to offer more expected return. That holds between kinds, and also within bonds and within stocks. Expected is not promised.",
+        "difficulty": 2.3,
+        "sources": ["smart"]
+      }
+    },
+    {
       "id": "tolerance",
       "type": "text",
       "title": "How much risk fits you?",
-      "body": "**Risk tolerance** is how large a loss you can stand, without selling in a panic. Write down an answer to each question, from 1 (no) to 5 (yes):\n\n1. I will not need this money for ten years.\n2. My income is safe.\n3. I have savings for an emergency.\n4. If \\$1,000 became \\$700, I would wait calmly.\n5. I have seen prices fall before, and know how it feels.\n\n*5 to 11*: low. *12 to 18*: medium. *19 to 25*: high. The first three ask what you *can* bear. The last two ask what you *want* to bear. The lower of the two counts.",
+      "body": "**Risk tolerance** is how large a loss you can stand, without selling in a panic. Write down an answer to each question, from 1 (no) to 5 (yes):\n\n1. I will not need this money for ten years.\n2. My income is safe.\n3. I have savings for an emergency.\n4. If \\$1,000 became \\$700, I would wait calmly.\n5. I have seen prices fall before, and know how it feels.\n\nNow add twice.\n\n- *Questions 1 to 3* show what you **can** bear. 3 to 7 is low, 8 to 11 medium, 12 to 15 high.\n- *Questions 4 and 5* show what you *want* to bear. 2 to 4 is low, 5 to 7 medium, 8 to 10 high.\n\nThe *lower* of the two results counts. Someone who stays calm but needs the money next year still has a low tolerance for this money.",
       "sources": ["know", "feel-good"]
+    },
+    {
+      "id": "try-form",
+      "type": "check",
+      "title": "Read the answers",
+      "item": {
+        "id": "score-form",
+        "type": "choice",
+        "skills": ["social-studies.economics.investment-return-and-risk"],
+        "prompt": "Ravi answers: 1, no, I need it next year (1 point). 2, my income is not safe (1). 3, I have few savings (2). 4, I would stay calm (5). 5, I have seen prices fall (5). What is his risk tolerance for this money?",
+        "options": [
+          {
+            "id": "a",
+            "text": "high, because he is calm",
+            "feedback": "He is calm, but he can’t bear a loss."
+          },
+          {
+            "id": "b",
+            "text": "medium, because the average of all five is about 3",
+            "feedback": "Each part is added on its own."
+          },
+          {
+            "id": "c",
+            "text": "low, because 1 + 1 + 2 = 4 and the lower part counts"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Add the first three, and then the last two.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What he can bear: 4, low. What he wants to bear: 10, high. The lower one counts, so this money belongs in something safe.",
+        "difficulty": 2.3,
+        "sources": ["know"]
+      }
     },
     {
       "id": "worked",
