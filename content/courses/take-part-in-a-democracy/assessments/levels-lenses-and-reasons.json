@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "levels-lenses-and-reasons",
-  "minutes": 30,
+  "minutes": 32,
   "title": "Levels, lenses and reasons",
-  "summary": "Seventeen questions about duties, systems, rights, ways to decide, large problems and complete arguments.",
+  "summary": "Eighteen questions about duties, systems, rights, ways to decide, large problems and complete arguments.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -68,25 +68,25 @@
       "id": "t-who-took-part",
       "type": "choice",
       "skills": ["social-studies.civics.citizens-and-systems"],
-      "prompt": "In 1924, 49% of the people of voting age voted for president, and in 1876, 82% of those who were counted. A student writes: “Americans had more say in 1876.” What is the best answer?",
+      "prompt": "(Made-up) In 1890, 90% of those who were allowed to vote in Oster did so. In 1950, it was 60%. Women there have voted since 1920. A student writes: “In 1890, the people of Oster had more say.” What is the best answer?",
       "options": [
         {
           "id": "a",
-          "text": "That is right, since 82 is much more than 49, and numbers do not lie, whatever anyone may say about the year or the voters.",
+          "text": "That is right, since 90 is much more than 60, and numbers do not lie, whatever anyone may say about the year or the voters.",
           "feedback": "Who is behind the numbers?"
         },
         {
           "id": "b",
-          "text": "In 1876, women were not counted, and many Black men were kept away. So a larger share of a smaller circle voted."
+          "text": "In 1890, no woman was allowed to vote. So 90% of half the people is less than 60% of all of them."
         },
         {
           "id": "c",
-          "text": "That is wrong, since nobody voted by phone in 1876.",
-          "feedback": "Nobody did in 1924, either."
+          "text": "That is wrong, since nobody voted by phone in 1890.",
+          "feedback": "Nobody did in 1950, either."
         }
       ],
       "answer": "b",
-      "explanation": "Look at who may vote before you compare percents.",
+      "explanation": "Look at who may vote before you compare percents. 90% of half is 45% of all.",
       "difficulty": 2.4
     },
     {
@@ -310,6 +310,31 @@
       "difficulty": 2.4
     },
     {
+      "id": "t-right-tool",
+      "type": "choice",
+      "skills": ["social-studies.civics.use-and-challenge-laws"],
+      "prompt": "(Made-up) A town law forbids all street music. A group finds it unfair. What is the best way to change it, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Play at night, when nobody can see who it was.",
+          "feedback": "Who would learn from this that the law is unfair?"
+        },
+        {
+          "id": "b",
+          "text": "Ask the town council for a better rule, and go to court if the law breaks a right."
+        },
+        {
+          "id": "c",
+          "text": "Write to the United Nations, since they stand above all towns.",
+          "feedback": "How far does this problem reach?"
+        }
+      ],
+      "answer": "b",
+      "explanation": "The town made the law, so the town can change it. A court can strike it down if it breaks a right. Both ways are open, and everybody can see them.",
+      "difficulty": 2.4
+    },
+    {
       "id": "t-build-argument",
       "type": "choice",
       "skills": ["social-studies.inquiry.argue-in-public"],
@@ -364,7 +389,7 @@
       "id": "t-nation",
       "type": "choice",
       "skills": ["social-studies.civics.weigh-procedures"],
-      "prompt": "(Made-up) In the parliament of a country, a law needs three quarters of all votes, so that “no region is run over.” In thirty years, one small, rich region has blocked each law on fair taxes. What is the best judgment on the rule?",
+      "prompt": "(Made-up) In the parliament of a country, a law needs three quarters of all votes, so that “no region is run over.” The members from one rich region hold a little more than a quarter of the votes. In thirty years, they have blocked each law on fair taxes. What is the best judgment on the rule?",
       "options": [
         {
           "id": "a",
@@ -424,7 +449,7 @@
       "id": "t-whole-argument",
       "type": "order",
       "skills": ["social-studies.inquiry.argue-in-public"],
-      "prompt": "Put this argument together.",
+      "prompt": "Put this argument together, in the order of the five moves: claim, evidence, because, counterclaim, weak spot.",
       "entries": [
         {
           "id": "a",
@@ -449,6 +474,38 @@
       ],
       "explanation": "An exact claim, two sources, the link, the other side with an answer, and a weak spot.",
       "difficulty": 2.9
+    }
+  ],
+  "parts": [
+    {
+      "id": "levels",
+      "title": "Who may do what, and how laws change",
+      "domains": ["social-studies.civics.who-may-do-what", "social-studies.civics.use-and-challenge-laws"],
+      "floor": 0.3
+    },
+    {
+      "id": "systems",
+      "title": "Citizens and systems",
+      "domains": ["social-studies.civics.citizens-and-systems"],
+      "floor": 0.3
+    },
+    {
+      "id": "talk",
+      "title": "Talking across lines",
+      "domains": ["social-studies.civics.talk-across-lines"],
+      "floor": 0.3
+    },
+    {
+      "id": "decide",
+      "title": "Ways to decide",
+      "domains": ["social-studies.civics.weigh-procedures"],
+      "floor": 0.3
+    },
+    {
+      "id": "argue",
+      "title": "Explaining and arguing",
+      "domains": ["social-studies.inquiry.argue-in-public"],
+      "floor": 0.3
     }
   ]
 }
