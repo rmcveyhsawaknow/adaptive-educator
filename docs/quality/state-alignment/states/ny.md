@@ -11,15 +11,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2                | 64 + 15 of 90, and 8 with a helper   | 64 + 15 of 90, and 8 with a helper   |
-| Math           | 3-5                | 122 + 5 of 128, and 1 with a helper  | 122 + 5 of 128, and 1 with a helper  |
+| Math           | 3-5                | 123 + 4 of 128, and 1 with a helper  | 123 + 4 of 128, and 1 with a helper  |
 | Math           | 6-8                | 119 + 7 of 127                       | 119 + 7 of 127                       |
 | Math           | 9-12               | 140 + 40 of 211                      | 140 + 40 of 211                      |
 | English        | K-2                | 54 + 21 of 156, and 29 with a helper | 54 + 21 of 156, and 29 with a helper |
-| English        | 3-5                | 72 + 20 of 184, and 68 with a helper | 72 + 20 of 184, and 68 with a helper |
+| English        | 3-5                | 73 + 19 of 184, and 68 with a helper | 73 + 19 of 184, and 68 with a helper |
 | English        | 6-8                | 71 + 45 of 225, and 42 with a helper | 71 + 45 of 225, and 42 with a helper |
 | English        | 9-12               | 19 + 36 of 112, and 32 with a helper | 19 + 36 of 112, and 32 with a helper |
 | Science        | K-2                | 23 + 3 of 34, and 7 with a helper    | 23 + 3 of 34, and 7 with a helper    |
-| Science        | 3-5                | 42 + 2 of 46, and 1 with a helper    | 42 + 2 of 46, and 1 with a helper    |
+| Science        | 3-5                | 44 + 0 of 46, and 1 with a helper    | 44 + 0 of 46, and 1 with a helper    |
 | Science        | 6-8                | 58 + 2 of 62                         | 58 + 2 of 62                         |
 | Science        | 9-12               | 34 + 35 of 79                        | 34 + 35 of 79                        |
 | Social studies | K-2                | 17 + 48 of 105                       | 17 + 48 of 105                       |

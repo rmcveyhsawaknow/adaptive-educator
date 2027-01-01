@@ -11,15 +11,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject          | Grades | Today                                 | With all courses                      |
 | ---------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2    | 69 + 14 of 92, and 9 with a helper    | 69 + 14 of 92, and 9 with a helper    |
-| Math             | 3-5    | 130 + 2 of 132                        | 130 + 2 of 132                        |
+| Math             | 3-5    | 131 + 1 of 132                        | 131 + 1 of 132                        |
 | Math             | 6-8    | 126 + 3 of 129                        | 126 + 3 of 129                        |
 | Math             | 9-12   | 160 + 27 of 227, and 3 with a helper  | 160 + 27 of 227, and 3 with a helper  |
 | English          | K-2    | 91 + 38 of 305, and 62 with a helper  | 91 + 38 of 305, and 62 with a helper  |
-| English          | 3-5    | 137 + 32 of 309, and 78 with a helper | 137 + 32 of 309, and 78 with a helper |
+| English          | 3-5    | 138 + 31 of 309, and 78 with a helper | 138 + 31 of 309, and 78 with a helper |
 | English          | 6-8    | 150 + 46 of 369, and 41 with a helper | 150 + 46 of 369, and 41 with a helper |
 | English          | 9-12   | 67 + 76 of 280, and 43 with a helper  | 67 + 76 of 280, and 43 with a helper  |
 | Science          | K-2    | 19 + 6 of 33, and 7 with a helper     | 19 + 6 of 33, and 7 with a helper     |
-| Science          | 3-5    | 41 + 3 of 45, and 1 with a helper     | 41 + 3 of 45, and 1 with a helper     |
+| Science          | 3-5    | 43 + 1 of 45, and 1 with a helper     | 43 + 1 of 45, and 1 with a helper     |
 | Science          | 6-8    | 55 + 2 of 57                          | 55 + 2 of 57                          |
 | Science          | 9-12   | 31 + 35 of 69                         | 31 + 35 of 69                         |
 | Social studies   | K-2    | 3 + 24 of 183, and 1 with a helper    | 3 + 24 of 183, and 1 with a helper    |
