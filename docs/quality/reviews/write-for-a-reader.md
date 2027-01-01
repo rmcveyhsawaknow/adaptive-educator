@@ -1,7 +1,7 @@
 # Review of Write for a reader, then revise
 
 - Verdict: passed
-- Fingerprint: 87bc576bfc89af4a
+- Fingerprint: 55ce28668e2a99ec
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -41,3 +41,4 @@ In the lab, a clock that was changed at the end still passed, and one question w
 - 2027-01-01, [#1555](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1555), rechecked by the Quality team, not the author. Two lessons and the test `style-and-habit-check` are new: one style guide for each field, with two small guides that are made up and say so, and two weeks of writing, which a helper checks. Every change was read, each new answer was worked out again, and every changed lesson and test was played.
 - 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. The goal of the lab "A guide that works" names the order of its parts. The third evaluation found these mistakes. Every change was read and worked out again, and the changed parts were played.
 - 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. A first round found one point, mended: the test needed "it’s" for "it has", and the course taught only "it is". Every change was read, each new fact, number and answer was checked, and the changed lessons, labs and tests were played.
+- 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. Smaller points of the fourth evaluation. The second test now has a floor for links and one for spelling and style, so that neither can be left out. Every change was read and checked, and the changed lessons, labs and tests were played.

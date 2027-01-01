@@ -1,7 +1,7 @@
 # Review of Research and present
 
 - Verdict: passed
-- Fingerprint: acd32aa6b54880d2
+- Fingerprint: 4d690accaa6f1682
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -41,3 +41,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. In the lab, the two places now ask what people in Lindale did and what they say. The time of the research task says which steps it counts. Every change was read. The changed lessons, labs and tests play to the end, in flat view and in 3D.
 - 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. The lesson "Say it so that they follow" has three new steps on when formal speech fits, with a picture, and the test has two tasks on it. The review found faults, which the author corrected. Every change was read, each new number, answer and reply was worked out again, and the changed lessons, labs and tests were played.
 - 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. The formal message in the test had two right orders, and the question now says that the request comes last. A matched sentence and a source entry are more exact. The third evaluation found these mistakes. Every change was read and worked out again, and the changed parts were played.
+- 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. Smaller points of the fourth evaluation. The model paragraph now says what the study found. Every change was read and checked, and the changed lessons, labs and tests were played.

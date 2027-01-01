@@ -1,7 +1,7 @@
 # Review of Explain how it works
 
 - Verdict: passed
-- Fingerprint: 2c6a23dea1d75dce
+- Fingerprint: ce06b2ca86b4d928
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 - 2027-01-01, [#1804](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1804), rechecked by the Quality team, not the author. The changes of the package were read. In a first round, one step said that nothing is taken apart and then spoke of opening things; its first sentence was mended, and the caution stayed word for word. Every change was read, each new fact, number and answer was checked, and the changed lessons, labs and tests were played.
+- 2027-01-01, [#1804](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1804), rechecked by the Quality team, not the author. Smaller points of the fourth evaluation. A test question now gives a find that really proves the cause, an answer counts only the sentence that the example mends, and a writing task says what its hour covers. Every change was read and checked, and the changed lessons, labs and tests were played.
