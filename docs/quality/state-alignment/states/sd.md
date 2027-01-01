@@ -27,8 +27,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 6-8    | 4 + 65 of 304, and 2 with a helper     | 4 + 65 of 304, and 2 with a helper     |
 | Social studies   | 9-12   | 5 + 149 of 653                         | 5 + 149 of 653                         |
 | Computing        | K-2    | 1 + 6 of 11                            | 5 + 5 of 11, and 1 with a helper       |
-| Computing        | 3-5    | 6 + 13 of 19                           | 7 + 12 of 19                           |
-| Computing        | 6-8    | 10 + 9 of 23                           | 13 + 10 of 23                          |
+| Computing        | 3-5    | 6 + 13 of 19                           | 7 + 11 of 19, and 1 with a helper      |
+| Computing        | 6-8    | 10 + 9 of 23                           | 13 + 9 of 23, and 1 with a helper      |
 | Personal finance | 9-12   | 5 + 0 of 11                            | 5 + 0 of 11                            |
 
 Not compared: Arts and Career and technical education. No course was compared with a test of South Dakota itself.
