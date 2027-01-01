@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "argue-from-sources-check",
-  "minutes": 42,
+  "minutes": 48,
   "title": "Show what you can do",
-  "summary": "Eighteen tasks on questions and sources, claims, both sides, links, tone and endings.",
+  "summary": "Twenty-one tasks on questions and sources, claims, both sides, links, tone and endings.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -352,7 +352,7 @@
         {
           "id": "a",
           "text": "The tower is 82 feet tall, it was built in 1934, and it has 112 steps, as anyone can count who climbs it.",
-          "feedback": "Two facts. What do they mean for today?"
+          "feedback": "A height, a year and a number of steps. What do they mean for today?"
         },
         {
           "id": "b",
@@ -700,6 +700,36 @@
       "difficulty": 2.5
     },
     {
+      "id": "t-values",
+      "type": "match",
+      "skills": ["ela.writing.both-sides-with-limits"],
+      "prompt": "You ask a village to let part of a meadow go wild. What does each sentence of a reader show?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "“A tidy place shows respect.”",
+          "right": "value: order"
+        },
+        {
+          "id": "b",
+          "left": "“Only lazy people stop mowing.”",
+          "right": "bias: who does it"
+        },
+        {
+          "id": "c",
+          "left": "“My taxes should be well spent.”",
+          "right": "value: thrift"
+        },
+        {
+          "id": "d",
+          "left": "“Wild places are full of snakes.”",
+          "right": "bias: wild places"
+        }
+      ],
+      "explanation": "Show that the edge of the meadow stays mown, and that mowing less costs less. Then meet the two beliefs with facts.",
+      "difficulty": 2.7
+    },
+    {
       "id": "t-fair",
       "type": "task",
       "skills": ["ela.writing.both-sides-with-limits"],
@@ -831,7 +861,7 @@
       "id": "t-own",
       "type": "choice",
       "skills": ["ela.writing.both-sides-with-limits"],
-      "prompt": "Your best evidence is a letter of 1920 from one worker. Which sentence uses it honestly?",
+      "prompt": "Your best evidence is a letter of 1920 from one worker. He feels cheated, and he names two others who “think the same”. Which sentence uses it honestly?",
       "options": [
         {
           "id": "a",
@@ -923,7 +953,7 @@
         },
         {
           "id": "e",
-          "text": "So for many of them, the nearest doctor was suddenly an hour away."
+          "text": "Without a train, and with a bus that hardly ever came, many were now an hour away from the nearest doctor."
         }
       ],
       "hints": [
@@ -932,8 +962,68 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Cause, result, a point that is granted, its limit, and what it all meant.",
+      "explanation": "Cause, result, a point that is granted, its limit. The last sentence takes up train **and** bus, so it can stand only at the end.",
       "difficulty": 2.6
+    },
+    {
+      "id": "t-sections",
+      "type": "choice",
+      "skills": ["ela.writing.links-tone-ending"],
+      "prompt": "The first part of your paper tells how the mill made the town rich. The second part tells how it made the river dirty. Which sentence links the two **parts** best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Now I come to the second part of my paper, which is about the river, and after it follows the end.”",
+          "feedback": "It counts the parts. Does it link the thoughts?"
+        },
+        {
+          "id": "b",
+          "text": "“For example, the river was dirty.”",
+          "feedback": "Is the river an example of riches?"
+        },
+        {
+          "id": "c",
+          "text": "“The town paid for these riches, and it paid with its river.”"
+        },
+        {
+          "id": "d",
+          "text": "“Therefore, rivers are important.”",
+          "feedback": "What follows from what here?"
+        }
+      ],
+      "answer": "c",
+      "explanation": "“These riches” looks back at the whole first part, and “its river” opens the second.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "t-syntax",
+      "type": "choice",
+      "skills": ["ela.writing.links-tone-ending"],
+      "prompt": "“The winter was hard. The bridge froze. The bus stopped. Nobody came to market.” Which version varies the build **and** keeps the sense?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The winter was hard and the bridge froze and the bus stopped and nobody came to market.",
+          "feedback": "One chain of “and”."
+        },
+        {
+          "id": "b",
+          "text": "When the bridge froze in that hard winter, the bus stopped. Nobody came to market."
+        },
+        {
+          "id": "c",
+          "text": "Nobody came to market, so that the bridge froze and the bus stopped in the hard winter.",
+          "feedback": "What was the cause of what?"
+        },
+        {
+          "id": "d",
+          "text": "The hard winter. The frozen bridge. The stopped bus.",
+          "feedback": "Are these whole sentences?"
+        }
+      ],
+      "answer": "b",
+      "explanation": "A clause with *when* carries the cause, and the short sentence at the end hits hard.",
+      "difficulty": 2.8
     },
     {
       "id": "t-tone",
