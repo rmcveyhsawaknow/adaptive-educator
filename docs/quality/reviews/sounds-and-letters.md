@@ -1,8 +1,8 @@
 # Review of Sounds and letters
 
 - Verdict: passed
-- Fingerprint: 153e0c027946e9c6
-- Reviewed: 2026-12-31
+- Fingerprint: 437898b4c30506c3
+- Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -41,3 +41,4 @@ Nothing had to be fixed before release.
 - 2026-12-31: deepened a second time in [#1710](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1710) for the [evaluation](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1540#issuecomment-8264220827). New are the lessons `words-to-know-by-heart` and `how-strong-is-the-word`, and `act-it-out` for a helper. All 26 letters are asked, and the learner goes from the letter to its sound. The lab `change-a-letter` and the test task `b-build-words` give a clue and not the word. Every change was read, every answer was worked out again, and every new picture was looked at at phone size. The changed activities, apart from the lessons for a helper, were played in 3D and in flat view with the keyboard on a desktop. One point was mended first: two test questions had the same groups of letters as the lesson. Both helper tasks were read on a phone screen. No helper has tried them with a child yet. No safety sentence is new or changed.
 - 2026-12-31: changed in [#1731](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1731) after the evaluation of the deepened courses. In `sound-to-word` and in the test question `b-letter-says`, the answers are clues now, so the child can not find the letter by looking. Every change was read, every answer was worked out again, and every new picture was looked at. The changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
 - 2026-12-31: changed in [#1751](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1751) after the last evaluation. In `sound-to-word` and in the test question `b-letter-says`, the child goes from the sound to a picture. New is the sound of the letter x, in `a-sound-for-each-letter` and in the test. Every change was read, every answer was worked out again, and every new picture was looked at. The changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
+- 2027-01-01: changed in [#1763](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1763) after the last evaluation. In the test task `b-build-words`, a child who cleared the row after the last look lost the point, which stopped a release. Now a right answer counts once it was looked at. In code, the points stayed when a piece was taken off at the end, and no point came without the looks. Every change was read, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
