@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "any-triangle-any-angle-check",
-  "minutes": 40,
+  "minutes": 42,
   "title": "Show what you can do",
-  "summary": "Twenty tasks about exact values, sums of angles, proofs and waves.",
+  "summary": "Twenty-one tasks about exact values, sums of angles, proofs and waves.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -300,6 +300,38 @@
       ],
       "explanation": "Measure, turn, measure again, and compare.",
       "difficulty": 2.65
+    },
+    {
+      "id": "t-sine-proof",
+      "type": "order",
+      "skills": ["math.functions.angle-sums"],
+      "prompt": "You have the formulas for the cosine. Show that sin(u − v) = sin u cos v − cos u sin v. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Write sin(u − v) as the cosine of the rest up to 90°, which is cos(90° − (u − v))."
+        },
+        {
+          "id": "b",
+          "text": "Group the angle in a new way: cos((90° − u) + v)."
+        },
+        {
+          "id": "c",
+          "text": "Use the formula for the cosine of a sum: cos(90° − u) cos v − sin(90° − u) sin v."
+        },
+        {
+          "id": "d",
+          "text": "Replace cos(90° − u) by sin u, and sin(90° − u) by cos u."
+        }
+      ],
+      "hints": [
+        {
+          "text": "A sine is the cosine of the rest up to 90°. So you can use a formula that you already have.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Change the sine to a cosine, group, use the formula, and change back.",
+      "difficulty": 2.7
     },
     {
       "id": "t-tan-proof",
