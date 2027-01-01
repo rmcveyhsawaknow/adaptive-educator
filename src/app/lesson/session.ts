@@ -222,11 +222,11 @@ export class LessonSession {
     return { done, missing }
   }
 
-  /** The family says no to the task. The lesson is done without it, and nothing counts for or against the learner. */
+  /** The family says no to the task. The lesson is done without it. Tries that the helper checked before still count. */
   leaveOut(): void {
     if (this.step.type !== 'helper' || !this.step.optional || !this.waiting) return
     this.#tick()
-    this.#finish()
+    this.#finish(true)
   }
 
   /** Starts, or carries on. The clock runs from here. */
@@ -415,10 +415,15 @@ export class LessonSession {
     this.#since = now
   }
 
-  #finish() {
+  #finish(leftOut = false) {
     this.#over = true
     this.#since = undefined
-    this.#record({ verb: 'completed', ...this.#place, seconds: round(this.#sitting) })
+    this.#record({
+      verb: 'completed',
+      ...this.#place,
+      seconds: round(this.#sitting),
+      ...(leftOut && { leftOut: true as const }),
+    })
   }
 }
 

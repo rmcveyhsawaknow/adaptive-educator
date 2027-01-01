@@ -107,7 +107,7 @@ describe('a task for a helper', () => {
       expect.stringContaining('No assessment item or task for a helper covers'),
     ])
     expect(uncovered(true)).toEqual([])
-    expect(uncovered(true, true)).toEqual(uncovered(false))
+    expect(uncovered(true, true)).toEqual([expect.stringContaining('may be left out does not count')])
   })
 })
 

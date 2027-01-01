@@ -96,7 +96,7 @@ A `helper` step has:
 | `lookFor` | Three to six points that a helper can see or hear, each with an `id`, a `text` and `back`, the step of this lesson to go back to when it is missing. `"must": true` when the task is not done without it |
 | `enough` | How many points are needed. All of them unless set |
 | `grownUp` | `true` when only a grown-up may help. In K-2 that is always so. `"home"` when it must be a grown-up at home and nobody else |
-| `optional` | `true` when the family may say no. The learner can then leave the task out, and the lesson is finished without a result. Its skills do not count as tested |
+| `optional` | `true` when the family may say no. The learner can then leave the task out, and the lesson is finished without it. A try that a helper checked before still counts. Its skills do not count as tested |
 
 The app adds who can help, in words for the age, so do not write that. `lessons/tell-a-helper.json` in the sample course shows one.
 

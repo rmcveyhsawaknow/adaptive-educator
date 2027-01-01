@@ -45,15 +45,17 @@ export interface HelperViewOptions {
   /** Opens an earlier step of the lesson. */
   goTo: (step: string) => void
   onChange: () => void
-  /** The helper has seen enough, or the family says no, so the lesson is done. */
+  /** The helper has seen enough, so the lesson is done. */
   onDone: (line: string) => void
+  /** The family says no, so the lesson is done without the task. */
+  onLeaveOut: (line: string) => void
   /** Says what is new on the page, when the learner has things read aloud. */
   say: (line: string) => void
   onExit: () => void
 }
 
 export function helperView(options: HelperViewOptions): { element: HTMLElement; words: () => string } {
-  const { step, session, band, titleOf, goTo, onChange, onDone, say, onExit } = options
+  const { step, session, band, titleOf, goTo, onChange, onDone, onLeaveOut, say, onExit } = options
   const { lookFor, enough = lookFor.length } = step
   const element = el('div', { class: 'lesson-helper' })
   let words = ''
@@ -65,7 +67,7 @@ export function helperView(options: HelperViewOptions): { element: HTMLElement; 
         onPress() {
           session.leaveOut()
           onChange()
-          onDone(
+          onLeaveOut(
             'You left this task out, and that is fine. Open the lesson again if you want to do it later.',
           )
         },

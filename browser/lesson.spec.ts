@@ -636,6 +636,7 @@ test('a family can say no to a task for a helper, and the lesson is finished wit
   await press('Leave it out')
   await expect(title(page)).toHaveText('Lesson done')
   await expect(page.getByText('You left this task out, and that is fine.')).toBeVisible()
+  await expect(page.getByText('You told someone')).toHaveCount(0)
   await expect
     .poll(async () => (await recorded(page)).map(({ verb }) => verb), ON_A_BUSY_MACHINE)
     .toEqual(['started', 'completed'])
