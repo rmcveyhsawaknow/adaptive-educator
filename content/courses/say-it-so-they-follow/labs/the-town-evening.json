@@ -1,0 +1,254 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-town-evening",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "minutes": 15,
+  "title": "The town evening",
+  "summary": "Six choices before the talk begins: first words, a slide, a sound, a question, an answer, and what to leave out.",
+  "skills": [
+    "ela.speaking.plan-a-talk",
+    "ela.speaking.show-to-clarify",
+    "ela.speaking.fit-the-voice",
+    "ela.speaking.link-and-restate",
+    "ela.speaking.weigh-a-talk"
+  ],
+  "difficulty": 1,
+  "place": {
+    "bay": "desk"
+  },
+  "goal": "In an hour, the talk on the old tunnel begins. (The town is made up.) Bring one card to each of six places, in any order. The stage, “First words,” gets the formal opening for the town council that lets people picture the way. The computer, “Slide,” gets the slide that shows at a glance how much shorter the way gets. The megaphone, “Sound,” gets the sound that proves that there is life in the tunnel. The question mark, “Link,” gets the question that joins three people: guests come from June on, the path is dirty, and the school has a work day in May. The crowd, “Say it back,” gets the fair answer to a man who likes the path and finds 60,000 dollars for lamps too much. The trash can, “Leave it out,” gets the fact that has nothing to do with the tunnel. The other cards stay on the desk.",
+  "materials": [
+    {
+      "id": "stage-place",
+      "name": "Stage “First words”",
+      "equipment": "scene-stage",
+      "only": true
+    },
+    {
+      "id": "computer-place",
+      "name": "Computer “Slide”",
+      "equipment": "place-computer",
+      "only": true
+    },
+    {
+      "id": "megaphone-place",
+      "name": "Megaphone “Sound”",
+      "equipment": "scene-megaphone",
+      "only": true
+    },
+    {
+      "id": "question-place",
+      "name": "Question mark “Link”",
+      "equipment": "scene-question",
+      "only": true
+    },
+    {
+      "id": "crowd-place",
+      "name": "Crowd “Say it back”",
+      "equipment": "scene-crowd",
+      "only": true
+    },
+    {
+      "id": "trash-place",
+      "name": "Trash can “Leave it out”",
+      "equipment": "place-trash",
+      "only": true
+    },
+    {
+      "id": "o-slang",
+      "name": "Opening: Hi guys, this tunnel thing is super cool.",
+      "equipment": "card"
+    },
+    {
+      "id": "s-text",
+      "name": "Slide: the whole talk, in 140 words",
+      "equipment": "card"
+    },
+    {
+      "id": "n-music",
+      "name": "Sound: loud party music",
+      "equipment": "card"
+    },
+    {
+      "id": "q-one",
+      "name": "Question: Ms. Diaz, where do you live?",
+      "equipment": "card"
+    },
+    {
+      "id": "b-unfair",
+      "name": "Answer: So you hate the lake.",
+      "equipment": "card"
+    },
+    {
+      "id": "f-cake",
+      "name": "Fact: The café won a prize for its cake.",
+      "equipment": "card"
+    },
+    {
+      "id": "o-formal",
+      "name": "Opening: Good evening. It is 50 minutes to the lake. Or 12.",
+      "equipment": "card"
+    },
+    {
+      "id": "s-bars",
+      "name": "Slide: two bars, 50 minutes and 12 minutes",
+      "equipment": "card"
+    },
+    {
+      "id": "n-bats",
+      "name": "Sound: bat calls, slowed down so that we can hear them",
+      "equipment": "card"
+    },
+    {
+      "id": "q-join",
+      "name": "Question: Could the school clean the path in May, before the guests come?",
+      "equipment": "card"
+    },
+    {
+      "id": "b-fair",
+      "name": "Answer: You want the path, but not such a high cost.",
+      "equipment": "card"
+    },
+    {
+      "id": "o-count",
+      "name": "Opening: Cost of the gate, the lamps, the signs and the paint.",
+      "equipment": "card"
+    },
+    {
+      "id": "s-sunset",
+      "name": "Slide: a photo of a sunset at the sea",
+      "equipment": "card"
+    },
+    {
+      "id": "n-alarm",
+      "name": "Sound: a fire alarm",
+      "equipment": "card"
+    },
+    {
+      "id": "q-wide",
+      "name": "Question: What do you all think about everything?",
+      "equipment": "card"
+    },
+    {
+      "id": "b-other",
+      "name": "Answer: You want the lamps to be green.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "model",
+      "title": "The town evening",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-opening",
+          "instruction": "Theo speaks to the town council. Which “Opening” card is **formal**, and gives the listeners something to picture? Bring it to the stage, “First words.”",
+          "action": "place",
+          "target": "o-formal",
+          "to": "stage-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is listening? And what can they see in their minds?",
+          "feedback": "This card does not belong here. One “Opening” card should greet the council politely and show how far it is to the lake.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-slide",
+          "instruction": "The point is: “The way gets much shorter.” Which “Slide” card shows this at a glance? Bring it to the computer, “Slide.”",
+          "action": "place",
+          "target": "s-bars",
+          "to": "computer-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "One slide, one idea, few words.",
+          "feedback": "This card does not belong here. One “Slide” card should show the two times side by side.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-sound",
+          "instruction": "Kenji claims: “There is life in the tunnel, even if you hear nothing.” Which “Sound” card makes this claim **stronger**? Bring it to the megaphone, “Sound.”",
+          "action": "place",
+          "target": "n-bats",
+          "to": "megaphone-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What could people doubt? What would they have to hear?",
+          "feedback": "This card does not belong here. One “Sound” card should let people hear what lives in the tunnel.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-question",
+          "instruction": "Mr. Brandt says: “Guests come from June on.” Ms. Diaz says: “The path is full of leaves and stones.” Kenji says: “Our school has a work day in May.” Which “Question” card **joins** what the three said? Bring it to the question mark, “Link.”",
+          "action": "place",
+          "target": "q-join",
+          "to": "question-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who has time, what is to do, and by when?",
+          "feedback": "This card does not belong here. One “Question” card should need what all three people said: the guests, the dirty path and the work day.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-back",
+          "instruction": "A man in the crowd says: “I like the path. But 60,000 dollars for lamps is too much.” Which “Answer” card **says it back fairly**? Bring it to the crowd, “Say it back.”",
+          "action": "place",
+          "target": "b-fair",
+          "to": "crowd-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does he like, and what worries him?",
+          "feedback": "This card does not belong here. One “Answer” card should say both things that the man said: what he likes, and what worries him.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-out",
+          "instruction": "One card holds a fact that has **nothing to do** with the tunnel. Bring it to the trash can, “Leave it out.”",
+          "action": "place",
+          "target": "f-cake",
+          "to": "trash-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at the card that begins with “Fact.”",
+          "feedback": "This card does not belong here. Look for the one “Fact” card. Does it help anyone to decide about the tunnel?",
+          "find": true,
+          "stays": true
+        }
+      ]
+    }
+  ]
+}

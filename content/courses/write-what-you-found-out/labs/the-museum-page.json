@@ -1,0 +1,249 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-museum-page",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "minutes": 15,
+  "title": "The museum page",
+  "summary": "Six gaps are left on the page about 1816: claim, evidence, link, source, conclusion, and one thing to leave out.",
+  "skills": ["ela.writing.argue-in-a-subject", "ela.writing.search-judge-cite"],
+  "difficulty": 1,
+  "place": {
+    "bay": "desk"
+  },
+  "goal": "The page for the museum goes to the printer tonight, and six places are still open. (The museum is made up.) Its question is: “Why was the summer of 1816 so cold?” Bring one card to each place, in any order. The megaphone, “Claim,” gets the claim that answers the question and does not say more than you can show. The magnifier, “Evidence,” gets the measured evidence that a volcano can cool the whole Earth. The chain, “Link,” gets the word for this gap: “___ Tambora lies on the other side of the world, it dimmed the sun over Vermont.” The open book, “Source,” gets the source that a reader can find. The target, “Conclusion,” gets the end that follows from the reasons and says what is open. The trash can, “Leave it out,” gets the card that does not fit the formal style. The other cards stay on the desk.",
+  "materials": [
+    {
+      "id": "claim-place",
+      "name": "Megaphone “Claim”",
+      "equipment": "scene-megaphone",
+      "only": true
+    },
+    {
+      "id": "proof-place",
+      "name": "Magnifier “Evidence”",
+      "equipment": "scene-magnifier",
+      "only": true
+    },
+    {
+      "id": "link-place",
+      "name": "Chain “Link”",
+      "equipment": "scene-chain",
+      "only": true
+    },
+    {
+      "id": "source-place",
+      "name": "Open book “Source”",
+      "equipment": "scene-open-book",
+      "only": true
+    },
+    {
+      "id": "end-place",
+      "name": "Target “Conclusion”",
+      "equipment": "scene-target",
+      "only": true
+    },
+    {
+      "id": "out-place",
+      "name": "Trash can “Leave it out”",
+      "equipment": "place-trash",
+      "only": true
+    },
+    {
+      "id": "c-fact",
+      "name": "Claim: Tambora is a volcano in Indonesia.",
+      "equipment": "card"
+    },
+    {
+      "id": "e-lava",
+      "name": "Evidence: Lava is very hot.",
+      "equipment": "card"
+    },
+    {
+      "id": "l-therefore",
+      "name": "Link word: therefore",
+      "equipment": "card"
+    },
+    {
+      "id": "s-click",
+      "name": "Source: click here",
+      "equipment": "card"
+    },
+    {
+      "id": "z-new",
+      "name": "Conclusion: The museum also has a fine old clock.",
+      "equipment": "card"
+    },
+    {
+      "id": "o-slang",
+      "name": "Sentence: The corn was totally toast lol.",
+      "equipment": "card"
+    },
+    {
+      "id": "c-right",
+      "name": "Claim: The main cause of the cold was the volcano Tambora.",
+      "equipment": "card"
+    },
+    {
+      "id": "e-pinatubo",
+      "name": "Evidence: After Pinatubo in 1991, the Earth was cooler for three years.",
+      "equipment": "card"
+    },
+    {
+      "id": "l-although",
+      "name": "Link word: although",
+      "equipment": "card"
+    },
+    {
+      "id": "s-full",
+      "name": "Source: National Park Service. 1816: The Year Without Summer. nps.gov",
+      "equipment": "card"
+    },
+    {
+      "id": "z-right",
+      "name": "Conclusion: Dates, data and harvests point to Tambora. Chance may have helped.",
+      "equipment": "card"
+    },
+    {
+      "id": "c-all",
+      "name": "Claim: Volcanoes cause all bad harvests in the world.",
+      "equipment": "card"
+    },
+    {
+      "id": "e-friend",
+      "name": "Evidence: My friend thinks so, too.",
+      "equipment": "card"
+    },
+    {
+      "id": "l-example",
+      "name": "Link word: for example",
+      "equipment": "card"
+    },
+    {
+      "id": "s-mom",
+      "name": "Source: someone told me",
+      "equipment": "card"
+    },
+    {
+      "id": "z-all",
+      "name": "Conclusion: So each cold day comes from a volcano.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "model",
+      "title": "The museum page",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-claim",
+          "instruction": "The page answers the question: “Why was the summer of 1816 so cold?” Which “Claim” card answers it, and could someone still say no to it? Bring it to the megaphone, “Claim.”",
+          "action": "place",
+          "target": "c-right",
+          "to": "claim-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It should answer the question, and not say more than you can show.",
+          "feedback": "This card does not belong here. One “Claim” card should answer why that one summer was so cold.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-evidence",
+          "instruction": "The reason is: “A volcano can cool the whole Earth.” Which “Evidence” card holds it up with something that was **measured**? Bring it to the magnifier, “Evidence.”",
+          "action": "place",
+          "target": "e-pinatubo",
+          "to": "proof-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Where did scientists measure the temperature after an eruption?",
+          "feedback": "This card does not belong here. One “Evidence” card should show that the Earth was cooler after an eruption.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-link",
+          "instruction": "“___ Tambora lies on the other side of the world, it dimmed the sun over Vermont.” Which “Link word” card fits the gap? Bring it to the chain, “Link.”",
+          "action": "place",
+          "target": "l-although",
+          "to": "link-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Would you expect that something so far away has an effect here?",
+          "feedback": "This card does not belong here. One “Link word” card should show that the second part is not what you would expect.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-source",
+          "instruction": "A reader wants to check the fact about the frost. Which “Source” card tells who wrote it, its title, and where it stands? Bring it to the open book, “Source.”",
+          "action": "place",
+          "target": "s-full",
+          "to": "source-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who, title, where.",
+          "feedback": "This card does not belong here. One “Source” card should let a reader find the page.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-end",
+          "instruction": "Which “Conclusion” card **follows** from the reasons, and says honestly what is open? Bring it to the target, “Conclusion.”",
+          "action": "place",
+          "target": "z-right",
+          "to": "end-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It should not start something new, and not claim too much.",
+          "feedback": "This card does not belong here. One “Conclusion” card should sum up the reasons on the cold of 1816.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-out",
+          "instruction": "One card does not fit the **formal style** of the page. Bring it to the trash can, “Leave it out.”",
+          "action": "place",
+          "target": "o-slang",
+          "to": "out-place",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at the card that begins with “Sentence.”",
+          "feedback": "This card does not belong here. Look for the one “Sentence” card. Would a museum say it like this?",
+          "find": true,
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "sources": ["nps-1816", "ucar-tambora", "usgs-weather"]
+}
