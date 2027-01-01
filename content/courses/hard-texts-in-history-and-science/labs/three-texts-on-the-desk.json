@@ -1,0 +1,410 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "three-texts-on-the-desk",
+  "minutes": 20,
+  "title": "Three texts on the desk",
+  "summary": "Sort a science text into a tree, rebuild the plan of an essay, and weigh the ideas about Roanoke.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "ela.informational.how-texts-are-built",
+    "ela.informational.best-explanation",
+    "ela.informational.hard-science-texts"
+  ],
+  "difficulty": 2.5,
+  "goal": "Three hard texts are on your desk. Do the parts in any order.\n\n1. *A tree.* The USGS writes: “A composite volcano has a conduit, through which melted rock rises. It is one of four main kinds. Mount Rainier is one of them. When the top of such a volcano falls in, a caldera is left.” (Shortened.) Bring one card each to the charts “Kind”, “Part”, “Example” and “What is left”.\n2. *A plan.* Cards beginning with “M:” are parts of Madison’s essay. Bring one each to the charts “Says what the word means”, “Closes a way”, “Turns” and “Opens his own way”.\n3. *Five ideas.* Each clue speaks most clearly **against** one idea, or **for** one. Bring “No graves” to the nurse, “Illness”. Bring the other clues to the rain cloud, “Storm”, to the shield, “Attack”, and to the ship, “Moved away”.\n4. *Your judgment.* Three cards begin with “I think”. Bring the one that fits all clues, and says what is open, to the writer, “My judgment”. Two stay on the desk.",
+  "materials": [
+    {
+      "id": "kind",
+      "name": "Chart “Kind”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "part",
+      "name": "Chart “Part”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "example",
+      "name": "Chart “Example”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "left",
+      "name": "Chart “What is left”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "means",
+      "name": "Chart “Says what the word means”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "closes",
+      "name": "Chart “Closes a way”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "turns",
+      "name": "Chart “Turns”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "opens",
+      "name": "Chart “Opens his own way”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "storm",
+      "name": "Rain cloud “Storm”",
+      "equipment": "scene-rain-cloud",
+      "only": true
+    },
+    {
+      "id": "ill",
+      "name": "Nurse “Illness”",
+      "equipment": "scene-nurse",
+      "only": true
+    },
+    {
+      "id": "attack",
+      "name": "Shield “Attack”",
+      "equipment": "scene-shield",
+      "only": true
+    },
+    {
+      "id": "moved",
+      "name": "Ship “Moved away”",
+      "equipment": "scene-old-ship",
+      "only": true
+    },
+    {
+      "id": "judge",
+      "name": "Writer “My judgment”",
+      "equipment": "scene-writer",
+      "only": true
+    },
+    {
+      "id": "v-conduit",
+      "name": "Card: conduit",
+      "equipment": "card"
+    },
+    {
+      "id": "v-rainier",
+      "name": "Card: Mount Rainier",
+      "equipment": "card"
+    },
+    {
+      "id": "v-caldera",
+      "name": "Card: caldera",
+      "equipment": "card"
+    },
+    {
+      "id": "v-composite",
+      "name": "Card: composite volcano",
+      "equipment": "card"
+    },
+    {
+      "id": "m-hinge",
+      "name": "Card: M: The causes can’t be removed, so we have to control the effects.",
+      "equipment": "card"
+    },
+    {
+      "id": "m-faction",
+      "name": "Card: M: By a faction, I understand a number of citizens …",
+      "equipment": "card"
+    },
+    {
+      "id": "m-large",
+      "name": "Card: M: Extend the sphere, and you take in more parties and interests.",
+      "equipment": "card"
+    },
+    {
+      "id": "m-liberty",
+      "name": "Card: M: To take away freedom would be worse than the disease.",
+      "equipment": "card"
+    },
+    {
+      "id": "r-fight",
+      "name": "Card: No sign of a fight",
+      "equipment": "card"
+    },
+    {
+      "id": "r-word",
+      "name": "Card: The name of an island, carved into a post",
+      "equipment": "card"
+    },
+    {
+      "id": "r-graves",
+      "name": "Card: No graves",
+      "equipment": "card"
+    },
+    {
+      "id": "r-houses",
+      "name": "Card: Houses taken apart, not broken",
+      "equipment": "card"
+    },
+    {
+      "id": "i-sure",
+      "name": "Card: I think: They moved to Croatoan and lived there. This is certain.",
+      "equipment": "card"
+    },
+    {
+      "id": "i-none",
+      "name": "Card: I think: Nothing is proved, so every idea is as good as the others.",
+      "equipment": "card"
+    },
+    {
+      "id": "i-good",
+      "name": "Card: I think: They left in good order, probably for Croatoan. What came after is open.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "tree-stage",
+      "title": "A tree",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-kind",
+          "instruction": "Which card is one of the four main kinds? Bring it to “Kind”.",
+          "action": "place",
+          "target": "v-composite",
+          "to": "kind",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The text says, “one of four main kinds”.",
+          "feedback": "Is it a whole group of volcanoes?",
+          "find": true
+        },
+        {
+          "id": "put-part",
+          "instruction": "Which card is a part inside a volcano? Bring it to “Part”.",
+          "action": "place",
+          "target": "v-conduit",
+          "to": "part",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Through what does the melted rock rise?",
+          "feedback": "A part sits inside. It is no volcano by itself.",
+          "find": true
+        },
+        {
+          "id": "put-example",
+          "instruction": "Which card is one single mountain? Bring it to “Example”.",
+          "action": "place",
+          "target": "v-rainier",
+          "to": "example",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which card is a name?",
+          "feedback": "An example is one mountain with a name.",
+          "find": true
+        },
+        {
+          "id": "put-left",
+          "instruction": "Which card is left over when the top falls in? Bring it to “What is left”.",
+          "action": "place",
+          "target": "v-caldera",
+          "to": "left",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Read the last sentence of the text.",
+          "feedback": "It is no kind and no part. It is a result.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "plan-stage",
+      "title": "A plan",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-means",
+          "instruction": "Which part says what a word means? Bring it to its chart.",
+          "action": "place",
+          "target": "m-faction",
+          "to": "means",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for “I understand”.",
+          "feedback": "A definition tells you how he uses the word.",
+          "find": true
+        },
+        {
+          "id": "put-closes",
+          "instruction": "Which part rules something out? Bring it to “Closes a way”.",
+          "action": "place",
+          "target": "m-liberty",
+          "to": "closes",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for “worse than”.",
+          "feedback": "He names this way only to close it.",
+          "find": true
+        },
+        {
+          "id": "put-turns",
+          "instruction": "Which part ends the first half and begins the second? Bring it to “Turns”.",
+          "action": "place",
+          "target": "m-hinge",
+          "to": "turns",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It speaks of causes *and* effects.",
+          "feedback": "The hinge belongs to both halves.",
+          "find": true
+        },
+        {
+          "id": "put-opens",
+          "instruction": "Which part brings his own answer? Bring it to “Opens his own way”.",
+          "action": "place",
+          "target": "m-large",
+          "to": "opens",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which card tells you what to do?",
+          "feedback": "After the turn, he says what helps: a larger country.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "ideas-stage",
+      "title": "Five ideas",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-storm",
+          "instruction": "Which clue speaks against a storm? Bring it to the rain cloud.",
+          "action": "place",
+          "target": "r-houses",
+          "to": "storm",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What would a storm do to houses?",
+          "feedback": "A storm breaks houses. It does not take them apart.",
+          "find": true
+        },
+        {
+          "id": "put-ill",
+          "instruction": "Which clue speaks against illness? Bring it to the nurse.",
+          "action": "place",
+          "target": "r-graves",
+          "to": "ill",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What would you find if many people had died in the village?",
+          "feedback": "Think of what the living do for the dead.",
+          "find": true
+        },
+        {
+          "id": "put-attack",
+          "instruction": "Which clue speaks against an attack? Bring it to the shield.",
+          "action": "place",
+          "target": "r-fight",
+          "to": "attack",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What would an attack leave behind?",
+          "feedback": "White looked for it, and did not find it.",
+          "find": true
+        },
+        {
+          "id": "put-moved",
+          "instruction": "Which clue speaks **for** a move? Bring it to the ship.",
+          "action": "place",
+          "target": "r-word",
+          "to": "moved",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What had White asked them to leave?",
+          "feedback": "A message tells where somebody went.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "judge-stage",
+      "title": "Your judgment",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-judge",
+          "instruction": "Which card fits all four clues, and says what is open? Bring it to the writer.",
+          "action": "place",
+          "target": "i-good",
+          "to": "judge",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "One card says too much, and one too little.",
+          "feedback": "Use the clues for a judgment, and say where they stop.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["usgs-types", "fed-10", "nps-theories"]
+}

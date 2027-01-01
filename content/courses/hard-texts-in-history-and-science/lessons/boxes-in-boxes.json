@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "boxes-in-boxes",
+  "title": "Boxes in boxes",
+  "summary": "Find the groups and smaller groups in a science text, and draw them as a tree.",
+  "skills": ["ela.informational.how-texts-are-built"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-grow",
+        "type": "choice",
+        "skills": ["ela.informational.key-words-in-a-text"],
+        "prompt": "A writer calls a storm “a visitor”, then “a guest who breaks the door”, and at last “the owner of the coast”. What happens to the picture of the storm?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It stays the same.",
+            "feedback": "Who has the say, a visitor or an owner?"
+          },
+          {
+            "id": "b",
+            "text": "It gets more and more power."
+          },
+          {
+            "id": "c",
+            "text": "It gets friendlier.",
+            "feedback": "Look at the door."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare the first and the last word.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From visitor to owner: the writer refines the picture step by step.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Too many mountains",
+      "body": "There are over a thousand volcanoes that could break out. No text can describe them one by one. So a science writer sorts. Once you see the **boxes**, a page of thirty names turns into four ideas."
+    },
+    {
+      "id": "signals",
+      "type": "text",
+      "title": "How you find the boxes",
+      "body": "Look for three things. A sentence that **counts**: “Geologists generally group volcanoes into *four main kinds*: cinder cones, composite volcanoes, shield volcanoes, and lava domes.” The **headings**: one for each kind. And the **rule** of sorting: here, what the mountain is built of, and how. Loose bits give a cinder cone. Thin lava gives a shield. Layers of both give a composite volcano. Thick lava that piles up over its vent gives a dome.",
+      "sources": ["usgs-types"]
+    },
+    {
+      "id": "tree",
+      "type": "image",
+      "title": "Draw it as a tree",
+      "image": {
+        "src": "media/volcano-tree.svg",
+        "alt": "Tree. Volcanoes split into cinder cones, composite, shield volcanoes and lava domes. Under composite: crater, vent, dikes, and a caldera when the top falls in."
+      },
+      "body": "The large box is on top. Each line down means “is a kind of” **or** “is a part of”. Do not mix them up: a cinder cone *is a kind of* volcano. A crater *is a part of* a volcano. And a *caldera* is neither. It is what is left when the top falls in. In the text, it stands under “composite volcanoes”, as “an interesting variation”.",
+      "sources": ["usgs-types"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Sort the winds",
+      "problem": "“Local winds blow over a few kilometers. The sea breeze and the mountain breeze belong here. Global winds, such as the trade winds, circle the Earth. Both kinds start because the Sun heats the ground unequally.” (Made up.) Draw the tree.",
+      "work": [
+        "The large box: winds.",
+        "Two kinds: local and global. The rule is how far they blow.",
+        "Under local: sea breeze, mountain breeze. Under global: trade winds.",
+        "The last sentence has no box of its own. It holds for the whole tree, so it belongs on top."
+      ],
+      "answer": "Winds (made by unequal heat) → local (sea breeze, mountain breeze), global (trade winds)."
+    },
+    {
+      "id": "try-rule",
+      "type": "check",
+      "title": "What is the rule?",
+      "item": {
+        "id": "sort-rule",
+        "type": "choice",
+        "skills": ["ela.informational.how-texts-are-built"],
+        "prompt": "By what does the USGS text sort volcanoes into its four kinds?",
+        "options": [
+          {
+            "id": "a",
+            "text": "by the country in which they stand",
+            "feedback": "Cinder cones stand all over the world."
+          },
+          {
+            "id": "b",
+            "text": "by how many people live near them",
+            "feedback": "Is this in the text?"
+          },
+          {
+            "id": "c",
+            "text": "by what they are built of, and how it came out"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is different between loose bits, thin lava and thick lava?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Names and places are examples. What is thrown out, and how, makes the box.",
+        "difficulty": 2.3,
+        "sources": ["usgs-types"]
+      }
+    },
+    {
+      "id": "try-place",
+      "type": "check",
+      "title": "Which box?",
+      "item": {
+        "id": "tree-place",
+        "type": "match",
+        "skills": ["ela.informational.how-texts-are-built"],
+        "prompt": "Put each thing in its place in the tree. Use the quotes: Paricutin “is a cinder cone”. Mount Fuji is a composite volcano. A vent is the opening for the lava.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "composite volcano",
+            "right": "one of four kinds"
+          },
+          {
+            "id": "b",
+            "left": "Mount Fuji",
+            "right": "an example of a kind"
+          },
+          {
+            "id": "c",
+            "left": "vent",
+            "right": "a part"
+          },
+          {
+            "id": "d",
+            "left": "volcano",
+            "right": "the large box"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Ask of each one: is it a kind, a part, or one single mountain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From large to small: volcano, composite volcano, Mount Fuji. The vent is a part of each of them.",
+        "difficulty": 2.5,
+        "sources": ["usgs-types"]
+      },
+      "others": [
+        {
+          "id": "place-easy",
+          "type": "choice",
+          "skills": ["ela.informational.how-texts-are-built"],
+          "prompt": "“Mauna Loa is the largest of the shield volcanoes.” Where does Mauna Loa belong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "under shield volcanoes, as an example"
+            },
+            {
+              "id": "b",
+              "text": "beside shield volcanoes, as a kind of its own",
+              "feedback": "Is there a box for just one mountain?"
+            },
+            {
+              "id": "c",
+              "text": "above shield volcanoes",
+              "feedback": "Does it hold all the others?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is it a group or one mountain?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One mountain is an example inside its box.",
+          "difficulty": 1.9,
+          "sources": ["usgs-types"]
+        },
+        {
+          "id": "place-hard",
+          "type": "choice",
+          "skills": ["ela.informational.how-texts-are-built"],
+          "prompt": "In Crater Lake, a caldera of a fallen composite volcano, a small cinder cone rises as an island. What does this show about the boxes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The text is wrong, since a volcano can have one kind only.",
+              "feedback": "Are these one mountain or two?"
+            },
+            {
+              "id": "b",
+              "text": "One place can hold two kinds, one after the other."
+            },
+            {
+              "id": "c",
+              "text": "Cinder cones are a part of each composite volcano, so they are no kind of their own.",
+              "feedback": "Here there is one. Does this hold for all?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which came first, and what happened then?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First a tall composite volcano, then its fall, and then a “last gasp” with a small cone. Boxes sort things. They do not forbid them to meet.",
+          "difficulty": 3.0,
+          "sources": ["usgs-types"]
+        }
+      ]
+    },
+    {
+      "id": "why-boxes",
+      "type": "text",
+      "title": "What the boxes do for the writer",
+      "body": "Why not go mountain by mountain? With boxes, each thing has to be said only once: what holds for all cinder cones stands under “cinder cones”. You can compare the kinds, because each section answers the same questions: how is it built, how tall, where is one? And if something does not fit, such as Crater Lake, you notice it.",
+      "sources": ["usgs-types"]
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Build the tree",
+      "item": {
+        "id": "tree-heat",
+        "type": "match",
+        "skills": ["ela.informational.how-texts-are-built"],
+        "prompt": "From the USGS booklet, in short: “Heat within the Earth comes from two main sources: radioactive decay and residual heat. Decay happens in uranium, thorium and potassium. Residual heat is left over from when the pieces fell together.” Give each one its place.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "heat within the Earth",
+            "right": "large box"
+          },
+          {
+            "id": "b",
+            "left": "residual heat",
+            "right": "one of two sources"
+          },
+          {
+            "id": "c",
+            "left": "uranium",
+            "right": "under decay"
+          },
+          {
+            "id": "d",
+            "left": "falling pieces",
+            "right": "under residual"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which sentence counts the boxes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two boxes under one, and each has something below it. You could now explain the page without looking at it.",
+        "difficulty": 2.6,
+        "sources": ["usgs-unanswered"]
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Take a page from your science book, or this: “Instruments make sound with strings, with air or with a skin. Guitars and violins have strings. In a flute, air moves. Drums have a skin.” Draw the tree. Then say by which rule it is sorted.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What is the large box?", "Could you sort it by another rule?"],
+      "answer": "One answer: instruments → strings (guitar, violin), air (flute), skin (drum). The rule is what moves first. By another rule, such as where they are played, the boxes would be different. The writer chose."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A science text often has headings. An essay from 1787 has none. Can you find its plan anyway?"
+    }
+  ]
+}
