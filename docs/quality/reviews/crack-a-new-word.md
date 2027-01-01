@@ -1,8 +1,8 @@
 # Review of Crack a new word
 
 - Verdict: passed
-- Fingerprint: 0fed36313044f31f
-- Reviewed: 2026-12-31
+- Fingerprint: 4297b1549640da22
+- Reviewed: 2027-01-01
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
 
@@ -37,3 +37,4 @@ Nothing had to be fixed before release.
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `your-word-book`, words go on three trains and to a jar. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. In the lab, the word to build is "unbreakable", in three parts. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: six lessons, on splitting words, Latin roots, dictionaries and other helpers, words that point, metaphors and sayings, and reading words aloud to a helper. Taught, practiced by every learner and tested: RF.4.3 (.a), RF.5.3 (.a), L.3.4.c, L.5.4.b, L.3.4.d, L.5.4.c, L.3.5.b, L.3.6, L.4.6, L.5.6, L.5.5.a, L.5.5.b. The review asked that the helper’s point on saying the parts of a hard word is asked of the learner. In the lessons with a helper, everything that the helper ticks is asked of the learner. No grown-up has tried them with a child yet. Every new and changed step was read and answered, and new sources and pictures were opened. The changed lessons and the test were played in flat view with the keyboard on a desktop, the new lessons in 3D, too. Can wait: “Do one thing at a time” is only close to the meaning of its saying.
+- 2027-01-01, [#1553](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1553), rechecked by the Quality team, not the author. The course only names more standards: L.3.4, L.3.5, L.4.4 with b and c, L.4.5 with a and b, L.5.4 and L.5.5. Each one is taught and tested: Greek and Latin parts, dictionary, glossary and thesaurus, similes and metaphors, idioms, adages and proverbs, opposites and words that are close in meaning. The whole change was read, and every answer and reply was checked.
