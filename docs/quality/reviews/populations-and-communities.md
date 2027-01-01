@@ -1,8 +1,8 @@
 # Review of Populations and communities
 
 - Verdict: passed
-- Fingerprint: c3decf9306901ca0
-- Reviewed: 2026-12-30
+- Fingerprint: 03eb6224cbb6acb5
+- Reviewed: 2027-01-01
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@
 ## Later changes
 
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `model-meets-island`, small scenes go to a den, a rope, an arch, burnt ground and three valleys. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at. After the corrections, the changes were read and the lab was played again.
+- 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. New first unit "Limits and kinds", which can be taken alone: what sets a limit, an index for variety, a lab on deer and woods, a test of ten tasks, and a helper lesson in which the learner counts kinds in two places. The pages on the elk of Yellowstone and on the Channel Islands were opened and hold the numbers. Corrected after the first look: a test question had the same answer as its lesson, and squares are now chosen by random numbers and not by a stick thrown behind you. Every new step was read. The new lessons, the lab and the test play to the end, in flat view and in 3D.

@@ -1,7 +1,7 @@
 # Review of Climate, resources and people
 
 - Verdict: passed
-- Fingerprint: ca3eeaebef017433
+- Fingerprint: 6f98b59e2744dff1
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,3 +39,4 @@ One point can wait. It is in the [comment](https://github.com/rmcveyhsawaknow/ad
 - 2026-12-30, the corrections of [#1371](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1371). A new step lets the learner run the model of the bay by hand. Its numbers were worked out again. The changed lessons and the test were played again in 3D and in flat view.
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: four lessons (a rate out of data, a model of four stores, the rules of a lake, one problem for many people), the labs “A lake for everyone” and “Build the four stores”, and a second test. The points of the first round are corrected. The lake accepts 1,200 tons whenever its board shows them, and both pictures of data have all their labels. Everything was played with the keyboard, in 3D and in flat view on a desktop. Not confirmed on a page of NOAA: the mean of carbon dioxide for 2024, 424.6, which fits the rise given by the Met Office. Every change was read, and all numbers, answers and replies to wrong answers were checked. No person has tried the helper tasks yet.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: an explanation of why people left the Dust Bowl, a large problem cut into parts, and three tasks in the test, one of them on a made-up valley. Every new step was read, and the cards that are left over were compared with the charts. The changed lessons and the test play to the end, in flat view and in 3D.
