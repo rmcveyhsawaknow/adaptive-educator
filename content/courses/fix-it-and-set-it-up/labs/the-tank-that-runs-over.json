@@ -163,7 +163,8 @@
             "value": 1
           },
           "hint": "It is on the table with the program lines.",
-          "feedback": "The line belongs on the microcontroller."
+          "feedback": "The line belongs on the microcontroller.",
+          "stays": true
         },
         {
           "id": "line-2-above",
@@ -176,7 +177,8 @@
             "value": "above"
           },
           "hint": "The side is a setting of the line.",
-          "feedback": "Choose “above.”"
+          "feedback": "Choose “above.”",
+          "stays": true
         },
         {
           "id": "put-2",
@@ -190,7 +192,8 @@
             "value": 1
           },
           "hint": "It is on the table with the program lines.",
-          "feedback": "The line belongs on the microcontroller."
+          "feedback": "The line belongs on the microcontroller.",
+          "stays": true
         },
         {
           "id": "join-b",
@@ -203,7 +206,8 @@
             "value": "microcontroller"
           },
           "hint": "“Controlled by” is a setting of the tank.",
-          "feedback": "Choose the microcontroller."
+          "feedback": "Choose the microcontroller.",
+          "stays": true
         },
         {
           "id": "run-b",
@@ -308,7 +312,8 @@
             "max": 100
           },
           "hint": "The number is a setting of the line.",
-          "feedback": "Set the number of line 3 to 100."
+          "feedback": "Set the number of line 3 to 100.",
+          "stays": true
         },
         {
           "id": "put-3",
@@ -322,7 +327,8 @@
             "value": 1
           },
           "hint": "It goes on the microcontroller, below line 2.",
-          "feedback": "The line belongs on the microcontroller."
+          "feedback": "The line belongs on the microcontroller.",
+          "stays": true
         },
         {
           "id": "see-again",
@@ -335,7 +341,24 @@
             "value": false
           },
           "hint": "Read what the page says about the tank.",
-          "feedback": "All three lines must be on the microcontroller, with line 3 at 100."
+          "feedback": "All three lines must be on the microcontroller, with line 3 at 100.",
+          "until": ["brain", "line-1", "line-2", "line-3", "tank-b"],
+          "stays": true
+        },
+        {
+          "id": "see-a-still",
+          "instruction": "The new line must not spoil the other tank. Take a close look at tank A, too. Is it still all right?",
+          "action": "inspect",
+          "target": "tank-a",
+          "check": {
+            "type": "equals",
+            "property": "overflows",
+            "value": false
+          },
+          "hint": "Read what the page says about the tank.",
+          "feedback": "Check the numbers of the three lines: 450, 859 and 100.",
+          "until": ["brain", "line-1", "line-2", "line-3", "tank-a"],
+          "stays": true
         }
       ]
     },

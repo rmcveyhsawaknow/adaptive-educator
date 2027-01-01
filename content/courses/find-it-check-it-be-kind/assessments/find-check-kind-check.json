@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "find-check-kind-check",
-  "minutes": 50,
+  "minutes": 54,
   "title": "Show what you can do",
-  "summary": "Forty-five questions and tasks about searching, sources, credit, private information, footprints and kind words.",
+  "summary": "Forty-eight questions and tasks about searching, sources, credit, private information, footprints and kind words.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -712,6 +712,46 @@
       "sources": ["iu-pii", "va-kids"]
     },
     {
+      "id": "t-pii",
+      "type": "multi",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "Which of these are **personally identifiable information**? Choose **all**.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a photo of your face"
+        },
+        {
+          "id": "b",
+          "text": "the book that you like best",
+          "feedback": "Thousands of kids like the same book."
+        },
+        {
+          "id": "c",
+          "text": "your phone number"
+        },
+        {
+          "id": "d",
+          "text": "your fingerprint"
+        },
+        {
+          "id": "e",
+          "text": "the name of a planet",
+          "feedback": "It says nothing about you."
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Which ones belong to only one person?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "These can tell who you are or where to find you. A book or a planet cannot.",
+      "difficulty": -0.6,
+      "sources": ["iu-pii"]
+    },
+    {
       "id": "t-words",
       "type": "match",
       "skills": ["computing.systems.protect-information"],
@@ -1087,17 +1127,54 @@
           "id": "p3",
           "left": "a pop-up",
           "right": "You type your birthday into a window that promises a gift."
+        },
+        {
+          "id": "p4",
+          "left": "an open network",
+          "right": "At the airport, others on the Wi-Fi may see what you send."
         }
       ],
       "hints": [
         {
-          "text": "Which one is a small file in the browser?",
+          "text": "Which one is a small file in the browser? Which one needs no password?",
           "cost": 0.25
         }
       ],
-      "explanation": "Each one takes away some privacy: people you do not know learn about your day.",
+      "explanation": "In each case, people you do not know can learn about you.",
       "difficulty": -0.6,
       "sources": ["ny-tracking", "mediasmarts", "windsor"]
+    },
+    {
+      "id": "t-track-effect",
+      "type": "choice",
+      "skills": ["computing.design.footprint"],
+      "prompt": "A free game knows where Kim’s tablet is, day and night. After a month, what can the firm work out? Why is that bad for her privacy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only how well she plays. That is not private.",
+          "feedback": "It knows the place of the tablet, too."
+        },
+        {
+          "id": "b",
+          "text": "Where she lives and which way she walks, and she never told it."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, since a place is only a number.",
+          "feedback": "Where is the tablet each night?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where is the tablet at night? Where is it in the morning?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each place alone says little. All of them together tell a lot about her day.",
+      "difficulty": -0.6,
+      "sources": ["ny-tracking"]
     },
     {
       "id": "t-good-marks",
@@ -1332,6 +1409,38 @@
       "explanation": "Pick the right tool, and think of who can see it.",
       "difficulty": -0.6,
       "sources": ["social-age", "uw-netiquette"]
+    },
+    {
+      "id": "t-social-effect",
+      "type": "choice",
+      "skills": ["computing.design.stand-up-online"],
+      "prompt": "Ali’s dog ran away. He posts a photo on social media, and by evening 2,000 people look for it. The same day, a mean joke about Mo is posted there. By evening, 2,000 people have read it. What do both posts show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Social media makes all people kind.",
+          "feedback": "What about the joke?"
+        },
+        {
+          "id": "b",
+          "text": "It carries each post to many people fast, a kind one and a mean one."
+        },
+        {
+          "id": "c",
+          "text": "Only posts with dogs are read by many.",
+          "feedback": "The joke was read by as many."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the same in both?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "That is the effect of social media. It can help a lot, and it can hurt a lot.",
+      "difficulty": -0.6,
+      "sources": ["ucla-cyberbullying"]
     },
     {
       "id": "t-effects",

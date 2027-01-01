@@ -5,7 +5,7 @@
   "summary": "Compare formats, convert files, and put them together in one report.",
   "skills": ["computing.data.format-trade-offs"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 15,
+  "minutes": 18,
   "place": {
     "bay": "control"
   },
@@ -240,6 +240,86 @@
         "explanation": "$8 \\times 300 = 2{,}400$ pixels.",
         "difficulty": 1,
         "sources": ["udel"]
+      }
+    },
+    {
+      "id": "trade-off",
+      "type": "check",
+      "title": "What does it cost?",
+      "item": {
+        "id": "give-up",
+        "type": "match",
+        "skills": ["computing.data.format-trade-offs"],
+        "prompt": "Each format gives something up to gain something. Match them.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "jpg",
+            "right": "It is small, because it leaves out fine details of the photo."
+          },
+          {
+            "id": "p2",
+            "left": "csv",
+            "right": "Any program can open it, because it holds only plain text and no charts."
+          },
+          {
+            "id": "p3",
+            "left": "png",
+            "right": "It keeps every pixel, and so the file of a photo is large."
+          },
+          {
+            "id": "p4",
+            "left": "svg",
+            "right": "It stays sharp at any size, but only drawings can be stored well like this."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is left out? What is kept?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No format is the best for all. Ask what you need, and what you can do without.",
+        "difficulty": 1,
+        "sources": ["udel", "iowa", "pitt-open"]
+      }
+    },
+    {
+      "id": "convert-check",
+      "type": "check",
+      "title": "Convert a table",
+      "item": {
+        "id": "order-convert",
+        "type": "order",
+        "skills": ["computing.data.format-trade-offs"],
+        "prompt": "The gardener has no program for xlsx files. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Open the xlsx file in the program that made it."
+          },
+          {
+            "id": "b",
+            "text": "Choose “Export” and the format csv."
+          },
+          {
+            "id": "c",
+            "text": "Open the csv file, and look if all the values are there."
+          },
+          {
+            "id": "d",
+            "text": "Send the csv file, and keep the xlsx file."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How can you know that the new file is right?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first file stays, since the csv has lost the colors, the formulas and the chart.",
+        "difficulty": 1,
+        "sources": ["pitt-open"]
       }
     },
     {
