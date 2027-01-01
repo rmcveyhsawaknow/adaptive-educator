@@ -1,7 +1,7 @@
 # Review of Circles and coordinates
 
 - Verdict: passed
-- Fingerprint: 29ebad41d0c1fe28
+- Fingerprint: a22444883d0da10f
 - Reviewed: 2027-01-01
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -42,3 +42,4 @@
 - 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. Second round for the standards that the evaluation left open. New: where the equation of a circle comes from, the center from the sum form, parabolas that open down, the area of a rectangle on the grid, and four questions in the second test. The goal of the lab “A round plaza” changed only in words. The changed lessons, labs and tests were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. In the lab “A round plaza on the map”, the flower bed is a stage of its own now, first the arc and then the area, and the goal counts six parts. The lab was played with the keyboard, in 3D and in flat view on a desktop. The review found that the stage before it still had “flower bed” in its title. It is called “Bus stop” now. This last change is in one title only, and it was read, not played again. Nothing else changed. The old and the new lab were compared step by step.
 - 2027-01-01, [#1539](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1539), rechecked by the Quality team, not the author. Corrected: the second test has parts now, each with a lowest share that a learner needs, so nobody passes with one part all wrong. The test was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and the numbers, answers and replies in it were worked out again.
+- 2027-01-01, [#1517](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1517), rechecked by the Quality team, not the author. For HSG.C.A.4, a lesson on the two tangents from a point outside, a lab at a round pond and two test tasks are new. Every coordinate and the length were worked out again. A first round found one point, mended: the steps of the test task still spoke of the lab. The term "point of tangency" was added. Every change was read, each answer was checked, and the new lesson and the tests were played.

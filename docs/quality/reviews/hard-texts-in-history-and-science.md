@@ -1,7 +1,7 @@
 # Review of Hard texts in history and science
 
 - Verdict: passed
-- Fingerprint: 238f212b6ee1da89
+- Fingerprint: d767fd11fe2d84a2
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,3 +39,4 @@
 - 2027-01-01, [#1805](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1805), rechecked by the Quality team, not the author. The course was changed after the evaluation of its standards: two statements about what the sources say are now exact, the lab `method-seven` asks for a look at the smooth sand before each new run, and the test has five more tasks. The quotes from the U.S. Geological Survey and Federalist No. 10 were compared with the pages. Every change was read, each new number and answer was worked out again, and every changed lesson, lab and test was played.
 - 2027-01-01, [#1805](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1805), rechecked by the Quality team, not the author. The codes of standard 10 were taken off, since "Whole texts, alone" carries them. Two sentences on history and science, a hint and the goal of one test task are more exact. Every change was read, each new fact, number and answer was checked, and the changed lessons, labs and tests were played.
 - 2027-01-01, [#1805](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1805), rechecked by the Quality team, not the author. Smaller points of the fourth evaluation. One sentence on the chart no longer suggests that the loss of 1622 stopped the colony. Every change was read and checked, and the changed lessons, labs and tests were played.
+- 2027-01-01, [#1517](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1517), rechecked by the Quality team, not the author. Only the code RST.9-10.4 is new. The lesson on words and signs teaches it, and the test asks for signs and terms in texts. No lesson, lab or test changed.

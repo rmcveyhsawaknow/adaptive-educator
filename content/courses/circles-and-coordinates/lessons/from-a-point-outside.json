@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-a-point-outside",
+  "title": "From a point outside",
+  "summary": "Construct the two tangents from a point to a circle, and say why they touch it.",
+  "skills": ["math.geometry.circle-angles"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "tg-recall",
+        "type": "choice",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "A tangent touches a circle around O at T. What do you know about the angle between the tangent and OT?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is as large as the central angle.",
+            "feedback": "Which central angle? Think of the shortest way from O to the line."
+          },
+          {
+            "id": "b",
+            "text": "It is 90°."
+          },
+          {
+            "id": "c",
+            "text": "It depends on the size of the circle.",
+            "feedback": "Does the shortest way to a line depend on it?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the shortest way from O to the line?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The radius to the touching point and the tangent make a right angle.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "It looks right",
+      "body": "Draw a circle and a point P outside. Now lay a ruler at P and turn it until it just touches the circle. It looks right. But *where* does it touch? The circle and the line run so close together that nobody can say. There is a way to find the exact point, with a compass and a straight edge."
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "title": "Look for a right angle",
+      "body": "Call the center O and the touching point S. In class, you may hear “point of tangency” for it. We do not know S yet. But we know one thing: the angle OSP is 90°.\n\nWhere are all the points from which you see the segment OP under a right angle? You know this from the angles in a circle: an angle that stands on a diameter is 90°. So all these points lie on the circle that has OP as its diameter.\n\nS has to lie on both circles. So it is where they cross.",
+      "sources": ["im-g-7-3"]
+    },
+    {
+      "id": "steps",
+      "type": "image",
+      "title": "Five steps",
+      "image": {
+        "src": "media/tangent-steps.svg",
+        "alt": "A circle around O and a point P outside. M is the middle of OP. A dashed circle around M goes through O and P and crosses the first one at S and T."
+      },
+      "body": "1. **Join** O and P.\n2. **Halve** (bisect) OP: open the compass wider than half of it, draw arcs around O and P, and join their crossings. This gives the middle M.\n3. Draw the circle around M that goes through O. It goes through P as well.\n4. It **crosses** the first circle twice, at S and at T.\n5. Draw the lines PS and PT. These are the two tangents."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Check it with numbers",
+      "problem": "A circle around O(0, 0) has the radius 5. P is at (7, 1). Is (3, 4) a touching point?",
+      "work": [
+        "The middle of OP is M(3.5, 0.5).",
+        "From M to O: $3.5^2 + 0.5^2 = 12.5$.",
+        "From M to (3, 4): $0.5^2 + 3.5^2 = 12.5$. The same. So (3, 4) lies on the circle around M.",
+        "And $3^2 + 4^2 = 25$, so it lies on the first circle, too."
+      ],
+      "answer": "Yes. It lies on both circles, so the angle there is 90°, and the line from P touches."
+    },
+    {
+      "id": "try-steps",
+      "type": "check",
+      "title": "Put the steps in order",
+      "item": {
+        "id": "tg-steps",
+        "type": "order",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "Construct the tangents from P to a circle around O. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Draw the segment from O to P."
+          },
+          {
+            "id": "b",
+            "text": "Draw arcs around its two ends, and join their crossings. This gives the middle M."
+          },
+          {
+            "id": "c",
+            "text": "Draw the circle around M that goes through O."
+          },
+          {
+            "id": "d",
+            "text": "Mark the two points where the two circles cross."
+          },
+          {
+            "id": "e",
+            "text": "Draw the lines from P through these two points."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you need before you can draw the circle around M?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The middle needs the segment, the second circle needs the middle, and the tangents need the crossings.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Why does it touch?",
+      "item": {
+        "id": "tg-why",
+        "type": "choice",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "You have drawn the circle around M, the middle of OP. It crosses the first circle at S. Why does the line PS **touch** the first circle, and not cut it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "PS is as long as the radius of the first circle, and a line of this length from a point outside can only touch it.",
+            "feedback": "Can P not lie farther away?"
+          },
+          {
+            "id": "b",
+            "text": "S lies exactly halfway between O and P.",
+            "feedback": "Halfway lies M."
+          },
+          {
+            "id": "c",
+            "text": "OP is a diameter of the circle around M. So the angle at S is 90°, and a line at a right angle to the radius is a tangent."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do you know about an angle on a diameter?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the angle in a half circle, then the right angle at the radius: these two facts carry the whole construction.",
+        "difficulty": 2.6
+      },
+      "others": [
+        {
+          "id": "tg-why-easy",
+          "type": "choice",
+          "skills": ["math.geometry.circle-angles"],
+          "prompt": "OP is a diameter of a circle, and S is another point on this circle. How large is the angle OSP?",
+          "options": [
+            {
+              "id": "a",
+              "text": "90°"
+            },
+            {
+              "id": "b",
+              "text": "180°",
+              "feedback": "That is the straight line OMP."
+            },
+            {
+              "id": "c",
+              "text": "45°",
+              "feedback": "An angle on the circle is half of the central angle. How large is that one here?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "The diameter cuts off half of the circle.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It sees half of the circle, 180°, and is half as large.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "tg-why-hard",
+          "type": "choice",
+          "skills": ["math.geometry.circle-angles"],
+          "prompt": "Somebody tries the same construction with a point P that lies **on** the circle. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The two circles cross at two points, as always.",
+              "feedback": "Draw it. How far does the circle around M reach?"
+            },
+            {
+              "id": "b",
+              "text": "The two circles meet only at P itself. So you need another way, such as a right angle to OP at P."
+            },
+            {
+              "id": "c",
+              "text": "There is no tangent at all at such a point, since a tangent always starts from a point outside the circle.",
+              "feedback": "Each point of a circle has one."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How large is the circle around M now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The circle around M lies inside and meets the first one only at P. So there is one tangent there: the line at a right angle to OP.",
+          "difficulty": 3.1
+        }
+      ]
+    },
+    {
+      "id": "try-point",
+      "type": "check",
+      "title": "Which point is it?",
+      "item": {
+        "id": "tg-point",
+        "type": "choice",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "A circle around O(0, 0) has the radius 5. P is at (1, 7). Which one is a touching point of a tangent from P?",
+        "options": [
+          {
+            "id": "a",
+            "text": "(3, 4)",
+            "feedback": "It lies on the circle. Is it as far from the middle of OP as O is?"
+          },
+          {
+            "id": "b",
+            "text": "(4, 3)"
+          },
+          {
+            "id": "c",
+            "text": "(0, 5)",
+            "feedback": "It lies on the circle. Does it make a right angle with O and P?"
+          },
+          {
+            "id": "d",
+            "text": "(2, 3)",
+            "feedback": "How far is it from O?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "M is (0.5, 3.5). How far is it from O? And from each point?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From M to O: $0.5^2 + 3.5^2 = 12.5$. From M to (4, 3): $3.5^2 + 0.5^2 = 12.5$.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Somebody says: “I do not need the second circle. I turn the ruler until it touches.” What do you answer?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Can you see exactly where it touches?", "What can you prove about the crossing S?"],
+      "answer": "One answer: “With the ruler, you get a line that *looks* like a tangent. With the second circle, you know the exact point, and you can prove that the angle there is 90°.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you lay two straight paths from a gate to a round pond, so that they just touch it."
+    }
+  ]
+}
