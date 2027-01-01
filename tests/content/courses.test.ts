@@ -2892,6 +2892,34 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
     expect(session.feedback?.kind).toBe('miss')
   })
 
+  it('says nothing about a finished setting that was moved and put back', async () => {
+    const { session, world, upTo } = await startLab('a-home-a-car-a-school', 'a-home-and-its-loan')
+    upTo('set-short')
+    const { target, check } = session.step!
+    if (check.type !== 'equals') throw new Error('The lab has changed')
+    const value = Number(check.value)
+    world.set(target, check.property, value)
+    session.check()
+    expect(session.isDone('set-short')).toBe(true)
+    world.set(target, check.property, value - 1)
+    world.set(target, check.property, value)
+    session.check()
+    expect(session.feedback?.text).toMatch(/^There is nothing new to check yet/)
+  })
+
+  it('counts a wrong thing on a train for letters', async () => {
+    const { session, world, upTo } = await startLab('sounds-and-letters', 'sort-and-build')
+    upTo('build-cat')
+    const { target } = session.step!
+    const sock = world.things.find(({ id, name }) => /sock/i.test(name) && id !== target)!
+    world.pointAt(sock.id)
+    world.perform(`pick-up:${sock.id}`)
+    world.pointAt(target)
+    world.perform(`receive:${target}`)
+    session.check()
+    expect(session.feedback?.kind).toBe('miss')
+  })
+
   it('counts every card in a row, also one with a hyphen in its id', async () => {
     const { session, world, upTo } = await startLab('read-short-words', 'build-words')
     upTo('build-rainbow')

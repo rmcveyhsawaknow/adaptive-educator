@@ -503,7 +503,7 @@ export class ProcedureSession {
     const world = this.#world!
     const [unit = target] = this.#checks!.units(target)
     // A word with a letter too few is a wrong spelling, and "more belongs there" would give that away.
-    if (check.property === 'spells') return world.value(unit, 'spells') === 'none'
+    if (check.property === 'spells') return world.value(unit, 'pieces') === 0
     if (check.property !== 'order') return false
     // A wrong card can have a hyphen in its id, so the order itself does not say how many there are.
     const laid = world.things.filter(({ id }) => {
@@ -735,7 +735,10 @@ export class ProcedureSession {
     const steps = this.#openSteps()
     this.#noteTouched(deed, steps)
     if (['set', 'switch-on', 'switch-off'].includes(deed.action) && deed.property !== 'running')
-      this.#moved = this.#checks!.material(deed.target)
+      // What some step asks for, such as a finished setting that is put back, needs no words.
+      this.#moved = this.#steps.some((one) => this.#checks!.matches(one, deed) && this.#checks!.passes(one))
+        ? undefined
+        : this.#checks!.material(deed.target)
     for (const id of [deed.to, deed.target, from]) {
       const target = id === undefined ? undefined : this.#checks!.material(id)
       if (!target || !steps.some((step) => isSetting(step) && step.target === target)) continue
