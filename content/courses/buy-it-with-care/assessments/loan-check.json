@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "loan-check",
-  "minutes": 32,
+  "minutes": 34,
   "title": "Show what you know: loans",
-  "summary": "Twenty questions about lenders, rates, records and debt.",
+  "summary": "Twenty-one questions about lenders, rates, records and debt.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -628,6 +628,37 @@
       ],
       "explanation": "Fees, a worse record and worry often follow.",
       "difficulty": 1.35
+    },
+    {
+      "id": "t-justify",
+      "type": "choice",
+      "skills": ["social-studies.economics.cost-of-credit"],
+      "prompt": "Ivo can borrow \\$6,000 for a one-year course. Nine of ten who finish find work that pays \\$400 more a month. He would pay back \\$150 a month for four years. Is this loan justified?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, because debt is always bad, whatever it pays for.",
+          "feedback": "Some debt brings more than it costs."
+        },
+        {
+          "id": "b",
+          "text": "Mostly yes: the gain is larger than the payment, if he finishes."
+        },
+        {
+          "id": "c",
+          "text": "Yes, and there is no risk, since most people find work.",
+          "feedback": "One of ten does not, and he may not finish."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare the gain of a month with the payment.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "400 is more than 150, so it can pay for itself. But he must finish the course, and pay even if he finds no such job.",
+      "difficulty": 1.85
     }
   ]
 }

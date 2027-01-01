@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "work-check",
-  "minutes": 38,
-  "title": "Show what you know: earn",
-  "summary": "Twenty-four questions about careers, training, pay slips, taxes, help and a business.",
+  "minutes": 18,
+  "title": "Show what you know: work and training",
+  "summary": "Eleven questions about careers, training and pay.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -164,277 +164,6 @@
       "unit": "hours"
     },
     {
-      "id": "t-net",
-      "type": "numeric",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Gross pay \\$900. Off go: Social Security \\$56, Medicare \\$13, income tax \\$51, retirement \\$30. What is the net pay in dollars?",
-      "answer": 750,
-      "mistakes": [
-        {
-          "answer": 150,
-          "feedback": "This is what goes off."
-        },
-        {
-          "answer": 780,
-          "feedback": "Take off the retirement money, too."
-        }
-      ],
-      "hints": [
-        {
-          "text": "What is taken off before the money comes to you?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "900 − 150 = 750.",
-      "difficulty": 0.95,
-      "unit": "dollars"
-    },
-    {
-      "id": "t-must",
-      "type": "match",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Match each deduction with its kind.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "Medicare",
-          "right": "a tax that you must pay"
-        },
-        {
-          "id": "b",
-          "left": "money for retirement",
-          "right": "a choice of the worker"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Can the worker say no?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Taxes are a must.",
-      "difficulty": 0.95,
-      "sources": ["ss-worker"]
-    },
-    {
-      "id": "t-ss",
-      "type": "numeric",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Li earns \\$800 in a store. How many dollars go to Social Security in all, from Li *and* the boss?",
-      "answer": 99.2,
-      "mistakes": [
-        {
-          "answer": 49.6,
-          "feedback": "This is only Li’s part."
-        }
-      ],
-      "hints": [
-        {
-          "text": "12.4% of 800.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "49.60 + 49.60 = 99.20.",
-      "difficulty": 1.45,
-      "unit": "dollars",
-      "sources": ["ss-worker"]
-    },
-    {
-      "id": "t-survivor",
-      "type": "choice",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "A worker dies. His son is six. From which program can the son get money?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Social Security"
-        },
-        {
-          "id": "b",
-          "text": "SNAP, but only for school books",
-          "feedback": "SNAP is for food."
-        },
-        {
-          "id": "c",
-          "text": "none, because he never worked",
-          "feedback": "His father paid in."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Who are “survivors”?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Children of a worker who died can get monthly money.",
-      "difficulty": 0.5,
-      "sources": ["oasdi"]
-    },
-    {
-      "id": "t-low-high",
-      "type": "choice",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Ed earned little all his life, and Flo earned a lot. What is true of their Social Security at old age?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Both of them get the very same sum.",
-          "feedback": "Flo paid in more, and gets more."
-        },
-        {
-          "id": "b",
-          "text": "It covers more of Ed’s old pay than of Flo’s."
-        },
-        {
-          "id": "c",
-          "text": "Ed gets more dollars each month than Flo.",
-          "feedback": "Flo gets more dollars."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Think of dollars, and then of the part.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "More pay brings more dollars, but not in the same step.",
-      "difficulty": 1.45,
-      "sources": ["ss-share"]
-    },
-    {
-      "id": "t-taxed",
-      "type": "multi",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Which income counts for income tax? Choose all that fit.",
-      "options": [
-        {
-          "id": "a",
-          "text": "wages"
-        },
-        {
-          "id": "b",
-          "text": "interest from a bank"
-        },
-        {
-          "id": "c",
-          "text": "profit of your own shop"
-        },
-        {
-          "id": "d",
-          "text": "a \\$20 birthday gift from your aunt",
-          "feedback": "A gift is not taxed as your income."
-        }
-      ],
-      "answers": ["a", "b", "c"],
-      "hints": [
-        {
-          "text": "Nearly all money that you earn counts.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Work, savings and business: all three count.",
-      "difficulty": 0.95,
-      "sources": ["gross"]
-    },
-    {
-      "id": "t-tips",
-      "type": "choice",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "A waiter gets \\$700 in tips in March. What must happen?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Nothing, because tips are gifts.",
-          "feedback": "The law counts them as income."
-        },
-        {
-          "id": "b",
-          "text": "The guests must pay the tax.",
-          "feedback": "The waiter got the money."
-        },
-        {
-          "id": "c",
-          "text": "The waiter tells the boss."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "How does the tax office learn of it?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The waiter reports the tips, and Social Security is taken from them, too. Anyone who hides them can get a bill with a penalty.",
-      "difficulty": 1.45,
-      "sources": ["tips"]
-    },
-    {
-      "id": "t-help",
-      "type": "match",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Match each case with the help.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "Mom earns little, and the baby needs shots.",
-          "right": "Medicaid"
-        },
-        {
-          "id": "b",
-          "left": "Grandpa’s pay is too low to buy enough food.",
-          "right": "SNAP"
-        },
-        {
-          "id": "c",
-          "left": "Dad’s plant shut down on Friday.",
-          "right": "unemployment insurance"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Doctor, food or lost pay?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Each state has an office that says who can get it.",
-      "difficulty": 0.95,
-      "sources": ["medicaid", "snap"]
-    },
-    {
-      "id": "t-own-boss",
-      "type": "choice",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Why do people start a business, even if it is risky?",
-      "options": [
-        {
-          "id": "a",
-          "text": "They never have to pay taxes.",
-          "feedback": "They pay more of them by themselves."
-        },
-        {
-          "id": "b",
-          "text": "They are sure to earn more.",
-          "feedback": "Many earn less at first."
-        },
-        {
-          "id": "c",
-          "text": "They want to decide for themselves."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What does a boss of your own not give you?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Freedom and pride count. The price is a pay that is not sure.",
-      "difficulty": 0.95,
-      "sources": ["self"]
-    },
-    {
       "id": "t-one-field",
       "type": "multi",
       "skills": ["social-studies.economics.work-and-take-home"],
@@ -593,157 +322,35 @@
       "difficulty": 0.95
     },
     {
-      "id": "t-self-rate",
-      "type": "numeric",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Gil earns \\$1,000 as a self-employed painter. What percent of it goes to Social Security?",
-      "answer": 12.4,
-      "mistakes": [
-        {
-          "answer": 6.2,
-          "feedback": "This is the part of a worker. Who pays the part of the boss?"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Who is worker *and* boss?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "6.2% + 6.2% = 12.4%, so \\$124. Medicare comes on top.",
-      "difficulty": 1.45,
-      "unit": "percent",
-      "sources": ["ss-self"]
-    },
-    {
-      "id": "t-more-tax",
+      "id": "t-student-jobs",
       "type": "choice",
       "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "A country takes nothing from the first \\$15,000, and 10% of what is above it. Amy earns \\$25,000, and Bob \\$45,000. How much do they pay?",
+      "prompt": "Two jobs for students. Library: no training, you sort books, \\$11 an hour. Pool: a 25-hour course, you watch swimmers, \\$15 an hour. Zed has no time for a course this month, likes quiet, and needs money now. What fits?",
       "options": [
         {
           "id": "a",
-          "text": "Both pay 10% of all that they earn.",
-          "feedback": "The first 15,000 are free."
+          "text": "the pool, because it pays \\$4 more each hour",
+          "feedback": "The course comes first, and a pool is loud."
         },
         {
           "id": "b",
-          "text": "Amy \\$2,500, Bob \\$4,500",
-          "feedback": "Take off 15,000 first."
+          "text": "the library: no course, and quiet tasks"
         },
         {
           "id": "c",
-          "text": "Amy \\$1,000, Bob \\$3,000"
+          "text": "none, because both need a course",
+          "feedback": "The library needs none."
         }
       ],
-      "answer": "c",
+      "answer": "b",
       "hints": [
         {
-          "text": "Take off the free part. Then find 10%.",
+          "text": "Compare training, tasks and pay with what Zed needs.",
           "cost": 0.25
         }
       ],
-      "explanation": "Bob earns less than twice as much, but pays three times as much. Income tax grows faster than income here. (The country is made up.)",
-      "difficulty": 1.45,
-      "sources": ["brackets"]
-    },
-    {
-      "id": "t-not-paying",
-      "type": "choice",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Hal can’t pay his income tax in April. What is the best thing to do?",
-      "options": [
-        {
-          "id": "a",
-          "text": "send in the papers on time, and ask to pay in parts"
-        },
-        {
-          "id": "b",
-          "text": "send nothing, and hope that nobody sees it",
-          "feedback": "A sum is added each month."
-        },
-        {
-          "id": "c",
-          "text": "write a smaller income on the form",
-          "feedback": "This is a crime."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "What costs more each month?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A late form costs more than a late payment. Anybody who hides income on purpose can even go to prison.",
-      "difficulty": 0.95,
-      "sources": ["late", "willful"]
-    },
-    {
-      "id": "t-fail",
-      "type": "multi",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Why do many new businesses close? Choose all that fit.",
-      "options": [
-        {
-          "id": "a",
-          "text": "The bills come before the money does."
-        },
-        {
-          "id": "b",
-          "text": "Too few people want the product."
-        },
-        {
-          "id": "c",
-          "text": "The law closes each firm after three years.",
-          "feedback": "There is no such law."
-        },
-        {
-          "id": "d",
-          "text": "The price does not cover the costs."
-        }
-      ],
-      "answers": ["a", "b", "d"],
-      "hints": [
-        {
-          "text": "What does a firm need to stay open?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A plan and some savings lower the risk, but never to zero.",
-      "difficulty": 0.95
-    },
-    {
-      "id": "t-riskier",
-      "type": "choice",
-      "skills": ["social-studies.economics.work-and-take-home"],
-      "prompt": "Ina can take a job for \\$2,600 a month, or open a shop with her \\$15,000. Why is the shop the greater risk?",
-      "options": [
-        {
-          "id": "a",
-          "text": "In a job, nobody can ever be let go.",
-          "feedback": "A job can end, too."
-        },
-        {
-          "id": "b",
-          "text": "A shop always earns less than a job.",
-          "feedback": "Some earn far more."
-        },
-        {
-          "id": "c",
-          "text": "She can lose her pay and her \\$15,000."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What can she lose in each case?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "In a job, she can lose the pay. In the shop, the savings, too. She may still want it, because she may gain more and decide for herself.",
-      "difficulty": 1.45,
-      "sources": ["self"]
+      "explanation": "Next summer, the course may be worth it: after the first weeks, the pool pays more.",
+      "difficulty": 1.45
     }
   ]
 }
