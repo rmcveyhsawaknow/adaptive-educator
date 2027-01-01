@@ -1,7 +1,7 @@
 # Review of Write what you found out
 
 - Verdict: passed
-- Fingerprint: 56f3acaee5f4235b
+- Fingerprint: 1ba61075a671226f
 - Reviewed: 2027-01-01
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,6 +37,9 @@ The smaller points are in the [comment](https://github.com/rmcveyhsawaknow/adapt
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No helper has tried the three last lessons with a child yet.
-- Can wait: the last three lessons say 15 minutes, and their tasks for a helper take 20 to 60 more. In "Argue and research" the minutes of such a task are counted.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2027-01-01, [#1791](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1791), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. New questions in five lessons and in the three tests, the MLA form for a source, stricter lists for the helper, and a true time for the three lessons with a helper. The MLA entries were compared with the pages of Purdue University, through a tool that sums up pages. Every change was read, and each reply was checked against its wrong answer. The changed lessons and tests were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. Corrected before the merge: a sentence on the people who worked in Jefferson’s fields said more than its source. Can wait: "Keep writing" now asks for three typed pages, and its list of things does not name a keyboard.

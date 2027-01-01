@@ -1,7 +1,7 @@
 # Review of Move, turn, measure
 
 - Verdict: passed
-- Fingerprint: b02995570c6a7005
+- Fingerprint: 1c5aad433c2f3b6a
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -52,3 +52,4 @@ The state evaluation found these after the first review.
 - 2026-12-31, [#1724](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1724), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. The order of the lab "Survey the lake" is free where the parts do not need each other, and the step on the boat trip now names the scale of the map. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The lab was played in 3D and in flat view, and in code with wrong cards or values, in another order and with settings undone. No fault is left.
 - 2026-12-31, [#1743](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1743), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. In the lab “Survey the lake”, the top of the frame is now set in two steps, and the frame is looked at after them. Every change was read. The lab was played in 3D and in flat view, and in code with wrong cards or values, in another order and with settings undone. No fault is left.
 - 2027-01-01, [#1762](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1762), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A new step and a question on the power of a product, and one in the check. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the changed checks were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. No fault is left.
+- 2027-01-01, [#1791](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1791), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A new question with an equation from crossing lines in "Angles that meet", and one in the test, each with a drawing. The numbers, the angles in the drawings and the replies were worked out again. Every change was read, and each reply was checked against its wrong answer. The changed lessons and tests were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide.
