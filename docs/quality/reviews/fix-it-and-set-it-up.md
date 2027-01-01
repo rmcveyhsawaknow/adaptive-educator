@@ -1,7 +1,7 @@
 # Review of Fix it and set it up
 
 - Verdict: passed
-- Fingerprint: 1e38939aa07cfd83
+- Fingerprint: fd53466c32d3f3ea
 - Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. Ryan approved the [safety sentences of the course](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1687#issuecomment-8268863758) on 2027-01-01. The review compared them word for word with the course
@@ -36,3 +36,7 @@
 - The read-aloud voice was not listened to.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+- 2027-01-01: changed in [#1835](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1835) after the evaluation. The labs `run-the-tank` and `the-tank-that-runs-over` could be finished with a program that lets a tank run over. The first review had missed it. Now they look at the whole program again until the end. The review set each line to wrong numbers and values after the last trial, 47 in all, and each was noticed. New are tags, rights in a shared folder, how to follow a help text, and checks and test questions for all learners. Every change was read, each new source was opened, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.

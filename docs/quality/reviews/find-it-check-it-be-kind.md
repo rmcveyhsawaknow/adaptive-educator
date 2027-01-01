@@ -1,7 +1,7 @@
 # Review of Find it, check it, be kind
 
 - Verdict: passed
-- Fingerprint: c471376acaef48c0
+- Fingerprint: 6fb296a5a517eb20
 - Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. Ryan approved the [safety sentences of the two courses](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1686#issuecomment-8267120015). The review compared them word for word with the course. Ryan also approved the [new passages of the second round](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1686#issuecomment-8268863549) on 2027-01-01. They were compared word for word, too
@@ -48,3 +48,4 @@
 ## Later changes
 
 - 2027-01-01: changed in [#1756](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1756) after the evaluation of the two courses. New are the minus sign of web search engines, what to do about a page that is not right for kids, the browser and social media, privacy, and checks for all learners on eighteen points, with fifteen test questions. In `a-code-for-room-5` and `a-page-with-credit`, each change has its own place now, so a wrong answer is noticed. That was tried in the first. Every change was read, every answer was worked out again. The changed lessons, labs and tests, apart from the lessons for a helper, were played in 3D and in flat view with the keyboard on a desktop. The helper tasks were read on a phone screen. Seven new test questions repeated new checks of the lessons, and were mended first. The new safety passages were approved by the owner.
+- 2027-01-01: changed in [#1835](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1835) after the evaluation. New are checks for all learners on what tracking does to privacy and on what mean posts do to a family and a town, with two test questions. The reply "A real update never asks for the password" was not true and is gone. In the lab `a-code-for-room-5`, the reply to a wrong rule now fits each card on each tray. Wrong cards were tried. The helper task now asks for a page on the computer that two people try out, and was read on a phone screen. Every change was read, each new source was opened, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.

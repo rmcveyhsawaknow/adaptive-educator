@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "fix-and-set-up-check",
-  "minutes": 37,
+  "minutes": 50,
   "title": "Show what you can do",
-  "summary": "Twenty-seven questions and tasks about data, devices, faults, updates, files and formats.",
+  "summary": "Thirty-nine questions and tasks about data, devices, faults, updates, files and formats.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -405,6 +405,104 @@
       "sources": ["weighted-matrix"]
     },
     {
+      "id": "t-which",
+      "type": "choice",
+      "skills": ["computing.systems.fit-for-the-task"],
+      "prompt": "Work out the total of **camera Q** in the same table, too. Which sentence explains the better choice?",
+      "image": {
+        "src": "media/t-scores.svg",
+        "alt": "Table. In the dark, weight 3: P 2, Q 1. Light, weight 1: P 0, Q 2. Easy, weight 2: P 1, Q 2."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "“We take P. It is the best in the dark, and this has the highest weight.”",
+          "feedback": "One row does not decide. Add all three."
+        },
+        {
+          "id": "b",
+          "text": "“We take Q. It is light and easy to use. Here that counts more than P’s better view in the dark.”"
+        },
+        {
+          "id": "c",
+          "text": "“We take Q. It is newer, and everyone in the team likes it.”",
+          "feedback": "This is not in the table, so no one can check it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which camera has the higher total? Which reasons are in the table?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Q gets $3 \\times 1 + 1 \\times 2 + 2 \\times 2 = 9$ points, one more than P. The sentence names the reasons, and also what you give up.",
+      "difficulty": 1.5,
+      "sources": ["weighted-matrix"]
+    },
+    {
+      "id": "t-set-up",
+      "type": "match",
+      "skills": ["computing.systems.fit-for-the-task"],
+      "prompt": "The school radio needs a microphone for talks in the street. You set up the test. Where does each point go?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "a must",
+          "right": "It works with the recorder that the radio has."
+        },
+        {
+          "id": "p2",
+          "left": "a wish with a high weight",
+          "right": "It keeps out the noise of cars. They can also cut out noise later, but that takes hours."
+        },
+        {
+          "id": "p3",
+          "left": "a wish with a low weight",
+          "right": "It is the same model that a famous singer uses."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What makes it useless? What makes it better?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A microphone that does not fit the recorder is of no use. Less noise saves a lot of work. What a singer uses says little about a street.",
+      "difficulty": 1
+    },
+    {
+      "id": "t-program",
+      "type": "choice",
+      "skills": ["computing.systems.fit-for-the-task"],
+      "prompt": "A hiking group wants to draw its paths on a map. It has old phones, and there is no network in the woods. Which program fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "*TrailPen*: simple drawings, runs on old phones, keeps the map on the phone"
+        },
+        {
+          "id": "b",
+          "text": "*MapWorld*: the finest maps, only for new phones",
+          "feedback": "Their phones are old."
+        },
+        {
+          "id": "c",
+          "text": "*SkyDraw*: runs on all phones, and loads the map from the network",
+          "feedback": "In the woods, there is no network."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What are the two musts?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The finest maps do not help if the program misses a must.",
+      "difficulty": 1
+    },
+    {
       "id": "t-must-out",
       "type": "choice",
       "skills": ["computing.systems.fit-for-the-task"],
@@ -595,6 +693,100 @@
       "sources": ["ucsb"]
     },
     {
+      "id": "t-where-help",
+      "type": "match",
+      "skills": ["computing.systems.find-the-fault"],
+      "prompt": "Where do these people find help the fastest?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "the manual of the washing machine",
+          "right": "Its screen shows “F7.”"
+        },
+        {
+          "id": "p2",
+          "left": "the help menu in the drawing app",
+          "right": "Sam wants to turn a picture round, and does not know how."
+        },
+        {
+          "id": "p3",
+          "left": "a search on the web",
+          "right": "After an update, a well-known game closes with “Code 1182.”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who would know this?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The maker explains the signs of its machine, the app explains its functions, and for a well-known game, others have had the same code.",
+      "difficulty": 1,
+      "sources": ["york"]
+    },
+    {
+      "id": "t-follow",
+      "type": "choice",
+      "skills": ["computing.systems.find-the-fault"],
+      "prompt": "The help text fits Ben’s version of the photo app, and it worked up to step 3. Then he did steps 4 and 5 at once, and now the picture is gray. What should he do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go on with step 6. The color may come back.",
+          "feedback": "He does not know what went wrong, and step 6 builds on it."
+        },
+        {
+          "id": "b",
+          "text": "Undo both steps. Then do step 4 alone, and compare the screen with the text."
+        },
+        {
+          "id": "c",
+          "text": "Look for a text for another version.",
+          "feedback": "This one fits, and it worked up to step 3."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Up to where was all as the text says?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One step at a time shows which one went wrong.",
+      "difficulty": 1
+    },
+    {
+      "id": "t-log-entry",
+      "type": "choice",
+      "skills": ["computing.systems.find-the-fault"],
+      "prompt": "The printer in room 4 printed gray stripes. A new cartridge helped. Which entry belongs in the log?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Printer was bad, but we are great, so now it is good again!”",
+          "feedback": "What was wrong, and what did you do?"
+        },
+        {
+          "id": "b",
+          "text": "“May 6: bought a cartridge for 30 dollars.”",
+          "feedback": "Why? And did it help?"
+        },
+        {
+          "id": "c",
+          "text": "“May 6, room 4: gray stripes on each page. Cleaned it: same. New cartridge: pages are clean.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Could someone else use it if the stripes come back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It tells the problem, each try with its result, and the fix.",
+      "difficulty": 1
+    },
+    {
       "id": "t-log",
       "type": "choice",
       "skills": ["computing.systems.find-the-fault"],
@@ -690,36 +882,68 @@
       "sources": ["cornell-update"]
     },
     {
-      "id": "t-update-effect",
+      "id": "t-change-use",
       "type": "choice",
       "skills": ["computing.systems.updates"],
-      "prompt": "What can an update do **besides** closing security holes?",
+      "prompt": "The evening before a talk, Mr. Lee could update his slide program. The notes say: “Opens faster. All buttons are in new places.” What is the best plan?",
       "options": [
         {
           "id": "a",
-          "text": "make an app faster and stop crashes"
+          "text": "Update now, since faster is always better.",
+          "feedback": "He would have to look for each button during the talk."
         },
         {
           "id": "b",
-          "text": "make the screen larger",
-          "feedback": "That is hardware."
+          "text": "Update after the talk, and take some time to find the buttons."
         },
         {
           "id": "c",
-          "text": "charge the battery without a plug or a cable",
-          "feedback": "An update cannot bring in energy."
+          "text": "Never update it, since he knows the old buttons.",
+          "feedback": "Then later patches will not come either."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "hints": [
         {
-          "text": "What can software change?",
+          "text": "What will be different for him tomorrow?",
           "cost": 0.25
         }
       ],
-      "explanation": "Many updates fix faults and make programs run better.",
-      "difficulty": 0,
+      "explanation": "An update can change the speed and also the way a program is used. This one closes no hole, so it can wait a day.",
+      "difficulty": 0.5,
       "sources": ["utk", "pitt"]
+    },
+    {
+      "id": "t-safe-way",
+      "type": "choice",
+      "skills": ["computing.systems.updates"],
+      "prompt": "Three friends want the newest version of a game on their phones. Who takes the safe way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ali searches the web for “newest version, free download.”",
+          "feedback": "Anyone can offer a file with this name."
+        },
+        {
+          "id": "b",
+          "text": "Bo opens the app store of his phone, and looks for updates there."
+        },
+        {
+          "id": "c",
+          "text": "Cem takes a file that somebody in a chat has sent to him.",
+          "feedback": "He cannot know what is in it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who gets the update from the place where the app came from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The app store brings the version that the maker has put there. A file from elsewhere may be something else.",
+      "difficulty": 0,
+      "sources": ["cornell-update"]
     },
     {
       "id": "t-names",
@@ -751,6 +975,70 @@
       ],
       "explanation": "It sorts by date, and tells the plant and the person.",
       "difficulty": 0.5,
+      "sources": ["cornell-files"]
+    },
+    {
+      "id": "t-tags",
+      "type": "choice",
+      "skills": ["computing.data.file-plan"],
+      "prompt": "A choir keeps its recordings in folders by concert. It wants to find all songs in Spanish, from all concerts. What works best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a tag *spanish* on each of these songs, and then a search for it"
+        },
+        {
+          "id": "b",
+          "text": "one more folder by concert",
+          "feedback": "They are sorted by concert already."
+        },
+        {
+          "id": "c",
+          "text": "longer names for the concerts",
+          "feedback": "The language still cannot be found."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "The songs are in many folders. What can go across them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A tag goes across the folders.",
+      "difficulty": 0.5,
+      "sources": ["vanderbilt-tags"]
+    },
+    {
+      "id": "t-folders",
+      "type": "match",
+      "skills": ["computing.data.file-plan"],
+      "prompt": "A school paper has the folder *paper* with the folders *2027-05*, *2027-06* and *templates*. Each month has *texts* and *photos*. Where does each file go?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "2027-05, texts",
+          "right": "2027-05-12_sports_v2.docx"
+        },
+        {
+          "id": "p2",
+          "left": "2027-06, photos",
+          "right": "2027-06-02_play_v1.jpg"
+        },
+        {
+          "id": "p3",
+          "left": "templates",
+          "right": "the empty page that is used for each issue"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Read the date and the end of each name.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The name tells the month and the kind. What is used again and again has its own place.",
+      "difficulty": 0,
       "sources": ["cornell-files"]
     },
     {
@@ -817,35 +1105,67 @@
       "difficulty": 1
     },
     {
-      "id": "t-local-cloud",
+      "id": "t-storage",
+      "type": "match",
+      "skills": ["computing.data.file-plan"],
+      "prompt": "Which kind of storage is it? Each line names a strong and a weak side.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "a drive in your desk",
+          "right": "It is fast and works without a network, but a fire in the room takes it."
+        },
+        {
+          "id": "p2",
+          "left": "the cloud",
+          "right": "You reach it from any place and can share it, but not without a network."
+        },
+        {
+          "id": "p3",
+          "left": "a flash drive",
+          "right": "You can carry it in a pocket to any computer, but it is easily lost."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where is it? What does it need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each place is good for something, and none is safe by itself.",
+      "difficulty": 0.5,
+      "sources": ["penn"]
+    },
+    {
+      "id": "t-where",
       "type": "choice",
       "skills": ["computing.data.file-plan"],
-      "prompt": "What is one weak side of cloud storage?",
+      "prompt": "A film team records 2,000 gigabytes each week at a lake with a very slow network. The cutter sits beside them. Where should the films go first?",
       "options": [
         {
           "id": "a",
-          "text": "It breaks into pieces when you drop your laptop.",
-          "feedback": "The cloud is somewhere else."
+          "text": "into the cloud, since it is modern",
+          "feedback": "With a slow network, this would take weeks."
         },
         {
           "id": "b",
-          "text": "Only one person can use it.",
-          "feedback": "It is good for sharing."
+          "text": "only onto the chips in the cameras",
+          "feedback": "They are full soon, and there is no second copy."
         },
         {
           "id": "c",
-          "text": "You cannot reach it without a network."
+          "text": "onto two large drives at the lake"
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "Where are the files?",
+          "text": "How much is it, and how fast is the network?",
           "cost": 0.25
         }
       ],
-      "explanation": "The files are on computers far away.",
-      "difficulty": 0,
+      "explanation": "Local drives are fast and need no network. And two of them are two copies. Later, a third copy can go elsewhere.",
+      "difficulty": 1,
       "sources": ["penn"]
     },
     {
@@ -928,6 +1248,70 @@
       "explanation": "The wav keeps all it gets, but the mp3 had already left some out.",
       "difficulty": 1.5,
       "sources": ["iowa"]
+    },
+    {
+      "id": "t-trade",
+      "type": "choice",
+      "skills": ["computing.data.format-trade-offs"],
+      "prompt": "A museum keeps its scans of old letters as png, and shows them on its web page as jpg. Which reason is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A png is smaller, so more letters fit on the drive.",
+          "feedback": "It is the other way round: a jpg is smaller."
+        },
+        {
+          "id": "b",
+          "text": "The png keeps every pixel. The jpg leaves some out, but it loads fast."
+        },
+        {
+          "id": "c",
+          "text": "A jpg has better colors, but it can be read by only one program.",
+          "feedback": "Nearly every program can show a jpg."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each format give up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For keeping, nothing may be lost. For a web page, a small file matters more.",
+      "difficulty": 1,
+      "sources": ["udel", "iowa"]
+    },
+    {
+      "id": "t-why-csv",
+      "type": "choice",
+      "skills": ["computing.data.format-trade-offs"],
+      "prompt": "A weather station saves 30 years of readings as csv and not as xlsx. What does it gain, and what does it give up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Any program can read it later, but it holds no charts or formulas."
+        },
+        {
+          "id": "b",
+          "text": "It gains charts, but it gives up the numbers.",
+          "feedback": "The numbers are all that a csv has."
+        },
+        {
+          "id": "c",
+          "text": "It gains sharp edges at any size, but it gives up colors.",
+          "feedback": "That is about pictures."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can plain text hold?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Plain text will still be read in many years. The charts can be drawn again from the numbers.",
+      "difficulty": 1,
+      "sources": ["pitt-open"]
     },
     {
       "id": "t-combine",

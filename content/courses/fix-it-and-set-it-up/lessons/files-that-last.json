@@ -5,7 +5,7 @@
   "summary": "Make a plan for names, folders, sharing and backups.",
   "skills": ["computing.data.file-plan"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 17,
   "place": {
     "bay": "control"
   },
@@ -68,7 +68,7 @@
       "type": "text",
       "title": "Versions and tags",
       "body": "If you change a file, save it as *v2*, and keep v1. So you can go back. If it is right, note in one line what changed. Many programs also let you add **tags**, words such as *May* or *tank*. Then a search finds files from different folders.",
-      "sources": ["cornell-files"]
+      "sources": ["cornell-files", "vanderbilt-tags"]
     },
     {
       "id": "places",
@@ -325,6 +325,84 @@
         "explanation": "A flash drive goes in a pocket. A large drive is fast without a network. The cloud can be reached from all four homes.",
         "difficulty": 0.5,
         "sources": ["penn"]
+      }
+    },
+    {
+      "id": "tags-check",
+      "type": "check",
+      "title": "Find them again",
+      "item": {
+        "id": "use-tags",
+        "type": "choice",
+        "skills": ["computing.data.file-plan"],
+        "prompt": "The photos of the club are in folders by month. Priya needs all photos of tank 4, from May to October. What would have made this easy?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a copy of each photo in every folder",
+            "feedback": "Then there are six copies of each, and no one knows which is the right one."
+          },
+          {
+            "id": "b",
+            "text": "the tag *tank4* on each photo of this tank"
+          },
+          {
+            "id": "c",
+            "text": "a folder with the name *important*",
+            "feedback": "It does not say what is in it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which way finds files that are in different folders?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A file can only be in one folder, but it can have several tags. A search for *tank4* finds the photos in all six folders.",
+        "difficulty": 0.5,
+        "sources": ["vanderbilt-tags"]
+      }
+    },
+    {
+      "id": "rights-check",
+      "type": "check",
+      "title": "Who may do what?",
+      "item": {
+        "id": "who-may",
+        "type": "match",
+        "skills": ["computing.data.file-plan"],
+        "prompt": "The club shares its folder. What may each person do?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "change",
+            "right": "Omar adds the new readings each Monday."
+          },
+          {
+            "id": "p2",
+            "left": "comment",
+            "right": "The science teacher wants to write notes beside the chart, but not touch the numbers."
+          },
+          {
+            "id": "p3",
+            "left": "see",
+            "right": "The gardener looks up how full the tank is."
+          },
+          {
+            "id": "p4",
+            "left": "nothing",
+            "right": "Lena left the club in spring."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each one need to do with the files?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each person gets what the work needs, and no more. And rights are taken back when someone leaves.",
+        "difficulty": 0.5
       }
     },
     {

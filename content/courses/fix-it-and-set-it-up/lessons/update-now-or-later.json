@@ -5,7 +5,7 @@
   "summary": "Tell kinds of updates apart, and weigh what happens if you skip them.",
   "skills": ["computing.systems.updates"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 14,
   "place": {
     "bay": "control"
   },
@@ -227,6 +227,77 @@
         "explanation": "The hole is known, and the patch is out. Only she does not have it.",
         "difficulty": 0.5,
         "sources": ["cornell-update", "utk"]
+      }
+    },
+    {
+      "id": "what-changes",
+      "type": "check",
+      "title": "What is different now?",
+      "item": {
+        "id": "match-change",
+        "type": "match",
+        "skills": ["computing.systems.updates"],
+        "prompt": "An update has run. What did it change?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "speed",
+            "right": "The map now opens in 2 seconds and not in 9."
+          },
+          {
+            "id": "p2",
+            "left": "the way you use it",
+            "right": "“Share” is now behind the three dots, and you have to look for it."
+          },
+          {
+            "id": "p3",
+            "left": "safety",
+            "right": "A hole through which others could read messages is closed."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it faster, is it in another place, or is it safer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One update can do all three. So look at the notes of an update: what will be different for you?",
+        "difficulty": 0.5,
+        "sources": ["utk", "pitt"]
+      }
+    },
+    {
+      "id": "safe-way",
+      "type": "check",
+      "title": "Update it safely",
+      "item": {
+        "id": "order-update",
+        "type": "order",
+        "skills": ["computing.systems.updates"],
+        "prompt": "You want to update the tablet of the club. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Save your work, make a backup, and plug in the charger."
+          },
+          {
+            "id": "b",
+            "text": "Open the settings of the tablet, and start the update there."
+          },
+          {
+            "id": "c",
+            "text": "After the restart, check that the program of the station still runs."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you do before anything changes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First make sure that nothing can get lost. Then take the update from the settings, and never from a pop-up. Last, check.",
+        "difficulty": 0.5,
+        "sources": ["cornell-update", "cu-popup"]
       }
     },
     {

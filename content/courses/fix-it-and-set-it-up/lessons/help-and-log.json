@@ -5,7 +5,7 @@
   "summary": "Find help that fits, ask so that others can answer, and write a log.",
   "skills": ["computing.systems.find-the-fault"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 16,
   "place": {
     "bay": "control"
   },
@@ -227,6 +227,90 @@
           }
         ],
         "explanation": "It has the time, one change and the result.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "where-help",
+      "type": "check",
+      "title": "Who knows it?",
+      "item": {
+        "id": "match-help",
+        "type": "match",
+        "skills": ["computing.systems.find-the-fault"],
+        "prompt": "Where do you look first?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "the help menu in the app",
+            "right": "You want to keep the top row of a table in view, and do not know how."
+          },
+          {
+            "id": "p2",
+            "left": "the manual of the device",
+            "right": "A light blinks green, yellow, green."
+          },
+          {
+            "id": "p3",
+            "left": "a search with the exact message",
+            "right": "The screen says “Error 0x51” in an app that many people use."
+          },
+          {
+            "id": "p4",
+            "left": "the support desk",
+            "right": "You have tried all of that, and the board of the school still does not start."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who knows the most about this question?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The help in the app knows its functions. The manual knows the lights. Many others have seen a common message. The support desk needs what you have tried.",
+        "difficulty": 1,
+        "sources": ["york"]
+      }
+    },
+    {
+      "id": "follow",
+      "type": "text",
+      "title": "Follow it step by step",
+      "body": "You found a help text. Read it to the end before you start. Does it fit your model and your version? Then do *one* step, and compare: does your screen show what the text says? Only then do the next one. If it looks different, stop and go back. This also works for a function that you have never used, such as a chart with two lines."
+    },
+    {
+      "id": "follow-check",
+      "type": "check",
+      "title": "The button is not there",
+      "item": {
+        "id": "step-three",
+        "type": "choice",
+        "skills": ["computing.systems.find-the-fault"],
+        "prompt": "Jada follows a help text for the chart. Step 3 says, “Tap *Series*.” Her screen has no such button. What is the best thing to do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Skip step 3, and go on with step 4.",
+            "feedback": "Step 4 needs what step 3 does."
+          },
+          {
+            "id": "b",
+            "text": "Tap all the other buttons until the chart looks right.",
+            "feedback": "Then she does not know what she has changed."
+          },
+          {
+            "id": "c",
+            "text": "Stop, and check if the text is for her version of the app."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did she have to check before she began?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "When the screen and the text do not match, one of the earlier steps went wrong, or the text is for another version.",
         "difficulty": 1
       }
     },
