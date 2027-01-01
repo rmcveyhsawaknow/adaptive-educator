@@ -1,0 +1,295 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "add-two-angles",
+  "title": "Add two angles",
+  "summary": "Prove the formula for the cosine of a difference, and get the others from it.",
+  "skills": ["math.functions.angle-sums"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-mirror",
+        "type": "numeric",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "What is $\\cos\\frac{2\\pi}{3}$? Type a decimal.",
+        "answer": -0.5,
+        "mistakes": [
+          {
+            "answer": 0.5,
+            "feedback": "$\\frac{2\\pi}{3}$ is 120°. The point is on the left."
+          }
+        ],
+        "hints": [
+          {
+            "text": "$\\frac{2\\pi}{3} = \\pi - \\frac{\\pi}{3}$",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is the mirror point of $\\frac{\\pi}{3}$: −0.5.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A tempting mistake",
+      "body": "Is cos(60° − 30°) the same as cos 60° − cos 30°? The left side is cos 30° ≈ 0.87. The right side is 0.5 − 0.87 = −0.37. No! You can’t take a cosine apart like that. But there is a true formula, and you can find it with a distance."
+    },
+    {
+      "id": "two-points",
+      "type": "image",
+      "title": "Measure once",
+      "image": {
+        "src": "media/two-angles.svg",
+        "alt": "A unit circle with the point P for the angle s and the point Q for a smaller angle t. A dashed line joins P and Q."
+      },
+      "body": "Take two angles, s and t. Their points are P (cos s, sin s) and Q (cos t, sin t). The angle between them is s − t. Work out the **square of the distance**:\n\n$(\\cos s - \\cos t)^2 + (\\sin s - \\sin t)^2$\n\nMultiply out. $\\cos^2 s + \\sin^2 s = 1$, and $\\cos^2 t + \\sin^2 t = 1$. So it is\n\n$2 - 2(\\cos s\\cos t + \\sin s\\sin t)$.",
+      "sources": ["mit-strang-1"]
+    },
+    {
+      "id": "turn-back",
+      "type": "image",
+      "title": "Turn, and measure again",
+      "image": {
+        "src": "media/turned-back.svg",
+        "alt": "The same two points, turned back. One is now at (1, 0), and the other one at the angle s − t."
+      },
+      "body": "Turn the whole circle back by t. Turning changes no distance. Q is now at (1, 0), and P at the angle s − t. The square of the distance is now\n\n$(\\cos(s - t) - 1)^2 + \\sin^2(s - t) = 2 - 2\\cos(s - t)$.\n\nIt is the same distance. So both results are equal:\n\n$\\cos(s - t) = \\cos s\\cos t + \\sin s\\sin t$",
+      "sources": ["mit-strang-1"]
+    },
+    {
+      "id": "plus",
+      "type": "text",
+      "title": "From minus to plus",
+      "body": "Now put −t in place of t. You know that cos(−t) = cos t and sin(−t) = −sin t. So:\n\n$\\cos(s + t) = \\cos s\\cos t - \\sin s\\sin t$\n\nOne proof, two formulas. Mind the signs: for the cosine, they are the other way around."
+    },
+    {
+      "id": "fifteen",
+      "type": "example",
+      "title": "The exact cosine of 15°",
+      "problem": "Find cos 15° without a calculator.",
+      "work": [
+        "15° = 45° − 30°, and both have exact values.",
+        "cos 45° cos 30° + sin 45° sin 30°",
+        "$= \\frac{\\sqrt{2}}{2} \\cdot \\frac{\\sqrt{3}}{2} + \\frac{\\sqrt{2}}{2} \\cdot \\frac{1}{2} = \\frac{\\sqrt{6} + \\sqrt{2}}{4}$"
+      ],
+      "answer": "$\\frac{\\sqrt{6} + \\sqrt{2}}{4}$, which is about 0.966. That fits: 15° is a small angle, so its cosine is close to 1.",
+      "sources": ["mit-strang-1"]
+    },
+    {
+      "id": "try-plus",
+      "type": "check",
+      "title": "Now with a sum",
+      "item": {
+        "id": "cos-75",
+        "type": "choice",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "Which one is the exact value of cos 75°? Use 75° = 45° + 30°.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{\\sqrt{6} + \\sqrt{2}}{4}$",
+            "feedback": "For a sum, the sign in the middle is minus."
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{\\sqrt{6} - \\sqrt{2}}{4}$"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{\\sqrt{2} + \\sqrt{3}}{2}$",
+            "feedback": "You added the two cosines. Use the formula."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "cos 45° cos 30° − sin 45° sin 30°",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{\\sqrt{2}}{2} \\cdot \\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{2}}{2} \\cdot \\frac{1}{2}$, about 0.259. A large angle has a small cosine.",
+        "difficulty": 2.6
+      },
+      "others": [
+        {
+          "id": "cos-plus-easy",
+          "type": "numeric",
+          "skills": ["math.functions.angle-sums"],
+          "prompt": "cos s = 0.8, sin s = 0.6, cos t = 0, sin t = 1. What is cos(s + t)?",
+          "answer": -0.6,
+          "mistakes": [
+            {
+              "answer": 0.6,
+              "feedback": "For a sum, the formula has a minus."
+            },
+            {
+              "answer": 0.8,
+              "feedback": "cos t is 0, so the first product is 0."
+            }
+          ],
+          "hints": [
+            {
+              "text": "0.8 × 0 − 0.6 × 1",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0 − 0.6 = −0.6.",
+          "difficulty": 2.1
+        },
+        {
+          "id": "cos-plus-hard",
+          "type": "numeric",
+          "skills": ["math.functions.angle-sums"],
+          "prompt": "s and t lie between 0° and 90°. cos s = 0.6, and cos t = 0.8. What is cos(s + t)?",
+          "answer": 0,
+          "mistakes": [
+            {
+              "answer": 0.96,
+              "feedback": "For a sum, it is minus. And sin s = 0.8, sin t = 0.6."
+            },
+            {
+              "answer": 1.4,
+              "feedback": "You added the cosines."
+            }
+          ],
+          "hints": [
+            {
+              "text": "First find both sines from $\\cos^2 + \\sin^2 = 1$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "sin s = 0.8, and sin t = 0.6. So 0.48 − 0.48 = 0. The two angles add up to 90°.",
+          "difficulty": 3.1
+        }
+      ]
+    },
+    {
+      "id": "try-proof",
+      "type": "check",
+      "title": "Put the proof in order",
+      "item": {
+        "id": "proof-steps",
+        "type": "order",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "Why is cos(s − t) = cos s cos t + sin s sin t? Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Put the points P and Q for s and t on the unit circle, and work out the square of their distance."
+          },
+          {
+            "id": "b",
+            "text": "Turn the circle back by t, so that Q comes to (1, 0)."
+          },
+          {
+            "id": "c",
+            "text": "Work out the square of the distance for the turned points."
+          },
+          {
+            "id": "d",
+            "text": "Say that both results are equal, because turning keeps distances."
+          }
+        ],
+        "hints": [
+          {
+            "text": "You can’t compare two results before you have both.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The same distance is worked out twice. One result has s and t, and the other one s − t.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "The heart of the proof",
+      "item": {
+        "id": "proof-reason",
+        "type": "choice",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "Which fact makes the two results equal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "cos 0 = 1, so the point Q has no height",
+            "feedback": "That makes the second result short. It does not make them equal."
+          },
+          {
+            "id": "b",
+            "text": "The squares of cosine and sine add up to 1 for every angle.",
+            "feedback": "This helps in both calculations. But why is it the same distance?"
+          },
+          {
+            "id": "c",
+            "text": "A turn moves both points, but keeps their distance."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What was done between the two measurements?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The circle was turned. A turn is a rigid motion, so the distance stays the same.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-replace",
+      "type": "check",
+      "title": "From minus to plus",
+      "item": {
+        "id": "replace-t",
+        "type": "choice",
+        "skills": ["math.functions.angle-sums"],
+        "prompt": "You know the formula for cos(s − t). How do you get the one for cos(s + t)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Put −t in place of t. Then cos t stays, and sin t changes its sign."
+          },
+          {
+            "id": "b",
+            "text": "Put −s in place of s and −t in place of t, so that both of the signs change.",
+            "feedback": "Then you get cos(−s + t), and this is cos(s − t) again."
+          },
+          {
+            "id": "c",
+            "text": "Change every plus to minus in the formula.",
+            "feedback": "That gives the right result here, but it is no reason."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "s + t = s − (−t)",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The cosine is even and the sine is odd. So only the second product changes its sign.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "In the proof, s was larger than t.\n\nDoes the formula still hold when t is larger than s?",
+      "work": ["What is the cosine of a negative angle?"],
+      "answer": "Yes. Then s − t is negative, but cos(s − t) = cos(t − s), because the cosine is even. And the right side stays the same when you swap s and t."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Sine and tangent of a sum”. You need no new picture for them."
+    }
+  ]
+}

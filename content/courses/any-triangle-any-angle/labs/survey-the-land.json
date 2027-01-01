@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "survey-the-land",
+  "minutes": 16,
+  "title": "Survey the land",
+  "summary": "Measure two angles from a baseline, and work out a distance, an area and a fence.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.geometry.any-triangle"],
+  "difficulty": 2.3,
+  "goal": "You survey land for a small bridge and a garden (both made up). Do the parts in order. Press Check each time you have set something.\n\n1. **Look at the tree.** The baseline AB is 80 meters long. At A, the tree T stands 65° from the baseline. At B, it stands 75° from it, and there the baseline goes to the left. Turn the red ray to 65° on the protractor “At A”, and to 75° on the protractor “At B”. Then show the third angle on the number line “Angle at T”.\n2. **The river.** Bring the card of the law that you need now to the chart “For the river”. Show the distance from A to T on the number line “From A to T”, and the width of the river on the number line “Width”. Whole meters are enough. Use sin 75° ≈ 0.966, sin 40° ≈ 0.643 and sin 65° ≈ 0.906.\n3. **The garden.** It has three corners. Two sides are 60 m and 50 m long, with 30° between them. Show the area on the number line “Area”. Bring a card to the chart “For the fence”, and show the length of the third side on the number line “Third side”. Use cos 30° ≈ 0.866.",
+  "materials": [
+    {
+      "id": "at-a",
+      "name": "Protractor “At A”",
+      "equipment": "protractor-board",
+      "values": {
+        "start-angle": 90
+      }
+    },
+    {
+      "id": "at-b",
+      "name": "Protractor “At B”",
+      "equipment": "protractor-board",
+      "values": {
+        "opens-left": 1,
+        "start-angle": 90
+      }
+    },
+    {
+      "id": "at-t",
+      "name": "Number line “Angle at T”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 180,
+        "step": 5,
+        "start": 0,
+        "label-every": 6
+      }
+    },
+    {
+      "id": "for-river",
+      "name": "Chart “For the river”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "for-fence",
+      "name": "Chart “For the fence”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "sines",
+      "name": "Card: law of sines",
+      "equipment": "card"
+    },
+    {
+      "id": "cosines",
+      "name": "Card: law of cosines",
+      "equipment": "card"
+    },
+    {
+      "id": "pyth",
+      "name": "Card: Pythagoras",
+      "equipment": "card"
+    },
+    {
+      "id": "a-t",
+      "name": "Number line “From A to T”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 1,
+        "start": 0,
+        "label-every": 20
+      }
+    },
+    {
+      "id": "width",
+      "name": "Number line “Width”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 1,
+        "start": 0,
+        "label-every": 20
+      }
+    },
+    {
+      "id": "area",
+      "name": "Number line “Area”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 3000,
+        "step": 50,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "third",
+      "name": "Number line “Third side”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 110,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "Look at the tree",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "angle-a",
+          "instruction": "On the protractor “At A”, turn the red ray to 65°.",
+          "action": "set",
+          "target": "at-a",
+          "check": {
+            "type": "equals",
+            "property": "angle",
+            "value": 65
+          },
+          "hint": "Count from the green ray.",
+          "feedback": "The red ray has to stand 65° from the green one."
+        },
+        {
+          "id": "angle-b",
+          "instruction": "On the protractor “At B”, turn the red ray to 75°. Here, the green ray points to the left.",
+          "action": "set",
+          "target": "at-b",
+          "check": {
+            "type": "equals",
+            "property": "angle",
+            "value": 75
+          },
+          "hint": "Use the scale that begins with 0 at the green ray.",
+          "feedback": "The red ray has to stand 75° from the green one. Use the other scale."
+        },
+        {
+          "id": "angle-t",
+          "instruction": "Show the angle at T on the number line.",
+          "action": "set",
+          "target": "at-t",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 40
+          },
+          "hint": "The three angles of a triangle add up to 180°.",
+          "feedback": "Take 65° and 75° away from 180°."
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "title": "The river",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "pick-river",
+          "instruction": "You know two angles and a side. Bring the card of the law to the chart “For the river”.",
+          "action": "place",
+          "target": "sines",
+          "to": "for-river",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which law works with a side and its opposite angle?",
+          "feedback": "You know the 80 m and the angle at T opposite them. Which law uses such a pair?"
+        },
+        {
+          "id": "dist",
+          "instruction": "Show the distance from A to T on its number line.",
+          "action": "set",
+          "target": "a-t",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 119,
+            "max": 121
+          },
+          "hint": "It lies opposite the angle at B.",
+          "feedback": "Divide 80 by sin 40°, and multiply by sin 75°."
+        },
+        {
+          "id": "wide",
+          "instruction": "Show the width of the river on the number line “Width”.",
+          "action": "set",
+          "target": "width",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 108,
+            "max": 110
+          },
+          "hint": "The width is the height of the triangle above the baseline.",
+          "feedback": "Multiply the distance from A to T by sin 65°."
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "The garden",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "area-set",
+          "instruction": "Show the area of the garden on the number line “Area”.",
+          "action": "set",
+          "target": "area",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 750
+          },
+          "hint": "½ × 60 × 50 × sin 30°",
+          "feedback": "Take half of 60 × 50, and multiply it by 0.5, the sine of 30°."
+        },
+        {
+          "id": "pick-fence",
+          "instruction": "You know two sides and the angle between them. Bring the card to the chart “For the fence”.",
+          "action": "place",
+          "target": "cosines",
+          "to": "for-fence",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "There is no right angle, and no side with its opposite angle.",
+          "feedback": "Two sides with the angle between them: which law gives the third side?"
+        },
+        {
+          "id": "third-set",
+          "instruction": "Show the length of the third side on its number line.",
+          "action": "set",
+          "target": "third",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 29,
+            "max": 31
+          },
+          "hint": "3,600 + 2,500 − 2 × 60 × 50 × 0.866",
+          "feedback": "Work out 3,600 + 2,500 − 5,196, and take the root."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 16,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["mit-trig", "mit-strang-1"]
+}
