@@ -6,7 +6,7 @@ Department of education: [Office of Superintendent of Public Instruction](https:
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -16,23 +16,23 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | 9-12               | 153 + 10 of 192, and 3 with a helper  | 153 + 10 of 192, and 3 with a helper  |
 | English          | K-2                | 100 + 4 of 224, and 38 with a helper  | 100 + 4 of 224, and 38 with a helper  |
 | English          | 3-5                | 146 + 2 of 262, and 79 with a helper  | 146 + 2 of 262, and 79 with a helper  |
-| English          | 6-8                | 153 + 11 of 273, and 35 with a helper | 153 + 11 of 273, and 35 with a helper |
+| English          | 6-8                | 156 + 17 of 273, and 82 with a helper | 156 + 17 of 273, and 82 with a helper |
 | English          | 9-12               | 70 + 16 of 228, and 48 with a helper  | 70 + 16 of 228, and 48 with a helper  |
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science          | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science          | 3-5                | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
 | Science          | 6-8                | 59 + 0 of 59                          | 59 + 0 of 59                          |
 | Science          | 9-12               | 46 + 14 of 71, and 8 with a helper    | 46 + 14 of 71, and 8 with a helper    |
-| Social studies   | K-2                | 47 + 52 of 141, and 1 with a helper   | 47 + 52 of 141, and 1 with a helper   |
-| Social studies   | 3-5                | 76 + 61 of 194, and 12 with a helper  | 76 + 61 of 194, and 12 with a helper  |
-| Social studies   | 6-8                | 9 + 38 of 72                          | 9 + 38 of 72                          |
+| Social studies   | K-2                | 46 + 52 of 141, and 1 with a helper   | 46 + 52 of 141, and 1 with a helper   |
+| Social studies   | 3-5                | 71 + 63 of 194, and 12 with a helper  | 71 + 63 of 194, and 12 with a helper  |
+| Social studies   | 6-8                | 9 + 37 of 72, and 3 with a helper     | 9 + 37 of 72, and 3 with a helper     |
 | Social studies   | 9-12               | 48 + 46 of 132, and 6 with a helper   | 48 + 46 of 132, and 6 with a helper   |
 | Computing        | K-2                | 4 + 6 of 18                           | 13 + 0 of 18, and 5 with a helper     |
 | Computing        | 3-5                | 9 + 12 of 21                          | 11 + 10 of 21                         |
 | Computing        | 6-8                | 10 + 9 of 23                          | 13 + 10 of 23                         |
 | Computing        | 9-12               | 9 + 33 of 58                          | 9 + 33 of 58                          |
 | Personal finance | K-2                | 25 + 25 of 68                         | 25 + 25 of 68                         |
-| Personal finance | 3-5                | 33 + 61 of 115, and 4 with a helper   | 33 + 61 of 115, and 4 with a helper   |
+| Personal finance | 3-5                | 33 + 58 of 115, and 4 with a helper   | 33 + 58 of 115, and 4 with a helper   |
 | Personal finance | 6-8                | 79 + 98 of 219                        | 79 + 98 of 219                        |
 | Personal finance | 9-12               | 98 + 96 of 253, and 3 with a helper   | 98 + 96 of 253, and 3 with a helper   |
 

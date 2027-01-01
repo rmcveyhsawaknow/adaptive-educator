@@ -6,7 +6,7 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -16,7 +16,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 9-12               | 55 + 1 of 60                          | 55 + 1 of 60                          |
 | English        | K-2                | 100 + 4 of 224, and 38 with a helper  | 100 + 4 of 224, and 38 with a helper  |
 | English        | 3-5                | 146 + 2 of 262, and 79 with a helper  | 146 + 2 of 262, and 79 with a helper  |
-| English        | 6-8                | 153 + 11 of 273, and 35 with a helper | 153 + 11 of 273, and 35 with a helper |
+| English        | 6-8                | 156 + 17 of 273, and 82 with a helper | 156 + 17 of 273, and 82 with a helper |
 | English        | 9-12               | 70 + 16 of 228, and 48 with a helper  | 70 + 16 of 228, and 48 with a helper  |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science        | K-2                | 7 + 1 of 13, and 4 with a helper      | 7 + 1 of 13, and 4 with a helper      |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science        | 9-12               | 18 + 6 of 29, and 5 with a helper     | 18 + 6 of 29, and 5 with a helper     |
 | Social studies | K-2                | 0 + 8 of 20                           | 0 + 8 of 20                           |
 | Social studies | 3-5                | 2 + 18 of 29                          | 2 + 18 of 29                          |
-| Social studies | 6-8                | 3 + 19 of 35                          | 3 + 19 of 35                          |
+| Social studies | 6-8                | 3 + 18 of 35, and 1 with a helper     | 3 + 18 of 35, and 1 with a helper     |
 | Social studies | 9-12               | 2 + 19 of 41                          | 2 + 19 of 41                          |
 | Computing      | K-2                | 2 + 3 of 6                            | 4 + 1 of 6                            |
 | Computing      | 3-5                | 0 + 4 of 6                            | 3 + 2 of 6, and 1 with a helper       |

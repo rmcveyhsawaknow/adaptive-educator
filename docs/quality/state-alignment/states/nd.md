@@ -6,7 +6,7 @@ Department of education: [North Dakota Department of Public Instruction](https:/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -16,8 +16,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | 9-12               | 131 + 32 of 197, and 3 with a helper | 131 + 32 of 197, and 3 with a helper |
 | English          | K-2                | 51 + 61 of 202, and 33 with a helper | 51 + 61 of 202, and 33 with a helper |
 | English          | 3-5                | 67 + 85 of 211, and 36 with a helper | 67 + 85 of 211, and 36 with a helper |
-| English          | 6-8                | 42 + 25 of 123, and 18 with a helper | 42 + 25 of 123, and 18 with a helper |
-| English          | 9-12               | 20 + 34 of 101, and 34 with a helper | 20 + 34 of 101, and 34 with a helper |
+| English          | 6-8                | 42 + 27 of 123, and 36 with a helper | 42 + 27 of 123, and 36 with a helper |
+| English          | 9-12               | 20 + 35 of 101, and 34 with a helper | 20 + 35 of 101, and 34 with a helper |
 | Science          | K-2                | 23 + 3 of 33, and 6 with a helper    | 23 + 3 of 33, and 6 with a helper    |
 | Science          | 3-5                | 41 + 1 of 42                         | 41 + 1 of 42                         |
 | Science          | 6-8                | 57 + 1 of 58                         | 57 + 1 of 58                         |

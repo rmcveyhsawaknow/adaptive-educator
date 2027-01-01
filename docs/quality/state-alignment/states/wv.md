@@ -6,7 +6,7 @@ Department of education: [West Virginia Department of Education](https://wvde.us
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -16,7 +16,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 9-12   | 251 + 110 of 482, and 3 with a helper  | 251 + 110 of 482, and 3 with a helper  |
 | English        | K-2    | 100 + 5 of 236, and 38 with a helper   | 100 + 5 of 236, and 38 with a helper   |
 | English        | 3-5    | 144 + 2 of 262, and 79 with a helper   | 144 + 2 of 262, and 79 with a helper   |
-| English        | 6-8    | 137 + 10 of 246, and 38 with a helper  | 137 + 10 of 246, and 38 with a helper  |
+| English        | 6-8    | 139 + 14 of 246, and 63 with a helper  | 139 + 14 of 246, and 63 with a helper  |
 | English        | 9-12   | 116 + 97 of 537, and 133 with a helper | 116 + 97 of 537, and 133 with a helper |
 | Science        | K-2    | 24 + 4 of 37, and 8 with a helper      | 24 + 4 of 37, and 8 with a helper      |
 | Science        | 3-5    | 37 + 0 of 38, and 1 with a helper      | 37 + 0 of 38, and 1 with a helper      |

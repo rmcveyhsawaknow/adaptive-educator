@@ -6,7 +6,7 @@ Department of education: [Maryland State Department of Education](https://msde.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 215 published courses. "With all courses" counts the 223 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                    | With all courses                         |
 | ---------------- | ------ | ---------------------------------------- | ---------------------------------------- |
@@ -15,20 +15,20 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | 6-8    | 164 + 22 of 192                          | 164 + 22 of 192                          |
 | Math             | 9-12   | 102 + 42 of 159                          | 102 + 42 of 159                          |
 | English          | K-2    | 274 + 234 of 1035, and 129 with a helper | 274 + 234 of 1035, and 129 with a helper |
-| English          | 3-5    | 501 + 362 of 1287, and 258 with a helper | 501 + 362 of 1287, and 258 with a helper |
-| English          | 6-8    | 532 + 191 of 993, and 83 with a helper   | 532 + 191 of 993, and 83 with a helper   |
-| English          | 9-12   | 167 + 175 of 597, and 138 with a helper  | 167 + 175 of 597, and 138 with a helper  |
+| English          | 3-5    | 501 + 365 of 1287, and 261 with a helper | 501 + 365 of 1287, and 261 with a helper |
+| English          | 6-8    | 538 + 216 of 993, and 181 with a helper  | 538 + 216 of 993, and 181 with a helper  |
+| English          | 9-12   | 167 + 177 of 597, and 138 with a helper  | 167 + 177 of 597, and 138 with a helper  |
 | Science          | K-2    | 54 + 26 of 118, and 14 with a helper     | 54 + 26 of 118, and 14 with a helper     |
 | Science          | 3-5    | 87 + 41 of 162, and 1 with a helper      | 87 + 41 of 162, and 1 with a helper      |
-| Science          | 6-8    | 139 + 35 of 225                          | 139 + 35 of 225                          |
+| Science          | 6-8    | 139 + 37 of 225, and 1 with a helper     | 139 + 37 of 225, and 1 with a helper     |
 | Science          | 9-12   | 94 + 87 of 250, and 11 with a helper     | 94 + 87 of 250, and 11 with a helper     |
 | Social studies   | K-2    | 25 + 77 of 161, and 2 with a helper      | 25 + 77 of 161, and 2 with a helper      |
-| Social studies   | 3-5    | 8 + 55 of 114                            | 8 + 55 of 114                            |
+| Social studies   | 3-5    | 8 + 54 of 114                            | 8 + 54 of 114                            |
 | Social studies   | 6-8    | 2 + 75 of 183                            | 2 + 75 of 183                            |
 | Social studies   | 9-12   | 2 + 139 of 279                           | 2 + 139 of 279                           |
 | Computing        | K-2    | 10 + 21 of 54                            | 32 + 7 of 54, and 15 with a helper       |
 | Computing        | 3-5    | 16 + 42 of 65                            | 19 + 40 of 65, and 4 with a helper       |
-| Computing        | 6-8    | 11 + 41 of 66                            | 18 + 44 of 66                            |
+| Computing        | 6-8    | 11 + 43 of 66                            | 18 + 46 of 66                            |
 | Computing        | 9-12   | 6 + 41 of 64                             | 6 + 41 of 64                             |
 | Personal finance | 3-5    | 3 + 10 of 14                             | 3 + 10 of 14                             |
 | Personal finance | 6-8    | 1 + 16 of 18                             | 1 + 16 of 18                             |
