@@ -64,12 +64,23 @@ export function createItemView(options: ItemViewOptions): ItemView {
     element: el(
       'div',
       { class: 'item' },
-      el('div', { class: 'item-prompt', id: promptId }, ...markdown(item.prompt)),
+      el('div', { class: 'item-prompt', id: promptId }, ...promptBlocks(item.prompt)),
       item.type !== 'hotspot' && item.image && pictureElement(item.image, media),
       'destroy' in body ? body.element : body,
     ),
     destroy: 'destroy' in body ? body.destroy : () => {},
   }
+}
+
+/**
+ * The prompt, with the question marked so that it stands out from a text above it. The question is the last
+ * block. Where that is not a sentence, such as the last line of a worked solution, the question came first.
+ */
+function promptBlocks(prompt: string): HTMLElement[] {
+  const blocks = markdown(prompt)
+  const sentence = /[.?!:…][”’")]*$/.test(blocks.at(-1)?.textContent?.trim() ?? '')
+  blocks.at(sentence ? -1 : 0)?.classList.add('item-question')
+  return blocks
 }
 
 function draw(context: Context<Item['type']>): Node | TaskView {

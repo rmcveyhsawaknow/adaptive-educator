@@ -18,6 +18,7 @@ const profile =
 const log = new EventLog(store)
 const params = new URLSearchParams(location.search)
 const only = params.get('only')
+const prompt = params.get('prompt')
 const byPart = params.has('parts')
 const saved = sessionStorage.getItem('state')
 
@@ -26,6 +27,7 @@ const session = new AssessmentSession({
     ...(assessment as Assessment),
     items: (assessment as Assessment).items
       .filter((item) => !only || item.type === only)
+      .map((item) => (prompt ? { ...item, prompt } : item))
       // Made-up disciplines: the first question is about one, the rest about the other.
       .map((item, i) => (byPart ? { ...item, skills: [i ? 'math.fluids.pipe' : 'math.civil.dam'] } : item)),
     ...(byPart && {
