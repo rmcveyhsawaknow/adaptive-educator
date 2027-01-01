@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "numbers-check",
-  "minutes": 22,
+  "minutes": 23,
   "title": "Show what you know about numbers",
-  "summary": "Twenty questions about adding, numbers up to a billion, powers of ten and rounding.",
+  "summary": "Twenty-one questions about adding, numbers up to a billion, powers of ten and rounding.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -378,6 +378,35 @@
           "feedback": "That is the nearest whole number."
         }
       ]
+    },
+    {
+      "id": "check-whole-number",
+      "type": "numeric",
+      "skills": ["math.place-value.round-decimals"],
+      "prompt": "Round 59.604 to the nearest whole number.",
+      "answer": 60,
+      "mistakes": [
+        {
+          "answer": 59,
+          "feedback": "The tenths digit is 6. So the number goes up."
+        },
+        {
+          "answer": 59.6,
+          "feedback": "That is the nearest tenth. You need a whole number."
+        },
+        {
+          "answer": 50,
+          "feedback": "After 59 comes 60, not 50."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look at one digit only: the tenths.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The tenths digit is 6. So 59 goes up by 1, to 60.",
+      "difficulty": -0.3
     },
     {
       "id": "check-hundredth",

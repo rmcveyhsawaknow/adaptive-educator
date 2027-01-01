@@ -1,7 +1,7 @@
 # Review of Add and take away to 20
 
 - Verdict: passed
-- Fingerprint: 4b8913565f65b5d3
+- Fingerprint: 689911620b2a1f68
 - Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -41,3 +41,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-31: changed in [#1731](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1731) after the evaluation of the deepened courses. The goals of the labs `show-it-with-counters` and `ten-and-more` name the order of the steps, and one picture was corrected. Every change was read, every answer was worked out again, and every new picture was looked at. The changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
 - 2026-12-31: changed in [#1751](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1751) after the last evaluation. The goal of the lab `show-it-with-counters` says what each row starts and ends with. Every change was read, every answer was worked out again, and every new picture was looked at. The changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
 - 2027-01-01: changed in [#1763](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1763) after the last evaluation. New in `stories-to-100` and in the test are stories about a whole and its parts, and `b-went-swans` has bigger numbers. In the lab `ten-and-more`, the step that fills the ten counts the pieces. Every answer was worked out again. Every change was read, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
+- 2027-01-01: changed in [#1777](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1777) after the last evaluation. New in `stories-to-100` is a question for all learners that asks for the whole of two parts. Its answer and the wrong options were worked out again. Every change was read, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
