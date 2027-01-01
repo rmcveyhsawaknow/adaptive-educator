@@ -1,7 +1,7 @@
 # Review of Write for a reader, then revise
 
 - Verdict: passed
-- Fingerprint: 0076bf319cc3f1a4
+- Fingerprint: 64bedaa79cc9f9c5
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,3 +39,4 @@ In the lab, a clock that was changed at the end still passed, and one question w
 - 2026-12-31, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. New: sound and film on a page, more kinds of phrases, the colon before a quotation, spelling, editing by a style guide, and five test questions. Each spelling and each kind of phrase was checked. The changed lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. Can wait: in the test question `line-guide`, the guide should say that dates keep their figures, because “April 4” has a number below 10. Every change was read, and every answer and reply to a wrong answer was checked.
 - 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. Corrected after the evaluation: the made-up style guide says what to do with dates, so its question has one answer. The notes on colons, on phrases without a noun and on ie are exact. New is a text with three helps while writing, and three ticks of the helper lead back to it. The changed lessons were played with the keyboard in flat view on a desktop. The changed test was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every changed answer and reply to a wrong answer was checked. No person has tried the helper tasks yet.
 - 2027-01-01, [#1555](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1555), rechecked by the Quality team, not the author. Two lessons and the test `style-and-habit-check` are new: one style guide for each field, with two small guides that are made up and say so, and two weeks of writing, which a helper checks. Every change was read, each new answer was worked out again, and every changed lesson and test was played.
+- 2027-01-01, [#1543](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1543), rechecked by the Quality team, not the author. The goal of the lab "A guide that works" names the order of its parts. The third evaluation found these mistakes. Every change was read and worked out again, and the changed parts were played.
