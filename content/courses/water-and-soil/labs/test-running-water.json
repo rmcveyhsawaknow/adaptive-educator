@@ -1,0 +1,508 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "test-running-water",
+  "minutes": 20,
+  "title": "Test running water",
+  "summary": "Plan a test with a stream table, carry it out, draw the result, and say what it shows.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.ecology.watersheds"],
+  "difficulty": 2.7,
+  "goal": "The question: **How does the flow of water change the amount of sand that it carries away?** The stream table is a tray of sand with a tap at the high end. Do the parts in order. Press Check each time you have set something.\n\n1. **Plan.** Bring one card each to the charts “I change”, “I keep the same” and “I measure”. Two cards stay on the table.\n2. **Three runs.** Leave the ground bare. Set the slope to 4 degrees for all runs. For each run, set the flow, then the time to 5 minutes, and read how much sand lies at the low end. Before the next run, set the time back to 0. The tray is smooth again. Take flows of 1, 3 and 5 liters a minute.\n3. **Draw it.** On the graph “Result”, the flow goes across, and the sand goes up in *tens* of grams. Put the points A, B and C at your three results.\n4. **One more question.** Run the largest flow again for 5 minutes, but with plants on the ground. Read the sand.\n5. **What does it show?** Bring the card that fits all your runs to the chart “My result”.\n\nThis tray is a simple model: it gives the same number each time. Real sand would not. There, you would run each setting several times.",
+  "materials": [
+    {
+      "id": "change",
+      "name": "Chart “I change”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "same",
+      "name": "Chart “I keep the same”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "measure",
+      "name": "Chart “I measure”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-flow",
+      "name": "Card: the flow of the water",
+      "equipment": "card"
+    },
+    {
+      "id": "c-same",
+      "name": "Card: the slope, the sand and the time",
+      "equipment": "card"
+    },
+    {
+      "id": "c-sand",
+      "name": "Card: grams of sand at the low end",
+      "equipment": "card"
+    },
+    {
+      "id": "c-look",
+      "name": "Card: how wild the water looks",
+      "equipment": "card"
+    },
+    {
+      "id": "c-all",
+      "name": "Card: the flow and the slope together",
+      "equipment": "card"
+    },
+    {
+      "id": "tray",
+      "name": "Stream table",
+      "equipment": "stream-table",
+      "values": {
+        "slope": 2,
+        "flow": 2
+      }
+    },
+    {
+      "id": "result-graph",
+      "name": "Graph “Result”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 6,
+        "y-from": 0,
+        "y-to": 24,
+        "y-step": 2,
+        "points": 3,
+        "start-x1": 0,
+        "start-y1": 22,
+        "start-x2": 1,
+        "start-y2": 22,
+        "start-x3": 2,
+        "start-y3": 22
+      }
+    },
+    {
+      "id": "mine",
+      "name": "Chart “My result”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r-right",
+      "name": "Card: more flow carries more sand, and plants hold most of it back",
+      "equipment": "card"
+    },
+    {
+      "id": "r-flow",
+      "name": "Card: more flow carries more sand, and plants change nothing",
+      "equipment": "card"
+    },
+    {
+      "id": "r-none",
+      "name": "Card: the flow makes no difference",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "plan-stage",
+      "title": "Plan",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-change",
+          "instruction": "What do you change from run to run? Bring its card to “I change”.",
+          "action": "place",
+          "target": "c-flow",
+          "to": "change",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Read the question again.",
+          "feedback": "Change one thing only: the one that the question asks about.",
+          "find": true
+        },
+        {
+          "id": "put-same",
+          "instruction": "What stays the same? Bring its card to “I keep the same”.",
+          "action": "place",
+          "target": "c-same",
+          "to": "same",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What else could carry away more sand?",
+          "feedback": "Everything else that could matter has to stay the same.",
+          "find": true
+        },
+        {
+          "id": "put-measure",
+          "instruction": "What do you measure? Bring its card to “I measure”.",
+          "action": "place",
+          "target": "c-sand",
+          "to": "measure",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which card gives a number?",
+          "feedback": "You need a number that anybody can read again.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "runs-stage",
+      "title": "Three runs",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "slope-4",
+          "instruction": "Set the slope to 4 degrees.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": 4
+          },
+          "hint": "The slope is a setting of the stream table.",
+          "feedback": "It stays at 4 degrees for all runs."
+        },
+        {
+          "id": "flow-1",
+          "instruction": "Set the flow to 1 liter a minute.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "flow",
+            "value": 1
+          },
+          "hint": "The flow is a setting of the stream table.",
+          "feedback": "Not this flow yet."
+        },
+        {
+          "id": "time-1",
+          "instruction": "Set the time to 5 minutes.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 5
+          },
+          "hint": "Each run takes 5 minutes.",
+          "feedback": "Each run has to take equally long."
+        },
+        {
+          "id": "read-1",
+          "instruction": "Read how much sand lies at the low end. Write it down.",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 40,
+            "max": 40
+          },
+          "hint": "Look at the tray. It says how much sand lies at the low end.",
+          "feedback": "The slope has to be 4, the flow 1, and the time 5 minutes, on bare sand."
+        },
+        {
+          "id": "back-2",
+          "instruction": "Set the time back to 0, so that the sand is smooth again.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 0
+          },
+          "hint": "The time is a setting of the stream table.",
+          "feedback": "A new run begins with smooth sand."
+        },
+        {
+          "id": "flow-2",
+          "instruction": "Set the flow to 3 liters a minute.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "flow",
+            "value": 3
+          },
+          "hint": "The flow is a setting of the stream table.",
+          "feedback": "Not this flow yet."
+        },
+        {
+          "id": "time-2",
+          "instruction": "Set the time to 5 minutes.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 5
+          },
+          "hint": "Each run takes 5 minutes.",
+          "feedback": "Each run has to take equally long."
+        },
+        {
+          "id": "read-2",
+          "instruction": "Read how much sand lies at the low end. Write it down.",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 120,
+            "max": 120
+          },
+          "hint": "Look at the tray. It says how much sand lies at the low end.",
+          "feedback": "The slope has to be 4, the flow 3, and the time 5 minutes, on bare sand."
+        },
+        {
+          "id": "back-3",
+          "instruction": "Set the time back to 0, so that the sand is smooth again.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 0
+          },
+          "hint": "The time is a setting of the stream table.",
+          "feedback": "A new run begins with smooth sand."
+        },
+        {
+          "id": "flow-3",
+          "instruction": "Set the flow to 5 liters a minute.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "flow",
+            "value": 5
+          },
+          "hint": "The flow is a setting of the stream table.",
+          "feedback": "Not this flow yet."
+        },
+        {
+          "id": "time-3",
+          "instruction": "Set the time to 5 minutes.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 5
+          },
+          "hint": "Each run takes 5 minutes.",
+          "feedback": "Each run has to take equally long."
+        },
+        {
+          "id": "read-3",
+          "instruction": "Read how much sand lies at the low end. Write it down.",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 200,
+            "max": 200
+          },
+          "hint": "Look at the tray. It says how much sand lies at the low end.",
+          "feedback": "The slope has to be 4, the flow 5, and the time 5 minutes, on bare sand."
+        }
+      ]
+    },
+    {
+      "id": "draw-stage",
+      "title": "Draw it",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "x-1",
+          "instruction": "Point A: set it across to the flow of run 1.",
+          "action": "set",
+          "target": "result-graph",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 1
+          },
+          "hint": "Run 1 had 1 liter a minute.",
+          "feedback": "The flow goes across."
+        },
+        {
+          "id": "y-1",
+          "instruction": "Point A: set it up to the sand of run 1, in tens of grams.",
+          "action": "set",
+          "target": "result-graph",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 4
+          },
+          "hint": "Divide the grams by 10.",
+          "feedback": "Run 1 carried away 40 grams."
+        },
+        {
+          "id": "x-2",
+          "instruction": "Point B: set it across to the flow of run 2.",
+          "action": "set",
+          "target": "result-graph",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 3
+          },
+          "hint": "Run 2 had 3 liters a minute.",
+          "feedback": "The flow goes across."
+        },
+        {
+          "id": "y-2",
+          "instruction": "Point B: set it up to the sand of run 2, in tens of grams.",
+          "action": "set",
+          "target": "result-graph",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 12
+          },
+          "hint": "Divide the grams by 10.",
+          "feedback": "Run 2 carried away 120 grams."
+        },
+        {
+          "id": "x-3",
+          "instruction": "Point C: set it across to the flow of run 3.",
+          "action": "set",
+          "target": "result-graph",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 5
+          },
+          "hint": "Run 3 had 5 liters a minute.",
+          "feedback": "The flow goes across."
+        },
+        {
+          "id": "y-3",
+          "instruction": "Point C: set it up to the sand of run 3, in tens of grams.",
+          "action": "set",
+          "target": "result-graph",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 20
+          },
+          "hint": "Divide the grams by 10.",
+          "feedback": "Run 3 carried away 200 grams."
+        }
+      ]
+    },
+    {
+      "id": "plants-stage",
+      "title": "One more question",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "back-4",
+          "instruction": "Set the time back to 0.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 0
+          },
+          "hint": "The time is a setting of the stream table.",
+          "feedback": "A new run begins with smooth sand."
+        },
+        {
+          "id": "plants",
+          "instruction": "Put plants on the ground.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "cover",
+            "value": "plants"
+          },
+          "hint": "The ground is a setting of the stream table.",
+          "feedback": "Choose plants."
+        },
+        {
+          "id": "time-4",
+          "instruction": "Set the time to 5 minutes.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 5
+          },
+          "hint": "The same time as before",
+          "feedback": "Each run has to take equally long."
+        },
+        {
+          "id": "read-4",
+          "instruction": "Read how much sand lies at the low end now.",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 40,
+            "max": 40
+          },
+          "hint": "Look at the tray. It says how much sand lies at the low end.",
+          "feedback": "The slope has to be 4, the flow 5, and the time 5 minutes, with plants."
+        }
+      ]
+    },
+    {
+      "id": "result-stage",
+      "title": "What does it show?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-mine",
+          "instruction": "Which card fits all your runs? Bring it to “My result”.",
+          "action": "place",
+          "target": "r-right",
+          "to": "mine",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare runs 1, 2 and 3. Then compare run 3 with the plants.",
+          "feedback": "40, 120 and 200 grams on bare sand, and only 40 with plants at the same flow.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  },
+  "place": {
+    "room": "science-lab",
+    "bay": "discovery-table"
+  },
+  "sources": ["nps-weathering"]
+}
