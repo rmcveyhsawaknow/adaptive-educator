@@ -64,14 +64,21 @@
       "id": "share",
       "type": "text",
       "title": "Share the work",
-      "body": "Find at least one more person. Split the design, so that each one writes a part. Use a **version control** tool such as Git. Do not put any real names, addresses or passwords in it. It works on one computer, so you can also take turns there. Each part gets its own branch, with small commits and a message that says why. Before a branch is merged, someone else reads it and asks a question. Ask a grown-up in charge before you install anything or make an account.",
+      "body": "Find at least one more person whom you know. Split the design, so that each one writes a part. Use a **version control** tool such as Git. Do not put any real names, addresses or passwords in it. It works on one computer, so you can also take turns there. Each part gets its own branch, with small commits and a message that says why. Before a branch is merged, someone else reads it and asks a question. Ask a grown-up in charge before you install anything or make an account.",
+      "sources": ["git-about", "git-branches"]
+    },
+    {
+      "id": "git",
+      "type": "text",
+      "title": "A branch, from start to merge",
+      "body": "Type these commands in your folder, one after the other. Say who writes with a made-up name and a made-up address, because both stay in the history.\n\n- `git init` begins a history.\n- `git config user.name \"Noor\"`\n- `git config user.email \"noor@example.com\"`\n- `git add fee.py` picks the file.\n- `git commit -m \"First version\"` saves it with its message.\n- `git checkout -b fee` makes the branch *fee* and goes there. Now change the file, and save it.\n- `git add fee.py` and `git commit -m \"10 cents a day\"` keep the change on the branch.\n- `git checkout main` goes back to the main version. Some programs call it *master*.\n- `git merge fee` brings the branch in.\n- `git log` shows it all.\n\nDo you take turns at one computer? Then give the name and the address again each time. Many development environments have a button for each step.",
       "sources": ["git-about", "git-branches"]
     },
     {
       "id": "ide",
       "type": "text",
       "title": "Use the tools",
-      "body": "Write the code in a **development environment**. Let it complete names. Set a stop, and read the variables there when a test fails. And put a note under the name of each function: what it gets, and what it gives back.",
+      "body": "Write the code in a **development environment**. Let it complete names. Set a stop, and read the variables there when a test fails: in most of them, you click beside the number of the line, and a dot appears. Then you start the program with *Debug*. It halts at the dot, and a list shows each variable with its value. And put a note under the name of each function: what it gets, and what it gives back.",
       "sources": ["carpentries-ide", "python-functions"]
     },
     {
@@ -82,9 +89,9 @@
         "Wishes: 10 cents a day, at most 5 dollars, nothing on holidays. They ask the library before they go on.",
         "Design: `days_late(due, today)` is Eli’s, `fee(days)` is Noor’s.",
         "Noor’s branch “fee” has two commits: “10 cents a day,” and “Never more than 5 dollars, rule 2.” Eli reads it and asks, “What does `fee(0)` give?”",
-        "Tests: 0, 3 and 90 days. In the debugger, Noor sees that 90 days give 9 dollars. One line stood in the wrong place."
+        "Tests, one for each rule: 3 days, 90 days, and 3 days with a holiday in between. They add 0 days. In the debugger, Noor sees that 90 days give 9 dollars. One line stood in the wrong place."
       ],
-      "answer": "One plan, two branches, one review, three tests. Next to the timer that went in rounds, they say: “With fixed rules, the plan saved us time. But we saw only at the end that the letter does not name the late book.”"
+      "answer": "One plan, two branches, one review, four tests. Next to the timer that went in rounds, they say: “With fixed rules, the plan saved us time. But we saw only at the end that the letter does not name the late book.”"
     },
     {
       "id": "try-it",
@@ -247,7 +254,7 @@
       "type": "helper",
       "skills": ["computing.programming.team-tools", "computing.programming.choose-a-process"],
       "difficulty": 2,
-      "body": "1. Find at least one teammate, and choose a job with fixed rules.\n2. Phase 1 and 2: write down all rules, and plan the functions. Show the plan to someone before you write any code.\n3. Phase 3: each one writes a part on a branch of its own, in a development environment. Put a note under the name of each function: what it gets, and what it gives back. Make small commits with messages.\n4. Before each merge, another person reads the change and asks a question.\n5. Phase 4: test each rule.\n6. Show a helper the plan, the history, a merge and the program. Stop it once with the debugger, and read a variable aloud.\n7. Say what went better and what went worse in phases than in rounds.",
+      "body": "1. Find at least one teammate whom you know, and choose a job with fixed rules.\n2. Phase 1 and 2: write down all rules, and plan the functions. Show the plan to someone before you write any code.\n3. Phase 3: each one writes a part on a branch of its own, in a development environment. Put a note under the name of each function: what it gets, and what it gives back. Make small commits with messages.\n4. Before each merge, another person reads the change and asks a question.\n5. Phase 4: test each rule.\n6. Show a helper the plan, the history, a merge and the program. Stop it once with the debugger, and read a variable aloud.\n7. Say what went better and what went worse in phases than in rounds.\n\nTake two or three afternoons for it, if you need them.",
       "minutes": 60,
       "things": ["a tool to write programs, with a debugger", "a version control tool", "a teammate"],
       "lookFor": [
@@ -261,13 +268,13 @@
           "id": "history",
           "text": "Showed in the version control tool commits by two people, each with a message",
           "must": true,
-          "back": "share"
+          "back": "git"
         },
         {
           "id": "merge",
           "text": "Showed a branch that was merged after another person had read it",
           "must": true,
-          "back": "share"
+          "back": "git"
         },
         {
           "id": "environment",

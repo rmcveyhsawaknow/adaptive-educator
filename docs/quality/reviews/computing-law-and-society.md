@@ -1,10 +1,10 @@
 # Review of Computing, law and society
 
 - Verdict: passed
-- Fingerprint: cfad13276b2e22b6
+- Fingerprint: 269390ebd0d48c85
 - Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
-- Owner sign-off: not a trades course. Ryan approved the [safety sentences of the course](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1690#issuecomment-8278960748) on 2027-01-01. The review compared them word for word with the course
+- Owner sign-off: not a trades course. Ryan approved the [safety sentences of the course](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1690#issuecomment-8278960748) on 2027-01-01. The review compared them word for word with the course. Ryan also approved the [passages of the corrections](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1667#issuecomment-8286371260) on 2027-01-01
 
 ## Points
 
@@ -44,3 +44,4 @@
 ## Later changes
 
 - 2027-01-01: changed in [#1847](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1847) after the evaluation. New are the lesson `judge-and-look-ahead`, an argument against a law, and checks and test questions for all learners. The numbers on the GDPR and on the trial with virtual reality were compared with the two papers. The review had six questions that repeated the test, and one number, corrected first. The helper task was read on a phone screen. Every change was read, each new source was opened, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
+- 2027-01-01: changed in [#1852](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1852) after the evaluation. New are how to predict the effects of a technology that has only begun, with two checks and two test questions, and a longer time for the page by two people. Every change was read, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. The helper task was gone through on a phone screen. The new safety passages were compared with their sources and, word for word, with the list that Ryan [approved](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1667#issuecomment-8286371260).

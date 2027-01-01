@@ -6,7 +6,7 @@ Department of education: [Minnesota Department of Education](https://education.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -15,8 +15,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 6-8    | 60 + 36 of 107                        | 60 + 36 of 107                        |
 | Math           | 9-12   | 48 + 23 of 78                         | 48 + 23 of 78                         |
 | English        | K-2    | 24 + 51 of 224, and 19 with a helper  | 24 + 51 of 224, and 19 with a helper  |
-| English        | 3-5    | 30 + 125 of 208, and 35 with a helper | 30 + 125 of 208, and 35 with a helper |
-| English        | 6-8    | 37 + 113 of 189, and 27 with a helper | 37 + 113 of 189, and 27 with a helper |
+| English        | 3-5    | 30 + 124 of 208, and 35 with a helper | 30 + 124 of 208, and 35 with a helper |
+| English        | 6-8    | 25 + 120 of 189, and 27 with a helper | 25 + 120 of 189, and 27 with a helper |
 | English        | 9-12   | 35 + 111 of 191, and 35 with a helper | 35 + 111 of 191, and 35 with a helper |
 | Science        | K-2    | 15 + 15 of 45, and 7 with a helper    | 15 + 15 of 45, and 7 with a helper    |
 | Science        | 3-5    | 30 + 7 of 40                          | 30 + 7 of 40                          |

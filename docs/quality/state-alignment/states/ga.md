@@ -6,7 +6,7 @@ Department of education: [Georgia Department of Education](https://gadoe.org/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -15,8 +15,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 6-8    | 120 + 16 of 164                        | 120 + 16 of 164                        |
 | Math           | 9-12   | 200 + 137 of 954, and 1 with a helper  | 200 + 137 of 954, and 1 with a helper  |
 | English        | K-2    | 78 + 143 of 584, and 43 with a helper  | 78 + 143 of 584, and 43 with a helper  |
-| English        | 3-5    | 104 + 201 of 501, and 74 with a helper | 104 + 201 of 501, and 74 with a helper |
-| English        | 6-8    | 62 + 204 of 431, and 75 with a helper  | 62 + 204 of 431, and 75 with a helper  |
+| English        | 3-5    | 104 + 200 of 501, and 74 with a helper | 104 + 200 of 501, and 74 with a helper |
+| English        | 6-8    | 56 + 198 of 431, and 75 with a helper  | 56 + 198 of 431, and 75 with a helper  |
 | English        | 9-12   | 96 + 234 of 604, and 166 with a helper | 96 + 234 of 604, and 166 with a helper |
 | Science        | K-2    | 10 + 22 of 47, and 2 with a helper     | 10 + 22 of 47, and 2 with a helper     |
 | Science        | 3-5    | 8 + 25 of 58                           | 8 + 25 of 58                           |

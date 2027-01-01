@@ -6,7 +6,7 @@ Department of education: [Rhode Island Department of Elementary and Secondary Ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -16,7 +16,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | 9-12               | 190 + 5 of 200, and 3 with a helper    | 190 + 5 of 200, and 3 with a helper    |
 | English          | K-2                | 91 + 12 of 241, and 38 with a helper   | 91 + 12 of 241, and 38 with a helper   |
 | English          | 3-5                | 139 + 19 of 279, and 103 with a helper | 139 + 19 of 279, and 103 with a helper |
-| English          | 6-8                | 141 + 36 of 285, and 105 with a helper | 141 + 36 of 285, and 105 with a helper |
+| English          | 6-8                | 129 + 39 of 285, and 102 with a helper | 129 + 39 of 285, and 102 with a helper |
 | English          | 9-12               | 109 + 16 of 254, and 124 with a helper | 109 + 16 of 254, and 124 with a helper |
 | Science          | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
 | Science          | 3-5                | 44 + 0 of 45, and 1 with a helper      | 44 + 0 of 45, and 1 with a helper      |

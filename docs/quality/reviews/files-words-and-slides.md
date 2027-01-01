@@ -1,7 +1,7 @@
 # Review of Files, words and slides
 
 - Verdict: passed
-- Fingerprint: e5682e159ff6643c
+- Fingerprint: 5fe068f18ae49cc2
 - Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. Ryan approved the [safety sentences of the two courses](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1686#issuecomment-8267120015). The review compared them word for word with the course
@@ -42,3 +42,4 @@
 
 - 2027-01-01: changed in [#1756](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1756) after the evaluation of the two courses. A step said that a word processor cannot sort a table, which stopped a release. Now it says when a spreadsheet is quicker. New are how to make a folder, save, copy and move, the page layout, three kinds of storage and the keys of each finger, with checks for all learners, and eight test questions. `fix-the-page` has a fourth part, and says when to press Check. Every change was read, every answer was worked out again, and the new picture was looked at. The changed lessons, labs and tests, apart from the lessons for a helper, were played in 3D and in flat view with the keyboard on a desktop. The helper tasks were read on a phone screen. Three new test questions repeated new checks of the lessons, and were mended first. No safety sentence is new or changed.
 - 2027-01-01: changed in [#1835](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1835) after the evaluation. New are how to cut, paste and upload, the page layout, and checks and test questions for all learners. The review had a test question that repeated a lesson, an order with two right answers and a source that did not show how to move a file corrected first. The helper task now also asks for an upload, and was read on a phone screen. Every change was read, each new source was opened, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
+- 2027-01-01: changed in [#1852](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1852) after the evaluation. Corrected are the size of a text file, what _Cut_ does on some computers, and the words for hardware and for the table of letters. New is a test question on why a format and a place were chosen. Every change was read, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. The helper task was gone through on a phone screen. No safety sentence is new or changed.

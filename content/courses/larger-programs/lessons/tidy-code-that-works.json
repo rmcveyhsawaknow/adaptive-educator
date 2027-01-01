@@ -283,6 +283,48 @@
       }
     },
     {
+      "id": "also-shorter",
+      "type": "check",
+      "title": "Shorter and faster",
+      "item": {
+        "id": "first-hit",
+        "type": "order",
+        "skills": ["computing.programming.refactor-and-improve"],
+        "prompt": "A function with six lines sets `found = False`, goes through all 5,000 levels, sets `found = True` at each one above 80, and gives back `found` at the end. Put the lines of a version in order that is one line **shorter** and stops at the first hit.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "`def any_over(levels):`"
+          },
+          {
+            "id": "b",
+            "text": "`for cm in levels:`"
+          },
+          {
+            "id": "c",
+            "text": "`if cm > 80:`"
+          },
+          {
+            "id": "d",
+            "text": "`return True`"
+          },
+          {
+            "id": "e",
+            "text": "`return False`"
+          }
+        ],
+        "hints": [
+          {
+            "text": "When does the function know the answer? What is the answer if the loop ends without a hit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The variable is gone, and the loop ends as soon as the answer is known. If the first level is above 80, that is 1 look and not 5,000. The result is the same.",
+        "difficulty": 2,
+        "sources": ["colorado-refactoring"]
+      }
+    },
+    {
       "id": "also-tidy",
       "type": "check",
       "title": "Tidy it yourself",

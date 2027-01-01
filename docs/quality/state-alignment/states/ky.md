@@ -6,7 +6,7 @@ Department of education: [Kentucky Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -15,8 +15,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 6-8    | 137 + 7 of 147                        | 137 + 7 of 147                        |
 | Math           | 9-12   | 243 + 11 of 306, and 5 with a helper  | 243 + 11 of 306, and 5 with a helper  |
 | English        | K-2    | 72 + 51 of 262, and 64 with a helper  | 72 + 51 of 262, and 64 with a helper  |
-| English        | 3-5    | 130 + 30 of 247, and 80 with a helper | 130 + 30 of 247, and 80 with a helper |
-| English        | 6-8    | 128 + 20 of 205, and 53 with a helper | 128 + 20 of 205, and 53 with a helper |
+| English        | 3-5    | 129 + 31 of 247, and 80 with a helper | 129 + 31 of 247, and 80 with a helper |
+| English        | 6-8    | 110 + 20 of 205, and 53 with a helper | 110 + 20 of 205, and 53 with a helper |
 | English        | 9-12   | 61 + 14 of 133, and 54 with a helper  | 61 + 14 of 133, and 54 with a helper  |
 | Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science        | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |

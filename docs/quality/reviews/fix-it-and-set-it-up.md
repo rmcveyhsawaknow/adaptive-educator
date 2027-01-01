@@ -1,10 +1,10 @@
 # Review of Fix it and set it up
 
 - Verdict: passed
-- Fingerprint: fd53466c32d3f3ea
+- Fingerprint: b05c20d9eb7bd946
 - Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
-- Owner sign-off: not a trades course. Ryan approved the [safety sentences of the course](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1687#issuecomment-8268863758) on 2027-01-01. The review compared them word for word with the course
+- Owner sign-off: not a trades course. Ryan approved the [safety sentences of the course](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1687#issuecomment-8268863758) on 2027-01-01. The review compared them word for word with the course. Ryan also approved the [passages of the corrections](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1667#issuecomment-8286371260) on 2027-01-01
 
 ## Points
 
@@ -40,3 +40,4 @@
 ## Later changes
 
 - 2027-01-01: changed in [#1835](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1835) after the evaluation. The labs `run-the-tank` and `the-tank-that-runs-over` could be finished with a program that lets a tank run over. The first review had missed it. Now they look at the whole program again until the end. The review set each line to wrong numbers and values after the last trial, 47 in all, and each was noticed. New are tags, rights in a shared folder, how to follow a help text, and checks and test questions for all learners. Every change was read, each new source was opened, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
+- 2027-01-01: changed in [#1852](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1852) after the evaluation. New are how to make a chart from a table and a test question on updates that were skipped. In the table of scores, a must is no longer one of the wishes. In `the-tank-that-runs-over`, tank A has to fill up and stop in time. Each line of both tank labs was set to wrong numbers and values after the last trial, and each was noticed. Every change was read, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. The helper task was gone through on a phone screen. The new safety passages were compared with their sources and, word for word, with the list that Ryan [approved](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1667#issuecomment-8286371260).
