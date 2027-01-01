@@ -117,9 +117,9 @@
       "type": "task",
       "skills": ["computing.systems.key-to-storage"],
       "prompt": "Show how hardware and software work together.",
-      "goal": "Ida sings, and the laptop saves the song. Lay four cards on the rack “The way,” from the start to the end: the part that catches the sound, the software that runs all the parts, the program that works on the sound, and the part that keeps it. One card is not needed. Then take a close look at the rack.",
+      "goal": "Ida draws a line with the mouse, and then she prints the drawing. Lay four cards on the rack “The way,” from the start to the end: the part that she moves, the software that runs all the parts, the program in which the line appears, and the part that puts the drawing on paper. One card is not needed. Then take a close look at the rack.",
       "difficulty": -0.6,
-      "explanation": "The microphone is input. The operating system hands the signals on. The sound program works on them. The storage keeps the song.",
+      "explanation": "The mouse is input. The operating system hands its signals on. The drawing program makes a line of them. The printer is output.",
       "points": 2,
       "materials": [
         {
@@ -128,8 +128,8 @@
           "equipment": "row"
         },
         {
-          "id": "disk",
-          "name": "Hardware “storage”",
+          "id": "paper",
+          "name": "Hardware “printer”",
           "equipment": "word-card"
         },
         {
@@ -138,25 +138,25 @@
           "equipment": "word-card"
         },
         {
-          "id": "mike",
-          "name": "Hardware “microphone”",
+          "id": "mouse",
+          "name": "Hardware “mouse”",
           "equipment": "word-card"
         },
         {
-          "id": "mixer",
-          "name": "Software “sound program”",
+          "id": "draw",
+          "name": "Software “drawing program”",
           "equipment": "word-card"
         },
         {
-          "id": "printer",
-          "name": "Hardware “printer”",
+          "id": "speaker",
+          "name": "Hardware “speaker”",
           "equipment": "word-card"
         }
       ],
       "stages": [
         {
           "id": "lay",
-          "title": "The way of a song",
+          "title": "The way of a drawing",
           "ordered": true,
           "steps": [
             {
@@ -167,11 +167,11 @@
               "check": {
                 "type": "equals",
                 "property": "order",
-                "value": "mike-opsys-mixer-disk"
+                "value": "mouse-opsys-draw-paper"
               },
-              "feedback": "Input comes first, then the software that runs all the parts, then the program, then the part that keeps the song.",
+              "feedback": "Input comes first, then the software that runs all the parts, then the program, then the part that puts it on paper.",
               "stays": true,
-              "until": ["song-rack", "mike", "opsys", "mixer", "disk"]
+              "until": ["song-rack", "mouse", "opsys", "draw", "paper"]
             }
           ]
         }
@@ -397,27 +397,27 @@
       "id": "t-endings",
       "type": "match",
       "skills": ["computing.data.kinds-and-sizes"],
-      "prompt": "Match each file with the program that opens it.",
+      "prompt": "What kind of file is it?",
       "pairs": [
         {
           "id": "p1",
-          "left": "owl.txt",
-          "right": "a text editor"
+          "left": "trip-plan.docx",
+          "right": "a text with headings and pictures"
         },
         {
           "id": "p2",
-          "left": "owl.png",
-          "right": "a photo program"
+          "left": "helpers.xlsx",
+          "right": "a table with rows and sums"
         },
         {
           "id": "p3",
-          "left": "owl.wav",
-          "right": "a music player"
+          "left": "beaver.mp3",
+          "right": "a sound"
         },
         {
           "id": "p4",
-          "left": "owl.mp4",
-          "right": "a video player"
+          "left": "pond-at-noon.jpg",
+          "right": "a photo"
         }
       ],
       "hints": [
@@ -426,7 +426,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "txt is plain words, png is a picture, wav is sound, and mp4 is video.",
+      "explanation": "docx comes from a word processor, xlsx from a spreadsheet, mp3 is sound, and jpg is a picture.",
       "difficulty": -1.1,
       "sources": ["um-formats"]
     },
@@ -566,33 +566,34 @@
     },
     {
       "id": "t-type-size",
-      "type": "choice",
+      "type": "order",
       "skills": ["computing.data.kinds-and-sizes"],
-      "prompt": "A video of a dance is 300 times as large as the text of its song. Why?",
-      "options": [
+      "prompt": "Put these files in order, from the **smallest** to the **largest**.",
+      "entries": [
         {
           "id": "a",
-          "text": "The dance is longer than the song.",
-          "feedback": "They take the same time."
+          "text": "a note of ten words"
         },
         {
           "id": "b",
-          "text": "Text files are always empty.",
-          "feedback": "Each letter needs a byte."
+          "text": "a page of text"
         },
         {
           "id": "c",
-          "text": "A video is made of many pictures, and each one has many pixels."
+          "text": "a photo from a phone"
+        },
+        {
+          "id": "d",
+          "text": "a film of one hour"
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "What is a video made of?",
+          "text": "Which one is only letters? Which one is made of many pictures?",
           "cost": 0.25
         }
       ],
-      "explanation": "A letter needs one byte. Each pixel of each picture needs bits, too, so a video adds up.",
+      "explanation": "Each letter needs one byte. A photo needs bits for each pixel, and a film is made of very many pictures.",
       "difficulty": -1.1,
       "sources": ["uri-bits"]
     },
@@ -603,7 +604,7 @@
       "prompt": "Put files in order.",
       "goal": "A class plans a school fair. Put each file in the folder where the others would look for it: “Pictures” for photos and drawings, “Money” for prices and sums, “Letters” for texts to people.",
       "difficulty": -0.6,
-      "explanation": "The ending and the name both help: a jpg is a picture, prices belong to money, and a letter to parents is a text.",
+      "explanation": "The ending and the name both help: a png is a picture, prices belong to money, and a letter to parents is a text.",
       "points": 2,
       "materials": [
         {

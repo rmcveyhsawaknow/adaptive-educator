@@ -683,31 +683,31 @@
       "id": "t-good-reason",
       "type": "choice",
       "skills": ["computing.systems.protect-information"],
-      "prompt": "Who has a good reason to ask for your **personally identifiable information**, such as your birth date?",
+      "prompt": "You sign up for the town swim team with your mom. Who has a good reason to ask for your **personally identifiable information**, such as your address?",
       "options": [
         {
           "id": "a",
-          "text": "a pop-up with a prize",
+          "text": "a page that wants to send you “free stickers”",
           "feedback": "It only wants your data."
         },
         {
           "id": "b",
-          "text": "a nurse who looks up your file, with your dad beside you"
+          "text": "the swim club, so that it can reach your family"
         },
         {
           "id": "c",
-          "text": "a player you met in a game",
+          "text": "a kid from another team, in a game chat",
           "feedback": "You do not know who that is."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Who needs it to help you?",
+          "text": "Who needs it to look after you?",
           "cost": 0.25
         }
       ],
-      "explanation": "PII tells who you are. The nurse must find the right file, and an adult is with you.",
+      "explanation": "PII tells who you are and where to find you. The club needs it, and your mom is with you.",
       "difficulty": -0.6,
       "sources": ["iu-pii", "va-kids"]
     },
@@ -747,31 +747,31 @@
       "id": "t-why-auth",
       "type": "choice",
       "skills": ["computing.systems.protect-information"],
-      "prompt": "Why should a tablet ask for a fingerprint or a PIN?",
+      "prompt": "Two sisters share a laptop. Each one has her own name and password on it. What is that good for?",
       "options": [
         {
           "id": "a",
-          "text": "so that no one else can read your messages"
+          "text": "Each one gets to her own things, and not to those of the other."
         },
         {
           "id": "b",
-          "text": "so that it can count your fingers",
-          "feedback": "It is about who may come in."
+          "text": "The laptop gets faster with two passwords.",
+          "feedback": "A password does not change the speed."
         },
         {
           "id": "c",
-          "text": "so that the screen stays clean",
-          "feedback": "It has nothing to do with that."
+          "text": "They can both use it at the same time.",
+          "feedback": "Only one can type on it."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "What is on the tablet?",
+          "text": "What would one sister see without it?",
           "cost": 0.25
         }
       ],
-      "explanation": "The tablet must know that it is you before it shows private things.",
+      "explanation": "The password shows the laptop who is there. So it opens the right files and keeps the others closed.",
       "difficulty": -1.1,
       "sources": ["arizona"]
     },
@@ -779,27 +779,27 @@
       "id": "t-habits",
       "type": "match",
       "skills": ["computing.systems.protect-information"],
-      "prompt": "Which habit fits?",
+      "prompt": "Something is not safe here. What helps?",
       "pairs": [
         {
           "id": "p1",
-          "left": "log off",
-          "right": "You leave a computer at the library."
+          "left": "tear it up",
+          "right": "An old letter with your name and address is in the trash at school."
         },
         {
           "id": "p2",
-          "left": "lock the screen",
-          "right": "You go to lunch, and the laptop stays on the desk."
+          "left": "turn the screen away, or wait",
+          "right": "Someone next to you on the bus can read what you type."
         },
         {
           "id": "p3",
-          "left": "tear it up or take it home",
-          "right": "You do not need the paper with your address any more."
+          "left": "log off",
+          "right": "Your class account is still open on a laptop that all use."
         }
       ],
       "hints": [
         {
-          "text": "What could someone see there?",
+          "text": "What could someone else see or use?",
           "cost": 0.25
         }
       ],
@@ -810,66 +810,63 @@
       "id": "t-update",
       "type": "choice",
       "skills": ["computing.systems.protect-information"],
-      "prompt": "Omar’s tablet shows an update in its settings. What does he do, and why?",
+      "prompt": "Omar’s tablet shows an update in its settings. At the same time, a web page shouts: “Update NOW! Click here!” What does he do?",
       "options": [
         {
           "id": "a",
-          "text": "He never takes it, because all updates are tricks.",
-          "feedback": "Tricks come as pop-ups on web pages. This one is in the settings."
+          "text": "He takes the one on the web page, because it is in a hurry.",
+          "feedback": "Hurry is a sign of a trick."
         },
         {
           "id": "b",
-          "text": "He waits a year, because the tablet still works.",
-          "feedback": "Until then, thieves can use the hole."
+          "text": "He takes none, because all updates are tricks.",
+          "feedback": "Then the holes stay open."
         },
         {
           "id": "c",
-          "text": "He takes it, because it closes holes."
+          "text": "He takes the one in the settings, and closes the web page."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "Where does this update come from?",
+          "text": "Where does each one come from?",
           "cost": 0.25
         }
       ],
-      "explanation": "An update closes holes, and it can bring new things. From the settings or the store of the device, he can trust it.",
+      "explanation": "The settings and the store of the device are safe places for updates. A pop-up on a page is not.",
       "difficulty": -0.6,
       "sources": ["cu-popups", "lamar"]
     },
     {
       "id": "t-update-does",
-      "type": "multi",
+      "type": "choice",
       "skills": ["computing.systems.protect-information"],
-      "prompt": "After an update, Omar’s music program looks a little different. What can an update do? Choose **all**.",
+      "prompt": "After an update, the button “Save” in Omar’s music program is in a new place, and there is a new drum. He thinks that someone broke in. What do you tell him?",
       "options": [
         {
           "id": "a",
-          "text": "close holes"
+          "text": "“That can come with an update. It can change how a program looks and what it can do.”"
         },
         {
           "id": "b",
-          "text": "change where a button is"
+          "text": "“Yes, thieves like to move buttons.”",
+          "feedback": "An update can move them, too."
         },
         {
           "id": "c",
-          "text": "bring something new"
-        },
-        {
-          "id": "d",
-          "text": "make the tablet lighter",
-          "feedback": "Programs weigh nothing that you feel."
+          "text": "“Delete all your songs, to be safe.”",
+          "feedback": "Nothing is wrong with them."
         }
       ],
-      "answers": ["a", "b", "c"],
+      "answer": "a",
       "hints": [
         {
-          "text": "What may be new?",
+          "text": "What had Omar done just before?",
           "cost": 0.25
         }
       ],
-      "explanation": "It closes holes first of all. It can also change how the program looks and what it can do.",
+      "explanation": "An update does not only close holes. It can also bring new things and move old ones.",
       "difficulty": -0.1,
       "sources": ["cu-popups"]
     },
@@ -960,17 +957,17 @@
         },
         {
           "id": "p3",
-          "left": "A video shows something cruel that is not for kids.",
-          "right": "close it, and tell an adult"
+          "left": "A friend sends you a link to a video that is only for adults.",
+          "right": "do not open it, and tell an adult"
         }
       ],
       "hints": [
         {
-          "text": "Does it want a click, or money, or does it scare you?",
+          "text": "Does it want a click, or money, or is it not for kids?",
           "cost": 0.25
         }
       ],
-      "explanation": "Close it, ask, or tell. An adult can also report it.",
+      "explanation": "Do not click, ask, or tell. An adult can also report it.",
       "difficulty": -1.1,
       "sources": ["ftc-heads", "ri-kids"]
     },
@@ -1088,8 +1085,8 @@
         },
         {
           "id": "p3",
-          "left": "an open network",
-          "right": "A person in the same café may see what you send."
+          "left": "a pop-up",
+          "right": "You type your birthday into a window that promises a gift."
         }
       ],
       "hints": [
@@ -1271,31 +1268,31 @@
       "id": "t-etiquette",
       "type": "choice",
       "skills": ["computing.design.stand-up-online"],
-      "prompt": "What does **digital etiquette** ask of you?",
+      "prompt": "Kim’s friend made a typing mistake in the class chat. Which answer shows good **digital etiquette**?",
       "options": [
         {
           "id": "a",
-          "text": "to answer each message within a minute",
-          "feedback": "No one has to do that."
+          "text": "“LOL, look what Ben wrote!!!”",
+          "feedback": "That makes fun of him in front of all."
         },
         {
           "id": "b",
-          "text": "to write with as many smileys as you can",
-          "feedback": "That is not what manners are about."
+          "text": "“Learn to spell first.”",
+          "feedback": "Would you say that to his face?"
         },
         {
           "id": "c",
-          "text": "to be as polite online as you are face to face"
+          "text": "“Thanks, Ben! Do you mean Friday?”"
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "How do you treat people in the room?",
+          "text": "Which one would you like to get?",
           "cost": 0.25
         }
       ],
-      "explanation": "It is a word for good manners online.",
+      "explanation": "Kim thanks him and asks. Good manners online are the same as face to face.",
       "difficulty": -1.1,
       "sources": ["uw-netiquette"]
     },
