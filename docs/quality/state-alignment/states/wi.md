@@ -6,25 +6,25 @@ Department of education: [Wisconsin Department of Public Instruction](https://dp
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2                | 53 + 9 of 72, and 9 with a helper    | 53 + 9 of 72, and 9 with a helper    |
 | Math             | 3-5                | 76 + 3 of 79                         | 76 + 3 of 79                         |
-| Math             | 6-8                | 80 + 1 of 81                         | 80 + 1 of 81                         |
-| Math             | 9-12               | 123 + 8 of 152, and 3 with a helper  | 123 + 8 of 152, and 3 with a helper  |
-| English          | K-2                | 72 + 27 of 208, and 40 with a helper | 72 + 27 of 208, and 40 with a helper |
-| English          | 3-5                | 94 + 24 of 196, and 44 with a helper | 94 + 24 of 196, and 44 with a helper |
-| English          | 6-8                | 62 + 40 of 154, and 34 with a helper | 62 + 40 of 154, and 34 with a helper |
+| Math             | 6-8                | 69 + 5 of 81                         | 69 + 5 of 81                         |
+| Math             | 9-12               | 136 + 13 of 152, and 3 with a helper | 136 + 13 of 152, and 3 with a helper |
+| English          | K-2                | 65 + 25 of 208, and 39 with a helper | 65 + 25 of 208, and 39 with a helper |
+| English          | 3-5                | 28 + 28 of 196, and 9 with a helper  | 28 + 28 of 196, and 9 with a helper  |
+| English          | 6-8                | 13 + 17 of 154, and 9 with a helper  | 13 + 17 of 154, and 9 with a helper  |
 | English          | 9-12               | 19 + 38 of 110, and 26 with a helper | 19 + 38 of 110, and 26 with a helper |
 | Science          | K-2                | 19 + 46 of 104, and 7 with a helper  | 19 + 46 of 104, and 7 with a helper  |
-| Science          | 3-5                | 23 + 48 of 110                       | 23 + 48 of 110                       |
+| Science          | 3-5                | 21 + 47 of 110                       | 21 + 47 of 110                       |
 | Science          | 6-8                | 23 + 23 of 61                        | 23 + 23 of 61                        |
 | Science          | 9-12               | 11 + 28 of 62, and 2 with a helper   | 11 + 28 of 62, and 2 with a helper   |
 | Social studies   | K-2                | 10 + 32 of 63, and 1 with a helper   | 10 + 32 of 63, and 1 with a helper   |
 | Social studies   | 3-5                | 12 + 32 of 63, and 1 with a helper   | 12 + 32 of 63, and 1 with a helper   |
-| Social studies   | 6-8                | 16 + 34 of 64, and 2 with a helper   | 16 + 34 of 64, and 2 with a helper   |
+| Social studies   | 6-8                | 14 + 35 of 64, and 2 with a helper   | 14 + 35 of 64, and 2 with a helper   |
 | Social studies   | 9-12               | 10 + 38 of 64, and 1 with a helper   | 10 + 38 of 64, and 1 with a helper   |
 | Computing        | 6-8                | 12 + 46 of 80                        | 14 + 49 of 80                        |
 | Computing        | 9-12               | 3 + 54 of 84                         | 3 + 55 of 84                         |

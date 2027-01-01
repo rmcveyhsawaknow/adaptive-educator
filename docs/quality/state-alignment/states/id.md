@@ -6,20 +6,20 @@ Department of education: [Idaho Department of Education](https://www.sde.idaho.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math           | K-2                | 63 + 14 of 112, and 14 with a helper | 63 + 14 of 112, and 14 with a helper |
 | Math           | 3-5                | 151 + 9 of 175                       | 151 + 9 of 175                       |
-| Math           | 6-8                | 125 + 4 of 153                       | 125 + 4 of 153                       |
-| Math           | 9-12               | 162 + 13 of 214, and 3 with a helper | 162 + 13 of 214, and 3 with a helper |
-| English        | K-2                | 78 + 28 of 198, and 25 with a helper | 78 + 28 of 198, and 25 with a helper |
-| English        | 3-5                | 95 + 29 of 174, and 25 with a helper | 95 + 29 of 174, and 25 with a helper |
-| English        | 6-8                | 94 + 27 of 165, and 23 with a helper | 94 + 27 of 165, and 23 with a helper |
-| English        | 9-12               | 42 + 25 of 111, and 12 with a helper | 42 + 25 of 111, and 12 with a helper |
+| Math           | 6-8                | 111 + 8 of 153                       | 111 + 8 of 153                       |
+| Math           | 9-12               | 181 + 20 of 214, and 3 with a helper | 181 + 20 of 214, and 3 with a helper |
+| English        | K-2                | 72 + 27 of 198, and 24 with a helper | 72 + 27 of 198, and 24 with a helper |
+| English        | 3-5                | 42 + 35 of 174, and 9 with a helper  | 42 + 35 of 174, and 9 with a helper  |
+| English        | 6-8                | 20 + 19 of 165, and 3 with a helper  | 20 + 19 of 165, and 3 with a helper  |
+| English        | 9-12               | 40 + 25 of 111, and 12 with a helper | 40 + 25 of 111, and 12 with a helper |
 | Science        | K-2                | 20 + 3 of 31, and 6 with a helper    | 20 + 3 of 31, and 6 with a helper    |
-| Science        | 3-5                | 40 + 1 of 42, and 1 with a helper    | 40 + 1 of 42, and 1 with a helper    |
+| Science        | 3-5                | 36 + 4 of 42, and 1 with a helper    | 36 + 4 of 42, and 1 with a helper    |
 | Science        | 6-8                | 47 + 7 of 54                         | 47 + 7 of 54                         |
 | Science        | 9-12               | 44 + 15 of 71, and 9 with a helper   | 44 + 15 of 71, and 9 with a helper   |
 | Social studies | K-2                | 18 + 15 of 70, and 1 with a helper   | 18 + 15 of 70, and 1 with a helper   |
@@ -28,7 +28,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | More than one band | 9 + 31 of 159                        | 9 + 31 of 159                        |
 | Computing      | K-2                | 4 + 11 of 31                         | 8 + 14 of 31, and 4 with a helper    |
 | Computing      | 3-5                | 2 + 20 of 32                         | 5 + 21 of 32                         |
-| Computing      | 6-8                | 5 + 26 of 44                         | 7 + 28 of 44                         |
+| Computing      | 6-8                | 5 + 23 of 44                         | 7 + 25 of 44                         |
 | Computing      | 9-12               | 3 + 31 of 52                         | 3 + 31 of 52                         |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 22 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.
