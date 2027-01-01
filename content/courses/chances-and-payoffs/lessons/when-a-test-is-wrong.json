@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-a-test-is-wrong",
+  "title": "When a test is wrong",
+  "summary": "Use chances to judge a test, a second test and a risky plan.",
+  "skills": ["math.data.fair-decisions"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-fair",
+        "type": "choice",
+        "skills": ["math.data.fair-decisions"],
+        "prompt": "Three people share one die. Who wins with which numbers, so that it is fair?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1; 2 and 3; 4, 5 and 6",
+            "feedback": "The third one has three numbers."
+          },
+          {
+            "id": "b",
+            "text": "even; odd; 6 and nothing else",
+            "feedback": "6 is even, so two people would win."
+          },
+          {
+            "id": "c",
+            "text": "1 and 2; 3 and 4; 5 and 6"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Each needs the same number of outcomes.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two numbers each: $\\frac{1}{3}$ for all.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The red light",
+      "body": "A camera looks at each part that leaves a machine. It finds 90% of the bad parts. Now the light is red. So the part is bad with a chance of 90%, and you throw it away. Right? No. It is very likely good."
+    },
+    {
+      "id": "parts",
+      "type": "example",
+      "title": "Count 10,000 parts",
+      "problem": "4% of the parts are bad. The camera gives a red light for 90% of the bad parts, and also, by mistake, for 5% of the good ones. What does a red light mean?",
+      "work": [
+        "Of 10,000 parts, 400 are bad and 9,600 are good.",
+        "Red and bad: 0.9 × 400 = 360. Red and good: 0.05 × 9,600 = 480.",
+        "So 840 parts get a red light, and only 360 of them are bad.",
+        "360 ÷ 840 is about 0.43."
+      ],
+      "answer": "With a red light, a part is bad with a chance of only 43%. The mistakes come from the many good parts.",
+      "sources": ["mit-prob"]
+    },
+    {
+      "id": "decide",
+      "type": "text",
+      "title": "What now?",
+      "body": "There are three plans. No test at all. One test, and throw away what is red. Or test the red ones a **second** time, and throw away only what is red twice. (We say that the second test makes its mistakes in its own way, not in the same places.)\n\nWhich one is best? That depends on what each mistake costs. Throwing away a part costs 5 dollars. A test costs 20 cents. And a bad part that gets to a customer costs, say, 80 dollars."
+    },
+    {
+      "id": "plans",
+      "type": "example",
+      "title": "Add up each plan",
+      "problem": "Find the cost of the three plans for 10,000 parts.",
+      "work": [
+        "**No test.** All 400 bad parts get out: 400 × 80 = 32,000 dollars.",
+        "**One test.** Tests: 2,000. Thrown away: 840 × 5 = 4,200. The 40 bad parts that it missed: 40 × 80 = 3,200. Together 9,400.",
+        "**Two tests.** Tests: 10,840 × 0.20 = 2,168. Red twice: 324 bad and 24 good parts, 348 × 5 = 1,740. Missed: 76 × 80 = 6,080. Together 9,988."
+      ],
+      "answer": "One test is best here. The second test saves good parts, but it lets more bad ones through."
+    },
+    {
+      "id": "try-cost",
+      "type": "check",
+      "title": "Another cost",
+      "item": {
+        "id": "two-tests-cost",
+        "type": "numeric",
+        "skills": ["math.data.fair-decisions"],
+        "prompt": "Now a bad part at a customer costs only 50 dollars. One test costs 2,000 + 4,200 + 40 × 50 = 8,200 dollars. What do two tests cost? The tests cost 2,168, the thrown parts 1,740, and 76 bad parts are missed.",
+        "answer": 7708,
+        "mistakes": [
+          {
+            "answer": 9988,
+            "feedback": "That is with 80 dollars for each missed part."
+          },
+          {
+            "answer": 3908,
+            "feedback": "You left out the 76 missed parts."
+          }
+        ],
+        "hints": [
+          {
+            "text": "2,168 + 1,740 + 76 × 50",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,168 + 1,740 + 3,800 = 7,708. Now two tests are cheaper. The best plan changed, because one cost changed.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-screen",
+      "type": "check",
+      "title": "A health check",
+      "item": {
+        "id": "screening",
+        "type": "numeric",
+        "skills": ["math.data.fair-decisions"],
+        "prompt": "1,000 people without any signs are tested for an illness that 1% of them have. The test finds 90% of the ill people. It is also positive for 10% of the healthy ones. How many people get a positive result?",
+        "answer": 108,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "These are the ill ones. Add the healthy people with a positive result."
+          },
+          {
+            "answer": 99,
+            "feedback": "These are the healthy ones. Add the ill people."
+          },
+          {
+            "answer": 900,
+            "feedback": "90% is for the 10 ill people, and not for all."
+          }
+        ],
+        "hints": [
+          {
+            "text": "10 people are ill, and 990 are healthy.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.9 × 10 = 9, and 0.1 × 990 = 99. Together 108.",
+        "difficulty": 2.6
+      },
+      "others": [
+        {
+          "id": "screening-easy",
+          "type": "numeric",
+          "skills": ["math.data.fair-decisions"],
+          "prompt": "108 people have a positive result. 9 of them are ill. What percent is that? Round to a whole number.",
+          "answer": 8,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "You divided the wrong way around: 108 ÷ 9 = 12."
+            },
+            {
+              "answer": 9,
+              "feedback": "9 is the number of people."
+            }
+          ],
+          "hints": [
+            {
+              "text": "9 ÷ 108",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 ÷ 108 is about 0.083, so about 8%.",
+          "difficulty": 2.1,
+          "tolerance": 0.5
+        },
+        {
+          "id": "screening-hard",
+          "type": "numeric",
+          "skills": ["math.data.fair-decisions"],
+          "prompt": "The same test is used for 1,000 people with clear signs. 40% of them have the illness. It is positive for 90% of the ill and 10% of the healthy people. Out of 100 positive results, about how many are ill? Round to a whole number.",
+          "answer": 86,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "This is the part of the ill people that the test finds."
+            },
+            {
+              "answer": 40,
+              "feedback": "This is the part before the test."
+            }
+          ],
+          "hints": [
+            {
+              "text": "360 ill and 60 healthy people are positive.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "360 ÷ 420 is about 0.857, so 86 of 100. The same test says much more when the illness is common.",
+          "difficulty": 3.1,
+          "tolerance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-next-step",
+      "type": "check",
+      "title": "What should a doctor do?",
+      "item": {
+        "id": "second-look",
+        "type": "choice",
+        "skills": ["math.data.fair-decisions"],
+        "prompt": "Of 108 people with a positive result, 9 are ill. The treatment is hard on the body. What is the wise next step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Treat all 108 at once, as the test finds 90%.",
+            "feedback": "99 healthy people would get a hard treatment."
+          },
+          {
+            "id": "b",
+            "text": "Send all 108 home, as most are healthy and need no treatment.",
+            "feedback": "9 people are ill, and now you know where to look."
+          },
+          {
+            "id": "c",
+            "text": "Test the 108 again with another kind of test before treating."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of both mistakes: what does each one cost?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A second test sorts the 108 people. It costs little beside a wrong treatment, and the ill people are still found.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-risk",
+      "type": "check",
+      "title": "When risk is wise",
+      "item": {
+        "id": "need-six",
+        "type": "choice",
+        "skills": ["math.data.fair-decisions"],
+        "prompt": "It is the last round of a board game. You need at least 6 more points to win. The safe move gives 4 points for sure. The risky move gives 10 points with the chance 0.3, and otherwise 0. What should you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Play safe, as 4 is more than the expected 3 points.",
+            "feedback": "With 4 points, you lose for sure."
+          },
+          {
+            "id": "b",
+            "text": "Take the risk, as only this move can win."
+          },
+          {
+            "id": "c",
+            "text": "It makes no difference, as both will probably lose.",
+            "feedback": "A chance of 0.3 is better than none."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the chance to **win** with each move?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Here you do not want many points, but to win. The safe move wins with the chance 0, and the risky one with 0.3.",
+        "difficulty": 2.65
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A smoke alarm goes off a few times a year because of burnt toast.\n\nWhy do the makers not build it so that this never happens?",
+      "work": ["Which mistake costs more: a false alarm, or no alarm?"],
+      "answer": "An alarm that waits until it is certain would also stay silent in some real fires. A false alarm costs a minute. A missed fire can cost a life. So it is wise to accept many small mistakes to avoid the large one."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Could it be luck?”. You check whether a claim about chance fits what really happened."
+    }
+  ]
+}
