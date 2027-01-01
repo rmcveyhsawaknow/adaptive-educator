@@ -2972,8 +2972,18 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
       clear()
       look()
       expect(task.passed).toEqual(all)
-      // A wrong word at the end is the last answer.
-      build(words[0]!.slice(1))
+      // A wrong word is the last answer, until it is put right.
+      const wrong = words[0]!.slice(1)
+      for (const right of [words[0]!, words.at(-1)!]) {
+        build(wrong)
+        expect(task.passed).toEqual(all.slice(0, -1))
+        clear()
+        look()
+        expect(task.passed).toEqual(all.slice(0, -1))
+        build(right)
+        expect(task.passed).toEqual(all)
+      }
+      build(wrong)
       expect(task.passed).toEqual(all.slice(0, -1))
     },
   )
