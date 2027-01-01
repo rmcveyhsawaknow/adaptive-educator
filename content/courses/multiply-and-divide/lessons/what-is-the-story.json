@@ -5,7 +5,7 @@
   "summary": "Find out what a story asks, and choose what to do.",
   "skills": ["math.operations.multiply-stories"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 9,
+  "minutes": 13,
   "steps": [
     {
       "id": "hook",
@@ -54,6 +54,18 @@
         "Check: go back. 9 − 2 = 7, and 5 × 7 = 35. That is all of the first beads."
       ],
       "answer": "9 beads"
+    },
+    {
+      "id": "one-equation",
+      "type": "text",
+      "title": "One equation for two steps",
+      "body": "You can write both steps of a story in **one** equation. The letter stands for the number that you look for.\n\nAiko has 35 beads for 5 necklaces. One necklace gets 2 beads more. The letter b stands for the beads on that one:\n\n35 ÷ 5 + 2 = b\n\nIn an equation like this, you multiply and divide first. Then you add and take away."
+    },
+    {
+      "id": "makes-sense",
+      "type": "text",
+      "title": "Does it make sense?",
+      "body": "Check your answer with numbers that are easy. They only have to be close.\n\nA class buys 4 boxes with 9 pens each, and gives away 5 pens. Ben says: “31 are left.” Is that possible? 9 is almost 10, and 4 × 10 = 40. So there are a little fewer than 40 pens, and 5 go away. That leaves a little fewer than 35. So 31 makes sense. An answer such as 85 or 8 would not."
     },
     {
       "id": "try-story",
@@ -242,6 +254,83 @@
           "difficulty": -0.8
         }
       ]
+    },
+    {
+      "id": "try-equation",
+      "type": "check",
+      "title": "Which equation?",
+      "item": {
+        "id": "equation-two-steps",
+        "type": "choice",
+        "skills": ["math.operations.multiply-stories"],
+        "prompt": "Nia has 50 stickers. She fills 6 pages with 7 stickers each. The letter s stands for the stickers that are left. Which equation fits the story?",
+        "options": [
+          {
+            "id": "a",
+            "text": "50 − 6 + 7 = s",
+            "feedback": "She puts 7 stickers on *each* page. How many are on all 6 pages?"
+          },
+          {
+            "id": "b",
+            "text": "50 − 6 × 7 = s"
+          },
+          {
+            "id": "c",
+            "text": "6 × 7 + 50 = s",
+            "feedback": "Does she get more stickers, or does she use some?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many stickers go on the pages? What happens to them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 × 7 = 42 stickers go on the pages. She takes them from her 50. So 50 − 6 × 7 = s, and s is 8.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "try-makes-sense",
+      "type": "check",
+      "title": "Does it make sense?",
+      "item": {
+        "id": "answer-sense",
+        "type": "choice",
+        "skills": ["math.operations.multiply-stories"],
+        "prompt": "A hall has 8 rows with 9 chairs each. 11 more chairs stand at the wall. Four children count **all** the chairs in their heads. Use numbers that are easy. Whose answer can be right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ali: 28 chairs",
+            "feedback": "That is 8 + 9 + 11. Each of the 8 rows has 9 chairs."
+          },
+          {
+            "id": "b",
+            "text": "Eva: 83 chairs"
+          },
+          {
+            "id": "c",
+            "text": "Sam: 160 chairs",
+            "feedback": "8 × 10 is 80. Then 11 more come. Is that close to 160?"
+          },
+          {
+            "id": "d",
+            "text": "Lin: 61 chairs",
+            "feedback": "8 × 9 is close to 80. Could all the chairs together be fewer?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "9 is close to 10. What is 8 × 10?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 is almost 10, and 8 × 10 = 80. 11 more make about 90. Only 83 is close, and a little less. The exact sum shows it: 8 × 9 + 11 = 83.",
+        "difficulty": 0.1
+      }
     },
     {
       "id": "look-back",

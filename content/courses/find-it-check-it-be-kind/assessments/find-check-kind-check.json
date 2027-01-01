@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "find-check-kind-check",
-  "minutes": 36,
+  "minutes": 50,
   "title": "Show what you can do",
-  "summary": "Thirty questions and tasks about searching, sources, credit, private information, footprints and kind words.",
+  "summary": "Forty-five questions and tasks about searching, sources, credit, private information, footprints and kind words.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -255,6 +255,38 @@
       "sources": ["psu-criteria"]
     },
     {
+      "id": "t-fit",
+      "type": "choice",
+      "skills": ["computing.data.judge-sources"],
+      "prompt": "You look for a page on volcanoes that you can read to your brother, who is 6. Which one do you take?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A page by a university, with 40 pages of numbers. It is true and new.",
+          "feedback": "It is true, but it is not right for a child of 6."
+        },
+        {
+          "id": "b",
+          "text": "A funny page that says volcanoes are angry giants.",
+          "feedback": "It is easy, but it is not true."
+        },
+        {
+          "id": "c",
+          "text": "A page by a science museum for young kids, with large pictures."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "It must be true *and* right for him.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is true, and it fits the reader.",
+      "difficulty": -0.6,
+      "sources": ["psu-criteria"]
+    },
+    {
       "id": "t-ai-answer",
       "type": "choice",
       "skills": ["computing.data.judge-sources"],
@@ -416,36 +448,67 @@
     },
     {
       "id": "t-cite",
-      "type": "order",
+      "type": "choice",
       "skills": ["computing.design.use-with-credit"],
-      "prompt": "Make a credit line for a sound. Order: title, maker, site, day.",
-      "entries": [
+      "prompt": "Mia cites a sound for her talk: “Frogs at night.” soundpond.example. I listened to it on June 2. The form of her school asks for title, maker, site and day. What must she still add?",
+      "options": [
         {
           "id": "a",
-          "text": "“Frogs at night”"
+          "text": "how long the sound is",
+          "feedback": "The form does not ask for that."
         },
         {
           "id": "b",
-          "text": "by Lee Ward"
+          "text": "the address of her school",
+          "feedback": "That does not help anyone to find the sound."
         },
         {
           "id": "c",
-          "text": "soundpond.example"
+          "text": "“by Lee Ward,” who made it"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who gets the credit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Go through the form point by point: the title, the site and the day are there. The maker is missing.",
+      "difficulty": -0.1,
+      "sources": ["cite"]
+    },
+    {
+      "id": "t-change",
+      "type": "match",
+      "skills": ["computing.design.use-with-credit"],
+      "prompt": "What is true for each case?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "against the law",
+          "right": "Zoe changes a few words of a new song and sells it as her own."
         },
         {
-          "id": "d",
-          "text": "I listened to it on June 2."
+          "id": "p2",
+          "left": "allowed",
+          "right": "Tim draws a dragon on a map from 1790 that belongs to all."
+        },
+        {
+          "id": "p3",
+          "left": "what can follow",
+          "right": "to take the work down, and to pay money"
         }
       ],
       "hints": [
         {
-          "text": "What is it called? Who made it?",
+          "text": "Who has the right to change it?",
           "cost": 0.25
         }
       ],
-      "explanation": "Title, maker, site, day. Now all can find the sound.",
-      "difficulty": -0.1,
-      "sources": ["cite"]
+      "explanation": "The maker decides who may change a work. A work in the public domain may be changed by all. If you do not ask, you may have to take it down and pay.",
+      "difficulty": -0.6,
+      "sources": ["law-rights", "law-damages", "cc-public-domain"]
     },
     {
       "id": "t-mail-sign",
@@ -617,36 +680,296 @@
       "sources": ["iu-pii", "ri-kids"]
     },
     {
-      "id": "t-update",
+      "id": "t-good-reason",
       "type": "choice",
       "skills": ["computing.systems.protect-information"],
-      "prompt": "Omar’s tablet shows an update in its settings. What does he do, and why?",
+      "prompt": "You sign up for the town swim team with your mom. Who has a good reason to ask for your **personally identifiable information**, such as your address?",
       "options": [
         {
           "id": "a",
-          "text": "He never takes it, because all updates are tricks.",
-          "feedback": "Tricks come as pop-ups on web pages. This one is in the settings."
+          "text": "a page that wants to send you “free stickers”",
+          "feedback": "It only wants your data."
         },
         {
           "id": "b",
-          "text": "He waits a year, because the tablet still works.",
-          "feedback": "Until then, thieves can use the hole."
+          "text": "the swim club, so that it can reach your family"
         },
         {
           "id": "c",
-          "text": "He takes it, because it closes holes."
+          "text": "a kid from another team, in a game chat",
+          "feedback": "You do not know who that is."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who needs it to look after you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "PII tells who you are and where to find you. The club needs it, and your mom is with you.",
+      "difficulty": -0.6,
+      "sources": ["iu-pii", "va-kids"]
+    },
+    {
+      "id": "t-words",
+      "type": "match",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "What does each word mean?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "authentication",
+          "right": "The device finds out if it is really you."
+        },
+        {
+          "id": "p2",
+          "left": "cybersecurity",
+          "right": "The work of keeping computers and information safe."
+        },
+        {
+          "id": "p3",
+          "left": "privacy",
+          "right": "You decide who may know things about you."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one happens when you type a PIN?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A device must know who is there, so that only you get in. That is one part of cybersecurity, and it protects your privacy.",
+      "difficulty": -0.6,
+      "sources": ["arizona", "hospital"]
+    },
+    {
+      "id": "t-why-auth",
+      "type": "choice",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "Two sisters share a laptop. Each one has her own name and password on it. What is that good for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each one gets to her own things, and not to those of the other."
+        },
+        {
+          "id": "b",
+          "text": "The laptop gets faster with two passwords.",
+          "feedback": "A password does not change the speed."
+        },
+        {
+          "id": "c",
+          "text": "They can both use it at the same time.",
+          "feedback": "Only one can type on it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would one sister see without it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The password shows the laptop who is there. So it opens the right files and keeps the others closed.",
+      "difficulty": -1.1,
+      "sources": ["arizona"]
+    },
+    {
+      "id": "t-habits",
+      "type": "match",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "Something is not safe here. What helps?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "tear it up",
+          "right": "An old letter with your name and address is in the trash at school."
+        },
+        {
+          "id": "p2",
+          "left": "turn the screen away, or wait",
+          "right": "Someone next to you on the bus can read what you type."
+        },
+        {
+          "id": "p3",
+          "left": "log off",
+          "right": "Your class account is still open on a laptop that all use."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What could someone else see or use?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can protect things without any program, too.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-update",
+      "type": "choice",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "Omar’s tablet shows an update in its settings. At the same time, a web page shouts: “Update NOW! Click here!” What does he do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He takes the one on the web page, because it is in a hurry.",
+          "feedback": "Hurry is a sign of a trick."
+        },
+        {
+          "id": "b",
+          "text": "He takes none, because all updates are tricks.",
+          "feedback": "Then the holes stay open."
+        },
+        {
+          "id": "c",
+          "text": "He takes the one in the settings, and closes the web page."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "Where does this update come from?",
+          "text": "Where does each one come from?",
           "cost": 0.25
         }
       ],
-      "explanation": "An update closes holes, and it can bring new things. From the settings or the store of the device, he can trust it.",
+      "explanation": "The settings and the store of the device are safe places for updates. A pop-up on a page is not.",
       "difficulty": -0.6,
       "sources": ["cu-popups", "lamar"]
+    },
+    {
+      "id": "t-update-does",
+      "type": "choice",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "After an update, the button “Save” in Omar’s music program is in a new place, and there is a new drum. He thinks that someone broke in. What do you tell him?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“That can come with an update. It can change how a program looks and what it can do.”"
+        },
+        {
+          "id": "b",
+          "text": "“Yes, thieves like to move buttons.”",
+          "feedback": "An update can move them, too."
+        },
+        {
+          "id": "c",
+          "text": "“Delete all your songs, to be safe.”",
+          "feedback": "Nothing is wrong with them."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What had Omar done just before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An update does not only close holes. It can also bring new things and move old ones.",
+      "difficulty": -0.1,
+      "sources": ["cu-popups"]
+    },
+    {
+      "id": "t-tricks",
+      "type": "match",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "What is it?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "spyware",
+          "right": "A “free” ruler app tells someone what you type."
+        },
+        {
+          "id": "p2",
+          "left": "virus",
+          "right": "It copies itself from one computer to the next."
+        },
+        {
+          "id": "p3",
+          "left": "spam",
+          "right": "The same ad for shoes goes to a million people."
+        },
+        {
+          "id": "p4",
+          "left": "clickbait",
+          "right": "“You will never guess what is in this box!”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does a spy do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One watches, one spreads, one fills your mailbox, and one wants your click.",
+      "difficulty": -0.6,
+      "sources": ["lamar", "uf-clickbait", "une-glossary"]
+    },
+    {
+      "id": "t-download",
+      "type": "choice",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "A page offers a game for free that costs money in the store. How do you keep your tablet safe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do not download it. Ask an adult, and use the store."
+        },
+        {
+          "id": "b",
+          "text": "Download it at night, when no one can see it.",
+          "feedback": "The time does not change what is in it."
+        },
+        {
+          "id": "c",
+          "text": "Download it, and delete it if something is wrong.",
+          "feedback": "Then the malware may be in already."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can hide in a download?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Such a file can bring a virus or spyware. The best way is to keep it out.",
+      "difficulty": -0.6,
+      "sources": ["lamar"]
+    },
+    {
+      "id": "t-what-now",
+      "type": "match",
+      "skills": ["computing.systems.protect-information"],
+      "prompt": "What do you do?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "A pop-up says: “Your tablet is sick! Click!”",
+          "right": "close it, and do not click"
+        },
+        {
+          "id": "p2",
+          "left": "A game offers a sword for real money.",
+          "right": "ask an adult first"
+        },
+        {
+          "id": "p3",
+          "left": "A friend sends you a link to a video that is only for adults.",
+          "right": "do not open it, and tell an adult"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Does it want a click, or money, or is it not for kids?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Do not click, ask, or tell. An adult can also report it.",
+      "difficulty": -1.1,
+      "sources": ["ftc-heads", "ri-kids"]
     },
     {
       "id": "t-footprint",
@@ -743,6 +1066,70 @@
       "explanation": "Firms pay more for ads that fit you. So the app, or a cookie on a page, follows what you do. That is tracking.",
       "difficulty": -0.6,
       "sources": ["ny-tracking"]
+    },
+    {
+      "id": "t-who-tracks",
+      "type": "match",
+      "skills": ["computing.design.footprint"],
+      "prompt": "Who or what follows you here?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "a cookie",
+          "right": "You look at a red bike in a shop. On the next page, there is an ad for it."
+        },
+        {
+          "id": "p2",
+          "left": "a smart watch",
+          "right": "A firm knows when you sleep."
+        },
+        {
+          "id": "p3",
+          "left": "a pop-up",
+          "right": "You type your birthday into a window that promises a gift."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one is a small file in the browser?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each one takes away some privacy: people you do not know learn about your day.",
+      "difficulty": -0.6,
+      "sources": ["ny-tracking", "mediasmarts", "windsor"]
+    },
+    {
+      "id": "t-good-marks",
+      "type": "choice",
+      "skills": ["computing.design.footprint"],
+      "prompt": "Which of these builds a **good** footprint?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a mean joke that makes many people laugh",
+          "feedback": "It hurts someone, and it stays under your name."
+        },
+        {
+          "id": "b",
+          "text": "a kind and useful answer to a question on the class page"
+        },
+        {
+          "id": "c",
+          "text": "no name on a mean comment",
+          "feedback": "It hurts just as much, and people can often find out."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would you like a coach to find?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People who find it later see that you know something and that you help.",
+      "difficulty": -0.6,
+      "sources": ["nsw-footprint"]
     },
     {
       "id": "t-care-trail",
@@ -878,6 +1265,75 @@
       "sources": ["uw-netiquette", "bu-channels"]
     },
     {
+      "id": "t-etiquette",
+      "type": "choice",
+      "skills": ["computing.design.stand-up-online"],
+      "prompt": "Kim’s friend made a typing mistake in the class chat. Which answer shows good **digital etiquette**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“LOL, look what Ben wrote!!!”",
+          "feedback": "That makes fun of him in front of all."
+        },
+        {
+          "id": "b",
+          "text": "“Learn to spell first.”",
+          "feedback": "Would you say that to his face?"
+        },
+        {
+          "id": "c",
+          "text": "“Thanks, Ben! Do you mean Friday?”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one would you like to get?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Kim thanks him and asks. Good manners online are the same as face to face.",
+      "difficulty": -1.1,
+      "sources": ["uw-netiquette"]
+    },
+    {
+      "id": "t-channel",
+      "type": "match",
+      "skills": ["computing.design.stand-up-online"],
+      "prompt": "Good use or bad use?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "good use of a web browser",
+          "right": "You look for the bus times."
+        },
+        {
+          "id": "p2",
+          "left": "bad use of a web browser",
+          "right": "You type your phone number into a quiz page."
+        },
+        {
+          "id": "p3",
+          "left": "good use of a class page",
+          "right": "You show your class the plant that you grew."
+        },
+        {
+          "id": "p4",
+          "left": "bad use of social media",
+          "right": "You post that a friend is afraid of the dark."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who can read it then?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Pick the right tool, and think of who can see it.",
+      "difficulty": -0.6,
+      "sources": ["social-age", "uw-netiquette"]
+    },
+    {
       "id": "t-effects",
       "type": "multi",
       "skills": ["computing.design.stand-up-online"],
@@ -899,18 +1355,54 @@
         {
           "id": "d",
           "text": "Other kids who see it feel unsafe at school, too."
+        },
+        {
+          "id": "e",
+          "text": "People no longer dare to say what they think."
         }
       ],
-      "answers": ["a", "b", "d"],
+      "answers": ["a", "b", "d", "e"],
       "hints": [
         {
           "text": "It hurts more than one person.",
           "cost": 0.25
         }
       ],
-      "explanation": "It hurts the child, the family and the kids who see it. So tell an adult right away.",
+      "explanation": "It hurts the child, the family, the kids who see it, and all of us. So tell an adult right away.",
       "difficulty": -0.6,
       "sources": ["nctsn-effects"]
+    },
+    {
+      "id": "t-stand-by",
+      "type": "choice",
+      "skills": ["computing.design.stand-up-online"],
+      "prompt": "Someone posts a mean picture of Raj. You see it first. What do you do **for Raj**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send it on, so that all know how mean it is.",
+          "feedback": "Then even more people see it."
+        },
+        {
+          "id": "b",
+          "text": "Wait until Raj finds it on his own.",
+          "feedback": "Then he is alone with it."
+        },
+        {
+          "id": "c",
+          "text": "Tell him that you are on his side, and go to an adult with him."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would help you if you were Raj?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He is not alone, the picture does not spread, and an adult can have it taken down.",
+      "difficulty": -0.6,
+      "sources": ["ucla-cyberbullying", "ftc-heads"]
     },
     {
       "id": "t-policy",

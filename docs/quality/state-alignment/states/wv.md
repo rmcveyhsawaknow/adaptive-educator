@@ -11,15 +11,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
 | Math           | K-2    | 50 + 14 of 75, and 9 with a helper     | 50 + 14 of 75, and 9 with a helper     |
-| Math           | 3-5    | 79 + 2 of 81                           | 79 + 2 of 81                           |
+| Math           | 3-5    | 80 + 1 of 81                           | 80 + 1 of 81                           |
 | Math           | 6-8    | 81 + 5 of 86                           | 81 + 5 of 86                           |
 | Math           | 9-12   | 248 + 112 of 482, and 3 with a helper  | 248 + 112 of 482, and 3 with a helper  |
 | English        | K-2    | 100 + 5 of 236, and 38 with a helper   | 100 + 5 of 236, and 38 with a helper   |
-| English        | 3-5    | 143 + 3 of 262, and 79 with a helper   | 143 + 3 of 262, and 79 with a helper   |
+| English        | 3-5    | 144 + 2 of 262, and 79 with a helper   | 144 + 2 of 262, and 79 with a helper   |
 | English        | 6-8    | 111 + 13 of 246, and 41 with a helper  | 111 + 13 of 246, and 41 with a helper  |
 | English        | 9-12   | 112 + 135 of 537, and 99 with a helper | 112 + 135 of 537, and 99 with a helper |
 | Science        | K-2    | 24 + 4 of 37, and 8 with a helper      | 24 + 4 of 37, and 8 with a helper      |
-| Science        | 3-5    | 36 + 1 of 38, and 1 with a helper      | 36 + 1 of 38, and 1 with a helper      |
+| Science        | 3-5    | 37 + 0 of 38, and 1 with a helper      | 37 + 0 of 38, and 1 with a helper      |
 | Science        | 6-8    | 56 + 2 of 59                           | 56 + 2 of 59                           |
 | Science        | 9-12   | 31 + 106 of 231                        | 31 + 106 of 231                        |
 | Social studies | K-2    | 4 + 26 of 66, and 1 with a helper      | 4 + 26 of 66, and 1 with a helper      |

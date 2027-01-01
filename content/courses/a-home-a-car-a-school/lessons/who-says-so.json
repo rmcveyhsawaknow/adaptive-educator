@@ -5,7 +5,7 @@
   "summary": "Judge information before a purchase, see how posts make you spend, and weigh buying online.",
   "skills": ["social-studies.economics.check-before-you-sign"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 20,
   "steps": [
     {
       "id": "hook",
@@ -31,11 +31,126 @@
       "body": "A source is **objective** if it gains nothing from your choice. Government sites, test labs that take no ads, and a mechanic whom *you* pay come close. A seller’s site is good for size and weight, but not for “the best”."
     },
     {
+      "id": "what-first",
+      "type": "text",
+      "title": "Which decision comes first?",
+      "body": "Often the question is not *which car*, but *what first*: a car, a course, or the debt on the card? For such a question, one source is not enough. Take at least three, each for what it knows.\n\n- *Your own records*: what is left each month?\n- *A public office or a school*: what does the course cost, and what do people earn after it?\n- *Your contracts*: what does the debt cost in a year?\n\nLook at the date on each one. Then put the decisions in order: what costs you the most if you wait?"
+    },
+    {
+      "id": "try-first",
+      "type": "check",
+      "title": "What first?",
+      "item": {
+        "id": "what-first-q",
+        "type": "choice",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Jo finds three facts. Her card statement (this month): \\$2,000 at 26%. A state site (this year): the welding course starts in January and in June. A blog (six years old): “Buy a car now, prices will jump!” What should come first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the car, because prices will jump",
+            "feedback": "The blog is six years old, and nobody knows its reasons."
+          },
+          {
+            "id": "b",
+            "text": "the course in January, on the same card",
+            "feedback": "That adds to a debt at 26%."
+          },
+          {
+            "id": "c",
+            "text": "the card debt now, and the course in June"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which facts are new and checked? What costs the most if she waits?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The debt costs about \\$43 each month. The course comes again in June. Three sources, read with their dates, give an order.",
+        "difficulty": 2.3
+      }
+    },
+    {
       "id": "social",
       "type": "text",
       "title": "How posts make you spend",
       "body": "A person who gets money or free goods for a post must say so clearly. Shops may not write or buy false reviews. Both still happen.\n\nLook for these:\n\n- “#ad”, “partner”, or a code\n- “Only 3 left!” or a clock that counts down\n- an ad that follows you after one search\n- ten reviews with five stars, all from the same day",
       "sources": ["paid-posts", "fake-reviews"]
+    },
+    {
+      "id": "try-posts",
+      "type": "check",
+      "title": "What is the trick?",
+      "item": {
+        "id": "post-tricks",
+        "type": "match",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Match each thing on your screen with what it does.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“Only 2 left! 09:59 … 09:58 …”",
+            "right": "makes you hurry"
+          },
+          {
+            "id": "b",
+            "left": "the bike that you looked at yesterday, on every page",
+            "right": "follows you, so that you give in"
+          },
+          {
+            "id": "c",
+            "left": "“My favorite cream! Code LILY10”",
+            "right": "an ad that looks like a tip from a friend"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each one want you to feel?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A clock, an ad that follows you, and a code all push you to buy before you think. Sleep on it, and the push is gone.",
+        "difficulty": 1.8,
+        "sources": ["paid-posts"]
+      }
+    },
+    {
+      "id": "try-impulse",
+      "type": "check",
+      "title": "What does the search bring?",
+      "item": {
+        "id": "impulse-why",
+        "type": "choice",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Why does looking for facts protect you from an impulse buy?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because shops close while you search.",
+            "feedback": "Many are open day and night."
+          },
+          {
+            "id": "b",
+            "text": "Because time passes, and the wish may fade."
+          },
+          {
+            "id": "c",
+            "text": "Because facts always speak against buying.",
+            "feedback": "Often they show the better thing to buy."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens between the wish and the purchase?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A search puts time between the wish and the click. Then you buy what you need, or nothing.",
+        "difficulty": 1.8
+      }
     },
     {
       "id": "worked",

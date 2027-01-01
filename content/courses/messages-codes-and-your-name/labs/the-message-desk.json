@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-message-desk",
+  "minutes": 18,
+  "title": "The message desk",
+  "summary": "Put a formal email in order, decide what is fit to post, and take care of a name.",
+  "skills": [
+    "computing.design.write-for-the-reader",
+    "computing.design.against-bullying",
+    "computing.design.online-identity"
+  ],
+  "difficulty": 1,
+  "goal": "The rack “Email” shows a formal email from the subject to the name. Each post is where it belongs: on the notice board, on the tray “Change it first” or on the desk of the teacher. The things found under the name of Tess are on the trays “Keep,” “Close” and “Ask.”",
+  "materials": [
+    {
+      "id": "mail-rack",
+      "name": "Rack “Email”",
+      "equipment": "row"
+    },
+    {
+      "id": "yours",
+      "name": "Line “Thank you for your time, Eli Brandt”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "ask",
+      "name": "Line “Is oak 212 still there?”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "dear",
+      "name": "Line “Dear Ms. Ortiz,”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "yo",
+      "name": "Line “yo whats up”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "subject",
+      "name": "Line “Subject: Tree map, oak 212”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "who",
+      "name": "Line “I am in grade 7 and work on our tree map.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fine",
+      "name": "Notice board of the forum",
+      "equipment": "place-notice",
+      "only": true
+    },
+    {
+      "id": "change",
+      "name": "Tray “Change it first”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "teacher",
+      "name": "Desk of Ms. Lind, the teacher",
+      "equipment": "place-inspector",
+      "only": true
+    },
+    {
+      "id": "mapdone",
+      "name": "Post “200 trees are done. Thanks to all of you!”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "alone",
+      "name": "Post “I am at the bus stop on Hill Street, alone till five”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "caps",
+      "name": "Post “WHO DREW THIS??? IT IS WRONG”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "threat",
+      "name": "Post “Max, come tomorrow and you will see”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fake",
+      "name": "Post by a false “Max”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "elm",
+      "name": "Post “I see it differently: elm leaves are rough”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "keep",
+      "name": "Tray “Keep”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "close",
+      "name": "Tray “Close”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "askthem",
+      "name": "Tray “Ask”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "prize",
+      "name": "Find “Prize for an owl drawing”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "oldone",
+      "name": "Find “Account not used for four years”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "cousin",
+      "name": "Find “Photo that a cousin posted”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "mail",
+      "title": "A formal email",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-mail",
+          "instruction": "Eli writes to the city’s tree office. Lay the lines on the rack “Email”: subject, greeting, who he is, his question, thanks and name. One line does not belong in a formal email.",
+          "action": "set",
+          "target": "mail-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "subject-dear-who-ask-yours"
+          },
+          "hint": "The office sees the subject first. The thanks and the name come last.",
+          "feedback": "Go through it: subject, greeting, who, question, thanks and name. Which line is not in its place?"
+        }
+      ]
+    },
+    {
+      "id": "posts",
+      "title": "What may go online?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-mapdone",
+          "instruction": "“200 trees are done. Thanks to all of you!” Hang it on the notice board, lay it on the tray “Change it first,” or take it to the desk of Ms. Lind.",
+          "action": "place",
+          "target": "mapdone",
+          "to": "fine",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Could anyone be hurt by it?",
+          "feedback": "It is kind and gives nothing private away.",
+          "stays": true
+        },
+        {
+          "id": "put-elm",
+          "instruction": "“I see it differently: elm leaves are rough.” Hang it on the notice board, lay it on the tray “Change it first,” or take it to the desk of Ms. Lind.",
+          "action": "place",
+          "target": "elm",
+          "to": "fine",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Is it about the tree or about a person?",
+          "feedback": "It speaks about the matter, and gives a reason.",
+          "stays": true
+        },
+        {
+          "id": "put-alone",
+          "instruction": "“I am at the bus stop on Hill Street, alone till five.” Hang it on the notice board, lay it on the tray “Change it first,” or take it to the desk of Ms. Lind.",
+          "action": "place",
+          "target": "alone",
+          "to": "change",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What could a stranger do with it?",
+          "feedback": "It tells strangers where he is, and when. He should take that out.",
+          "stays": true
+        },
+        {
+          "id": "put-caps",
+          "instruction": "“WHO DREW THIS??? IT IS WRONG.” The writer has found a real mistake. Hang it on the notice board, lay it on the tray “Change it first,” or take it to the desk of Ms. Lind.",
+          "action": "place",
+          "target": "caps",
+          "to": "change",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "How does it sound? Is there something useful in it?",
+          "feedback": "The mistake is worth a post, but not in this tone.",
+          "stays": true
+        },
+        {
+          "id": "put-threat",
+          "instruction": "“Max, come tomorrow and you will see.” Hang it on the notice board, lay it on the tray “Change it first,” or take it to the desk of Ms. Lind.",
+          "action": "place",
+          "target": "threat",
+          "to": "teacher",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Would you be afraid if you were Max?",
+          "feedback": "That is a threat. An adult has to know of it at once.",
+          "stays": true
+        },
+        {
+          "id": "put-fake",
+          "instruction": "A post from an account that acts as if it were Max. Hang it on the notice board, lay it on the tray “Change it first,” or take it to the desk of Ms. Lind.",
+          "action": "place",
+          "target": "fake",
+          "to": "teacher",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Who wrote it? Did Max?",
+          "feedback": "That is impersonation, a kind of cyberbullying. An adult can help to have it closed.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "title": "A look at a name",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-prize",
+          "instruction": "Tess finds her prize for an owl drawing. Does she keep it, close it, or ask someone? Lay it on the tray that fits.",
+          "action": "place",
+          "target": "prize",
+          "to": "keep",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Would she be glad if the museum saw it?",
+          "feedback": "It shows what she can do.",
+          "stays": true
+        },
+        {
+          "id": "put-oldone",
+          "instruction": "She finds an account that she has not used for four years. Does she keep it, close it, or ask someone?",
+          "action": "place",
+          "target": "oldone",
+          "to": "close",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Does she need it?",
+          "feedback": "It only holds old data about her.",
+          "stays": true
+        },
+        {
+          "id": "put-cousin",
+          "instruction": "She finds a photo of herself that her cousin posted. She does not like it. Does she keep it, close it, or ask someone?",
+          "action": "place",
+          "target": "cousin",
+          "to": "askthem",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Who can take it down?",
+          "feedback": "She cannot delete it herself, but her cousin can.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 18
+  },
+  "sources": ["kansas", "uw-netiquette", "nsw-footprint"]
+}

@@ -5,7 +5,7 @@
   "summary": "Check a bill line by line, choose how to pay, and never pay a late fee twice.",
   "skills": ["social-studies.economics.bills-and-records"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -21,7 +21,8 @@
         "src": "media/bill.svg",
         "alt": "A power bill for May. Old balance 96 dollars. Paid on May 4: minus 96. Used 640 units at 15 cents: 96. Service fee 12. Due on June 20: 108."
       },
-      "body": "Check five things: Is it *my* name and address? Did my last payment arrive? Is the use about normal? Is the sum right? When is it due?"
+      "body": "Check five things: Is it *my* name and address? Did my last payment arrive? Is the use about normal? Is the sum right? When is it due?\n\n**Something is wrong?** Then go step by step. 1. Mark the line, and find your own papers. 2. Pay the part that is right, on time. 3. Call the company, and write down the day and the name of the office. 4. Confirm it in writing, with the date, the sum and copies. For a credit card, the letter has to arrive within 60 days. 5. Look at the next bill: is it corrected?",
+      "sources": ["card-error"]
     },
     {
       "id": "worked",
@@ -135,6 +136,44 @@
       ]
     },
     {
+      "id": "try-dispute",
+      "type": "check",
+      "title": "Object the right way",
+      "item": {
+        "id": "dispute-steps",
+        "type": "order",
+        "skills": ["social-studies.economics.bills-and-records"],
+        "prompt": "A power bill of \\$140 shows \\$40 for a “light show” that you never ordered. Put your steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Compare the bill with your own papers."
+          },
+          {
+            "id": "b",
+            "text": "Pay the part that is right, and call about the rest."
+          },
+          {
+            "id": "c",
+            "text": "Confirm in writing what you said on the phone."
+          },
+          {
+            "id": "d",
+            "text": "Check on the next bill if the line is gone."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must you know before you call? What do you put on paper afterward?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You stay on time with the part that is right. The letter is your proof, and the next bill shows if it worked.",
+        "difficulty": 1.7,
+        "sources": ["card-error"]
+      }
+    },
+    {
       "id": "ways",
       "type": "text",
       "title": "Six ways to pay",
@@ -182,6 +221,43 @@
       "title": "What happens when you are late",
       "body": "First comes a late fee, then a second letter. The company may cut the power or the phone, and may ask for a deposit before it starts again. A long delay can go to a collector and into your credit report.\n\nMake it hard to forget: put all bills in one place, write the due dates in a calendar, and pay on two fixed days each month. If the due date comes before your payday, ask the company to move it. Many will. And if you can’t pay, call *before* the date.",
       "sources": ["handbook"]
+    },
+    {
+      "id": "try-late",
+      "type": "check",
+      "title": "One late bill",
+      "item": {
+        "id": "late-effects",
+        "type": "match",
+        "skills": ["social-studies.economics.bills-and-records"],
+        "prompt": "A phone bill is not paid. Match each time with what mostly happens.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "some days late",
+            "right": "a late fee"
+          },
+          {
+            "id": "b",
+            "left": "some weeks late",
+            "right": "a warning, and the phone may be cut off"
+          },
+          {
+            "id": "c",
+            "left": "some months late",
+            "right": "a collector, and a mark in the credit report"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What gets worse with time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each step costs more than the one before. A call before the due date can stop the whole chain.",
+        "difficulty": 1.7,
+        "sources": ["handbook"]
+      }
     },
     {
       "id": "try-calendar",

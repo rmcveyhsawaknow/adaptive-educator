@@ -5,7 +5,7 @@
   "summary": "Compare accounts for old age, school and health that lower your taxes.",
   "skills": ["social-studies.economics.retirement-income"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 20,
   "steps": [
     {
       "id": "hook",
@@ -30,6 +30,87 @@
       },
       "body": "The law sets a limit for what you may put in each year. For IRAs, one limit covers *both* kinds together. It rises with prices, so look up this year’s number on the site of the tax office. People from 50 on may add more. With a high income, the Roth IRA is closed. If you take money out before 59½, you often pay a 10% penalty.",
       "sources": ["ira-limit", "roth", "k401"]
+    },
+    {
+      "id": "defer",
+      "type": "example",
+      "title": "What waiting for the tax brings",
+      "problem": "Two people each invest \\$10,000 for 30 years at 7%. One pays tax on the gains each year, at 22%. The other one pays the same 22% only at the end, on all the gains.",
+      "work": [
+        "Tax each year: 7% − 22% of 7% = 5.46% a year. After 30 years: about \\$49,300.",
+        "Tax at the end: 7% a year grows to about \\$76,100. The gain is \\$66,100.",
+        "22% of 66,100 = \\$14,500. 76,100 − 14,500 = about \\$61,600."
+      ],
+      "answer": "About \\$12,300 more, at the same tax rate. The money that was not paid as tax worked for 30 years."
+    },
+    {
+      "id": "try-defer",
+      "type": "check",
+      "title": "Why wait?",
+      "item": {
+        "id": "defer-why",
+        "type": "choice",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Why does a tax-deferred account often end with more money, even if the tax rate stays the same?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The tax office forgets a part of the tax.",
+            "feedback": "All of it is due when you take the money out."
+          },
+          {
+            "id": "b",
+            "text": "The part that is not yet paid as tax keeps earning."
+          },
+          {
+            "id": "c",
+            "text": "The bank pays more interest on such accounts.",
+            "feedback": "The return is the same."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the money do that is still in the account?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each year, a little more stays invested. Over 30 years, this makes thousands of dollars.",
+        "difficulty": 2.6,
+        "sources": ["ira"]
+      }
+    },
+    {
+      "id": "try-limit",
+      "type": "check",
+      "title": "How much may go in?",
+      "item": {
+        "id": "one-limit",
+        "type": "numeric",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Say that the limit for IRAs this year is \\$7,000 for all your IRAs together. Lara has put \\$4,500 into a Roth IRA. How many dollars may she still put into a traditional IRA? (Look up the real limit. It changes.)",
+        "answer": 2500,
+        "mistakes": [
+          {
+            "answer": 7000,
+            "feedback": "One limit covers both kinds."
+          },
+          {
+            "answer": 4500,
+            "feedback": "This is what she has put in already."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is left of the limit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7,000 − 4,500 = 2,500. The limit holds for both kinds together. The real number of each year stands on the site of the tax office.",
+        "difficulty": 2.1,
+        "unit": "dollars",
+        "sources": ["ira-limit"]
+      }
     },
     {
       "id": "worked",
@@ -145,6 +226,43 @@
       "title": "For school, and for health",
       "body": "*Education.* In a **529 plan**, which states run, growth is not taxed if the money pays for school, college or some training. Some states also lower their own tax for what you put in. A *Coverdell account* works in a similar way, but takes only up to \\$2,000 a year for each child, with income limits.\n\n*Health.* A **health savings account**, or HSA, is only for people whose health plan has a high deductible. It helps three times: no tax when you put it in, none while it grows, and none when it pays a medical bill. What you do not use stays yours. It covers the large deductible when you need it.",
       "sources": ["college", "coverdell", "hsa"]
+    },
+    {
+      "id": "try-school",
+      "type": "check",
+      "title": "Two accounts for school",
+      "item": {
+        "id": "school-two",
+        "type": "match",
+        "skills": ["social-studies.economics.retirement-income"],
+        "prompt": "Match each sentence with the account.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "An uncle wants to put in \\$9,000 this year.",
+            "right": "529 plan"
+          },
+          {
+            "id": "b",
+            "left": "It takes at most \\$2,000 a year for each child.",
+            "right": "Coverdell account"
+          },
+          {
+            "id": "c",
+            "left": "The growth is not taxed if it pays for school.",
+            "right": "both"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one has the low limit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both let the money grow free of tax for school. The 529 plan takes much more, and some states lower their tax for it. The Coverdell account is small, and has income limits.",
+        "difficulty": 2.6,
+        "sources": ["college", "coverdell"]
+      }
     },
     {
       "id": "try-account",

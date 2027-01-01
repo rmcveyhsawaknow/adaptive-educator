@@ -11,15 +11,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2                | 62 + 14 of 108, and 11 with a helper | 62 + 14 of 108, and 11 with a helper |
-| Math             | 3-5                | 134 + 6 of 155                       | 134 + 6 of 155                       |
+| Math             | 3-5                | 135 + 5 of 155                       | 135 + 5 of 155                       |
 | Math             | 6-8                | 126 + 6 of 157                       | 126 + 6 of 157                       |
 | Math             | 9-12               | 151 + 39 of 259, and 3 with a helper | 151 + 39 of 259, and 3 with a helper |
 | English          | K-2                | 41 + 32 of 139, and 27 with a helper | 41 + 32 of 139, and 27 with a helper |
-| English          | 3-5                | 42 + 33 of 137, and 37 with a helper | 42 + 33 of 137, and 37 with a helper |
+| English          | 3-5                | 43 + 32 of 137, and 37 with a helper | 43 + 32 of 137, and 37 with a helper |
 | English          | 6-8                | 27 + 27 of 88, and 17 with a helper  | 27 + 27 of 88, and 17 with a helper  |
 | English          | 9-12               | 9 + 38 of 92, and 23 with a helper   | 9 + 38 of 92, and 23 with a helper   |
 | Science          | K-2                | 18 + 9 of 32, and 5 with a helper    | 18 + 9 of 32, and 5 with a helper    |
-| Science          | 3-5                | 25 + 14 of 40, and 1 with a helper   | 25 + 14 of 40, and 1 with a helper   |
+| Science          | 3-5                | 27 + 12 of 40, and 1 with a helper   | 27 + 12 of 40, and 1 with a helper   |
 | Science          | 6-8                | 52 + 15 of 89                        | 52 + 15 of 89                        |
 | Science          | 9-12               | 33 + 116 of 217                      | 33 + 116 of 217                      |
 | Social studies   | K-2                | 10 + 19 of 53, and 2 with a helper   | 10 + 19 of 53, and 2 with a helper   |

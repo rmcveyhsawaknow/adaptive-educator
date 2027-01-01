@@ -75,6 +75,17 @@
       "sources": ["larc", "uow"]
     },
     {
+      "id": "reach",
+      "type": "image",
+      "title": "Up and down from home",
+      "image": {
+        "src": "media/finger-map.svg",
+        "alt": "A keyboard in four colors. Each color shows the keys of one finger pair: little, ring, middle and pointer finger."
+      },
+      "body": "From home, each finger reaches up and down to its own keys. The left middle finger types D, and also E and C. The right pointer finger types J, and also U, M, H, Y and N. The color shows which finger goes to which key. After each letter, the finger goes back home.",
+      "sources": ["uow"]
+    },
+    {
       "id": "slow",
       "type": "text",
       "title": "Right, then fast",
@@ -192,12 +203,90 @@
       ]
     },
     {
+      "id": "also",
+      "type": "check",
+      "title": "Which finger?",
+      "item": {
+        "id": "finger-key",
+        "type": "match",
+        "skills": ["computing.systems.touch-type"],
+        "prompt": "Which finger types it? Start from the home row.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "E",
+            "right": "left middle finger"
+          },
+          {
+            "id": "p2",
+            "left": "U",
+            "right": "right pointer finger"
+          },
+          {
+            "id": "p3",
+            "left": "W",
+            "right": "left ring finger"
+          },
+          {
+            "id": "p4",
+            "left": "P",
+            "right": "right little finger"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which home key is right below it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "E is over D, U is over J, W is over S, and P is over the semicolon.",
+        "difficulty": -1.1,
+        "sources": ["uow"]
+      }
+    },
+    {
+      "id": "also-count",
+      "type": "check",
+      "title": "Count the right ones",
+      "item": {
+        "id": "count-right",
+        "type": "choice",
+        "skills": ["computing.systems.touch-type"],
+        "prompt": "Mia typed 40 words in 2 minutes. 6 have a mistake. How many right words is that in one minute?",
+        "options": [
+          {
+            "id": "a",
+            "text": "20",
+            "feedback": "Leave out the words with mistakes first."
+          },
+          {
+            "id": "b",
+            "text": "17"
+          },
+          {
+            "id": "c",
+            "text": "34",
+            "feedback": "That is for both minutes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "First take away the wrong words. Then divide.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "40 less 6 is 34 right words in two minutes. Half of 34 is 17.",
+        "difficulty": -1.1
+      }
+    },
+    {
       "id": "type-for-real",
       "title": "Type for two minutes",
       "type": "helper",
       "skills": ["computing.systems.touch-type"],
       "difficulty": -1.1,
-      "body": "1. Sit at a keyboard. Show your helper how you sit and where your fingers rest.\n2. Your helper picks a page of a book. You will type from it.\n3. Your helper sets a timer for two minutes. Type, and do not look at your fingers. Your helper watches your eyes.\n4. Count your words together. Leave out the ones with mistakes. Divide by two.\n5. Your goal is 15 words a minute in grade 3, 20 in grade 4 and 25 in grade 5. Not there yet? Practice on other days and come back to this page.",
+      "body": "1. Sit at a keyboard. Show your helper how you sit and where your fingers rest.\n2. Your helper picks a page of a book. You will type from it.\n3. Your helper sets a timer for two minutes. Type, and do not look at your fingers. Your helper watches your eyes.\n4. Count your words together. Leave out the ones with mistakes, and divide by two. No more than one word in ten should be wrong.\n5. Your goal is 15 words a minute in grade 3, 20 in grade 4 and 25 in grade 5. Not there yet? Practice on other days and come back to this page.",
       "minutes": 15,
       "things": ["a computer or a tablet with a real keyboard", "a book", "a timer", "a helper"],
       "lookFor": [
@@ -220,13 +309,19 @@
           "back": "slow"
         },
         {
+          "id": "few-mistakes",
+          "text": "Had a mistake in no more than one word in ten",
+          "must": true,
+          "back": "slow"
+        },
+        {
           "id": "reached-goal",
           "text": "Reached the goal for the grade, with only the right words counted",
           "must": true,
           "back": "slow"
         }
       ],
-      "enough": 4
+      "enough": 5
     }
   ]
 }

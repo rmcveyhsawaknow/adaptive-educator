@@ -1,8 +1,8 @@
 # Review of Matter in tiny pieces
 
 - Verdict: passed
-- Fingerprint: 48587285cefe6149
-- Reviewed: 2026-12-31
+- Fingerprint: 5cf5b487b4b68fcf
+- Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -43,3 +43,4 @@
 - 2026-12-31, [#1545](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1545), rechecked by the Quality team, not the author. Corrected: replies, names of the charts and the order in “Mix and judge”, and the order in “The mystery powder”. New: what a model of particles should show, a table of butter that melts, and a third test in “Graph the weights”. The lessons and the labs were played with the keyboard, in 3D and in flat view on a desktop. The warnings about goggles and tasting are unchanged. Can wait: in the task of the test, the step with the goggles has no reply of its own. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1545](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1545), rechecked by the Quality team, not the author. Corrected: in the lab where three pairs are mixed, the reply to a wrong card is true for each card and each chart now. In “graph the weights”, each step says the numbers that it needs. New: a test task that turns a list of weights into a graph (5-PS1-2). Both labs and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1545](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1545), rechecked by the Quality team, not the author. New: the lab “Build a model of sweet tea” and a test task about salt water that dries up. Both show that no particle is lost. The review asked for names of the trays that read well in a sentence, and they have them now. In code, one piece too many was tried on both trays “before”: the lab says so and does not end. The lab and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.
+- 2027-01-01, [#1549](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1549), rechecked by the Quality team, not the author. Corrected: in the test task with the salt water, a tray that loses a piece later costs its point, and the goal says to take new pieces for each tray. This was tried in code before and after the change. Right work in any order keeps all points, also after a slip that was mended. Four replies of the lab are true now for a piece on a “before” tray. The lab and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read.

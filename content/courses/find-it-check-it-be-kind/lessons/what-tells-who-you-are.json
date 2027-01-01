@@ -235,6 +235,80 @@
       }
     },
     {
+      "id": "also-when",
+      "type": "check",
+      "title": "A good reason?",
+      "item": {
+        "id": "good-reason",
+        "type": "match",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "Is it all right to share this private thing?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Yes, she needs it to help you.",
+            "right": "A doctor asks your mom for your birth date."
+          },
+          {
+            "id": "p2",
+            "left": "Yes, they must be able to reach your family.",
+            "right": "Your school asks for your phone number at home."
+          },
+          {
+            "id": "p3",
+            "left": "No, it does not need it.",
+            "right": "A quiz about cats asks for your address."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do they need it for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ask: who wants it, and what for? A doctor and a school have a good reason. A quiz has none.",
+        "difficulty": -0.6,
+        "sources": ["va-kids"]
+      }
+    },
+    {
+      "id": "also-name",
+      "type": "check",
+      "title": "A long name",
+      "item": {
+        "id": "what-is-pii",
+        "type": "choice",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "What does **personally identifiable information** mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "all that can tell who you are or where to find you"
+          },
+          {
+            "id": "b",
+            "text": "all that you like and do not like",
+            "feedback": "Many people like the same things."
+          },
+          {
+            "id": "c",
+            "text": "all files on your tablet",
+            "feedback": "A photo of a tree does not tell who you are."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "“Identify” means to find out who someone is.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Your full name, address, birth date, phone number and face can tell who you are. So keep them private.",
+        "difficulty": -0.6,
+        "sources": ["iu-pii"]
+      }
+    },
+    {
       "id": "why",
       "type": "example",
       "title": "Aunt or game",

@@ -1,0 +1,260 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-format",
+  "title": "Which format?",
+  "summary": "Compare formats, convert files, and put them together in one report.",
+  "skills": ["computing.data.format-trade-offs"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "place": {
+    "bay": "control"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-321",
+        "type": "choice",
+        "skills": ["computing.data.file-plan"],
+        "prompt": "What does the 1 in 3-2-1 stand for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one copy in another place"
+          },
+          {
+            "id": "b",
+            "text": "one person who has the password",
+            "feedback": "It is about copies."
+          },
+          {
+            "id": "c",
+            "text": "one folder for all files",
+            "feedback": "It is about copies."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What if there is a fire?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One copy is far enough away that a fire cannot take them all.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Squares",
+      "body": "The club makes a poster of its station. On the tablet, the photo looked great. On paper, one meter wide, the tank is made of squares. What went wrong?"
+    },
+    {
+      "id": "zoom",
+      "type": "image",
+      "title": "Pixels or paths",
+      "image": {
+        "src": "media/zoom.svg",
+        "alt": "Left: a dark diamond made of large squares. Right: the same diamond with smooth edges."
+      },
+      "body": "Photos are made of **pixels**. If you enlarge them, the squares show. Drawings can be made of *paths* instead: “a line from here to there.” These are **vector** files, such as svg. The computer draws them again at any size, always sharp. So logos and plans are vectors, and photos are pixels.",
+      "sources": ["udel"]
+    },
+    {
+      "id": "resolution",
+      "type": "text",
+      "title": "How many pixels?",
+      "body": "How many pixels does print need? A good print has about 300 pixels for each inch. A photo that is 6 inches wide needs $6 \\times 300 = 1{,}800$ pixels. This is called *resolution*. On a screen, fewer will do.",
+      "sources": ["udel"]
+    },
+    {
+      "id": "lossy",
+      "type": "text",
+      "title": "Squeeze it",
+      "body": "Large files get squeezed, or *compressed*. **Lossless** keeps every bit: png for pictures, wav keeps all of a sound. **Lossy** leaves out what you hardly notice: jpg and mp3. That makes them much smaller, and what is gone is gone. Each time you save a jpg again, it can lose more.",
+      "sources": ["udel", "iowa"]
+    },
+    {
+      "id": "formats",
+      "type": "image",
+      "title": "Who can open it?",
+      "image": {
+        "src": "media/formats.svg",
+        "alt": "Table of formats: jpg, png, svg, wav, mp3, csv, xlsx. For each, what is in it and what is kept or lost."
+      },
+      "body": "Can others open it? A **csv** file is a table as plain text. Nearly any program can read it, also in twenty years. But colors, formulas and charts are gone. An **xlsx** file keeps them, but needs a program that knows it.",
+      "sources": ["pitt-open", "iowa"]
+    },
+    {
+      "id": "convert",
+      "type": "text",
+      "title": "Convert it",
+      "body": "To *convert* is to save a file in another format. Open it, choose “Save as” or “Export,” and pick the format. Look at the result. And keep the first file: from wav to mp3 is easy, but the way back does not bring back what was lost.",
+      "sources": ["pitt-open", "iowa"]
+    },
+    {
+      "id": "combine",
+      "type": "text",
+      "title": "One report from many files",
+      "body": "A report puts several formats together: text, a photo as jpg, a plan as svg, a chart from the csv file. At the end, export it as pdf. Then it looks the same on each device. Keep the parts, too, so you can still change them."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A raw photo has $3{,}000 \\times 2{,}000$ pixels, and 3 bytes for each. How large is it? As a jpg, it has 2 megabytes. How much smaller is that?",
+      "work": [
+        "$3{,}000 \\times 2{,}000 = 6{,}000{,}000$ pixels",
+        "$6{,}000{,}000 \\times 3 = 18{,}000{,}000$ bytes, about 18 megabytes",
+        "$18 \\div 2 = 9$"
+      ],
+      "answer": "The jpg needs only one ninth of the room. For a web page that is a good trade. For a scan that you still want to work on, it is not."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-formats",
+        "type": "match",
+        "skills": ["computing.data.format-trade-offs"],
+        "prompt": "Match each need with a format.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a logo for a pen and for a bus",
+            "right": "svg"
+          },
+          {
+            "id": "p2",
+            "left": "a photo on a web page",
+            "right": "jpg"
+          },
+          {
+            "id": "p3",
+            "left": "a recording you still want to edit",
+            "right": "wav"
+          },
+          {
+            "id": "p4",
+            "left": "readings that any program can open",
+            "right": "csv"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one must stay sharp? Which one must keep all?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Paths stay sharp, jpg is small, wav keeps all, and csv is plain text.",
+        "difficulty": 1,
+        "sources": ["udel", "iowa", "pitt-open"]
+      },
+      "others": [
+        {
+          "id": "try-vector",
+          "type": "choice",
+          "skills": ["computing.data.format-trade-offs"],
+          "prompt": "You enlarge a drawing ten times, and its edges stay smooth. What kind of file is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a jpg made of pixels",
+              "feedback": "You would see squares."
+            },
+            {
+              "id": "b",
+              "text": "a vector file made of paths"
+            },
+            {
+              "id": "c",
+              "text": "a csv file made of numbers and commas",
+              "feedback": "That is a table."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which kind has no squares?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The computer draws the paths again at the new size.",
+          "difficulty": 0.5,
+          "sources": ["udel"]
+        },
+        {
+          "id": "try-csv",
+          "type": "choice",
+          "skills": ["computing.data.format-trade-offs"],
+          "prompt": "Mateo saves a table with colors, a formula and a chart as csv. Then he opens the csv. What does he find?",
+          "options": [
+            {
+              "id": "a",
+              "text": "everything, only smaller",
+              "feedback": "Plain text cannot hold a chart."
+            },
+            {
+              "id": "b",
+              "text": "nothing at all, since a csv file is always empty",
+              "feedback": "The values are there."
+            },
+            {
+              "id": "c",
+              "text": "the values, without colors, formula or chart"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can plain text hold?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A csv holds plain text: the values and the commas between them.",
+          "difficulty": 1.5,
+          "sources": ["pitt-open"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Ready to print?",
+      "item": {
+        "id": "print-pixels",
+        "type": "numeric",
+        "skills": ["computing.data.format-trade-offs"],
+        "prompt": "A photo should be printed 8 inches wide, with 300 pixels for each inch. How many pixels wide must it be?",
+        "answer": 2400,
+        "unit": "pixels",
+        "hints": [
+          {
+            "text": "Multiply the inches by the pixels for each inch.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$8 \\times 300 = 2{,}400$ pixels.",
+        "difficulty": 1,
+        "sources": ["udel"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "From jpg to png?",
+      "problem": "The club has only the small jpg of its logo. Can it make a sharp one-meter poster by saving it as png?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does png keep?", "Can it bring back what is gone?"],
+      "answer": "No. A png keeps every pixel it gets, but it cannot add new ones. They have to draw the logo again as a vector file."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you pack the report of the club. After that, you do it for real."
+    }
+  ]
+}

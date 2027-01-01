@@ -71,6 +71,13 @@
       "sources": ["lamar"]
     },
     {
+      "id": "bad-content",
+      "type": "text",
+      "title": "Not right for kids",
+      "body": "Now and then, a page shows something that is not right for kids: something cruel, scary or only for adults. That is not your fault. Close it or turn the screen over, and tell an adult you trust. They can report it, so that it is taken down. Do not send it on, not even as a joke.",
+      "sources": ["ftc-heads", "ri-kids"]
+    },
+    {
       "id": "others",
       "type": "text",
       "title": "Spam, clickbait, pop-ups",
@@ -81,7 +88,7 @@
       "id": "do",
       "type": "text",
       "title": "What you do",
-      "body": "What helps? Do not click. Do not answer. Close a pop-up with the X of the window or tab. Download only from places that an adult you trust has picked. Buy nothing without asking. And if you did click: tell an adult right away. They will be glad that you told them.",
+      "body": "What helps? Do not click. Do not answer. Close a pop-up with the X of the window or tab. Download only from places that an adult you trust has picked. Some games sell coins for real money. Buy nothing without asking. And if you did click: tell an adult right away. They will be glad that you told them.",
       "sources": ["arizona", "cu-popups", "va-kids", "ftc-heads"]
     },
     {
@@ -234,6 +241,80 @@
         "explanation": "One wants your PIN, one watches you in secret, and one only wants your click.",
         "difficulty": -0.6,
         "sources": ["arizona", "lamar", "uf-clickbait"]
+      }
+    },
+    {
+      "id": "also-download",
+      "type": "check",
+      "title": "Before you download",
+      "item": {
+        "id": "safe-download",
+        "type": "choice",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "Theo wants a drawing program. What is the safe way?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He takes the first page that says “free, fast, now.”",
+            "feedback": "Malware likes to hide there."
+          },
+          {
+            "id": "b",
+            "text": "He asks in a game chat for a link.",
+            "feedback": "He does not know who sends it."
+          },
+          {
+            "id": "c",
+            "text": "He asks an adult, and they get it from the store of the tablet."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where does it come from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A download can bring a virus or spyware. The store and an adult help to keep them out.",
+        "difficulty": -0.6,
+        "sources": ["lamar", "cu-popups"]
+      }
+    },
+    {
+      "id": "also-what-do",
+      "type": "check",
+      "title": "What now?",
+      "item": {
+        "id": "what-to-do",
+        "type": "match",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "What do you do?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A pop-up says that you won a phone.",
+            "right": "close it, and type nothing"
+          },
+          {
+            "id": "p2",
+            "left": "A game wants to sell you 100 coins.",
+            "right": "ask an adult before you buy"
+          },
+          {
+            "id": "p3",
+            "left": "A page shows something cruel that is not for kids.",
+            "right": "close it, and tell an adult"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does it want your data, your money, or does it scare you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Close it, ask, or tell. Online, you never have to solve it alone.",
+        "difficulty": -0.6,
+        "sources": ["ftc-heads", "ri-kids"]
       }
     },
     {

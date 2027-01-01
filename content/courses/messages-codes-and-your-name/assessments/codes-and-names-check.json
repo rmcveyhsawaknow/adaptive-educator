@@ -1,0 +1,1165 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "codes-and-names-check",
+  "minutes": 45,
+  "title": "Show what you can do",
+  "summary": "Thirty-three questions and tasks about codes, messages, your name online, rules, rights and work with many people.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "bases",
+      "title": "Binary and hex",
+      "domains": ["computing.data.number-bases"],
+      "floor": 0.25
+    },
+    {
+      "id": "codes",
+      "title": "Many codes",
+      "domains": ["computing.data.many-codes"],
+      "floor": 0.25
+    },
+    {
+      "id": "messages",
+      "title": "Messages",
+      "domains": ["computing.design.write-for-the-reader"],
+      "floor": 0.25
+    },
+    {
+      "id": "identity",
+      "title": "Your name online",
+      "domains": ["computing.design.online-identity"],
+      "floor": 0.25
+    },
+    {
+      "id": "bullying",
+      "title": "Bullying and rules",
+      "domains": ["computing.design.against-bullying"],
+      "floor": 0.25
+    },
+    {
+      "id": "rights",
+      "title": "Rights and licenses",
+      "domains": ["computing.design.rights-and-licenses"],
+      "floor": 0.25
+    },
+    {
+      "id": "hands",
+      "title": "Many hands",
+      "domains": ["computing.design.many-hands"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-why-binary",
+      "type": "choice",
+      "skills": ["computing.data.number-bases"],
+      "prompt": "Why does a chip store a song as 0s and 1s?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Songs are made of numbers when they are sung.",
+          "feedback": "They are sound. The computer turns them into numbers."
+        },
+        {
+          "id": "b",
+          "text": "Its switches know only two states, off and on."
+        },
+        {
+          "id": "c",
+          "text": "0 and 1 are the only numbers that all people in the world can read.",
+          "feedback": "The chip does not care what people can read."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is a chip made of?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All that a computer stores, sends or changes has to become a pattern of on and off.",
+      "difficulty": 0,
+      "sources": ["etsu"]
+    },
+    {
+      "id": "t-read",
+      "type": "numeric",
+      "skills": ["computing.data.number-bases"],
+      "prompt": "Which decimal number is the binary number 1010011?",
+      "answer": 83,
+      "hints": [
+        {
+          "text": "Write 64, 32, 16, 8, 4, 2, 1 above the digits.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$64 + 16 + 2 + 1 = 83$.",
+      "difficulty": 0.5,
+      "sources": ["etsu"]
+    },
+    {
+      "id": "t-write",
+      "type": "task",
+      "skills": ["computing.data.number-bases"],
+      "prompt": "Write the number 102 in bits.",
+      "goal": "The place values from left to right are 128, 64, 32, 16, 8, 4, 2, 1. Lay eight bits for the decimal number 102 on the rack “Number”: a 1 for each value that you need, and a 0 for each one that you do not need. Then take a close look at the rack.",
+      "difficulty": 0.5,
+      "explanation": "$102 = 64 + 32 + 4 + 2$, so the bits are 0110 0110.",
+      "points": 2,
+      "materials": [
+        {
+          "id": "n-rack",
+          "name": "Rack “Number”",
+          "equipment": "row"
+        },
+        {
+          "id": "off",
+          "name": "Bit “0”",
+          "equipment": "word-card",
+          "quantity": 7
+        },
+        {
+          "id": "on",
+          "name": "Bit “1”",
+          "equipment": "word-card",
+          "quantity": 6
+        }
+      ],
+      "stages": [
+        {
+          "id": "bits",
+          "title": "Write it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "see-n",
+              "instruction": "Lay eight bits for 102 on the rack. Then take a close look at it.",
+              "action": "inspect",
+              "target": "n-rack",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "off-on-on-off-off-on-on-off"
+              },
+              "feedback": "Add up the place values of your ones: 64, 32, 4 and 2 make 102.",
+              "stays": true,
+              "until": ["n-rack", "off", "on"]
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-hex",
+      "type": "choice",
+      "skills": ["computing.data.number-bases"],
+      "prompt": "Which hex number stands for the bits **1101 0111**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "D7"
+        },
+        {
+          "id": "b",
+          "text": "13 7",
+          "feedback": "You took 13 for the first group. In hex it has one sign."
+        },
+        {
+          "id": "c",
+          "text": "7D",
+          "feedback": "You swapped the two groups."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Take four bits at a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1101 is 13, which is D. 0111 is 7.",
+      "difficulty": 1,
+      "sources": ["etsu"]
+    },
+    {
+      "id": "t-same",
+      "type": "match",
+      "skills": ["computing.data.many-codes"],
+      "prompt": "In the shared table, the letter T has the number 84. Match each code with the way it writes T.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "decimal",
+          "right": "84"
+        },
+        {
+          "id": "p2",
+          "left": "binary",
+          "right": "0101 0100"
+        },
+        {
+          "id": "p3",
+          "left": "hex",
+          "right": "54"
+        },
+        {
+          "id": "p4",
+          "left": "Morse",
+          "right": "one long signal"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one has only 0 and 1? Which one is not a number at all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$84 = 64 + 16 + 4$, so 0101 0100. In groups of four that is 5 and 4. Morse writes T with one signal.",
+      "difficulty": 1,
+      "sources": ["etsu"]
+    },
+    {
+      "id": "t-holes",
+      "type": "task",
+      "skills": ["computing.data.many-codes"],
+      "prompt": "Find out how the census machine reads its code.",
+      "goal": "Set the view of the machine so that it is cut open. Stop it at the step in which the press comes down on the card. Then take a close look at the parts that feel where the holes are.",
+      "difficulty": 1,
+      "explanation": "The pins feel the holes. Over paper, a pin is held up. Over a hole, it goes through. So each place on the card has one of two states, as a bit does.",
+      "points": 2,
+      "materials": [
+        {
+          "id": "test-machine",
+          "name": "Census machine",
+          "equipment": "study-model",
+          "model": "census-tabulator"
+        }
+      ],
+      "stages": [
+        {
+          "id": "find",
+          "title": "Read the card",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "open",
+              "instruction": "Set the view so that the machine is cut open.",
+              "action": "set",
+              "target": "test-machine",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "Only with the view that is cut open can you see the parts inside.",
+              "stays": true
+            },
+            {
+              "id": "stop",
+              "instruction": "Stop at the step in which the press comes down.",
+              "action": "set",
+              "target": "test-machine",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "The card lies ready first. Then the press comes down, and only then do the dials count.",
+              "stays": true
+            },
+            {
+              "id": "look",
+              "instruction": "Take a close look at the parts that feel the holes.",
+              "action": "inspect",
+              "target": "test-machine-pins",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which parts go through a hole and stop on paper?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-color",
+      "type": "choice",
+      "skills": ["computing.data.many-codes"],
+      "prompt": "A web page has the color *#A00000*. What do you see?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a dark blue",
+          "feedback": "The last pair is blue, and it is 00."
+        },
+        {
+          "id": "b",
+          "text": "white, since most of it is zero",
+          "feedback": "Zero means that this light is off. White needs all three."
+        },
+        {
+          "id": "c",
+          "text": "a dark red"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which pair is not 00?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Red A0, green 00, blue 00: only red light, and not at full strength.",
+      "difficulty": 0.5,
+      "sources": ["csu-color"]
+    },
+    {
+      "id": "t-choose-code",
+      "type": "choice",
+      "skills": ["computing.data.many-codes"],
+      "prompt": "A bus shows if it is on time. The driver’s office wants to find out how late buses are on average. In which form should the bus send the data, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "as a green or a red light, since that is easy to see",
+          "feedback": "A light does not say how late."
+        },
+        {
+          "id": "b",
+          "text": "as minutes, since they can be added up"
+        },
+        {
+          "id": "c",
+          "text": "as a sentence such as “We are a bit late today,” since people like that",
+          "feedback": "No program can work out an average from it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What must be done with the data?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The job is to work out an average. That needs numbers in one unit. For the people at the stop, the light may be best.",
+      "difficulty": 1.5,
+      "sources": ["csta"]
+    },
+    {
+      "id": "t-runs",
+      "type": "choice",
+      "skills": ["computing.data.many-codes"],
+      "prompt": "Two codes for the same row of a picture: *0000000011* and *8 white, 2 black*. When is the second one shorter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "when long parts of the row have one color"
+        },
+        {
+          "id": "b",
+          "text": "when each square differs from the next",
+          "feedback": "Then there is a new run for each square."
+        },
+        {
+          "id": "c",
+          "text": "always, since words are shorter than bits",
+          "feedback": "For a row such as 0101010101 it is longer."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Try it with 0101010101.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It counts runs. A few long runs are short to write.",
+      "difficulty": 1
+    },
+    {
+      "id": "t-mail",
+      "type": "order",
+      "skills": ["computing.design.write-for-the-reader"],
+      "prompt": "A formal email to a museum. Put its parts in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Subject: Visit of class 7B on May 12"
+        },
+        {
+          "id": "b",
+          "text": "Dear Mr. Okoro,"
+        },
+        {
+          "id": "c",
+          "text": "We are 24 students and would like to see the maps. Is May 12 possible?"
+        },
+        {
+          "id": "d",
+          "text": "Thank you very much,"
+        },
+        {
+          "id": "e",
+          "text": "Ana Silva, class 7B, Bay School"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does he see first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Subject, greeting, what it is about, thanks, name.",
+      "difficulty": 0.5,
+      "sources": ["kansas"]
+    },
+    {
+      "id": "t-revise",
+      "type": "choice",
+      "skills": ["computing.design.write-for-the-reader"],
+      "prompt": "Ben wrote to a neighbor he hardly knows: “your dog barks ALL NIGHT. do something!!” How should he revise it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“your dog barks all night. do something :)”",
+          "feedback": "A smiley does not make an order polite."
+        },
+        {
+          "id": "b",
+          "text": "“Hello Mr. Hale, I hear your dog at night. Could we talk about it? Ben”"
+        },
+        {
+          "id": "c",
+          "text": "“To whom it may concern: Hereby I demand that the animal be silent at once.”",
+          "feedback": "It is formal, but it is still an order, and it is cold."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How would it sound at his door?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It greets, says what is wrong, asks and gives a name. No shouting, no blame.",
+      "difficulty": 1,
+      "sources": ["uw-netiquette"]
+    },
+    {
+      "id": "t-medium",
+      "type": "match",
+      "skills": ["computing.design.write-for-the-reader"],
+      "prompt": "Which words fit which place?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "text to a friend",
+          "right": "“Running late, save me a seat :)”"
+        },
+        {
+          "id": "p2",
+          "left": "email to an office",
+          "right": "“Dear Ms. Cole, I have a question about my library card.”"
+        },
+        {
+          "id": "p3",
+          "left": "public comment",
+          "right": "“Thank you for the video. At 2:10 I think the date is wrong.”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who will read it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Short and warm for a friend, formal for an office, polite and clear for all to read.",
+      "difficulty": 0,
+      "sources": ["uw-netiquette"]
+    },
+    {
+      "id": "t-netiquette",
+      "type": "choice",
+      "skills": ["computing.design.write-for-the-reader"],
+      "prompt": "In a game forum, people insult each other in each second post. What is most likely to happen, and what should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The best players join, and you should insult them, too.",
+          "feedback": "Good members leave such a place."
+        },
+        {
+          "id": "b",
+          "text": "Nothing happens, since it is not real life.",
+          "feedback": "Real people read it."
+        },
+        {
+          "id": "c",
+          "text": "Good members leave. Report the insults."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Would you like to stay there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without manners, a community falls apart. The report button brings a moderator.",
+      "difficulty": 0.5,
+      "sources": ["uw-netiquette"]
+    },
+    {
+      "id": "t-forever",
+      "type": "choice",
+      "skills": ["computing.design.online-identity"],
+      "prompt": "Kim is 12 and writes angry reviews under her full name. At 17 she looks for a job. What can happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The firm finds the old reviews in a search."
+        },
+        {
+          "id": "b",
+          "text": "Nothing, since posts vanish after a year.",
+          "feedback": "They stay until someone takes them down, and copies stay longer."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, since a firm looks only at grades.",
+          "feedback": "Many people look up a name online."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who may search for her name?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What you do online adds up under your name, and it can be found years later.",
+      "difficulty": 0.5,
+      "sources": ["case-western", "nsw-footprint"]
+    },
+    {
+      "id": "t-effects",
+      "type": "multi",
+      "skills": ["computing.design.online-identity"],
+      "prompt": "Omar’s name brings up four things. Which ones could **help** him to get a place in a science camp? Choose **all**.",
+      "options": [
+        {
+          "id": "a",
+          "text": "his video on how to build a bird feeder"
+        },
+        {
+          "id": "b",
+          "text": "a comment in which he calls a girl ugly",
+          "feedback": "That would harm him, and it hurt her."
+        },
+        {
+          "id": "c",
+          "text": "a kind answer that explains fractions to a stranger"
+        },
+        {
+          "id": "d",
+          "text": "his name in the list of helpers of a river clean-up"
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Which ones show skill or kindness?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A footprint can harm, and it can help. It shows what someone can do, and how they treat others.",
+      "difficulty": 1,
+      "sources": ["case-western", "nsw-footprint"]
+    },
+    {
+      "id": "t-manage",
+      "type": "choice",
+      "skills": ["computing.design.online-identity"],
+      "prompt": "Zoe starts looking for a summer job. She finds an old account with a rude joke under her name. What should she do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave it, since it is years old.",
+          "feedback": "An employer may still read it."
+        },
+        {
+          "id": "b",
+          "text": "Delete the joke, close the account, and set profiles to private."
+        },
+        {
+          "id": "c",
+          "text": "Open a second account under the name of someone else.",
+          "feedback": "To act as someone else harms them."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can she change herself?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She cannot be sure that no copy is left, but she shows who she is now. And she can add good things.",
+      "difficulty": 1,
+      "sources": ["case-western", "nsw-footprint"]
+    },
+    {
+      "id": "t-identity",
+      "type": "choice",
+      "skills": ["computing.design.online-identity"],
+      "prompt": "Leo has no idea who he is “online.” He says, “I never post anything, so I have no digital identity.” Why is he wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Everyone gets one from the state at the age of 13.",
+          "feedback": "No one gives it out. It grows."
+        },
+        {
+          "id": "b",
+          "text": "He will have to post one day, or he will not find any friends.",
+          "feedback": "He does not have to post."
+        },
+        {
+          "id": "c",
+          "text": "Searches, apps and posts by others draw a picture of him, too."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who else writes about him? What do apps store?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A part of the trail is made without a post, and a part by others.",
+      "difficulty": 1.5,
+      "sources": ["nsw-footprint"]
+    },
+    {
+      "id": "t-kinds",
+      "type": "match",
+      "skills": ["computing.design.against-bullying"],
+      "prompt": "Which kind of cyberbullying is it?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "rumors",
+          "right": "“Did you hear? Ina steals!” It is not true."
+        },
+        {
+          "id": "p2",
+          "left": "impersonation",
+          "right": "Someone writes insults from an account with Ali’s name and photo."
+        },
+        {
+          "id": "p3",
+          "left": "threat",
+          "right": "“Bring me your headphones tomorrow, or you will be sorry.”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is done to the person?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A false story, a false name, words that make someone afraid.",
+      "difficulty": 1,
+      "sources": ["ucla-cyberbullying"]
+    },
+    {
+      "id": "t-signs",
+      "type": "choice",
+      "skills": ["computing.design.against-bullying"],
+      "prompt": "Which change could be a **sign** that a friend is being bullied online?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She stays away from school and turns her phone over when it buzzes."
+        },
+        {
+          "id": "b",
+          "text": "She has learned a new song and sings it all day long.",
+          "feedback": "That is no reason to worry."
+        },
+        {
+          "id": "c",
+          "text": "She wants to sit by the window.",
+          "feedback": "Many people like that."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What has changed for the worse?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She avoids school, and she is afraid of messages. Ask her how she is.",
+      "difficulty": 0.5,
+      "sources": ["nctsn-effects"]
+    },
+    {
+      "id": "t-harm-all",
+      "type": "choice",
+      "skills": ["computing.design.against-bullying"],
+      "prompt": "Ray writes cruel things about a boy for weeks. Whom does it harm in the end?",
+      "options": [
+        {
+          "id": "a",
+          "text": "only the boy",
+          "feedback": "What about those who read it, and Ray?"
+        },
+        {
+          "id": "b",
+          "text": "no one, if the boy never reads it",
+          "feedback": "Others read it and treat him differently."
+        },
+        {
+          "id": "c",
+          "text": "the boy, those who watch, and Ray himself"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who else is part of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The boy suffers. Those who watch may feel unsafe. Ray can get into trouble at school and with the law, and lose the trust of others.",
+      "difficulty": 1.5,
+      "sources": ["nctsn-effects", "louisiana"]
+    },
+    {
+      "id": "t-handle",
+      "type": "choice",
+      "skills": ["computing.design.against-bullying"],
+      "prompt": "Someone posts a photo of Ivy with a mean text. Ivy asks you for help. What is the best plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Post a mean photo of the one who did it, so that it stops.",
+          "feedback": "That makes it grow, and then you bully, too."
+        },
+        {
+          "id": "b",
+          "text": "Save it, report it to the site, and go to an adult together."
+        },
+        {
+          "id": "c",
+          "text": "Tell Ivy to wait until people forget it, and to stay off the Internet.",
+          "feedback": "It is not her fault, and it may get worse."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What stops it? Who can act?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The proof is safe, the site can remove it, and an adult can act. And Ivy is not alone.",
+      "difficulty": 1
+    },
+    {
+      "id": "t-aup",
+      "type": "choice",
+      "skills": ["computing.design.against-bullying"],
+      "prompt": "A new class writes an acceptable use policy for its laptops. Which line belongs in it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The library opens at eight.”",
+          "feedback": "That is useful, but it is not about using the network."
+        },
+        {
+          "id": "b",
+          "text": "“Use only your own account.”"
+        },
+        {
+          "id": "c",
+          "text": "“Laptops were invented to be carried.”",
+          "feedback": "That is a fact, not a rule for use."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which line protects people or data?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A policy says how to use the network, so that people and their data are safe.",
+      "difficulty": 0.5,
+      "sources": ["chicago-policy"]
+    },
+    {
+      "id": "t-improper",
+      "type": "match",
+      "skills": ["computing.design.against-bullying"],
+      "prompt": "Match each case with the reason why it is not all right.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Eva reads the mail of a friend with a guessed password.",
+          "right": "No permission to enter: against the law."
+        },
+        {
+          "id": "p2",
+          "left": "Tim sends on a cruel video, “so that you see how bad it is.”",
+          "right": "He spreads improper content."
+        },
+        {
+          "id": "p3",
+          "left": "Lou puts a game on the school laptop on her own.",
+          "right": "It breaks the acceptable use policy."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it about entering, about spreading, or about the rules of the school?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To enter without permission is against the law. Improper content is reported, not sent on. The policy says which programs may be on the laptop.",
+      "difficulty": 1,
+      "sources": ["law-computers", "chicago-policy"]
+    },
+    {
+      "id": "t-three",
+      "type": "match",
+      "skills": ["computing.design.rights-and-licenses"],
+      "prompt": "What is it?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "plagiarism",
+          "right": "Pia hands in a poem from 1850 as her own."
+        },
+        {
+          "id": "p2",
+          "left": "copyright infringement",
+          "right": "Jan puts a new game online for all, and names its maker."
+        },
+        {
+          "id": "p3",
+          "left": "fair use",
+          "right": "Mo shows ten seconds of a film in a talk about it, and names it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it about honesty or about rights?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The old poem is free to use, but it is not hers. Jan had no right to share. Mo uses a small part to comment on it.",
+      "difficulty": 1,
+      "sources": ["csu-plagiarism", "law-fair-use"]
+    },
+    {
+      "id": "t-follow",
+      "type": "choice",
+      "skills": ["computing.design.rights-and-licenses"],
+      "prompt": "What can follow if someone shares films that they have no right to share?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A court can make them pay money."
+        },
+        {
+          "id": "b",
+          "text": "Nothing, if they did not know about it.",
+          "feedback": "A court can ask for less then, but it can still ask for money."
+        },
+        {
+          "id": "c",
+          "text": "The film loses its copyright, and then all people may use it freely.",
+          "feedback": "The rights stay with the maker."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is it only a school rule?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Copyright is a law. Those who break it may have to pay.",
+      "difficulty": 0.5,
+      "sources": ["law-damages"]
+    },
+    {
+      "id": "t-fair",
+      "type": "choice",
+      "skills": ["computing.design.rights-and-licenses"],
+      "prompt": "A teacher puts one page of a 300-page workbook on a slide to discuss a drawing in it. Later, the class wants to copy all 300 pages, so that no one has to buy the book. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both are fair use, since both are for school.",
+          "feedback": "“For school” alone does not decide."
+        },
+        {
+          "id": "b",
+          "text": "Neither is fair use, since the book has copyright.",
+          "feedback": "Fair use is made for works with copyright."
+        },
+        {
+          "id": "c",
+          "text": "The first is most likely fair use. The second is not."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How much? And what does it do to the sales?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One page to discuss is a small part and harms no sales. The whole book takes the place of buying it.",
+      "difficulty": 1.5,
+      "sources": ["law-fair-use"]
+    },
+    {
+      "id": "t-software",
+      "type": "choice",
+      "skills": ["computing.design.rights-and-licenses"],
+      "prompt": "A clinic has money, but no one who can program. If its program fails at night, a firm must help at once. Which fits, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "open source, since its code never has faults",
+          "feedback": "Every program can have faults, open or not."
+        },
+        {
+          "id": "b",
+          "text": "proprietary, with a contract for help day and night"
+        },
+        {
+          "id": "c",
+          "text": "open source, since the clinic can repair the code itself",
+          "feedback": "No one there can program."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the clinic need most?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Its need is quick help, not a change in the code. Some firms sell help for open programs, too, and that would also fit.",
+      "difficulty": 1.5,
+      "sources": ["stanford-open", "capitol-tech"]
+    },
+    {
+      "id": "t-cite",
+      "type": "order",
+      "skills": ["computing.design.rights-and-licenses"],
+      "prompt": "Cite a photo from the web. Put the parts in the order of the pattern in the lesson.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Lang, T."
+        },
+        {
+          "id": "b",
+          "text": "(2024)."
+        },
+        {
+          "id": "c",
+          "text": "Harbor at night"
+        },
+        {
+          "id": "d",
+          "text": "[Photograph]."
+        },
+        {
+          "id": "e",
+          "text": "OpenPics. openpics.example/harbor"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who comes first? The link comes last.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Maker, date, title, what it is, site with link.",
+      "difficulty": 1,
+      "sources": ["miami-cite"]
+    },
+    {
+      "id": "t-crowd",
+      "type": "choice",
+      "skills": ["computing.design.many-hands"],
+      "prompt": "A museum has 40,000 old letters. No program can read the handwriting. What is a good way to get them typed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One person types them all, so that they look alike.",
+          "feedback": "That would take many years."
+        },
+        {
+          "id": "b",
+          "text": "Many people type one letter each, and two others check it."
+        },
+        {
+          "id": "c",
+          "text": "Each person who visits types what they remember of a letter.",
+          "feedback": "That is not exact."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How can 5,000 people help?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a large job in small, equal pieces, with a check.",
+      "difficulty": 0.5,
+      "sources": ["nasa-zooniverse"]
+    },
+    {
+      "id": "t-votes",
+      "type": "choice",
+      "skills": ["computing.design.many-hands"],
+      "prompt": "20 people say which bird is in a photo. 13 say hawk, 7 say owl. The rule is 75%. What does the team write?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hawk, since most people say so",
+          "feedback": "13 of 20 is 65%."
+        },
+        {
+          "id": "b",
+          "text": "half hawk, half owl",
+          "feedback": "A bird is one or the other."
+        },
+        {
+          "id": "c",
+          "text": "nothing yet, and it asks more people or an expert"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many percent is 13 of 20?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "13 of 20 is 65%, and that is below 75%.",
+      "difficulty": 1,
+      "sources": ["nebraska"]
+    },
+    {
+      "id": "t-survey",
+      "type": "choice",
+      "skills": ["computing.design.many-hands"],
+      "prompt": "A class wants to know which game the school should buy for the yard. Which question works best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Which one should we buy: ball, rope or chess?”"
+        },
+        {
+          "id": "b",
+          "text": "“You want a new ball, too, don’t you?”",
+          "feedback": "It pushes for a yes."
+        },
+        {
+          "id": "c",
+          "text": "“Do you like balls and ropes, and what do you think of the yard?”",
+          "feedback": "It asks three things at once."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one leaves people free to choose?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is short, asks one thing and does not push. The answers can be counted.",
+      "difficulty": 1,
+      "sources": ["stony-brook"]
+    },
+    {
+      "id": "t-when",
+      "type": "match",
+      "skills": ["computing.design.many-hands"],
+      "prompt": "What fits best?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "live call",
+          "right": "The team has to decide today between two plans."
+        },
+        {
+          "id": "p2",
+          "left": "comments in the document",
+          "right": "Four people check the text, each at another time."
+        },
+        {
+          "id": "p3",
+          "left": "version history",
+          "right": "A part was deleted yesterday, and you need it back."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who needs whom at the same time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Deciding is faster live, checking can wait, and the history keeps older versions.",
+      "difficulty": 0.5,
+      "sources": ["wsu-documents"]
+    },
+    {
+      "id": "t-world",
+      "type": "choice",
+      "skills": ["computing.design.many-hands"],
+      "prompt": "A program is written by 80 people in 20 countries who have never met. What does the Internet make **harder** for them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to find people with new ideas",
+          "feedback": "That gets easier."
+        },
+        {
+          "id": "b",
+          "text": "to notice when someone feels hurt or did not understand"
+        },
+        {
+          "id": "c",
+          "text": "to work on it while others sleep",
+          "feedback": "That gets easier, since they work at different times."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you see in a face, but not in a comment?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More people and more ideas are easy to reach. But tone, jokes and feelings get lost, so they must write clearly and ask back.",
+      "difficulty": 1.5
+    }
+  ]
+}

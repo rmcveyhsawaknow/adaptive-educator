@@ -5,7 +5,7 @@
   "summary": "Know who makes the rules for markets, and how to check an adviser.",
   "skills": ["social-studies.economics.investor-protection"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 18,
   "steps": [
     {
       "id": "hook",
@@ -19,6 +19,84 @@
       "title": "Referees of the market",
       "body": "After the crash of 1929, Congress made two large laws. Companies that sell stock to the public must tell the truth about their business, their risks and their money, first when they start, and then again and again. The **Securities and Exchange Commission**, or SEC, makes sure that they do. It does not say if a stock is *good*. It makes sure that you can find out. States have their own offices for this.\n\n**Insider trading** is forbidden: if you know secret news from inside a firm, you may not use it to trade, and may not tip a friend. Otherwise nobody else would dare to play.",
       "sources": ["act-1933", "act-1934", "insider"]
+    },
+    {
+      "id": "try-sec",
+      "type": "check",
+      "title": "What does the SEC do?",
+      "item": {
+        "id": "sec-job",
+        "type": "multi",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "Which are tasks of the SEC? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "make firms publish their numbers and risks"
+          },
+          {
+            "id": "b",
+            "text": "tell people which stock is good",
+            "feedback": "It leaves this to you."
+          },
+          {
+            "id": "c",
+            "text": "go after people who trade on secret news"
+          },
+          {
+            "id": "d",
+            "text": "pay back what people lose when prices fall",
+            "feedback": "Nobody does this."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "What can a referee do, and what not?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The SEC makes sure that all can see the same facts. It does not choose for you.",
+        "difficulty": 1.8,
+        "sources": ["act-1934"]
+      }
+    },
+    {
+      "id": "try-harm",
+      "type": "check",
+      "title": "Who pays for the secret?",
+      "item": {
+        "id": "insider-pays",
+        "type": "choice",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "A manager knows that his firm’s new drug has failed. He sells all his shares today, at \\$40. Tomorrow the news comes out, and the price is \\$12. Who is harmed, and how?",
+        "options": [
+          {
+            "id": "a",
+            "text": "nobody, because each buyer agreed to the price",
+            "feedback": "The buyers did not know what he knew."
+          },
+          {
+            "id": "b",
+            "text": "the people who bought from him, and trust in the market"
+          },
+          {
+            "id": "c",
+            "text": "only the firm, because it loses its shares",
+            "feedback": "The firm does not own these shares."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the buyers not know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They paid \\$40 for something that he knew to be worth less. If this were normal, honest people would stay away, and firms would find less money. That is why full information matters to all.",
+        "difficulty": 2.3,
+        "sources": ["insider"]
+      }
     },
     {
       "id": "try-insider",
@@ -131,11 +209,121 @@
       "sources": ["adviser", "fiduciary", "diligence", "feel-good"]
     },
     {
+      "id": "try-duty",
+      "type": "check",
+      "title": "Two kinds of duty",
+      "item": {
+        "id": "duty-cases",
+        "type": "match",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "Match each case with the word.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "An adviser tells a client about a cheaper fund, although he earns less with it.",
+            "right": "fiduciary duty"
+          },
+          {
+            "id": "b",
+            "left": "A broker reads a fund’s report and asks for the client’s goals before he recommends it.",
+            "right": "due diligence"
+          },
+          {
+            "id": "c",
+            "left": "An adviser gets a bonus for selling one fund, and tells nobody.",
+            "right": "a hidden conflict"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about whose interest comes first, or about looking closely?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Fiduciary duty: your interest comes first. Due diligence: look closely before you advise. A conflict has to be on the table.",
+        "difficulty": 2.3,
+        "sources": ["fiduciary", "diligence", "adviser"]
+      }
+    },
+    {
       "id": "check",
       "type": "text",
       "title": "Check before you trust",
       "body": "1. *License*: is the person registered? Look in BrokerCheck, a free tool of the industry’s own watchdog, or call your state’s securities office.\n2. *Record*: are there complaints or penalties?\n3. *Education and certificates*: a certified financial planner has studied, passed an exam and must follow rules. Some titles can be bought in a weekend.\n4. *Experience*: with people like you?\n5. *Cost*: by the hour, a percent each year, or a commission? Who else pays you?\n\nWhy hire someone at all? For time, knowledge, a calm head, or a hard case such as an inheritance.",
       "sources": ["know", "feel-good"]
+    },
+    {
+      "id": "try-why-hire",
+      "type": "check",
+      "title": "Do I need one?",
+      "item": {
+        "id": "hire-why",
+        "type": "match",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "Match each person with the best reason to hire an adviser, or not to.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Ola inherits a house and a debt in two states.",
+            "right": "yes: a hard case needs knowledge"
+          },
+          {
+            "id": "b",
+            "left": "Jim sells everything each time prices fall.",
+            "right": "yes: he needs a calm head beside him"
+          },
+          {
+            "id": "c",
+            "left": "Pat puts \\$50 a month into one index fund.",
+            "right": "not now: it is simple, and advice would cost more"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What would an adviser add in each case?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People hire help for knowledge, time or calm. For a small and simple plan, it often costs more than it brings.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "try-lookup",
+      "type": "check",
+      "title": "Where do I look?",
+      "item": {
+        "id": "look-up",
+        "type": "choice",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "A “certified senior wealth expert” wants to invest your aunt’s savings. Where do you find out first if this person is registered and has complaints?",
+        "options": [
+          {
+            "id": "a",
+            "text": "on the person’s own web page",
+            "feedback": "There you find only what the person wants to show."
+          },
+          {
+            "id": "b",
+            "text": "in BrokerCheck, or at the state’s securities office"
+          },
+          {
+            "id": "c",
+            "text": "on the back of the business card",
+            "feedback": "Anyone can print a title there."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who keeps the records, and earns nothing with the sale?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "License and record show if the person may do this work and how it went. Certificates and years of experience show what they know. Some titles can be bought in a weekend.",
+        "difficulty": 2.3,
+        "sources": ["know"]
+      }
     },
     {
       "id": "worked",

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "debt-check",
-  "minutes": 34,
-  "title": "Show what you know: trouble and rights",
-  "summary": "Fourteen questions and one task about debt plans, help, rights and bankruptcy.",
+  "minutes": 24,
+  "title": "Show what you know: a way out of debt",
+  "summary": "Eleven questions and one task about plans, help and bankruptcy.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -110,19 +110,19 @@
       "entries": [
         {
           "id": "a",
-          "text": "List every debt, with its rate and minimum."
+          "text": "List every debt, and work out what is left after rent, food and power."
         },
         {
           "id": "b",
-          "text": "Work out what is left after rent, food and power."
-        },
-        {
-          "id": "c",
           "text": "Call the creditors, and ask for terms that fit this sum."
         },
         {
+          "id": "c",
+          "text": "Pay as agreed, and put the rest on the highest rate."
+        },
+        {
           "id": "d",
-          "text": "Pay the minimums, and put the rest on the highest rate."
+          "text": "When one debt is gone, move its payment to the next one."
         }
       ],
       "hints": [
@@ -131,7 +131,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "You need the list and the sum before you can make an offer. Then you pay by the plan.",
+      "explanation": "You need the debts and the sum before you can make an offer. Then you pay by the plan, and each debt that is gone frees money for the next.",
       "difficulty": 2.3,
       "sources": ["mi-debt"]
     },
@@ -214,7 +214,7 @@
         },
         {
           "id": "b",
-          "text": "The agency costs more, but the debts get paid."
+          "text": "The agency’s fee is higher, but the debts get paid."
         },
         {
           "id": "c",
@@ -271,168 +271,6 @@
       "sources": ["forbear", "foreclose"]
     },
     {
-      "id": "u-disclose",
-      "type": "choice",
-      "skills": ["social-studies.economics.credit-rights"],
-      "prompt": "Which law helps you see the full price of a loan before you sign?",
-      "options": [
-        {
-          "id": "a",
-          "text": "the Fair Debt Collection Practices Act",
-          "feedback": "It is about how debts are collected."
-        },
-        {
-          "id": "b",
-          "text": "the Truth in Lending Act"
-        },
-        {
-          "id": "c",
-          "text": "the Equal Credit Opportunity Act",
-          "feedback": "It is about who gets credit, and not about its price."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Which name speaks of the truth?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "It makes lenders show the APR and the cost of credit.",
-      "difficulty": 1.8,
-      "sources": ["tila"]
-    },
-    {
-      "id": "u-protect",
-      "type": "choice",
-      "skills": ["social-studies.economics.credit-rights"],
-      "prompt": "Some say: “If you borrow, you must accept every way of collecting.” What is the best answer?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Threats and lies do harm, whatever is owed."
-        },
-        {
-          "id": "b",
-          "text": "Right, because a debt is a debt and has to be paid.",
-          "feedback": "The debt is still owed. The law limits only *how* it is collected."
-        },
-        {
-          "id": "c",
-          "text": "Nobody has to pay a debt that was collected badly.",
-          "feedback": "Bad methods do not erase the debt."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "What does the law limit: the debt or the methods?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Congress found that abuse costs people jobs and drives some into bankruptcy, and that honest methods work as well.",
-      "difficulty": 2.75,
-      "sources": ["why-law"]
-    },
-    {
-      "id": "u-collector",
-      "type": "multi",
-      "skills": ["social-studies.economics.credit-rights"],
-      "prompt": "A real debt collector calls Mia. Which of these are *illegal* under federal law? Choose all that fit.",
-      "options": [
-        {
-          "id": "a",
-          "text": "“You will go to jail if you do not pay.”"
-        },
-        {
-          "id": "b",
-          "text": "calling at 10 a.m. and giving the company’s name",
-          "feedback": "The time is fine, and the caller is open about the company."
-        },
-        {
-          "id": "c",
-          "text": "telling her neighbor about the debt"
-        },
-        {
-          "id": "d",
-          "text": "calling twelve times in one day to annoy her"
-        }
-      ],
-      "answers": ["a", "c", "d"],
-      "hints": [
-        {
-          "text": "Is it a lie, harassment, or telling others?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Lies, harassment and telling others are forbidden. A normal call with a name is legal.",
-      "difficulty": 2.3,
-      "sources": ["calls", "abuse", "lies"]
-    },
-    {
-      "id": "u-notice",
-      "type": "choice",
-      "skills": ["social-studies.economics.credit-rights"],
-      "prompt": "Mia gets a notice about a debt of \\$640. She thinks that she paid it. What should she do within 30 days?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Pay half, to be safe.",
-          "feedback": "Then she pays for something she may not owe."
-        },
-        {
-          "id": "b",
-          "text": "Do nothing at all, because the notice is wrong.",
-          "feedback": "Then the collector may treat the debt as valid."
-        },
-        {
-          "id": "c",
-          "text": "Dispute it in writing, and ask for proof."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What makes the collector stop until there is proof?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "After a dispute in writing, the collector has to stop until it sends proof.",
-      "difficulty": 2.3,
-      "sources": ["proof"]
-    },
-    {
-      "id": "u-garnish",
-      "type": "numeric",
-      "skills": ["social-studies.economics.credit-rights"],
-      "prompt": "Tara earns \\$1,000 a week. \\$220 come off for taxes and other required deductions, and she also chooses to put \\$50 in savings. A card company won in court. By federal law, how many dollars a week can it take at most?",
-      "answer": 195,
-      "mistakes": [
-        {
-          "answer": 250,
-          "feedback": "The limit counts from the pay after required deductions."
-        },
-        {
-          "answer": 182.5,
-          "feedback": "Her own savings are not a *required* deduction."
-        },
-        {
-          "answer": 780,
-          "feedback": "This is what is left. Take 25% of it."
-        }
-      ],
-      "hints": [
-        {
-          "text": "Take off only what is required. Then take 25%.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "1,000 − 220 = 780, and 25% of 780 is 195. The savings are her choice, so they do not count.",
-      "difficulty": 2.75,
-      "unit": "dollars",
-      "sources": ["wages"]
-    },
-    {
       "id": "u-bankrupt",
       "type": "choice",
       "skills": ["social-studies.economics.debt-trouble"],
@@ -463,6 +301,73 @@
       "explanation": "Chapter 7 is a liquidation. Chapter 13 is a reorganization over three to five years.",
       "difficulty": 2.75,
       "sources": ["seven", "bankrupt"]
+    },
+    {
+      "id": "u-bk-why",
+      "type": "choice",
+      "skills": ["social-studies.economics.debt-trouble"],
+      "prompt": "What is the purpose of bankruptcy laws?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to punish people who can’t pay",
+          "feedback": "The court does not punish. It sorts out the debts."
+        },
+        {
+          "id": "b",
+          "text": "to let people keep all they bought for free",
+          "feedback": "Some things may be sold, and some debts stay."
+        },
+        {
+          "id": "c",
+          "text": "a fresh start for debtors, and fair rules for creditors"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Think of both sides of a debt.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Someone who can’t pay any more gets a way out, and no creditor can push ahead of the others.",
+      "difficulty": 1.8,
+      "sources": ["bankrupt"]
+    },
+    {
+      "id": "u-bk-after",
+      "type": "multi",
+      "skills": ["social-studies.economics.debt-trouble"],
+      "prompt": "Mr. Hall ends his debts by chapter 7. What can follow? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Some things that the law does not protect are sold."
+        },
+        {
+          "id": "b",
+          "text": "It stands in his credit report for up to ten years."
+        },
+        {
+          "id": "c",
+          "text": "His child support ends as well.",
+          "feedback": "It stays, as do many taxes and most student loans."
+        },
+        {
+          "id": "d",
+          "text": "New loans are harder to get, and cost more."
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "Which debts does the law keep? Who reads the report?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Chapter 7 ends most debts, but it costs things and credit. Child support, many taxes and most student loans stay.",
+      "difficulty": 2.3,
+      "sources": ["seven", "stay-on", "how-long"]
     },
     {
       "id": "u-task",
@@ -545,20 +450,6 @@
         }
       ],
       "hazards": []
-    }
-  ],
-  "parts": [
-    {
-      "id": "trouble",
-      "title": "Plans and help",
-      "domains": ["social-studies.economics.debt-trouble"],
-      "floor": 0.5
-    },
-    {
-      "id": "rights",
-      "title": "Rights",
-      "domains": ["social-studies.economics.credit-rights"],
-      "floor": 0.4
     }
   ]
 }

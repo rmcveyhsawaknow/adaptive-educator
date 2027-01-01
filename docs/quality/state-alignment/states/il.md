@@ -11,15 +11,15 @@ The first number counts codes that are fully covered, the second counts codes th
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 58 + 10 of 77, and 9 with a helper    | 58 + 10 of 77, and 9 with a helper    |
-| Math           | 3-5    | 113 + 1 of 114                        | 113 + 1 of 114                        |
+| Math           | 3-5    | 114 + 0 of 114                        | 114 + 0 of 114                        |
 | Math           | 6-8    | 123 + 3 of 126                        | 123 + 3 of 126                        |
 | Math           | 9-12   | 150 + 10 of 192, and 3 with a helper  | 150 + 10 of 192, and 3 with a helper  |
 | English        | K-2    | 100 + 4 of 224, and 38 with a helper  | 100 + 4 of 224, and 38 with a helper  |
-| English        | 3-5    | 145 + 3 of 262, and 79 with a helper  | 145 + 3 of 262, and 79 with a helper  |
+| English        | 3-5    | 146 + 2 of 262, and 79 with a helper  | 146 + 2 of 262, and 79 with a helper  |
 | English        | 6-8    | 126 + 15 of 273, and 38 with a helper | 126 + 15 of 273, and 38 with a helper |
 | English        | 9-12   | 65 + 32 of 228, and 36 with a helper  | 65 + 32 of 228, and 36 with a helper  |
 | Science        | K-2    | 52 + 26 of 118, and 14 with a helper  | 52 + 26 of 118, and 14 with a helper  |
-| Science        | 3-5    | 87 + 44 of 161, and 1 with a helper   | 87 + 44 of 161, and 1 with a helper   |
+| Science        | 3-5    | 91 + 40 of 161, and 1 with a helper   | 91 + 40 of 161, and 1 with a helper   |
 | Science        | 6-8    | 139 + 41 of 226                       | 139 + 41 of 226                       |
 | Science        | 9-12   | 65 + 129 of 249                       | 65 + 129 of 249                       |
 | Social studies | K-2    | 17 + 15 of 37, and 2 with a helper    | 17 + 15 of 37, and 2 with a helper    |
