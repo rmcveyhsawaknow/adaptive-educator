@@ -1,7 +1,7 @@
 # Review of How markets work
 
 - Verdict: passed
-- Fingerprint: 553ec037d18ca021
+- Fingerprint: 0150d1e013250e7b
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -35,3 +35,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), the points of [#1105](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105). Every change was read, every new number was worked out again, and every new source was opened. The changed lessons and the test were played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105#issuecomment-8201747725).
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `one-tax-two-markets`, cases go to a factory, a band, fireworks and a shop. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. New first unit "Rules and rewards", which can be taken alone: rewards, meant and unmeant effects of a policy, a lab with a top price, four reasons for a role of the government, property rights and the rule of law, a test of eleven tasks, and a case that the learner speaks for. All numbers and both graphs were worked out again. Nothing had to be changed. Every new step was read. The new lessons, the lab and the test play to the end, in flat view and in 3D.
+- 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. In the lab `set-a-top-price`, each card on an effect has to lie on its chart at the end. Every change was read and compared with the steps around it, and every changed lesson, lab and test was played.

@@ -1,7 +1,7 @@
 # Review of From DNA to evolution
 
 - Verdict: passed
-- Fingerprint: 413b906e61361080
+- Fingerprint: 1108157bf1156b6c
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,3 +38,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: the lessons “From a gene to an organ” and “Ask it yourself”, and a second test. Everything was played with the keyboard, in 3D and in flat view on a desktop. Can wait: without insulin, the cells of many organs starve, and not those of all. Every change was read, and all numbers, answers and replies to wrong answers were checked. No person has tried the helper tasks yet.
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. One wrong option now says "nearly all cells", since red blood cells have no DNA. Every change was read. The changed lessons, labs and tests play to the end, in flat view and in 3D.
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: building the case for the whale, a plan for hedgehogs that is changed after a year, two tasks in the test, and a helper lesson in which the learner tells the story of the whale and answers a doubt. Every new step was read, and the cards that are left over were compared with the charts. The changed lessons and the test play to the end, in flat view and in 3D.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. In the lesson "A bridge for bears", the right answer to the question on the hedgehogs now stays within the 500 dollars of the plan. Every change was read and compared with the steps around it, and every changed lesson, lab and test was played.
